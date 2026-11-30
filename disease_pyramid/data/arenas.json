@@ -1,0 +1,126 @@
+[
+ {
+  "id": "nsclc_egfr_l1",
+  "name": "EGFR 敏感突变 NSCLC · 一线",
+  "en": "EGFR-mutant NSCLC, first line",
+  "dis": "nsclc",
+  "sub": "nsclc:egfr",
+  "setting": "l1",
+  "axes": [
+   {
+    "id": "cns",
+    "name": "基线脑转移",
+    "values": [
+     {
+      "id": "no",
+      "name": "无脑转移"
+     },
+     {
+      "id": "yes",
+      "name": "有脑转移"
+     }
+    ]
+   },
+   {
+    "id": "met",
+    "name": "MET 状态",
+    "values": [
+     {
+      "id": "neg",
+      "name": "MET 未选择"
+     },
+     {
+      "id": "pos",
+      "name": "MET 过表达 / 扩增"
+     }
+    ]
+   }
+  ],
+  "note": "按入组条件切格子。多数试验允许稳定或无症状的脑转移入组，所以也站在“有脑转移”一列；只收脑转移患者的试验只站在那一列。不按 MET 筛选的试验覆盖两行。",
+  "order": 1
+ },
+ {
+  "id": "nsclc_alk_l1",
+  "name": "ALK 融合 NSCLC · 一线",
+  "en": "ALK-positive NSCLC, first line",
+  "dis": "nsclc",
+  "sub": "nsclc:alk",
+  "setting": "l1",
+  "axes": [
+   {
+    "id": "cns",
+    "name": "基线脑转移",
+    "values": [
+     {
+      "id": "no",
+      "name": "无脑转移"
+     },
+     {
+      "id": "yes",
+      "name": "有脑转移"
+     }
+    ]
+   },
+   {
+    "id": "prior",
+    "name": "既往化疗",
+    "values": [
+     {
+      "id": "no",
+      "name": "未用过"
+     },
+     {
+      "id": "one",
+      "name": "用过 1 线化疗"
+     }
+    ]
+   }
+  ],
+  "note": "按入组条件切格子。“用过 1 线化疗”指未用过 ALK 抑制剂、但允许既往 1 线化疗的试验（如 ALTA-1L、eXALT3）。",
+  "order": 2
+ },
+ {
+  "id": "nsclc_io_l1",
+  "name": "无驱动基因 NSCLC · 一线",
+  "en": "NSCLC without actionable alterations, first line",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "axes": [
+   {
+    "id": "pdl1",
+    "name": "PD-L1 表达",
+    "values": [
+     {
+      "id": "neg",
+      "name": "PD-L1 <1%"
+     },
+     {
+      "id": "low",
+      "name": "1–49%"
+     },
+     {
+      "id": "high",
+      "name": "≥50%"
+     }
+    ]
+   },
+   {
+    "id": "hist",
+    "name": "组织学",
+    "values": [
+     {
+      "id": "nsq",
+      "name": "非鳞"
+     },
+     {
+      "id": "sq",
+      "name": "鳞"
+     }
+    ]
+   }
+  ],
+  "note": "PD-L1 按肿瘤细胞 TPS（22C3 等）口径切格子；不按 PD-L1 筛选的试验覆盖三列。用 SP142 等其他口径的试验近似归入，并在“另有限定”里注明。",
+  "order": 3
+ }
+]

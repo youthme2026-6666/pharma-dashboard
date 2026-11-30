@@ -48,6 +48,11 @@ CODES = {
     'C072': ('error', '试验终点的数值不合理（HR 不在 0–5 之间，或置信区间与 HR 不一致）'),
     'C073': ('warn', '交易或试验标为 A/B 却没有来源链接'),
     'C074': ('info', '试验还没有结构化结果（结果待补）'),
+    'C075': ('error', '临床战场的写法不对（id、切分维度或分型）'),
+    'C076': ('error', '试验的 cells / region / expect 写法不对，或写了 cells 却不在任何战场上'),
+    'C077': ('warn', '战场上的试验还没标注覆盖格子或方案归类（cells / arm_rx / ctrl_rx）'),
+    'C079': ('error', '治疗方案的类别（cls）不认识'),
+    'C078': ('warn', '战场上进行中的试验既没有预计读出时间（expect），也没有说明（expect_note）'),
 }
 
 DISEASE_CHECKS = ['现状与缺口', '缺口数字有出处', '分型与靶点', '药物层', '技术链 ≥ 5 项', '药物路线']
@@ -248,6 +253,38 @@ def run(db, layout_res=None, contracts=None):
             add('C073', 'trial', t['id'], f'conf={t.get("conf")}')
         if not t.get('endpoints'):
             add('C074', 'trial', t['id'], '结果待补')
+    # ---------- 临床战场
+    from . import arenas as AR
+    ax_ok = set()
+    for a in db.recs.get('arena', []):
+        bad = AR.axes_problems(a)
+        sb = db.idx['subtype'].get(a.get('sub'))
+        if sb and sb.get('dis') != a.get('dis'):
+            bad.append(f'分型 {a["sub"]} 属于 {sb["dis"]}，战场写的是 {a.get("dis")}')
+        for b in bad:
+            add('C075', 'arena', a.get('id'), b)
+        if not bad:
+            ax_ok.add(a['id'])
+    from .schema import RX_CLASSES
+    for r in db.recs.get('regimen', []):
+        if r.get('cls') and r['cls'] not in RX_CLASSES:
+            add('C079', 'regimen', r.get('id'), f'cls="{r["cls"]}"（可选：{", ".join(RX_CLASSES)}）')
+    aix = AR.index(db)
+    for t in db.recs.get('trial', []):
+        a = AR.arena_of(db, t, aix)
+        bad = AR.trial_problems(t)
+        if t.get('cells') is not None and not a:
+            bad.append('写了 cells，但没有战场对应它的疾病 + 分型 + 治疗线')
+        elif a and a['id'] in ax_ok:
+            bad += AR.cells_problems(a, t.get('cells'))
+        for b in bad:
+            add('C076', 'trial', t['id'], b)
+        if a:
+            miss = [f for f in ('cells', 'arm_rx', 'ctrl_rx') if t.get(f) is None]   # cells={} = 全部格子
+            if miss:
+                add('C077', 'trial', t['id'], f'战场 {a["id"]}：缺 {" / ".join(miss)}')
+            if t.get('status') == 'ongoing' and not t.get('expect') and not t.get('expect_note'):
+                add('C078', 'trial', t['id'], f'战场 {a["id"]}：缺 expect')
     sd = {x['id']: x.get('pillar') for x in db.taxonomy.get('subdirs') or []}
     for n in db.recs['node']:
         if n.get('subDir') in sd and n.get('pillar') and sd[n['subDir']] != n['pillar']:

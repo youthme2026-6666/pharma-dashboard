@@ -383,7 +383,9 @@ class Build(unittest.TestCase):
             off = open(os.path.join(out, 'clinical.html'), encoding='utf-8').read()
             art = open(os.path.join(out, 'clinical_artifact.html'), encoding='utf-8').read()
             self.assertTrue(off.startswith('<!doctype html>'))
-            self.assertIn('<title>临床结果对比</title>', art)
+            self.assertIn('<title>临床竞争</title>', art)
+            self.assertNotIn('three.min.js', art)          # 地形是 SVG，不再加载三维库
+            self.assertNotIn('three.r128', off)
             tag = '<script id="CLN" type="application/json">'
             data = json.loads(art[art.index(tag) + len(tag):art.index('</script>', art.index(tag))].replace('<\\/', '</'))
             self.assertEqual(data['pages'], {'pyramid': 'index.html', 'clinical': 'clinical.html', 'sandbox': True})
@@ -398,6 +400,15 @@ class Build(unittest.TestCase):
             for r in DB(root).recs['drug'][:200]:
                 if r.get('name') and len(r['name']) >= 3:
                     self.assertNotIn(r['name'], js)
+            for kind in ('arena', 'regimen'):
+                for r in DB(root).recs[kind]:
+                    self.assertNotIn(r['id'], js)
+                    if len(r.get('name') or '') >= 4:
+                        self.assertNotIn(r['name'], js)
+            # 战场数据：每块战场都在，方案里的药都带上了
+            self.assertEqual({a['id'] for a in data['arenas']}, {a['id'] for a in DB(root).recs['arena']})
+            for r in data['regimens'].values():
+                self.assertTrue(set(r.get('drugs') or []) <= set(data['drugs']))
 
     def test_comparator_matching(self):
         db = DB(ROOT)
@@ -417,3 +428,94 @@ class Build(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Arenas(unittest.TestCase):
+    """临床战场：切格子、试验标注、核对与页面数据。"""
+
+    def test_covered_cells(self):
+        from pyramid import arenas as AR
+        a = {'id': 'x', 'axes': [{'id': 'p', 'name': 'P', 'values': [{'id': 'a', 'name': 'A'}, {'id': 'b', 'name': 'B'}, {'id': 'c', 'name': 'C'}]},
+                                 {'id': 'h', 'name': 'H', 'values': [{'id': 'n', 'name': 'N'}, {'id': 's', 'name': 'S'}]}]}
+        self.assertEqual(len(AR.covered(a, {})), 6)
+        self.assertEqual(AR.covered(a, {'p': ['c', 'a'], 'h': ['s']}), [('a', 's'), ('c', 's')])
+        self.assertEqual(AR.cells_problems(a, {'p': ['z']})[0][:4], 'p 的值')
+        self.assertTrue(AR.cells_problems(a, {'q': ['a']}))
+        self.assertEqual(AR.parse_cells('p=a,b; h=s'), ({'p': ['a', 'b'], 'h': ['s']}, None))
+        self.assertEqual(AR.parse_cells('all'), ({}, None))
+        for ok in ('2027-H1', '2026-Q4', '>2027', '2029-12', '2028'):
+            self.assertEqual(AR.trial_problems({'expect': ok}), [], ok)
+        for bad in ('2027H1', '2027-13', 'H1 2027', '2027-Q5'):
+            self.assertTrue(AR.trial_problems({'expect': bad}), bad)
+        self.assertTrue(AR.trial_problems({'region': 'mars'}))
+
+    def test_bad_arena_and_cells_are_errors(self):
+        with Copy() as root:
+            bad = {'id': 'Bad-Id', 'name': 'x', 'dis': 'nsclc', 'setting': 'l1', 'axes': [{'id': 'p', 'name': 'P', 'values': [{'id': 'a', 'name': 'A'}]}]}
+            code, out = run(root, 'add', 'arena', '--json', json.dumps(bad))
+            self.assertNotEqual(code, 0)
+            self.assertIn('C075', out)
+            db = DB(root)
+            t = next(x for x in db.recs['trial'] if x.get('cells') is not None)
+            code, out = run(root, 'set', 'trial:' + t['id'], 'cells={"nope":["a"]}')
+            self.assertNotEqual(code, 0)
+            self.assertIn('C076', out)
+            code, out = run(root, 'set', 'trial:' + t['id'], 'region=mars')
+            self.assertNotEqual(code, 0)
+            # 不在任何战场上的试验写 cells 也是 error
+            u = next(x for x in db.recs['trial'] if x['dis'] != 'nsclc')
+            code, out = run(root, 'set', 'trial:' + u['id'], 'cells={"p":["a"]}')
+            self.assertNotEqual(code, 0)
+            self.assertEqual(issues_of(DB(root), 'error'), [])
+
+    def test_tag_trials(self):
+        with Copy() as root:
+            db = DB(root)
+            a = next(x for x in db.recs['arena'] if len(x['axes']) == 2)
+            from pyramid import arenas as AR
+            aix = AR.index(db)
+            t = next(x for x in db.recs['trial'] if AR.arena_of(db, x, aix) is a)
+            ax0, v0 = a['axes'][0]['id'], a['axes'][0]['values'][0]['id']
+            rx = db.recs['regimen'][0]['id']
+            csvp = os.path.join(root, 'research', 'tag.csv')
+            with open(csvp, 'w', encoding='utf-8') as f:
+                f.write('trial,cells,arm_rx,ctrl_rx,region,expect,expect_note,sources\n'
+                        f'{t["id"]},{ax0}={v0},{rx},{rx},cn,2031-H2,申办方指引,https://example.com/tag\n'
+                        f'{t["id"]},{ax0}=nope,,,,,,\n'
+                        'no_such_trial,all,,,,,,\n'
+                        f'{t["id"]},,,no_such_rx,,,,\n'
+                        f'{t["id"]},,,,,2031H2,,\n')
+            code, out = run(root, 'tag-trials', csvp, '--by', 'test')
+            self.assertEqual(code, 0, out)
+            self.assertIn('更新 1', out)
+            self.assertIn('拒绝 4', out)
+            r = DB(root).idx['trial'][t['id']]
+            self.assertEqual((r['cells'], r['arm_rx'], r['region'], r['expect']), ({ax0: [v0]}, rx, 'cn', '2031-H2'))
+            self.assertIn('https://example.com/tag', [x['url'] for x in r['sources']])
+            # 写 - 清空
+            with open(csvp, 'w', encoding='utf-8') as f:
+                f.write(f'trial,cells,expect\n{t["id"]},-,-\n')
+            run(root, 'tag-trials', csvp)
+            r = DB(root).idx['trial'][t['id']]
+            self.assertNotIn('cells', r)
+            self.assertNotIn('expect', r)
+
+    def test_payload_arenas_and_approvals(self):
+        db = DB(ROOT)
+        p = BD.clinical_payload(db, {})
+        self.assertTrue(p['arenas'])
+        by = {t['id']: t for t in p['trials']}
+        on = [t for t in p['trials'] if t.get('arena')]
+        self.assertTrue(on)
+        # 战场上的试验都标了格子和方案（check 的 C077 为 0 时）
+        if not [i for i in C.run(db)[0] if i.code == 'C077']:
+            self.assertTrue(all(t.get('cells') is not None and t.get('arm_rx') and t.get('ctrl_rx') for t in on))
+        # 已获批的适应证能对上试验：至少有一项试验带上了获批状态
+        self.assertTrue(any(t.get('appr') for t in on))
+        for t in on:
+            for g, v in (t.get('appr') or {}).items():
+                self.assertIn(g, ('us', 'cn'))
+                self.assertIn(v['status'], {x['id'] for x in db.taxonomy['regstatus']})
+        self.assertIn('rxcls', p['tax'])
+        for r in p['regimens'].values():
+            self.assertIn(r.get('cls', 'chemo'), p['tax']['rxcls'])

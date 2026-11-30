@@ -15,7 +15,8 @@ from .indications import Resolver, SET_MAP, fuzzy, low, norm, parse_date, slug, 
 DEAL_COLS = ['drug', 'drug_name', 'licensor', 'licensee', 'type', 'territory', 'rights', 'date', 'status', 'upfront', 'milestones', 'currency',
              'royalty', 'equity', 'disease', 'sources', 'conf', 'note']
 TRIAL_COLS = ['name', 'nct', 'drug', 'drug_name', 'partners', 'comparator', 'disease', 'subtype', 'setting', 'population', 'phase', 'design', 'n', 'status',
-              'readout', 'endpoint', 'primary', 'arm', 'control', 'unit', 'hr', 'ci_lo', 'ci_hi', 'p', 'ep_note', 'sources', 'conf', 'note']
+              'readout', 'endpoint', 'primary', 'arm', 'control', 'unit', 'hr', 'ci_lo', 'ci_hi', 'p', 'ep_note', 'sources', 'conf', 'note',
+              'cells', 'arm_rx', 'ctrl_rx', 'region', 'extra', 'expect', 'expect_note']
 TYPE_SYN = {'license': ['license', 'licensing', 'in-license', 'out-license', '授权', '许可', '授权许可', '对外授权', '引进'], 'codev': ['co-development', 'codev', '共同开发', '合作开发'],
             'cocomm': ['co-commercialization', 'cocomm', '共同商业化', '联合推广'], 'acquire': ['acquisition', 'acquire', 'merger', '收购', '并购'],
             'option': ['option', '选择权', '期权'], 'promote': ['promotion', 'distribution', '推广', '经销', '代理'], 'royalty': ['royalty', 'royalty monetization', '特许权']}
@@ -236,6 +237,26 @@ def import_trials(db, rows, by='', force=False):
                 if row.get(src):
                     ep[k] = row[src]
             eps.append(ep)
+        tags = {}                                   # 战场字段（可选）：和 tag-trials 同样的写法与核对
+        if drug and dis and st:
+            from . import arenas as AR
+            a = AR.arena_of(db, {'dis': dis, 'sub': sub, 'setting': st})
+            if head.get('cells'):
+                c, e = AR.parse_cells(head['cells'])
+                if e or not a:
+                    errs.append(e or '写了 cells，但没有战场对应它的疾病 + 分型 + 治疗线')
+                else:
+                    errs += AR.cells_problems(a, c)
+                    tags['cells'] = c
+            for f in ('arm_rx', 'ctrl_rx'):
+                if head.get(f):
+                    r, e = AR.find_regimen(db, head[f])
+                    errs += [e] if e else []
+                    tags[f] = r
+            for f in ('region', 'extra', 'expect', 'expect_note'):
+                if head.get(f):
+                    tags[f] = head[f]
+            errs += AR.trial_problems(tags)
         if errs:
             rejected += 1
             rep.append(f'✗ 第 {n} 行起 {head.get("name")}：' + '；'.join(errs))
@@ -248,6 +269,7 @@ def import_trials(db, rows, by='', force=False):
                      ('design', head.get('design')), ('readout', rd), ('note', head.get('note'))):
             if v not in (None, ''):
                 rec[k] = v
+        rec.update(tags)
         nv, _ = num(head.get('n'))
         if nv:
             rec['n'] = int(nv)
@@ -440,6 +462,10 @@ TRIAL_BRIEF = """# 调研任务书：{title} · 关键临床结果
 | ep_note | 这个终点的说明（剂量组、第几周、哪次分析） |
 | note | 整个试验的说明 |
 | sources | 来源：期刊论文、会议摘要、公司公告、ClinicalTrials.gov |
+| cells | （可选，有临床战场时）按入组条件覆盖的病人格子，如 `pdl1=low,high; hist=nsq`；全部覆盖写 `all`。轴和值见 data/arenas.json |
+| arm_rx / ctrl_rx | （可选）试验组 / 对照组方案的归类 id（data/regimens.json），同一对照写同一个 id |
+| region | （可选）入组地区：global / cn / asia / us / eu / jp |
+| expect / expect_note | （进行中的试验）预计读出：YYYY-MM / YYYY-Q1…Q4 / YYYY-H1、H2 / >YYYY，并写明口径（如“ClinicalTrials.gov 预计主要完成日期”“申办方：H1 2027”）；没公布就只写 expect_note |
 
 规则：数值只抄原文，不换算；中位数未达到写 note “未达到”并留空数值；同一终点有多次分析时写最新的正式分析并在 note 注明数据截止日期。
 

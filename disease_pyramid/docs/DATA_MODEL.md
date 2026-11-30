@@ -158,7 +158,7 @@
 
 ## 临床试验结果 · `trial`
 
-文件 `data/trials.json` · 主键 `id` · 层 不上金字塔（面板里出现） · 现有 279 条
+文件 `data/trials.json` · 主键 `id` · 层 不上金字塔（面板里出现） · 现有 299 条
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -179,11 +179,47 @@
 | `readout` | str |  | 主要结果公布日期 |
 | `endpoints` | list |  | [{name, primary, arm, arm_nr, control, unit, hr, ci_lo, ci_hi, p, note}]（arm_nr = 试验组中位未达到）；name 用 PFS / OS / ORR / pCR / EFS / DFS / DoR / HbA1c / 体重 … |
 | `study` | ref:study |  | 对应的研究记录（有详细文字时） |
+| `arm_rx` | ref:regimen |  | 试验组方案（归类）；临床竞争页用它画证据网络 |
+| `ctrl_rx` | ref:regimen |  | 对照组方案（归类）；两项试验的 ctrl_rx 相同 = 同一对照，可以并排看 |
+| `cells` | obj |  | 覆盖的病人格子 {轴id: [值id…]}，轴和值见所在战场（arena）；某轴不写 = 该轴全部覆盖。按入组条件填，不按亚组分析填 |
+| `extra` | str |  | 格子之外的额外入组限定，如“MET 过表达”“仅中国患者”以外的特殊条件；页面上提示“另有限定” |
+| `region` | str |  | 入组地区：global（全球多中心） / cn（中国） / asia（亚洲） / us（美国） / eu（欧洲） / jp（日本） |
+| `expect` | str |  | 进行中试验的预计读出：YYYY-MM / YYYY-Q1…Q4 / YYYY-H1、H2 / YYYY，“>YYYY”表示该年之后；是估计，来源写进 sources |
+| `expect_note` | str |  | 预计读出的口径，如“ClinicalTrials.gov 预计主要完成日期”“申办方指引：H1 2027”；没有公布时写明“未公布” |
 | `sources` | list |  |  |
 | `conf` | enum:conf | ✓ | A / B / C |
 | `by` | str |  |  |
 | `checked` | str |  |  |
 | `note` | str |  |  |
+
+## 临床战场（同一群病人） · `arena`
+
+文件 `data/arenas.json` · 主键 `id` · 层 不上金字塔（面板里出现） · 现有 3 条
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `id` | str | ✓ | 只用小写字母、数字、下划线，如 nsclc_io_l1；也是临床竞争页地址里的名字 |
+| `name` | str | ✓ | 如“无驱动基因 NSCLC · 一线” |
+| `en` | str |  |  |
+| `dis` | ref:disease|catalog | ✓ | 疾病 |
+| `sub` | ref:subtype |  | 分型；不填 = 不分分型 |
+| `setting` | enum:settings | ✓ | 治疗线；疾病 + 分型 + 治疗线相同的试验都站在这块战场上 |
+| `axes` | list | ✓ | 1–2 个切分维度 [{id, name, values:[{id, name}]}]，按入组条件切（如组织学 × PD-L1）；id 只用小写字母和数字 |
+| `note` | str |  | 口径说明，页面上显示 |
+| `order` | int |  | 列表顺序 |
+
+## 治疗方案（试验组 / 对照组归类） · `regimen`
+
+文件 `data/regimens.json` · 主键 `id` · 层 不上金字塔（面板里出现） · 现有 55 条
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `id` | str | ✓ | 如 rx_pembro_chemo |
+| `name` | str | ✓ | 如“帕博利珠单抗 + 含铂化疗” |
+| `drugs` | refs:drug |  | 方案里的已有药物 |
+| `backbone` | str |  | 不是药物实体的部分，如“含铂化疗” |
+| `cls` | str |  | 方案类别（决定颜色）：tki（小分子靶向） / mab（单抗） / bsab（双抗） / adc（含 ADC） / chemo（化疗）；按方案里最新的那类药归 |
+| `note` | str |  | 归类口径，如“吉非替尼或厄洛替尼都归入一代 EGFR TKI” |
 
 ## 技术 · 方法 · 证据节点 · `node`
 

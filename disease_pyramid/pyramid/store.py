@@ -44,7 +44,9 @@ class DB:
         self.cfg_dir = os.path.join(self.root, 'config')
         self.recs = {}
         for kind in ORDER:
-            self.recs[kind] = read_json(os.path.join(self.data_dir, KINDS[kind]['file']))
+            path = os.path.join(self.data_dir, KINDS[kind]['file'])
+            # 新加的实体类型第一次用时还没有文件：当作空列表，第一次写入时生成
+            self.recs[kind] = read_json(path) if os.path.exists(path) else []
         self.taxonomy = read_json(os.path.join(self.data_dir, 'taxonomy.json'))
         self.meta = read_json(os.path.join(self.data_dir, 'meta.json'))
         self.aliases = read_json(os.path.join(self.data_dir, 'aliases.json'))

@@ -257,23 +257,51 @@ python3 pyr.py import-trials 结果.csv --by 调研者                          
 `seed-trials` 会把适应证里写过的关键试验名整理成“结果待补”的试验条目（研究记录里能读出的 HR、中位数会直接填上）。
 `seed-trials --reset` 只清掉 `by=seed` 的条目，人工或调研导入的不动。
 
-当前收录：19 笔交易（以中国创新药企和中美授权为主）、279 项试验，其中 20 项有结构化结果
-（EGFR 突变肺癌一线、肥胖等）。原始检索结果存在 `research/claude_web_2026-11-29_*.csv`。
+当前收录：19 笔交易（以中国创新药企和中美授权为主）、299 项试验，其中 55 项有结构化结果
+（肺癌 EGFR / ALK / 免疫一线、肥胖等）。原始检索结果存在 `research/claude_web_2026-11-*_*.csv`。
 
-## 12. 临床结果对比页（clinical.html）
+## 12. 临床竞争页（clinical.html）
 
-和金字塔同时构建的一个独立页面，专门用来读临床结果。三种看法：
+按“同一群病人”组织临床试验：两项试验覆盖的病人有重叠，将来就会在这群人身上碰面。
 
-| 看法 | 内容 |
+**数据：**
+
+| 实体 / 字段 | 作用 |
 |---|---|
-| 幻灯片 | 一页一组可比试验（同一疾病 · 分型 · 治疗线 · 终点）。对比页：左边是中位数哑铃图（空心圈 = 对照组，实心点 = 试验组），右边是风险比森林图，同一行对齐；标杆线页：按公布先后排列，细蓝线是当时已报告的最好试验组，虚线弧是“接力”（后一项试验的对照组就是前一项的试验药）；散点页：HR × 绝对差；卡片页：暂时没有同组可比的试验。键盘 ← →，“放映”全屏，“打印 / 存 PDF”每页一张。 |
-| 三维世界 | 每条跑道一组可比试验，从左到右是公布时间；橙色柱 = 对照组、蓝色柱 = 试验组（每条跑道单独定高），地面圆盘越大 = HR 越低，尖顶 = 中位数未达到。点左侧列表或柱子聚焦一条跑道，其他跑道变暗。 |
-| 总表 | 全部有结构化结果的终点，可排序，带来源链接。 |
+| `arena`（data/arenas.json） | 一块战场 = 疾病 + 分型 + 治疗线，再按入组条件切 1–2 个维度（如“PD-L1 × 组织学”“基线脑转移 × MET 状态”）。id 只用小写字母、数字、下划线，也是页面地址 `clinical.html#<id>` |
+| `regimen`（data/regimens.json） | 试验组 / 对照组方案的归类，`cls` 决定颜色（tki 小分子靶向 / mab 单抗 / bsab 双抗 / adc 含 ADC / chemo 化疗）。对照“近似相同”的（如吉非替尼、厄洛替尼、埃克替尼都算一代 EGFR TKI）归到同一个方案，`note` 写明口径 |
+| trial.`cells` | 覆盖哪些格子，`{轴: [值…]}`，某轴不写 = 全部；`{}` = 全部格子 |
+| trial.`arm_rx` / `ctrl_rx` | 方案归类；两项试验 `ctrl_rx` 相同 = 同一对照 |
+| trial.`region` / `extra` | 入组地区；格子之外的额外限定（如 SP142 口径的 PD-L1） |
+| trial.`expect` / `expect_note` | 进行中试验的预计读出（窗口写法 YYYY-H1、YYYY-Q4、>YYYY 都可以）与口径；没公布就只写 expect_note |
 
-全部内容由 `data/trials.json` 生成，页面代码里不写任何具体试验。补数据后重新 `build`，新的对比页、跑道会自动出现。
-“接力”的判断：对照组文字里提到的药（按药物中文名、英文名匹配到已有药物）是同组里更早一项试验的试验药；同一个药只连到最早的那项试验。
-人群写在 `population` 字段；中位数未达到在导入表里写 `NR`。
+**检查：** C075 战场写法、C076 cells / region / expect 写法（error）；C077 战场上的试验缺 cells / arm_rx / ctrl_rx、C078 进行中试验既没 expect 也没 expect_note（warn）；C079 方案类别不认识（error）。
 
-文件：`web/clinical/`（body.html、style.css、app.js）。输出：`dist/clinical.html`（离线，和 `disease_pyramid.html` 放在同一个文件夹）、
-`dist/clinical_artifact.html`（在线页面，发布时作为 `clinical.html` 与 `index.html` 一起上传到同一个链接）；看板网站在 `/pyramid/clinical.html`。
-金字塔顶部有“临床结果对比”入口，各面板“临床”页的每个同类比较旁有“在临床对比页打开 ↗”。
+**页面：**
+
+| 区块 | 内容 |
+|---|---|
+| 地形（三维，SVG 绘制） | 地面是病人格子，一格一座塔；向上是时间（结果公布 / 预计读出），金色虚线平面是今天；实心板 = 已读出，虚线板 = 进行中（高度 = 预计读出窗口），红框 = 未达到主要终点。颜色 = 方案类别；地面越亮 = 已读出的试验越多。拖动旋转，点格子只看那群病人（其他塔变暗、这座塔逐项标注），点板看试验（金色虚线连到同一格里它挑战的那项试验） |
+| 这一格 | 在位：已获批方案（美 / 中，来自适应证，按试验名或“同一战场同一个药只有一项试验”对上）；即将碰面：进行中的试验按预计读出排序；没站住：未达到主要终点；选中试验的详情与来源 |
+| 证据网络 | 方块 = 方案，线 = 一项试验（对照 → 试验组），从左到右是一代代挑战者；线上数字是所选终点的 HR。点方块列出它和其他方案的关系：直接比过 / 经过一个中间方案 / 两个以上 / 只有在研试验相连 / 接不上 |
+| 按对照分组 | 同一对照的试验放一组，标出“头对头”（对照就是这里已站住的方案）、“同一对照，可以并排”、“只有一项”；每行 HR 森林图与中位数，没录这个终点的折成一行 |
+| 总表 | 全部有结构化结果的终点，可排序，带来源；战场列可跳回战场 |
+
+数字都是各试验全人群的结果，不是所选格子的亚组；间接相连只画路径，不换算 HR、不排名。
+页面代码 `web/clinical/`（body.html、style.css、app.js）不写任何具体内容。
+
+**补一块新战场：**
+
+```bash
+python3 pyr.py new arena                                  # 拿模板，填 axes
+python3 pyr.py add arena --file x.json
+python3 pyr.py add regimen --file regimens.json           # 缺的方案归类
+python3 pyr.py tag-trials 标注.csv --by 调研者 --dry-run  # 一行一项试验：trial, cells, arm_rx, ctrl_rx, region, extra, expect, expect_note, sources
+python3 pyr.py check --code C077 C078 --all               # 清零
+```
+
+新试验直接用 `import-trials`，表里加 cells / arm_rx / ctrl_rx / region / expect / expect_note 列即可。
+本轮的检索结果在 `research/claude_web_2026-11-30_arena_trials.csv`，战场与方案定义在 `research/arena/`。
+
+输出：`dist/clinical.html`（离线，和 `disease_pyramid.html` 放在同一个文件夹）、`dist/clinical_artifact.html`（在线页面，发布时作为 `clinical.html` 与 `index.html` 一起上传）；看板网站在 `/pyramid/clinical.html`。
+金字塔顶部“临床竞争”入口；各面板“临床”页的同类比较旁有“在临床竞争页看这块战场 ↗”。

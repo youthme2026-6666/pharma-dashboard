@@ -2,45 +2,55 @@
   <header class="cl-top">
     <div class="brand">
       <a class="back" id="toPyr" href="#">← 疾病金字塔</a>
-      <div class="ttl"><b>临床结果对比</b><span>Clinical readouts</span></div>
+      <div class="ttl"><b>临床竞争</b><span>同一群病人 · 谁、何时、在哪碰面</span></div>
     </div>
+    <nav class="arenas" id="arenaTabs" role="tablist" aria-label="战场"></nav>
     <nav class="modes" role="tablist">
-      <button data-mode="deck" class="on" role="tab">幻灯片</button>
-      <button data-mode="world" role="tab">三维世界</button>
+      <button data-mode="field" class="on" role="tab">战场</button>
       <button data-mode="table" role="tab">总表</button>
     </nav>
-    <div class="tools">
-      <label class="sel"><span>疾病</span><select id="disSel"></select></label>
-      <button id="btnPrint" class="ghost" title="每页一张幻灯片，可在打印对话框里存为 PDF">打印 / 存 PDF</button>
-      <button id="btnFull" class="ghost" title="全屏放映（F）">放映</button>
-    </div>
   </header>
 
   <main class="cl-main">
-    <section id="deck" class="mode on" aria-label="幻灯片">
-      <aside id="thumbs" class="thumbs" aria-label="幻灯片目录"></aside>
-      <div class="stage-col">
-        <div id="stageWrap" class="stage-wrap"><div id="stage" class="slide-host"></div></div>
-        <div class="deck-nav">
-          <button id="prev" title="上一页（←）">←</button>
-          <span id="pg" class="num"></span>
-          <button id="next" title="下一页（→）">→</button>
-          <span class="sp"></span>
-          <button id="toWorld" class="ghost" hidden>在三维世界里看这一组 →</button>
+    <section id="field" class="mode on" aria-label="战场">
+      <div class="f-top">
+        <div class="terrain-card">
+          <div class="t-head">
+            <div class="t-title"><b id="aTitle"></b><span id="aSub"></span></div>
+            <div class="t-legend" id="tLegend"></div>
+          </div>
+          <div class="t-stage" id="tStage">
+            <svg id="terrain" role="img" aria-label="病人格子与时间叠层"></svg>
+            <div class="t-tools">
+              <button id="rotL" title="向左转">⟲</button>
+              <button id="rotR" title="向右转">⟳</button>
+              <button id="rotReset" title="回到默认视角">复位</button>
+            </div>
+            <div class="t-hint">拖动旋转 · 点地面上的格子选一群病人 · 点叠层看试验</div>
+          </div>
+          <p class="a-note" id="aNote"></p>
         </div>
+        <aside class="cell-card" id="cellCard" aria-label="这一格"></aside>
       </div>
-    </section>
 
-    <section id="world" class="mode" aria-label="三维世界">
-      <div id="wcanvas" class="wcanvas"></div>
-      <div class="wside">
-        <div class="wtitle"><b>三维临床世界</b><span>每一条跑道 = 一组可比试验（同一疾病 · 分型 · 治疗线 · 终点）；从左到右是公布时间</span></div>
-        <div id="wlegend" class="wlegend"></div>
-        <div id="wlanes" class="wlanes"></div>
+      <div class="f-ev">
+        <div class="ev-head">
+          <div><b>证据：怎么比</b><span id="evScope"></span></div>
+          <div class="ep-tabs" id="epTabs" role="tablist" aria-label="终点"></div>
+        </div>
+        <div class="ev-body">
+          <div class="net-card">
+            <div class="sub-h">证据网络 <small>方块 = 方案；线 = 一项试验，从对照指向试验组；从左到右是一代代“把标杆往上抬”</small></div>
+            <svg id="net" role="img" aria-label="证据网络"></svg>
+            <div class="net-info" id="netInfo"></div>
+          </div>
+          <div class="lad-card">
+            <div class="sub-h">按对照分组 <small>同一对照的试验可以并排看；对照不同的只能看连接路径，不换算、不排名</small></div>
+            <div id="ladder"></div>
+          </div>
+        </div>
+        <div class="method" id="method"></div>
       </div>
-      <div id="wcard" class="wcard" hidden></div>
-      <div class="whint">拖动旋转 · 滚轮缩放 · 右键平移 · 点柱子看试验</div>
-      <div id="wfallback" class="wfallback" hidden>三维库没有加载（可能是网络拦截了 CDN）。幻灯片和总表不受影响。</div>
     </section>
 
     <section id="table" class="mode" aria-label="总表">
@@ -50,5 +60,4 @@
   </main>
 
   <div id="tip" class="tip" hidden></div>
-  <div id="printDeck" class="print-deck" aria-hidden="true"></div>
 </div>

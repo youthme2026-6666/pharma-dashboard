@@ -724,11 +724,12 @@ def cmd_rename(db, a):
     if kind == 'subtype' and new.split(':', 1)[0] != rec['dis']:
         nd = new.split(':', 1)[0]
         users = [(r, x) for r in db.recs['drug'] for x in r.get('inds') or [] if x.get('sub') == old] + \
-                [(ix, ix) for ix in db.recs['indication'] if ix.get('sub') == old]
+                [(ix, ix) for ix in db.recs['indication'] if ix.get('sub') == old] + \
+                [(t, t) for k in ('trial', 'arena') for t in db.recs.get(k, []) if t.get('sub') == old]   # 试验、临床战场跟着分型走
         if users and not a.move_inds:
-            print(f'✗ 把分型从 {rec["dis"]} 挂到 {nd}，会让 {len(users)} 个药物的适应证前后不一致（dis={rec["dis"]}，sub 却属于 {nd}）：')
+            print(f'✗ 把分型从 {rec["dis"]} 挂到 {nd}，会让 {len(users)} 条适应证 / 试验 / 临床战场前后不一致（dis={rec["dis"]}，sub 却属于 {nd}）：')
             print('   ' + '、'.join(r['id'] for r, _ in users[:20]))
-            print(f'   确认这些药物的适应证也该改成 {nd}：加 --move-inds；否则先 unlink drug:<id> inds {rec["dis"]} --sub {old}')
+            print(f'   确认它们也该改成 {nd}：加 --move-inds；否则先 unlink drug:<id> inds {rec["dis"]} --sub {old}')
             return 1
         for r, x in users:
             x['dis'] = nd
@@ -1094,6 +1095,11 @@ def cmd_import_trials(db, a):
     return _import_generic(db, a, DT.import_trials, '临床试验', force=a.force)
 
 
+def cmd_tag_trials(db, a):
+    from pyramid import arenas as AR
+    return _import_generic(db, a, AR.tag_trials, '战场标注')
+
+
 def cmd_seed_trials(db, a):
     from pyramid import deals_trials as DT
     if a.reset:
@@ -1318,6 +1324,12 @@ def main(argv=None):
         p.add_argument('--force', action='store_true', help='覆盖已核对（A）的记录；来源已核对时允许记为 A')
         p.add_argument('--strict', action='store_true')
         p.add_argument('--dry-run', action='store_true')
+
+    p = sub('tag-trials', '给已有试验标上战场字段（一行一项：trial, cells, arm_rx, ctrl_rx, region, extra, expect, sources）', cmd_tag_trials)
+    p.add_argument('file')
+    p.add_argument('--by')
+    p.add_argument('--strict', action='store_true')
+    p.add_argument('--dry-run', action='store_true')
 
     p = sub('seed-trials', '把适应证里的关键试验名、研究记录里的结果整理成试验条目', cmd_seed_trials)
     p.add_argument('--dry-run', action='store_true')

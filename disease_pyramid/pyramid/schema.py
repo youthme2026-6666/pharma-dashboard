@@ -7,6 +7,9 @@
 # ---------------------------------------------------------------- 实体
 # fields: 名称 -> (类型, 是否必填, 说明)
 #   类型：str / int / num / bool / list / obj / any / enum:<taxonomy 键> / ref:<kind[|kind]> / refs:<kind[|kind]>
+TRIAL_REGIONS = {'global': '全球多中心', 'cn': '中国', 'asia': '亚洲', 'us': '美国', 'eu': '欧洲', 'jp': '日本'}  # 试验入组地区
+RX_CLASSES = {'tki': '小分子靶向', 'mab': '单抗', 'bsab': '双抗', 'adc': '含 ADC', 'chemo': '化疗'}  # 方案类别（临床竞争页的颜色）
+
 KINDS = {
     'disease': dict(file='diseases.json', key='id', label='疾病（深度建模）', layer='L0', fields={
         'id': ('str', True, '唯一 id，小写英文、数字、下划线'),
@@ -120,6 +123,13 @@ KINDS = {
         'readout': ('str', False, '主要结果公布日期'),
         'endpoints': ('list', False, '[{name, primary, arm, arm_nr, control, unit, hr, ci_lo, ci_hi, p, note}]（arm_nr = 试验组中位未达到）；name 用 PFS / OS / ORR / pCR / EFS / DFS / DoR / HbA1c / 体重 …'),
         'study': ('ref:study', False, '对应的研究记录（有详细文字时）'),
+        'arm_rx': ('ref:regimen', False, '试验组方案（归类）；临床竞争页用它画证据网络'),
+        'ctrl_rx': ('ref:regimen', False, '对照组方案（归类）；两项试验的 ctrl_rx 相同 = 同一对照，可以并排看'),
+        'cells': ('obj', False, '覆盖的病人格子 {轴id: [值id…]}，轴和值见所在战场（arena）；某轴不写 = 该轴全部覆盖。按入组条件填，不按亚组分析填'),
+        'extra': ('str', False, '格子之外的额外入组限定，如“MET 过表达”“仅中国患者”以外的特殊条件；页面上提示“另有限定”'),
+        'region': ('str', False, '入组地区：' + ' / '.join(f'{k}（{v}）' for k, v in TRIAL_REGIONS.items())),
+        'expect': ('str', False, '进行中试验的预计读出：YYYY-MM / YYYY-Q1…Q4 / YYYY-H1、H2 / YYYY，“>YYYY”表示该年之后；是估计，来源写进 sources'),
+        'expect_note': ('str', False, '预计读出的口径，如“ClinicalTrials.gov 预计主要完成日期”“申办方指引：H1 2027”；没有公布时写明“未公布”'),
         'sources': ('list', False, ''), 'conf': ('enum:conf', True, 'A / B / C'),
         'by': ('str', False, ''), 'checked': ('str', False, ''), 'note': ('str', False, ''),
     }),
@@ -158,11 +168,30 @@ KINDS = {
         'id': ('str', True, ''), 'name': ('str', True, ''), 'en': ('str', False, ''),
         'region': ('str', False, ''), 'roleType': ('str', False, ''), 'tracked': ('any', False, ''),
     }),
+    'arena': dict(file='arenas.json', key='id', label='临床战场（同一群病人）', layer=None, fields={
+        'id': ('str', True, '只用小写字母、数字、下划线，如 nsclc_io_l1；也是临床竞争页地址里的名字'),
+        'name': ('str', True, '如“无驱动基因 NSCLC · 一线”'),
+        'en': ('str', False, ''),
+        'dis': ('ref:disease|catalog', True, '疾病'),
+        'sub': ('ref:subtype', False, '分型；不填 = 不分分型'),
+        'setting': ('enum:settings', True, '治疗线；疾病 + 分型 + 治疗线相同的试验都站在这块战场上'),
+        'axes': ('list', True, '1–2 个切分维度 [{id, name, values:[{id, name}]}]，按入组条件切（如组织学 × PD-L1）；id 只用小写字母和数字'),
+        'note': ('str', False, '口径说明，页面上显示'),
+        'order': ('int', False, '列表顺序'),
+    }),
+    'regimen': dict(file='regimens.json', key='id', label='治疗方案（试验组 / 对照组归类）', layer=None, fields={
+        'id': ('str', True, '如 rx_pembro_chemo'),
+        'name': ('str', True, '如“帕博利珠单抗 + 含铂化疗”'),
+        'drugs': ('refs:drug', False, '方案里的已有药物'),
+        'backbone': ('str', False, '不是药物实体的部分，如“含铂化疗”'),
+        'cls': ('str', False, '方案类别（决定颜色）：' + ' / '.join(f'{k}（{v}）' for k, v in RX_CLASSES.items()) + '；按方案里最新的那类药归'),
+        'note': ('str', False, '归类口径，如“吉非替尼或厄洛替尼都归入一代 EGFR TKI”'),
+    }),
     'synergy': dict(file='synergy.json', key=('a', 'b'), label='技术耦合', layer=None, fields={
         'a': ('ref:node', True, ''), 'b': ('ref:node', True, ''), 'label': ('str', True, ''),
     }),
 }
-ORDER = ['disease', 'catalog', 'group', 'subtype', 'target', 'drug', 'indication', 'deal', 'trial', 'node', 'journey', 'study', 'company', 'synergy']
+ORDER = ['disease', 'catalog', 'group', 'subtype', 'target', 'drug', 'indication', 'deal', 'trial', 'arena', 'regimen', 'node', 'journey', 'study', 'company', 'synergy']
 ID_RE = r'^[A-Za-z0-9_][A-Za-z0-9_.:\-]*$'
 TAX_KEY = {  # enum:<name> -> 取值集合在 taxonomy.json 中的位置
     'areas': ('areas', 'id'), 'gaps': ('gaps', 'id'), 'stages': ('stages', 'id'), 'tclasses': ('tclasses', 'id'),
@@ -230,9 +259,14 @@ LINKS = [
     dict(id='L33', kind='deal', path='dis', to='disease|catalog', need='', min=0, on_del='detach', draw='', why='只限某个疾病的交易'),
     dict(id='L34', kind='trial', path='drug', to='drug', need='error', min=1, on_del='cascade', draw='', why='试验药'),
     dict(id='L35', kind='trial', path='partners[]', to='drug', need='', min=0, on_del='detach', draw='', why='联合用药'),
-    dict(id='L36', kind='trial', path='dis', to='disease|catalog', need='error', min=1, on_del='block', draw='', why='同类比较按“疾病 × 分型 × 治疗线 × 终点”分组'),
+    dict(id='L36', kind='trial', path='dis', to='disease|catalog', need='error', min=1, on_del='block', draw='', why='疾病 + 分型 + 治疗线决定试验站在哪块战场（arena）上'),
     dict(id='L37', kind='trial', path='sub', to='subtype', need='', min=0, on_del='detach', draw='', why=''),
     dict(id='L38', kind='trial', path='study', to='study', need='', min=0, on_del='detach', draw='', why='详细文字在研究记录里'),
+    dict(id='L39', kind='arena', path='dis', to='disease|catalog', need='error', min=1, on_del='block', draw='', why='战场所在的疾病'),
+    dict(id='L40', kind='arena', path='sub', to='subtype', need='', min=0, on_del='block', draw='', why='战场所在的分型；必须属于 dis'),
+    dict(id='L41', kind='regimen', path='drugs[]', to='drug', need='', min=0, on_del='detach', draw='', why='方案里的药物'),
+    dict(id='L42', kind='trial', path='arm_rx', to='regimen', need='', min=0, on_del='block', draw='', why='试验组方案；证据网络里的一条边从这里出发'),
+    dict(id='L43', kind='trial', path='ctrl_rx', to='regimen', need='', min=0, on_del='block', draw='', why='对照组方案；同一对照的试验可以并排'),
     dict(id='L23', kind='synergy', path='a', to='node', need='error', min=1, on_del='cascade', draw='E7', why=''),
     dict(id='L24', kind='synergy', path='b', to='node', need='error', min=1, on_del='cascade', draw='E7', why=''),
 ]
@@ -268,6 +302,8 @@ ADD_CHECKLIST = {
     'trial': ['用 import-trials 导入（一行一个终点）', '疾病、治疗线必填，才能做同类比较', '主要终点标 primary=yes；HR 写风险比，arm/control 写两组数值和单位', '每条至少一个来源链接'],
     'indication': ['用 import-ind 导入，不要手写', 'drug / dis / setting 必填；sub 必须属于 dis', 'us / cn 至少一个有 status',
                    '每条至少一个来源链接（否则 conf=C）', '导入后自动 sync：药物的 inds 与 phase 跟着更新'],
+    'arena': ['id 只用小写字母、数字、下划线', 'axes 1–2 个维度，值按显示顺序', '这块战场上的试验用 tag-trials 标上 cells / arm_rx / ctrl_rx'],
+    'regimen': ['drugs 指向已有药物；化疗等非药物部分写在 backbone', '被试验的 arm_rx 或 ctrl_rx 引用'],
     'synergy': ['a、b 都是已有节点'],
     'group': ['members 指向已有疾病或疾病目录'],
 }

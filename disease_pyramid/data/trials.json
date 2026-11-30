@@ -58,6 +58,14 @@
    }
   ],
   "study": "keynote189",
+  "arm_rx": "rx_pembro_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082311/"
@@ -84,6 +92,7 @@
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "鳞状 NSCLC，PD-L1 不限",
   "status": "positive",
   "readout": "2018-09",
   "endpoints": [
@@ -96,6 +105,14 @@
    }
   ],
   "study": "keynote407",
+  "arm_rx": "rx_pembro_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "sq"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/36735893/"
@@ -108,7 +125,8 @@
    }
   ],
   "conf": "B",
-  "by": "seed",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果取自研究记录"
  },
  {
@@ -116,11 +134,37 @@
   "name": "KEYNOTE-042",
   "nct": "NCT02220894",
   "drug": "pembrolizumab",
+  "comparator": "含铂化疗（卡铂 + 紫杉醇或培美曲塞）",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1 TPS≥1%，无 EGFR/ALK 变异，鳞与非鳞",
+  "n": 1274,
   "status": "positive",
+  "readout": "2018-06",
+  "endpoints": [
+   {
+    "name": "OS",
+    "primary": true,
+    "arm": 16.7,
+    "control": 12.1,
+    "hr": 0.81,
+    "ci_lo": 0.71,
+    "ci_hi": 0.93,
+    "unit": "mo",
+    "note": "TPS≥1% 全人群；探索性分析中 TPS 1–49% 为 HR 0.92"
+   }
+  ],
+  "arm_rx": "rx_pembrolizumab",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "pdl1": [
+    "low",
+    "high"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://drugs.com/pro/keytruda.html"
@@ -130,10 +174,17 @@
    },
    {
     "url": "https://www.prnasia.com/story/261904-1.shtml"
+   },
+   {
+    "url": "https://pure.fujita-hu.ac.jp/en/publications/pembrolizumab-versus-chemotherapy-for-previously-untreated-pd-l1-/"
+   },
+   {
+    "url": "https://www.onclive.com/view/frontline-pembrolizumab-more-effective-than-chemo-in-nsclc"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -1909,11 +1960,36 @@
   "id": "astrum_004",
   "name": "ASTRUM-004",
   "drug": "serplulimab",
+  "comparator": "安慰剂 + 卡铂 + 白蛋白紫杉醇",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "鳞状 NSCLC，PD-L1 不限（国际多中心）",
+  "n": 537,
   "status": "positive",
+  "readout": "2023-09",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 8.3,
+    "control": 5.7,
+    "hr": 0.55,
+    "ci_lo": 0.43,
+    "ci_hi": 0.69,
+    "unit": "mo",
+    "note": "最终分析，独立评审"
+   }
+  ],
+  "arm_rx": "rx_serplulimab_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "sq"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://m.163.com/dy/article/K3DAEE7N05534PN4.html"
@@ -1923,10 +1999,17 @@
    },
    {
     "url": "https://www.henlius.com/upload/202501/14/斯鲁利单抗说明书.pdf"
+   },
+   {
+    "url": "https://read.qxmd.com/read/38181795/a-global-phase-3-study-of-serplulimab-plus-chemotherapy-as-first-line-treatment-for-advanced-squamous-non-small-cell-lung-cancer-astrum-004"
+   },
+   {
+    "url": "https://www.onclive.com/view/frontline-serplulimab-plus-chemo-provides-consistent-survival-benefit-in-squamous-nsclc"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -1962,6 +2045,10 @@
    }
   ],
   "study": "flaura",
+  "arm_rx": "rx_osimertinib",
+  "ctrl_rx": "rx_egfr_g1",
+  "cells": {},
+  "region": "global",
   "sources": [
    {
     "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1713137"
@@ -2122,6 +2209,10 @@
    }
   ],
   "study": "flaura2",
+  "arm_rx": "rx_osi_chemo",
+  "ctrl_rx": "rx_osimertinib",
+  "cells": {},
+  "region": "global",
   "sources": [
    {
     "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-osimertinib-chemotherapy-egfr-mutated-non-small-cell-lung-cancer"
@@ -2182,6 +2273,10 @@
    }
   ],
   "study": "mariposa",
+  "arm_rx": "rx_ami_laz",
+  "ctrl_rx": "rx_osimertinib",
+  "cells": {},
+  "region": "global",
   "sources": [
    {
     "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-lazertinib-amivantamab-vmjw-non-small-lung-cancer"
@@ -2278,20 +2373,59 @@
  {
   "id": "poseidon",
   "name": "POSEIDON",
+  "nct": "NCT03164616",
   "drug": "durvalumab",
+  "comparator": "含铂双药化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1 不限，鳞与非鳞，无 EGFR/ALK 变异",
   "status": "positive",
+  "readout": "2021-09",
+  "endpoints": [
+   {
+    "name": "OS",
+    "primary": false,
+    "arm": 14.0,
+    "control": 11.7,
+    "hr": 0.77,
+    "ci_lo": 0.65,
+    "ci_hi": 0.92,
+    "unit": "mo",
+    "note": "T+D+CT 对 CT"
+   },
+   {
+    "name": "PFS",
+    "primary": false,
+    "arm": 6.2,
+    "control": 4.8,
+    "hr": 0.72,
+    "ci_lo": 0.6,
+    "ci_hi": 0.86,
+    "unit": "mo",
+    "note": "T+D+CT 对 CT"
+   }
+  ],
+  "arm_rx": "rx_durva_treme_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {},
+  "region": "global",
   "sources": [
    {
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/761270Orig1s000Approv.pdf"
+   },
+   {
+    "url": "https://ascopost.com/issues/november-10-2022-supplement-conference-highlights-esmo-2022/poseidon-follow-up-suggests-chemoimmunotherapy-triplet-extends-survival-in-difficult-to-treat-nsclc-mutational-subtypes"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36327426/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
-  "note": "由适应证的关键试验名生成；结果待补"
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "这里记录的是替西木单抗 + 度伐利尤单抗 + 化疗组（关键次要终点，获批方案）；度伐利尤单抗 + 化疗组的 OS 未达显著"
  },
  {
   "id": "impower010",
@@ -2332,37 +2466,121 @@
  {
   "id": "impower150",
   "name": "IMpower150",
+  "nct": "NCT02366143",
   "drug": "atezolizumab",
+  "comparator": "贝伐珠单抗 + 卡铂 + 紫杉醇",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 不限（主要分析为 EGFR/ALK 野生型）",
   "status": "positive",
+  "readout": "2018-06",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 8.3,
+    "control": 6.8,
+    "hr": 0.62,
+    "ci_lo": 0.52,
+    "ci_hi": 0.74,
+    "unit": "mo",
+    "note": "野生型人群，研究者评估"
+   },
+   {
+    "name": "OS",
+    "primary": true,
+    "arm": 19.2,
+    "control": 14.7,
+    "hr": 0.78,
+    "ci_lo": 0.64,
+    "ci_hi": 0.96,
+    "unit": "mo",
+    "note": "野生型人群"
+   }
+  ],
+  "arm_rx": "rx_atezo_bev_chemo",
+  "ctrl_rx": "rx_bev_pt_chemo",
+  "cells": {
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://www.fda.gov/drugs/fda-approves-atezolizumab-chemotherapy-and-bevacizumab-first-line-treatment-metastatic-non-squamous"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29863955/"
+   },
+   {
+    "url": "https://www.pharmacytimes.com/view/atezolizumab-combo-improves-survival-in-nonsmall-cell-lung-cancer"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
   "id": "impower130",
   "name": "IMpower130",
+  "nct": "NCT02367781",
   "drug": "atezolizumab",
+  "comparator": "卡铂 + 白蛋白紫杉醇",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 不限，EGFR/ALK 野生型",
+  "n": 679,
   "status": "positive",
+  "readout": "2018-10",
+  "endpoints": [
+   {
+    "name": "OS",
+    "primary": true,
+    "arm": 18.6,
+    "control": 13.9,
+    "hr": 0.79,
+    "ci_lo": 0.64,
+    "ci_hi": 0.98,
+    "unit": "mo",
+    "note": "野生型人群"
+   },
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 7.0,
+    "control": 5.5,
+    "hr": 0.64,
+    "ci_lo": 0.54,
+    "ci_hi": 0.77,
+    "unit": "mo",
+    "note": "野生型人群"
+   }
+  ],
+  "arm_rx": "rx_atezo_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2019/atezolizumab-lung-cancer-first-line"
+   },
+   {
+    "url": "https://www.roche.com/media/releases/med-cor-2018-10-22"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -2415,6 +2633,14 @@
     "note": "研究者评估；成熟 PFS"
    }
   ],
+  "arm_rx": "rx_alectinib",
+  "ctrl_rx": "rx_crizotinib",
+  "cells": {
+   "prior": [
+    "no"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://www.gene.com/media/press-releases/14689/2017-11-06/fda-approves-genentechs-alecensa-alectin"
@@ -2459,6 +2685,10 @@
     "note": "最终分析（独立评审）；研究者评估 30.8 vs 9.2 个月"
    }
   ],
+  "arm_rx": "rx_brigatinib",
+  "ctrl_rx": "rx_crizotinib",
+  "cells": {},
+  "region": "global",
   "sources": [
    {
     "url": "https://www.takeda.com/newsroom/newsreleases/2020/us-fda-approves-takedas-alunbrig-brigatinib-as-a-first-line-treatment-option-for-patients-diagnosed-with-rare-and-serious-form-of-lung-cancer/"
@@ -2504,6 +2734,14 @@
    }
   ],
   "study": "crown",
+  "arm_rx": "rx_lorlatinib",
+  "ctrl_rx": "rx_crizotinib",
+  "cells": {
+   "prior": [
+    "no"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/38819031/"
@@ -2551,6 +2789,10 @@
     "note": "ITT 人群（独立评审）"
    }
   ],
+  "arm_rx": "rx_ensartinib",
+  "ctrl_rx": "rx_crizotinib",
+  "cells": {},
+  "region": "global",
   "sources": [
    {
     "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-ensartinib-alk-positive-locally-advanced-or-metastatic-non-small-cell-lung-cancer"
@@ -2654,6 +2896,10 @@
     "p": "<0.0001"
    }
   ],
+  "arm_rx": "rx_furmonertinib",
+  "ctrl_rx": "rx_egfr_g1",
+  "cells": {},
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.allist.com.cn/upload/202605/19/202605190959431002.pdf"
@@ -2705,6 +2951,10 @@
     "unit": "%"
    }
   ],
+  "arm_rx": "rx_aumolertinib",
+  "ctrl_rx": "rx_egfr_g1",
+  "cells": {},
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.hansoh.cn/news/news-detail-513904.htm"
@@ -2772,6 +3022,10 @@
     "note": "最终 PFS 分析（研究者评估）"
    }
   ],
+  "arm_rx": "rx_sugem_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {},
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.cstonepharma.com/uploads/2022/06/165451035576431.pdf"
@@ -2837,6 +3091,14 @@
     "note": "中期分析"
    }
   ],
+  "arm_rx": "rx_camre_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.hengrui.com/media/detail-256.html"
@@ -2856,19 +3118,50 @@
  {
   "id": "camel_sq",
   "name": "CameL-sq",
+  "nct": "NCT03668496",
   "drug": "camrelizumab",
+  "comparator": "安慰剂 + 卡铂 + 紫杉醇",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "鳞状 NSCLC（中国），PD-L1 不限",
+  "n": 389,
   "status": "positive",
+  "readout": "2021-03",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 8.5,
+    "control": 4.9,
+    "hr": 0.37,
+    "unit": "mo",
+    "note": "盲态独立评审"
+   }
+  ],
+  "arm_rx": "rx_camre_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "sq"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.hengrui.com/media/detail-256.html"
+   },
+   {
+    "url": "https://onclive.com/view/camrelizumab-plus-chemo-prolongs-pfs-in-advanced-squamous-nsclc"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34923163/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3052,55 +3345,170 @@
  {
   "id": "empower_lung_1",
   "name": "EMPOWER-Lung 1",
+  "nct": "NCT03088540",
   "drug": "cemiplimab",
+  "comparator": "含铂双药化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1≥50%，无 EGFR/ALK/ROS1 变异",
+  "n": 563,
   "status": "positive",
+  "readout": "2021-02",
+  "endpoints": [
+   {
+    "name": "OS",
+    "primary": true,
+    "arm_nr": true,
+    "control": 14.2,
+    "hr": 0.57,
+    "ci_lo": 0.42,
+    "ci_hi": 0.77,
+    "unit": "mo",
+    "note": "PD-L1≥50%（22C3）人群"
+   },
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 8.2,
+    "control": 5.7,
+    "hr": 0.54,
+    "ci_lo": 0.43,
+    "ci_hi": 0.68,
+    "unit": "mo",
+    "note": "PD-L1≥50%（22C3）人群"
+   }
+  ],
+  "arm_rx": "rx_cemiplimab",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "pdl1": [
+    "high"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://investor.regeneron.com/news-releases/news-release-details/fda-approves-libtayor-cemiplimab-rwlc-monotherapy-patients-first"
+   },
+   {
+    "url": "https://acikerisim.baskent.edu.tr/items/2699eec1-9aaf-4800-9d6c-d1d81aa24e4d"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33581821/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
   "id": "empower_lung_3",
   "name": "EMPOWER-Lung 3",
+  "nct": "NCT03409614",
   "drug": "cemiplimab",
+  "comparator": "安慰剂 + 含铂双药化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1 不限，鳞与非鳞，无 EGFR/ALK/ROS1 变异",
+  "n": 466,
   "status": "positive",
+  "readout": "2022-08",
+  "endpoints": [
+   {
+    "name": "OS",
+    "primary": true,
+    "arm": 21.9,
+    "control": 13.0,
+    "hr": 0.71,
+    "ci_lo": 0.53,
+    "ci_hi": 0.93,
+    "unit": "mo",
+    "note": "主要分析"
+   },
+   {
+    "name": "PFS",
+    "primary": false,
+    "arm": 8.2,
+    "control": 5.5,
+    "hr": 0.55,
+    "unit": "mo",
+    "note": "2 年随访"
+   }
+  ],
+  "arm_rx": "rx_cemi_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {},
+  "region": "global",
   "sources": [
    {
     "url": "https://investor.regeneron.com/news-releases/news-release-details/libtayor-cemiplimab-rwlc-combination-chemotherapy-approved-fda"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806"
+   },
+   {
+    "url": "https://www.pubmed.gov/37001859/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
   "id": "impower110",
   "name": "IMpower110",
+  "nct": "NCT02409342",
   "drug": "atezolizumab",
+  "comparator": "含铂化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1 高表达（SP142：TC≥50% 或 IC≥10%），EGFR/ALK 野生型",
   "status": "positive",
+  "readout": "2019-09",
+  "endpoints": [
+   {
+    "name": "OS",
+    "primary": true,
+    "arm": 20.2,
+    "control": 13.1,
+    "hr": 0.59,
+    "ci_lo": 0.4,
+    "ci_hi": 0.89,
+    "unit": "mo",
+    "note": "TC3/IC3 野生型人群"
+   }
+  ],
+  "arm_rx": "rx_atezolizumab",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "pdl1": [
+    "high"
+   ]
+  },
+  "extra": "PD-L1 用 SP142 口径（TC≥50% 或 IC≥10%），与 22C3 TPS≥50% 不完全等同",
+  "region": "global",
   "sources": [
    {
     "url": "https://www.gene.com/media/press-releases/14850/2020-05-18/fda-approves-genentechs-tecentriq-as-a-f"
+   },
+   {
+    "url": "https://ascopost.com/news/october-2020/first-line-atezolizumab-vs-chemotherapy-in-pd-l1-positive-metastatic-nsclc/"
+   },
+   {
+    "url": "https://www.healio.com/news/hematology-oncology/20191121/atezolizumab-extends-os-for-pdl1selected-patients-with-nonsmall-cell-lung-cancer"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3159,37 +3567,100 @@
  {
   "id": "checkmate_227",
   "name": "CheckMate 227",
+  "nct": "NCT02477826",
   "drug": "nivolumab",
+  "comparator": "按组织学选择的含铂双药化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1≥1%（第 1a 部分），无 EGFR/ALK 变异，鳞与非鳞",
+  "n": 793,
   "status": "positive",
+  "readout": "2019-09",
+  "endpoints": [
+   {
+    "name": "OS",
+    "primary": true,
+    "arm": 17.1,
+    "control": 14.9,
+    "hr": 0.79,
+    "ci_lo": 0.65,
+    "ci_hi": 0.96,
+    "unit": "mo",
+    "note": "PD-L1≥1%；置信区间为 97.72%"
+   }
+  ],
+  "arm_rx": "rx_nivo_ipi",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "pdl1": [
+    "low",
+    "high"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://news.bms.com/news/corporate-financial/2020/US-Food-and-Drug-Administration-Approves-Opdivo-nivolumab--Yervoy-ipilimumab-as-First-Line-Treatment-of-Patients-with-Metastatic-Non-Small-Cell-Lung-Cancer-Whose-Tumors-Express-PD-L11/default.aspx"
+   },
+   {
+    "url": "https://onclive.com/view/frontline-nivolumab-ipilimumab-combo-improves-os-in-advanced-nsclc"
+   },
+   {
+    "url": "https://oncologypro.esmo.org/meeting-resources/esmo-2019-congress/nivolumab-nivo-low-dose-ipilimumab-ipi-vs-platinum-doublet-chemotherapy-chemo-as-first-line-1l-treatment-tx-for-advanced-non-small-cell"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
   "id": "checkmate_9la",
   "name": "CheckMate 9LA",
+  "nct": "NCT03215706",
   "drug": "nivolumab",
+  "comparator": "4 周期含铂双药化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1 不限，鳞与非鳞，无 EGFR/ALK 变异",
+  "n": 719,
   "status": "positive",
+  "readout": "2020-05",
+  "endpoints": [
+   {
+    "name": "OS",
+    "primary": true,
+    "arm": 15.6,
+    "control": 10.9,
+    "hr": 0.66,
+    "ci_lo": 0.55,
+    "ci_hi": 0.8,
+    "unit": "mo",
+    "note": "更新分析（中位随访 13.2 个月）；期中分析 HR 0.69"
+   }
+  ],
+  "arm_rx": "rx_nivo_ipi_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {},
+  "region": "global",
   "sources": [
    {
     "url": "https://news.bms.com/news/corporate-financial/2020/US-Food-and-Drug-Administration-Approves-Opdivo-nivolumab--Yervoy-ipilimumab-Combined-with-Limited-Chemotherapy-as-First-Line-Treatment-of-Metastatic-or-Recurrent-Non-Small-Cell-Lung-Cancer/default.aspx"
+   },
+   {
+    "url": "https://ascopost.com/issues/april-25-2021/first-line-nivolumabipilimumab-plus-chemotherapy-improves-overall-survival-vs-chemotherapy-in-stage-iv-or-recurrent-nsclc"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33476593/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3257,6 +3728,14 @@
     "unit": "mo"
    }
   ],
+  "arm_rx": "rx_sintilimab_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.prnasia.com/story/307686-1.shtml"
@@ -3279,19 +3758,50 @@
  {
   "id": "orient_12",
   "name": "ORIENT-12",
+  "nct": "NCT03629925",
   "drug": "sintilimab",
+  "comparator": "安慰剂 + 吉西他滨 + 铂类",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "鳞状 NSCLC（中国），PD-L1 不限",
+  "n": 357,
   "status": "positive",
+  "readout": "2021-05",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "hr": 0.536,
+    "ci_lo": 0.422,
+    "ci_hi": 0.681,
+    "unit": "mo",
+    "note": "独立评审，更新分析"
+   }
+  ],
+  "arm_rx": "rx_sintilimab_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "sq"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.prnasia.com/story/321046-1.shtml"
+   },
+   {
+    "url": "https://jnccn360.org/non-small-cell-lung-cancer/medical-literature/orient-12-trial-sintilimab-plus-standard-chemotherapy-for-metastatic-lung-cancer/"
+   },
+   {
+    "url": "https://medicalxpress.com/news/2021-05-orient-adding-sintilimab-gemcitabineplatinum-clinical.amp"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3315,22 +3825,55 @@
  {
   "id": "rationale_307",
   "name": "RATIONALE 307",
+  "nct": "NCT03594747",
   "drug": "tislelizumab",
+  "comparator": "紫杉醇 + 卡铂",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "鳞状 NSCLC（中国），PD-L1 不限",
+  "n": 360,
   "status": "positive",
+  "readout": "2021-04",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 7.6,
+    "control": 5.5,
+    "hr": 0.524,
+    "ci_lo": 0.37,
+    "ci_hi": 0.742,
+    "unit": "mo",
+    "note": "A 组（+ 紫杉醇 / 卡铂）；B 组（+ 白蛋白紫杉醇）HR 0.478"
+   }
+  ],
+  "arm_rx": "rx_tisle_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "sq"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.nhsa.gov.cn/attach/Ypsn/YPSN202200115-N2/YPSN202200115-N2.pdf"
    },
    {
     "url": "https://ir.beonemedicines.com/media/document/d0a5d85d-045c-449d-8cf6-78d542019d62/assets/10Q%20Q1%202021.pdf?disposition=inline"
+   },
+   {
+    "url": "https://ascopost.com/news/april-2021/first-line-tislelizumab-plus-chemotherapy-vs-chemotherapy-alone-in-advanced-squamous-nsclc/"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/8017481/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3361,6 +3904,14 @@
     "note": "中期分析（独立评审）"
    }
   ],
+  "arm_rx": "rx_tisle_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.nhsa.gov.cn/attach/Ypsn/YPSN202200115-N2/YPSN202200115-N2.pdf"
@@ -3445,6 +3996,10 @@
     "note": "最终 PFS 分析（研究者评估）"
    }
   ],
+  "arm_rx": "rx_toripalimab_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {},
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.junshipharma.com/pipeline/"
@@ -3486,19 +4041,49 @@
  {
   "id": "ak105_302",
   "name": "AK105-302",
+  "nct": "NCT03866993",
   "drug": "a_akeso_penpulimab_ak105",
+  "comparator": "安慰剂 + 紫杉醇 + 卡铂",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "鳞状 NSCLC（中国），PD-L1 不限",
+  "n": 350,
   "status": "positive",
+  "readout": "2024-01",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 7.6,
+    "hr": 0.44,
+    "unit": "mo",
+    "note": "意向治疗人群，最终分析"
+   }
+  ],
+  "arm_rx": "rx_penpulimab_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "sq"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://akesobio.com/cn/media/akeso-news/20230116/"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38309287/"
+   },
+   {
+    "url": "https://www.frontiersin.org/articles/10.3389/fphar.2025.1563788/full"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3553,6 +4138,15 @@
     "note": "期中分析（独立评审）"
    }
   ],
+  "arm_rx": "rx_ivonescimab",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "low",
+    "high"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://akesobio.com/media/2634/%E4%BE%9D%E6%B2%83%E8%A5%BF%E5%8D%95%E6%8A%97%E6%B3%A8%E5%B0%84%E6%B6%B2%E8%AF%B4%E6%98%8E%E4%B9%A6-2504%E7%89%88.pdf"
@@ -3575,30 +4169,80 @@
  {
   "id": "harmoni_6",
   "name": "HARMONi-6",
+  "nct": "NCT05840016",
   "drug": "ivonescimab",
+  "comparator": "替雷利珠单抗 + 紫杉醇 + 卡铂",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "鳞状 NSCLC（中国），PD-L1 不限",
+  "n": 532,
   "status": "positive",
+  "readout": "2025-10",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 11.1,
+    "control": 6.9,
+    "hr": 0.6,
+    "ci_lo": 0.46,
+    "ci_hi": 0.78,
+    "unit": "mo",
+    "note": "期中分析，独立评审"
+   },
+   {
+    "name": "OS",
+    "primary": false,
+    "arm": 27.89,
+    "control": 23.69,
+    "unit": "mo",
+    "note": "OS 期中分析，达到统计学显著"
+   }
+  ],
+  "arm_rx": "rx_ivo_chemo",
+  "ctrl_rx": "rx_tisle_chemo",
+  "cells": {
+   "hist": [
+    "sq"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://akesobio.com/cn/media/akeso-news/20260812/"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41125109/"
+   },
+   {
+    "url": "https://www.cancernetwork.com/view/ivonescimab-chemotherapy-improves-os-squamous-nsclc-harmoni-6"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
   "id": "astrum_002",
   "name": "ASTRUM-002",
   "drug": "serplulimab",
+  "comparator": "安慰剂 + 含铂化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "非鳞 NSCLC，无 EGFR/ALK/ROS1 变异",
   "status": "positive",
+  "arm_rx": "rx_serplulimab_chemo",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "hist": [
+    "nsq"
+   ]
+  },
   "sources": [
    {
     "url": "https://www.henlius.com/upload/202503/30/%E5%A4%8D%E5%AE%8F%E6%B1%89%E9%9C%962024%E5%B9%B4%E5%BA%A6%E4%B8%9A%E7%BB%A9%E6%8E%A8%E4%BB%8B.pdf"
@@ -3608,91 +4252,228 @@
    },
    {
     "url": "https://www.henlius.com/upload/202606/09/%E6%96%AF%E9%B2%81%E5%88%A9%E5%8D%95%E6%8A%97%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf"
+   },
+   {
+    "url": "https://www.cancer.fr/professionnels-de-sante/veille/nota-bene-cancer/bulletin-n-668-du-8-decembre-2025/tra102/first-line-serplulimab-plus-chemotherapy-with-or-without-hlx04-versus-chemotherapy-in-locally-advanced-or-metastatic-non-squamous-non-small-cell-lu"
    }
   ],
-  "conf": "C",
-  "by": "seed",
-  "note": "由适应证的关键试验名生成；结果待补"
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "三臂设计；另一组加 HLX04（贝伐珠单抗生物类似药）未带来额外获益"
  },
  {
   "id": "aeneas2",
   "name": "AENEAS2",
   "drug": "aumolertinib",
+  "comparator": "阿美替尼单药",
   "dis": "nsclc",
   "sub": "nsclc:egfr",
   "setting": "l1",
   "phase": "p3",
+  "population": "EGFR 敏感突变晚期 NSCLC（中国），初治",
+  "n": 624,
   "status": "positive",
+  "readout": "2025-04",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 28.9,
+    "control": 18.9,
+    "hr": 0.47,
+    "ci_lo": 0.37,
+    "ci_hi": 0.6,
+    "unit": "mo",
+    "note": "盲态独立中心评审"
+   }
+  ],
+  "arm_rx": "rx_aumo_chemo",
+  "ctrl_rx": "rx_aumolertinib",
+  "cells": {},
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.hansoh.cn/news/news-detail-513983.htm"
    },
    {
     "url": "https://www.hspharm.com/news/news-detail-513397.htm"
+   },
+   {
+    "url": "https://ascopost.com/news/june-2026/aumolertinib-plus-chemotherapy-in-egfr-mutated-advanced-nsclc/"
+   },
+   {
+    "url": "https://oncodaily.com/voices/muhammad-asjad-saleem-536987"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
   "id": "keynote_024",
   "name": "KEYNOTE-024",
+  "nct": "NCT02142738",
   "drug": "pembrolizumab",
+  "comparator": "含铂双药化疗（研究者选择）",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1 TPS≥50%，无 EGFR/ALK 变异，鳞与非鳞",
+  "n": 305,
   "status": "positive",
+  "readout": "2016-10",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 10.3,
+    "control": 6.0,
+    "hr": 0.5,
+    "unit": "mo",
+    "note": "原文 95% CI 下限 0.37；独立评审"
+   },
+   {
+    "name": "OS",
+    "primary": false,
+    "arm": 26.3,
+    "control": 13.4,
+    "hr": 0.62,
+    "ci_lo": 0.48,
+    "ci_hi": 0.81,
+    "unit": "mo",
+    "note": "5 年随访更新"
+   }
+  ],
+  "arm_rx": "rx_pembrolizumab",
+  "ctrl_rx": "rx_pt_chemo",
+  "cells": {
+   "pdl1": [
+    "high"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2017/125514Orig1s024StatR.pdf"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/8280089"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27718847/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
   "id": "esaona",
   "name": "ESAONA",
+  "nct": "NCT05948813",
   "drug": "asandeutertinib",
+  "comparator": "奥希替尼",
   "dis": "nsclc",
   "sub": "nsclc:egfr",
   "setting": "l1",
-  "phase": "p3",
+  "phase": "p2",
+  "population": "EGFR 19del / L858R 晚期 NSCLC，伴可测量脑转移（中国）",
   "status": "positive",
+  "readout": "2026-06",
+  "endpoints": [
+   {
+    "name": "ORR",
+    "primary": true,
+    "arm": 95.5,
+    "control": 79.6,
+    "unit": "%",
+    "note": "颅内客观缓解率（iORR），盲态独立中心评审；期中分析"
+   }
+  ],
+  "arm_rx": "rx_asandeutertinib",
+  "ctrl_rx": "rx_osimertinib",
+  "cells": {
+   "cns": [
+    "yes"
+   ]
+  },
+  "region": "cn",
   "sources": [
    {
     "url": "https://www.prnasia.com/story/545605-1.shtml"
    },
    {
     "url": "https://www.tykmedicines.com/en/wp-content/uploads/2025/08/VOLUNTARY-ANNOUNCEMENT-EGFR-TARGETED-INNOVATIVE-DRUG-ASANDEUTERTINIB-DEMONSTRATES-BREAKTHROUGH-EFFICACY-IN-NSCLC-PATIENTS-WITH-BRAIN-METASTASES.pdf"
+   },
+   {
+    "url": "https://ctv.veeva.com/study/ty-9591-in-the-patients-with-egfr-mutations-in-advanced-nsclc-with-brain-metastases"
+   },
+   {
+    "url": "https://egfrchannel.onclive.com/esaona-data-support-asandeutertinib-as-a-frontline-option-in-egfr-nsclc-with-brain-metastases/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
-  "note": "由适应证的关键试验名生成；结果待补"
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "关键性 II 期；先比颅内 ORR，再比颅内 PFS"
  },
  {
   "id": "ascend_4",
   "name": "ASCEND-4",
+  "nct": "NCT01828099",
   "drug": "ceritinib",
+  "comparator": "顺铂 / 卡铂 + 培美曲塞",
   "dis": "nsclc",
   "sub": "nsclc:alk",
   "setting": "l1",
   "phase": "p3",
+  "population": "ALK 阳性非鳞 NSCLC，IIIB–IV 期，初治",
+  "n": 376,
   "status": "positive",
+  "readout": "2017-03",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 16.6,
+    "control": 8.1,
+    "hr": 0.55,
+    "ci_lo": 0.42,
+    "ci_hi": 0.73,
+    "unit": "mo",
+    "note": "盲态独立评审"
+   }
+  ],
+  "arm_rx": "rx_ceritinib",
+  "ctrl_rx": "rx_pt_pem",
+  "cells": {
+   "prior": [
+    "no"
+   ]
+  },
+  "extra": "仅非鳞",
+  "region": "global",
   "sources": [
    {
     "url": "https://www.novartis.com/news/media-releases/novartis-receives-fda-approval-expanded-use-zykadia-first-line-alk-positive-metastatic-non-small-cell-lung-cancer-nsclc"
    },
    {
     "url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=405213"
+   },
+   {
+    "url": "https://ecancer.org/en/news/10953-phase-iii-trial-shows-ceritinib-to-be-superior-to-chemotherapy-as-first-line-treatment-for-advanced-alk-rearranged-nsclc"
+   },
+   {
+    "url": "https://www.pubmed.gov/28126333/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3814,21 +4595,32 @@
   "name": "ROSETTA Lung-02",
   "nct": "NCT06712316",
   "drug": "a_biontech_bnt327_bms986545",
+  "comparator": "帕博利珠单抗 + 含铂化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
-  "phase": "p3",
+  "phase": "p2p3",
+  "population": "鳞与非鳞（分两个子研究），PD-L1 不限，未经系统治疗的 IIIB–IV 期",
   "status": "ongoing",
+  "arm_rx": "rx_pumitamig_chemo",
+  "ctrl_rx": "rx_pembro_chemo",
+  "cells": {},
+  "region": "global",
+  "expect_note": "主要终点读出时间未公布；BioNTech 试验页写的试验期为 2025-01 至 2029-12",
   "sources": [
    {
     "url": "https://clinicaltrials.biontech.com/trials/BNT327-06"
    },
    {
     "url": "https://www.biontech.com/us/en/home/mediaroom/news/press-releases/2026/03/biontech-announces-fourth-quarter-and-full-year-2025-financial.html"
+   },
+   {
+    "url": "https://clinicaltrials.gov/study/NCT06712316"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3855,22 +4647,45 @@
   "name": "TROPION-Lung10",
   "nct": "NCT06357533",
   "drug": "a_az_azd2936",
+  "comparator": "帕博利珠单抗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 TC≥50%，无可靶向变异",
+  "n": 675,
   "status": "ongoing",
+  "arm_rx": "rx_rilvegostomig",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "high"
+   ],
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "global",
+  "expect": "2028-04",
+  "expect_note": "ClinicalTrials.gov 预计主要完成日期 2028-04-24；阿斯利康：>2027",
   "sources": [
    {
     "url": "https://clinicaltrials.gov/study/NCT06357533"
    },
    {
     "url": "https://datasourcebydaiichisankyo.com/documents/d/datahub/tropion-lung10_tip_elcc-2025_24march2025_for-upload"
+   },
+   {
+    "url": "https://classic.clinicaltrials.gov/show/NCT06357533"
+   },
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/h1q2/H1-and-Q2-2026-results-clinical-trials-appendix.pdf"
    }
   ],
-  "conf": "C",
-  "by": "seed",
-  "note": "由适应证的关键试验名生成；结果待补"
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "三臂：rilvegostomig 单药组"
  },
  {
   "id": "tropion_lung10.2",
@@ -3880,43 +4695,80 @@
   "partners": [
    "a_az_azd2936"
   ],
+  "comparator": "帕博利珠单抗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 TC≥50%，无可靶向变异",
+  "n": 675,
   "status": "ongoing",
+  "arm_rx": "rx_dato_rilve",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "high"
+   ],
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "global",
+  "expect": "2028-04",
+  "expect_note": "ClinicalTrials.gov 预计主要完成日期 2028-04-24；阿斯利康：>2027",
   "sources": [
    {
     "url": "https://clinicaltrials.gov/study/NCT06357533"
    },
    {
     "url": "https://datasourcebydaiichisankyo.com/documents/d/datahub/tropion-lung10_tip_elcc-2025_24march2025_for-upload"
+   },
+   {
+    "url": "https://classic.clinicaltrials.gov/show/NCT06357533"
+   },
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/h1q2/H1-and-Q2-2026-results-clinical-trials-appendix.pdf"
    }
   ],
-  "conf": "C",
-  "by": "seed",
-  "note": "由适应证的关键试验名生成；结果待补"
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "三臂：达托泊单抗 + rilvegostomig 组；主要终点在 TROP2 生物标志物阳性人群"
  },
  {
   "id": "symbiotic_lung_01",
   "name": "Symbiotic-Lung-01",
   "nct": "NCT07222566",
   "drug": "a_pfizer_ssgj_707",
+  "comparator": "帕博利珠单抗 + 含铂化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "鳞与非鳞（分两部分），PD-L1 不限，IIIB–IV 期，初治",
   "status": "ongoing",
+  "arm_rx": "rx_pf634_chemo",
+  "ctrl_rx": "rx_pembro_chemo",
+  "cells": {},
+  "region": "global",
+  "expect_note": "辉瑞未公布读出时间",
   "sources": [
    {
     "url": "https://www.cancer.gov/research/participate/clinical-trials-search/v?id=NCI-2026-00502"
    },
    {
     "url": "https://www.pfizerclinicaltrials.com/nct07222566-non-small-cell-lung-cancer-trial"
+   },
+   {
+    "url": "https://clinicaltrials.gov/study/NCT07222566"
+   },
+   {
+    "url": "https://www.pfizerclinicaltrials.com/HCP/C6461001"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -4008,18 +4860,59 @@
   "partners": [
    "pembrolizumab"
   ],
+  "comparator": "帕博利珠单抗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1 TPS≥50%，无 EGFR/ALK/ROS1 变异",
+  "n": 620,
   "status": "negative",
+  "readout": "2026-06",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 11.8,
+    "control": 7.7,
+    "hr": 0.81,
+    "unit": "mo",
+    "note": "未达统计学显著；试验已提前终止"
+   },
+   {
+    "name": "OS",
+    "primary": true,
+    "arm": 21.5,
+    "control": 22.8,
+    "hr": 1.07,
+    "ci_lo": 0.85,
+    "ci_hi": 1.35,
+    "unit": "mo",
+    "note": "期中分析"
+   }
+  ],
+  "arm_rx": "rx_sacigov_pembro",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "high"
+   ]
+  },
+  "region": "global",
   "sources": [
    {
     "url": "https://www.gilead.com/news/news-details/2026/merck-and-gilead-provide-update-on-phase-3-keynote-d46-evoke-03-study"
+   },
+   {
+    "url": "https://ascopost.com/news/september-2026/pd-l1-high-metastatic-nsclc-first-line-sacituzumab-govitecan-plus-pembrolizumab-does-not-meet-pfs-endpoint/"
+   },
+   {
+    "url": "https://www.onclive.com/view/keynote-d46-trial-is-discontinued-with-sacituzumab-govitecan-plus-pembrolizumab-in-pd-l1-high-nsclc"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -6586,5 +7479,789 @@
   "conf": "C",
   "by": "seed",
   "note": "由适应证的关键试验名生成；结果待补"
+ },
+ {
+  "id": "optitrop_lung05",
+  "name": "OptiTROP-Lung05",
+  "nct": "NCT06448312",
+  "drug": "a_merck_mk_2870",
+  "partners": [
+   "pembrolizumab"
+  ],
+  "comparator": "帕博利珠单抗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "PD-L1 TPS≥1%，无 EGFR/ALK 变异，鳞与非鳞（中国）",
+  "n": 413,
+  "status": "positive",
+  "readout": "2026-05",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm_nr": true,
+    "control": 5.7,
+    "hr": 0.35,
+    "ci_lo": 0.26,
+    "ci_hi": 0.47,
+    "unit": "mo",
+    "note": "期中分析，盲态独立中心评审；TPS 1–49% HR 0.28，TPS≥50% HR 0.47"
+   }
+  ],
+  "arm_rx": "rx_sactmt_pembro",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "low",
+    "high"
+   ]
+  },
+  "region": "cn",
+  "sources": [
+   {
+    "url": "https://www.cancer.fr/professionnels-de-sante/veille/nota-bene-cancer/bulletin-n-687-du-8-juin-2026/sacituzumab-tirumotecan-plus-pembrolizumab-versus-pembrolizumab-in-pd-l1-positive-advanced-non-small-cell-lung-cancer-optitrop-lung05-interim-an"
+   },
+   {
+    "url": "https://www.onclive.com/view/optitrop-lung05-shows-pfs-benefit-with-first-line-sac-tmt-plus-pembrolizumab-in-pd-l1-nsclc"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "rosetta_lung_202",
+  "name": "ROSETTA Lung-202",
+  "nct": "NCT07361510",
+  "drug": "a_biontech_bnt327_bms986545",
+  "comparator": "帕博利珠单抗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "PD-L1≥50%，鳞与非鳞，IIIB–IV 期，未经系统治疗",
+  "n": 750,
+  "status": "ongoing",
+  "arm_rx": "rx_pumitamig",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "high"
+   ]
+  },
+  "region": "global",
+  "expect_note": "主要终点读出时间未公布；BioNTech 试验页写的试验期为 2026-03 至 2031-10",
+  "sources": [
+   {
+    "url": "https://clinicaltrials.biontech.com/trials/CA266-0002"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "be6a_lung_02",
+  "name": "Be6A Lung-02",
+  "nct": "NCT06758401",
+  "drug": "a_pfizer_sgn_b6a",
+  "partners": [
+   "pembrolizumab"
+  ],
+  "comparator": "帕博利珠单抗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "PD-L1 TPS≥50%，局部晚期不可切除或转移性 NSCLC，初治",
+  "n": 714,
+  "status": "ongoing",
+  "arm_rx": "rx_sigvo_pembro",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "high"
+   ]
+  },
+  "region": "global",
+  "expect": "2029-03",
+  "expect_note": "patient.info 转引的登记信息：预计完成 2029-03-01（未注明是否为主要终点完成）",
+  "sources": [
+   {
+    "url": "https://patient.info/research/trials/non-small-cell-lung-cancer-nct06758401"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12758262"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "又名 SigVie-003"
+ },
+ {
+  "id": "harmoni_3_sq",
+  "name": "HARMONi-3 SQ",
+  "nct": "NCT05899608",
+  "drug": "ivonescimab",
+  "comparator": "帕博利珠单抗 + 含铂化疗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "鳞状 NSCLC 队列，PD-L1 不限，转移性，初治",
+  "status": "ongoing",
+  "arm_rx": "rx_ivo_chemo",
+  "ctrl_rx": "rx_pembro_chemo",
+  "cells": {
+   "hist": [
+    "sq"
+   ]
+  },
+  "region": "global",
+  "expect": "2026-Q4",
+  "expect_note": "Summit：鳞癌队列最终 PFS 与 OS 期中分析预计 2026 年第 4 季度；2026 年第 2 季度加做的 PFS 期中分析未达显著",
+  "sources": [
+   {
+    "url": "https://firstwordpharma.com/story/7257823"
+   },
+   {
+    "url": "https://smmttx.com/clinical-trials/harmoni-3-clinical-trial"
+   },
+   {
+    "url": "https://www.thepharmaletter.com/ones-to-watch/summit-therapeutics"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "harmoni_3_nsq",
+  "name": "HARMONi-3 NSQ",
+  "nct": "NCT05899608",
+  "drug": "ivonescimab",
+  "comparator": "帕博利珠单抗 + 含铂化疗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "非鳞 NSCLC 队列，PD-L1 不限，转移性，初治",
+  "status": "ongoing",
+  "arm_rx": "rx_ivo_chemo",
+  "ctrl_rx": "rx_pembro_chemo",
+  "cells": {
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "global",
+  "expect": "2027-H1",
+  "expect_note": "Summit：非鳞队列 PFS 事件预计 2027 年上半年",
+  "sources": [
+   {
+    "url": "https://smmttx.com/clinical-trials/harmoni-3-clinical-trial"
+   },
+   {
+    "url": "https://www.thepharmaletter.com/ones-to-watch/summit-therapeutics"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "harmoni_7",
+  "name": "HARMONi-7",
+  "nct": "NCT06767514",
+  "drug": "ivonescimab",
+  "comparator": "帕博利珠单抗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "PD-L1 高表达（≥50%），鳞与非鳞，转移性，初治",
+  "n": 780,
+  "status": "ongoing",
+  "arm_rx": "rx_ivonescimab",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "high"
+   ]
+  },
+  "region": "global",
+  "expect_note": "Summit 未公布读出时间",
+  "sources": [
+   {
+    "url": "https://ctv.veeva.com/study/clinical-study-of-ivonescimab-for-first-line-treatment-of-metastatic-nsclc-patients-with-high-pd-l1"
+   },
+   {
+    "url": "https://smmttx.com/clinical-trials/harmoni-7-clinical-trial/"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "avanzar",
+  "name": "AVANZAR",
+  "nct": "NCT05687266",
+  "drug": "datopotamab_deruxtecan",
+  "partners": [
+   "durvalumab"
+  ],
+  "comparator": "帕博利珠单抗 + 按组织学选择的含铂化疗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "无可靶向变异，鳞与非鳞，PD-L1 不限，IIIB–IV 期",
+  "n": 1350,
+  "status": "ongoing",
+  "arm_rx": "rx_dato_durva_carbo",
+  "ctrl_rx": "rx_pembro_chemo",
+  "cells": {},
+  "region": "global",
+  "expect": "2026-H2",
+  "expect_note": "阿斯利康 2026 年 7 月与 10 月业绩附表：Data anticipated H2 2026",
+  "sources": [
+   {
+    "url": "https://clinicaltrials.gov/study/NCT05687266"
+   },
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/9mq3/9M-and-Q3-2026-results-clinical-trials-appendix.pdf"
+   },
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/h1q2/H1-and-Q2-2026-results-clinical-trials-appendix.pdf"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "主要终点在 TROP2 生物标志物阳性人群与非鳞意向治疗人群"
+ },
+ {
+  "id": "tropion_lung07",
+  "name": "TROPION-Lung07",
+  "nct": "NCT05555732",
+  "drug": "datopotamab_deruxtecan",
+  "partners": [
+   "pembrolizumab"
+  ],
+  "comparator": "帕博利珠单抗 + 培美曲塞 + 铂类",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 <50%，无可靶向变异",
+  "n": 1170,
+  "status": "ongoing",
+  "arm_rx": "rx_dato_pembro_chemo",
+  "ctrl_rx": "rx_pembro_chemo",
+  "cells": {
+   "pdl1": [
+    "neg",
+    "low"
+   ],
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "global",
+  "expect": "2027-H1",
+  "expect_note": "阿斯利康 2026 年业绩附表：Data anticipated H1 2027",
+  "sources": [
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39469838/"
+   },
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/9mq3/9M-and-Q3-2026-results-clinical-trials-appendix.pdf"
+   },
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/h1q2/H1-and-Q2-2026-results-clinical-trials-appendix.pdf"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "tropion_lung08",
+  "name": "TROPION-Lung08",
+  "nct": "NCT05215340",
+  "drug": "datopotamab_deruxtecan",
+  "partners": [
+   "pembrolizumab"
+  ],
+  "comparator": "帕博利珠单抗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 TC≥50%，无可靶向变异",
+  "n": 740,
+  "status": "ongoing",
+  "arm_rx": "rx_dato_pembro",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "high"
+   ],
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "global",
+  "expect": "2027-H1",
+  "expect_note": "阿斯利康 2026 年业绩附表：Data anticipated H1 2027",
+  "sources": [
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/9mq3/9M-and-Q3-2026-results-clinical-trials-appendix.pdf"
+   },
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/h1q2/H1-and-Q2-2026-results-clinical-trials-appendix.pdf"
+   },
+   {
+    "url": "https://www.tandfonline.com/doi/full/10.2217/fon-2023-0230"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "trofuse_007",
+  "name": "TroFuse-007",
+  "nct": "NCT06170788",
+  "drug": "a_merck_mk_2870",
+  "partners": [
+   "pembrolizumab"
+  ],
+  "comparator": "帕博利珠单抗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "PD-L1 TPS≥50%，鳞与非鳞，转移性，初治",
+  "n": 614,
+  "status": "ongoing",
+  "arm_rx": "rx_sactmt_pembro",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "high"
+   ]
+  },
+  "region": "global",
+  "expect_note": "默沙东未公布读出时间；主要终点为 OS",
+  "sources": [
+   {
+    "url": "https://classic.clinicaltrials.gov/show/NCT06170788"
+   },
+   {
+    "url": "https://ctv.veeva.com/study/mk-2870-in-combination-with-pembrolizumab-versus-pembrolizumab-alone-in-metastatic-non-small-cell-lu"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "artemide_lung02",
+  "name": "ARTEMIDE-Lung02",
+  "nct": "NCT06692738",
+  "drug": "a_az_azd2936",
+  "comparator": "帕博利珠单抗 + 含铂化疗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "鳞状 NSCLC，PD-L1 TC≥1%",
+  "n": 1160,
+  "status": "ongoing",
+  "arm_rx": "rx_rilve_chemo",
+  "ctrl_rx": "rx_pembro_chemo",
+  "cells": {
+   "pdl1": [
+    "low",
+    "high"
+   ],
+   "hist": [
+    "sq"
+   ]
+  },
+  "region": "global",
+  "expect": ">2027",
+  "expect_note": "阿斯利康 2026 年业绩附表：Data anticipated >2027",
+  "sources": [
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/h1q2/H1-and-Q2-2026-results-clinical-trials-appendix.pdf"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "artemide_lung03",
+  "name": "ARTEMIDE-Lung03",
+  "nct": "NCT06627647",
+  "drug": "a_az_azd2936",
+  "comparator": "帕博利珠单抗 + 含铂化疗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 TC≥1%",
+  "n": 1160,
+  "status": "ongoing",
+  "arm_rx": "rx_rilve_chemo",
+  "ctrl_rx": "rx_pembro_chemo",
+  "cells": {
+   "pdl1": [
+    "low",
+    "high"
+   ],
+   "hist": [
+    "nsq"
+   ]
+  },
+  "region": "global",
+  "expect": ">2027",
+  "expect_note": "阿斯利康 2026 年业绩附表：Data anticipated >2027",
+  "sources": [
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/h1q2/H1-and-Q2-2026-results-clinical-trials-appendix.pdf"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "artemide_lung04",
+  "name": "ARTEMIDE-Lung04",
+  "nct": "NCT06868277",
+  "drug": "a_az_azd2936",
+  "comparator": "帕博利珠单抗",
+  "dis": "nsclc",
+  "sub": "nsclc:io",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "PD-L1≥50%",
+  "n": 830,
+  "status": "ongoing",
+  "arm_rx": "rx_rilvegostomig",
+  "ctrl_rx": "rx_pembrolizumab",
+  "cells": {
+   "pdl1": [
+    "high"
+   ]
+  },
+  "region": "global",
+  "expect": ">2027",
+  "expect_note": "阿斯利康 2026 年业绩附表：Data anticipated >2027（启动中）",
+  "sources": [
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/h1q2/H1-and-Q2-2026-results-clinical-trials-appendix.pdf"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "bpi_d0316_vs_icotinib",
+  "name": "BPI-D0316 vs icotinib",
+  "nct": "NCT04206072",
+  "drug": "a_betta_bpi_d0316",
+  "comparator": "埃克替尼",
+  "dis": "nsclc",
+  "sub": "nsclc:egfr",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "EGFR 19del / L858R 局部晚期或转移性 NSCLC（中国），初治",
+  "n": 362,
+  "status": "positive",
+  "readout": "2022-12",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 22.1,
+    "control": 13.8,
+    "hr": 0.49,
+    "ci_lo": 0.36,
+    "ci_hi": 0.68,
+    "unit": "mo",
+    "note": "独立评审"
+   }
+  ],
+  "arm_rx": "rx_befotinib",
+  "ctrl_rx": "rx_egfr_g1",
+  "cells": {},
+  "region": "cn",
+  "sources": [
+   {
+    "url": "https://oncologypro.esmo.org/meeting-resources/esmo-asia-congress-2022/befotertinib-d-0316-versus-icotinib-as-first-line-therapy-for-patients-with-egfr-mutated-locally-advanced-or-metastatic-non-small-cell-lung-cance"
+   },
+   {
+    "url": "https://www.pubmed.gov/37244266/"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "rezor",
+  "name": "REZOR",
+  "nct": "NCT03866499",
+  "drug": "rezivertinib",
+  "comparator": "吉非替尼",
+  "dis": "nsclc",
+  "sub": "nsclc:egfr",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "EGFR 19del / L858R 局部晚期或转移性 NSCLC（中国），初治",
+  "n": 369,
+  "status": "positive",
+  "readout": "2025-02",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 19.3,
+    "control": 9.6,
+    "hr": 0.48,
+    "ci_lo": 0.36,
+    "ci_hi": 0.63,
+    "unit": "mo",
+    "note": "盲态独立中心评审"
+   }
+  ],
+  "arm_rx": "rx_rezivertinib",
+  "ctrl_rx": "rx_egfr_g1",
+  "cells": {},
+  "region": "cn",
+  "sources": [
+   {
+    "url": "https://www.cancernetwork.com/view/rezivertinib-improves-pfs-vs-gefitinib-in-egfr-mutant-nsclc"
+   },
+   {
+    "url": "https://www.emjreviews.com/respiratory/news/rezivertinib-outperforms-gefitinib-in-nsclc-treatment-study/"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "ask120067_vs_gefitinib",
+  "name": "ASK120067 vs gefitinib",
+  "nct": "NCT04143607",
+  "drug": "limertinib",
+  "comparator": "吉非替尼",
+  "dis": "nsclc",
+  "sub": "nsclc:egfr",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "EGFR 19del / L858R 局部晚期或转移性 NSCLC（中国），初治",
+  "n": 337,
+  "status": "positive",
+  "readout": "2025-06",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 20.7,
+    "control": 9.7,
+    "hr": 0.44,
+    "ci_lo": 0.34,
+    "ci_hi": 0.58,
+    "unit": "mo",
+    "note": "盲态独立中心评审"
+   }
+  ],
+  "arm_rx": "rx_limertinib",
+  "ctrl_rx": "rx_egfr_g1",
+  "cells": {},
+  "region": "cn",
+  "sources": [
+   {
+    "url": "https://ctv.veeva.com/study/ask120067-versus-gefitinib-as-first-line-treatment-for-egfrm-locally-advanced-or-metastatic-nsclc"
+   },
+   {
+    "url": "https://www.cancer.fr/professionnels-de-sante/veille/nota-bene-cancer/bulletin-n-650-du-30-juin-2025/tra101/limertinib-for-egfr-mutation-positive-nsclc-treatment"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "sanovo",
+  "name": "SANOVO",
+  "nct": "NCT05009836",
+  "drug": "savolitinib",
+  "partners": [
+   "osimertinib"
+  ],
+  "comparator": "安慰剂 + 奥希替尼",
+  "dis": "nsclc",
+  "sub": "nsclc:egfr",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "EGFR 敏感突变且 MET 过表达的晚期 NSCLC（中国），初治",
+  "status": "positive",
+  "readout": "2026-08",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 24.8,
+    "control": 11.1,
+    "hr": 0.45,
+    "unit": "mo",
+    "note": "MET IHC 3+ 人群；意向治疗人群也有获益"
+   }
+  ],
+  "arm_rx": "rx_osi_savo",
+  "ctrl_rx": "rx_osimertinib",
+  "cells": {
+   "met": [
+    "pos"
+   ]
+  },
+  "region": "cn",
+  "sources": [
+   {
+    "url": "https://www.cancernetwork.com/view/savolitinib-combo-boosts-pfs-in-first-line-egfr-mutant-nsclc-trial"
+   },
+   {
+    "url": "https://www.onclive.com/view/savolitinib-combo-extends-pfs-in-frontline-egfr-mutated-nsclc-and-met-overexpression"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "tropion_lung14",
+  "name": "TROPION-Lung14",
+  "nct": "NCT06350097",
+  "drug": "datopotamab_deruxtecan",
+  "partners": [
+   "osimertinib"
+  ],
+  "comparator": "奥希替尼",
+  "dis": "nsclc",
+  "sub": "nsclc:egfr",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "EGFR 19del / L858R 局部晚期或转移性 NSCLC，初治",
+  "n": 582,
+  "status": "ongoing",
+  "arm_rx": "rx_osi_dato",
+  "ctrl_rx": "rx_osimertinib",
+  "cells": {},
+  "region": "global",
+  "expect": ">2027",
+  "expect_note": "阿斯利康 2026 年业绩附表：Data anticipated >2027",
+  "sources": [
+   {
+    "url": "https://clinicaltrials.gov/study/NCT06350097"
+   },
+   {
+    "url": "https://www.astrazeneca.com/content/dam/az/PDF/2026/h1q2/H1-and-Q2-2026-results-clinical-trials-appendix.pdf"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
+ },
+ {
+  "id": "inspire",
+  "name": "INSPIRE",
+  "nct": "NCT04632758",
+  "drug": "a_qilu_66e5fe47",
+  "comparator": "克唑替尼",
+  "dis": "nsclc",
+  "sub": "nsclc:alk",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "ALK 阳性局部晚期或转移性 NSCLC，未用过 ALK 抑制剂（中国）",
+  "status": "positive",
+  "readout": "2023-09",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 27.7,
+    "control": 14.6,
+    "hr": 0.344,
+    "unit": "mo",
+    "note": "期中分析"
+   }
+  ],
+  "arm_rx": "rx_iruplinalkib",
+  "ctrl_rx": "rx_crizotinib",
+  "cells": {
+   "prior": [
+    "no"
+   ]
+  },
+  "region": "cn",
+  "sources": [
+   {
+    "url": "https://ascopost.com/issues/november-25-2023-supplement-iaslc-highlights/iruplinalkib-demonstrates-improved-efficacy-and-tolerance-vs-crizotinib-in-alk-inhibitor-naive-advanced-alk-positive-nsclc"
+   },
+   {
+    "url": "https://jnccn360.org/non-small-cell-lung-cancer/medical-literature/phase-iii-inspire-trial-iruplinalkib-vs-crizotinib-in-metastatic-alk-positive-nsclc/"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "是否允许既往化疗未核，暂只标“未用过”"
+ },
+ {
+  "id": "alkazar",
+  "name": "ALKAZAR",
+  "nct": "NCT06765109",
+  "drug": "a_gsk_nvl_655",
+  "comparator": "阿来替尼",
+  "dis": "nsclc",
+  "sub": "nsclc:alk",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "ALK 阳性局部晚期或转移性 NSCLC，未经系统治疗",
+  "n": 450,
+  "status": "ongoing",
+  "arm_rx": "rx_neladalkib",
+  "ctrl_rx": "rx_alectinib",
+  "cells": {
+   "prior": [
+    "no"
+   ]
+  },
+  "region": "global",
+  "expect": "2029-12",
+  "expect_note": "ClinicalTrials.gov 预计主要完成日期 2029-12",
+  "sources": [
+   {
+    "url": "https://clinicaltrials.gov/study/NCT06765109"
+   },
+   {
+    "url": "https://www.pharmacytimes.com/view/nuvalent-initiates-phase-3-alkazar-trial-of-neladalkib-in-nsclc"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30"
  }
 ]
