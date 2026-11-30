@@ -374,6 +374,39 @@ class Build(unittest.TestCase):
             data = json.loads(art[s:art.index('</script>', s)].replace('<\\/', '</'))
             self.assertEqual(len(data['r']), len(DB(root).recs['drug']))
 
+    def test_clinical_page(self):
+        """临床对比页：离线、在线两个版本都生成；页面之间互相链接；对照组文字能对上已有药物。"""
+        with Copy() as root:
+            out = os.path.join(root, 'dist')
+            with contextlib.redirect_stdout(io.StringIO()):
+                BD.build(DB(root), out_dir=out)
+            off = open(os.path.join(out, 'clinical.html'), encoding='utf-8').read()
+            art = open(os.path.join(out, 'clinical_artifact.html'), encoding='utf-8').read()
+            self.assertTrue(off.startswith('<!doctype html>'))
+            self.assertIn('<title>临床结果对比</title>', art)
+            tag = '<script id="CLN" type="application/json">'
+            data = json.loads(art[art.index(tag) + len(tag):art.index('</script>', art.index(tag))].replace('<\\/', '</'))
+            self.assertEqual(data['pages'], {'pyramid': 'index.html', 'clinical': 'clinical.html', 'sandbox': True})
+            self.assertTrue(art.startswith('<!doctype html>'))
+            self.assertEqual(len(data['trials']), len(DB(root).recs['trial']))
+            for t in data['trials']:
+                self.assertTrue(set([t['drug']] + t['cq']) <= set(data['drugs']), t['id'])
+            pyr = open(os.path.join(out, 'disease_pyramid.html'), encoding='utf-8').read()
+            self.assertIn('"pages":{"pyramid":"disease_pyramid.html","clinical":"clinical.html"}', pyr)
+            # 页面代码里不写具体内容（AGENTS.md 硬规则 4）
+            js = open(os.path.join(ROOT, 'web', 'clinical', 'app.js'), encoding='utf-8').read()
+            for r in DB(root).recs['drug'][:200]:
+                if r.get('name') and len(r['name']) >= 3:
+                    self.assertNotIn(r['name'], js)
+
+    def test_comparator_matching(self):
+        db = DB(ROOT)
+        find = BD._comparator_drugs(db)
+        some = next(r for r in db.recs['drug'] if r.get('name') and len(r['name']) >= 3 and r.get('en') and len(r['en']) >= 6 and '_' not in r['id'])
+        self.assertEqual(find('安慰剂 + ' + some['name'] + '单药'), [some['id']])
+        self.assertEqual(find(some['en'].upper()), [some['id']])
+        self.assertEqual(find('安慰剂'), [])
+
     def test_docs_cover_all_rules(self):
         with Copy() as root:
             paths = docsgen.write_all(DB(root))

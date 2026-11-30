@@ -23,7 +23,7 @@ python3 pyr.py release --target artifact --note "补了 12 个药物的适应证
 | 目标 | 产物 | 用在哪里 | 拦下的条件 |
 |---|---|---|---|
 | `local` | `dist/disease_pyramid.html`（离线，three.js 内置，约 2 MB） | 自己看、发给别人双击打开 | 有 error |
-| `artifact` | `dist/disease_pyramid_artifact.html`（three.js 走 CDN，约 1.5 MB） | 发布为在线页面 | error；欠账变多；新增实体不达新标准；下游 id 丢失；未确认的删除；超过 15 MB |
+| `artifact` | `dist/disease_pyramid_artifact.html` → 发布名 `index.html`；`dist/clinical_artifact.html` → 发布名 `clinical.html`（three.js 走 CDN，约 2.0 + 0.25 MB） | 两个文件一起发布到同一个在线链接 | error；欠账变多；新增实体不达新标准；下游 id 丢失；未确认的删除；超过 15 MB |
 | `v7-feed` | `dist/pharma_feed.json`（原 `window.PHARMA` 的形状 + 别名表 + 版本号） | 药城统一空间 v7 的技术层与药物页 | 同上（只查 v7 用到的 id）；新节点没有 `pillar` |
 | `v5-embed` | `dist/disease_pyramid.html` | 替换空间盒子 v5 里内嵌的旧金字塔 | 同 artifact（只查 v5 用到的 id） |
 

@@ -817,9 +817,11 @@ function groupEps(grp) {
   const c = {}; (TGRP[grp] || []).forEach(n => TRL[n].eps.forEach(e => { if (e.hr == null && e.arm == null) return; const k = epKey(e.name); c[k] = c[k] || { name: e.name, n: 0, pri: 0 }; c[k].n++; if (e.primary) c[k].pri++; }));
   return Object.values(c).sort((a, b) => b.pri - a.pri || b.n - a.n);
 }
+const CLIN = (PYR.pages || {}).clinical || '';
+const clinHref = (g, ep) => (CLIN ? `${CLIN}#g=${encodeURIComponent(g + '|' + epKey(ep))}` : '');
 function compareBlock(grps, focus, title) {
   const html = grps.map(g => { const eps = groupEps(g); if (!eps.length) return ''; const nT = (TGRP[g] || []).filter(n => TRL[n].eps.length).length;
-    return `<details class="cmp"${focus && (TGRP[g] || []).some(n => focus(TRL[n], n)) ? ' open' : ''}><summary><b>${esc(grpName(g))}</b><small>${nT} 项有结果 · ${(TGRP[g] || []).length} 项试验</small></summary>${eps.map(e => `<div class="cmp-ep"><em>${esc(e.name)}</em>${compareRows(g, e.name, focus)}</div>`).join('')}</details>`; }).join('');
+    return `<details class="cmp"${focus && (TGRP[g] || []).some(n => focus(TRL[n], n)) ? ' open' : ''}><summary><b>${esc(grpName(g))}</b><small>${nT} 项有结果 · ${(TGRP[g] || []).length} 项试验</small></summary>${eps.map(e => `<div class="cmp-ep"><em>${esc(e.name)}</em>${clinHref(g, e.name) ? `<a class="cl-link" href="${esc(clinHref(g, e.name))}">在临床对比页打开 ↗</a>` : ''}${compareRows(g, e.name, focus)}</div>`).join('')}</details>`; }).join('');
   return html ? sec(title || '同类比较', html + '<p class="note">同类 = 同一疾病、分型、治疗线、同一终点。金色是当前对象的试验。不同试验的人群、对照与分析时间不同，数值只能并排看，不能直接排名。</p>') : '';
 }
 function trialsPane(ns, focus, opt = {}) {
@@ -1043,6 +1045,7 @@ function updateObstacles() {
 /* ---------- 启动 ---------- */
 function boot() {
   if (PYR.home) { const h = $('#homeLink'); if (h) { h.href = PYR.home; h.hidden = false; } }
+  if (CLIN) { const c = $('#clinLink'); if (c) { c.href = CLIN; c.hidden = false; } }
   $('#hud-stat').textContent = `${D.length + X.length} 种疾病 · ${TG.length} 个靶点 · ${DR.length} 个药物 · ${CO.filter(o => o.dr.length).length} 家公司 · ${ND.length} 个技术与证据节点`;
   renderRail(); renderLegend(); bindSearch(); bindUI();
   const ok = initGL({ onHover, onClick, onResize: () => requestAnimationFrame(updateObstacles) });

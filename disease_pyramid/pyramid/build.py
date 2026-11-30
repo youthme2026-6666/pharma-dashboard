@@ -42,6 +42,75 @@ def payload(db, res, issues, extra=None):
         E=E, parked=res['parked'], health=health(issues), al=db.aliases.get('ids', {}), **(extra or {}))
 
 
+# ---------------------------------------------------------------- 临床结果对比页（clinical.html）
+CL_TITLE = '临床结果对比'
+
+
+def _comparator_drugs(db):
+    """对照组文字里提到的已有药物（中文名、英文名或 id），用来画“上一项试验的试验药成了下一项的对照”。"""
+    needles = []
+    for r in db.recs['drug']:
+        for nm in (r.get('name'), r.get('en'), r['id']):
+            nm = (nm or '').strip()
+            if not nm:
+                continue
+            cjk = any('\u4e00' <= ch <= '\u9fff' for ch in nm)
+            if (cjk and len(nm) >= 3) or (not cjk and len(nm) >= 6 and '_' not in nm):
+                needles.append((nm.lower(), r['id']))
+    needles.sort(key=lambda x: -len(x[0]))
+
+    def find(text):
+        t, hit = (text or '').lower(), []
+        for nm, i in needles:
+            k = t.find(nm)
+            if k >= 0:
+                hit.append(i)
+                t = t[:k] + ' ' * len(nm) + t[k + len(nm):]
+        return sorted(set(hit))
+    return find
+
+
+def clinical_payload(db, pages):
+    """临床页用的精简数据：试验（含终点）、涉及的药物 / 公司 / 疾病 / 分型、词表。"""
+    find = _comparator_drugs(db)
+    studies = {s['id']: s for s in db.recs['study']}
+    trials, dr_ids = [], set()
+    for t in db.recs['trial']:
+        o = {k: t.get(k) for k in ('id', 'name', 'nct', 'drug', 'partners', 'comparator', 'dis', 'sub', 'setting', 'population', 'phase', 'design', 'n',
+                                   'status', 'readout', 'endpoints', 'sources', 'conf', 'by', 'note') if t.get(k) not in (None, '', [])}
+        o['cq'] = find(t.get('comparator'))
+        if not t.get('readout') and studies.get(t.get('study'), {}).get('date'):
+            o['approx'] = studies[t['study']]['date']        # 没有公布日期：用研究记录的日期，页面上标“约”
+        trials.append(o)
+        dr_ids |= {t['drug'], *(t.get('partners') or []), *o['cq']}
+    drugs, co_ids = {}, set()
+    for r in db.recs['drug']:
+        if r['id'] in dr_ids:
+            drugs[r['id']] = {'name': r.get('name'), 'en': r.get('en'), 'phase': r.get('phase'), 'cos': r.get('cos') or []}
+            co_ids |= {x.get('c') for x in r.get('cos') or []}
+    cos = {c['id']: {'name': c.get('name'), 'en': c.get('en'), 'region': c.get('region')} for c in db.recs['company'] if c['id'] in co_ids}
+    dis = {r['id']: {'name': r.get('name'), 'en': r.get('en'), 'area': r.get('area'), 'deep': kind == 'disease'}
+           for kind in ('disease', 'catalog') for r in db.recs[kind]}
+    subs = {s['key']: {'name': s.get('name'), 'dis': s.get('dis')} for s in db.recs['subtype']}
+    t = db.taxonomy
+    return dict(meta=db.meta, built=datetime.date.today().isoformat(), pages=pages,
+                tax=dict(settings=t['settings'], endpoints=t['endpoints'], trialstatus=t['trialstatus'], trialphase=t['trialphase'], areas=t['areas'], conf=t['conf']),
+                trials=trials, drugs=drugs, cos=cos, dis=dis, subs=subs)
+
+
+def clinical_page(db, data_json, libs, skeleton):
+    web = os.path.join(db.root, 'web', 'clinical')
+    rd = lambda f: open(os.path.join(web, f), encoding='utf-8').read()
+    css, body, js = rd('style.css'), rd('body.html'), rd('app.js')
+    data_json = data_json.replace('</', '<\\/')
+    tail = f'<script id="CLN" type="application/json">{data_json}</script>\n{libs}\n<script>\n{js}\n</script>\n'
+    if not skeleton:
+        return f'<title>{CL_TITLE}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n<style>\n{css}\n</style>\n{body}\n' + tail
+    return ('<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            f'<title>{CL_TITLE}</title>\n<meta name="description" content="{CL_TITLE}：按疾病、分型、治疗线、终点并排比较关键试验">\n{FONTS}\n'
+            f'<style>[hidden]{{display:none!important}}\n{css}\n</style>\n</head>\n<body>\n{body}\n{tail}</body>\n</html>\n')
+
+
 def page(db, data_json, libs, skeleton):
     """skeleton=False：在线页面（由托管方补外壳）；skeleton=True：完整 HTML（离线文件、看板网站）。"""
     web = os.path.join(db.root, 'web')
@@ -75,21 +144,33 @@ def build(db, force=False, out_dir=None, quiet=False, variant='all', home=None, 
         extra['home'] = home
     if links:
         extra['links'] = {'c': links}
-    data = json.dumps(payload(db, res, issues, extra), ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps(payload(db, res, issues, dict(extra, pages={'pyramid': 'index.html', 'clinical': 'clinical.html'})), ensure_ascii=False, separators=(',', ':'))
     out_dir = out_dir or os.path.join(db.root, 'dist')
     os.makedirs(out_dir, exist_ok=True)
+    def cl(pages):
+        return json.dumps(clinical_payload(db, pages), ensure_ascii=False, separators=(',', ':'))
     if variant == 'site':
         html = page(db, data, CDN, skeleton=True)
-        with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(html)
+        chtml = clinical_page(db, cl({'pyramid': 'index.html', 'clinical': 'clinical.html', 'home': home}), CDN, skeleton=True)
+        for name, h in (('index.html', html), ('clinical.html', chtml)):
+            with open(os.path.join(out_dir, name), 'w', encoding='utf-8') as f:
+                f.write(h)
         if not quiet:
-            print(f'构建完成 → {out_dir}/index.html  {len(html.encode()) / 1e6:.2f} MB')
+            print(f'构建完成 → {out_dir}/index.html  {len(html.encode()) / 1e6:.2f} MB · clinical.html {len(chtml.encode()) / 1e6:.2f} MB')
         return res, issues
     vend = os.path.join(db.root, 'vendor')
     local = ''.join(f'<script>\n{open(os.path.join(vend, f), encoding="utf-8").read()}\n</script>' for f in ('three.r128.min.js', 'OrbitControls.r128.js'))
+    # 页面之间的链接：离线文件互相指向文件名；在线页面发布时 index.html + clinical.html 两个文件
+    off = {'pyramid': 'disease_pyramid.html', 'clinical': 'clinical.html'}
+    onl = {'pyramid': 'index.html', 'clinical': 'clinical.html'}
+    onl_cl = dict(onl, sandbox=True)      # 在线页面在沙盒框里：不能打印，页面会收起“打印”按钮
+    data_off = json.dumps(payload(db, res, issues, dict(extra, pages=off)), ensure_ascii=False, separators=(',', ':'))
+    data_onl = json.dumps(payload(db, res, issues, dict(extra, pages=onl)), ensure_ascii=False, separators=(',', ':'))
     files = {
-        'disease_pyramid.html': page(db, data, local, skeleton=True),          # 离线可用：双击打开
-        'disease_pyramid_artifact.html': page(db, data, CDN, skeleton=False),  # 发布为在线页面用（三维库走 CDN）
+        'disease_pyramid.html': page(db, data_off, local, skeleton=True),          # 离线可用：双击打开
+        'clinical.html': clinical_page(db, cl(off), local, skeleton=True),          # 离线临床对比页（和上面放在同一个文件夹）
+        'disease_pyramid_artifact.html': page(db, data_onl, CDN, skeleton=False),  # 发布为在线页面用（三维库走 CDN），发布名 index.html
+        'clinical_artifact.html': clinical_page(db, cl(onl_cl), CDN, skeleton=True),  # 发布名 clinical.html（完整 HTML 文档）
     }
     for name, html in files.items():
         with open(os.path.join(out_dir, name), 'w', encoding='utf-8') as f:

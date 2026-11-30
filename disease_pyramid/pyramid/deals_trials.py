@@ -14,7 +14,7 @@ from .indications import Resolver, SET_MAP, fuzzy, low, norm, parse_date, slug, 
 
 DEAL_COLS = ['drug', 'drug_name', 'licensor', 'licensee', 'type', 'territory', 'rights', 'date', 'status', 'upfront', 'milestones', 'currency',
              'royalty', 'equity', 'disease', 'sources', 'conf', 'note']
-TRIAL_COLS = ['name', 'nct', 'drug', 'drug_name', 'partners', 'comparator', 'disease', 'subtype', 'setting', 'phase', 'design', 'n', 'status',
+TRIAL_COLS = ['name', 'nct', 'drug', 'drug_name', 'partners', 'comparator', 'disease', 'subtype', 'setting', 'population', 'phase', 'design', 'n', 'status',
               'readout', 'endpoint', 'primary', 'arm', 'control', 'unit', 'hr', 'ci_lo', 'ci_hi', 'p', 'ep_note', 'sources', 'conf', 'note']
 TYPE_SYN = {'license': ['license', 'licensing', 'in-license', 'out-license', '授权', '许可', '授权许可', '对外授权', '引进'], 'codev': ['co-development', 'codev', '共同开发', '合作开发'],
             'cocomm': ['co-commercialization', 'cocomm', '共同商业化', '联合推广'], 'acquire': ['acquisition', 'acquire', 'merger', '收购', '并购'],
@@ -219,6 +219,9 @@ def import_trials(db, rows, by='', force=False):
             if not row.get('endpoint'):
                 continue
             ep = {'name': row['endpoint'], 'primary': low(row.get('primary')) in ('yes', 'y', 'true', '1', '是', '主要')}
+            if low(row.get('arm')) in ('nr', 'not reached', '未达到', 'ne'):
+                ep['arm_nr'] = True          # 试验组中位未达到：不填数值，页面画成越过刻度的箭头
+                row = dict(row, arm='')
             for k in ('arm', 'control', 'hr', 'ci_lo', 'ci_hi'):
                 v, e = num(row.get(k))
                 if e:
@@ -241,6 +244,7 @@ def import_trials(db, rows, by='', force=False):
         srcs = sorted({u for _, row in items for u in sources_of(row)})
         rec = {'name': head['name'], 'drug': drug, 'dis': dis, 'setting': st, 'phase': ph, 'status': ts}
         for k, v in (('nct', head.get('nct')), ('partners', sorted(set(partners)) or None), ('comparator', head.get('comparator')), ('sub', sub),
+                     ('population', head.get('population')),
                      ('design', head.get('design')), ('readout', rd), ('note', head.get('note'))):
             if v not in (None, ''):
                 rec[k] = v
@@ -424,13 +428,14 @@ TRIAL_BRIEF = """# 调研任务书：{title} · 关键临床结果
 | partners | 联合用药，分号隔开 |
 | comparator | 对照组原文，如“吉非替尼或厄洛替尼” |
 | disease / subtype / setting | 疾病 id / 分型 key / 治疗线（{settings}） |
+| population | 人群，如“非鳞 NSCLC，PD-L1 不限”“PD-L1 TPS ≥1%” |
 | phase | p3 / p2 / p2p3 |
 | design / n | 设计、入组人数 |
 | status | positive（达到主要终点）/ mixed / negative / ongoing / terminated |
 | readout | 主要结果公布日期 |
 | endpoint | PFS / OS / ORR / pCR / EFS / DFS / DoR / HbA1c / 体重 …（统一用这些写法） |
 | primary | 是否主要终点：yes / no |
-| arm / control / unit | 试验组、对照组数值和单位（mo 月、% 百分比、kg、pp 百分点） |
+| arm / control / unit | 试验组、对照组数值和单位（mo 月、% 百分比、kg、pp 百分点）；中位未达到写 NR |
 | hr / ci_lo / ci_hi / p | 风险比与 95% 置信区间、p 值 |
 | ep_note | 这个终点的说明（剂量组、第几周、哪次分析） |
 | note | 整个试验的说明 |

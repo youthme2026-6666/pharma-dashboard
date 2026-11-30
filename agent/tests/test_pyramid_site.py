@@ -45,6 +45,7 @@ class PyramidSite(unittest.TestCase):
             info = SITE.build(ROOT, out, self.reg, "2026-11-30")
             self.assertEqual([x for x in info["problems"] if "金字塔" in x], [], info["problems"])
             self.assertIn("pyramid/index.html", info["pages"])
+            self.assertIn("pyramid/clinical.html", info["pages"])
             with open(os.path.join(out, "pyramid", "index.html"), encoding="utf-8") as f:
                 page = f.read()
             self.assertTrue(page.startswith("<!doctype html>"))

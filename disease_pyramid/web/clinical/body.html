@@ -1,0 +1,54 @@
+<div id="cl" class="cl">
+  <header class="cl-top">
+    <div class="brand">
+      <a class="back" id="toPyr" href="#">← 疾病金字塔</a>
+      <div class="ttl"><b>临床结果对比</b><span>Clinical readouts</span></div>
+    </div>
+    <nav class="modes" role="tablist">
+      <button data-mode="deck" class="on" role="tab">幻灯片</button>
+      <button data-mode="world" role="tab">三维世界</button>
+      <button data-mode="table" role="tab">总表</button>
+    </nav>
+    <div class="tools">
+      <label class="sel"><span>疾病</span><select id="disSel"></select></label>
+      <button id="btnPrint" class="ghost" title="每页一张幻灯片，可在打印对话框里存为 PDF">打印 / 存 PDF</button>
+      <button id="btnFull" class="ghost" title="全屏放映（F）">放映</button>
+    </div>
+  </header>
+
+  <main class="cl-main">
+    <section id="deck" class="mode on" aria-label="幻灯片">
+      <aside id="thumbs" class="thumbs" aria-label="幻灯片目录"></aside>
+      <div class="stage-col">
+        <div id="stageWrap" class="stage-wrap"><div id="stage" class="slide-host"></div></div>
+        <div class="deck-nav">
+          <button id="prev" title="上一页（←）">←</button>
+          <span id="pg" class="num"></span>
+          <button id="next" title="下一页（→）">→</button>
+          <span class="sp"></span>
+          <button id="toWorld" class="ghost" hidden>在三维世界里看这一组 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="world" class="mode" aria-label="三维世界">
+      <div id="wcanvas" class="wcanvas"></div>
+      <div class="wside">
+        <div class="wtitle"><b>三维临床世界</b><span>每一条跑道 = 一组可比试验（同一疾病 · 分型 · 治疗线 · 终点）；从左到右是公布时间</span></div>
+        <div id="wlegend" class="wlegend"></div>
+        <div id="wlanes" class="wlanes"></div>
+      </div>
+      <div id="wcard" class="wcard" hidden></div>
+      <div class="whint">拖动旋转 · 滚轮缩放 · 右键平移 · 点柱子看试验</div>
+      <div id="wfallback" class="wfallback" hidden>三维库没有加载（可能是网络拦截了 CDN）。幻灯片和总表不受影响。</div>
+    </section>
+
+    <section id="table" class="mode" aria-label="总表">
+      <div class="tbl-head"><b>全部有结构化结果的终点</b><span id="tblNote"></span></div>
+      <div class="tbl-scroll"><table id="tbl" class="rt"></table></div>
+    </section>
+  </main>
+
+  <div id="tip" class="tip" hidden></div>
+  <div id="printDeck" class="print-deck" aria-hidden="true"></div>
+</div>

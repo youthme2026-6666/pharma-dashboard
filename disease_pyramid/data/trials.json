@@ -26,13 +26,18 @@
  {
   "id": "keynote_189",
   "name": "KEYNOTE-189",
+  "nct": "NCT02578680",
   "drug": "pembrolizumab",
-  "comparator": "PBO＋相同化疗 (n=206)；4 周期含铂后 pemetrexed 维持，pembrolizumab/PBO 最多 35 周期",
+  "comparator": "安慰剂 + 培美曲塞 + 铂类",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 不限",
+  "design": "随机双盲",
+  "n": 616,
   "status": "positive",
+  "readout": "2018-04-16",
   "endpoints": [
    {
     "name": "OS",
@@ -40,6 +45,16 @@
     "hr": 0.6,
     "ci_lo": 0.5,
     "ci_hi": 0.72
+   },
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 8.8,
+    "control": 4.9,
+    "hr": 0.52,
+    "ci_lo": 0.43,
+    "ci_hi": 0.64,
+    "unit": "mo"
    }
   ],
   "study": "keynote189",
@@ -49,10 +64,14 @@
    },
    {
     "url": "https://clinicaltrials.gov/study/NCT02578680"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29658856/"
    }
   ],
   "conf": "B",
-  "by": "seed",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果取自研究记录"
  },
  {
@@ -66,6 +85,7 @@
   "setting": "l1",
   "phase": "p3",
   "status": "positive",
+  "readout": "2018-09",
   "endpoints": [
    {
     "name": "OS",
@@ -1133,6 +1153,7 @@
   "dis": "obesity",
   "setting": "tx",
   "phase": "p3",
+  "population": "肥胖或超重伴合并症，无糖尿病",
   "design": "随机双盲",
   "n": 1961,
   "status": "positive",
@@ -1163,7 +1184,7 @@
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -1288,6 +1309,7 @@
   "dis": "obesity",
   "setting": "tx",
   "phase": "p3",
+  "population": "肥胖或超重伴合并症，无糖尿病",
   "design": "随机双盲",
   "n": 2539,
   "status": "positive",
@@ -1321,7 +1343,7 @@
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -1356,6 +1378,7 @@
   "dis": "obesity",
   "setting": "tx",
   "phase": "p3",
+  "population": "肥胖或超重伴合并症，无糖尿病",
   "design": "随机双盲",
   "n": 3127,
   "status": "positive",
@@ -1389,7 +1412,7 @@
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -1401,6 +1424,7 @@
   "dis": "obesity",
   "setting": "tx",
   "phase": "p3",
+  "population": "肥胖或超重伴合并症，无糖尿病",
   "design": "随机双盲",
   "n": 3417,
   "status": "positive",
@@ -1434,7 +1458,7 @@
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -1530,6 +1554,7 @@
   "dis": "obesity",
   "setting": "tx",
   "phase": "p3",
+  "population": "中国肥胖或超重成人",
   "design": "随机双盲",
   "n": 610,
   "status": "positive",
@@ -1563,7 +1588,7 @@
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -1913,7 +1938,9 @@
   "sub": "nsclc:egfr",
   "setting": "l1",
   "phase": "p3",
+  "population": "EGFR 19del / L858R 晚期 NSCLC，未经治疗",
   "status": "positive",
+  "readout": "2017-11",
   "endpoints": [
    {
     "name": "PFS",
@@ -1944,8 +1971,9 @@
    }
   ],
   "conf": "B",
-  "by": "seed",
-  "note": "由适应证的关键试验名生成；结果取自研究记录"
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "PFS 主要结果 2017 年发表（NEJM）；OS 2020 年发表"
  },
  {
   "id": "aura_aura3",
@@ -2064,6 +2092,7 @@
   "sub": "nsclc:egfr",
   "setting": "l1",
   "phase": "p3",
+  "population": "EGFR 19del / L858R 晚期 NSCLC，未经治疗",
   "design": "随机对照",
   "n": 557,
   "status": "positive",
@@ -2112,7 +2141,7 @@
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "note": "奥希替尼联合含铂化疗"
  },
  {
@@ -2127,6 +2156,7 @@
   "sub": "nsclc:egfr",
   "setting": "l1",
   "phase": "p3",
+  "population": "EGFR 19del / L858R 晚期 NSCLC，未经治疗",
   "design": "随机对照",
   "n": 1074,
   "status": "positive",
@@ -2168,7 +2198,7 @@
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果取自研究记录"
  },
  {
@@ -2360,56 +2390,117 @@
  {
   "id": "alex",
   "name": "ALEX",
+  "nct": "NCT02075840",
   "drug": "alectinib",
+  "comparator": "克唑替尼",
   "dis": "nsclc",
   "sub": "nsclc:alk",
   "setting": "l1",
   "phase": "p3",
+  "population": "ALK 阳性晚期 NSCLC，未经治疗",
+  "design": "随机开放",
+  "n": 303,
   "status": "positive",
+  "readout": "2018-05-17",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 34.8,
+    "control": 10.9,
+    "hr": 0.43,
+    "ci_lo": 0.32,
+    "ci_hi": 0.58,
+    "unit": "mo",
+    "note": "研究者评估；成熟 PFS"
+   }
+  ],
   "sources": [
    {
     "url": "https://www.gene.com/media/press-releases/14689/2017-11-06/fda-approves-genentechs-alecensa-alectin"
+   },
+   {
+    "url": "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2019/Final-PFS-updated-OS-and-safety-data-from-the-randomised-phase-III-ALEX-study-of-alectinib-ALC-versus-crizotinib-CRZ-in-untreated-advanced-ALK-NSCLC?page=2"
+   },
+   {
+    "url": "https://www.roche.com/media/releases/med-cor-2018-05-17b"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
   "id": "alta_1l",
   "name": "ALTA-1L",
+  "nct": "NCT02737501",
   "drug": "brigatinib",
+  "comparator": "克唑替尼",
   "dis": "nsclc",
   "sub": "nsclc:alk",
   "setting": "l1",
   "phase": "p3",
+  "population": "ALK 阳性晚期 NSCLC，未用过 ALK 抑制剂",
+  "design": "随机开放",
+  "n": 275,
   "status": "positive",
+  "readout": "2021-09-16",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 24.0,
+    "control": 11.1,
+    "hr": 0.48,
+    "ci_lo": 0.35,
+    "ci_hi": 0.66,
+    "unit": "mo",
+    "note": "最终分析（独立评审）；研究者评估 30.8 vs 9.2 个月"
+   }
+  ],
   "sources": [
    {
     "url": "https://www.takeda.com/newsroom/newsreleases/2020/us-fda-approves-takedas-alunbrig-brigatinib-as-a-first-line-treatment-option-for-patients-diagnosed-with-rare-and-serious-form-of-lung-cancer/"
+   },
+   {
+    "url": "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2021/brigatinib-brg-vs-crizotinib-crz-in-alk-tki-naive-alk-nsclc-final-results-from-alta-1l"
+   },
+   {
+    "url": "https://www.cancernetwork.com/view/notable-pfs-benefit-significant-intracranial-response-observed-with-brigatinib-vs-crizotinib-in-alk-nsclc"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
   "id": "crown",
   "name": "CROWN",
+  "nct": "NCT03052608",
   "drug": "lorlatinib",
-  "comparator": "crizotinib 250 mg PO BID (n=147)",
+  "comparator": "克唑替尼",
   "dis": "nsclc",
   "sub": "nsclc:alk",
   "setting": "l1",
   "phase": "p3",
+  "population": "ALK 阳性晚期 NSCLC，未经治疗",
+  "design": "随机开放",
+  "n": 296,
   "status": "positive",
+  "readout": "2024-05-31",
   "endpoints": [
    {
     "name": "PFS",
     "primary": true,
     "hr": 0.19,
     "ci_lo": 0.13,
-    "ci_hi": 0.27
+    "ci_hi": 0.27,
+    "arm_nr": true,
+    "control": 9.1,
+    "unit": "mo",
+    "note": "5 年随访：中位未达到；5 年 PFS 60% vs 8%（7 年随访 HR 0.19，55% vs 3%）"
    }
   ],
   "study": "crown",
@@ -2422,10 +2513,14 @@
    },
    {
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/210868Orig1s006lbl.pdf"
+   },
+   {
+    "url": "https://ascopost.com/news/june-2024/lorlatinib-vs-crizotinib-in-previously-untreated-advanced-alk-positive-nsclc/"
    }
   ],
   "conf": "B",
-  "by": "seed",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果取自研究记录"
  },
  {
@@ -2433,21 +2528,46 @@
   "name": "eXALT3",
   "nct": "NCT02767804",
   "drug": "ensartinib",
+  "comparator": "克唑替尼",
   "dis": "nsclc",
   "sub": "nsclc:alk",
   "setting": "l1",
   "phase": "p3",
+  "population": "ALK 阳性晚期 NSCLC，未用过 ALK 抑制剂",
+  "design": "随机开放",
+  "n": 290,
   "status": "positive",
+  "readout": "2021-09-02",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 25.8,
+    "control": 12.7,
+    "hr": 0.51,
+    "ci_lo": 0.35,
+    "ci_hi": 0.72,
+    "unit": "mo",
+    "note": "ITT 人群（独立评审）"
+   }
+  ],
   "sources": [
    {
     "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-ensartinib-alk-positive-locally-advanced-or-metastatic-non-small-cell-lung-cancer"
    },
    {
     "url": "https://bettapharma.com/News/show/id/2492"
+   },
+   {
+    "url": "https://jamanetwork.com/journals/jamaoncology/fullarticle/2783490"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34473194/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -2516,6 +2636,7 @@
   "sub": "nsclc:egfr",
   "setting": "l1",
   "phase": "p3",
+  "population": "EGFR 19del / L858R 晚期 NSCLC（中国）",
   "design": "随机双盲",
   "n": 358,
   "status": "positive",
@@ -2546,7 +2667,7 @@
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -2559,6 +2680,7 @@
   "sub": "nsclc:egfr",
   "setting": "l1",
   "phase": "p3",
+  "population": "EGFR 19del / L858R 晚期 NSCLC（中国）",
   "design": "随机双盲",
   "n": 429,
   "status": "positive",
@@ -2599,7 +2721,7 @@
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -2627,18 +2749,43 @@
   "id": "gemstone_302",
   "name": "GEMSTONE-302",
   "drug": "sugemalimab",
+  "comparator": "安慰剂 + 含铂化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "IV 期鳞与非鳞 NSCLC，PD-L1 不限",
+  "design": "随机双盲",
+  "n": 479,
   "status": "positive",
+  "readout": "2022-01",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 9.0,
+    "control": 4.9,
+    "hr": 0.48,
+    "ci_lo": 0.39,
+    "ci_hi": 0.6,
+    "unit": "mo",
+    "note": "最终 PFS 分析（研究者评估）"
+   }
+  ],
   "sources": [
    {
     "url": "https://www.cstonepharma.com/uploads/2022/06/165451035576431.pdf"
+   },
+   {
+    "url": "https://cm.healio.com/news/hematology-oncology/20220124/sugemalimab-extends-os-in-stage-iv-nonsmall-cell-lung-cancer"
+   },
+   {
+    "url": "https://dx.doi.org/10.21037/cco-22-103"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -2665,19 +2812,45 @@
  {
   "id": "camel",
   "name": "CameL",
+  "nct": "NCT03134872",
   "drug": "camrelizumab",
+  "comparator": "卡铂 + 培美曲塞",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 不限",
+  "design": "随机开放",
+  "n": 419,
   "status": "positive",
+  "readout": "2021-03",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 11.3,
+    "control": 8.3,
+    "hr": 0.6,
+    "ci_lo": 0.45,
+    "ci_hi": 0.79,
+    "unit": "mo",
+    "note": "中期分析"
+   }
+  ],
   "sources": [
    {
     "url": "https://www.hengrui.com/media/detail-256.html"
+   },
+   {
+    "url": "https://www.medicinesresources.nhs.uk/camrelizumab-plus-carboplatin-and-pemetrexed-versus-chemotherapy-alone-in-chemotherapy-naive-patients-with-advanced-non-squamous-non-small-cell-lung-cancer-camel-a-randomised-open-label-multicentre-phase-3-trial.html"
+   },
+   {
+    "url": "https://www.targetedonc.com/view/first-line-camrelizumab-findings-reveal-robust-and-durable-responses-in-advanced-squamous-nsclc"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3062,21 +3235,45 @@
   "id": "orient_11",
   "name": "ORIENT-11",
   "drug": "sintilimab",
+  "comparator": "安慰剂 + 培美曲塞 + 铂类",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 不限",
+  "design": "随机双盲",
+  "n": 397,
   "status": "positive",
+  "readout": "2020-08",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 8.9,
+    "control": 5.0,
+    "hr": 0.48,
+    "ci_lo": 0.36,
+    "ci_hi": 0.64,
+    "unit": "mo"
+   }
+  ],
   "sources": [
    {
     "url": "https://www.prnasia.com/story/307686-1.shtml"
    },
    {
     "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-announces-complete-response-letter-sintilimab-combination"
+   },
+   {
+    "url": "https://ascopost.com/issues/september-10-2020/orient-11-trial-shows-sintilimab-plus-chemotherapy-improves-progression-free-survival-in-advanced-nsclc"
+   },
+   {
+    "url": "https://fda.gov/media/156089/download"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3139,22 +3336,48 @@
  {
   "id": "rationale_304",
   "name": "RATIONALE 304",
+  "nct": "NCT03663205",
   "drug": "tislelizumab",
+  "comparator": "铂类 + 培美曲塞",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "非鳞 NSCLC，PD-L1 不限",
+  "design": "随机开放",
+  "n": 334,
   "status": "positive",
+  "readout": "2020-09",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 9.7,
+    "control": 7.6,
+    "hr": 0.645,
+    "ci_lo": 0.462,
+    "ci_hi": 0.902,
+    "unit": "mo",
+    "note": "中期分析（独立评审）"
+   }
+  ],
   "sources": [
    {
     "url": "https://www.nhsa.gov.cn/attach/Ypsn/YPSN202200115-N2/YPSN202200115-N2.pdf"
    },
    {
     "url": "https://sseir.beonemedicines.com/news/zhongguoguojiayaopinjianduguanlijupizhunbaizean-yongyuzhiliaofeilinzhuangfeixiaoxibaofeiaihuanzheheganxibaoaihuanzhe/f248ad6f-c537-4425-9a89-fd1289c44369"
+   },
+   {
+    "url": "https://www.medicinesresources.nhs.uk/positive-phase-iii-data-for-tislelizumab-in-the-first-line-treatment-of-non-squamous-non-small-cell-lung-cancer-presented-at-conference.html"
+   },
+   {
+    "url": "https://www.physiciansweekly.com/?p=326106"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3197,19 +3420,45 @@
  {
   "id": "choice_01",
   "name": "CHOICE-01",
+  "nct": "NCT03856411",
   "drug": "toripalimab",
+  "comparator": "安慰剂 + 含铂双药化疗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "鳞与非鳞 NSCLC，PD-L1 不限",
+  "design": "随机双盲",
+  "n": 465,
   "status": "positive",
+  "readout": "2022-03",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 8.4,
+    "control": 5.6,
+    "hr": 0.49,
+    "ci_lo": 0.39,
+    "ci_hi": 0.61,
+    "unit": "mo",
+    "note": "最终 PFS 分析（研究者评估）"
+   }
+  ],
   "sources": [
    {
     "url": "https://www.junshipharma.com/pipeline/"
+   },
+   {
+    "url": "https://ascopost.com/news/october-2022/first-line-toripalimab-plus-chemotherapy-in-advanced-nsclc-choice-01/"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870236"
    }
   ],
-  "conf": "C",
-  "by": "seed",
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
   "note": "由适应证的关键试验名生成；结果待补"
  },
  {
@@ -3279,23 +3528,49 @@
  {
   "id": "harmoni_2",
   "name": "HARMONi-2",
+  "nct": "NCT05499390",
   "drug": "ivonescimab",
+  "comparator": "帕博利珠单抗",
   "dis": "nsclc",
   "sub": "nsclc:io",
   "setting": "l1",
   "phase": "p3",
+  "population": "PD-L1 TPS ≥1%，鳞与非鳞（中国）",
+  "design": "随机双盲，头对头",
+  "n": 398,
   "status": "positive",
+  "readout": "2024-09-08",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 11.14,
+    "control": 5.82,
+    "hr": 0.51,
+    "ci_lo": 0.38,
+    "ci_hi": 0.69,
+    "unit": "mo",
+    "note": "期中分析（独立评审）"
+   }
+  ],
   "sources": [
    {
     "url": "https://akesobio.com/media/2634/%E4%BE%9D%E6%B2%83%E8%A5%BF%E5%8D%95%E6%8A%97%E6%B3%A8%E5%B0%84%E6%B6%B2%E8%AF%B4%E6%98%8E%E4%B9%A6-2504%E7%89%88.pdf"
    },
    {
     "url": "https://www.akesobio.com/cn/rd-and-science/products-center/"
+   },
+   {
+    "url": "https://onclive.com/view/ivonescimab-outperforms-pembrolizumab-as-frontline-therapy-in-pd-l1-advanced-nsclc"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40057343/"
    }
   ],
-  "conf": "C",
-  "by": "seed",
-  "note": "由适应证的关键试验名生成；结果待补"
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-11-30",
+  "note": "两组均为单药免疫治疗；2026 WCLC 期中 OS 分析也达到终点"
  },
  {
   "id": "harmoni_6",

@@ -172,11 +172,12 @@
 | `sub` | ref:subtype |  | 分型 |
 | `setting` | enum:settings | ✓ | 治疗线 |
 | `phase` | enum:trialphase | ✓ | III 期 / II 期 … |
+| `population` | str |  | 人群，如“非鳞 NSCLC，PD-L1 不限” |
 | `design` | str |  | 设计，如“随机双盲” |
 | `n` | int |  | 入组人数 |
 | `status` | enum:trialstatus | ✓ | 达到 / 部分达到 / 未达到主要终点 / 进行中 / 提前终止 |
 | `readout` | str |  | 主要结果公布日期 |
-| `endpoints` | list |  | [{name, primary, arm, control, unit, hr, ci_lo, ci_hi, p, note}]；name 用 PFS / OS / ORR / pCR / EFS / DFS / DoR / HbA1c / 体重 … |
+| `endpoints` | list |  | [{name, primary, arm, arm_nr, control, unit, hr, ci_lo, ci_hi, p, note}]（arm_nr = 试验组中位未达到）；name 用 PFS / OS / ORR / pCR / EFS / DFS / DoR / HbA1c / 体重 … |
 | `study` | ref:study |  | 对应的研究记录（有详细文字时） |
 | `sources` | list |  |  |
 | `conf` | enum:conf | ✓ | A / B / C |

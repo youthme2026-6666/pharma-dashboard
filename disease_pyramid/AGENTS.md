@@ -9,7 +9,7 @@
    `add --file`，或循环调用 `set / link`；改完必须 `python3 pyr.py check` 为 0 error。
 2. **连线就是字段。** 加线用 `link`，断线用 `unlink`。不要在 `web/` 里画线、不要在 `pyramid/edges.py` 里为某个具体实体加特例。
 3. **不要手放坐标。** 数据里没有坐标字段，也不要加。位置不对，按 `docs/MAINTENANCE.md` 第 7 节改它的数据。
-4. **不要把内容写进代码。** `web/app.js`、`web/engine.js` 里不能出现具体疾病、药物、节点的名字、id 或专门逻辑；
+4. **不要把内容写进代码。** `web/app.js`、`web/engine.js`、`web/clinical/app.js` 里不能出现具体疾病、药物、节点、试验的名字、id 或专门逻辑；
    不要恢复 `patch_*.js` 这类运行时补丁。需要新信息 → 先在 `pyramid/schema.py` 加字段 → 面板里通用地显示。
 5. **不要改 `dist/`。** 它由 `build` / `release` 生成，下次构建会被覆盖。
 6. **改 id 用 `rename`，去重用 `merge`。** 不要“删掉再加一个新 id”——下游（统一空间 v7、空间盒子 v5）和旧链接依赖别名表。
