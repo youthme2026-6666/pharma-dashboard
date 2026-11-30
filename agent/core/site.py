@@ -1,4 +1,5 @@
-"""多公司网站：首页（按方向分组的公司）、每家公司的页面（/c/<id>/）、统一格式数据下载（/data/<id>/）。
+"""多公司网站：首页（按方向分组的公司）、每家公司的页面（/c/<id>/）、统一格式数据下载（/data/<id>/），
+以及疾病金字塔（/pyramid/，源在 disease_pyramid/，由它自己的工具 pyr.py 生成）。
 
 首页是静态生成的公司目录；横向比较表在第 2 阶段补上（见 agent/SPEC.md）。
 公司页面以礼来的页面为标准（agent/pipeline/site.py，page/ 下同一份页面、计算和绘图代码）：
@@ -9,6 +10,9 @@ import html
 import json
 import os
 import shutil
+import subprocess
+import sys
+import tempfile
 
 from ..pipeline.site import build_site as build_deep_page
 from . import registry as RG
@@ -73,12 +77,19 @@ def _card(co, info, linked=True):
             _pct(info["yoy"], True), _pct(info["gross_margin"]), _pct(info["op_margin"]))
     inner = head + badge + body
     if co["status"] == "active" and linked:
-        return '<a class="hm-card hm-live" href="c/%s/">%s</a>' % (e(co["id"]), inner)
-    return '<div class="hm-card">%s</div>' % inner
+        return '<a class="hm-card hm-live" id="co-%s" href="c/%s/">%s</a>' % (e(co["id"]), e(co["id"]), inner)
+    return '<div class="hm-card" id="co-%s">%s</div>' % (e(co["id"]), inner)
 
 
-def render_home(root, reg, updated, data_root=None, linked=None):
-    """linked：已生成页面的公司 id；不在其中的已上线公司卡片不加链接（页面生成失败时不会点出 404）。"""
+def feature_link(href, zh, en, desc_zh, desc_en):
+    e = html.escape
+    return ('<a class="hm-feature" href="%s"><b>%s <span class="hm-en">%s</span></b><span class="hm-desc">%s <span class="hm-en">%s</span></span>'
+            '<span class="hm-go">打开 <span class="hm-en">Open</span> →</span></a>') % (e(href), e(zh), e(en), e(desc_zh), e(desc_en))
+
+
+def render_home(root, reg, updated, data_root=None, linked=None, features=None):
+    """linked：已生成页面的公司 id；不在其中的已上线公司卡片不加链接（页面生成失败时不会点出 404）。
+    features：首页顶部的入口（疾病金字塔等），由 build() 按实际生成的页面给出。"""
     e = html.escape
     cos = [c for c in reg["companies"] if c.get("status") != "removed"]
     live = [c for c in cos if c["status"] == "active"]
@@ -94,7 +105,7 @@ def render_home(root, reg, updated, data_root=None, linked=None):
             e(cat["zh"]), e(cat["en"]), len(members), "".join(_card(c, infos.get(c["id"]), linked is None or c["id"] in linked) for c in members)))
     with open(os.path.join(root, "agent", "web", "theme.css"), encoding="utf-8") as f:
         css = f.read()
-    return HOME.replace("{{css}}", css + HOME_CSS).replace("{{sections}}", "\n".join(sections)).replace(
+    return HOME.replace("{{css}}", css + HOME_CSS).replace("{{sections}}", "\n".join(sections)).replace("{{features}}", "".join(features or [])).replace(
         "{{n}}", str(len(cos))).replace("{{live}}", str(len(live))).replace("{{updated}}", e(updated))
 
 
@@ -136,13 +147,81 @@ def build(root, out_dir, reg, updated, data_root=None):
         for fn in ("income.csv", "balance.csv", "cashflow.csv", "segments.csv", "events.json", "meta.json"):
             if os.path.exists(os.path.join(src, fn)):
                 shutil.copy(os.path.join(src, fn), os.path.join(dl, fn))
-    doc = render_home(root, reg, updated, data_root, linked=linked)
+    features = []
+    pyr = build_pyramid(root, out_dir, reg, linked)
+    if pyr.get("error"):
+        problems.append("疾病金字塔没有生成：%s" % pyr["error"])
+    else:
+        pages.append("pyramid/index.html")
+        total += pyr["bytes"]
+        if pyr.get("clinical"):
+            pages.append("pyramid/clinical.html")
+            total += pyr["clinical"]
+        features.append(PYRAMID_LINK)
+    doc = render_home(root, reg, updated, data_root, linked=linked, features=features)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(doc)
     pages.insert(0, "index.html")
     total += len(doc.encode("utf-8"))
     open(os.path.join(out_dir, ".nojekyll"), "w").close()
     return {"pages": pages, "bytes": total, "problems": problems}
+
+
+# ---------------- 疾病金字塔 ----------------
+PYRAMID_DIR = "disease_pyramid"
+
+
+def pyramid_links(root, reg, built):
+    """金字塔里的公司 → 看板网址：有公司页的指向公司页，其余指向首页上这家公司的卡片（#co-<id>）。
+    对照表在 disease_pyramid/config/dashboard_links.json，只登记确认是同一家公司的。"""
+    p = os.path.join(root, PYRAMID_DIR, "config", "dashboard_links.json")
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        table = json.load(f).get("companies", {})
+    live = {c["id"] for c in reg["companies"] if c.get("status") != "removed"}
+    return {pc: ("../c/%s/" % cid if cid in built else "../#co-%s" % cid) for pc, cid in sorted(table.items()) if cid in live}
+
+
+def pyramid_companies(root):
+    """看板公司 id → 金字塔里的公司 id（对照表反过来）。"""
+    p = os.path.join(root, PYRAMID_DIR, "config", "dashboard_links.json")
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        table = json.load(f).get("companies", {})
+    out = {}
+    for pc, cid in sorted(table.items()):
+        out.setdefault(cid, pc)
+    return out
+
+
+def build_pyramid(root, out_dir, reg, built):
+    """用金字塔自己的工具生成 _site/pyramid/index.html。它是独立的子项目（只用标准库），在子进程里运行，
+    出错只记提醒、不影响财务看板本身。返回 {bytes} 或 {error}。"""
+    d = os.path.join(root, PYRAMID_DIR)
+    if not os.path.exists(os.path.join(d, "pyr.py")):
+        return {"error": "仓库里没有 %s/" % PYRAMID_DIR}
+    out = os.path.join(out_dir, "pyramid")
+    with tempfile.TemporaryDirectory() as tmp:
+        lp = os.path.join(tmp, "links.json")
+        with open(lp, "w", encoding="utf-8") as f:
+            json.dump(pyramid_links(root, reg, built), f, ensure_ascii=False)
+        try:
+            r = subprocess.run([sys.executable, os.path.join(d, "pyr.py"), "build", "--variant", "site", "--out", out, "--home", "../",
+                                "--links", lp], cwd=d, capture_output=True, text=True, timeout=300)
+        except (OSError, subprocess.SubprocessError) as e:
+            return {"error": str(e)}
+    page = os.path.join(out, "index.html")
+    if r.returncode != 0 or not os.path.exists(page):
+        return {"error": (r.stderr or r.stdout or "").strip()[-400:] or "pyr.py 返回 %d" % r.returncode}
+    cl = os.path.join(out, "clinical.html")      # 临床结果对比页（同一次构建生成）
+    return {"bytes": os.path.getsize(page), "clinical": os.path.getsize(cl) if os.path.exists(cl) else 0}
+
+
+PYRAMID_LINK = feature_link("pyramid/", "疾病金字塔", "Disease Pyramid",
+                            "疾病在顶、技术在底的三维地图：一病多药（分型 × 治疗线）、一药多病（适应证扩张）、美国与中国的获批状态；临床竞争页看同一群病人里的试验",
+                            "Diseases, drugs, indications and technologies in one 3D view, with clinical competition by patient group")
 
 
 HOME_CSS = """
@@ -170,6 +249,13 @@ a.hm-card:hover { border-color: color-mix(in srgb, var(--color-fg) 35%, transpar
 .hm-kpis dd { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
 .hm-kpis small { font-size: var(--cds-font-size-caption); font-weight: 400; color: var(--color-fg-muted); }
 .hm-up { color: var(--color-ok); }
+.hm-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-lg); }
+.hm-feature { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cds-gap-sm) var(--cds-gap-md); padding: var(--cds-pad-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); color: inherit; text-decoration: none; min-width: 0; }
+.hm-feature:hover { border-color: color-mix(in srgb, var(--color-fg) 35%, transparent); }
+.hm-feature b { font-weight: var(--cds-font-weight-medium); }
+.hm-feature span.hm-desc { color: var(--cds-text-secondary); flex: 1 1 18rem; min-width: 0; }
+.hm-feature .hm-go { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.hm-card:target { outline: 2px solid var(--color-ok); outline-offset: 2px; }
 .hm-down { color: var(--color-bad); }
 """
 
@@ -191,6 +277,7 @@ HOME = """<!doctype html>
 <h1>医药行业财务看板 <span class="hm-en">Pharma Financial Dashboard</span></h1>
 <p>覆盖 {{n}} 家公司，已上线 {{live}} 家，其余按批次接入。数据来自各公司向 SEC、港交所、上交所/深交所提交的官方文件，每天自动检查更新。</p>
 <p>点击已上线的公司查看完整看板；指标均为最近一个报告期，“同比”与上年同期比较。</p>
+<div class="hm-features">{{features}}</div>
 </header>
 {{sections}}
 </div></main>

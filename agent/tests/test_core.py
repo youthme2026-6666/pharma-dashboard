@@ -163,7 +163,7 @@ class TestSite(unittest.TestCase):
             st.save()
             reg = RG.load(ROOT)
             info = build_site(ROOT, os.path.join(tmp, "_site"), reg, "2026-11-09", data_root=os.path.join(tmp, "data"))
-            self.assertEqual(info["pages"], ["index.html", "c/lly/index.html"])
+            self.assertEqual([p for p in info["pages"] if not p.startswith("pyramid/")], ["index.html", "c/lly/index.html"])
             home = read(tmp, "_site", "index.html")
             for cat in reg["categories"]:
                 self.assertIn(cat["en"].replace("&", "&amp;"), home)

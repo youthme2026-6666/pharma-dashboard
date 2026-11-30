@@ -1,0 +1,86 @@
+{
+ "_说明": "发布门槛。block = 出现这些级别的问题就拦下；ratchet = 与 config/baseline.json 比，历史欠账可以保留但不许变多；newStrict = 本次新增的实体必须达到的标准。",
+ "targets": {
+  "local": {
+   "title": "本地离线页面（dist/disease_pyramid.html，双击即开）",
+   "block": [
+    "error"
+   ],
+   "ratchet": false,
+   "newStrict": false,
+   "contracts": []
+  },
+  "artifact": {
+   "title": "发布为在线页面（dist/disease_pyramid_artifact.html）",
+   "block": [
+    "error"
+   ],
+   "ratchet": true,
+   "newStrict": true,
+   "contracts": [
+    "v5_space_box",
+    "v7_unified_space"
+   ],
+   "ackRemovals": true,
+   "sizeLimitMB": 15
+  },
+  "v7-feed": {
+   "title": "导出给药城统一空间（dist/pharma_feed.json）",
+   "block": [
+    "error"
+   ],
+   "ratchet": true,
+   "newStrict": true,
+   "contracts": [
+    "v7_unified_space"
+   ],
+   "ackRemovals": true,
+   "requirePillar": true
+  },
+  "v5-embed": {
+   "title": "嵌回药城·空间盒子 v5（替换内嵌金字塔）",
+   "block": [
+    "error"
+   ],
+   "ratchet": true,
+   "newStrict": true,
+   "contracts": [
+    "v5_space_box"
+   ],
+   "ackRemovals": true
+  }
+ },
+ "newStrict": {
+  "_说明": "新增实体的最低标准",
+  "diseaseMinChecks": 5,
+  "forbid": [
+   "C031",
+   "C033",
+   "C034",
+   "C036",
+   "C038",
+   "C035",
+   "C060",
+   "C063",
+   "C064",
+   "C065"
+  ]
+ },
+ "ratchetCodes": [
+  "C021",
+  "C022",
+  "C030",
+  "C031",
+  "C033",
+  "C034",
+  "C035",
+  "C036",
+  "C037",
+  "C038",
+  "C040",
+  "C060",
+  "C063",
+  "C064",
+  "C065"
+ ]
+}

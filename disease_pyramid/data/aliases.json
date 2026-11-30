@@ -1,0 +1,1584 @@
+{
+ "ids": {
+  "disease": {
+   "t2d_obesity": "t2d"
+  },
+  "subtype": {
+   "t2d_obesity:glp1r": "t2d:glp1r",
+   "t2d_obesity:dual": "t2d:dual",
+   "t2d_obesity:sglt2": "t2d:sglt2",
+   "t2d_obesity:dpp4": "t2d:dpp4",
+   "t2d_obesity:basic": "t2d:basic"
+  }
+ },
+ "nameHistory": [
+  {
+   "id": "dna_helix",
+   "old": "DNA 双螺旋",
+   "new": "DNA 双螺旋结构",
+   "dom": "science",
+   "sub": "found"
+  },
+  {
+   "id": "recomb_dna",
+   "old": "重组 DNA",
+   "new": "重组 DNA 技术",
+   "dom": "tech",
+   "sub": "tool"
+  },
+  {
+   "id": "pcr",
+   "old": "PCR",
+   "new": "PCR 扩增",
+   "dom": "tech",
+   "sub": "tool"
+  },
+  {
+   "id": "xray",
+   "old": "蛋白质 X 射线晶体学",
+   "new": "X 射线晶体学",
+   "dom": "tech",
+   "sub": "struct"
+  },
+  {
+   "id": "hgp",
+   "old": "人类基因组计划",
+   "new": "人类参考基因组",
+   "dom": "tech",
+   "sub": "data"
+  },
+  {
+   "id": "ngs",
+   "old": "二代测序",
+   "new": "二代测序（NGS）",
+   "dom": "tech",
+   "sub": "tool"
+  },
+  {
+   "id": "gwas",
+   "old": "全基因组关联研究",
+   "new": "全基因组关联分析（GWAS）",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "biobank",
+   "old": "UK Biobank",
+   "new": "人群队列与生物样本库",
+   "dom": "tech",
+   "sub": "data"
+  },
+  {
+   "id": "genetic_evidence",
+   "old": "人类遗传学证据",
+   "new": "遗传学靶点验证",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "crispr_screen",
+   "old": "CRISPR 功能筛选",
+   "new": "CRISPR 功能基因组筛选",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "ipsc",
+   "old": "诱导多能干细胞",
+   "new": "iPSC 诱导多能干细胞",
+   "dom": "tech",
+   "sub": "tool"
+  },
+  {
+   "id": "rnai",
+   "old": "RNA 干扰",
+   "new": "RNA 干扰现象",
+   "dom": "science",
+   "sub": "found"
+  },
+  {
+   "id": "crispr",
+   "old": "CRISPR-Cas9",
+   "new": "CRISPR-Cas9 基因编辑",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "hts",
+   "old": "高通量筛选",
+   "new": "高通量筛选（HTS）",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "fbdd",
+   "old": "片段药物发现",
+   "new": "片段药物发现（FBDD）",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "del",
+   "old": "DNA 编码化合物库",
+   "new": "DNA 编码化合物库（DEL）",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "protac",
+   "old": "PROTAC 降解剂",
+   "new": "PROTAC 靶向蛋白降解",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "glue",
+   "old": "分子胶",
+   "new": "分子胶降解剂",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "kras_covalent",
+   "old": "KRAS G12C 共价抑制",
+   "new": "共价抑制剂设计",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "pdb",
+   "old": "蛋白质数据库 PDB",
+   "new": "蛋白质结构数据库（PDB）",
+   "dom": "tech",
+   "sub": "data"
+  },
+  {
+   "id": "alphafold",
+   "old": "AlphaFold 2",
+   "new": "AI 蛋白结构预测",
+   "dom": "tech",
+   "sub": "struct"
+  },
+  {
+   "id": "prot_design",
+   "old": "生成式蛋白设计",
+   "new": "AI 蛋白从头设计",
+   "dom": "tech",
+   "sub": "struct"
+  },
+  {
+   "id": "car",
+   "old": "嵌合抗原受体",
+   "new": "CAR 嵌合抗原受体设计",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "aso",
+   "old": "反义寡核苷酸",
+   "new": "反义寡核苷酸（ASO）",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "sirna",
+   "old": "siRNA",
+   "new": "小干扰 RNA（siRNA）",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "ivt",
+   "old": "体外转录 mRNA",
+   "new": "mRNA 体外转录（IVT）",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "mod_nuc",
+   "old": "修饰核苷 mRNA",
+   "new": "核苷修饰 mRNA",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "spike",
+   "old": "刺突蛋白预融合稳定",
+   "new": "结构导向抗原设计",
+   "dom": "tech",
+   "sub": "struct"
+  },
+  {
+   "id": "aav",
+   "old": "AAV 载体",
+   "new": "AAV 病毒载体",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "dota",
+   "old": "DOTA 螯合剂",
+   "new": "放射性核素螯合化学",
+   "dom": "tech",
+   "sub": "chem"
+  },
+  {
+   "id": "sbdd",
+   "old": "基于结构的药物设计",
+   "new": "基于结构的药物设计（SBDD）",
+   "dom": "tech",
+   "sub": "struct"
+  },
+  {
+   "id": "qsar",
+   "old": "定量构效关系",
+   "new": "定量构效关系（QSAR）",
+   "dom": "tech",
+   "sub": "data"
+  },
+  {
+   "id": "ro5",
+   "old": "类药五规则",
+   "new": "类药性评估",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "admet",
+   "old": "体外 ADMET 早筛",
+   "new": "体外 ADMET 评价",
+   "dom": "tech",
+   "sub": "pre"
+  },
+  {
+   "id": "fep",
+   "old": "自由能微扰计算",
+   "new": "自由能微扰计算（FEP）",
+   "dom": "tech",
+   "sub": "struct"
+  },
+  {
+   "id": "kinase_inh",
+   "old": "ATP 竞争型激酶抑制剂",
+   "new": "激酶抑制剂设计",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "deuter",
+   "old": "氘代药物",
+   "new": "氘代修饰",
+   "dom": "tech",
+   "sub": "chem"
+  },
+  {
+   "id": "developability",
+   "old": "可开发性评估",
+   "new": "抗体可开发性评估",
+   "dom": "tech",
+   "sub": "disc"
+  },
+  {
+   "id": "mmae",
+   "old": "微管抑制剂载荷",
+   "new": "ADC 载荷：微管抑制剂",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "dxd",
+   "old": "拓扑异构酶 I 载荷",
+   "new": "ADC 载荷：拓扑异构酶 I 抑制剂",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "site_conj",
+   "old": "定点偶联",
+   "new": "ADC 定点偶联",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "acylation",
+   "old": "脂肪酸酰化长效化",
+   "new": "多肽脂肪酸酰化",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "multi_agonist",
+   "old": "多受体激动剂",
+   "new": "多受体激动肽设计",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "aso_chem",
+   "old": "反义核酸化学修饰",
+   "new": "寡核苷酸化学修饰",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "lnp",
+   "old": "可电离脂质纳米颗粒",
+   "new": "可电离脂质纳米颗粒（LNP）",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "utr",
+   "old": "序列与 UTR 优化",
+   "new": "mRNA 序列与 UTR 优化",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "costim",
+   "old": "第二代 CAR 共刺激域",
+   "new": "CAR 共刺激域",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "allo_cart",
+   "old": "通用型 CAR-T",
+   "new": "通用型（异体）CAR-T",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "aav9",
+   "old": "AAV9 跨血脑屏障",
+   "new": "AAV9 中枢神经递送",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "capsid_eng",
+   "old": "衣壳工程",
+   "new": "AAV 衣壳工程",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "psma617",
+   "old": "PSMA 小分子配体",
+   "new": "PSMA 靶向小分子配体",
+   "dom": "tech",
+   "sub": "chem"
+  },
+  {
+   "id": "alpha",
+   "old": "α 核素治疗",
+   "new": "α 核素放射治疗",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "glp",
+   "old": "GLP 非临床规范",
+   "new": "GLP 非临床研究质量规范",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "ich_m3",
+   "old": "ICH M3 非临床指导",
+   "new": "ICH M3 非临床安全性指导原则",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "ames",
+   "old": "Ames 试验",
+   "new": "Ames 致突变试验",
+   "dom": "tech",
+   "sub": "pre"
+  },
+  {
+   "id": "herg",
+   "old": "hERG 心脏安全",
+   "new": "hERG 心脏安全性评价",
+   "dom": "tech",
+   "sub": "pre"
+  },
+  {
+   "id": "pbpk",
+   "old": "PBPK 建模",
+   "new": "PBPK 生理药代动力学建模",
+   "dom": "tech",
+   "sub": "data"
+  },
+  {
+   "id": "pdx",
+   "old": "PDX 模型",
+   "new": "PDX 人源肿瘤异种移植模型",
+   "dom": "tech",
+   "sub": "pre"
+  },
+  {
+   "id": "modernization2",
+   "old": "FDA 现代化法案 2.0",
+   "new": "FDA 现代化法案 2.0",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "nam_roadmap",
+   "old": "动物试验替代路线图",
+   "new": "FDA 动物试验替代路线图",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "nhp_tox",
+   "old": "非人灵长类毒理",
+   "new": "非人灵长类毒理学",
+   "dom": "tech",
+   "sub": "pre"
+  },
+  {
+   "id": "biodistribution",
+   "old": "载体生物分布",
+   "new": "基因治疗载体生物分布研究",
+   "dom": "tech",
+   "sub": "pre"
+  },
+  {
+   "id": "ind",
+   "old": "IND 申请",
+   "new": "IND 新药临床试验申请",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "theranostics",
+   "old": "诊疗一体化",
+   "new": "放射性诊疗一体化",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "dose_esc",
+   "old": "剂量递增设计",
+   "new": "剂量递增设计",
+   "dom": "method",
+   "sub": "design"
+  },
+  {
+   "id": "mabel",
+   "old": "MABEL 首剂设定",
+   "new": "MABEL 首次人体剂量",
+   "dom": "method",
+   "sub": "design"
+  },
+  {
+   "id": "helsinki",
+   "old": "赫尔辛基宣言",
+   "new": "赫尔辛基宣言",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "cro",
+   "old": "CRO 产业",
+   "new": "合同研究组织（CRO）",
+   "dom": "industry",
+   "sub": "org"
+  },
+  {
+   "id": "pdl1_ihc",
+   "old": "PD-L1 免疫组化",
+   "new": "PD-L1 免疫组化检测",
+   "dom": "tech",
+   "sub": "dx"
+  },
+  {
+   "id": "ctdna",
+   "old": "液体活检",
+   "new": "液体活检（ctDNA）",
+   "dom": "tech",
+   "sub": "dx"
+  },
+  {
+   "id": "basket",
+   "old": "篮式与伞式试验",
+   "new": "篮式与伞式试验",
+   "dom": "method",
+   "sub": "design"
+  },
+  {
+   "id": "btd",
+   "old": "突破性疗法认定",
+   "new": "突破性疗法认定",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "china_ind",
+   "old": "中国 IND 60 日默示许可",
+   "new": "中国 IND 默示许可",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "lymphodep",
+   "old": "淋巴清除预处理",
+   "new": "淋巴清除预处理",
+   "dom": "method",
+   "sub": "clin"
+  },
+  {
+   "id": "crs",
+   "old": "CRS 管理",
+   "new": "细胞因子释放综合征管理",
+   "dom": "method",
+   "sub": "clin"
+  },
+  {
+   "id": "iit",
+   "old": "研究者发起试验",
+   "new": "研究者发起的临床研究（IIT）",
+   "dom": "method",
+   "sub": "design"
+  },
+  {
+   "id": "rct",
+   "old": "随机对照试验",
+   "new": "随机对照试验",
+   "dom": "method",
+   "sub": "design"
+  },
+  {
+   "id": "gcp",
+   "old": "ICH E6 GCP",
+   "new": "ICH E6 GCP",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "edc",
+   "old": "电子数据采集",
+   "new": "电子数据采集（EDC）",
+   "dom": "tech",
+   "sub": "data"
+  },
+  {
+   "id": "cdisc",
+   "old": "CDISC 数据标准",
+   "new": "CDISC 数据标准",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "adaptive",
+   "old": "适应性设计",
+   "new": "适应性设计",
+   "dom": "method",
+   "sub": "design"
+  },
+  {
+   "id": "platform",
+   "old": "平台试验",
+   "new": "平台试验",
+   "dom": "method",
+   "sub": "design"
+  },
+  {
+   "id": "mrct",
+   "old": "国际多中心试验",
+   "new": "国际多中心临床试验",
+   "dom": "method",
+   "sub": "design"
+  },
+  {
+   "id": "dct",
+   "old": "去中心化临床试验",
+   "new": "去中心化临床试验",
+   "dom": "method",
+   "sub": "design"
+  },
+  {
+   "id": "clin_supply",
+   "old": "临床试验药品供应",
+   "new": "临床试验药品供应",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "ext_control",
+   "old": "外部对照",
+   "new": "外部对照",
+   "dom": "method",
+   "sub": "evid"
+  },
+  {
+   "id": "fdca",
+   "old": "联邦食品药品化妆品法",
+   "new": "美国联邦食品药品化妆品法",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "kefauver",
+   "old": "Kefauver-Harris 修正案",
+   "new": "Kefauver-Harris 修正案",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "orphan",
+   "old": "孤儿药法案",
+   "new": "孤儿药法案",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "hatch",
+   "old": "Hatch-Waxman 法案",
+   "new": "Hatch-Waxman 法案",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "ich",
+   "old": "ICH",
+   "new": "ICH 国际人用药品注册技术协调会",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "accel",
+   "old": "加速批准",
+   "new": "加速批准",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "pdufa",
+   "old": "PDUFA 用户付费",
+   "new": "PDUFA 处方药用户付费",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "ctd",
+   "old": "CTD / eCTD",
+   "new": "CTD / eCTD 通用技术文档",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "biosimilar",
+   "old": "生物类似药路径",
+   "new": "生物类似药审评路径",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "eua",
+   "old": "紧急使用授权",
+   "new": "紧急使用授权（EUA）",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "rems",
+   "old": "REMS 风险管理",
+   "new": "REMS 风险评估与减低策略",
+   "dom": "policy",
+   "sub": "safety"
+  },
+  {
+   "id": "rmat",
+   "old": "RMAT 认定",
+   "new": "RMAT 再生医学先进疗法认定",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "nmpa_reform",
+   "old": "中国药审改革",
+   "new": "中国药品审评审批制度改革",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "china_ich",
+   "old": "中国加入 ICH",
+   "new": "中国加入 ICH",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "mah",
+   "old": "上市许可持有人制度",
+   "new": "上市许可持有人制度（MAH）",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "orbis",
+   "old": "Project Orbis",
+   "new": "Project Orbis 多国同步审评",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "qbd",
+   "old": "质量源于设计",
+   "new": "质量源于设计（ICH Q8）",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "pat",
+   "old": "过程分析技术",
+   "new": "过程分析技术（PAT）",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "doe",
+   "old": "实验设计 DoE",
+   "new": "实验设计（DoE）",
+   "dom": "tech",
+   "sub": "data"
+  },
+  {
+   "id": "green_chem",
+   "old": "绿色化学与路线设计",
+   "new": "绿色化学工艺路线",
+   "dom": "tech",
+   "sub": "chem"
+  },
+  {
+   "id": "cho",
+   "old": "CHO 细胞表达",
+   "new": "CHO 细胞表达系统",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "proc_val",
+   "old": "工艺验证生命周期",
+   "new": "工艺验证",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "tech_transfer",
+   "old": "技术转移",
+   "new": "工艺技术转移",
+   "dom": "industry",
+   "sub": "org"
+  },
+  {
+   "id": "fermentation",
+   "old": "深层发酵",
+   "new": "微生物发酵",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "polymorph",
+   "old": "晶型与结晶工程",
+   "new": "晶型筛选与结晶工艺",
+   "dom": "tech",
+   "sub": "chem"
+  },
+  {
+   "id": "api_network",
+   "old": "原料药全球分工",
+   "new": "原料药与中间体全球供应",
+   "dom": "industry",
+   "sub": "supply"
+  },
+  {
+   "id": "spps",
+   "old": "固相多肽合成",
+   "new": "固相多肽合成（SPPS）",
+   "dom": "tech",
+   "sub": "chem"
+  },
+  {
+   "id": "yeast",
+   "old": "酵母表达",
+   "new": "酵母表达系统",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "high_titer",
+   "old": "补料分批高表达",
+   "new": "补料分批培养",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "perfusion",
+   "old": "连续灌流与强化工艺",
+   "new": "灌流与强化工艺",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "raw_risk",
+   "old": "关键物料单一来源风险",
+   "new": "关键耗材供应集中度",
+   "dom": "industry",
+   "sub": "supply"
+  },
+  {
+   "id": "cdmo",
+   "old": "CDMO 产业",
+   "new": "合同研发生产组织（CDMO）",
+   "dom": "industry",
+   "sub": "org"
+  },
+  {
+   "id": "biosecure",
+   "old": "BIOSECURE 法案",
+   "new": "BIOSECURE 法案",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "triple_tx",
+   "old": "三质粒瞬转生产 AAV",
+   "new": "三质粒瞬转 AAV 生产",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "baculo",
+   "old": "杆状病毒-Sf9 生产",
+   "new": "杆状病毒–Sf9 AAV 生产",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "vector_capacity",
+   "old": "病毒载体产能",
+   "new": "病毒载体产能",
+   "dom": "industry",
+   "sub": "supply"
+  },
+  {
+   "id": "capping",
+   "old": "共转录加帽",
+   "new": "mRNA 共转录加帽",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "lipid_supply",
+   "old": "脂质原料供应",
+   "new": "脂质原料供应",
+   "dom": "industry",
+   "sub": "supply"
+  },
+  {
+   "id": "apheresis",
+   "old": "单采",
+   "new": "白细胞单采",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "auto_mfg",
+   "old": "自体细胞生产",
+   "new": "自体细胞治疗生产",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "reactor_iso",
+   "old": "反应堆医用同位素",
+   "new": "医用同位素反应堆生产",
+   "dom": "industry",
+   "sub": "supply"
+  },
+  {
+   "id": "ac225",
+   "old": "锕-225 供应",
+   "new": "锕-225 供应",
+   "dom": "industry",
+   "sub": "supply"
+  },
+  {
+   "id": "hpapi",
+   "old": "高活性原料药生产",
+   "new": "高活性原料药封闭生产",
+   "dom": "tech",
+   "sub": "chem"
+  },
+  {
+   "id": "conj_mfg",
+   "old": "ADC 偶联生产",
+   "new": "ADC 偶联工艺",
+   "dom": "tech",
+   "sub": "chem"
+  },
+  {
+   "id": "cont_mfg",
+   "old": "连续制造",
+   "new": "口服固体连续制造",
+   "dom": "tech",
+   "sub": "form"
+  },
+  {
+   "id": "snac",
+   "old": "SNAC 口服吸收促进剂",
+   "new": "口服多肽吸收促进技术（SNAC）",
+   "dom": "tech",
+   "sub": "form"
+  },
+  {
+   "id": "pen",
+   "old": "笔式注射器",
+   "new": "注射笔与自动注射器",
+   "dom": "tech",
+   "sub": "form"
+  },
+  {
+   "id": "annex1",
+   "old": "欧盟 GMP 附录 1",
+   "new": "欧盟 GMP 附录 1",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "rad_kit",
+   "old": "放射药物即时配制",
+   "new": "放射性药物标记与配制",
+   "dom": "tech",
+   "sub": "form"
+  },
+  {
+   "id": "combo",
+   "old": "药械组合产品",
+   "new": "药械组合产品监管",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "gmp",
+   "old": "GMP",
+   "new": "GMP 药品生产质量管理规范",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "ich_q7",
+   "old": "原料药 GMP（ICH Q7）",
+   "new": "原料药 GMP（ICH Q7）",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "ich_q10",
+   "old": "药品质量体系（ICH Q10）",
+   "new": "药品质量体系（ICH Q10）",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "data_integrity",
+   "old": "数据完整性",
+   "new": "数据完整性（ALCOA）",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "hplc",
+   "old": "高效液相色谱",
+   "new": "高效液相色谱（HPLC）",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "mam",
+   "old": "多属性质谱方法",
+   "new": "多属性质谱方法（MAM）",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "qp",
+   "old": "QP 质量受权人放行",
+   "new": "QP 质量受权人放行",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "rtrt",
+   "old": "实时放行检测",
+   "new": "实时放行检测（RTRT）",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "potency",
+   "old": "细胞基因治疗效力检测",
+   "new": "细胞与基因治疗效力检测",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "full_empty",
+   "old": "空壳率分析",
+   "new": "AAV 空壳率分析",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "nitrosamine",
+   "old": "亚硝胺杂质事件",
+   "new": "亚硝胺杂质控制",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "rad_release",
+   "old": "短半衰期放行",
+   "new": "短半衰期放射性药物放行",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "lot_release",
+   "old": "疫苗批签发",
+   "new": "疫苗批签发",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "cold_chain",
+   "old": "2–8°C 冷链",
+   "new": "2–8°C 冷链",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "ultra_cold",
+   "old": "超低温冷链",
+   "new": "超低温冷链",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "ln2_ship",
+   "old": "液氮气相运输",
+   "new": "液氮气相运输",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "coi",
+   "old": "身份链与监管链",
+   "new": "细胞治疗身份链与监管链",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "v2v",
+   "old": "静脉到静脉周期",
+   "new": "自体细胞治疗周转（静脉到静脉）",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "iso_logistics",
+   "old": "半衰期物流",
+   "new": "放射性药物物流",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "dscsa",
+   "old": "DSCSA 药品追溯",
+   "new": "DSCSA 药品供应链安全法",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "fmd",
+   "old": "欧盟反伪造指令",
+   "new": "欧盟反伪造药品指令",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "gdp",
+   "old": "药品 GDP 规范",
+   "new": "GDP 药品经营质量管理规范",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "iot_temp",
+   "old": "温度物联网监控",
+   "new": "冷链温度物联网监控",
+   "dom": "tech",
+   "sub": "data"
+  },
+  {
+   "id": "wholesale",
+   "old": "药品批发分销",
+   "new": "药品批发分销",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "sns",
+   "old": "战略储备",
+   "new": "国家战略储备",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "drone",
+   "old": "无人机配送",
+   "new": "无人机医药配送",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "forecast",
+   "old": "需求预测与 S&OP",
+   "new": "需求预测与供需计划（S&OP）",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "hta",
+   "old": "卫生技术评估",
+   "new": "卫生技术评估（HTA）",
+   "dom": "policy",
+   "sub": "pay"
+  },
+  {
+   "id": "nrdl",
+   "old": "国家医保谈判",
+   "new": "国家医保谈判",
+   "dom": "policy",
+   "sub": "pay"
+  },
+  {
+   "id": "vbp",
+   "old": "药品集中带量采购",
+   "new": "药品集中带量采购",
+   "dom": "policy",
+   "sub": "pay"
+  },
+  {
+   "id": "ira",
+   "old": "IRA 医保价格谈判",
+   "new": "美国 IRA 医保药价谈判",
+   "dom": "policy",
+   "sub": "pay"
+  },
+  {
+   "id": "mfn",
+   "old": "最惠国定价",
+   "new": "最惠国药价",
+   "dom": "policy",
+   "sub": "pay"
+  },
+  {
+   "id": "outcome_pay",
+   "old": "按疗效付费",
+   "new": "按疗效付费协议",
+   "dom": "policy",
+   "sub": "pay"
+  },
+  {
+   "id": "specialty_rx",
+   "old": "专科药房与 DTP",
+   "new": "专科药房与 DTP 药房",
+   "dom": "industry",
+   "sub": "care"
+  },
+  {
+   "id": "trips",
+   "old": "TRIPS 与强制许可",
+   "new": "TRIPS 协定与强制许可",
+   "dom": "policy",
+   "sub": "law"
+  },
+  {
+   "id": "mpp",
+   "old": "药品专利池",
+   "new": "药品专利池（MPP）",
+   "dom": "industry",
+   "sub": "org"
+  },
+  {
+   "id": "pbm",
+   "old": "PBM 药品福利管理",
+   "new": "药品福利管理（PBM）",
+   "dom": "industry",
+   "sub": "org"
+  },
+  {
+   "id": "pv",
+   "old": "药物警戒",
+   "new": "药物警戒",
+   "dom": "policy",
+   "sub": "safety"
+  },
+  {
+   "id": "sentinel",
+   "old": "Sentinel 主动监测",
+   "new": "FDA Sentinel 主动监测",
+   "dom": "policy",
+   "sub": "safety"
+  },
+  {
+   "id": "rwe",
+   "old": "真实世界证据",
+   "new": "真实世界证据（RWE）",
+   "dom": "method",
+   "sub": "evid"
+  },
+  {
+   "id": "ltfu",
+   "old": "基因治疗长期随访",
+   "new": "基因治疗长期随访要求",
+   "dom": "policy",
+   "sub": "safety"
+  },
+  {
+   "id": "atc",
+   "old": "授权治疗中心",
+   "new": "细胞治疗授权治疗中心",
+   "dom": "industry",
+   "sub": "care"
+  },
+  {
+   "id": "label_exp",
+   "old": "上市后适应症扩展",
+   "new": "上市后适应症扩展",
+   "dom": "method",
+   "sub": "evid"
+  },
+  {
+   "id": "pro",
+   "old": "患者报告结局",
+   "new": "患者报告结局（PRO）",
+   "dom": "method",
+   "sub": "evid"
+  },
+  {
+   "id": "cascade",
+   "old": "级联筛查",
+   "new": "家系级联筛查",
+   "dom": "tech",
+   "sub": "dx"
+  },
+  {
+   "id": "poct",
+   "old": "即时检测",
+   "new": "即时检测（POCT）",
+   "dom": "tech",
+   "sub": "dx"
+  },
+  {
+   "id": "mced",
+   "old": "多癌早筛",
+   "new": "多癌种早筛",
+   "dom": "tech",
+   "sub": "dx"
+  },
+  {
+   "id": "blood_bm",
+   "old": "阿尔茨海默血液检测",
+   "new": "阿尔茨海默病血液生物标志物检测",
+   "dom": "tech",
+   "sub": "dx"
+  },
+  {
+   "id": "rapid_wgs",
+   "old": "快速全基因组诊断",
+   "new": "快速全基因组测序诊断",
+   "dom": "tech",
+   "sub": "dx"
+  },
+  {
+   "id": "essential",
+   "old": "基本药物目录",
+   "new": "WHO 基本药物目录",
+   "dom": "policy",
+   "sub": "pay"
+  },
+  {
+   "id": "tumor_seq",
+   "old": "患者肿瘤测序",
+   "new": "肿瘤–正常配对测序",
+   "dom": "tech",
+   "sub": "dx"
+  },
+  {
+   "id": "ind_neo",
+   "old": "个体化新抗原疗法",
+   "new": "个体化新抗原疫苗",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "csv",
+   "old": "计算机化系统验证",
+   "new": "计算机化系统验证（GAMP 5）",
+   "dom": "policy",
+   "sub": "std"
+  },
+  {
+   "id": "dna_template",
+   "old": "线性 DNA 模板",
+   "new": "线性 DNA 转录模板",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "n1_mfg",
+   "old": "一人一批 mRNA 生产",
+   "new": "个体化 mRNA 单患者批次生产",
+   "dom": "tech",
+   "sub": "bio"
+  },
+  {
+   "id": "rapid_release",
+   "old": "平台化快速放行",
+   "new": "平台化快速放行检测",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "needle_time",
+   "old": "针到针周期",
+   "new": "个体化疗法周转（针到针）",
+   "dom": "industry",
+   "sub": "logi"
+  },
+  {
+   "id": "n1_aso",
+   "old": "N-of-1 反义药",
+   "new": "N-of-1 定制寡核苷酸",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "bespoke_edit",
+   "old": "个体化基因编辑",
+   "new": "定制化基因编辑",
+   "dom": "tech",
+   "sub": "mod"
+  },
+  {
+   "id": "platform_desig",
+   "old": "平台技术认定",
+   "new": "平台技术认定",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "plausible",
+   "old": "合理机制审批路径",
+   "new": "合理机制审批路径",
+   "dom": "policy",
+   "sub": "review"
+  },
+  {
+   "id": "amidite",
+   "old": "亚磷酰胺单体与载体",
+   "new": "亚磷酰胺单体供应",
+   "dom": "industry",
+   "sub": "supply"
+  },
+  {
+   "id": "oligo_scale",
+   "old": "寡核苷酸吨级生产",
+   "new": "寡核苷酸规模化生产",
+   "dom": "tech",
+   "sub": "chem"
+  },
+  {
+   "id": "oligo_purif",
+   "old": "寡核苷酸纯化与杂质",
+   "new": "寡核苷酸纯化与杂质控制",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "ntp_supply",
+   "old": "修饰核苷酸原料",
+   "new": "修饰核苷酸原料供应",
+   "dom": "industry",
+   "sub": "supply"
+  },
+  {
+   "id": "ivt_enzymes",
+   "old": "转录关键酶",
+   "new": "GMP 级转录酶供应",
+   "dom": "industry",
+   "sub": "supply"
+  },
+  {
+   "id": "dsrna",
+   "old": "dsRNA 杂质去除",
+   "new": "mRNA dsRNA 杂质去除",
+   "dom": "tech",
+   "sub": "qc"
+  },
+  {
+   "id": "thermo_mrna",
+   "old": "冷藏稳定的 mRNA 制剂",
+   "new": "mRNA 冷藏稳定制剂",
+   "dom": "tech",
+   "sub": "form"
+  },
+  {
+   "id": "bcr_abl",
+   "old": "BCR-ABL 致癌激酶",
+   "new": "BCR-ABL",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "kras",
+   "old": "KRAS",
+   "new": "KRAS",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "mpro",
+   "old": "新冠主蛋白酶",
+   "new": "Mpro",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "pd1",
+   "old": "PD-1 免疫检查点",
+   "new": "PD-1",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "ctla4",
+   "old": "CTLA-4",
+   "new": "CTLA-4",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "her2",
+   "old": "HER2",
+   "new": "HER2",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "glp1",
+   "old": "GLP-1 肠促胰素",
+   "new": "GLP-1R",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "pcsk9",
+   "old": "PCSK9",
+   "new": "PCSK9",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "smn",
+   "old": "SMN1 / SMN2 基因",
+   "new": "SMN2",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "psma",
+   "old": "PSMA",
+   "new": "PSMA",
+   "dom": "target",
+   "sub": ""
+  },
+  {
+   "id": "glp1_capacity",
+   "old": "GLP-1 产能扩张",
+   "new": "行业事件，改为药物与公司层的事件",
+   "dom": "removed",
+   "sub": ""
+  },
+  {
+   "id": "shortage",
+   "old": "药品短缺",
+   "new": "行业现象，不是技术或规范",
+   "dom": "removed",
+   "sub": ""
+  },
+  {
+   "id": "qaly",
+   "old": "QALY 成本效用",
+   "new": "评价指标，并入卫生技术评估",
+   "dom": "removed",
+   "sub": ""
+  },
+  {
+   "id": "car_malig",
+   "old": "CAR-T 继发肿瘤警示",
+   "new": "单个产品的安全事件，改为药物路线里的一步说明",
+   "dom": "removed",
+   "sub": ""
+  },
+  {
+   "id": "daa",
+   "old": "直接抗病毒药组合",
+   "new": "药物类别，具体药物已在药物层",
+   "dom": "removed",
+   "sub": ""
+  },
+  {
+   "id": "statin",
+   "old": "他汀类药物",
+   "new": "药物类别，具体药物已在药物层",
+   "dom": "removed",
+   "sub": ""
+  },
+  {
+   "id": "exendin",
+   "old": "Exendin-4",
+   "new": "艾塞那肽（药物层）",
+   "dom": "drug",
+   "sub": ""
+  },
+  {
+   "kind": "disease",
+   "id": "t2d",
+   "old": "2 型糖尿病与肥胖",
+   "new": "2 型糖尿病",
+   "date": "2026-11-02"
+  },
+  {
+   "kind": "trial",
+   "id": "step",
+   "old": "STEP",
+   "new": "STEP 1",
+   "date": "2026-11-29"
+  },
+  {
+   "kind": "trial",
+   "id": "surmount",
+   "old": "SURMOUNT",
+   "new": "SURMOUNT-1",
+   "date": "2026-11-29"
+  }
+ ]
+}

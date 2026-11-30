@@ -1,0 +1,573 @@
+[
+ {
+  "key": "nsclc:egfr",
+  "dis": "nsclc",
+  "id": "egfr",
+  "name": "EGFR经典敏感突变",
+  "target": "EGFR ex19del / L858R",
+  "w": null,
+  "a": null,
+  "note": "本分支限定ex19del/L858R；经典亚型占比未在本轮重新核验。初治、进展后、辅助、局晚巩固属于独立场景。",
+  "targets": [
+   "egfr"
+  ],
+  "techs": [
+   "ngs",
+   "cdx",
+   "ctdna",
+   "ns_variant",
+   "ns_dual",
+   "ns_resistance",
+   "ns_st_flaura",
+   "ns_st_flaura2",
+   "ns_st_mariposa",
+   "ns_st_mariposa2",
+   "ns_st_paloma3",
+   "ns_st_adaura",
+   "ns_st_laura"
+  ]
+ },
+ {
+  "key": "nsclc:kras",
+  "dis": "nsclc",
+  "id": "kras",
+  "name": "KRAS G12C",
+  "target": "KRAS G12C",
+  "w": 13,
+  "a": 4,
+  "note": "西方约 13%，东亚约 3–5%",
+  "targets": [
+   "kras"
+  ],
+  "techs": [
+   "ngs"
+  ]
+ },
+ {
+  "key": "nsclc:alk",
+  "dis": "nsclc",
+  "id": "alk",
+  "name": "ALK 融合",
+  "target": "ALK",
+  "w": 5,
+  "a": 5,
+  "note": "约 5%，多见于年轻、不吸烟者",
+  "targets": [
+   "alk"
+  ],
+  "techs": [
+   "ngs",
+   "cdx"
+  ]
+ },
+ {
+  "key": "nsclc:met",
+  "dis": "nsclc",
+  "id": "met",
+  "name": "MET 14 外显子跳跃",
+  "target": "MET",
+  "w": 3,
+  "a": 1.5,
+  "note": "约 1–3%",
+  "targets": [
+   "met"
+  ],
+  "techs": [
+   "ngs"
+  ]
+ },
+ {
+  "key": "nsclc:her2",
+  "dis": "nsclc",
+  "id": "her2",
+  "name": "HER2 突变",
+  "target": "HER2",
+  "w": 2,
+  "a": 2.5,
+  "note": "约 2–3%",
+  "targets": [
+   "her2"
+  ],
+  "techs": [
+   "ngs"
+  ]
+ },
+ {
+  "key": "nsclc:braf",
+  "dis": "nsclc",
+  "id": "braf",
+  "name": "BRAF V600E",
+  "target": "BRAF",
+  "w": 2,
+  "a": 1,
+  "note": "约 1–2%",
+  "targets": [
+   "braf"
+  ],
+  "techs": [
+   "ngs"
+  ]
+ },
+ {
+  "key": "nsclc:ros1",
+  "dis": "nsclc",
+  "id": "ros1",
+  "name": "ROS1 融合",
+  "target": "ROS1",
+  "w": 1.5,
+  "a": 2,
+  "note": "约 1–2%",
+  "targets": [
+   "ros1"
+  ],
+  "techs": [
+   "ngs"
+  ]
+ },
+ {
+  "key": "nsclc:ret",
+  "dis": "nsclc",
+  "id": "ret",
+  "name": "RET 融合",
+  "target": "RET",
+  "w": 1.5,
+  "a": 1.5,
+  "note": "约 1–2%",
+  "targets": [
+   "ret"
+  ],
+  "techs": [
+   "ngs"
+  ]
+ },
+ {
+  "key": "nsclc:ntrk",
+  "dis": "nsclc",
+  "id": "ntrk",
+  "name": "NTRK 融合",
+  "target": "NTRK",
+  "w": 0.5,
+  "a": 0.5,
+  "note": "不到 1%，不限癌种获批",
+  "targets": [
+   "ntrk"
+  ],
+  "techs": [
+   "ngs",
+   "basket"
+  ]
+ },
+ {
+  "key": "nsclc:io",
+  "dis": "nsclc",
+  "id": "io",
+  "name": "驱动未明确／免疫路径",
+  "target": "PD-1 / PD-L1",
+  "w": null,
+  "a": null,
+  "note": "研究入组标准分别记录；KEYNOTE-189明确排除EGFR/ALK变异，不能外推为排除全部已知驱动。鳞癌、非鳞癌与围术期属于独立场景。",
+  "targets": [
+   "pd1",
+   "pdl1"
+  ],
+  "techs": [
+   "pdl1_ihc",
+   "ns_immune",
+   "ns_histology",
+   "ns_st_keynote189",
+   "ns_st_keynote407"
+  ]
+ },
+ {
+  "key": "sclc:dll3",
+  "dis": "sclc",
+  "id": "dll3",
+  "name": "DLL3 表达",
+  "target": "DLL3",
+  "w": 85,
+  "a": 85,
+  "note": "多数患者肿瘤表达 DLL3",
+  "targets": [
+   "dll3"
+  ],
+  "techs": [
+   "bispecific"
+  ]
+ },
+ {
+  "key": "sclc:io",
+  "dis": "sclc",
+  "id": "io",
+  "name": "广泛期一线",
+  "target": "PD-L1",
+  "w": 100,
+  "a": 100,
+  "note": "化疗联合 PD-L1 抑制剂",
+  "targets": [
+   "pdl1"
+  ],
+  "techs": []
+ },
+ {
+  "key": "sclc:chemo",
+  "dis": "sclc",
+  "id": "chemo",
+  "name": "二线化疗",
+  "target": "转录（DNA 小沟）",
+  "w": 100,
+  "a": 100,
+  "note": "铂类耐药后的选择有限",
+  "targets": [
+   "dna_minor"
+  ],
+  "techs": []
+ },
+ {
+  "key": "breast:hr",
+  "dis": "breast",
+  "id": "hr",
+  "name": "HR+ / HER2−",
+  "target": "ER · CDK4/6",
+  "w": 70,
+  "a": 70,
+  "note": "约 70%，内分泌治疗为基础",
+  "targets": [
+   "er",
+   "cdk46",
+   "aromatase"
+  ],
+  "techs": [
+   "ngs"
+  ]
+ },
+ {
+  "key": "breast:pik3ca",
+  "dis": "breast",
+  "id": "pik3ca",
+  "name": "PIK3CA / AKT 通路突变",
+  "target": "PI3K · AKT",
+  "w": 28,
+  "a": 28,
+  "note": "HR+ 患者中约 40%",
+  "targets": [
+   "pi3k",
+   "akt"
+  ],
+  "techs": [
+   "ngs",
+   "ctdna"
+  ]
+ },
+ {
+  "key": "breast:her2",
+  "dis": "breast",
+  "id": "her2",
+  "name": "HER2 阳性",
+  "target": "HER2",
+  "w": 17,
+  "a": 17,
+  "note": "约 15–20%",
+  "targets": [
+   "her2"
+  ],
+  "techs": [
+   "cdx"
+  ]
+ },
+ {
+  "key": "breast:her2low",
+  "dis": "breast",
+  "id": "her2low",
+  "name": "HER2 低表达",
+  "target": "HER2",
+  "w": 50,
+  "a": 50,
+  "note": "约一半患者，与 HR+ 大量重叠",
+  "targets": [
+   "her2"
+  ],
+  "techs": [
+   "cdx"
+  ]
+ },
+ {
+  "key": "breast:tnbc",
+  "dis": "breast",
+  "id": "tnbc",
+  "name": "三阴性",
+  "target": "TROP2 · PD-1",
+  "w": 15,
+  "a": 15,
+  "note": "约 15%，复发风险高",
+  "targets": [
+   "trop2",
+   "pd1"
+  ],
+  "techs": []
+ },
+ {
+  "key": "breast:brca",
+  "dis": "breast",
+  "id": "brca",
+  "name": "胚系 BRCA 突变",
+  "target": "PARP",
+  "w": 5,
+  "a": 5,
+  "note": "约 5%",
+  "targets": [
+   "parp"
+  ],
+  "techs": [
+   "ngs"
+  ]
+ },
+ {
+  "key": "cml:bcrabl",
+  "dis": "cml",
+  "id": "bcrabl",
+  "name": "BCR-ABL（费城染色体）",
+  "target": "BCR-ABL",
+  "w": 100,
+  "a": 100,
+  "note": "几乎所有患者",
+  "targets": [
+   "bcr_abl"
+  ],
+  "techs": [
+   "pcr"
+  ]
+ },
+ {
+  "key": "cml:t315i",
+  "dis": "cml",
+  "id": "t315i",
+  "name": "T315I 耐药突变",
+  "target": "BCR-ABL T315I",
+  "w": 15,
+  "a": 15,
+  "note": "耐药患者中较常见的突变",
+  "targets": [
+   "bcr_abl"
+  ],
+  "techs": [
+   "ngs"
+  ]
+ },
+ {
+  "key": "sma:splice",
+  "dis": "sma",
+  "id": "splice",
+  "name": "SMN2 剪接修饰",
+  "target": "SMN2 前体 mRNA",
+  "w": 100,
+  "a": 100,
+  "note": "所有患者都保留 SMN2",
+  "targets": [
+   "smn2"
+  ],
+  "techs": []
+ },
+ {
+  "key": "sma:replace",
+  "dis": "sma",
+  "id": "replace",
+  "name": "SMN1 基因替代",
+  "target": "SMN1",
+  "w": 100,
+  "a": 100,
+  "note": "一次性给药，适用于低龄患儿",
+  "targets": [
+   "smn1"
+  ],
+  "techs": [
+   "aav9"
+  ]
+ },
+ {
+  "key": "t2d:glp1r",
+  "dis": "t2d",
+  "id": "glp1r",
+  "name": "GLP-1 受体",
+  "target": "GLP-1R",
+  "w": null,
+  "a": null,
+  "note": "按机制分，不按人群比例",
+  "targets": [
+   "glp1r"
+  ],
+  "techs": []
+ },
+ {
+  "key": "t2d:dual",
+  "dis": "t2d",
+  "id": "dual",
+  "name": "GIP / GLP-1 双受体",
+  "target": "GIPR · GLP-1R",
+  "w": null,
+  "a": null,
+  "note": "双受体或多受体激动",
+  "targets": [
+   "gipr",
+   "glp1r"
+  ],
+  "techs": [
+   "multi_agonist"
+  ]
+ },
+ {
+  "key": "t2d:sglt2",
+  "dis": "t2d",
+  "id": "sglt2",
+  "name": "SGLT2",
+  "target": "SGLT2",
+  "w": null,
+  "a": null,
+  "note": "同时有心衰和肾脏获益",
+  "targets": [
+   "sglt2"
+  ],
+  "techs": []
+ },
+ {
+  "key": "t2d:dpp4",
+  "dis": "t2d",
+  "id": "dpp4",
+  "name": "DPP-4",
+  "target": "DPP-4",
+  "w": null,
+  "a": null,
+  "note": "口服、低血糖风险低",
+  "targets": [
+   "dpp4"
+  ],
+  "techs": []
+ },
+ {
+  "key": "t2d:basic",
+  "dis": "t2d",
+  "id": "basic",
+  "name": "基础用药",
+  "target": "多靶点 · 胰岛素受体",
+  "w": null,
+  "a": null,
+  "note": "二甲双胍与胰岛素",
+  "targets": [
+   "insr",
+   "ampk"
+  ],
+  "techs": []
+ },
+ {
+  "key": "hcv:ns5b",
+  "dis": "hcv",
+  "id": "ns5b",
+  "name": "NS5B 聚合酶",
+  "target": "NS5B",
+  "w": null,
+  "a": null,
+  "note": "泛基因型方案的骨架",
+  "targets": [
+   "ns5b"
+  ],
+  "techs": [
+   "sbdd"
+  ]
+ },
+ {
+  "key": "hcv:ns5a",
+  "dis": "hcv",
+  "id": "ns5a",
+  "name": "NS5A",
+  "target": "NS5A",
+  "w": null,
+  "a": null,
+  "note": "与 NS5B 抑制剂组合",
+  "targets": [
+   "ns5a"
+  ],
+  "techs": [
+   "sbdd"
+  ]
+ },
+ {
+  "key": "hcv:ns3",
+  "dis": "hcv",
+  "id": "ns3",
+  "name": "NS3/4A 蛋白酶",
+  "target": "NS3/4A",
+  "w": null,
+  "a": null,
+  "note": "蛋白酶抑制剂组合",
+  "targets": [
+   "ns3"
+  ],
+  "techs": [
+   "sbdd"
+  ]
+ },
+ {
+  "key": "nsclc:egfr_ex20",
+  "dis": "nsclc",
+  "id": "egfr_ex20",
+  "name": "EGFR ex20ins",
+  "target": "EGFR exon20ins",
+  "w": null,
+  "a": null,
+  "note": "EGFR外显子20插入独立于经典敏感突变。初治与含铂后证据分开；本轮未重新核验该变异占比。",
+  "targets": [
+   "egfr"
+  ],
+  "techs": [
+   "ngs",
+   "cdx",
+   "ns_variant",
+   "ns_dose",
+   "ns_st_papillon",
+   "ns_st_wukong1b"
+  ]
+ },
+ {
+  "key": "ad:early",
+  "dis": "ad",
+  "id": "early",
+  "name": "早期AD研究人群",
+  "target": "MCI due to AD / mild AD dementia",
+  "w": null,
+  "a": null,
+  "note": "临床研究人群，非分子亚型。该P1/2a患者部分为50–80岁且生物标志物支持的早期AD；当前公布的tau药效来自健康志愿者。",
+  "targets": [
+   "tau"
+  ],
+  "techs": [
+   "aro_tau_silencing",
+   "aro_tfr1_sc",
+   "aro_translation",
+   "aro_hv_pd",
+   "aro_ad_validation",
+   "aro_repeat_safety",
+   "aro_pd_to_benefit",
+   "aro_sc_access"
+  ],
+  "category": "clinical_population"
+ },
+ {
+  "key": "nsclc:nrg1",
+  "dis": "nsclc",
+  "id": "nrg1",
+  "name": "NRG1 融合",
+  "target": "NRG1 融合",
+  "targets": [
+   "her2"
+  ]
+ },
+ {
+  "key": "nsclc:met_oe",
+  "dis": "nsclc",
+  "id": "met_oe",
+  "name": "c-Met 蛋白高表达",
+  "target": "c-Met IHC 高表达（非鳞、EGFR 野生型）",
+  "targets": [
+   "met"
+  ]
+ }
+]

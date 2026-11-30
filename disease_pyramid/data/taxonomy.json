@@ -1,0 +1,1035 @@
+{
+ "stages": [
+  {
+   "id": "dis",
+   "name": "疾病",
+   "en": "Disease",
+   "group": "dis",
+   "R": 88,
+   "note": "起点与归宿：未被满足的需求"
+  },
+  {
+   "id": "tgt",
+   "name": "靶点发现",
+   "en": "Target discovery",
+   "group": "rd",
+   "R": 62,
+   "note": "从疾病机制里找可干预的靶点"
+  },
+  {
+   "id": "hit",
+   "name": "苗头发现",
+   "en": "Hit discovery",
+   "group": "rd",
+   "R": 58,
+   "note": "5,000–10,000 个化合物进入筛选"
+  },
+  {
+   "id": "lead",
+   "name": "先导优化",
+   "en": "Lead optimization",
+   "group": "rd",
+   "R": 53,
+   "note": "把苗头改造成可成药的分子"
+  },
+  {
+   "id": "pre",
+   "name": "临床前",
+   "en": "Preclinical",
+   "group": "rd",
+   "R": 47,
+   "note": "约 250 个分子进入临床前"
+  },
+  {
+   "id": "ec",
+   "name": "早期临床",
+   "en": "Phase I–II",
+   "group": "rd",
+   "R": 40,
+   "note": "人体安全性、PK/PD与初步有效性；重要临床进展也可发生于早期阶段，例如ARO-MAPT的P1/2a药效学读出。"
+  },
+  {
+   "id": "piv",
+   "name": "关键临床",
+   "en": "Phase III",
+   "group": "rd",
+   "R": 33,
+   "note": "以确证临床获益、支持注册为目标的研究阶段；分类依据研究设计与监管用途，不代表新闻的重要程度。ARO-MAPT当前P1/2a不归入此阶段。"
+  },
+  {
+   "id": "reg",
+   "name": "注册审评",
+   "en": "Regulatory review",
+   "group": "reg",
+   "R": 26,
+   "note": "申报→批准 91% · 最终约 1 个上市"
+  },
+  {
+   "id": "cmc",
+   "name": "工艺开发",
+   "en": "Process development",
+   "group": "sup",
+   "R": 32,
+   "note": "从克级放大到吨级"
+  },
+  {
+   "id": "ds",
+   "name": "原料药/原液",
+   "en": "Drug substance",
+   "group": "sup",
+   "R": 39,
+   "note": "上游物料与原液生产"
+  },
+  {
+   "id": "dp",
+   "name": "制剂灌装",
+   "en": "Drug product",
+   "group": "sup",
+   "R": 45,
+   "note": "剂型、灌装与包装"
+  },
+  {
+   "id": "qa",
+   "name": "质量放行",
+   "en": "Quality & release",
+   "group": "sup",
+   "R": 50,
+   "note": "每一批都要放行"
+  },
+  {
+   "id": "dist",
+   "name": "流通冷链",
+   "en": "Distribution",
+   "group": "sup",
+   "R": 56,
+   "note": "从工厂到医院与药房"
+  },
+  {
+   "id": "dx",
+   "name": "诊断筛查",
+   "en": "Diagnosis & screening",
+   "group": "sup",
+   "R": 59,
+   "note": "先找到需要治疗的人"
+  },
+  {
+   "id": "acc",
+   "name": "支付可及",
+   "en": "Access & payment",
+   "group": "sup",
+   "R": 62,
+   "note": "价格、医保与可及"
+  },
+  {
+   "id": "pt",
+   "name": "患者与上市后",
+   "en": "Patients & post-market",
+   "group": "sup",
+   "R": 66,
+   "note": "用药、随访与安全监测"
+  }
+ ],
+ "mods": [
+  {
+   "id": "uni",
+   "name": "通用平台",
+   "en": "Cross-modality",
+   "color": "#c9d4e0"
+  },
+  {
+   "id": "sm",
+   "name": "小分子",
+   "en": "Small molecules",
+   "color": "#ffd34d"
+  },
+  {
+   "id": "pep",
+   "name": "多肽",
+   "en": "Peptides",
+   "color": "#ff7466"
+  },
+  {
+   "id": "ab",
+   "name": "抗体与蛋白",
+   "en": "Antibodies & proteins",
+   "color": "#4f9dff"
+  },
+  {
+   "id": "adc",
+   "name": "ADC 偶联药",
+   "en": "Antibody–drug conjugates",
+   "color": "#a985ff"
+  },
+  {
+   "id": "na",
+   "name": "寡核苷酸",
+   "en": "Oligonucleotides",
+   "color": "#3fd9a4"
+  },
+  {
+   "id": "mrna",
+   "name": "mRNA",
+   "en": "mRNA",
+   "color": "#a8e65a"
+  },
+  {
+   "id": "gene",
+   "name": "基因治疗",
+   "en": "Gene therapy & editing",
+   "color": "#ff62c4"
+  },
+  {
+   "id": "cell",
+   "name": "细胞治疗",
+   "en": "Cell therapy",
+   "color": "#ff9440"
+  },
+  {
+   "id": "rad",
+   "name": "放射性药物",
+   "en": "Radiopharmaceuticals",
+   "color": "#47e3ec"
+  }
+ ],
+ "domains": [
+  {
+   "id": "tech",
+   "name": "技术",
+   "note": "可以被采用、改进和替代的工具、平台、工艺与方法"
+  },
+  {
+   "id": "method",
+   "name": "临床开发方法",
+   "note": "试验设计、证据类型与临床操作规范"
+  },
+  {
+   "id": "policy",
+   "name": "法规与政策",
+   "note": "法律、审评制度、质量规范与支付准入"
+  },
+  {
+   "id": "industry",
+   "name": "产业与供应链",
+   "note": "产业组织、物料产能、流通物流与医疗服务网络"
+  },
+  {
+   "id": "science",
+   "name": "科学基础",
+   "note": "支撑整个行业的基础科学发现"
+  }
+ ],
+ "subs": {
+  "tool": "研究工具",
+  "struct": "结构与计算",
+  "disc": "发现方法",
+  "mod": "药物形态与递送",
+  "pre": "临床前评价",
+  "bio": "表达与原液工艺",
+  "chem": "化学与合成工艺",
+  "form": "制剂与器械",
+  "qc": "分析与质控",
+  "dx": "诊断与检测",
+  "data": "数据与算法",
+  "design": "试验设计",
+  "evid": "证据与终点",
+  "clin": "临床操作",
+  "law": "法律",
+  "review": "审评制度",
+  "std": "质量规范",
+  "pay": "支付与准入",
+  "safety": "安全监管",
+  "org": "产业组织",
+  "supply": "物料与产能",
+  "logi": "流通与物流",
+  "care": "医疗服务",
+  "found": "基础发现"
+ },
+ "areas": [
+  {
+   "id": "onc",
+   "name": "肿瘤"
+  },
+  {
+   "id": "meta",
+   "name": "代谢"
+  },
+  {
+   "id": "cv",
+   "name": "心血管"
+  },
+  {
+   "id": "neuro",
+   "name": "神经"
+  },
+  {
+   "id": "rare",
+   "name": "罕见病与血液"
+  },
+  {
+   "id": "inf",
+   "name": "感染"
+  },
+  {
+   "id": "imm",
+   "name": "免疫与呼吸"
+  },
+  {
+   "id": "other",
+   "name": "眼、肾与其他"
+  }
+ ],
+ "gaps": [
+  {
+   "id": "reach",
+   "name": "有好疗法，没到患者",
+   "color": "#ffb347",
+   "note": "疗法已被证明有效，缺口在诊断、支付、产能或分发"
+  },
+  {
+   "id": "evidence",
+   "name": "疗法可以覆盖更多人",
+   "color": "#7fc8ff",
+   "note": "已有疗法被证明适用于新的人群或新的疾病"
+  },
+  {
+   "id": "unknown",
+   "name": "机制或靶点不足",
+   "color": "#ff6b8a",
+   "note": "缺少可靠的靶点或有效的分子，缺口在研发的最前端"
+  },
+  {
+   "id": "controlled",
+   "name": "已基本可控",
+   "color": "#6fe0a8",
+   "note": "主要问题转为长期成本、耐药或更新"
+  }
+ ],
+ "tclasses": [
+  {
+   "id": "kinase",
+   "name": "激酶"
+  },
+  {
+   "id": "gtpase",
+   "name": "信号蛋白"
+  },
+  {
+   "id": "checkpoint",
+   "name": "免疫检查点"
+  },
+  {
+   "id": "gpcr",
+   "name": "GPCR"
+  },
+  {
+   "id": "nr",
+   "name": "核受体"
+  },
+  {
+   "id": "receptor",
+   "name": "其他受体"
+  },
+  {
+   "id": "enzyme",
+   "name": "酶"
+  },
+  {
+   "id": "transport",
+   "name": "转运体与离子通道"
+  },
+  {
+   "id": "surface",
+   "name": "细胞表面抗原"
+  },
+  {
+   "id": "secreted",
+   "name": "分泌蛋白与脂蛋白"
+  },
+  {
+   "id": "coag",
+   "name": "凝血因子"
+  },
+  {
+   "id": "struct",
+   "name": "结构与聚集蛋白"
+  },
+  {
+   "id": "rna",
+   "name": "基因与 RNA"
+  },
+  {
+   "id": "viral",
+   "name": "病毒蛋白与疫苗抗原"
+  },
+  {
+   "id": "inflam",
+   "name": "炎症信号"
+  },
+  {
+   "id": "dna",
+   "name": "核酸"
+  },
+  {
+   "id": "neo",
+   "name": "个体化新抗原"
+  }
+ ],
+ "regions": [
+  {
+   "id": "us",
+   "name": "美国"
+  },
+  {
+   "id": "eu",
+   "name": "欧洲"
+  },
+  {
+   "id": "cn",
+   "name": "中国"
+  },
+  {
+   "id": "jk",
+   "name": "日本与韩国"
+  }
+ ],
+ "phases": [
+  {
+   "id": "preclin",
+   "name": "临床前"
+  },
+  {
+   "id": "p1",
+   "name": "I 期"
+  },
+  {
+   "id": "p2",
+   "name": "II 期"
+  },
+  {
+   "id": "p3",
+   "name": "III 期"
+  },
+  {
+   "id": "filed",
+   "name": "申报中"
+  },
+  {
+   "id": "approved",
+   "name": "已上市"
+  },
+  {
+   "id": "out",
+   "name": "已授出"
+  },
+  {
+   "id": "stopped",
+   "name": "已终止"
+  }
+ ],
+ "pillars": [
+  {
+   "id": "ai_comp",
+   "name": "AI 与计算制药",
+   "en": "AI & Computational Pharma",
+   "color": "#47e3ec",
+   "desc": "以多组学大模型、全原子结构预测、生成式分子设计与自动化机器人干湿闭环重构早期发现与临床开发范式。",
+   "diffNote": "内部 6 大子方向在【数据壁垒 vs 物理计算依赖 vs 湿实验验证周期】上差异显著：结构预测依赖公开晶体库已高度成熟，而靶点发现与临床数字孪生强依赖高质量纵向患者队列。"
+  },
+  {
+   "id": "sm_pep",
+   "name": "小分子与多肽工程",
+   "en": "Small Molecule & Peptide Engineering",
+   "color": "#5aa9ff",
+   "desc": "从传统高通量盲筛演进至结构/片段设计、共价锁死、PROTAC/分子胶靶向蛋白降解，以及长效酰化与口服多肽工程。",
+   "diffNote": "内部子方向围绕【可成药口袋深度 vs 分子量透膜性】展开权衡：共价抑制剂攻克浅口袋，PROTAC/分子胶消灭无活性口袋靶点，环肽与脂肪酸修饰打通大分子亲和力与长效半衰期。"
+  },
+  {
+   "id": "ab_conj",
+   "name": "抗体与偶联药物工程",
+   "en": "Antibody, Bispecific & ADC/RDC Engineering",
+   "color": "#ff6ea7",
+   "desc": "从杂交瘤鼠源单抗、人源化改造，跃迁至双特异性抗体（双靶点协同/T细胞衔接）与 ADC/RDC 精准靶向递送细胞毒素或核素。",
+   "diffNote": "内部子方向在【靶点特异性 vs 旁观者杀伤效应 vs CMC 偶联复杂度】上形成梯度：单抗安全性高但杀伤弱，DXd 等新一代可裂解 ADC 借旁观者效应攻克异质性实体瘤。"
+  },
+  {
+   "id": "na_mrna",
+   "name": "小核酸与 mRNA 工程",
+   "en": "Oligonucleotide & mRNA Delivery Systems",
+   "color": "#38d9a9",
+   "desc": "在 mRNA/RNA 层面直接沉默致病基因或表达治疗性蛋白/抗原，核心壁垒在于化学修饰骨架稳定性与靶向递送系统（GalNAc/LNP/肝外递送）。",
+   "diffNote": "内部子方向的核心分野在于【靶器官递送效率与给药频率】：GalNAc 实现肝脏靶点半年一针皮下给药，LNP 赋能疫苗与体内编辑但聚焦突破肝外组织靶向。"
+  },
+  {
+   "id": "gene_cell",
+   "name": "基因编辑与细胞治疗",
+   "en": "Gene Editing, Viral Vectors & Cell Therapy",
+   "color": "#b48ead",
+   "desc": "通过 AAV/慢病毒递送、CRISPR/碱基/先导编辑或 CAR-T 细胞工程，从根源修复遗传缺陷或重编程免疫系统清除肿瘤与自免病变细胞。",
+   "diffNote": "内部子方向围绕【编辑精准度（双链断裂 vs 单碱基转换）与制备可及性（自体定制 vs 异体现货 vs 体内原位 CAR-T）】快速迭代。"
+  },
+  {
+   "id": "omics_dx",
+   "name": "测序组学与精准诊断",
+   "en": "Sequencing, Multi-Omics & Precision Diagnostics",
+   "color": "#ffd34d",
+   "desc": "从 Sanger 与 PCR 演进至二代测序（NGS）、单细胞/空间组学、ctDNA 液体活检与伴随诊断，是疾病分子分型与靶向用药的导航仪。",
+   "diffNote": "内部子方向在【通量深度 vs 临床周转时间 vs 无创伤性】上各司其职：单细胞/空间组学用于科研寻靶，NGS 与液体活检用于临床分型与耐药监测，POCT 用于基层快检。"
+  },
+  {
+   "id": "pre_model",
+   "name": "临床前转化与安全模型",
+   "en": "Preclinical Translational & Safety Models",
+   "color": "#ff9f43",
+   "desc": "以基因敲除动物、人源肿瘤异种移植（PDX）、患者来源类器官（PDO）、器官芯片及系统毒理学跨越“小鼠有效、人体无效”的转化鸿沟。",
+   "diffNote": "内部子方向聚焦【人类生理还原度 vs 实验通量成本】：体外 ADMET/hERG 适合早期高通量排雷，类器官与器官芯片弥补动物模型的物种差异。"
+  },
+  {
+   "id": "cmc_form",
+   "name": "先进制造与给药工程",
+   "en": "Advanced CMC, Bioprocessing & Delivery Devices",
+   "color": "#f0b45a",
+   "desc": "涵盖 CHO 高密度强化灌流培养、一次性生物工艺、连续流化学、无菌冻干灌装及预充针/自动注射笔，决定好药能否造得出、稳得住、用得起。",
+   "diffNote": "内部子方向围绕【批次产能规模 vs 柔性切换速度 vs 患者依从性】：不锈钢反应器适合十吨级大单抗，一次性系统与微流控适合多管线快速切换，自动注射笔重塑慢病居家给药。"
+  }
+ ],
+ "subdirs": [
+  {
+   "id": "ai_tgt_omics",
+   "pillar": "ai_comp",
+   "name": "AI 靶点发现与多组学推断",
+   "focus": "多组学因果图谱、致病通路挖掘与新抗原预测"
+  },
+  {
+   "id": "ai_struct_prot",
+   "pillar": "ai_comp",
+   "name": "AI 结构预测与蛋白质从头设计",
+   "focus": "AlphaFold 单体/全原子复合物预测与 RFdiffusion 从头生成蛋白"
+  },
+  {
+   "id": "ai_mol_gen",
+   "pillar": "ai_comp",
+   "name": "生成式分子设计与虚拟筛选",
+   "focus": "亿级虚拟库分子对接、FEP 自由能微扰与生成式骨架跃迁"
+  },
+  {
+   "id": "ai_admet_pk",
+   "pillar": "ai_comp",
+   "name": "AI 成药性预测与药代建模",
+   "focus": "GNN 多任务 ADMET 预测、PBPK 生理药代与核酸序列优化"
+  },
+  {
+   "id": "ai_clin_rwe",
+   "pillar": "ai_comp",
+   "name": "AI 临床试验、诊断与数字孪生",
+   "focus": "电子病历挖掘、数字孪生虚拟对照、AI 影像/病理诊断"
+  },
+  {
+   "id": "ai_self_lab",
+   "pillar": "ai_comp",
+   "name": "机器人自动化实验室与数字孪生",
+   "focus": "干湿闭环自主合成测试（Self-driving Lab）与 CMC 工艺数字孪生"
+  },
+  {
+   "id": "sm_screen",
+   "pillar": "sm_pep",
+   "name": "高通量筛选与编码库 (HTS/DEL)",
+   "focus": "百万至百亿级小分子/环肽亲和力筛选"
+  },
+  {
+   "id": "sm_sbdd",
+   "pillar": "sm_pep",
+   "name": "结构与片段导向设计 (SBDD/FBDD)",
+   "focus": "晶体/电镜解析结合口袋与高选择性激酶抑制剂优化"
+  },
+  {
+   "id": "sm_cov_deg",
+   "pillar": "sm_pep",
+   "name": "共价抑制与靶向蛋白降解 (PROTAC/胶)",
+   "focus": "攻克浅口袋（KRAS）与无活性口袋致病蛋白降解"
+  },
+  {
+   "id": "pep_eng",
+   "pillar": "sm_pep",
+   "name": "多肽长效修饰、多靶激动与口服促渗",
+   "focus": "脂肪酸链白蛋白结合、GIP/GLP-1 双激动与 SNAC 口服递送"
+  },
+  {
+   "id": "ab_disc",
+   "pillar": "ab_conj",
+   "name": "抗体发现平台（杂交瘤/噬菌体/小鼠）",
+   "focus": "高亲和力单克隆抗体库构建与全人源序列筛选"
+  },
+  {
+   "id": "ab_opt",
+   "pillar": "ab_conj",
+   "name": "人源化、Fc 工程与双特异性抗体",
+   "focus": "消除免疫原性、延长半衰期及双靶点协同/T细胞桥接"
+  },
+  {
+   "id": "adc_eng",
+   "pillar": "ab_conj",
+   "name": "ADC 连接子、载荷与定点偶联",
+   "focus": "可裂解连接子、DXd 拓扑异构酶载荷与均一 DAR 偶联工艺"
+  },
+  {
+   "id": "rad_eng",
+   "pillar": "ab_conj",
+   "name": "放射性核素偶联 (RDC) 与诊疗一体",
+   "focus": "DOTA 螯合剂、PSMA/SSTR 配体与 α/β 核素精准内照射"
+  },
+  {
+   "id": "na_mech",
+   "pillar": "na_mrna",
+   "name": "ASO 与 siRNA 化学修饰骨架",
+   "focus": "2'-MOE/2'-F/PS 硫代修饰抵御核酸酶降解并实现长效基因沉默"
+  },
+  {
+   "id": "na_deliv",
+   "pillar": "na_mrna",
+   "name": "GalNAc 肝靶向、LNP 与肝外递送",
+   "focus": "内体逃逸脂质纳米粒、肝实质细胞靶向与中枢/肌肉肝外偶联"
+  },
+  {
+   "id": "mrna_eng",
+   "pillar": "na_mrna",
+   "name": "mRNA 转录、加帽修饰与个体化疫苗",
+   "focus": "假尿苷修饰逃逸先天免疫、共转录加帽与单患者肿瘤新抗原定制"
+  },
+  {
+   "id": "na_mfg",
+   "pillar": "na_mrna",
+   "name": "寡核苷酸固相合成与酶法连接",
+   "focus": "亚磷酰胺循环合成、色谱纯化与新一代水相酶法绿色连接"
+  },
+  {
+   "id": "gene_edit",
+   "pillar": "gene_cell",
+   "name": "CRISPR、碱基编辑与先导编辑",
+   "focus": "从靶向双链切割演进至无断裂单碱基转换与精准片段写入"
+  },
+  {
+   "id": "viral_vec",
+   "pillar": "gene_cell",
+   "name": "AAV 与慢病毒载体工程及生产",
+   "focus": "组织嗜性衣壳改造（穿透血脑屏障）与三质粒/杆状病毒规模化制备"
+  },
+  {
+   "id": "cell_eng",
+   "pillar": "gene_cell",
+   "name": "自体、异体通用与体内原位 CAR-T",
+   "focus": "嵌合抗原受体共刺激域设计、封闭式制备与 LNP 体内原位重编程"
+  },
+  {
+   "id": "seq_omics",
+   "pillar": "omics_dx",
+   "name": "测序演进与单细胞/空间多组学",
+   "focus": "从 Sanger/PCR 到高通量 NGS、单细胞转录组与空间原位图谱"
+  },
+  {
+   "id": "liq_cdx",
+   "pillar": "omics_dx",
+   "name": "伴随诊断、液体活检 (ctDNA) 与早筛",
+   "focus": "肿瘤驱动基因分型、IHC 靶点表达分级与外周血无创耐药监测"
+  },
+  {
+   "id": "poct_screen",
+   "pillar": "omics_dx",
+   "name": "快速全基因组、家系筛查与即时检测",
+   "focus": "危重遗传病极速 WGS 确诊、新生儿/家系筛查与连续动态监测"
+  },
+  {
+   "id": "human_model",
+   "pillar": "pre_model",
+   "name": "类器官 (PDO)、器官芯片与动物模型",
+   "focus": "三维微器官与微流控芯片模拟人体真实肿瘤微环境与屏障"
+  },
+  {
+   "id": "tox_eval",
+   "pillar": "pre_model",
+   "name": "早期安全性排雷与非人灵长类毒理",
+   "focus": "体外 ADMET、Ames 致突变、hERG 钾通道与大动物免疫毒理"
+  },
+  {
+   "id": "bio_up_down",
+   "pillar": "cmc_form",
+   "name": "细胞高密度强化培养与层析放行",
+   "focus": "CHO 灌流培养、一次性反应器、蛋白 A 亲和层析与 PAT/MAM 实时质控"
+  },
+  {
+   "id": "form_device",
+   "pillar": "cmc_form",
+   "name": "连续流制造、无菌制剂与注射器械",
+   "focus": "连续流合成、口服固体连续压片、无菌冻干隔离灌装与自动注射笔"
+  }
+ ],
+ "settings": [
+  {
+   "id": "neoadj",
+   "name": "新辅助",
+   "group": "early",
+   "en": "neoadjuvant"
+  },
+  {
+   "id": "periop",
+   "name": "围手术期",
+   "group": "early",
+   "en": "perioperative"
+  },
+  {
+   "id": "adj",
+   "name": "辅助",
+   "group": "early",
+   "en": "adjuvant"
+  },
+  {
+   "id": "consol",
+   "name": "放化疗后巩固",
+   "group": "early",
+   "en": "consolidation after chemoradiation"
+  },
+  {
+   "id": "l1",
+   "name": "一线",
+   "group": "adv",
+   "en": "first-line"
+  },
+  {
+   "id": "maint",
+   "name": "维持",
+   "group": "adv",
+   "en": "maintenance"
+  },
+  {
+   "id": "l2",
+   "name": "二线 / 经治",
+   "group": "adv",
+   "en": "second-line or previously treated"
+  },
+  {
+   "id": "l3",
+   "name": "三线及以后",
+   "group": "adv",
+   "en": "third-line or later"
+  },
+  {
+   "id": "any",
+   "name": "未限定线数",
+   "group": "adv",
+   "en": "line not specified"
+  },
+  {
+   "id": "tx",
+   "name": "治疗",
+   "group": "non",
+   "en": "treatment"
+  },
+  {
+   "id": "risk",
+   "name": "事件风险降低",
+   "group": "non",
+   "en": "risk reduction of events"
+  },
+  {
+   "id": "prev",
+   "name": "预防",
+   "group": "non",
+   "en": "prevention"
+  }
+ ],
+ "regstatus": [
+  {
+   "id": "approved",
+   "name": "已批准",
+   "rank": 6
+  },
+  {
+   "id": "accel",
+   "name": "加速 / 附条件批准",
+   "rank": 5
+  },
+  {
+   "id": "filed",
+   "name": "已申报",
+   "rank": 4
+  },
+  {
+   "id": "p3",
+   "name": "III 期",
+   "rank": 3
+  },
+  {
+   "id": "crl",
+   "name": "未获批（CRL / 不批准）",
+   "rank": 1
+  },
+  {
+   "id": "failed",
+   "name": "III 期失败",
+   "rank": 1
+  },
+  {
+   "id": "withdrawn",
+   "name": "已撤回",
+   "rank": 0
+  },
+  {
+   "id": "none",
+   "name": "未开展",
+   "rank": 0
+  }
+ ],
+ "conf": [
+  {
+   "id": "A",
+   "name": "已核对官方来源",
+   "desc": "FDA / NMPA / CDE / 说明书 / 公司公告 / 试验登记，经人或 Claude 打开核对过"
+  },
+  {
+   "id": "B",
+   "name": "有来源，未逐条核对",
+   "desc": "附了链接（新闻、综述、外部模型调研），没有人工核对"
+  },
+  {
+   "id": "C",
+   "name": "未核实",
+   "desc": "没有来源，来自模型知识或推断"
+  }
+ ],
+ "dealtypes": [
+  {
+   "id": "license",
+   "name": "授权许可"
+  },
+  {
+   "id": "codev",
+   "name": "共同开发"
+  },
+  {
+   "id": "cocomm",
+   "name": "共同商业化"
+  },
+  {
+   "id": "acquire",
+   "name": "收购"
+  },
+  {
+   "id": "option",
+   "name": "选择权"
+  },
+  {
+   "id": "promote",
+   "name": "推广 / 经销"
+  },
+  {
+   "id": "royalty",
+   "name": "特许权使用费交易"
+  }
+ ],
+ "territories": [
+  {
+   "id": "global",
+   "name": "全球"
+  },
+  {
+   "id": "exCN",
+   "name": "中国以外"
+  },
+  {
+   "id": "CA",
+   "name": "加拿大"
+  },
+  {
+   "id": "exKR",
+   "name": "全球（韩国除外）"
+  },
+  {
+   "id": "exJP",
+   "name": "全球（日本除外）"
+  },
+  {
+   "id": "US",
+   "name": "美国"
+  },
+  {
+   "id": "EU",
+   "name": "欧洲"
+  },
+  {
+   "id": "JP",
+   "name": "日本"
+  },
+  {
+   "id": "CN",
+   "name": "中国（含港澳台）"
+  },
+  {
+   "id": "mainland",
+   "name": "中国大陆"
+  },
+  {
+   "id": "KR",
+   "name": "韩国"
+  },
+  {
+   "id": "row",
+   "name": "其他地区"
+  }
+ ],
+ "rightkinds": [
+  {
+   "id": "dev",
+   "name": "研发"
+  },
+  {
+   "id": "mfg",
+   "name": "生产"
+  },
+  {
+   "id": "comm",
+   "name": "商业化"
+  }
+ ],
+ "dealstatus": [
+  {
+   "id": "active",
+   "name": "有效"
+  },
+  {
+   "id": "pending",
+   "name": "待完成"
+  },
+  {
+   "id": "terminated",
+   "name": "已终止"
+  }
+ ],
+ "trialstatus": [
+  {
+   "id": "positive",
+   "name": "达到主要终点",
+   "color": "#41d98a"
+  },
+  {
+   "id": "mixed",
+   "name": "部分达到",
+   "color": "#ffcc4d"
+  },
+  {
+   "id": "negative",
+   "name": "未达到主要终点",
+   "color": "#ff5470"
+  },
+  {
+   "id": "ongoing",
+   "name": "进行中",
+   "color": "#9483ff"
+  },
+  {
+   "id": "terminated",
+   "name": "提前终止",
+   "color": "#8b98a8"
+  }
+ ],
+ "trialphase": [
+  {
+   "id": "p3",
+   "name": "III 期"
+  },
+  {
+   "id": "p2",
+   "name": "II 期"
+  },
+  {
+   "id": "p1",
+   "name": "I 期"
+  },
+  {
+   "id": "p2p3",
+   "name": "II/III 期"
+  },
+  {
+   "id": "p4",
+   "name": "IV 期 / 上市后"
+  }
+ ],
+ "endpoints": [
+  {
+   "id": "PFS",
+   "name": "无进展生存期",
+   "better": "high",
+   "hr": true
+  },
+  {
+   "id": "OS",
+   "name": "总生存期",
+   "better": "high",
+   "hr": true
+  },
+  {
+   "id": "EFS",
+   "name": "无事件生存期",
+   "better": "high",
+   "hr": true
+  },
+  {
+   "id": "DFS",
+   "name": "无病生存期",
+   "better": "high",
+   "hr": true
+  },
+  {
+   "id": "ORR",
+   "name": "客观缓解率",
+   "better": "high",
+   "hr": false
+  },
+  {
+   "id": "PCR",
+   "name": "病理完全缓解率",
+   "better": "high",
+   "hr": false
+  },
+  {
+   "id": "DOR",
+   "name": "缓解持续时间",
+   "better": "high",
+   "hr": true
+  },
+  {
+   "id": "体重",
+   "name": "体重变化（%）",
+   "better": "low",
+   "hr": false
+  },
+  {
+   "id": "HBA1C",
+   "name": "糖化血红蛋白变化",
+   "better": "low",
+   "hr": false
+  },
+  {
+   "id": "MACE",
+   "name": "主要心血管不良事件",
+   "better": "low",
+   "hr": true
+  }
+ ],
+ "roletypes": [
+  {
+   "id": "pharma",
+   "name": "药企"
+  },
+  {
+   "id": "infra",
+   "name": "工具与基础设施"
+  },
+  {
+   "id": "cxo",
+   "name": "研发生产外包"
+  },
+  {
+   "id": "platform",
+   "name": "技术平台"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><a class="home" id="homeLink" href="#" hidden>← 财务看板 <span>Dashboard</span></a><b>疾病金字塔</b><span class="eyebrow">DISEASE PYRAMID</span><span class="stat" id="hud-stat"></span></div>
+    <div class="search"><input id="q" type="search" placeholder="搜疾病、靶点、药物、技术  /" autocomplete="off" aria-label="搜索"><div class="sres" id="sres" hidden></div></div>
+  </header>
+  <main class="stage">
+    <section class="viewport" id="vp" aria-label="三维疾病金字塔">
+      <canvas id="gl"></canvas>
+      <div class="labels" id="labels"></div>
+      <div class="legend" id="legend"></div>
+      <div class="tip" id="tip" hidden></div>
+      <div class="bigyear" id="bigyear" hidden></div>
+      <div class="jhud" id="jhud" hidden></div>
+      <div class="nogl" id="nogl" hidden><div><b>这台设备上无法显示三维金字塔</b><br>WebGL 不可用或三维库没有加载。左右两侧的面板仍可浏览全部内容。</div></div>
+    </section>
+    <aside class="rail" id="rail" aria-label="疾病与路线"></aside>
+    <aside class="ledger" id="ledger" aria-live="polite"></aside>
+    <div class="bbar" id="bbar">
+      <button class="play" id="play">▶ 年代演进</button>
+      <div class="eras"><button data-era="1965">1965</button><button data-era="1988">1988</button><button data-era="2004">2004</button><button data-era="2015">2015</button><button data-era="2026">2026+</button></div>
+      <input id="yr" type="range" min="1950" max="2026" step="1" value="2026" aria-label="年份">
+      <b class="num" id="yrv">2026+</b>
+      <span class="hint">拖动旋转 · 滚轮缩放 · 点任意点追踪 · Esc 返回</span>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,1198 @@
+[
+ {
+  "id": "flaura",
+  "name": "FLAURA",
+  "nct": "NCT02296125",
+  "registry": "https://clinicaltrials.gov/study/NCT02296125",
+  "population": "既往未接受晚期系统治疗的 EGFR ex19del/L858R 晚期 NSCLC",
+  "design": "P3 随机双盲；N=556",
+  "arms": "Osimertinib vs gefitinib/erlotinib",
+  "endpoint": "PFS（INV）",
+  "results": [
+   {
+    "metric": "mPFS",
+    "value": "18.9 vs 10.2 mo；Δ+8.7 mo；HR 0.46（95% CI 0.37–0.57），p<0.001",
+    "date": "2017-11-18",
+    "source_index": 0
+   },
+   {
+    "metric": "mOS（关键次要终点）",
+    "value": "38.6 vs 31.8 mo；Δ+6.8 mo；HR 0.80（95.05% CI 0.64–1.00），p=0.046",
+    "date": "2020-01-02",
+    "source_index": 1
+   }
+  ],
+  "sources": [
+   {
+    "label": "NEJM：FLAURA 初始 PFS",
+    "date": "2017-11-18",
+    "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1713137"
+   },
+   {
+    "label": "NEJM：FLAURA 最终 OS",
+    "date": "2020-01-02",
+    "url": "https://www.nejm.org/doi/abs/10.1056/NEJMoa1913662"
+   }
+  ],
+  "date": "2020-01-02",
+  "company": "AstraZeneca",
+  "mechanism": "第三代不可逆 EGFR TKI；针对敏感突变及 T790M，不能据此认定覆盖所有耐药机制。",
+  "route": "治疗组：osimertinib 80 mg PO QD；对照组同为口服 TKI。",
+  "safety": "所引结果未完整摘录安全性；见原始来源。",
+  "conclusion": "建立经典 EGFR 初治的第三代 TKI 疗效基准。",
+  "gap": "疾病进展仍会发生；研发问题转向一线联合强化、耐药后分层和中枢病灶管理。此句为依据研究结果归纳的研发问题。",
+  "regulatory": ""
+ },
+ {
+  "id": "flaura2",
+  "name": "FLAURA2",
+  "nct": "NCT04035486",
+  "registry": "https://clinicaltrials.gov/study/NCT04035486",
+  "population": "EGFR ex19del/L858R 局部晚期/转移性 NSCLC；晚期未系统治疗",
+  "design": "P3 随机开放；N=557（279 vs 278）",
+  "arms": "Osimertinib + platinum/pemetrexed vs osimertinib",
+  "endpoint": "PFS（INV）；OS 为关键次要终点",
+  "results": [
+   {
+    "metric": "mPFS",
+    "value": "25.5 vs 16.7 mo；Δ+8.8 mo；HR 0.62（95% CI 0.49–0.79），p<0.0001",
+    "date": "2024-02-16",
+    "source_index": 0
+   },
+   {
+    "metric": "最终 mOS",
+    "value": "47.5 vs 37.6 mo；Δ+9.9 mo；HR 0.77（95% CI 0.61–0.96），p=0.0202",
+    "date": "2025-09-07",
+    "data_cutoff": "2025-06-12",
+    "source_index": 1
+   }
+  ],
+  "sources": [
+   {
+    "label": "FDA：联合化疗批准与 PFS",
+    "date": "2024-02-16",
+    "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-osimertinib-chemotherapy-egfr-mutated-non-small-cell-lung-cancer"
+   },
+   {
+    "label": "AstraZeneca：FLAURA2 最终 OS（WCLC 2025）",
+    "date": "2025-09-07",
+    "url": "https://www.astrazeneca.com/media-centre/press-releases/2025/tagrisso-plus-chemotherapy-demonstrated-a-median-overall-survival-of-nearly-four-years.html"
+   },
+   {
+    "label": "NEJM：PFS 原始论文与机制边界",
+    "date": "2023",
+    "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2306434"
+   }
+  ],
+  "date": "2025-09-07",
+  "company": "AstraZeneca",
+  "mechanism": "EGFR 抑制联合细胞毒治疗；获益已由随机研究证实，具体增益机制不能仅由疗效数字推断。",
+  "route": "两组均 osimertinib 80 mg PO QD；联合组增加 IV platinum+pemetrexed 4 周期，再行 pemetrexed 维持。输注与骨髓抑制负担需与口服单药分开呈现。",
+  "safety": "2025 OS 更新：Grade≥3 全因 AEs 70% vs 34%；历史初次分析为 64% vs 27%，不能混用随访时点。",
+  "conclusion": "一线加入化疗不仅延长 PFS，也已有最终 OS 阳性证据。",
+  "gap": "谁更需要一线强化、谁更适合保留低负担单药，以及强化后进展如何序贯；这些属于待分层回答的问题。",
+  "regulatory": "美国 FDA 2024-02-16 批准该联合方案；2025-09-07 有最终 OS 更新。"
+ },
+ {
+  "id": "mariposa",
+  "name": "MARIPOSA",
+  "nct": "NCT04487080",
+  "registry": "https://clinicaltrials.gov/study/NCT04487080",
+  "population": "EGFR ex19del/L858R 局部晚期/转移性 NSCLC；晚期未系统治疗",
+  "design": "P3；全研究 N=1074；关键比较 429 vs 429，另有 lazertinib 单药臂",
+  "arms": "Amivantamab + lazertinib vs osimertinib",
+  "endpoint": "PFS（BICR）；OS 为关键次要终点",
+  "results": [
+   {
+    "metric": "mPFS",
+    "value": "23.7 vs 16.6 mo；Δ+7.1 mo；HR 0.70（95% CI 0.58–0.85），p=0.0002",
+    "date": "2024-08-19",
+    "source_index": 0
+   },
+   {
+    "metric": "最终 OS",
+    "value": "HR 0.75（95% CI 0.61–0.92），p=0.005；3-y OS 60% vs 51%（Δ+9 pp）",
+    "date": "2025-09-07",
+    "source_index": 1
+   }
+  ],
+  "sources": [
+   {
+    "label": "FDA：MARIPOSA 批准证据",
+    "date": "2024-08-19",
+    "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-lazertinib-amivantamab-vmjw-non-small-lung-cancer"
+   },
+   {
+    "label": "NEJM/PubMed：最终 OS 与安全性",
+    "date": "2025-09-07",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40923797/"
+   }
+  ],
+  "date": "2025-09-07",
+  "company": "Johnson & Johnson",
+  "mechanism": "EGFR×MET 双抗与第三代 EGFR TKI 联合，覆盖受体外部及细胞内激酶环节。",
+  "route": "研究方案为 IV amivantamab + PO lazertinib 240 mg QD vs PO osimertinib；该研究疗效结果不能直接改写成皮下给药试验结果。皮下剂型另见 PALOMA-3。",
+  "safety": "2025 OS 论文：Grade≥3 AEs 80% vs 52%；皮肤毒性、VTE、输注反应是需要展示的负担。FDA 2024 批准说明强调联用前 4 个月预防性抗凝。",
+  "conclusion": "无化疗的一线联合强化路径已有 PFS 与 OS 获益，但并非低负担治疗。",
+  "gap": "综合生存获益、皮肤毒性、血栓及门诊给药负担进行患者分层；不能与 FLAURA2 做跨试验疗效排名。",
+  "regulatory": "美国 FDA 2024-08-19 批准；最终 OS 论文在线发表于 2025-09-07。"
+ },
+ {
+  "id": "papillon",
+  "name": "PAPILLON",
+  "nct": "NCT04538664",
+  "registry": "https://clinicaltrials.gov/study/NCT04538664",
+  "population": "EGFR ex20ins 局部晚期/转移性 NSCLC 初治",
+  "design": "P3 随机开放；N=308",
+  "arms": "Amivantamab + carboplatin/pemetrexed vs carboplatin/pemetrexed",
+  "endpoint": "PFS（BICR）",
+  "results": [
+   {
+    "metric": "mPFS",
+    "value": "11.4 vs 6.7 mo；Δ+4.7 mo；HR 0.40（95% CI 0.30–0.53），p<0.0001",
+    "date": "2024-03-01",
+    "source_index": 0
+   }
+  ],
+  "sources": [
+   {
+    "label": "FDA：PAPILLON 批准证据",
+    "date": "2024-03-01",
+    "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-amivantamab-vmjw-egfr-exon-20-insertion-mutated-non-small-cell-lung-cancer-indications"
+   }
+  ],
+  "date": "2024-03-01",
+  "company": "Johnson & Johnson",
+  "mechanism": "EGFR×MET 双抗联合化疗；独立于经典 ex19del/L858R 分支展示。",
+  "route": "原研究为 IV 双抗+IV 化疗；对照为 IV 化疗。",
+  "safety": "皮疹、甲毒性、口腔炎、输注反应、乏力和水肿等需结合化疗负担查看。",
+  "conclusion": "将 EGFR ex20ins 的一线随机证据从化疗基准推进至靶向联合化疗。",
+  "gap": "2024 批准资料所载 OS 当时未成熟；此处不代替后续 OS 更新。长期控制、中枢疾病和联合后下一线仍需跟踪。",
+  "regulatory": "美国 FDA 2024-03-01 批准一线联合方案。"
+ },
+ {
+  "id": "mariposa2",
+  "name": "MARIPOSA-2",
+  "nct": "NCT04988295",
+  "registry": "https://clinicaltrials.gov/study/NCT04988295",
+  "population": "EGFR ex19del/L858R 局部晚期/转移性 NSCLC；osimertinib 治疗后进展",
+  "design": "P3 随机开放；全研究 N=657，含 3 臂；勿将全研究 N 当作两臂样本总数",
+  "arms": "Amivantamab + carboplatin/pemetrexed vs carboplatin/pemetrexed",
+  "endpoint": "PFS（BICR）",
+  "results": [
+   {
+    "metric": "mPFS",
+    "value": "6.3 vs 4.2 mo；Δ+2.1 mo；HR 0.48（95% CI 0.36–0.64），p<0.0001",
+    "date": "2024-09-19",
+    "source_index": 0
+   },
+   {
+    "metric": "确认 ORR（BICR）",
+    "value": "53% vs 29%；Δ+24 pp；p<0.0001",
+    "date": "2024-09-19",
+    "source_index": 0
+   }
+  ],
+  "sources": [
+   {
+    "label": "FDA：MARIPOSA-2 及 OS 统计边界",
+    "date": "2024-09-19",
+    "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-amivantamab-vmjw-carboplatin-and-pemetrexed-non-small-cell-lung-cancer-egfr-exon-19"
+   }
+  ],
+  "date": "2024-09-19",
+  "company": "Johnson & Johnson",
+  "mechanism": "EGFR×MET 双抗联合化疗，按奥希替尼进展场景入组，并非只招募 MET 扩增患者。",
+  "route": "原研究为 IV 双抗+IV 化疗 vs IV 化疗。",
+  "safety": "所引结果未完整摘录安全性；见原始来源。",
+  "conclusion": "奥希替尼进展后存在有效的非耐药标志物限定联合路径，但中位控制时间仍有限。",
+  "gap": "FDA 2024 公告中的 OS 二次期中分析未达统计学显著（HR 0.73，95% CI 0.54–0.99）；不能仅因 CI 未跨 1 就称 OS 阳性。更精准耐药分层和更长持续控制是后续研究问题。",
+  "regulatory": "美国 FDA 2024-09-19 批准 EGFR TKI 进展后适应证；试验本身是 osimertinib 进展人群。"
+ },
+ {
+  "id": "wukong1b",
+  "name": "WU-KONG1B",
+  "nct": "NCT03974022",
+  "registry": "https://clinicaltrials.gov/study/NCT03974022",
+  "population": "EGFR ex20ins 局部晚期/转移性 NSCLC；含铂化疗中/后进展",
+  "design": "多国开放、剂量随机研究；FDA 200 mg 主要疗效集 n=85",
+  "arms": "Sunvozertinib 200 mg；所列疗效集无标准治疗对照（非 PBO）",
+  "endpoint": "确认 ORR（BIRC）；DOR 为附加疗效指标",
+  "results": [
+   {
+    "metric": "ORR",
+    "value": "46%（95% CI 35–57）；无标准治疗对照，组间 p 不适用",
+    "date": "2025-07-02",
+    "source_index": 0
+   },
+   {
+    "metric": "mDOR",
+    "value": "11.1 mo（95% CI 8.2–NE）",
+    "date": "2025-07-02",
+    "source_index": 0
+   }
+  ],
+  "sources": [
+   {
+    "label": "FDA：sunvozertinib 加速批准",
+    "date": "2025-07-02",
+    "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-sunvozertinib-metastatic-non-small-cell-lung-cancer-egfr-exon-20"
+   }
+  ],
+  "date": "2025-07-02",
+  "company": "Dizal（迪哲医药）",
+  "mechanism": "针对 EGFR ex20ins 的口服 EGFR TKI。",
+  "route": "Sunvozertinib 200 mg PO QD，随餐；口服路径的就诊负担与静脉方案不同，但不能据此认定疗效更强或总体安全性更优。",
+  "safety": "FDA 列出 ILD/肺炎、胃肠道、皮肤、眼部毒性等警示。",
+  "conclusion": "为含铂后 ex20ins 提供有应答证据的口服路径。",
+  "gap": "加速批准所依据 ORR/DOR 不能替代随机 PFS/OS 确证；不同给药路线的净获益与序贯位置需继续验证。",
+  "regulatory": "美国 FDA 2025-07-02 加速批准；本条引用该次审批证据，不声称已核验 2026 全部确证进展。"
+ },
+ {
+  "id": "paloma3",
+  "name": "PALOMA-3",
+  "nct": "NCT05388669",
+  "registry": "https://clinicaltrials.gov/study/NCT05388669",
+  "population": "EGFR ex19del/L858R 晚期 NSCLC；原随机研究为 osimertinib 与含铂化疗后进展",
+  "design": "P3 随机开放；N=418",
+  "arms": "SC amivantamab/hyaluronidase + lazertinib vs IV amivantamab + lazertinib",
+  "endpoint": "共同主要终点为 PK 非劣效/可比性（Ctrough 与 AUC）；ORR/PFS/OS 另列，不能包装为以 OS 优效为主的研究。",
+  "results": [
+   {
+    "metric": "PK 可比性",
+    "value": "Q2W：Cycle 2 AUC GMR 1.03（90% CI 0.98–1.09）；稳态 Ctrough GMR 1.43（90% CI 1.27–1.61）",
+    "date": "2025-12-17",
+    "source_index": 0
+   },
+   {
+    "metric": "给药相关反应",
+    "value": "SC systemic ARR 13% vs IV IRR 66%；Δ−53 pp；两组术语按 FDA 原文区分",
+    "date": "2025-12-17",
+    "source_index": 0
+   }
+  ],
+  "sources": [
+   {
+    "label": "FDA：SC 剂型批准与桥接证据",
+    "date": "2025-12-17",
+    "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-amivantamab-and-hyaluronidase-lpuj-subcutaneous-injection"
+   },
+   {
+    "label": "JCO/PubMed：原始 PALOMA-3 结果与给药时间",
+    "date": "2024-06-10",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38857463/"
+   }
+  ],
+  "date": "2025-12-17",
+  "company": "Johnson & Johnson",
+  "mechanism": "同一 EGFR×MET 双抗改变剂型/给药路线；共配透明质酸酶支持皮下给药，伴口服 lazertinib。",
+  "route": "SC 注射 vs IV 输注；两组均伴 PO lazertinib。论文首剂给药时间 4.8 min vs 5 h，指实际给药时间，不等于全部门诊停留时间。",
+  "safety": "所引结果未完整摘录安全性；见原始来源。",
+  "conclusion": "将长期治疗的给药时间与反应负担纳入研发价值；FDA 描述 ORR/PFS 无明显差异、未见 OS 不利信号。",
+  "gap": "降低给药反应并不消除皮肤毒性、VTE 或 ILD 等其他风险；2024 探索性 OS 信号不宜当作确定的生存优效结论。",
+  "regulatory": "美国 FDA 2025-12-17 批准 SC 剂型覆盖 IV amivantamab 已批准的成人适应证；注册桥接范围不等于 PALOMA-3 实际入组人群范围。"
+ },
+ {
+  "id": "adaura",
+  "name": "ADAURA",
+  "nct": "NCT02511106",
+  "registry": "https://clinicaltrials.gov/study/NCT02511106",
+  "population": "完全切除的 EGFR ex19del/L858R、IB–IIIA 期 NSCLC（试验按 AJCC 第7版）；可有或无既往术后辅助化疗。",
+  "design": "P3 随机双盲；N=682（339 vs 343）",
+  "arms": "Adjuvant osimertinib vs PBO",
+  "endpoint": "II–IIIA 人群 DFS（INV）；全体 IB–IIIA DFS 与 OS 为次要终点。",
+  "results": [
+   {
+    "metric": "24-mo DFS（II–IIIA，主要终点人群）",
+    "value": "90% vs 44%；Δ+46 pp；HR 0.17（99.06% CI 0.11–0.26），p<0.001",
+    "date": "2020-09-19",
+    "source_index": 0
+   },
+   {
+    "metric": "5-y OS（全体 IB–IIIA）",
+    "value": "88% vs 78%；Δ+10 pp；HR 0.49（95.03% CI 0.34–0.70），p<0.001",
+    "date": "2023-06-04",
+    "source_index": 1
+   }
+  ],
+  "sources": [
+   {
+    "label": "NEJM/PubMed：ADAURA 原始 DFS",
+    "date": "2020-09-19",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32955177/"
+   },
+   {
+    "label": "NEJM/PubMed：ADAURA 最终 OS",
+    "date": "2023-06-04",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37272535/"
+   },
+   {
+    "label": "FDA：审批日期与适应证原始记录",
+    "date": "2020-12-18",
+    "url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=445214"
+   },
+   {
+    "label": "FDA 官方审批通知",
+    "date": "2020-12-18",
+    "url": "https://content.govdelivery.com/accounts/USFDA/bulletins/2b1ebee"
+   }
+  ],
+  "date": "2023-06-04",
+  "company": "AstraZeneca",
+  "mechanism": "第三代 EGFR TKI 前移至术后辅助场景，减少复发；不替代完整手术切除，也不能依据本试验证明可免除适用的辅助化疗。",
+  "route": "Osimertinib 80 mg PO QD vs PO PBO；计划治疗 3 年，或直至复发/达到停药条件。",
+  "safety": "长期口服依从性与 EGFR TKI 已知毒性需要管理；OS 论文未发现改变既有安全性特征的新信号。",
+  "conclusion": "研发目标由缩小晚期肿瘤前移至术后防复发，且已有随机 OS 获益证据。",
+  "gap": "哪些术后风险人群需要更长或更短治疗、停药后复发如何处理，以及未来能否用残留病灶指标优化治疗；这些是研发问题，不是 ADAURA 已证实结论。",
+  "regulatory": "美国 FDA 2020-12-18 批准肿瘤切除后 EGFR ex19del/L858R NSCLC 辅助治疗；2023-06-04 发表计划最终 OS 分析。"
+ },
+ {
+  "id": "laura",
+  "name": "LAURA",
+  "nct": "NCT03521154",
+  "registry": "https://clinicaltrials.gov/study/NCT03521154",
+  "population": "不可切除 III 期、EGFR ex19del/L858R NSCLC；同步或序贯含铂根治性放化疗期间及之后未进展。试验要求完成放化疗后 42 天内随机。",
+  "design": "P3 随机双盲；N=216（143 vs 73）",
+  "arms": "Post-CRT osimertinib vs PBO",
+  "endpoint": "PFS（BICR）；OS 为附加疗效终点。",
+  "results": [
+   {
+    "metric": "mPFS",
+    "value": "39.1 vs 5.6 mo；Δ+33.5 mo；HR 0.16（95% CI 0.10–0.24），p<0.001",
+    "date": "2024-09-25",
+    "source_index": 0
+   },
+   {
+    "metric": "第二次期中 OS 更新",
+    "value": "HR 0.67（95% CI 0.40–1.14），成熟度 31%；mOS 58.8 vs 54.1 mo；未证实统计学显著 OS 获益",
+    "date": "2025-03-25",
+    "data_cutoff": "2024-11-29",
+    "source_index": 1
+   }
+  ],
+  "sources": [
+   {
+    "label": "FDA：LAURA 批准、人群、NCT 与 PFS",
+    "date": "2024-09-25",
+    "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-osimertinib-locally-advanced-unresectable-stage-iii-non-small-cell-lung-cancer"
+   },
+   {
+    "label": "AstraZeneca：ELCC 2025 LAURA OS 更新",
+    "date": "2025-03-25",
+    "url": "https://www.astrazeneca.com/media-centre/press-releases/2025/new-study-results-reinforce-tagrisso-as-the-backbone-therapy-for-egfr-mutated-lung-cancer-across-stages-and-settings.html"
+   },
+   {
+    "label": "NEJM/PubMed：LAURA 原始结果与安全性",
+    "date": "2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38828946/"
+   },
+   {
+    "label": "LAURA 后续结果论文：核对 OS 截止日期",
+    "date": "2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42714840/"
+   }
+  ],
+  "date": "2025-03-25",
+  "company": "AstraZeneca",
+  "mechanism": "在局部根治性治疗后持续抑制 EGFR 驱动疾病；属于不可切除局晚期路径，不能归入术后辅助。",
+  "route": "Osimertinib 80 mg PO QD vs PO PBO，直至进展或不可接受毒性；不同于 ADAURA 固定 3 年设计。",
+  "safety": "初始论文：Grade≥3 AEs 35% vs 12%；放射性肺炎 48% vs 38%（多数 G1–2）。需要把放化疗后肺部毒性纳入获益评估。",
+  "conclusion": "为 EGFR 突变不可切除 III 期建立放化疗后的靶向路径，显著延长 PFS；截至所列 2025 OS 更新尚不能称 OS 阳性。",
+  "gap": "更成熟 OS、长期连续治疗的净获益与肺部毒性管理；不能把 PFS 延长直接表述为治愈率提升，也不能根据不同研究数字与 durvalumab 排名。",
+  "regulatory": "美国 FDA 2024-09-25 批准该局晚期适应证；本条列入 2025-03-25 OS 更新，非声称已覆盖全部 2026 后续数据。"
+ },
+ {
+  "id": "crown",
+  "name": "CROWN",
+  "nct": "NCT03052608",
+  "registry": "https://clinicaltrials.gov/study/NCT03052608",
+  "population": "初治晚期 ALK+ NSCLC；含符合条件的无症状、神经稳定 CNS 转移患者",
+  "design": "P3 · N=296",
+  "arms": "Lorlatinib 100 mg PO QD (n=149) vs crizotinib 250 mg PO BID (n=147)",
+  "endpoint": "PFS by BICR；不能与 5 年研究者评估口径混写",
+  "results": [
+   {
+    "metric": "5年疗效（INV）",
+    "value": "5-y PFS（INV，事后随访分析）60% vs 8% (+52 pp); mPFS NR vs 9.1 mo; HR 0.19 (95% CI 0.13–0.27); P 值本次更新未报告。颅内进展 HR 0.06 (95% CI 0.03–0.12)。",
+    "date": "2024-05-31"
+   }
+  ],
+  "sources": [
+   {
+    "label": "5 年论文 / PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38819031/"
+   },
+   {
+    "label": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/study/NCT03052608"
+   },
+   {
+    "label": "FDA 2025 标签",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/210868Orig1s006lbl.pdf"
+   },
+   {
+    "label": "ASCO 2026 7 年更新摘要",
+    "url": "https://ascopubs.org/doi/10.1200/JCO.2026.44.16_suppl.8502"
+   }
+  ],
+  "date": "2024-05-31",
+  "company": "Pfizer",
+  "mechanism": "Lorlatinib 抑制 ALK 激酶；全身与 CNS 疗效分别观察。",
+  "route": "Lorlatinib 100 mg PO QD (n=149) vs crizotinib 250 mg PO BID (n=147)",
+  "safety": "长期安全性与既往一致；FDA 标签列有 CNS effects、血脂升高等，需与长期控制共同呈现。",
+  "conclusion": "长期控制＋颅内保护",
+  "gap": "对照为 crizotinib，不能据此断言优于全部新一代 ALK 抑制剂；长期获益同时需要管理认知/情绪和代谢毒性。进展后策略需根据耐药证据进一步分层。",
+  "regulatory": "FDA 批准成人 ALK+ 转移性 NSCLC 适应证，包含一线使用；2025 版 FDA 标签有此适应证。（2021-03-03，美国）",
+  "newer": "检索到 2026-05-27 ASCO 7 年更新摘要：mPFS 仍未达到，OS 方案规定事件数仍未达到。仅作为较新会议更新提示，主结果表采用完整 5 年论文口径。",
+  "evidenceType": "同行评议论文：5 年随访、事后分析；本次 PFS 为研究者评估"
+ },
+ {
+  "id": "codebreak200",
+  "name": "CodeBreaK 200",
+  "nct": "NCT04303780",
+  "registry": "https://clinicaltrials.gov/study/NCT04303780",
+  "population": "KRAS G12C 突变晚期 NSCLC，既往接受含铂化疗及 PD-(L)1 抑制剂后进展；不包括未控制的活动性脑转移",
+  "design": "P3 · N=345",
+  "arms": "Sotorasib 960 mg PO QD (n=171) vs docetaxel 75 mg/m² IV Q3W (n=174)",
+  "endpoint": "PFS by BICR",
+  "results": [
+   {
+    "metric": "PFS（论文）",
+    "value": "mPFS 5.6 vs 4.5 mo；HR 0.66（95% CI 0.51–0.86），p=0.0017。",
+    "date": "2023-03-04",
+    "source_index": 0
+   },
+   {
+    "metric": "OS（FDA审查材料）",
+    "value": "mOS 10.6 vs 11.3 mo；HR 1.01（95% CI 0.77–1.33），未显示 OS 改善。",
+    "date": "2023-10-05",
+    "source_index": 2
+   }
+  ],
+  "sources": [
+   {
+    "label": "原始 P3 论文 / PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36764316/"
+   },
+   {
+    "label": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/study/NCT04303780"
+   },
+   {
+    "label": "FDA ODAC 审查材料 2023-10-05",
+    "url": "https://www.fda.gov/media/172696/download",
+    "date": "2023-10-05"
+   }
+  ],
+  "date": "2023-10-05",
+  "company": "Amgen",
+  "mechanism": "Sotorasib 抑制 KRAS G12C；G12C 特异的临床证据不能外推至其他 KRAS 变异。",
+  "route": "Sotorasib 960 mg PO QD (n=171) vs docetaxel 75 mg/m² IV Q3W (n=174)",
+  "safety": "≥G3 TRAE 33% vs 40%；sotorasib 主要包括腹泻及肝酶升高。",
+  "conclusion": "G12C 已可成药",
+  "gap": "FDA 指出开放标签设计、对照组早期退出不平衡及影像评估/患者管理造成的潜在系统偏倚；不能把论文的 PFS 阳性直接标记成确证性获益已获监管认可。联合方案、耐药和更可靠的生存验证仍是研发问题。",
+  "regulatory": "Sotorasib 最初获批用于至少一线系统治疗后的 KRAS G12C NSCLC；此事件早于 CodeBreaK 200，不能归因于本研究或称本研究已完成转正。（2021-05-28，美国）",
+  "newer": "",
+  "evidenceType": "Lancet 论文刊期；另有 2023-10-05 FDA ODAC 审查材料"
+ },
+ {
+  "id": "keynote189",
+  "name": "KEYNOTE-189",
+  "nct": "NCT02578680",
+  "registry": "https://clinicaltrials.gov/study/NCT02578680",
+  "population": "初治转移性非鳞 NSCLC，无 EGFR/ALK 变异；按 PD-L1 亚组分析",
+  "design": "P3 · N=616",
+  "arms": "Pembrolizumab 200 mg Q3W＋pemetrexed＋carboplatin/cisplatin (n=410) vs PBO＋相同化疗 (n=206)；4 周期含铂后 pemetrexed 维持，pembrolizumab/PBO 最多 35 周期",
+  "endpoint": "OS 与 PFS",
+  "results": [
+   {
+    "metric": "关键结果",
+    "value": "5-y OS 19.4% vs 11.3% (+8.1 pp); OS HR 0.60 (95% CI 0.50–0.72); PFS HR 0.50 (95% CI 0.42–0.60)；本次更新 P 值未报告。",
+    "date": "2023-02-21"
+   }
+  ],
+  "sources": [
+   {
+    "label": "5 年论文全文",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082311/"
+   },
+   {
+    "label": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/study/NCT02578680"
+   }
+  ],
+  "date": "2023-02-21",
+  "company": "Merck / MSD",
+  "mechanism": "PD-1 阻断与非鳞癌含铂化疗联合；机制依据不替代具体入组人群的临床证据。",
+  "route": "Pembrolizumab 200 mg Q3W＋pemetrexed＋carboplatin/cisplatin (n=410) vs PBO＋相同化疗 (n=206)；4 周期含铂后 pemetrexed 维持，pembrolizumab/PBO 最多 35 周期",
+  "safety": "长期更新未见新的安全性问题；仍需展示化疗及免疫相关毒性负担。",
+  "conclusion": "非鳞：免疫化疗基准",
+  "gap": "5 年生存改善不等于普遍长期控制。下一代方案应验证原发免疫耐药人群、进展后治疗及降低化疗负担；本研究不证明所有驱动变异人群都适用。",
+  "regulatory": "Pembrolizumab＋pemetrexed＋platinum 获批上述一线人群；作为历史基准事件记录。（2018-08-17，美国）",
+  "newer": "",
+  "evidenceType": "同行评议论文：5 年随访"
+ },
+ {
+  "id": "keynote407",
+  "name": "KEYNOTE-407",
+  "nct": "NCT02775435",
+  "registry": "https://clinicaltrials.gov/study/NCT02775435",
+  "population": "既往未接受转移期系统治疗的转移性鳞状 NSCLC，不限 PD-L1 表达",
+  "design": "P3 · N=559",
+  "arms": "Pembrolizumab 200 mg Q3W＋carboplatin＋paclitaxel/nab-paclitaxel (n=278) vs PBO＋相同化疗 (n=281)；化疗 4 周期，pembrolizumab/PBO 最多 35 周期",
+  "endpoint": "OS 与 PFS by BICR",
+  "results": [
+   {
+    "metric": "关键结果",
+    "value": "5-y OS 18.4% vs 9.7% (+8.7 pp); OS HR 0.71 (95% CI 0.59–0.85); PFS HR 0.62 (95% CI 0.52–0.74)；本次更新 P 值未报告。",
+    "date": "2023-04-10"
+   }
+  ],
+  "sources": [
+   {
+    "label": "5 年论文 / PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36735893/"
+   },
+   {
+    "label": "5 年论文全文",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082300/"
+   },
+   {
+    "label": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/study/NCT02775435"
+   }
+  ],
+  "date": "2023-04-10",
+  "company": "Merck / MSD",
+  "mechanism": "PD-1 阻断与鳞癌含铂化疗联合；与非鳞癌方案的化疗底座不同。",
+  "route": "Pembrolizumab 200 mg Q3W＋carboplatin＋paclitaxel/nab-paclitaxel (n=278) vs PBO＋相同化疗 (n=281)；化疗 4 周期，pembrolizumab/PBO 最多 35 周期",
+  "safety": "长期论文报告毒性可管理；需要把治疗负担和获益同时纳入方案比较。",
+  "conclusion": "鳞癌：独立治疗基准",
+  "gap": "鳞癌与非鳞癌不能共用同一化疗底座或合并结果数值。需以本分支的对照基准验证新联合、后线方案和更好的患者选择。",
+  "regulatory": "FDA 批准 pembrolizumab＋carboplatin＋paclitaxel/nab-paclitaxel 用于转移性鳞状 NSCLC 一线。（2018-10-30，美国）",
+  "newer": "",
+  "evidenceType": "JCO 论文刊期：5 年随访"
+ },
+ {
+  "id": "checkmate816",
+  "name": "CheckMate 816",
+  "nct": "NCT02998528",
+  "registry": "https://clinicaltrials.gov/study/NCT02998528",
+  "population": "可切除 IB (≥4 cm)–IIIA NSCLC，AJCC 第 7 版；排除已知 EGFR 突变或 ALK 易位",
+  "design": "P3 · N=358",
+  "arms": "Nivolumab 360 mg IV Q3W＋含铂双药化疗 3 周期 (n=179) vs 含铂双药化疗 3 周期 (n=179)，随后手术",
+  "endpoint": "pCR 与 EFS；OS 为本次最终分析终点",
+  "results": [
+   {
+    "metric": "关键结果",
+    "value": "5-y OS 65.4% vs 55.0% (+10.4 pp); OS HR 0.72 (95% CI 0.523–0.998), p=0.048。",
+    "date": "2025-06-02"
+   }
+  ],
+  "sources": [
+   {
+    "label": "最终 OS 论文 / PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40454642/"
+   },
+   {
+    "label": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/study/NCT02998528"
+   },
+   {
+    "label": "FDA 2026 标签所列 CheckMate 816",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761381s012lbl.pdf"
+   }
+  ],
+  "date": "2025-06-02",
+  "company": "Bristol Myers Squibb",
+  "mechanism": "术前 PD-1 阻断联合含铂化疗；用手术相关终点及长期结局验证。",
+  "route": "Nivolumab 360 mg IV Q3W＋含铂双药化疗 3 周期 (n=179) vs 含铂双药化疗 3 周期 (n=179)，随后手术",
+  "safety": "最终更新未发现新的安全性信号；仍需关注术前毒性和完成手术的可行性。",
+  "conclusion": "术前治疗带来生存获益",
+  "gap": "本研究不能单独回答所有患者是否还需要术后免疫治疗。pCR/ctDNA 与长期结局的关联属探索性分析，不能直接当成已验证的停药或减疗标准。",
+  "regulatory": "Nivolumab＋含铂双药化疗的新辅助适应证历史获批；不应把本研究与其他围手术期 nivolumab 研究合并。（2022-03-04，美国）",
+  "newer": "",
+  "evidenceType": "NEJM 同行评议论文：计划的最终 OS 分析"
+ },
+ {
+  "id": "keynote671",
+  "name": "KEYNOTE-671",
+  "nct": "NCT03425643",
+  "registry": "https://clinicaltrials.gov/study/NCT03425643",
+  "population": "既往未治疗、可切除 II/IIIA/IIIB (N2) NSCLC，AJCC 第 8 版；不是纯驱动阴性人群研究",
+  "design": "P3 · N=797",
+  "arms": "术前 pembrolizumab＋含铂化疗 Q3W×4，术后 pembrolizumab Q3W 最多 13 周期 vs 术前 PBO＋相同化疗、术后 PBO",
+  "endpoint": "OS 与研究者评估 EFS",
+  "results": [
+   {
+    "metric": "关键结果",
+    "value": "FDA 公告：mOS NR vs 52.4 mo; HR 0.72 (95% CI 0.56–0.93), p=0.0103；mEFS NR vs 17.0 mo; HR 0.58 (95% CI 0.46–0.72), p<0.0001。两项为公告所载分析，不自行视为同一数据截止日。",
+    "date": "2023-10-16"
+   }
+  ],
+  "sources": [
+   {
+    "label": "FDA 原始公告",
+    "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-neoadjuvant-adjuvant-pembrolizumab-resectable-non-small-cell-lung-cancer"
+   },
+   {
+    "label": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/study/NCT03425643"
+   }
+  ],
+  "date": "2023-10-16",
+  "company": "Merck / MSD",
+  "mechanism": "PD-1 阻断贯穿术前与术后；随机证据评估整套围手术期策略。",
+  "route": "术前 pembrolizumab＋含铂化疗 Q3W×4，术后 pembrolizumab Q3W 最多 13 周期 vs 术前 PBO＋相同化疗、术后 PBO",
+  "safety": "术前治疗后因不良反应未能手术：6.0% vs 4.3%；已接受术前治疗及手术者因不良反应延迟手术：3.1% vs 2.5%。",
+  "conclusion": "术前术后连续干预",
+  "gap": "随机比较证明整套围手术期方案的价值，不能分离术后阶段独立贡献，也不能与 CheckMate 816 跨试验直接判定孰优。需要进一步验证疗程优化及风险分层。",
+  "regulatory": "FDA 批准 pembrolizumab＋含铂化疗新辅助，术后继续 pembrolizumab，用于可切除、肿瘤≥4 cm 或淋巴结阳性 NSCLC。（2023-10-16，美国）",
+  "newer": "",
+  "evidenceType": "FDA 审批公告所载结果；不是截至当前的最长随访"
+ },
+ {
+  "id": "pacific",
+  "name": "PACIFIC",
+  "nct": "NCT02125461",
+  "registry": "https://clinicaltrials.gov/study/NCT02125461",
+  "population": "不可切除 III 期 NSCLC，同步含铂放化疗后未进展、WHO PS 0–1；并非纯驱动阴性队列",
+  "design": "P3 · N=713",
+  "arms": "Durvalumab 10 mg/kg IV Q2W，最多 12 个月 (n=476) vs PBO (n=237)",
+  "endpoint": "OS 与 PFS by BICR",
+  "results": [
+   {
+    "metric": "关键结果",
+    "value": "5-y OS 42.9% vs 33.4% (+9.5 pp); mOS 47.5 vs 29.1 mo; HR 0.72 (95% CI 0.59–0.89)。5-y PFS 33.1% vs 19.0%; mPFS 16.9 vs 5.6 mo; HR 0.55 (95% CI 0.45–0.68)；本次长期更新 P 值未报告。",
+    "date": "2022-02-02"
+   }
+  ],
+  "sources": [
+   {
+    "label": "5 年论文 / PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35108059/"
+   },
+   {
+    "label": "ClinicalTrials.gov",
+    "url": "https://clinicaltrials.gov/study/NCT02125461"
+   }
+  ],
+  "date": "2022-02-02",
+  "company": "AstraZeneca",
+  "mechanism": "放化疗后以 PD-L1 阻断作巩固；整体结果不代表所有驱动阳性亚群的最佳路径。",
+  "route": "Durvalumab 10 mg/kg IV Q2W，最多 12 个月 (n=476) vs PBO (n=237)",
+  "safety": "适用人群是完成同步放化疗且未进展者；肺部毒性及免疫毒性属于需关注的方案负担。",
+  "conclusion": "放化疗后巩固获益",
+  "gap": "不能将 PACIFIC 的整体结果外推为所有驱动基因阳性亚群的最佳路径；应在金字塔中将驱动阳性巩固路线与免疫巩固分支区分。仍有相当比例发生进展，需验证复发风险分层和新巩固策略。",
+  "regulatory": "所核验的 IMFINZI 标签载有同步含铂放化疗后未进展的不可切除 III 期 NSCLC 适应证；这里不另行断言当前各地区 PD-L1 限制。（所引标签，美国）",
+  "newer": "",
+  "evidenceType": "同行评议论文：探索性 5 年随访"
+ },
+ {
+  "id": "aro_mapt_sc_1001",
+  "name": "AROMAPT-SC-1001",
+  "nct": "NCT07221344",
+  "registry": "https://clinicaltrials.gov/study/NCT07221344",
+  "population": "健康志愿者及早期AD；本次药效学结果仅来自健康志愿者。",
+  "design": "P1/2a，随机四盲、PBO对照、序贯剂量递增；计划N=112（约64 NHV＋至多48早期AD）；计划NHV每队列6:2、AD每队列12:4。",
+  "arms": "ARO-MAPT-SC vs PBO（0.9%生理盐水）",
+  "endpoint": "主要：安全性/TEAE；次要：PK等；本次CSF t-tau为探索性PD。",
+  "results": [
+   {
+    "metric": "D105 CSF t-tau：2.1 mg/kg，D1/8/15",
+    "value": "−40% vs PBO=NR；组间差值、可评估n、CI及P值NR",
+    "date": "2026-10-14",
+    "source_index": 1
+   },
+   {
+    "metric": "D105 CSF t-tau：6.4 mg/kg，D1/8/15",
+    "value": "−69% vs PBO=NR；组间差值、可评估n、CI及P值NR",
+    "date": "2026-10-14",
+    "source_index": 1
+   },
+   {
+    "metric": "D105 CSF t-tau：12.8 mg/kg，D1/15",
+    "value": "−73% vs PBO=NR；个体最大−85%；组间差值、可评估n、CI及P值NR",
+    "date": "2026-10-14",
+    "source_index": 1
+   },
+   {
+    "metric": "AD临床获益",
+    "value": "认知、功能及病程改善：尚未公布",
+    "date": "2026-10-14",
+    "source_index": 1
+   }
+  ],
+  "sources": [
+   {
+    "label": "ClinicalTrials.gov — NCT07221344",
+    "url": "https://clinicaltrials.gov/study/NCT07221344",
+    "date": "2026-09-18"
+   },
+   {
+    "label": "Arrowhead 2026-10-14 原始公告",
+    "url": "https://ir.arrowheadpharma.com/news-releases/news-release-details/arrowhead-pharmaceuticals-announces-aro-mapt-interim-phase-12a",
+    "date": "2026-10-14"
+   },
+   {
+    "label": "2026-10-14 Webinar完整PPT — p27、33–41",
+    "url": "https://ir.arrowheadpharma.com/static-files/b77c9783-ce77-4423-8a4d-6cb3933c4ef7",
+    "date": "2026-10-14"
+   },
+   {
+    "label": "官方Events & Presentations",
+    "url": "https://ir.arrowheadpharma.com/events-and-presentations"
+   },
+   {
+    "label": "原始公告PDF",
+    "url": "https://ir.arrowheadpharma.com/node/21396/pdf",
+    "date": "2026-10-14"
+   }
+  ],
+  "date": "2026-10-14",
+  "tables": [
+   {
+    "title": "Day 105 · CSF t-tau 变化",
+    "columns": [
+     {
+      "key": "dose",
+      "label": "SC 给药方案"
+     },
+     {
+      "key": "schedule",
+      "label": "给药日"
+     },
+     {
+      "key": "day105_mean_pct",
+      "label": "均值变化 %"
+     },
+     {
+      "key": "placebo_day105_pct",
+      "label": "安慰剂"
+     },
+     {
+      "key": "day105_evaluable_n",
+      "label": "可评估 n"
+     }
+    ],
+    "rows": [
+     {
+      "cohort": "A2",
+      "dose": "2.1 mg/kg SC",
+      "schedule": "D1/8/15",
+      "doses": 3,
+      "day105_mean_pct": -40,
+      "placebo_day105_pct": "NR（图示，未标精确值）",
+      "planned_active_n": 6,
+      "planned_placebo_n": 2,
+      "day105_evaluable_n": "NR",
+      "ci": "NR",
+      "p": "NR",
+      "source": "公司公告；PDF p33/38"
+     },
+     {
+      "cohort": "A3a",
+      "dose": "6.4 mg/kg SC",
+      "schedule": "D1/8/15",
+      "doses": 3,
+      "day105_mean_pct": -69,
+      "placebo_day105_pct": "NR（图示，未标精确值）",
+      "planned_active_n": 6,
+      "planned_placebo_n": 2,
+      "day105_evaluable_n": "NR",
+      "ci": "NR",
+      "p": "NR",
+      "source": "公司公告；PDF p33/38"
+     },
+     {
+      "cohort": "A5a",
+      "dose": "12.8 mg/kg SC",
+      "schedule": "D1/15",
+      "doses": 2,
+      "day105_mean_pct": -73,
+      "maximum_individual_pct": -85,
+      "placebo_day105_pct": "NR（图示，未标精确值）",
+      "planned_active_n": 6,
+      "planned_placebo_n": 2,
+      "day105_evaluable_n": "NR（p39有个体轨迹，未明确列可评估分母）",
+      "ci": "NR",
+      "p": "NR",
+      "source": "公司公告；PDF p33/38/39"
+     },
+     {
+      "cohort": "A4a",
+      "dose": "12.8 mg/kg SC",
+      "schedule": "D1/8/15",
+      "doses": 3,
+      "day105_mean_pct": "NR（PDF p38另有此组曲线，公告未给精确数值）",
+      "day105_evaluable_n": "NR",
+      "source": "PDF p33/38；不从图线估算成正式数值"
+     }
+    ],
+    "note": "12.8 mg/kg D1/15：个体最大下降85%。−73%是相对筛查值的组内变化，并非较PBO的差值；组间差值=NR。药效图示mean±SE，各时点分析分母未标明。计划每队列6 active＋2 PBO不等于Day105可评估人数。mg/kg为总偶联物剂量；各组给药次数不同。"
+   },
+   {
+    "title": "健康志愿者安全性 · 截至 2026-08-25",
+    "columns": [
+     {
+      "key": "event",
+      "label": "事件"
+     },
+     {
+      "key": "active_part1a",
+      "label": "Part1a n=30"
+     },
+     {
+      "key": "active_part1b",
+      "label": "Part1b n=12"
+     },
+     {
+      "key": "pbo",
+      "label": "PBO n=15"
+     }
+    ],
+    "rows": [
+     {
+      "event": "Any TEAE",
+      "active_part1a": "27/30 (90.0%)",
+      "active_part1b": "10/12 (83.3%)",
+      "pbo": "8/15 (53.3%)"
+     },
+     {
+      "event": "Serious TEAE",
+      "active_part1a": "0/30",
+      "active_part1b": "0/12",
+      "pbo": "0/15"
+     },
+     {
+      "event": "Discontinuation due to TEAE",
+      "active_part1a": "0/30",
+      "active_part1b": "0/12",
+      "pbo": "0/15"
+     },
+     {
+      "event": "Injection-site reaction",
+      "active_part1a": "6/30 (20.0%)",
+      "active_part1b": "3/12 (25.0%)",
+      "pbo": "1/15 (6.7%)"
+     },
+     {
+      "event": "Headache",
+      "active_part1a": "6/30 (20.0%)",
+      "active_part1b": "4/12 (33.3%)",
+      "pbo": "2/15 (13.3%)"
+     }
+    ],
+    "note": "各组死亡均0；多数TEAE为轻度，未报告持续贫血或神经行为AE。Part1a/1b是不同研究部分的合并安全性分母，不对应单个剂量的药效学分母。"
+   }
+  ],
+  "company": "Arrowhead Pharmaceuticals",
+  "mechanism": "TfR1靶向配体（图示Fab）、连接部分与siRNA构成；利用TfR1相关转运跨越BBB后，以RNAi降低MAPT表达及tau生成。",
+  "route": "SC；报告方案为2.1或6.4 mg/kg D1/8/15，以及12.8 mg/kg D1/15；另有12.8 mg/kg D1/8/15曲线而精确值NR。",
+  "safety": "2026-08-25：Part1a N=30、Part1b N=12、PBO N=15；Any TEAE 90.0%/83.3%/53.3%；严重TEAE、死亡及TEAE停药均0。多数为G1；长期安全性未确定。",
+  "conclusion": "重要的早期人体药效学验证：皮下给药后健康志愿者CSF总tau持续下降。尚非关键性/注册性临床，也未证明AD患者认知、功能或病程改善。",
+  "gap": "下一步为重复给药和AD患者数据；健康人tau降低不能代替患者病理、认知及功能获益。",
+  "regulatory": "在研；未获批。MAPT相关FTD与PSP拟议P2处监管沟通阶段，不记作已启动。",
+  "clinical": {
+   "asset": "ARO-MAPT",
+   "aliases": [
+    "ARO-MAPT-SC"
+   ],
+   "as_of": "2026-10-15",
+   "company": "Arrowhead Pharmaceuticals",
+   "ticker": "ARWR",
+   "conclusion": "重要的早期人体药效学验证：皮下给药后健康志愿者CSF总tau持续下降。尚非关键性/注册性临床，也未证明AD患者认知、功能或病程改善。",
+   "stage": "P1/2a",
+   "canvas_stage": "ec",
+   "registry": {
+    "nct": "NCT07221344",
+    "internal_id": "AROMAPT-SC-1001",
+    "url": "https://clinicaltrials.gov/study/NCT07221344",
+    "api": "https://clinicaltrials.gov/api/v2/studies/NCT07221344",
+    "last_posted": "2026-09-18",
+    "checked": "2026-10-15",
+    "status": "RECRUITING",
+    "results_posted": false,
+    "start": "2025-11-18 (actual)",
+    "primary_completion": "2027-06 (estimated)",
+    "completion": "2027-06 (estimated)"
+   },
+   "design": {
+    "type": "随机、四盲、安慰剂对照、序贯剂量递增；P1/2a",
+    "masking": [
+     "participant",
+     "care provider",
+     "investigator",
+     "outcomes assessor"
+    ],
+    "planned_n": 112,
+    "planned_nhv": "约64",
+    "planned_ad": "至多48",
+    "control": "SC sterile normal saline (0.9%)",
+    "allocation": "每NHV队列6 active:2 PBO；每AD队列12 active:4 PBO（PDF p33计划）",
+    "nhv": "Part 1a/1b健康志愿者",
+    "ad": "Part 2早期AD：AD所致MCI或轻度AD痴呆；50–80岁，生物标志物支持诊断",
+    "ad_key_exclusion": "既往或当前抗Aβ治疗（含lecanemab、donanemab）不符合登记入组要求；不能直接外推至联合抗Aβ治疗",
+    "source_pages": [
+     33,
+     34,
+     36
+    ]
+   },
+   "endpoints": {
+    "primary": "安全性：TEAE人数，至EOS Day315（登记）",
+    "secondary": "血浆/尿液PK，以及CSF总蛋白、葡萄糖、细胞计数（登记）",
+    "exploratory_nhv": [
+     "CSF t-tau",
+     "plasma brain-derived tau"
+    ],
+    "exploratory_ad": [
+     "血浆与CSF生物标志物",
+     "tau-PET SUVR变化",
+     "MRI脑容量",
+     "CDR-SB",
+     "ADAS-Cog13",
+     "ADCS-ADL"
+    ],
+    "hierarchy_source": "PDF p36；CSF t-tau是探索性药效学指标，不是验证临床获益的主要终点。"
+   },
+   "readout": {
+    "release_date": "2026-10-14",
+    "webinar_date": "2026-10-14",
+    "population": "仅健康志愿者CSF t-tau结果；AD患者有效性未公布",
+    "period": "Part 1a loading dose only",
+    "baseline": "图表以筛查SCR为参考",
+    "metric": "Day105 CSF t-tau mean change",
+    "dose_unit_note": "PDF p33说明mg/kg为total conjugate dose；不是单独siRNA质量",
+    "cohorts": [
+     {
+      "cohort": "A2",
+      "dose": "2.1 mg/kg SC",
+      "schedule": "D1/8/15",
+      "doses": 3,
+      "day105_mean_pct": -40,
+      "placebo_day105_pct": "NR（图示，未标精确值）",
+      "planned_active_n": 6,
+      "planned_placebo_n": 2,
+      "day105_evaluable_n": "NR",
+      "ci": "NR",
+      "p": "NR",
+      "source": "公司公告；PDF p33/38"
+     },
+     {
+      "cohort": "A3a",
+      "dose": "6.4 mg/kg SC",
+      "schedule": "D1/8/15",
+      "doses": 3,
+      "day105_mean_pct": -69,
+      "placebo_day105_pct": "NR（图示，未标精确值）",
+      "planned_active_n": 6,
+      "planned_placebo_n": 2,
+      "day105_evaluable_n": "NR",
+      "ci": "NR",
+      "p": "NR",
+      "source": "公司公告；PDF p33/38"
+     },
+     {
+      "cohort": "A5a",
+      "dose": "12.8 mg/kg SC",
+      "schedule": "D1/15",
+      "doses": 2,
+      "day105_mean_pct": -73,
+      "maximum_individual_pct": -85,
+      "placebo_day105_pct": "NR（图示，未标精确值）",
+      "planned_active_n": 6,
+      "planned_placebo_n": 2,
+      "day105_evaluable_n": "NR（p39有个体轨迹，未明确列可评估分母）",
+      "ci": "NR",
+      "p": "NR",
+      "source": "公司公告；PDF p33/38/39"
+     },
+     {
+      "cohort": "A4a",
+      "dose": "12.8 mg/kg SC",
+      "schedule": "D1/8/15",
+      "doses": 3,
+      "day105_mean_pct": "NR（PDF p38另有此组曲线，公告未给精确数值）",
+      "day105_evaluable_n": "NR",
+      "source": "PDF p33/38；不从图线估算成正式数值"
+     }
+    ],
+    "durability": "D105距末次D15给药90天；支持继续评估季度或更长间隔。不是已验证的长期季度维持方案。",
+    "longer_followup": "PDF p38展示2.1和6.4 mg/kg队列D195曲线回升，未给精确值；12.8 mg/kg队列D195未展示。",
+    "statistics": "图示mean±SE；未公布各时点可评估n、组间差值、95%CI或P值。不能宣称统计显著，也不能按不同schedule直接比较剂量效应。",
+    "cutoff": "安全性/基线表明确2026-08-25；p38/39药效图未单独标明截点，不将其统一标为该日期。"
+   },
+   "safety": {
+    "data_cutoff": "2026-08-25",
+    "total_n": 57,
+    "groups": [
+     "ARO-MAPT Part1a (N=30)",
+     "ARO-MAPT Part1b (N=12)",
+     "Pooled PBO (N=15)"
+    ],
+    "rows": [
+     {
+      "event": "Any TEAE",
+      "active_part1a": "27/30 (90.0%)",
+      "active_part1b": "10/12 (83.3%)",
+      "pbo": "8/15 (53.3%)"
+     },
+     {
+      "event": "Serious TEAE",
+      "active_part1a": "0/30",
+      "active_part1b": "0/12",
+      "pbo": "0/15"
+     },
+     {
+      "event": "Death",
+      "active_part1a": "0/30",
+      "active_part1b": "0/12",
+      "pbo": "0/15"
+     },
+     {
+      "event": "Discontinuation due to TEAE",
+      "active_part1a": "0/30",
+      "active_part1b": "0/12",
+      "pbo": "0/15"
+     },
+     {
+      "event": "Injection-site reaction",
+      "active_part1a": "6/30 (20.0%)",
+      "active_part1b": "3/12 (25.0%)",
+      "pbo": "1/15 (6.7%)"
+     },
+     {
+      "event": "Vessel puncture-site bruise",
+      "active_part1a": "4/30 (13.3%)",
+      "active_part1b": "3/12 (25.0%)",
+      "pbo": "0/15"
+     },
+     {
+      "event": "Upper respiratory tract infection",
+      "active_part1a": "5/30 (16.7%)",
+      "active_part1b": "2/12 (16.7%)",
+      "pbo": "0/15"
+     },
+     {
+      "event": "Back pain",
+      "active_part1a": "5/30 (16.7%)",
+      "active_part1b": "0/12",
+      "pbo": "1/15 (6.7%)"
+     },
+     {
+      "event": "Headache",
+      "active_part1a": "6/30 (20.0%)",
+      "active_part1b": "4/12 (33.3%)",
+      "pbo": "2/15 (13.3%)"
+     }
+    ],
+    "interpretation": "多数TEAE为G1/mild；未报告持续贫血或神经行为AE。小样本短期结果不能确证长期安全性；不要将三组混为同剂量组。",
+    "source_pages": [
+     37,
+     40
+    ],
+    "baseline_note": "Part1a N=41，Part1b N=16；这些是基线/安全性样本，不是D105 tau的可评估n。"
+   },
+   "mechanism": {
+    "type": "siRNA / RNAi",
+    "target": "MAPT (tau)",
+    "route": "SC",
+    "platform": "TRiM CNS-SC",
+    "high_level": "TfR1靶向配体（图示Fab）、连接部分与siRNA构成；利用TfR1相关转运跨越BBB后，以RNAi降低MAPT表达及tau生成。",
+    "scope": "以减少全部6种tau蛋白异构体生成为设计目标；不是直接清除既有tau缠结。",
+    "primary_source_pages": [
+     27,
+     28,
+     30,
+     31
+    ],
+    "evidence_boundary": "全脑/深脑较均匀分布和区域mRNA敲低证据来自非人灵长类；此次人体支持证据是CSF t-tau下降，未直接测得人脑各区敲低。"
+   },
+   "meaning": [
+    {
+     "level": "已观察",
+     "text": "皮下重复给药后出现较深且持续的CSF t-tau降低，支持中枢靶点药效学作用。"
+    },
+    {
+     "level": "技术意义",
+     "text": "若后续确认，可将CNS基因沉默从鞘内操作拓展至皮下给药，提高可实施性；临床减负幅度尚待真实维持方案验证。"
+    },
+    {
+     "level": "尚未证明",
+     "text": "AD患者的tau病理改善、认知与日常功能获益、病程延缓和长期安全性。"
+    },
+    {
+     "level": "临床阶段",
+     "text": "这是早期临床证据的重要读出；不是pivotal/注册性临床成功。"
+    }
+   ],
+   "threshold_check": {
+    "value": "50–60%",
+    "pdf_page": 29,
+    "what_page_really_shows": "NHP CSF tau蛋白降低的持续幅度，不是人体预设临床获益阈值。",
+    "claim_handling": "不将“超过50–60%”写成临床有效性达标；公司自定目标即使另有讲话依据也不是经过验证的替代终点。",
+    "supplemental_transcript": "https://stockanalysis.com/stocks/arwr/transcripts/761001-study-update/",
+    "transcript_note": "第三方转录CEO称50–60%为goal；未作为一手数值证据或正式阈值使用。"
+   },
+   "next_steps": [
+    {
+     "date": "2027（公司计划）",
+     "action": "完成NHV多次递增剂量给药，更新长期PD与安全性"
+    },
+    {
+     "date": "2027（公司计划）",
+     "action": "继续早期AD队列入组并更新数据；首先关注患者PK/PD、安全性和tau-PET，认知功能仍属探索性"
+    },
+    {
+     "date": "未公布确定日期",
+     "action": "就MAPT相关FTD、PSP的拟议P2研究与FDA沟通；不写已启动P2"
+    }
+   ],
+   "missing": [
+    "Day105分组可评估n",
+    "PBO Day105精确值",
+    "组间变化差值与95%CI",
+    "P值及检验层级",
+    "患者认知/功能结果",
+    "人体脑区分布与mRNA敲低的直接测量",
+    "维持给药和长随访结果"
+   ],
+   "source_links": [
+    {
+     "label": "ClinicalTrials.gov — NCT07221344",
+     "url": "https://clinicaltrials.gov/study/NCT07221344",
+     "date": "2026-09-18",
+     "kind": "registry",
+     "verification": "直接下载官方API成功"
+    },
+    {
+     "label": "Arrowhead 2026-10-14 原始公告",
+     "url": "https://ir.arrowheadpharma.com/news-releases/news-release-details/arrowhead-pharmaceuticals-announces-aro-mapt-interim-phase-12a",
+     "date": "2026-10-14",
+     "kind": "company release",
+     "web_ref": "turn17view2"
+    },
+    {
+     "label": "2026-10-14 Webinar完整PPT — p27、33–41",
+     "url": "https://ir.arrowheadpharma.com/static-files/b77c9783-ce77-4423-8a4d-6cb3933c4ef7",
+     "date": "2026-10-14",
+     "kind": "company presentation",
+     "verification": "直接下载PDF成功；p38/39已渲染目视核对"
+    },
+    {
+     "label": "官方Events & Presentations",
+     "url": "https://ir.arrowheadpharma.com/events-and-presentations",
+     "kind": "official events"
+    },
+    {
+     "label": "原始公告PDF",
+     "url": "https://ir.arrowheadpharma.com/node/21396/pdf",
+     "date": "2026-10-14",
+     "kind": "company release pdf"
+    }
+   ]
+  },
+  "stance": "重要的早期人体药效学验证；尚非 pivotal / 注册性确证研究。"
+ }
+]
