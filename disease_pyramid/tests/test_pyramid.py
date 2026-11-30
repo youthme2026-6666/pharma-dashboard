@@ -386,6 +386,9 @@ class Build(unittest.TestCase):
             self.assertIn('<title>临床竞争</title>', art)
             self.assertNotIn('three.min.js', art)          # 地形是 SVG，不再加载三维库
             self.assertNotIn('three.r128', off)
+            for el in ('id="flStage"', 'id="flBg"', 'id="flPt"', 'id="flSvg"', 'data-mode="flow"'):
+                self.assertIn(el, art)                     # 粒子流视图在页面里
+            self.assertIn('粒子不代表病人数量', art)           # 粒子流的口径说明必须在
             tag = '<script id="CLN" type="application/json">'
             data = json.loads(art[art.index(tag) + len(tag):art.index('</script>', art.index(tag))].replace('<\\/', '</'))
             self.assertEqual(data['pages'], {'pyramid': 'index.html', 'clinical': 'clinical.html', 'sandbox': True})

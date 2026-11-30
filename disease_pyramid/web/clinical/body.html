@@ -7,6 +7,7 @@
     <nav class="arenas" id="arenaTabs" role="tablist" aria-label="战场"></nav>
     <nav class="modes" role="tablist">
       <button data-mode="field" class="on" role="tab">战场</button>
+      <button data-mode="flow" role="tab">粒子流</button>
       <button data-mode="table" role="tab">总表</button>
     </nav>
   </header>
@@ -51,6 +52,21 @@
         </div>
         <div class="method" id="method"></div>
       </div>
+    </section>
+
+    <section id="flow" class="mode" aria-label="粒子流">
+      <div class="fl-head">
+        <div class="t-title"><b id="flTitle"></b><span id="flSub">每一行是一群病人；粒子从对照方案流向试验组方案，流得越快 = 这项试验的 HR 越低，越密 = 入组越多</span></div>
+        <div class="fl-tools">
+          <div class="t-legend" id="flLegend"></div>
+          <div class="ep-tabs" id="flEp" role="tablist" aria-label="终点"></div>
+        </div>
+      </div>
+      <div class="fl-stage" id="flStage">
+        <canvas id="flBg"></canvas><canvas id="flPt"></canvas><svg id="flSvg" role="img" aria-label="粒子流"></svg>
+        <div class="fl-card" id="flCard" hidden></div>
+      </div>
+      <p class="fl-note">粒子不代表病人数量或市场份额。流速只编码每项试验自己的 HR（对照各不相同，不能拿快慢排名）；没有 HR 的试验用灰色匀速。在研试验的粒子停在预计读出处等结果；红色散开 = 未达到主要终点。点一股流，看它在哪几群病人身上同时出现；点左侧的病人群，把这一行展开。</p>
     </section>
 
     <section id="table" class="mode" aria-label="总表">

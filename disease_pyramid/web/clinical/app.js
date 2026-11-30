@@ -496,9 +496,229 @@
       <div><b>口径</b>数字都是各试验全人群（意向治疗）的结果，不是所选格子的亚组。试验覆盖哪些格子按入组条件标注；预计读出来自登记或申办方，是估计。</div>`;
   }
 
+
+  /* =====================================================================  粒子流  */
+  /* 每一行 = 一群病人（一个格子），横轴 = 时间。每项试验 = 一股粒子流：从对照方案的位置流向试验组方案（在这一行里第一次读出的时间）。
+     流速只编码这项试验自己的 HR（所选终点，没有就用主要终点），密度编码入组人数；在研试验停在预计读出处，未达到主要终点的半路散开。
+     方案在行内的高度 = 它是第几代挑战者（只做过对照的在最下面、最左边）。 */
+  const FL = { raf: 0, parts: [], streams: [], lanes: [], stations: [], sel: null, hover: null, focus: null, W: 0, H: 0 };
+  const FM = { l: 186, r: 36, t: 30, b: 14 };
+  const reduced = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+  function flowHR(t) {
+    const E = epKey(S.ep), e = t.eps.find(x => epKey(x.name) === E && x.hr != null), pe = primaryEp(t);
+    return e ? e.hr : pe && pe.hr != null ? pe.hr : null;
+  }
+  function flowLayout() {
+    const M = model(S.arena), box = $('#flStage').getBoundingClientRect();
+    const W = Math.max(640, box.width), H = Math.max(380, box.height);
+    FL.W = W; FL.H = H;
+    const lanes = M.cells.map(c => ({ cell: c, name: cellName(M.a, c), trials: M.trials.filter(t => t.cov.has(c) && t.arm_rx && t.ctrl_rx && (t.ongoing || t.yr != null)) }));
+    const inner = H - FM.t - FM.b, n = lanes.length;
+    let y = FM.t;
+    lanes.forEach(L => { L.h = FL.focus && n > 1 ? (L.cell === FL.focus ? inner * 0.58 : (inner * 0.42) / (n - 1)) : inner / n; L.y0 = y; y += L.h; });
+    const t0 = M.t0, t1 = M.t1 + 0.2, xOf = yr => FM.l + 26 + ((yr - t0) / (t1 - t0)) * (W - FM.l - FM.r - 26);
+    Object.assign(FL, { lanes, t0, t1, xOf, M });
+    const streams = [], stations = [];
+    lanes.forEach(L => {
+      const ts = L.trials, net = netModel(ts), ids = Object.keys(net.nodes);
+      const maxD = Math.max(1, ...ids.map(i => net.nodes[i].depth));
+      const pad = Math.min(16, L.h * 0.16), yOfD = d => L.y0 + L.h - pad - ((L.h - pad * 2) * d) / maxD;
+      const node = {};
+      ids.forEach(id => {
+        const arm = ts.filter(t => t.arm_rx === id), done = arm.filter(t => !t.ongoing);
+        let time, kind;
+        if (done.length) { time = Math.min(...done.map(t => t.yr)); kind = done.every(t => t.neg) ? 'neg' : 'done'; }
+        else if (arm.length) { const w = arm.map(t => t.win).filter(Boolean); time = w.length ? Math.min(...w.map(x => (x.a + x.b) / 2)) : t1 - 0.25; kind = 'gate'; }
+        else { time = t0; kind = 'root'; }
+        node[id] = { id, lane: L, d: net.nodes[id].depth, time, kind, x: kind === 'root' ? FM.l + 12 : xOf(time), y: yOfD(net.nodes[id].depth),
+          appr: arm.some(t => approvedIn(t).length) };
+      });
+      /* 同一代、时间很近的方案上下错开一点 */
+      const byD = {}; Object.values(node).forEach(nd => (byD[nd.d] = byD[nd.d] || []).push(nd));
+      Object.values(byD).forEach(arr => { arr.sort((p, q) => p.x - q.x); let last = -1e9, k = 0; arr.forEach(nd => { k = nd.x - last < 14 ? k + 1 : 0; last = nd.x; nd.y += [0, -6, 6, -12, 12][k % 5] * Math.min(1, L.h / 90); }); });
+      Object.values(node).forEach(nd => stations.push(nd));
+      ts.forEach(t => {
+        const a = node[t.ctrl_rx], b = node[t.arm_rx]; if (!a || !b) return;
+        const x3 = t.ongoing ? (t.win ? xOf((t.win.a + t.win.b) / 2) : xOf(t1 - 0.25)) : xOf(t.yr), y3 = b.y;
+        let x0 = a.x, y0 = a.y; if (x3 - x0 < 30) x0 = x3 - 30;
+        const dx = x3 - x0, P = [[x0, y0], [x0 + dx * 0.5, y0], [x3 - dx * 0.5, y3], [x3, y3]];
+        const pt = u => { const v = 1 - u; return [0, 1].map(k => v * v * v * P[0][k] + 3 * v * v * u * P[1][k] + 3 * v * u * u * P[2][k] + u * u * u * P[3][k]); };
+        const samp = Array.from({ length: 25 }, (_, k) => pt(k / 24));
+        let len = 0; for (let k = 1; k < samp.length; k++) len += Math.hypot(samp[k][0] - samp[k - 1][0], samp[k][1] - samp[k - 1][1]);
+        const hr = flowHR(t), str = hr != null ? Math.max(0.05, Math.min(1.4, -Math.log(hr))) : null;
+        const kind = t.ongoing ? 'gate' : t.neg ? 'neg' : 'done';
+        const color = kind === 'neg' ? BAD : str == null && kind === 'done' ? '#8b98a8' : rxColor(t.arm_rx);
+        const sp = str == null ? 1.5 : 0.9 + (2.8 * str) / 1.4;      // 像素 / 帧：HR 越低越快
+        const nn = Math.max(0.6, Math.min(2.2, Math.sqrt((t.n || 300) / 300)));
+        const rate = 0.06 * nn, wid = 2.5 + 3.2 * nn;          // 入组越多：粒子越密、流越宽
+        streams.push({ t, lane: L, P, pt, samp, len, hr, kind, color, sp, rate, wid, acc: Math.random(), d: `M${x0.toFixed(1)},${y0.toFixed(1)} C${P[1].map(v => v.toFixed(1))} ${P[2].map(v => v.toFixed(1))} ${x3.toFixed(1)},${y3.toFixed(1)}` });
+      });
+    });
+    /* 收窄的行里流挤在一起，叠加发光会变成一片白：按每行的拥挤程度压低亮度 */
+    lanes.forEach(L => { const k = streams.filter(sm => sm.lane === L).length; L.dens = Math.max(0.22, Math.min(1, (L.h / Math.max(1, k)) / 9)); });
+    FL.streams = streams; FL.stations = stations; FL.parts = [];
+    ['flBg', 'flPt'].forEach(id => { const c = $('#' + id), r = devicePixelRatio || 1; c.width = Math.round(W * r); c.height = Math.round(H * r); c.getContext('2d').setTransform(r, 0, 0, r, 0, 0); });
+    $('#flSvg').setAttribute('viewBox', `0 0 ${W} ${H}`);
+    flowStatic(); flowOverlay();
+    if (reduced) flowStill();
+  }
+  function flowStatic() {
+    const g = $('#flBg').getContext('2d'), { W, H, lanes, xOf, t0, t1 } = FL;
+    g.clearRect(0, 0, W, H);
+    lanes.forEach((L, i) => {
+      g.fillStyle = L.cell === FL.focus ? 'rgba(240,180,90,.05)' : i % 2 ? 'rgba(148,188,226,.025)' : 'rgba(0,0,0,0)'; g.fillRect(0, L.y0, W, L.h);
+      g.fillStyle = 'rgba(148,188,226,.12)'; g.fillRect(0, L.y0 + L.h - 0.5, W, 1);
+    });
+    const xT = xOf(Y_TODAY);
+    g.fillStyle = 'rgba(148,188,226,.035)'; g.fillRect(xT, FM.t, W - xT, H - FM.t - FM.b);
+    for (let y = Math.ceil(t0); y <= t1; y++) { const x = xOf(y); g.fillStyle = 'rgba(148,188,226,.06)'; g.fillRect(x, FM.t, 1, H - FM.t - FM.b); }
+    /* 方案站住之后，一条淡线一直延到今天：它还在这群病人身上 */
+    FL.stations.forEach(nd => {
+      if (nd.kind !== 'done') return;
+      const c = rxColor(nd.id); g.strokeStyle = c; g.globalAlpha = 0.14; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(nd.x, nd.y); g.lineTo(Math.max(nd.x, xT), nd.y); g.stroke(); g.globalAlpha = 1;
+    });
+    g.fillStyle = 'rgba(240,180,90,.75)'; g.fillRect(xT - 0.5, FM.t - 6, 1.2, H - FM.t - FM.b + 6);
+  }
+  function flowOverlay() {      // 不随悬停变化的部分：年份、行名、拾取用的透明线（放在最上层，悬停时不重建，点击才不会丢）
+    const { lanes, xOf, t0, t1 } = FL;
+    let h = '<g id="flDyn"></g><g id="flHit">';
+    const step = t1 - t0 > 14 ? 2 : 1;
+    for (let y = Math.ceil(t0); y <= t1; y += step) if (Math.abs(xOf(y) - xOf(Y_TODAY)) > 34) h += `<text class="yr" x="${xOf(y).toFixed(1)}" y="18" text-anchor="middle">${y}</text>`;
+    h += `<text class="today" x="${xOf(Y_TODAY).toFixed(1)}" y="18" text-anchor="middle">今天</text>`;
+    lanes.forEach(L => {
+      const done = L.trials.filter(t => !t.ongoing).length, on = L.trials.length - done, big = L.h > 46;
+      h += `<g class="hit" data-lane="${esc(L.cell)}"><rect x="0" y="${L.y0}" width="${FM.l - 6}" height="${L.h}" fill="transparent"/>
+        <text class="ln" x="14" y="${(L.y0 + L.h / 2 + (big ? -2 : 4)).toFixed(1)}"${L.cell === FL.focus ? ' style="fill:var(--gold-2)"' : ''}>${esc(L.name)}</text>
+        ${big ? `<text class="ln2" x="14" y="${(L.y0 + L.h / 2 + 13).toFixed(1)}">${done} 已读出 · ${on} 在研</text>` : ''}</g>`;
+    });
+    FL.streams.forEach(sm => { h += `<path class="hit" d="${sm.d}" fill="none" stroke="transparent" stroke-width="10" pointer-events="stroke" data-trial="${sm.t.i}" data-tip="${sm.t.i}"/>`; });
+    $('#flSvg').innerHTML = h + '</g>';
+    flowDyn();
+  }
+  function flowDyn() {         // 随选中 / 悬停变化的部分：方案站点、标注、描边
+    const focusT = FL.sel != null ? FL.sel : FL.hover;
+    let h = '';
+    FL.streams.forEach(sm => {
+      if (focusT == null || sm.t.i !== focusT) return;
+      const e = sm.samp[24];
+      h += `<path d="${sm.d}" fill="none" stroke="${sm.color}" stroke-opacity=".85" stroke-width="1.4"/><circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="6" fill="none" stroke="${GOLD}" stroke-width="1.5"/>`;
+    });
+    const placed = [], related = nd => focusT != null && (TR[focusT].arm_rx === nd.id || TR[focusT].ctrl_rx === nd.id) && TR[focusT].cov.has(nd.lane.cell);
+    FL.stations.slice().sort((p, q) => p.x - q.x).forEach(nd => {
+      const c = rxColor(nd.id), dim = focusT != null && !related(nd), op = dim ? 0.28 : 1;
+      if (nd.kind === 'root') h += `<rect x="${nd.x - 4}" y="${nd.y - 4}" width="8" height="8" rx="1.5" fill="#7d8a9c" opacity="${op}"/>`;
+      else if (nd.kind === 'gate') h += `<line x1="${nd.x}" x2="${nd.x}" y1="${nd.y - 8}" y2="${nd.y + 8}" stroke="${GOLD}" stroke-width="1.4" stroke-dasharray="2 2" opacity="${op * 0.9}"/>`;
+      else h += `<circle cx="${nd.x}" cy="${nd.y}" r="4" fill="${nd.appr ? c : '#040912'}" stroke="${nd.kind === 'neg' ? BAD : c}" stroke-width="1.6" opacity="${op}"/>`;
+      const show = nd.lane.cell === FL.focus ? !dim : related(nd);
+      if (!show) return;
+      const name = rxName(nd.id), w = name.length * 11.5 + 10;
+      let lx = nd.x + 8, ly = nd.y + 4;
+      if (lx + w > FL.W - 6) lx = nd.x - 8 - w;   // 靠右边的标签放到点的左边
+      const free = y => !placed.some(p => p.lane === nd.lane && Math.abs(p.y - y) < 13 && p.x < lx + w && lx < p.x + p.w);
+      const lo = nd.lane.y0 + 12, hi = nd.lane.y0 + nd.lane.h - 4;
+      for (let k = 1; k < 30 && !free(ly); k++) { const y2 = nd.y + 4 + 13 * (k % 2 ? Math.ceil(k / 2) : -Math.ceil(k / 2)); if (y2 > lo && y2 < hi) ly = y2; }
+      if (!free(ly)) return;                 // 实在放不下：悬停 / 点选时再看
+      placed.push({ lane: nd.lane, x: lx, y: ly, w });
+      if (Math.abs(ly - nd.y - 4) > 3) h += `<line x1="${nd.x + 4}" y1="${nd.y}" x2="${lx - 2}" y2="${ly - 4}" stroke="rgba(148,188,226,.3)" stroke-width=".8"/>`;
+      h += `<text class="st on" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" style="paint-order:stroke;stroke:#040912;stroke-width:3px">${esc(name)}</text>`;
+    });
+    const g = document.getElementById('flDyn'); if (g) g.innerHTML = h;
+  }
+  function flowStep(draw = true) {
+    const g = $('#flPt').getContext('2d'), { W, H } = FL, focusT = FL.sel != null ? FL.sel : FL.hover;
+    if (draw) { g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,0.13)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; }
+    FL.streams.forEach((sm, si) => { sm.acc += sm.rate; while (sm.acc >= 1) { sm.acc -= 1; if (FL.parts.length < 7000) FL.parts.push({ s: si, u: 0, j: (Math.random() - 0.5) * sm.wid, age: 0, a: Math.random() * 6.283 }); } });
+    const keep = [];
+    FL.parts.forEach(p => {
+      const sm = FL.streams[p.s]; p.age++;
+      let alpha = 0.85, x, y;
+      if (sm.kind === 'gate' && p.u >= 0.96) {
+        /* 到了预计读出处：围着闸口打转，等结果 */
+        const e = sm.samp[24]; p.a += 0.05; const r = 3 + (p.age % 97) / 97 * 5;
+        x = e[0] - 3 + Math.cos(p.a) * r * 0.7; y = e[1] + Math.sin(p.a) * r; alpha = 0.6;
+        if (p.age > 520) return;
+      } else {
+        p.u += sm.sp / sm.len;
+        if (sm.kind === 'neg' && p.u > 0.55) { p.j += (Math.random() - 0.5) * 2.4; alpha = Math.max(0, 0.85 - (p.u - 0.55) * 4); if (alpha <= 0) return; }
+        if (sm.kind === 'done' && p.u >= 1) return;
+        const q = sm.pt(Math.min(1, p.u)); x = q[0]; y = q[1] + p.j;
+        if (sm.kind === 'done' && p.u > 0.9) alpha = (1 - p.u) * 8.5;
+      }
+      if (focusT != null && sm.t.i !== focusT) alpha *= 0.1;
+      if (draw) { g.globalAlpha = alpha * 0.62 * sm.lane.dens; g.drawImage(sprite(sm.color), x - 3, y - 3, 6, 6); }
+      keep.push(p);
+    });
+    FL.parts = keep; if (draw) { g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+  }
+  const SPR = {};
+  function sprite(color) {      // 发光的小点：中间亮、边缘淡
+    if (SPR[color]) return SPR[color];
+    const c = document.createElement('canvas'); c.width = c.height = 12; const g = c.getContext('2d'), gr = g.createRadialGradient(6, 6, 0, 6, 6, 6);
+    gr.addColorStop(0, color); gr.addColorStop(0.45, color); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 12, 12); return (SPR[color] = c);
+  }
+  function flowStill() {   // 不动画时：沿每股流画一串点
+    const g = $('#flPt').getContext('2d'); g.clearRect(0, 0, FL.W, FL.H);
+    FL.streams.forEach(sm => { const n = Math.max(6, Math.round(sm.len / 9)); for (let k = 0; k <= n; k++) { const u = k / n; if (sm.kind === 'neg' && u > 0.7) break; const q = sm.pt(u); g.globalAlpha = 0.75; g.fillStyle = sm.color; g.fillRect(q[0] - 1, q[1] - 1, 2, 2); } });
+    g.globalAlpha = 1;
+  }
+  function flowLoop() { flowStep(); FL.raf = requestAnimationFrame(flowLoop); }
+  function flowStart() { flowStop(); flowHead(); flowLayout(); if (!reduced) { for (let k = 0; k < 900; k++) flowStep(false); for (let k = 0; k < 30; k++) flowStep(); flowLoop(); } }
+  function flowStop() { if (FL.raf) cancelAnimationFrame(FL.raf); FL.raf = 0; }
+  function flowHead() {
+    const M = model(S.arena), ts = M.trials, cnt = {};
+    $('#flTitle').textContent = M.a.name;
+    const present = uniq(ts.map(t => rxCls(t.arm_rx)));
+    $('#flLegend').innerHTML = Object.keys(CLS_COLOR).filter(k => present.includes(k) && k !== 'chemo').map(k => `<span><i class="sw" style="background:${CLS_COLOR[k]}"></i>${esc(RXCLS[k] || k)}</span>`).join('')
+      + `<span><i class="sw" style="background:#8b98a8"></i>没有这个终点的 HR</span><span><i class="sw neg"></i>未达到</span><span><i class="sw" style="background:transparent;border-left:2px dashed ${GOLD}"></i>预计读出</span>`;
+    ts.forEach(t => t.eps.filter(e => e.hr != null).forEach(e => { const k = epKey(e.name); cnt[k] = (cnt[k] || 0) + 1; }));
+    const keys = Object.keys(cnt).sort((p, q) => cnt[q] - cnt[p]);
+    if (!keys.includes(S.ep)) S.ep = keys.includes('PFS') ? 'PFS' : keys[0] || '';
+    $('#flEp').innerHTML = keys.map(k => `<button data-ep="${esc(k)}" class="${k === S.ep ? 'on' : ''}">${esc(k)} HR<small>${cnt[k]}</small></button>`).join('');
+  }
+  function flowCard() {
+    const c = $('#flCard');
+    if (FL.sel == null) { c.hidden = true; return; }
+    const t = TR[FL.sel], a = A_BY[t.arena], pe = primaryEp(t), hr = flowHR(t);
+    const lanes = FL.lanes.filter(L => t.cov.has(L.cell)).map(L => L.name);
+    c.innerHTML = `<button class="x" data-flclose="1" aria-label="关闭">×</button><b>${esc(t.name)}</b>${regionTag(t.region)}${t.neg ? '<span class="tag neg">未达到</span>' : ''}${t.ongoing ? '<span class="tag on">进行中</span>' : ''}
+      <div>${esc(rxName(t.arm_rx))} <span class="muted">对</span> ${esc(t.comparator || rxName(t.ctrl_rx))}</div>
+      <div class="muted">${t.ongoing ? `预计 ${esc(t.win ? t.win.label : '未公布')}` : `${esc((t.date || '').slice(0, 7))} · ${pe ? esc(epKey(pe.name)) + ' ' + esc(epLine(pe)) : '结果待补'}`}</div>
+      <div style="margin-top:6px">同时出现在 ${lanes.length} 群病人里：${lanes.map(esc).join('、')}</div>
+      ${hr != null ? `<div class="muted">流速用的 HR：${trim(hr)}${t.eps.some(e => epKey(e.name) === epKey(S.ep) && e.hr != null) ? `（${esc(S.ep)}）` : '（主要终点）'}</div>` : ''}
+      <div class="row"><button data-flfield="${t.i}">在战场里看</button></div>`;
+    /* 卡片放在离这股流终点最远的角上，别挡住它要去的地方 */
+    const ends = FL.streams.filter(sm => sm.t.i === t.i).map(sm => sm.samp[24]);
+    const ex = ends.length ? ends.reduce((a, e) => a + e[0], 0) / ends.length : FL.W, ey = ends.length ? ends.reduce((a, e) => a + e[1], 0) / ends.length : 0;
+    const left = ex > FL.W * 0.55, top = ey > FL.H * 0.5;
+    c.style.left = left ? (FM.l + 12) + 'px' : 'auto'; c.style.right = left ? 'auto' : '12px';
+    c.style.top = top ? '12px' : 'auto'; c.style.bottom = top ? 'auto' : '12px';
+    c.hidden = false;
+  }
+  function bindFlow() {
+    const svg = $('#flSvg');
+    svg.addEventListener('mouseover', ev => { const el = ev.target.closest('[data-trial]'); const v = el ? +el.dataset.trial : null; if (v !== FL.hover) { FL.hover = v; if (FL.sel == null) flowDyn(); } });
+    svg.addEventListener('mouseleave', () => { FL.hover = null; if (FL.sel == null) flowDyn(); });
+    svg.addEventListener('click', ev => {
+      const tEl = ev.target.closest('[data-trial]'), lEl = ev.target.closest('[data-lane]');
+      if (tEl) { const i = +tEl.dataset.trial; FL.sel = FL.sel === i ? null : i; flowDyn(); flowCard(); return; }
+      if (lEl) { FL.focus = FL.focus === lEl.dataset.lane ? null : lEl.dataset.lane; flowLayout(); if (!reduced) for (let k = 0; k < 900; k++) flowStep(false); return; }
+      FL.sel = null; flowDyn(); flowCard();
+    });
+    $('#flCard').addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b) return;
+      if (b.dataset.flclose) { FL.sel = null; flowDyn(); flowCard(); }
+      if (b.dataset.flfield) { const i = +b.dataset.flfield; S.trial = i; S.cell = null; S.rx = null; setMode('field'); }
+    });
+  }
+
   /* ---------- 选择 ---------- */
   function renderField() { renderHead(); renderTerrain(); renderCell(); epTabs(); const net = renderNet(); renderLadder(net); }
-  function selectArena(id, push = true) { if (!A_BY[id]) return; S.arena = id; S.cell = null; S.trial = null; S.rx = null; renderField(); if (push) setHash(id); }
+  function selectArena(id, push = true) {
+    if (!A_BY[id]) return; S.arena = id; S.cell = null; S.trial = null; S.rx = null; FL.sel = null; FL.focus = null;
+    if (S.mode === 'flow') { renderHead(); flowStart(); flowCard(); if (push) setHash('flow-' + id); } else { renderField(); if (push) setHash(id); }
+  }
   function selectCell(c) { S.cell = c; if (S.trial != null && !inCell(TR[S.trial], c)) S.trial = null; S.rx = null; renderField(); setHash(S.arena + (c ? '-' + c.split('|').join('-') : '')); }
   function selectTrial(i, scroll, fromCard) {
     S.trial = S.trial === i ? null : i; renderTerrain(); renderCell(); const net = renderNet(); renderLadder(net);
@@ -545,11 +765,15 @@
   function setHash(h) { try { history.replaceState(null, '', '#' + h); } catch (e) { /* 托管页可能不允许改地址 */ } }
   function setMode(m, keep) {
     S.mode = m; $$('.modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m)); $$('.mode').forEach(x => x.classList.toggle('on', x.id === m)); tip.hidden = true;
-    if (m === 'table') { renderTable(); if (!keep) setHash('t'); } else { renderField(); if (!keep) setHash(S.arena); }
+    if (m !== 'flow') flowStop();
+    if (m === 'table') { renderTable(); if (!keep) setHash('t'); }
+    else if (m === 'flow') { renderHead(); flowStart(); flowCard(); if (!keep) setHash('flow-' + S.arena); }
+    else { renderField(); if (!keep) setHash(S.arena); }
   }
   function readHash() {
     const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
     if (h === 't') { setMode('table', true); return; }
+    if (h.startsWith('flow')) { const aid = h.split('-')[1]; if (A_BY[aid]) S.arena = aid; setMode('flow', true); return; }
     const [aid, ...vals] = h.split('-');
     if (A_BY[aid]) { S.arena = aid; S.trial = null; S.rx = null; const c = vals.join('|'); S.cell = vals.length && model(aid).cells.includes(c) ? c : null; }
     setMode('field', true);
@@ -557,7 +781,7 @@
 
   function boot() {
     if (PAGES.pyramid) $('#toPyr').href = PAGES.pyramid; else $('#toPyr').hidden = true;
-    renderMethod(); bindTerrain();
+    renderMethod(); bindTerrain(); bindFlow();
     if (!ARENAS.length) { $('#field').innerHTML = '<div class="empty" style="padding:30px">还没有定义临床战场（data/arenas.json）。总表里能看到全部试验结果。</div>'; setMode('table'); return; }
     readHash();
     document.addEventListener('click', ev => {
@@ -566,13 +790,13 @@
       if (t.dataset.mode) { setMode(t.dataset.mode); return; }
       if (t.dataset.arena) { selectArena(t.dataset.arena); return; }
       if (t.dataset.goarena) { S.arena = t.dataset.goarena; S.cell = null; S.trial = null; S.rx = null; setMode('field'); return; }
-      if (t.dataset.ep != null) { S.ep = t.dataset.ep; epTabs(); renderLadder(renderNet()); return; }
+      if (t.dataset.ep != null) { S.ep = t.dataset.ep; if (S.mode === 'flow') { flowHead(); flowLayout(); if (!reduced) for (let k = 0; k < 900; k++) flowStep(false); } else { epTabs(); renderLadder(renderNet()); } return; }
       if (t.dataset.rx) { S.rx = S.rx === t.dataset.rx ? null : t.dataset.rx; renderLadder(renderNet()); return; }
       if (t.dataset.act === 'clearCell') { selectCell(null); return; }
       if (t.dataset.sort) { const k = t.dataset.sort; if (k === 'src') return; S.tblSort = { k, asc: S.tblSort.k === k ? !S.tblSort.asc : true }; renderTable(); return; }
       if (t.dataset.trial != null) selectTrial(+t.dataset.trial, !t.closest('#ladder'), !!t.closest('#cellCard'));
     });
-    let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (S.mode === 'field') { renderTerrain(); renderLadder(renderNet()); } }, 120); });
+    let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (S.mode === 'field') { renderTerrain(); renderLadder(renderNet()); } if (S.mode === 'flow') flowLayout(); }, 120); });
     window.addEventListener('hashchange', readHash);
   }
   boot();
