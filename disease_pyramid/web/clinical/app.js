@@ -93,7 +93,7 @@
   const approvedIn = t => Object.entries(t.appr || {}).filter(([, v]) => v.status === 'approved' || v.status === 'accel');
 
   /* ---------- 状态 ---------- */
-  const S = { mode: 'field', arena: ARENAS.length ? ARENAS[0].id : '', cell: null, trial: null, rx: null, ep: '', yaw: -0.6, pitch: 0.74, tblSort: { k: 'arena', asc: true } };
+  const S = { mode: 'niche', arena: ARENAS.length ? ARENAS[0].id : '', cell: null, trial: null, rx: null, ep: '', yaw: -0.6, pitch: 0.74, tblSort: { k: 'arena', asc: true } };
   const scope = () => model(S.arena).trials.filter(t => inCell(t, S.cell));
 
   /* =====================================================================  地形（SVG 里的三维）  */
@@ -713,11 +713,235 @@
     });
   }
 
+  /* =====================================================================  生态位  */
+  /* 横轴 = 试验首次公布主要结果的时间；纵轴 = 同一个口径：两组中位数（月）/ 试验组比对照组多出的月数 / HR。
+     每项试验一根竖线（空心 = 对照组，实心 = 试验组）。关注的药全部点亮；和关注的试验对同一个（或同一类）对照的次之；
+     把这个对照扶上位的试验也标出来；其余变淡。这一口径没有数据的、还在进行中的，放在图下方的两条带里，横轴对齐。 */
+  const NI = { ep: '', y: '', filt: {}, focus: null, arena: null, boxes: [] };
+  const NY = { med: '两组中位数', gain: '多出几个月', hr: 'HR' };
+  const MC = document.createElement('canvas').getContext('2d');
+  const tw = (s, px) => { MC.font = `${px}px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif`; return MC.measureText(s).width; };
+  const niEp = (t, ep) => t.eps.find(e => epKey(e.name) === ep);
+  const hasAny = e => hasVal(e) || (e && e.diff != null);
+  const f1 = v => (+v).toFixed(1);
+  const gainOf = e => (!e ? null : e.diff != null ? e.diff : e.arm != null && e.control != null ? +(e.arm - e.control).toFixed(2) : null);
+  const epDate = (t, e) => (e && e.date) || t.date || '';
+  const isNew = (t, e) => { const y = ym2y(epDate(t, e)); return y != null && Y_TODAY - y <= 0.75 && Y_TODAY - y >= -0.1; };
+  const latestDate = t => t.eps.map(e => e.date || '').concat(t.date || '').filter(Boolean).sort().pop() || '';
+  const rxSimilar = (p, q) => p && q && p !== q && RX[p] && RX[q] && rxCls(p) === rxCls(q) && (RX[p].backbone || '') === (RX[q].backbone || '');
+  function niVal(t, ep, mode) {
+    const e = niEp(t, ep); if (!e) return null;
+    if (mode === 'med') return e.control != null && (e.arm != null || e.arm_nr) ? { c: e.control, a: e.arm_nr ? null : e.arm, nr: !!e.arm_nr, e } : null;
+    if (mode === 'gain') { const g = gainOf(e); return g != null ? { g, e } : null; }
+    return e.hr != null ? { h: e.hr, lo: e.ci_lo, hi: e.ci_hi, e } : null;
+  }
+  function niMatch(a, t) {
+    const sel = a.axes.map(ax => NI.filt[ax.id] || null);
+    return sel.every(v => !v) || [...t.cov].some(k => k.split('|').every((v, j) => !sel[j] || sel[j] === v));
+  }
+  function niFocus(i, adapt) {        // adapt：换关注对象时，纵轴口径、病人群跟着它走
+    NI.focus = i; const t = i != null ? TR[i] : null; if (!t || !adapt) return;
+    const a = A_BY[t.arena]; NI.filt = {};
+    a.axes.forEach(ax => { const pick = (t.cells || {})[ax.id]; if (pick && pick.length === 1) NI.filt[ax.id] = pick[0]; });
+    const pe = t.eps.find(e => e.primary && hasAny(e)) || t.eps.find(hasAny);
+    if (pe) NI.ep = epKey(pe.name);
+    NI.y = ['med', 'gain', 'hr'].find(m => niVal(t, NI.ep, m)) || 'med';
+  }
+  function niDefaults() {
+    const M = model(S.arena); NI.arena = S.arena;
+    const done = M.trials.filter(t => !t.ongoing && t.eps.some(hasAny)).sort((p, q) => latestDate(q).localeCompare(latestDate(p)));
+    NI.ep = 'PFS'; NI.y = 'med'; NI.filt = {};
+    niFocus(done.length ? done[0].i : null, true);
+  }
+  function niHead() {
+    const M = model(S.arena), a = M.a;
+    $('#niTitle').textContent = a.name;
+    const cnt = {}; M.trials.forEach(t => t.eps.forEach(e => { if (hasAny(e)) { const k = epKey(e.name); cnt[k] = (cnt[k] || 0) + 1; } }));
+    const keys = Object.keys(cnt).filter(k => cnt[k] >= 2).sort((p, q) => (epInfo(p).i - epInfo(q).i) || (cnt[q] - cnt[p]));
+    if (!keys.includes(NI.ep) && keys.length) NI.ep = keys.includes('PFS') ? 'PFS' : keys[0];
+    $('#niEp').innerHTML = keys.map(k => `<button data-niep="${esc(k)}" class="${k === NI.ep ? 'on' : ''}">${esc(k)}<small>${cnt[k]}</small></button>`).join('');
+    $('#niY').innerHTML = Object.entries(NY).map(([k, n]) => `<button data-niy="${k}" class="${k === NI.y ? 'on' : ''}">${n}</button>`).join('');
+    $('#niFilt').innerHTML = a.axes.map(ax => `<div class="ni-ax"><span>${esc(ax.name)}</span><button data-niax="${esc(ax.id)}" data-niv="" class="${!NI.filt[ax.id] ? 'on' : ''}">不限</button>${ax.values.map(v => `<button data-niax="${esc(ax.id)}" data-niv="${esc(v.id)}" class="${NI.filt[ax.id] === v.id ? 'on' : ''}">${esc(v.name)}</button>`).join('')}</div>`).join('');
+    const by = {}; M.trials.filter(t => !t.ongoing && t.eps.some(hasAny)).forEach(t => { const d = latestDate(t); if (!by[t.drug] || d > by[t.drug].d) by[t.drug] = { d, i: t.i }; });
+    const ft = NI.focus != null ? TR[NI.focus] : null;
+    $('#niDrug').innerHTML = Object.entries(by).sort((p, q) => q[1].d.localeCompare(p[1].d)).map(([d, o]) => `<option value="${o.i}"${ft && ft.drug === d ? ' selected' : ''}>${esc(drugName(d))} · ${esc(o.d.slice(0, 7))}</option>`).join('');
+    const yTxt = { med: `纵轴：中位 ${NI.ep}（月）。空心 = 对照组，实心 = 试验组，竖线越长 = 多出越多`,
+      gain: `纵轴：试验组比对照组多出的中位 ${NI.ep}（月）。杆的颜色 = 对照方案的类别，圆点 = 试验组方案的类别`,
+      hr: `纵轴：${NI.ep} HR（对数刻度，越往上 HR 越低）。每项试验对的是它自己的对照`}[NI.y];
+    $('#niSub').textContent = `横轴：试验首次公布结果的时间 · ${yTxt}`;
+    const present = uniq(M.trials.flatMap(t => [rxCls(t.arm_rx), rxCls(t.ctrl_rx)]));
+    $('#niLegend').innerHTML = Object.keys(CLS_COLOR).filter(k => present.includes(k)).map(k => `<span><i class="sw" style="background:${CLS_COLOR[k]}"></i>${esc(RXCLS[k] || k)}</span>`).join('')
+      + `<span><i class="sw" style="background:transparent;border:2px solid ${GOLD};border-radius:50%"></i>正在看的试验</span><span><i class="sw neg"></i>未达到主要终点</span><span><b style="color:${GOLD};font-weight:500">新</b> 近 9 个月公布</span>`;
+  }
+  function niRender() {
+    const M = model(S.arena), a = M.a, stage = $('#niStage'), svg = $('#niSvg');
+    const W = Math.max(620, stage.clientWidth), ep = NI.ep, mode = NI.y;
+    const ft = NI.focus != null ? TR[NI.focus] : null;
+    const ts = M.trials.filter(t => niMatch(a, t));
+    const shown = [], miss = [], ongo = [];
+    ts.forEach(t => { if (t.ongoing) { ongo.push(t); return; } if (t.yr == null) return; const v = niVal(t, ep, mode); (v ? shown : miss).push(v ? { t, v } : t); });
+    const role = t => !ft ? 'other' : t.i === ft.i ? 'focus' : t.drug === ft.drug ? 'me' : ft.ctrl_rx && t.arm_rx === ft.ctrl_rx ? 'base'
+      : ft.ctrl_rx && t.ctrl_rx === ft.ctrl_rx ? 'peer' : rxSimilar(t.ctrl_rx, ft.ctrl_rx) ? 'kin' : 'other';
+    const P = { l: 60, r: 150, t: 28 };
+    const ys = shown.map(s => s.t.yr).concat(miss.map(t => t.yr));
+    const wins = ongo.filter(t => t.win).map(t => Math.min((t.win.a + t.win.b) / 2, Y_TODAY + 3.6));
+    const t0 = Math.floor(Math.min(...ys, Y_TODAY - 4)) - 0.35, t1 = Math.max(Y_TODAY + 0.8, ...wins, ...ys) + 0.35;
+    const xOf = y => P.l + ((y - t0) / (t1 - t0)) * (W - P.l - P.r);
+    const PH = Math.round(Math.max(280, Math.min(430, innerHeight * 0.42)));
+    const yTop = P.t, yBot = P.t + PH;
+    /* 纵轴 */
+    let yOf, ticks = [], yLab;
+    if (mode === 'hr') {
+      const lo = 0.2, hi = 1.4; yOf = v => yTop + ((Math.log(Math.max(lo, Math.min(hi, v))) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * PH;
+      ticks = [0.25, 0.4, 0.5, 0.6, 0.7, 0.8, 1, 1.25]; yLab = `${ep} HR`;
+    } else {
+      const vals = mode === 'med' ? shown.flatMap(s => [s.v.c, s.v.a].filter(v => v != null)) : shown.map(s => s.v.g);
+      const vmax = Math.max(mode === 'med' ? 8 : 3, ...vals), vmin = mode === 'med' ? 0 : Math.min(0, ...vals);
+      const step = vmax - vmin > 30 ? 5 : vmax - vmin > 12 ? 2 : 1;
+      const top = Math.ceil((vmax * 1.06 + (mode === 'med' ? 1 : 0.4)) / step) * step, bot = Math.floor(vmin / step) * step;
+      yOf = v => yBot - ((v - bot) / (top - bot)) * PH;
+      for (let v = bot; v <= top + 1e-9; v += step) ticks.push(+v.toFixed(2));
+      yLab = mode === 'med' ? `中位 ${ep}（月）` : `多出的中位 ${ep}（月）`;
+    }
+    let h = '';
+    ticks.forEach(v => { const y = yOf(v); h += `<line x1="${P.l}" x2="${W - P.r + 30}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${(mode === 'hr' && v === 1) || (mode === 'gain' && v === 0) ? 'rgba(148,188,226,.4)' : 'rgba(148,188,226,.08)'}"/>
+      <text class="ax" x="${P.l - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${mode === 'gain' && v > 0 ? '+' : ''}${trim(v)}</text>`; });
+    if (mode === 'hr') h += `<text class="sh" x="${W - P.r + 30}" y="${(yOf(1) - 5).toFixed(1)}" text-anchor="end">HR = 1：和对照一样</text>`;
+    if (mode === 'gain') h += `<text class="sh" x="${W - P.r + 30}" y="${(yOf(0) - 5).toFixed(1)}" text-anchor="end">0 = 和对照一样</text>`;
+    h += `<text class="axt" x="12" y="${(yTop + PH / 2).toFixed(1)}" transform="rotate(-90 12 ${(yTop + PH / 2).toFixed(1)})" text-anchor="middle">${esc(yLab)}${mode === 'hr' ? ' ↑ 越低' : ''}</text>`;
+    const yStep = t1 - t0 > 12 ? 2 : 1;
+    for (let y = Math.ceil(t0); y <= t1; y += yStep) if (Math.abs(xOf(y) - xOf(Y_TODAY)) > 26) h += `<text class="ax" x="${xOf(y).toFixed(1)}" y="${yBot + 18}" text-anchor="middle">${y}</text>`;
+    /* 两组中位数口径：把“对手”在它自己站上来的试验里的水平画成一条参考线（只是参照，不是关注试验的对照组数值） */
+    if (mode === 'med' && ft) shown.filter(s => ft.ctrl_rx && s.t.arm_rx === ft.ctrl_rx && s.v.a != null).forEach(s => {
+      const yy = yOf(s.v.a), x0 = xOf(s.t.yr);
+      h += `<line x1="${x0.toFixed(1)}" x2="${W - P.r + 30}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${rxColor(s.t.arm_rx)}" stroke-opacity=".45" stroke-dasharray="2 4"/>
+        <text class="sh" x="${W - P.r + 30}" y="${(yy - 5).toFixed(1)}" text-anchor="end">${esc(rxName(s.t.arm_rx))} 在 ${esc(s.t.name)} 里：${trim(s.v.a)} 月</text>`; });
+    /* 点的横向位置：同一时间的错开一点 */
+    shown.sort((p, q) => p.t.yr - q.t.yr || p.t.i - q.t.i);
+    let px = -1e9; shown.forEach(s => { let x = xOf(s.t.yr); if (x - px < 8) x = px + 8; s.x = x; px = x; });
+    const order = { other: 0, kin: 1, peer: 2, base: 3, me: 4, focus: 5 };
+    shown.sort((p, q) => order[role(p.t)] - order[role(q.t)]);
+    const labels = [];
+    shown.forEach(s => {
+      const t = s.t, r = role(t), x = s.x, op = r === 'other' ? 0.38 : r === 'kin' ? 0.62 : 1, armC = rxColor(t.arm_rx), ctlC = rxColor(t.ctrl_rx);
+      const sw = r === 'focus' || r === 'me' ? 2.6 : 1.6, nw = isNew(t, s.v.e);
+      let g = `<g data-nitrial="${t.i}" data-tip="${t.i}" opacity="${op}">`, ya;
+      if (mode === 'med') {
+        const yc = yOf(s.v.c); ya = s.v.nr ? yTop + 6 : yOf(s.v.a);
+        g += `<line x1="${x}" x2="${x}" y1="${yc.toFixed(1)}" y2="${ya.toFixed(1)}" stroke="${armC}" stroke-width="${sw}" stroke-opacity=".75"${s.v.nr ? ' stroke-dasharray="3 3"' : ''}/>
+          <circle cx="${x}" cy="${yc.toFixed(1)}" r="4.2" fill="#040912" stroke="${ctlC}" stroke-width="1.8"/>`;
+        g += s.v.nr ? `<path d="M${x - 5} ${ya + 7} L${x} ${ya - 2} L${x + 5} ${ya + 7} Z" fill="${t.neg ? BAD : armC}"/>` : `<circle cx="${x}" cy="${ya.toFixed(1)}" r="5.2" fill="${t.neg ? '#040912' : armC}" stroke="${t.neg ? BAD : '#040912'}" stroke-width="${t.neg ? 2 : 1.5}"/>`;
+      } else if (mode === 'gain') {
+        const y0 = yOf(0); ya = yOf(s.v.g);
+        g += `<line x1="${x}" x2="${x}" y1="${y0.toFixed(1)}" y2="${ya.toFixed(1)}" stroke="${ctlC}" stroke-width="${sw + 0.6}"${s.v.e.diff != null && s.v.e.arm == null ? ' stroke-dasharray="4 3"' : ''}/>
+          <circle cx="${x}" cy="${ya.toFixed(1)}" r="5.2" fill="${t.neg ? '#040912' : armC}" stroke="${t.neg ? BAD : '#040912'}" stroke-width="${t.neg ? 2 : 1.5}"/>`;
+      } else {
+        ya = yOf(s.v.h);
+        if (s.v.lo != null && s.v.hi != null) g += `<line x1="${x}" x2="${x}" y1="${yOf(s.v.lo).toFixed(1)}" y2="${yOf(s.v.hi).toFixed(1)}" stroke="${ctlC}" stroke-width="${sw}" stroke-opacity=".8"/>`;
+        g += `<circle cx="${x}" cy="${ya.toFixed(1)}" r="5.2" fill="${t.neg ? '#040912' : armC}" stroke="${t.neg ? BAD : ctlC}" stroke-width="2"/>`;
+      }
+      if (r === 'focus') g += `<circle cx="${x}" cy="${ya.toFixed(1)}" r="10" fill="none" stroke="${GOLD}" stroke-width="1.6"/>`;
+      g += `<rect x="${x - 5}" y="${Math.min(ya, yBot) - 8}" width="10" height="${Math.abs(yBot - ya) + 16}" fill="transparent"/></g>`;
+      h += g;
+      if (r !== 'other') {
+        const val = mode === 'med' ? `${s.v.nr ? '未到中位' : trim(s.v.a)} vs ${trim(s.v.c)}` : mode === 'gain' ? `${s.v.g > 0 ? '+' : ''}${f1(s.v.g)} 月${s.v.e.diff != null && s.v.e.arm == null ? '（只公布差值）' : ''}` : `HR ${trim(s.v.h)}`;
+        labels.push({ t, r, x, y: ya, name: t.name + (t.neg ? '（未达到）' : ''), val, nw });
+      }
+    });
+    /* 标注：优先级高的先放；放不下就上下挪，挪太远就省掉（悬停仍可看） */
+    const placed = [];
+    labels.sort((p, q) => order[q.r] - order[p.r]).forEach(L => {
+      const fs = L.r === 'peer' || L.r === 'kin' ? 11.5 : 12, w = tw(L.name, fs) + tw(' ' + L.val, 11) + (L.nw ? 18 : 0) + 4;
+      let lx = L.x + 10; if (lx + w > W - 6) lx = L.x - 10 - w;
+      const free = y => !placed.some(p => Math.abs(p.y - y) < 14 && p.x < lx + w && lx < p.x + p.w) && y > yTop - 6 && y < yBot + 4;
+      let ly = L.y + 4;
+      for (let k = 1; k < 16 && !free(ly); k++) ly = L.y + 4 + 14 * (k % 2 ? Math.ceil(k / 2) : -Math.ceil(k / 2));
+      if (!free(ly)) return;
+      placed.push({ x: lx, y: ly, w });
+      if (Math.abs(ly - L.y - 4) > 3) h += `<line x1="${L.x + (lx > L.x ? 6 : -6)}" y1="${L.y.toFixed(1)}" x2="${lx > L.x ? lx - 2 : lx + w + 2}" y2="${(ly - 4).toFixed(1)}" stroke="rgba(148,188,226,.35)" stroke-width=".8"/>`;
+      h += `<text class="lab${L.r === 'peer' || L.r === 'kin' ? ' peer' : ''}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" data-nitrial="${L.t.i}">${esc(L.name)} <tspan class="v">${esc(L.val)}</tspan>${L.nw ? ' <tspan class="new">新</tspan>' : ''}</text>`;
+    });
+    /* 下方两条带：这一口径没有数据的 / 进行中的 */
+    let y = yBot + 34;
+    const chipRow = (items, title, hot) => {
+      if (!items.length) return;
+      h += `<text class="sh" x="12" y="${y + 4}">${esc(title)}</text>`; y += 12;
+      const rows = []; const out = [];
+      items.forEach(it => { const w = tw(it.txt, 11.5) + 20; let x = Math.max(P.l, Math.min(W - w - 6, it.x - w / 2)); if (it.right) x = W - w - 6;
+        let r = rows.findIndex(end => end < x - 5); if (r < 0) { r = rows.length; rows.push(-1e9); } if (r > 7) return; rows[r] = x + w; out.push({ ...it, x, w, r }); });
+      out.forEach(c => { const cy = y + c.r * 24; h += `<g class="chip${hot(c.t) === 2 ? ' hot' : hot(c.t) === 1 ? ' me' : ''}" data-nitrial="${c.t.i}" data-tip="${c.t.i}"><rect x="${c.x.toFixed(1)}" y="${cy}" width="${c.w.toFixed(1)}" height="19" rx="9.5"/><text x="${(c.x + 7).toFixed(1)}" y="${cy + 13.5}">${esc(c.txt)}</text></g>`; });
+      y += Math.min(rows.length, 8) * 24 + 14;
+    };
+    const missTxt = t => { const e = niEp(t, ep); if (!e) return `${t.name} · 未录 ${ep}`; const g = gainOf(e);
+      return `${t.name} · ${e.arm_nr ? '试验组未到中位' : g != null && mode !== 'gain' ? `+${f1(g)} 月` : e.hr != null ? `HR ${trim(e.hr)}` : '数值未公布'}`; };
+    const hotOf = t => !ft ? 0 : t.i === ft.i || t.drug === ft.drug ? 2 : ft.ctrl_rx && (t.ctrl_rx === ft.ctrl_rx || rxSimilar(t.ctrl_rx, ft.ctrl_rx)) ? 1 : 0;
+    chipRow(miss.sort((p, q) => p.yr - q.yr).map(t => ({ t, x: xOf(t.yr), txt: missTxt(t) })), `这个口径没有数据（${miss.length}）`, hotOf);
+    const dated = ongo.filter(t => t.win).sort((p, q) => p.win.a - q.win.a), undated = ongo.filter(t => !t.win);
+    chipRow(dated.map(t => ({ t, x: xOf(Math.min((t.win.a + t.win.b) / 2, Y_TODAY + 3.6)), txt: `${t.name} · ${t.win.label.replace(/ 年/, '')}` })), `进行中 · 预计读出（${dated.length}）`, hotOf);
+    if (undated.length) {        // 没公布读出时间的：不按时间放，顺排一行
+      h += `<text class="sh" x="12" y="${y + 4}">进行中 · 读出时间未公布（${undated.length}）</text>`; y += 12;
+      let x = P.l, row = 0;
+      undated.forEach(t => { const w = tw(t.name, 11.5) + 20; if (x + w > W - 8) { x = P.l; row++; } const hv = hotOf(t);
+        h += `<g class="chip${hv === 2 ? ' hot' : hv === 1 ? ' me' : ''}" data-nitrial="${t.i}" data-tip="${t.i}"><rect x="${x.toFixed(1)}" y="${y + row * 24}" width="${w.toFixed(1)}" height="19" rx="9.5"/><text x="${(x + 7).toFixed(1)}" y="${y + row * 24 + 13.5}">${esc(t.name)}</text></g>`; x += w + 6; });
+      y += (row + 1) * 24 + 10;
+    }
+    const H = y + 4, xt = xOf(Y_TODAY);
+    h = `<line x1="${xt}" x2="${xt}" y1="${yTop - 10}" y2="${H - 8}" stroke="${GOLD}" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="${xt}" y="${yTop - 14}" text-anchor="middle" style="fill:${GOLD};font-size:11px">今天</text>` + h;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = h;
+  }
+  function niRow(t, M, why) {
+    const e = t.eps.find(x => epKey(x.name) === NI.ep && hasAny(x)) || primaryEp(t) || t.eps.find(hasAny);
+    const g = gainOf(e), out = !niMatch(M.a, t);
+    const r2 = t.ongoing ? `进行中 · 预计 ${t.win ? t.win.label : '未公布'}` : `${(t.date || '').slice(0, 7)} · ${e ? `${epKey(e.name)} ${epLine(e)}${g != null && e.arm == null ? `，多出 ${f1(g)} 个月` : g != null ? `（+${f1(g)}）` : ''}` : '结果待补'}${t.neg ? ' · 未达到' : ''}`;
+    return `<button class="ni-row${out ? ' out' : ''}" data-nitrial="${t.i}"><b>${esc(t.name)}</b> ${esc(rxName(t.arm_rx))}${why ? ` <span class="muted">对 ${esc(rxName(t.ctrl_rx))}</span>` : ''}${regionTag(t.region)}<span class="r2">${esc(r2)}${out ? ' · 不在当前病人群' : ''}</span></button>`;
+  }
+  function niCard() {
+    const c = $('#niCard'), M = model(S.arena), a = M.a, t = NI.focus != null ? TR[NI.focus] : null;
+    if (!t || t.arena !== S.arena) { c.innerHTML = '<div class="muted">点图里的任意一项试验，看它在这块战场里的位置：打的是谁、谁还在打同一个对手、同一个药还有哪些试验。</div>'; return; }
+    const eps = t.eps.filter(e => hasAny(e) || e.note).sort((p, q) => (q.primary ? 1 : 0) - (p.primary ? 1 : 0));
+    const epH = eps.map(e => { const g = gainOf(e), nv = isNew(t, e);
+      const main = hasVal(e) || e.diff != null ? `${epLine(e)}${e.diff != null && e.arm == null ? `${e.hr != null ? '；' : ''}中位数多出 ${f1(e.diff)} 个月（两组中位数未公布）` : g != null ? `（+${f1(g)}）` : ''}` : '数值未公布';
+      return `<div class="ni-ep"><b>${esc(epKey(e.name))}${e.primary ? '<small>主要</small>' : ''}</b><span>${esc(main)}</span>${e.note ? `<i>${esc(e.note)}</i>` : ''}<em class="${nv ? 'new' : ''}">${esc(epDate(t, e).slice(0, 10))}${nv ? ' · 新' : ''}</em></div>`; }).join('');
+    const pool = M.trials.filter(x => x.i !== t.i);
+    const base = pool.filter(x => t.ctrl_rx && x.arm_rx === t.ctrl_rx && !x.ongoing);
+    const peers = pool.filter(x => t.ctrl_rx && x.ctrl_rx === t.ctrl_rx && x.drug !== t.drug);
+    const kin = pool.filter(x => rxSimilar(x.ctrl_rx, t.ctrl_rx) && x.drug !== t.drug);
+    const mine = pool.filter(x => x.drug === t.drug);
+    const sortT = l => l.sort((p, q) => (p.ongoing - q.ongoing) || String(p.date || (p.win ? p.win.a : 'z')).localeCompare(String(q.date || (q.win ? q.win.a : 'z'))));
+    const apr = approvedIn(t).map(([g, v]) => `${g === 'cn' ? '中国' : g === 'us' ? '美国' : g}${v.status === 'accel' ? '加速' : ''}获批${v.date ? ' ' + String(v.date).slice(0, 7) : ''}`).join('、');
+    c.innerHTML = `<h3>${esc(t.name)}</h3>${regionTag(t.region)}${t.neg ? '<span class="tag neg">未达到</span>' : ''}${t.n ? `<span class="tag">n=${t.n}</span>` : ''}${t.nct ? `<span class="tag">${esc(t.nct)}</span>` : ''}
+      <div class="who">${esc(rxName(t.arm_rx))} <span class="muted">对</span> ${esc(rxName(t.ctrl_rx))}</div>
+      <div class="cov">覆盖：${esc(covText(a, t))}${t.population ? ' · ' + esc(t.population) : ''}${apr ? ' · ' + esc(apr) : ''}</div>
+      ${epH || '<div class="muted" style="margin-top:6px">结果待补</div>'}
+      ${t.note ? `<div class="cov" style="margin-top:4px">${esc(t.note)}</div>` : ''}
+      <h4>它打的对手怎么站上来的<small>${esc(rxName(t.ctrl_rx))}</small></h4>
+      ${base.length ? sortT(base).map(x => niRow(x, M, true)).join('') : `<div class="muted">这块战场上没有录到“${esc(rxName(t.ctrl_rx))}”自己作为试验组的试验。</div>`}
+      <h4>同一个对手的其他挑战者<small>${peers.length} 项</small></h4>
+      ${peers.length ? sortT(peers).map(x => niRow(x, M)).join('') : '<div class="muted">没有别的试验也对这个方案。</div>'}
+      <h4>${esc(drugName(t.drug))}在这块战场的其他试验<small>${mine.length} 项</small></h4>
+      ${mine.length ? sortT(mine).map(x => niRow(x, M, true)).join('') : '<div class="muted">没有。</div>'}
+      ${kin.length ? `<h4>对照同类、但不是同一个方案<small>${esc(RXCLS[rxCls(t.ctrl_rx)] || '')}${RX[t.ctrl_rx] && RX[t.ctrl_rx].backbone ? ' + 化疗' : ''} · ${kin.length} 项</small></h4>${sortT(kin).reverse().slice(0, 4).map(x => niRow(x, M, true)).join('')}${kin.length > 4 ? `<div class="muted">另有 ${kin.length - 4} 项更早的</div>` : ''}` : ''}
+      <div class="src">来源：${(t.sources || []).map((s, k) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host(s.url) || '链接' + (k + 1))}</a>`).join(' · ') || '—'}（可信度 ${esc(t.conf || 'C')}）</div>`;
+  }
+  function nicheAll() { if (NI.arena !== S.arena) niDefaults(); niHead(); niRender(); niCard(); }
+  function bindNiche() {
+    $('#niche').addEventListener('click', ev => {
+      const b = ev.target.closest('[data-niep],[data-niy],[data-niax],[data-nitrial]'); if (!b) return;
+      if (b.dataset.niep) NI.ep = b.dataset.niep;
+      else if (b.dataset.niy) NI.y = b.dataset.niy;
+      else if (b.dataset.niax) NI.filt[b.dataset.niax] = b.dataset.niv || null;
+      else if (b.dataset.nitrial != null) { const i = +b.dataset.nitrial; niFocus(i, false); if (!niMatch(A_BY[S.arena], TR[i])) niFocus(i, true); }
+      niHead(); niRender(); niCard();
+    });
+    $('#niDrug').addEventListener('change', ev => { niFocus(+ev.target.value, true); niHead(); niRender(); niCard(); });
+  }
+
   /* ---------- 选择 ---------- */
   function renderField() { renderHead(); renderTerrain(); renderCell(); epTabs(); const net = renderNet(); renderLadder(net); }
   function selectArena(id, push = true) {
     if (!A_BY[id]) return; S.arena = id; S.cell = null; S.trial = null; S.rx = null; FL.sel = null; FL.focus = null;
-    if (S.mode === 'flow') { renderHead(); flowStart(); flowCard(); if (push) setHash('flow-' + id); } else { renderField(); if (push) setHash(id); }
+    if (S.mode === 'flow') { renderHead(); flowStart(); flowCard(); if (push) setHash('flow-' + id); }
+    else if (S.mode === 'niche') { renderHead(); nicheAll(); if (push) setHash('niche-' + id); } else { renderField(); if (push) setHash(id); }
   }
   function selectCell(c) { S.cell = c; if (S.trial != null && !inCell(TR[S.trial], c)) S.trial = null; S.rx = null; renderField(); setHash(S.arena + (c ? '-' + c.split('|').join('-') : '')); }
   function selectTrial(i, scroll, fromCard) {
@@ -768,12 +992,22 @@
     if (m !== 'flow') flowStop();
     if (m === 'table') { renderTable(); if (!keep) setHash('t'); }
     else if (m === 'flow') { renderHead(); flowStart(); flowCard(); if (!keep) setHash('flow-' + S.arena); }
+    else if (m === 'niche') { renderHead(); nicheAll(); if (!keep) setHash('niche-' + S.arena); }
     else { renderField(); if (!keep) setHash(S.arena); }
   }
   function readHash() {
     const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
     if (h === 't') { setMode('table', true); return; }
     if (h.startsWith('flow')) { const aid = h.split('-')[1]; if (A_BY[aid]) S.arena = aid; setMode('flow', true); return; }
+    if (!h || h.startsWith('niche')) {
+      const aid = h.split('-')[1];
+      if (A_BY[aid]) S.arena = aid;
+      else if (!h) {             // 没指定战场：打开最近有新结果的那块
+        const last = a => model(a.id).trials.filter(t => !t.ongoing).map(latestDate).sort().pop() || '';
+        S.arena = ARENAS.slice().sort((p, q) => last(q).localeCompare(last(p)))[0].id;
+      }
+      setMode('niche', true); return;
+    }
     const [aid, ...vals] = h.split('-');
     if (A_BY[aid]) { S.arena = aid; S.trial = null; S.rx = null; const c = vals.join('|'); S.cell = vals.length && model(aid).cells.includes(c) ? c : null; }
     setMode('field', true);
@@ -781,7 +1015,7 @@
 
   function boot() {
     if (PAGES.pyramid) $('#toPyr').href = PAGES.pyramid; else $('#toPyr').hidden = true;
-    renderMethod(); bindTerrain(); bindFlow();
+    renderMethod(); bindTerrain(); bindFlow(); bindNiche();
     if (!ARENAS.length) { $('#field').innerHTML = '<div class="empty" style="padding:30px">还没有定义临床战场（data/arenas.json）。总表里能看到全部试验结果。</div>'; setMode('table'); return; }
     readHash();
     document.addEventListener('click', ev => {
@@ -796,7 +1030,7 @@
       if (t.dataset.sort) { const k = t.dataset.sort; if (k === 'src') return; S.tblSort = { k, asc: S.tblSort.k === k ? !S.tblSort.asc : true }; renderTable(); return; }
       if (t.dataset.trial != null) selectTrial(+t.dataset.trial, !t.closest('#ladder'), !!t.closest('#cellCard'));
     });
-    let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (S.mode === 'field') { renderTerrain(); renderLadder(renderNet()); } if (S.mode === 'flow') flowLayout(); }, 120); });
+    let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (S.mode === 'field') { renderTerrain(); renderLadder(renderNet()); } if (S.mode === 'flow') flowLayout(); if (S.mode === 'niche') niRender(); }, 120); });
     window.addEventListener('hashchange', readHash);
   }
   boot();

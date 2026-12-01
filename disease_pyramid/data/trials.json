@@ -44,7 +44,12 @@
     "primary": true,
     "hr": 0.6,
     "ci_lo": 0.5,
-    "ci_hi": 0.72
+    "ci_hi": 0.72,
+    "arm": 22.0,
+    "control": 10.6,
+    "unit": "mo",
+    "note": "5 年更新（ESMO 2022），中位随访 64.6 个月",
+    "date": "2022-09"
    },
    {
     "name": "PFS",
@@ -75,6 +80,9 @@
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/29658856/"
+   },
+   {
+    "url": "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2022/keynote-189-5-year-update-first-line-pembrolizumab-pembro-pemetrexed-pem-and-platinum-vs-placebo-pbo-pem-and-platinum-for-metastatic-non"
    }
   ],
   "conf": "B",
@@ -93,6 +101,7 @@
   "setting": "l1",
   "phase": "p3",
   "population": "鳞状 NSCLC，PD-L1 不限",
+  "n": 559,
   "status": "positive",
   "readout": "2018-09",
   "endpoints": [
@@ -101,7 +110,24 @@
     "primary": true,
     "hr": 0.71,
     "ci_lo": 0.59,
-    "ci_hi": 0.85
+    "ci_hi": 0.85,
+    "arm": 17.2,
+    "control": 11.6,
+    "unit": "mo",
+    "note": "5 年更新（ESMO 2022）",
+    "date": "2022-09"
+   },
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 8.0,
+    "control": 5.1,
+    "hr": 0.62,
+    "ci_lo": 0.52,
+    "ci_hi": 0.74,
+    "unit": "mo",
+    "note": "5 年更新（ESMO 2022），中位随访 56.9 个月",
+    "date": "2022-09"
    }
   ],
   "study": "keynote407",
@@ -122,6 +148,9 @@
    },
    {
     "url": "https://clinicaltrials.gov/study/NCT02775435"
+   },
+   {
+    "url": "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2022/5-year-update-from-keynote-407-pembrolizumab-plus-chemotherapy-in-squamous-non-small-cell-lung-cancer-nsclc"
    }
   ],
   "conf": "B",
@@ -3777,7 +3806,9 @@
     "ci_lo": 0.422,
     "ci_hi": 0.681,
     "unit": "mo",
-    "note": "独立评审，更新分析"
+    "note": "独立评审，更新分析（中位随访 12.9 个月）",
+    "arm": 5.5,
+    "control": 4.9
    }
   ],
   "arm_rx": "rx_sintilimab_chemo",
@@ -3797,6 +3828,9 @@
    },
    {
     "url": "https://medicalxpress.com/news/2021-05-orient-adding-sintilimab-gemcitabineplatinum-clinical.amp"
+   },
+   {
+    "url": "https://onclive.com/view/frontline-sintilimab-plus-gemcitabine-platinum-prolongs-pfs-in-squamous-nsclc"
    }
   ],
   "conf": "B",
@@ -4059,7 +4093,10 @@
     "arm": 7.6,
     "hr": 0.44,
     "unit": "mo",
-    "note": "意向治疗人群，最终分析"
+    "note": "最终分析（ESMO IO 2022，截止 2022-06-01），独立评审",
+    "control": 4.2,
+    "ci_lo": 0.34,
+    "ci_hi": 0.56
    }
   ],
   "arm_rx": "rx_penpulimab_chemo",
@@ -4079,6 +4116,9 @@
    },
    {
     "url": "https://www.frontiersin.org/articles/10.3389/fphar.2025.1563788/full"
+   },
+   {
+    "url": "https://oncologypro.esmo.org/meeting-resources/esmo-immuno-oncology-congress-2022/final-analysis-of-ak105-302-a-randomized-double-blind-placebo-controlled-phase-iii-trial-of-penpulimab-plus-carboplatin-and-paclitaxel-as-first"
    }
   ],
   "conf": "B",
@@ -4136,6 +4176,17 @@
     "ci_hi": 0.69,
     "unit": "mo",
     "note": "期中分析（独立评审）"
+   },
+   {
+    "name": "OS",
+    "primary": false,
+    "hr": 0.73,
+    "ci_lo": 0.57,
+    "ci_hi": 0.95,
+    "unit": "mo",
+    "p": "0.009",
+    "note": "OS 期中分析（WCLC 2026），中位数未公布；PD-L1 1–49% 与 ≥50%、鳞与非鳞均获益",
+    "date": "2026-09"
    }
   ],
   "arm_rx": "rx_ivonescimab",
@@ -4159,6 +4210,9 @@
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/40057343/"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/0001599298/000159929826000088/a2026_prx1105xq32026earn.htm"
    }
   ],
   "conf": "B",
@@ -4198,7 +4252,12 @@
     "arm": 27.89,
     "control": 23.69,
     "unit": "mo",
-    "note": "OS 期中分析，达到统计学显著"
+    "note": "OS 期中分析（ASCO 2026，截止 2026-02-27，中位随访 21.36 个月），越过预设界值",
+    "hr": 0.66,
+    "ci_lo": 0.5,
+    "ci_hi": 0.87,
+    "p": "0.0017",
+    "date": "2026-05-31"
    }
   ],
   "arm_rx": "rx_ivo_chemo",
@@ -4218,6 +4277,9 @@
    },
    {
     "url": "https://www.cancernetwork.com/view/ivonescimab-chemotherapy-improves-os-squamous-nsclc-harmoni-6"
+   },
+   {
+    "url": "https://www.targetedonc.com/view/ivonescimab-combo-shows-superior-overall-survival-in-advanced-squamous-nsclc"
    }
   ],
   "conf": "B",
@@ -7612,7 +7674,25 @@
   "setting": "l1",
   "phase": "p3",
   "population": "鳞状 NSCLC 队列，PD-L1 不限，转移性，初治",
-  "status": "ongoing",
+  "n": 603,
+  "status": "positive",
+  "readout": "2026-11-30",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "diff": 4.0,
+    "hr": 0.7,
+    "unit": "mo",
+    "note": "主要 PFS 分析（独立影像评审）；公司只公布中位数延长 4.0 个月，两组中位数未公布"
+   },
+   {
+    "name": "OS",
+    "primary": true,
+    "unit": "mo",
+    "note": "期中分析：有利趋势，未达统计学显著，未公布 HR；继续随访"
+   }
+  ],
   "arm_rx": "rx_ivo_chemo",
   "ctrl_rx": "rx_pembro_chemo",
   "cells": {
@@ -7621,8 +7701,7 @@
    ]
   },
   "region": "global",
-  "expect": "2026-Q4",
-  "expect_note": "Summit：鳞癌队列最终 PFS 与 OS 期中分析预计 2026 年第 4 季度；2026 年第 2 季度加做的 PFS 期中分析未达显著",
+  "expect_note": "已于 2026-11-30 读出（主要 PFS 分析达到）；此前 2026 年第 2 季度加做的 PFS 期中分析未达显著",
   "sources": [
    {
     "url": "https://firstwordpharma.com/story/7257823"
@@ -7632,11 +7711,18 @@
    },
    {
     "url": "https://www.thepharmaletter.com/ones-to-watch/summit-therapeutics"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a2026_prx1130xharmoni-3s.htm"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a2026_prx1130xharmoni-3s.htm;https://www.onclive.com/view/ivonescimab-plus-chemo-meets-pfs-end-point-in-first-line-squamous-nsclc"
    }
   ],
   "conf": "B",
   "by": "Claude（网络检索）",
-  "checked": "2026-11-30"
+  "checked": "2026-11-30",
+  "note": "全球多中心鳞癌队列，与非鳞队列分别设计统计；PD-L1 不限；亚洲与西方患者结果一致（公司 topline）；严重治疗相关不良事件 30.6% 对 23.1%"
  },
  {
   "id": "harmoni_3_nsq",

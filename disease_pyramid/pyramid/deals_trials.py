@@ -15,7 +15,7 @@ from .indications import Resolver, SET_MAP, fuzzy, low, norm, parse_date, slug, 
 DEAL_COLS = ['drug', 'drug_name', 'licensor', 'licensee', 'type', 'territory', 'rights', 'date', 'status', 'upfront', 'milestones', 'currency',
              'royalty', 'equity', 'disease', 'sources', 'conf', 'note']
 TRIAL_COLS = ['name', 'nct', 'drug', 'drug_name', 'partners', 'comparator', 'disease', 'subtype', 'setting', 'population', 'phase', 'design', 'n', 'status',
-              'readout', 'endpoint', 'primary', 'arm', 'control', 'unit', 'hr', 'ci_lo', 'ci_hi', 'p', 'ep_note', 'sources', 'conf', 'note',
+              'readout', 'endpoint', 'primary', 'arm', 'control', 'diff', 'unit', 'hr', 'ci_lo', 'ci_hi', 'p', 'ep_note', 'ep_date', 'sources', 'conf', 'note',
               'cells', 'arm_rx', 'ctrl_rx', 'region', 'extra', 'expect', 'expect_note']
 TYPE_SYN = {'license': ['license', 'licensing', 'in-license', 'out-license', '授权', '许可', '授权许可', '对外授权', '引进'], 'codev': ['co-development', 'codev', '共同开发', '合作开发'],
             'cocomm': ['co-commercialization', 'cocomm', '共同商业化', '联合推广'], 'acquire': ['acquisition', 'acquire', 'merger', '收购', '并购'],
@@ -219,16 +219,20 @@ def import_trials(db, rows, by='', force=False):
         for m, row in items:
             if not row.get('endpoint'):
                 continue
-            ep = {'name': row['endpoint'], 'primary': low(row.get('primary')) in ('yes', 'y', 'true', '1', '是', '主要')}
+            ep = {'name': row['endpoint']}
+            if row.get('primary'):                 # 留空 = 不改（只补日期或备注的行不能把已有的“主要终点”冲掉）
+                ep['primary'] = low(row.get('primary')) in ('yes', 'y', 'true', '1', '是', '主要')
             if low(row.get('arm')) in ('nr', 'not reached', '未达到', 'ne'):
                 ep['arm_nr'] = True          # 试验组中位未达到：不填数值，页面画成越过刻度的箭头
                 row = dict(row, arm='')
-            for k in ('arm', 'control', 'hr', 'ci_lo', 'ci_hi'):
+            for k in ('arm', 'control', 'diff', 'hr', 'ci_lo', 'ci_hi'):
                 v, e = num(row.get(k))
                 if e:
                     errs.append(f'第 {m} 行 {k}：{e}')
                 elif v is not None:
                     ep[k] = v
+            if None not in (ep.get('arm'), ep.get('control'), ep.get('diff')) and abs(ep['arm'] - ep['control'] - ep['diff']) > 0.15:
+                errs.append(f'第 {m} 行 diff 与两组中位数之差不一致')   # diff 只在没公布两组中位数时单独填
             if ep.get('hr') is not None and not (0 < ep['hr'] < 5):
                 errs.append(f'第 {m} 行 HR={ep["hr"]} 不合理')
             if ep.get('ci_lo') is not None and ep.get('ci_hi') is not None and not ep['ci_lo'] <= ep.get('hr', ep['ci_lo']) <= ep['ci_hi']:
@@ -236,6 +240,12 @@ def import_trials(db, rows, by='', force=False):
             for k, src in (('unit', 'unit'), ('p', 'p'), ('note', 'ep_note')):
                 if row.get(src):
                     ep[k] = row[src]
+            if row.get('ep_date'):                  # 这个终点结果公布的日期（晚于首次读出时填，如后来的 OS）
+                d, e = parse_date(row['ep_date'])
+                if e:
+                    errs.append(f'第 {m} 行 ep_date：{e}')
+                else:
+                    ep['date'] = d
             eps.append(ep)
         tags = {}                                   # 战场字段（可选）：和 tag-trials 同样的写法与核对
         if drug and dis and st:
@@ -458,6 +468,8 @@ TRIAL_BRIEF = """# 调研任务书：{title} · 关键临床结果
 | endpoint | PFS / OS / ORR / pCR / EFS / DFS / DoR / HbA1c / 体重 …（统一用这些写法） |
 | primary | 是否主要终点：yes / no |
 | arm / control / unit | 试验组、对照组数值和单位（mo 月、% 百分比、kg、pp 百分点）；中位未达到写 NR |
+| ep_date | 这个终点的结果哪天公布（比如 OS 晚于 PFS 公布时填）；不填 = 试验首次读出日期 |
+| diff | 只公布了“中位数延长 X 个月”、没公布两组各自中位数时，填 X；两组都有时留空 |
 | hr / ci_lo / ci_hi / p | 风险比与 95% 置信区间、p 值 |
 | ep_note | 这个终点的说明（剂量组、第几周、哪次分析） |
 | note | 整个试验的说明 |

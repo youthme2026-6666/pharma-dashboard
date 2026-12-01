@@ -332,6 +332,19 @@ class DealsTrials(unittest.TestCase):
             t = [x for x in DB(root).recs['trial'] if x.get('by') == 'test'][0]
             self.assertEqual([e['name'] for e in t['endpoints']], ['PFS', 'OS'])
             self.assertEqual((t['sub'], t['setting'], t['phase']), ('nsclc:egfr', 'l1', 'p3'))
+            # 只公布中位数差值（diff）、后来才公布的终点日期（ep_date）；补日期的行不填 primary，不能把“主要终点”冲掉
+            with open(csvp, 'w', encoding='utf-8') as f:
+                f.write('name,drug,disease,setting,phase,status,endpoint,primary,arm,control,diff,unit,hr,ep_date,sources\n'
+                        'TEST-1,osimertinib,nsclc,一线,p3,positive,PFS,,,,,,,2026-09,https://example.com/t\n'
+                        'TEST-4,osimertinib,nsclc,一线,p3,positive,PFS,yes,,,4.0,mo,0.7,,https://example.com/w\n'
+                        'TEST-5,osimertinib,nsclc,一线,p3,positive,PFS,yes,20,10,4.0,mo,0.7,,https://example.com/x\n')
+            code, out = run(root, 'import-trials', csvp, '--by', 'test')
+            self.assertIn('拒绝 1', out)                       # TEST-5：diff 与两组之差对不上
+            recs = {x['name']: x for x in DB(root).recs['trial'] if x.get('by') == 'test'}
+            pfs = recs['TEST-1']['endpoints'][0]
+            self.assertTrue(pfs['primary']); self.assertEqual(pfs['date'], '2026-09'); self.assertEqual(pfs['arm'], 20)
+            self.assertEqual(recs['TEST-4']['endpoints'][0]['diff'], 4.0)
+            self.assertNotIn('TEST-5', recs)
 
     def test_parse_result_and_seed(self):
         from pyramid import deals_trials as DT
@@ -389,6 +402,9 @@ class Build(unittest.TestCase):
             for el in ('id="flStage"', 'id="flBg"', 'id="flPt"', 'id="flSvg"', 'data-mode="flow"'):
                 self.assertIn(el, art)                     # 粒子流视图在页面里
             self.assertIn('粒子不代表病人数量', art)           # 粒子流的口径说明必须在
+            for el in ('id="niche"', 'id="niSvg"', 'id="niCard"', 'data-mode="niche"'):
+                self.assertIn(el, art)                     # 生态位视图在页面里（默认打开）
+            self.assertIn('只并排看，不排名、不换算', art)      # 生态位的口径说明必须在
             tag = '<script id="CLN" type="application/json">'
             data = json.loads(art[art.index(tag) + len(tag):art.index('</script>', art.index(tag))].replace('<\\/', '</'))
             self.assertEqual(data['pages'], {'pyramid': 'index.html', 'clinical': 'clinical.html', 'sandbox': True})

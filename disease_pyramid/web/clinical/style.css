@@ -198,3 +198,52 @@ table.rt .go{background:none;border:0;color:var(--gold-2);font-size:12px;padding
   .lr .md,.lad-axis .md{display:none}
   .method{grid-template-columns:1fr}
 }
+
+/* ---------- 生态位 ---------- */
+#niche{padding:12px 18px 10px;gap:14px}
+.ni-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.ni-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ni-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ni-l{font-size:11.5px;color:var(--ink-3);margin-left:6px}
+.ni-ctl select{background:var(--panel);color:var(--ink);border:1px solid var(--hair-2);border-radius:7px;padding:4px 8px;font-size:12.5px;max-width:220px}
+.ni-filt{display:flex;flex-wrap:wrap;gap:6px 18px}
+.ni-ax{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ni-ax>span{font-size:11.5px;color:var(--ink-3);margin-right:4px}
+.ni-ax button{background:var(--panel);border:1px solid var(--hair-2);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--ink-2)}
+.ni-ax button:hover{color:var(--ink)}
+.ni-ax button.on{background:var(--panel-2);color:var(--ink);border-color:var(--gold)}
+.ni-stage{position:relative;border:1px solid var(--hair);border-radius:12px;background:#040912;flex:none}
+#niSvg{display:block;width:100%}
+#niSvg text{font-size:12px;fill:var(--ink-2)}
+#niSvg .ax{fill:var(--ink-3);font-size:11px;font-family:var(--f-num)}
+#niSvg .axt{fill:var(--ink-2);font-size:11.5px}
+#niSvg .lab{fill:var(--ink);font-size:12px;paint-order:stroke;stroke:#040912;stroke-width:3px;stroke-linejoin:round}
+#niSvg .lab .v{fill:var(--ink-2);font-family:var(--f-num);font-size:11px}
+#niSvg .lab.peer{fill:var(--ink-2);font-size:11.5px}
+#niSvg .lab .new{fill:#f0b45a;font-size:10.5px}
+#niSvg .sh{fill:var(--ink-3);font-size:11px}
+#niSvg .chip rect{fill:var(--panel);stroke:var(--hair-2)}
+#niSvg .chip text{fill:var(--ink-2);font-size:11.5px}
+#niSvg .chip.hot rect{stroke:#f0b45a;fill:#1a2333} #niSvg .chip.hot text{fill:var(--ink)}
+#niSvg .chip.me rect{stroke:var(--ink-2)}
+#niSvg [data-nitrial]{cursor:pointer}
+.ni-foot{display:flex;flex-direction:column;gap:4px}
+.ni-foot .t-legend{justify-content:flex-start;max-width:none}
+.ni-note{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.ni-card{width:360px;flex:none;overflow:auto;background:var(--panel);border:1px solid var(--hair);border-radius:12px;padding:14px 16px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.ni-card h3{margin:0;font:700 17px var(--f-title);color:var(--ink)}
+.ni-card .who{margin:4px 0 2px;color:var(--ink)}
+.ni-card .cov{font-size:11.5px;color:var(--ink-3)}
+.ni-card h4{margin:14px 0 6px;font-size:12px;font-weight:500;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--hair);padding-top:10px}
+.ni-card h4 small{color:var(--ink-3);font-weight:400}
+.ni-ep{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;margin:6px 0}
+.ni-ep b{color:var(--ink);font-family:var(--f-num)} .ni-ep b small{display:block;font:400 10.5px var(--f-body);color:var(--ink-3)}
+.ni-ep span{color:var(--ink)} .ni-ep i{grid-column:2;font-style:normal;font-size:11px;color:var(--ink-3)} .ni-ep em{grid-column:2;font-style:normal;font-size:11px;color:var(--ink-3);font-family:var(--f-num)}
+.ni-ep em.new{color:#f0b45a}
+.ni-row{display:block;width:100%;text-align:left;background:none;border:1px solid var(--hair);border-radius:8px;padding:6px 8px;margin:5px 0;color:var(--ink-2);font-size:12px;line-height:1.45}
+.ni-row:hover{border-color:var(--ink-3);color:var(--ink)}
+.ni-row b{color:var(--ink);font-weight:500} .ni-row .r2{display:block;color:var(--ink-3);font-size:11.5px}
+.ni-row.out{opacity:.6}
+.ni-card .src{font-size:11px;color:var(--ink-3);margin-top:8px;word-break:break-all}
+.ni-card .src a{color:var(--ink-2)}
+@media (max-width:1100px){#niche{flex-direction:column;overflow:auto}.ni-main{overflow:visible}.ni-card{width:auto}}

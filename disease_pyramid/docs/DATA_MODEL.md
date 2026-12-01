@@ -177,7 +177,7 @@
 | `n` | int |  | 入组人数 |
 | `status` | enum:trialstatus | ✓ | 达到 / 部分达到 / 未达到主要终点 / 进行中 / 提前终止 |
 | `readout` | str |  | 主要结果公布日期 |
-| `endpoints` | list |  | [{name, primary, arm, arm_nr, control, unit, hr, ci_lo, ci_hi, p, note}]（arm_nr = 试验组中位未达到）；name 用 PFS / OS / ORR / pCR / EFS / DFS / DoR / HbA1c / 体重 … |
+| `endpoints` | list |  | [{name, primary, arm, arm_nr, control, diff, unit, date, hr, ci_lo, ci_hi, p, note}]（arm_nr = 试验组中位未达到；diff = 只公布了中位数之差时填差值；date = 这个终点的公布日期，晚于首次读出时填）；name 用 PFS / OS / ORR / pCR / EFS / DFS / DoR / HbA1c / 体重 … |
 | `study` | ref:study |  | 对应的研究记录（有详细文字时） |
 | `arm_rx` | ref:regimen |  | 试验组方案（归类）；临床竞争页用它画证据网络 |
 | `ctrl_rx` | ref:regimen |  | 对照组方案（归类）；两项试验的 ctrl_rx 相同 = 同一对照，可以并排看 |

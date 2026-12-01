@@ -6,14 +6,33 @@
     </div>
     <nav class="arenas" id="arenaTabs" role="tablist" aria-label="战场"></nav>
     <nav class="modes" role="tablist">
-      <button data-mode="field" class="on" role="tab">战场</button>
+      <button data-mode="niche" class="on" role="tab">生态位</button>
+      <button data-mode="field" role="tab">战场</button>
       <button data-mode="flow" role="tab">粒子流</button>
       <button data-mode="table" role="tab">总表</button>
     </nav>
   </header>
 
   <main class="cl-main">
-    <section id="field" class="mode on" aria-label="战场">
+    <section id="niche" class="mode on" aria-label="生态位">
+      <div class="ni-main">
+        <div class="ni-head">
+          <div class="t-title"><b id="niTitle"></b><span id="niSub"></span></div>
+          <div class="ni-ctl">
+            <label class="ni-l">终点</label><div class="ep-tabs" id="niEp" role="tablist" aria-label="终点"></div>
+            <label class="ni-l">纵轴</label><div class="ep-tabs" id="niY" role="tablist" aria-label="纵轴口径"></div>
+            <label class="ni-l" for="niDrug">关注</label><select id="niDrug" aria-label="关注的药"></select>
+          </div>
+        </div>
+        <div class="ni-filt" id="niFilt" aria-label="病人群"></div>
+        <div class="ni-stage" id="niStage"><svg id="niSvg" role="img" aria-label="生态位：横轴时间，纵轴所选口径"></svg></div>
+        <div class="ni-foot"><div class="t-legend" id="niLegend"></div>
+          <p class="ni-note">横轴是试验首次公布主要结果的时间（同一时间的几项稍微错开）；纵轴是同一个口径。数字都是各试验全人群的结果，人群、地区、随访时长不同，只并排看，不排名、不换算。后来更新的结果（如 OS 期中、5 年随访）仍画在试验首次读出的位置，卡片里写明哪天公布。</p></div>
+      </div>
+      <aside class="ni-card" id="niCard" aria-label="生态位"></aside>
+    </section>
+
+    <section id="field" class="mode" aria-label="战场">
       <div class="f-top">
         <div class="terrain-card">
           <div class="t-head">
