@@ -8349,5 +8349,117 @@
   "conf": "B",
   "by": "Claude（网络检索）",
   "checked": "2026-11-30"
+ },
+ {
+  "id": "profile_1014",
+  "name": "PROFILE 1014",
+  "nct": "NCT01154140",
+  "drug": "crizotinib",
+  "comparator": "培美曲塞 + 铂类",
+  "dis": "nsclc",
+  "sub": "nsclc:alk",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "ALK 阳性晚期非鳞 NSCLC，未经系统治疗；允许已治疗的稳定脑转移",
+  "n": 343,
+  "status": "positive",
+  "readout": "2014-12",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 10.9,
+    "control": 7.0,
+    "hr": 0.45,
+    "ci_lo": 0.35,
+    "ci_hi": 0.6,
+    "unit": "mo",
+    "note": "独立影像评审"
+   },
+   {
+    "name": "OS",
+    "primary": false,
+    "hr": 0.82,
+    "ci_lo": 0.54,
+    "ci_hi": 1.26,
+    "unit": "mo",
+    "note": "首次分析时两组中位 OS 均未达到；化疗组进展后可交叉到克唑替尼"
+   }
+  ],
+  "arm_rx": "rx_crizotinib",
+  "ctrl_rx": "rx_pt_pem",
+  "cells": {
+   "prior": [
+    "no"
+   ]
+  },
+  "region": "global",
+  "sources": [
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25470694/"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-12-03"
+ },
+ {
+  "id": "archer_1050",
+  "name": "ARCHER 1050",
+  "nct": "NCT01774721",
+  "drug": "dacomitinib",
+  "comparator": "吉非替尼",
+  "dis": "nsclc",
+  "sub": "nsclc:egfr",
+  "setting": "l1",
+  "phase": "p3",
+  "population": "EGFR 19 外显子缺失或 L858R，晚期，未经治疗；排除脑转移",
+  "n": 452,
+  "status": "positive",
+  "readout": "2017-06",
+  "endpoints": [
+   {
+    "name": "PFS",
+    "primary": true,
+    "arm": 14.7,
+    "control": 9.2,
+    "hr": 0.59,
+    "ci_lo": 0.47,
+    "ci_hi": 0.74,
+    "unit": "mo",
+    "note": "盲态独立中心评审"
+   },
+   {
+    "name": "OS",
+    "primary": false,
+    "arm": 34.1,
+    "control": 26.8,
+    "hr": 0.76,
+    "ci_lo": 0.582,
+    "ci_hi": 0.993,
+    "unit": "mo",
+    "note": "次要终点（ASCO 2018，截止 2017-02-17）",
+    "date": "2018-06"
+   }
+  ],
+  "arm_rx": "rx_dacomitinib",
+  "ctrl_rx": "rx_egfr_g1",
+  "cells": {
+   "cns": [
+    "no"
+   ]
+  },
+  "region": "global",
+  "sources": [
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28958502"
+   },
+   {
+    "url": "https://www.pfizer.com/news/press-release/press-release-detail/dacomitinib_shows_more_than_seven_month_improvement_in_overall_survival_compared_to_an_established_therapy_in_advanced_nsclc_with_egfr_activating_mutations-0"
+   }
+  ],
+  "conf": "B",
+  "by": "Claude（网络检索）",
+  "checked": "2026-12-03"
  }
 ]

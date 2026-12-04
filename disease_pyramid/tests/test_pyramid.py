@@ -198,16 +198,24 @@ class Cli(unittest.TestCase):
 
     def test_merge_duplicate(self):
         with Copy() as root:
-            code, out = run(root, 'merge', 'drug:aro_mapt', 'drug:a_arrowhead_aro_mapt', '--fill')
+            # 造一条“另一家公司追踪的同一资产”：同名、没有调研，并掉后引用改指保留方、留别名
+            dup = dict(id='t_dup_mapt', name='ARO-MAPT', en='ARO-MAPT', mod='na', phase='p1',
+                       inds=[{'dis': 'ad', 'sub': None, 'year': None, 'region': '', 'text': '阿尔茨海默病'}], targets=[], techs=['aso'], cos=[])
+            code, out = run(root, 'add', 'drug', '--json', json.dumps(dup, ensure_ascii=False))
+            self.assertEqual(code, 0, out)
+            code, out = run(root, 'merge', 'drug:t_dup_mapt', 'drug:aro_mapt', '--fill')
             self.assertEqual(code, 0, out)
             db = DB(root)
-            self.assertIsNone(db.get('drug', 'aro_mapt'))
-            keep = db.get('drug', 'a_arrowhead_aro_mapt')
+            self.assertIsNone(db.get('drug', 't_dup_mapt'))
+            keep = db.get('drug', 'aro_mapt')
             self.assertTrue(keep.get('research'))
-            self.assertEqual(db.aliases['ids']['drug']['aro_mapt'], 'a_arrowhead_aro_mapt')
+            self.assertIn('aso', keep['techs'])
+            self.assertEqual(db.aliases['ids']['drug']['t_dup_mapt'], 'aro_mapt')
 
     def test_release_gates(self):
         with Copy() as root:
+            # 一个没有药物的疾病目录，发布后再删，用来测“删除要确认”
+            run(root, 'add', 'catalog', '--json', json.dumps(dict(id='t_cat', name='测试目录', area='other'), ensure_ascii=False))
             code, out = run(root, 'release', '--target', 'local', '--note', 't')
             self.assertEqual(code, 0, out)
             self.assertTrue(os.path.exists(os.path.join(root, 'releases', '1.0.0', 'snapshot.json.gz')))
@@ -222,10 +230,7 @@ class Cli(unittest.TestCase):
             code, out = run(root, 'check', '--target', 'artifact')
             self.assertEqual(code, 0, out)
             # 删除实体要确认（挑一个没有药物指向的疾病目录）
-            db = DB(root)
-            used = {x.get('dis') for r in db.recs['drug'] for x in r.get('inds') or []}
-            cat = next(c['id'] for c in db.recs['catalog'] if c['id'] not in used)
-            self.assertEqual(run(root, 'rm', 'catalog:' + cat)[0], 0)
+            self.assertEqual(run(root, 'rm', 'catalog:t_cat')[0], 0)
             code, out = run(root, 'check', '--target', 'artifact')
             self.assertEqual(code, 1, out)
             code, out = run(root, 'check', '--target', 'artifact', '--ack-removals')

@@ -87,11 +87,14 @@
    },
    {
     "url": "https://www.sohu.com/a/304814272_468664"
+   },
+   {
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/125514s066lbl.pdf"
    }
   ],
   "conf": "A",
   "by": "claude-web",
-  "checked": "2026-11-02",
+  "checked": "2026-12-03",
   "note": "说明书 2026-07 版只列适应证不列日期；日期待补"
  },
  {
@@ -1159,16 +1162,20 @@
   "setting": "l2",
   "population": "TMB-H（≥10 mut/Mb）实体瘤，既往治疗后进展且无满意替代",
   "us": {
-   "status": "accel"
+   "status": "accel",
+   "date": "2020-06-16"
   },
   "sources": [
    {
     "url": "https://drugs.com/pro/keytruda.html"
+   },
+   {
+    "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/fda-approves-pembrolizumab-adults-and-children-tmb-h-solid-tumors"
    }
   ],
   "conf": "A",
   "by": "claude-web",
-  "checked": "2026-11-02",
+  "checked": "2026-12-03",
   "note": "说明书 2026-07 版只列适应证不列日期；日期待补"
  },
  {
@@ -1513,11 +1520,14 @@
    },
    {
     "url": "https://www.shifair.com/informationDetails/397744.html"
+   },
+   {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6"
    }
   ],
   "conf": "A",
   "by": "claude-web",
-  "checked": "2026-11-02",
+  "checked": "2026-12-03",
   "note": "中国：2026-10-20 批准、10-22 公布，为在华第 10 项适应证（中国部分来自新闻）"
  },
  {
@@ -1614,11 +1624,14 @@
    },
    {
     "url": "https://www.news.cn/digital/20261008/1c6c053a2b6c4f82a68fe0443bd963ed/c.html"
+   },
+   {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6"
    }
   ],
   "conf": "A",
   "by": "claude-web",
-  "checked": "2026-11-02",
+  "checked": "2026-12-03",
   "note": "中国：先附条件批准，2026-10 转为常规批准（来自新闻）"
  },
  {
@@ -1643,11 +1656,14 @@
    },
    {
     "url": "https://www.news.cn/digital/20261008/1c6c053a2b6c4f82a68fe0443bd963ed/c.html"
+   },
+   {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e67e73e-ddf4-4e4d-8b50-09d7514910b6"
    }
   ],
   "conf": "A",
   "by": "claude-web",
-  "checked": "2026-11-02",
+  "checked": "2026-12-03",
   "note": "中国：新华网 2026-10-08 报道获批"
  },
  {
@@ -9202,5 +9218,71 @@
   "conf": "B",
   "by": "gpt-6.1-sol",
   "note": "ESMO 2025正式会议摘要LBA79：OS未达主要终点，因末次分析预计仍无显著性而停止试验；PFS/ORR未正式检验。此处failed指III期试验失败；中国研发或注册状态未核实。"
+ },
+ {
+  "id": "pegvaliase.pku.any",
+  "drug": "pegvaliase",
+  "dis": "pku",
+  "setting": "any",
+  "population": "成人 PKU，现有治疗下血苯丙氨酸仍 >600 µmol/L",
+  "us": {
+   "status": "approved",
+   "date": "2018-05-24"
+  },
+  "sources": [
+   {
+    "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-new-treatment-pku-rare-and-serious-genetic-disease"
+   },
+   {
+    "url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=88195"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-03",
+  "note": "BioMarin；聚乙二醇化苯丙氨酸解氨酶，酶替代"
+ },
+ {
+  "id": "migalastat.fabry.any",
+  "drug": "migalastat",
+  "dis": "fabry",
+  "setting": "any",
+  "population": "成人法布雷病，GLA 变异经体外检测可响应",
+  "us": {
+   "status": "accel",
+   "date": "2018-08-10"
+  },
+  "sources": [
+   {
+    "url": "https://ir.amicusrx.com/node/17601"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-03",
+  "note": "Amicus Therapeutics；口服药理学伴侣，加速批准"
+ },
+ {
+  "id": "artemether_lumefantrine.malaria.l1",
+  "drug": "artemether_lumefantrine",
+  "dis": "malaria",
+  "setting": "l1",
+  "population": "急性非重症恶性疟，体重 ≥5 kg",
+  "us": {
+   "status": "approved",
+   "date": "2009-04-07"
+  },
+  "sources": [
+   {
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2009/022268s000_Lbl.pdf"
+   },
+   {
+    "url": "https://www.accessdata.fda.gov/drugsatfda%5Fdocs/appletter/2009/022268s000ltr.pdf"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-03",
+  "note": "诺华；青蒿素类复方（ACT）"
  }
 ]

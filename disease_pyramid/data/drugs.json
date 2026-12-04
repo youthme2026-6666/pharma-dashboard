@@ -6028,41 +6028,6 @@
   "note": "抗APRIL抗体；BEYOND关键研究"
  },
  {
-  "id": "a_pfizer_apixaban",
-  "name": "Eliquis",
-  "en": "apixaban",
-  "mod": "sm",
-  "year": null,
-  "region": "",
-  "phase": "approved",
-  "inds": [
-   {
-    "dis": "af",
-    "sub": null,
-    "year": null,
-    "region": "",
-    "text": "房颤"
-   }
-  ],
-  "targets": [],
-  "techs": [
-   "api_synth",
-   "tablet",
-   "sbdd"
-  ],
-  "cos": [
-   {
-    "c": "pfizer",
-    "role": "原研"
-   }
-  ],
-  "src": "track",
-  "asset": "pfizer_apixaban",
-  "indText": "房颤卒中预防及静脉血栓",
-  "target": "",
-  "note": "辉瑞确认收入，含联盟收入，非全球终端销售"
- },
- {
   "id": "a_pfizer_prevnar_family",
   "name": "Prevnar family",
   "en": "",
@@ -6450,6 +6415,10 @@
    {
     "c": "bms",
     "role": "原研"
+   },
+   {
+    "c": "pfizer",
+    "role": "合作开发与商业化（BMS-辉瑞联盟）"
    }
   ],
   "src": "track",
@@ -6604,6 +6573,10 @@
    {
     "c": "bms",
     "role": "原研"
+   },
+   {
+    "c": "jnj",
+    "role": "合作开发"
    }
   ],
   "src": "track",
@@ -6967,41 +6940,6 @@
   "note": "已核实联合docetaxel的一期；后续三期进展待核实"
  },
  {
-  "id": "a_jnj_jnj_70033093",
-  "name": "milvexian",
-  "en": "JNJ-70033093",
-  "mod": "sm",
-  "year": null,
-  "region": "",
-  "phase": "p3",
-  "inds": [
-   {
-    "dis": "af",
-    "sub": null,
-    "year": null,
-    "region": "",
-    "text": "房颤"
-   }
-  ],
-  "targets": [],
-  "techs": [
-   "api_synth",
-   "tablet",
-   "sbdd"
-  ],
-  "cos": [
-   {
-    "c": "jnj",
-    "role": "原研"
-   }
-  ],
-  "src": "track",
-  "asset": "jnj_jnj_70033093",
-  "indText": "房颤及卒中二级预防",
-  "target": "",
-  "note": ""
- },
- {
   "id": "a_amgen_denosumab",
   "name": "Prolia",
   "en": "denosumab",
@@ -7246,41 +7184,6 @@
   "note": "抗体-多肽偶联，不是细胞毒ADC"
  },
  {
-  "id": "a_amgen_amg_890",
-  "name": "olpasiran",
-  "en": "AMG 890",
-  "mod": "na",
-  "year": null,
-  "region": "",
-  "phase": "p3",
-  "inds": [
-   {
-    "dis": "lpa",
-    "sub": null,
-    "year": null,
-    "region": "",
-    "text": "Lp(a)"
-   }
-  ],
-  "targets": [],
-  "techs": [
-   "aso",
-   "aso_chem",
-   "oligo_synth"
-  ],
-  "cos": [
-   {
-    "c": "amgen",
-    "role": "原研"
-   }
-  ],
-  "src": "track",
-  "asset": "amgen_amg_890",
-  "indText": "Lp(a)升高相关心血管风险",
-  "target": "",
-  "note": ""
- },
- {
   "id": "a_amgen_dazodalibep",
   "name": "dazodalibep",
   "en": "",
@@ -7411,41 +7314,6 @@
   "indText": "免疫缺陷及免疫相关疾病",
   "target": "",
   "note": "血浆衍生业务，不等同单一产品"
- },
- {
-  "id": "a_takeda_fruquintinib",
-  "name": "FRUZAQLA",
-  "en": "fruquintinib",
-  "mod": "sm",
-  "year": null,
-  "region": "",
-  "phase": "approved",
-  "inds": [
-   {
-    "dis": "crc",
-    "sub": null,
-    "year": null,
-    "region": "",
-    "text": "经治转移性结直肠癌"
-   }
-  ],
-  "targets": [],
-  "techs": [
-   "api_synth",
-   "tablet",
-   "sbdd"
-  ],
-  "cos": [
-   {
-    "c": "takeda",
-    "role": "原研"
-   }
-  ],
-  "src": "track",
-  "asset": "takeda_fruquintinib",
-  "indText": "经治转移性结直肠癌",
-  "target": "",
-  "note": "和黄授权中国以外权益；不混用美元销售"
  },
  {
   "id": "a_takeda_tak_861_oveporexton",
@@ -10484,7 +10352,11 @@
   "cos": [
    {
     "c": "hutchmed",
-    "role": "原研"
+    "role": "原研（中国权益）"
+   },
+   {
+    "c": "takeda",
+    "role": "中国以外权益（授权）"
    }
   ],
   "src": "track",
@@ -11247,7 +11119,9 @@
     "region": ""
    }
   ],
-  "targets": [],
+  "targets": [
+   "pdl1"
+  ],
   "techs": [
    "cho",
    "protein_a",
@@ -11256,13 +11130,17 @@
   "cos": [
    {
     "c": "biontech",
-    "role": "原研"
+    "role": "原研（收购普米斯生物）"
+   },
+   {
+    "c": "bms",
+    "role": "合作开发与商业化"
    }
   ],
   "src": "track",
   "asset": "biontech_bnt327_bms986545",
   "indText": "肺癌及多种实体瘤",
-  "target": "",
+  "target": "PD-L1/VEGF-A",
   "note": "PD-L1×VEGF-A双功能抗体；与BMS合作"
  },
  {
@@ -12099,14 +11977,18 @@
   "cos": [
    {
     "c": "vertex",
-    "role": "原研"
+    "role": "原研（收购 Alpine）"
+   },
+   {
+    "c": "ono",
+    "role": "日本、韩国权益（授权）"
    }
   ],
   "src": "track",
   "asset": "vertex_vx_006",
   "indText": "IgA肾病及B细胞介导疾病",
-  "target": "",
-  "note": ""
+  "target": "BAFF/APRIL",
+  "note": "IgA肾病三期；膜性肾病IIb/III期"
  },
  {
   "id": "a_vertex_vx_147",
@@ -12478,36 +12360,6 @@
   "indText": "肥胖",
   "target": "",
   "note": ""
- },
- {
-  "id": "a_arrowhead_aro_mapt",
-  "name": "ARO-MAPT",
-  "en": "ARO-MAPT",
-  "mod": "na",
-  "year": null,
-  "region": "",
-  "phase": "p1",
-  "inds": [
-   {
-    "dis": "ad",
-    "sub": null,
-    "year": null,
-    "region": "",
-    "text": "阿尔茨海默病"
-   }
-  ],
-  "targets": [],
-  "techs": [
-   "aso",
-   "aso_chem",
-   "oligo_synth"
-  ],
-  "cos": [],
-  "src": "track",
-  "asset": "arrowhead_aro_mapt",
-  "indText": "阿尔茨海默病等tau蛋白病",
-  "target": "",
-  "note": "I/IIa；健康人CSF tau下降，非患者疗效证据"
  },
  {
   "id": "a_abbvie_tavapadon_juvmo",
@@ -13522,7 +13374,16 @@
    "aso_chem",
    "oligo_synth"
   ],
-  "cos": [],
+  "cos": [
+   {
+    "c": "arrowhead",
+    "role": "原研（授权给安进）"
+   },
+   {
+    "c": "amgen",
+    "role": "全球开发与商业化权益"
+   }
+  ],
   "src": "track",
   "asset": "arrowhead_amg890",
   "indText": "高Lp(a)心血管病",
@@ -13700,7 +13561,16 @@
    "aso_chem",
    "oligo_synth"
   ],
-  "cos": [],
+  "cos": [
+   {
+    "c": "arrowhead",
+    "role": "原研"
+   },
+   {
+    "c": "takeda",
+    "role": "合作开发与商业化"
+   }
+  ],
   "src": "track",
   "asset": "arrowhead_aro_aat",
   "indText": "α1抗胰蛋白酶肝病",
@@ -15092,35 +14962,6 @@
   "indText": "mpox预防",
   "target": "多价mpox抗原",
   "note": "I/II期，已报告I期免疫原性"
- },
- {
-  "id": "a_bms_bnt327_bms_986545",
-  "name": "pumitamig",
-  "en": "BNT327 / BMS-986545",
-  "mod": "ab",
-  "year": null,
-  "region": "",
-  "phase": "p3",
-  "inds": [],
-  "targets": [
-   "pdl1"
-  ],
-  "techs": [
-   "cho",
-   "protein_a",
-   "humanize"
-  ],
-  "cos": [
-   {
-    "c": "bms",
-    "role": "原研"
-   }
-  ],
-  "src": "track",
-  "asset": "bms_bnt327_bms_986545",
-  "indText": "多种实体瘤",
-  "target": "PD-L1/VEGF-A",
-  "note": ""
  },
  {
   "id": "a_bms_bl_b01d1",
@@ -18233,41 +18074,6 @@
   "note": "2025-11因疗效不一致停止"
  },
  {
-  "id": "a_ono_ono_8531",
-  "name": "povetacicept",
-  "en": "ONO-8531",
-  "mod": "ab",
-  "year": null,
-  "region": "",
-  "phase": "p3",
-  "inds": [
-   {
-    "dis": "igan",
-    "sub": null,
-    "year": null,
-    "region": "",
-    "text": "IgA肾病、膜性肾病"
-   }
-  ],
-  "targets": [],
-  "techs": [
-   "cho",
-   "protein_a",
-   "humanize"
-  ],
-  "cos": [
-   {
-    "c": "ono",
-    "role": "原研"
-   }
-  ],
-  "src": "track",
-  "asset": "ono_ono_8531",
-  "indText": "IgA肾病、膜性肾病",
-  "target": "BAFF/APRIL",
-  "note": "IgA肾病三期；膜性肾病IIb/III期"
- },
- {
   "id": "a_ono_ono_5532",
   "name": "Gel-One",
   "en": "ONO-5532",
@@ -18672,7 +18478,9 @@
     "text": "COVID-19"
    }
   ],
-  "targets": [],
+  "targets": [
+   "mpro"
+  ],
   "techs": [
    "api_synth",
    "tablet",
@@ -19504,33 +19312,6 @@
   "asset": "roche_rg6512_nxt007",
   "indText": "A型血友病",
   "target": "FIXa/FX",
-  "note": ""
- },
- {
-  "id": "a_takeda_tak_999_aro_aat",
-  "name": "fazirsiran",
-  "en": "TAK-999 / ARO-AAT",
-  "mod": "na",
-  "year": null,
-  "region": "",
-  "phase": "p3",
-  "inds": [],
-  "targets": [],
-  "techs": [
-   "aso",
-   "aso_chem",
-   "oligo_synth"
-  ],
-  "cos": [
-   {
-    "c": "takeda",
-    "role": "原研"
-   }
-  ],
-  "src": "track",
-  "asset": "takeda_tak_999_aro_aat",
-  "indText": "AAT缺乏相关肝病",
-  "target": "SERPINA1",
   "note": ""
  },
  {
@@ -21009,6 +20790,13 @@
     "sub": "ad:early",
     "year": 2026,
     "region": ""
+   },
+   {
+    "dis": "ad",
+    "sub": null,
+    "year": null,
+    "region": "",
+    "text": "阿尔茨海默病"
    }
   ],
   "targets": [
@@ -21022,7 +20810,10 @@
    "aro_ad_validation",
    "aro_repeat_safety",
    "aro_pd_to_benefit",
-   "aro_sc_access"
+   "aro_sc_access",
+   "aso",
+   "aso_chem",
+   "oligo_synth"
   ],
   "cos": [
    {
@@ -21031,6 +20822,9 @@
    }
   ],
   "src": "curated",
+  "asset": "arrowhead_aro_mapt",
+  "indText": "阿尔茨海默病等tau蛋白病",
+  "note": "I/IIa；健康人CSF tau下降，非患者疗效证据",
   "research": {
    "kind": "药物调研",
    "summary": "皮下tau RNAi已显示人体药效学；AD患者获益待验证。",
@@ -22538,5 +22332,85 @@
    }
   ],
   "src": "import:gpt-6.1-sol"
+ },
+ {
+  "id": "pegvaliase",
+  "name": "Palynziq",
+  "en": "pegvaliase-pqpz",
+  "mod": "ab",
+  "phase": "approved",
+  "inds": [
+   {
+    "dis": "pku",
+    "sub": null,
+    "year": 2018,
+    "region": "US"
+   }
+  ],
+  "targets": [],
+  "techs": [
+   "microbial"
+  ],
+  "cos": [
+   {
+    "c": "biomarin",
+    "role": "原研"
+   }
+  ],
+  "src": "import:claude-web"
+ },
+ {
+  "id": "migalastat",
+  "name": "Galafold",
+  "en": "migalastat",
+  "mod": "sm",
+  "phase": "approved",
+  "inds": [
+   {
+    "dis": "fabry",
+    "sub": null,
+    "year": 2018,
+    "region": "US"
+   }
+  ],
+  "targets": [],
+  "techs": [
+   "api_synth",
+   "tablet"
+  ],
+  "cos": [
+   {
+    "c": "amicus",
+    "role": "原研"
+   }
+  ],
+  "src": "import:claude-web"
+ },
+ {
+  "id": "artemether_lumefantrine",
+  "name": "Coartem",
+  "en": "artemether/lumefantrine",
+  "mod": "sm",
+  "phase": "approved",
+  "inds": [
+   {
+    "dis": "malaria",
+    "sub": null,
+    "year": 2009,
+    "region": "US"
+   }
+  ],
+  "targets": [],
+  "techs": [
+   "api_synth",
+   "tablet"
+  ],
+  "cos": [
+   {
+    "c": "novartis",
+    "role": "原研"
+   }
+  ],
+  "src": "import:claude-web"
  }
 ]
