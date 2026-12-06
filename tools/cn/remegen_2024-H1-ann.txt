@@ -17,8 +17,24 @@
    2024
    31 December
 ## parse_document: {'income': [22], 'balance': [25, 26, 27, 28, 29, 30]}
+## candidate pages: [22, 24, 25]
 
-======== page 22 (cleaned) ========
+======== page 22 RAW first 14 lines ========
+'22'
+'INTERIM CONDENSED CONSOLIDATED STATEMENT OF PROFIT OR LOSS'
+'For the six months ended 30 June 2024'
+'Notes 2024 2023'
+'(Unaudited) (Unaudited)'
+'RMB’000 RMB’000'
+'REVENUE 5 739,656 419,073'
+'Cost of sales (169,271) (102,655)'
+'Gross profit 570,385 316,418'
+'Other income and gains 54,417 55,013'
+'Selling and distribution expenses (389,665) (350,168)'
+'Administrative expenses (155,220) (168,609)'
+'Research and development costs (806,233) (540,453)'
+'Impairment losses on financial assets, net (3,808) (4,108)'
+======== page 22 cleaned ========
 INTERIM CONDENSED CONSOLIDATED STATEMENT OF PROFIT OR LOSS
 For the six months ended 30 June 2024
 Notes 2024 2023
@@ -45,7 +61,22 @@ THE PARENT 8
 Basic/diluted
 – For loss for the period RMB(1.45) RMB(1.30)
 
-======== page 24 (cleaned) ========
+======== page 24 RAW first 14 lines ========
+'24'
+'INTERIM CONDENSED CONSOLIDATED STATEMENT OF FINANCIAL POSITION'
+'30 June 2024'
+'Notes'
+'30 June'
+'2024'
+'31 December '
+'2023'
+'(Unaudited) (Audited)'
+'RMB’000 RMB’000'
+'NON-CURRENT ASSETS'
+'Property, plant and equipment 2,784,189 2,833,055'
+'Right-of-use assets 243,054 251,736'
+'Other intangible assets 25,825 24,294'
+======== page 24 cleaned ========
 INTERIM CONDENSED CONSOLIDATED STATEMENT OF FINANCIAL POSITION
 30 June 2024
 Notes
@@ -83,7 +114,22 @@ Deferred income 9,710 9,417
 Other current liabilities 12,097 11,877
 Total current liabilities 1,648,428 1,137,541
 
-======== page 25 (cleaned) ========
+======== page 25 RAW first 14 lines ========
+'25'
+'INTERIM CONDENSED CONSOLIDATED STATEMENT OF FINANCIAL POSITION (continued)'
+'30 June 2024'
+'30 June'
+'2024'
+'31 December '
+'2023'
+'(Unaudited) (Audited)'
+'RMB’000 RMB’000'
+'NET CURRENT ASSETS 845,451 1,091,392'
+'TOTAL ASSETS LESS CURRENT LIABILITIES 4,106,109 4,390,702'
+'NON-CURRENT LIABILITIES'
+'Interest-bearing bank and other borrowings 1,341,638 840,588'
+'Lease liabilities 60,575 74,675'
+======== page 25 cleaned ========
 INTERIM CONDENSED CONSOLIDATED STATEMENT OF FINANCIAL POSITION (continued)
 30 June 2024
 30 June
