@@ -64,6 +64,8 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
         from ..core.pagedata import apply_subs
         rows = {n: [{k: _cell(v) for k, v in r.items()} for r in company["rows"][n]] for n in NAMES}
         body = apply_subs(body, company["subs"])
+        for old, new in company.get("replace", []):      # 报告币种不是美元：“亿美元”“百万美元”换成“亿元”“百万港元”等
+            body = body.replace(old, new)
         for fn, _ in company["downloads"]:
             shutil.copy(os.path.join(data_dir, fn), os.path.join(out_dir, "data", fn))
         links = " · ".join('<a href="data/%s">%s</a>' % (fn, html.escape(t)) for fn, t in company["downloads"])

@@ -17,6 +17,10 @@ const FY = CO.fiscal ? ' 财年' : ' 年';
 const LBL = CO.labels || {};
 const TERM = CO.terms || {};
 const lbl = (k, zh) => LBL[k] || zh;
+// 币种：金额单位写成“亿美元”“亿元”“亿港元”；只有半年报的公司（港股）一年两期，期间写成 2026H1。
+const CUR = CO.currency_zh || '美元';
+const PPY = CO.half ? 2 : 4;
+const PER_ZH = CO.half ? '半年' : '季度';
 const termEn = (k) => enOf('terms', TERM[k] || k);
 const TYPE_ORDER = ['获批', '并购', '业绩说明', '定价与可及', '临床', '产能'];
 const TYPE_SYMBOL = { 获批: d3.symbolCircle, 并购: d3.symbolDiamond, 业绩说明: d3.symbolSquare, 定价与可及: d3.symbolTriangle, 临床: d3.symbolStar, 产能: d3.symbolCross };
@@ -41,7 +45,7 @@ const STMT = [
   ['pretax_income', '税前利润', 'sum'],
   ['income_tax', '所得税', ''],
   ['net_income', '净利润', 'sum', 'ng_net_income'],
-  ['eps_diluted', '稀释每股收益（美元）', 'sum', 'ng_eps_diluted'],
+  ['eps_diluted', `稀释每股收益（${CUR}）`, 'sum', 'ng_eps_diluted'],
 ];
 const GOOD_UP = new Set(['revenue', 'gross_margin', 'operating_income', 'pretax_income', 'net_income', 'eps_diluted']);
 // 资产负债表分组：键、中文名、颜色序号（null 为弱化色）、不透明度
@@ -129,10 +133,11 @@ const inPer = (q, p) => (isYear(p) ? String(q).startsWith(p) : q === p);
 const perName = (p) => {
   if (!p) return '—';
   if (isYear(p)) return `${p}${FY}${YTD_ZH[monthsOf(p)] || '全年'}`;
+  if (p[4] === 'H') return `${p.slice(0, 4)}${FY}${p[5] === '1' ? '上半年' : '下半年'}`;
   return `${p.slice(0, 4)}${FY}第 ${p.slice(5)} 季度`;
 };
-const perTick = (p) => (isYear(p) ? (monthsOf(p) < 12 ? `${p} ${YTD_ZH[monthsOf(p)]}` : `${p} 全年`) : `${p.slice(2, 4)}Q${p.slice(5)}`);
-const qTick = (q) => `${q.slice(2, 4)}Q${q.slice(5)}`;
+const perTick = (p) => (isYear(p) ? (monthsOf(p) < 12 ? `${p} ${YTD_ZH[monthsOf(p)]}` : `${p} 全年`) : `${p.slice(2, 4)}${p.slice(4)}`);
+const qTick = (q) => `${q.slice(2, 4)}${q.slice(4)}`;
 const effCmp = () => (isYear(selPer()) ? 'yoy' : param('cmp'));
 
 const enc = (v) => String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
@@ -315,7 +320,7 @@ dash.draw('ysel', (sel) => {
   sel.onchange = () => {
     const y = sel.value, cur = selPer();
     if (isYear(cur)) return pickPer(y);
-    const qs = allQ().filter((q) => q.startsWith(y)), same = `${y}Q${cur.slice(5)}`;
+    const qs = allQ().filter((q) => q.startsWith(y)), same = `${y}${cur.slice(4)}`;
     pickPer(qs.includes(same) ? same : qs[qs.length - 1]);
   };
 });
@@ -327,7 +332,7 @@ dash.draw('psel', (sel) => {
     return;
   }
   const y = p.slice(0, 4);
-  sel.replaceChildren(new Option(YTD_ZH[monthsOf(y)] || '全年', y), ...allQ().filter((q) => q.startsWith(y)).map((q) => new Option(`第 ${q.slice(5)} 季度`, q)));
+  sel.replaceChildren(new Option(CO.half && monthsOf(y) === 6 ? '年初至今' : YTD_ZH[monthsOf(y)] || '全年', y), ...allQ().filter((q) => q.startsWith(y)).map((q) => new Option(q[4] === 'H' ? (q[5] === '1' ? '上半年' : '下半年') : `第 ${q.slice(5)} 季度`, q)));
   sel.value = p;
   sel.onchange = () => pickPer(sel.value);
 });
@@ -435,7 +440,7 @@ dash.draw('trendlegend', (el) => {
     it.append(make('span', 'ly-sw ly-sw-line'), document.createTextNode('营业利润率（右轴）'));
     items.push(it);
   }
-  if (yearly && raw.some((r) => Number(r.quarters) < 4)) items.push(make('span', 'ly-leg ly-leg-note', '* 当年未满四个季度'));
+  if (yearly && raw.some((r) => Number(r.quarters) < PPY)) items.push(make('span', 'ly-leg ly-leg-note', CO.half ? '* 当年只有上半年' : '* 当年未满四个季度'));
   el.replaceChildren(...items);
 });
 
@@ -488,7 +493,7 @@ dash.draw('trend', (el) => {
   const g = svg.append('g');
   g.append('g').selectAll('line').data(ticks).join('line').attr('x1', leftW).attr('x2', W - rightW).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
   g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => fInt(t));
-  g.append('text').attr('class', 'ly-tick').attr('x', 0).attr('y', 10).attr('text-anchor', 'start').text('亿美元');
+  g.append('text').attr('class', 'ly-tick').attr('x', 0).attr('y', 10).attr('text-anchor', 'start').text(`亿${CUR}`);
 
   const per = selPer();
   if (yearly) {
@@ -542,13 +547,13 @@ dash.draw('trend', (el) => {
       hoverBand.attr('x', x(o.period) - off).attr('fill-opacity', 0.05);
       const [px, py] = d3.pointer(event, el);
       showTip(tip, el, px, py, (t) => {
-        tipHead(t, yearly ? `${o.period}${FY}${o.n < 4 ? `（前 ${o.n} 个季度）` : ''}` : perName(o.period));
+        tipHead(t, yearly ? `${o.period}${FY}${o.n < PPY ? (CO.half ? '（上半年）' : `（前 ${o.n} 个季度）`) : ''}` : perName(o.period));
         keys.slice().reverse().forEach((k) => {
           if (o[k] == null || o[k] === 0) return;
           tipLine(t, colorOf(k), nameOf(k), tm === 'delta' ? `${signYi(o[k])} 亿` : `${yiText(o[k])} 亿`);
         });
         const sum = d3.sum(keys, (k) => o[k] || 0);
-        tipLine(t, null, tm === 'delta' ? '合计变化' : '合计', tm === 'delta' ? `${signYi(sum)} 亿美元` : `${yiText(sum)} 亿美元`);
+        tipLine(t, null, tm === 'delta' ? '合计变化' : '合计', tm === 'delta' ? `${signYi(sum)} 亿${CUR}` : `${yiText(sum)} 亿${CUR}`);
         if (withLine && marginAll.get(o.period) != null) tipLine(t, null, '营业利润率', fPct(marginAll.get(o.period)));
         if (!yearly) tipEvents(t, events.filter((e) => e.quarter === o.period));
       });
@@ -591,7 +596,7 @@ dash.draw('mixdonut', (el) => {
   gd.selectAll('path').data(pie(items)).join('path').attr('d', arc).attr('data-key', (d) => d.data.key).style('fill', (d) => d.data.color)
     .on('pointerenter', (event, d) => highlightMix(d.data.key)).on('pointerleave', () => highlightMix(null));
   gd.append('text').attr('class', 'ly-donut-num').attr('text-anchor', 'middle').attr('y', -4).text(k ? fYi(Number(k.revenue_yi)) : '—');
-  gd.append('text').attr('class', 'ly-donut-cap').attr('text-anchor', 'middle').attr('y', 16).text('亿美元');
+  gd.append('text').attr('class', 'ly-donut-cap').attr('text-anchor', 'middle').attr('y', 16).text(`亿${CUR}`);
   gd.append('text').attr('class', 'ly-donut-cap').attr('text-anchor', 'middle').attr('y', 32).text(perTick(p));
 });
 
@@ -654,7 +659,7 @@ dash.draw('flow', (el) => {
       const [px, py] = d3.pointer(event, el);
       showTip(tip, el, px, py, (t) => {
         tipHead(t, `${label} · ${perName(p)}`);
-        tipLine(t, null, '金额', `${yiText(Number(r.amount))} 亿美元`);
+        tipLine(t, null, '金额', `${yiText(Number(r.amount))} 亿${CUR}`);
         tipLine(t, null, '占营收', fPct(Number(r.share)));
       });
       highlightFlow(r.item);
@@ -687,9 +692,9 @@ dash.draw('flow', (el) => {
   });
   el.append(legend);
   const notes = [];
-  if (net && Number(net.amount) < 0) notes.push(`当期净亏损 ${yiText(-Number(net.amount))} 亿美元：各项支出合计超过营收，竖线右侧的斜纹部分即超出的金额。`);
+  if (net && Number(net.amount) < 0) notes.push(`当期净亏损 ${yiText(-Number(net.amount))} 亿${CUR}：各项支出合计超过营收，竖线右侧的斜纹部分即超出的金额。`);
   const what = rows.some((r) => r.item === 'other_opex') ? '其他收支和其他营业收益合计' : '其他收支';
-  if (inflow) notes.push(`当期${what}为净收益 ${yiText(Number(inflow.amount))} 亿美元，所以各项去向合计略高于营收（竖线右侧的斜纹部分）。`);
+  if (inflow) notes.push(`当期${what}为净收益 ${yiText(Number(inflow.amount))} 亿${CUR}，所以各项去向合计略高于营收（竖线右侧的斜纹部分）。`);
   if (notes.length) el.append(make('p', 'ly-flownote', notes.join(' ')));
 });
 
@@ -755,7 +760,7 @@ dash.draw('bsbars', (el) => {
         const [px, py] = d3.pointer(event, el);
         showTip(tip, el, px, py, (t) => {
           tipHead(t, `${zhEn(BS_LABEL[key] || label, termEn(key))} · ${r.as_of}`);
-          tipLine(t, null, '金额', `${yiText(Number(r.value))} 亿美元`);
+          tipLine(t, null, '金额', `${yiText(Number(r.value))} 亿${CUR}`);
           tipLine(t, null, '占总资产', fPct(Number(r.pct_assets)));
           tipLine(t, null, '比去年同期', r.yoy == null ? '—' : fSPct(Number(r.yoy)));
         });
@@ -1093,7 +1098,7 @@ dash.draw('heat', (el) => {
       const [px, py] = d3.pointer(event, el);
       showTip(tip, el, px, py, (t) => {
         tipHead(t, `${c.product} · ${perName(c.period)}`);
-        tipLine(t, areaColor(c.area), '收入', `${fNum(Number(c.total))} 百万美元`);
+        tipLine(t, areaColor(c.area), '收入', `${fNum(Number(c.total))} 百万${CUR}`);
         tipLine(t, null, '同比', c.yoy == null ? '—' : fSPct(Number(c.yoy)));
         tipLine(t, null, '占总营收', fPct(Number(c.share)));
       });
@@ -1145,7 +1150,7 @@ dash.draw('tree', (el) => {
     const [px, py] = d3.pointer(event, el);
     showTip(tip, el, px, py, (t) => {
       tipHead(t, `${d.data.name} · ${perName(per)}`);
-      tipLine(t, areaColor(d.data.area), zhEn(AREA_ZH[d.data.area] || d.data.area, areaEn(d.data.area)), `${fNum(d.value)} 百万美元`);
+      tipLine(t, areaColor(d.data.area), zhEn(AREA_ZH[d.data.area] || d.data.area, areaEn(d.data.area)), `${fNum(d.value)} 百万${CUR}`);
       tipLine(t, null, '占总营收', fPct(Number(d.data.row.share)));
       tipLine(t, null, '同比', d.data.row.yoy == null ? '—' : fSPct(Number(d.data.row.yoy)));
     });
@@ -1210,7 +1215,7 @@ dash.draw('pchart', (el) => {
   const g = svg.append('g');
   g.append('g').selectAll('line').data(ticks).join('line').attr('x1', leftW).attr('x2', W - 4).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
   g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => fYi(t));
-  g.append('text').attr('class', 'ly-tick').attr('x', 0).attr('y', 10).attr('text-anchor', 'start').text('亿美元');
+  g.append('text').attr('class', 'ly-tick').attr('x', 0).attr('y', 10).attr('text-anchor', 'start').text(`亿${CUR}`);
   const step = x.step(), off = (step - x.bandwidth()) / 2;
   markPeriod(g, x, selPer(), topY - 4, bottom);
   const cols = { us: color(0), intl: color(2), whole: 'var(--cds-chart-muted)' };
@@ -1232,12 +1237,12 @@ dash.draw('pchart', (el) => {
         tipHead(t, `${p} · ${perName(d.quarter)}`);
         if (d.total == null) tipLine(t, null, '收入', '当季无数据');
         else if (!d.split) {
-          tipLine(t, cols.whole, '合计', `${fNum(d.total)} 百万美元`);
+          tipLine(t, cols.whole, '合计', `${fNum(d.total)} 百万${CUR}`);
           tipLine(t, null, '美国 / 国际', '未单独披露');
         } else {
-          tipLine(t, cols.us, '美国', `${fNum(d.us)} 百万美元`);
-          tipLine(t, cols.intl, '国际', `${fNum(d.intl)} 百万美元`);
-          tipLine(t, null, '合计', `${fNum(d.total)} 百万美元`);
+          tipLine(t, cols.us, '美国', `${fNum(d.us)} 百万${CUR}`);
+          tipLine(t, cols.intl, '国际', `${fNum(d.intl)} 百万${CUR}`);
+          tipLine(t, null, '合计', `${fNum(d.total)} 百万${CUR}`);
         }
         tipEvents(t, mine.filter((e) => e.quarter === d.quarter));
       });

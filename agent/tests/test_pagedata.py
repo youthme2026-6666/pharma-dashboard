@@ -145,6 +145,35 @@ class TestPageData(unittest.TestCase):
         with self.assertRaises(KeyError):
             PD.apply_subs(page, {"no-such-key": "x"})
 
+    def test_half_year_cny_without_products(self):
+        """港股：只有半年报、人民币、没有产品拆分——期间写成 2026H1，金额单位换成“亿元”，产品相关的卡片整块不出现。"""
+        d = os.path.join(self.tmp, "data", "hk")
+        os.makedirs(d)
+        base = {"currency": "CNY", "unit": "millions", "basis": "reported", "source": "test"}
+        inc = []
+        for fy, fp, end, months, rev in (("2025", "H1", "2025-06-30", 6, 100), ("2025", "H2", "2025-12-31", 6, 120), ("2025", "FY", "2025-12-31", 12, 220),
+                                         ("2026", "H1", "2026-06-30", 6, 150)):
+            inc.append(dict(base, fiscal_year=fy, fiscal_period=fp, period_end=end, months=months, revenue=rev, cost_of_sales=rev * 0.2,
+                            gross_profit=rev * 0.8, pretax_income=rev * 0.3, income_tax=rev * 0.05, net_income=rev * 0.25))
+        write_csv(os.path.join(d, "income.csv"), S.FILES["income"], inc)
+        write_csv(os.path.join(d, "balance.csv"), S.FILES["balance"], [dict(base, fiscal_year="2026", fiscal_period="H1", period_end="2026-06-30",
+                  cash_and_sti=50, total_current_assets=100, total_assets=300, total_current_liabilities=60, total_liabilities=200, total_equity=100)])
+        with open(os.path.join(d, "meta.json"), "w", encoding="utf-8") as f:
+            json.dump({"currency": "CNY"}, f)
+        co = dict(CO, id="hk", source="hkex", currency="CNY", listings=[{"exchange": "HKEX", "code": "01801"}])
+        p = PD.company_page(d, co, self.g)
+        self.assertEqual([r["quarter"] for r in p["rows"]["income_statement"]], ["2025H1", "2025H2", "2026H1"])
+        self.assertEqual({(r["year"], r["months"]) for r in p["rows"]["income_annual"]}, {("2025", 12), ("2026", 6), ("2025", 6)})
+        self.assertEqual(p["rows"]["balance_sheet"][0]["quarter"], "2026H1")
+        self.assertTrue(p["profile"]["half"])
+        self.assertEqual(p["profile"]["currency_zh"], "元")
+        self.assertEqual(p["replace"], [("美元", "元")])
+        self.assertEqual({r["product"] for r in p["rows"]["product_revenue"]}, {"营收合计"})   # 趋势图画总营收
+        for key in ("mix", "heat", "products", "tv-seg", "focus"):
+            self.assertIsNone(p["subs"][key], key)
+        self.assertIn("港交所披露易", p["subs"]["notes"])
+        self.assertIn("半年", p["subs"]["eyebrow"])
+
     def test_site_links_every_page(self):
         reg = load_registry()
         reg["companies"] = [dict(CO)] + [dict(c, status="planned") for c in reg["companies"]]

@@ -38,7 +38,8 @@ dash.calc('kpi', {
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
     const quarters = [...income_statement].sort((a, b) => (a.quarter < b.quarter ? -1 : 1));
     const qBy = new Map(quarters.map((r) => [r.quarter, r]));
-    const out = quarters.map((r) => build(r.quarter, 'q', 3, pick(r), pick(qBy.get(lastYear(r.quarter)))));
+    // 季度 3 个月；只有半年报的公司期间写成 2026H1，6 个月
+    const out = quarters.map((r) => build(r.quarter, 'q', r.quarter[4] === 'H' ? 6 : 3, pick(r), pick(qBy.get(lastYear(r.quarter)))));
     const aBy = new Map(income_annual.map((r) => [`${String(r.year)}|${Number(r.months)}`, r]));
     for (const y of [...new Set(income_annual.map((r) => String(r.year)))].sort()) {
       const months = Math.max(...income_annual.filter((r) => String(r.year) === y).map((r) => Number(r.months)));

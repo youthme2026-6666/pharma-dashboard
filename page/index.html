@@ -39,6 +39,7 @@
 
   .ly-row { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
   .ly-row-trend { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .ly-row-trend:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
   @media (max-width: 64rem) { .ly-row-trend { grid-template-columns: minmax(0, 1fr); } }
   .ly-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
   .ly-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm); }
@@ -171,16 +172,16 @@
     <div class="ly-head-main">
       <p class="ly-eyebrow" data-co="eyebrow">Eli Lilly and Company · NYSE: LLY · 季度财务，金额为美元</p>
       <h1 class="ly-title" data-co="title">礼来财务看板 <span class="ly-en">Eli Lilly Financial Dashboard</span></h1>
-      <p class="ly-take"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，营收 <b data-draw="kpinum" data-k="revenue_yi">—</b> 亿美元，同比 <b data-draw="kpidelta" data-k="revenue_yoy">—</b>；<span data-co="focus">替尔泊肽（Mounjaro 和 Zepbound）占总营收的 <b data-draw="mixnum" data-k="tirz_share">—</b></span>，营业利润率 <b data-draw="kpinum" data-k="op_margin">—</b>。</p>
+      <p class="ly-take"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，营收 <b data-draw="kpinum" data-k="revenue_yi">—</b> 亿美元，同比 <b data-draw="kpidelta" data-k="revenue_yoy">—</b><span data-co="focus">；替尔泊肽（Mounjaro 和 Zepbound）占总营收的 <b data-draw="mixnum" data-k="tirz_share">—</b></span>，营业利润率 <b data-draw="kpinum" data-k="op_margin">—</b>。</p>
     </div>
     <div class="ly-head-ctrl">
       <span class="ly-ctrl-label" id="ly-per-label">查看期间</span>
       <div class="ly-qrow" role="group" aria-labelledby="ly-per-label">
         <select id="ly-year" class="dash-select ly-qsel" data-draw="ysel" data-source="kpi" aria-label="年份"></select>
         <select id="ly-period" class="dash-select ly-psel" data-draw="psel" data-source="kpi" aria-label="全年或季度"></select>
-        <button type="button" class="ly-btn ly-latest" hidden>回到最新季度</button>
+        <button type="button" class="ly-btn ly-latest" hidden data-co="latest-btn">回到最新季度</button>
       </div>
-      <p class="ly-range">数据范围 <span data-draw="qtext" data-k="range" data-source="kpi">—</span>。可以按年份看全年（当年为年初至今），也可以看单个季度；点击图表里的季度或年份，整页都会切换过去。</p>
+      <p class="ly-range" data-co="range-note">数据范围 <span data-draw="qtext" data-k="range" data-source="kpi">—</span>。可以按年份看全年（当年为年初至今），也可以看单个季度；点击图表里的季度或年份，整页都会切换过去。</p>
     </div>
   </header>
 
@@ -228,7 +229,7 @@
       <div class="ly-card-head">
         <h2 class="ly-card-title">收入趋势 <span class="ly-en">Revenue trend</span></h2>
         <div class="ly-ctrls">
-          <div class="ly-seg" role="group" aria-label="分组方式">
+          <div class="ly-seg" role="group" aria-label="分组方式" data-co="tv-seg">
             <button type="button" data-param="tv" data-value="area" data-co="tv-area">按领域 <span class="ly-en">By area</span></button>
             <button type="button" data-param="tv" data-value="series">按产品 <span class="ly-en">By product</span></button>
           </div>
@@ -237,18 +238,18 @@
             <button type="button" data-param="tm" data-value="delta">同比变化</button>
           </div>
           <div class="ly-seg" role="group" aria-label="周期">
-            <button type="button" data-param="tg" data-value="q">季度</button>
+            <button type="button" data-param="tg" data-value="q" data-co="tg-q">季度</button>
             <button type="button" data-param="tg" data-value="y">年度</button>
           </div>
           <label class="ly-check"><input type="checkbox" id="ly-margin" data-param-check="ol">营业利润率</label>
         </div>
       </div>
-      <p class="ly-card-note">每根柱子是一个季度（或一年）的收入。“同比变化”显示每一组比去年同期多了或少了多少，向下的部分是减少，横线是合计变化。柱子上方的小记号是当季的关键事件：圆点为获批，菱形为并购，方块为业绩说明，三角为定价与可及，星形为临床，十字为产能。悬停查看明细，点击柱子把整页切换到该季度（年度柱子切换到该年）。</p>
+      <p class="ly-card-note" data-co="trend-note">每根柱子是一个季度（或一年）的收入。“同比变化”显示每一组比去年同期多了或少了多少，向下的部分是减少，横线是合计变化。柱子上方的小记号是当季的关键事件：圆点为获批，菱形为并购，方块为业绩说明，三角为定价与可及，星形为临床，十字为产能。悬停查看明细，点击柱子把整页切换到该季度（年度柱子切换到该年）。</p>
       <div class="ly-legend" data-draw="trendlegend" data-source="area_p series_p"></div>
       <div class="ly-chart ly-chart-trend" data-draw="trend" data-source="area_p series_p kpi events"></div>
     </article>
 
-    <article class="ly-card" id="mix">
+    <article class="ly-card" id="mix" data-co="mix">
       <div class="ly-card-head">
         <h2 class="ly-card-title">收入构成 <span class="ly-en">Revenue mix</span></h2>
         <div class="ly-seg" role="group" aria-label="构成维度">
@@ -335,7 +336,7 @@
     <div class="ly-chart" data-draw="prvreg" data-source="prv_p"></div>
   </article>
 
-  <article class="ly-card" id="heat">
+  <article class="ly-card" id="heat" data-co="heat">
     <div class="ly-card-head">
       <h2 class="ly-card-title">产品热力图 <span class="ly-en">Product heatmap</span></h2>
       <div class="ly-seg" role="group" aria-label="热力图口径">
@@ -347,7 +348,7 @@
     <div class="ly-chart ly-chart-heat" data-draw="heat" data-source="product_p"></div>
   </article>
 
-  <section class="ly-row">
+  <section class="ly-row" data-co="products">
     <article class="ly-card" id="tree">
       <div class="ly-card-head"><h2 class="ly-card-title">产品版图 <span class="ly-en">Product map</span></h2></div>
       <p class="ly-card-note"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>各产品收入的相对大小，按<span data-co="area-word">治疗领域</span>分组。点击方块查看产品详情。</p>
