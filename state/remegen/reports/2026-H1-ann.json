@@ -2,13 +2,82 @@
  "check_version": 3,
  "doc": "2026-H1-ann",
  "fiscal_year": 2026,
- "gpt_answer": {
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    16
+   ],
+   "inventories": [
+    9
+   ],
+   "receivables": [
+    10
+   ],
+   "short_term_investments": [
+    12,
+    14
+   ],
+   "total_assets": [
+    8,
+    17
+   ],
+   "total_current_assets": [
+    17
+   ],
+   "total_current_liabilities": [
+    24
+   ],
+   "total_debt": [
+    20,
+    27
+   ],
+   "total_equity": [
+    36
+   ],
+   "total_liabilities": [
+    24,
+    31
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    14
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    11
+   ],
+   "net_income": [
+    12
+   ],
+   "net_income_parent": [
+    13
+   ],
+   "pretax_income": [
+    10
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
-   ],
-   "equity_parent": [
-    "Total equity"
    ],
    "inventories": [
     "Inventories"
@@ -76,20 +145,18 @@
    ]
   }
  },
- "kind": "announcement",
  "mapping_source": "GPT 对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2026-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：B36 行同时对到了 total_equity 和 equity_parent"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2026-08-24",
  "restatement_texts": [
   "83 (449,568) OTHER COMPREHENSIVE INCOME Other comprehensive income that may be reclassified to profit or loss in subsequent periods: Exchange differences on translatio",
   "foreign operations (16,727) 1,571 Other comprehensive income that will not be reclassified to profit or loss in subsequent periods: Equity investments designated at f"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "e7cc0d4f02654e53",
   "income": "ef6883b2bec906f4"
@@ -447,9 +514,77 @@
    "unit_text": "For the six months ended June 30, 2026\nFor the six months\nended 30 June\n2026 2025\n(Unaudited) (Unaudited)\nNotes RMB'000 RMB'000\nFor the six months ended June 30, 2026\nFor the six months\nended 30 June\n2026 2025\n(Unaudited) (Unaudited)\nNotes RMB'000 RMB'000\nREVENUE 5 5,850,196 1,091,976\nCost of sales (268,857) (170,128)\nGross profit 5,581,339 921,848\nOther income and gains 354,888 20,262\nSelling and distribution expenses (549,598) (525,781)\nAdministrative expenses (262,442) (154,359)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED JUNE 30, 2026",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401967.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 1528.895,
+    "equity_parent": 8314.075,
+    "inventories": 758.638,
+    "receivables": 571.931,
+    "short_term_investments": 3602.205,
+    "total_assets": 9847.25,
+    "total_current_assets": 6622.718,
+    "total_current_liabilities": 1374.486,
+    "total_debt": 173.55700000000002,
+    "total_equity": 8314.075,
+    "total_liabilities": 1533.175
+   },
+   "prior": {
+    "cash": 1154.599,
+    "equity_parent": 3608.822,
+    "inventories": 661.485,
+    "receivables": 718.089,
+    "short_term_investments": 1215.511,
+    "total_assets": 7248.072,
+    "total_current_assets": 3981.886,
+    "total_current_liabilities": 2792.3250000000003,
+    "total_debt": 2158.572,
+    "total_equity": 3608.822,
+    "total_liabilities": 3639.25
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 268.857,
+    "eps_diluted": 8.32,
+    "gross_profit": 5581.339,
+    "income_tax": 0.591,
+    "net_income": 4662.283,
+    "net_income_parent": 4662.283,
+    "operating_income": null,
+    "pretax_income": 4662.874,
+    "revenue": 5850.196,
+    "rnd": 414.149,
+    "sga": 812.04
+   },
+   "prior": {
+    "cost_of_sales": 170.12800000000001,
+    "eps_diluted": -0.83,
+    "gross_profit": 921.8480000000001,
+    "income_tax": -0.0,
+    "net_income": -449.568,
+    "net_income_parent": -449.568,
+    "operating_income": null,
+    "pretax_income": -449.568,
+    "revenue": 1091.976,
+    "rnd": 647.216,
+    "sga": 680.14
+   }
+  }
+ },
  "warnings": []
 }

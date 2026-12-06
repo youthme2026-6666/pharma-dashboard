@@ -2,12 +2,91 @@
  "check_version": 3,
  "doc": "2024-H1-rep",
  "fiscal_year": 2024,
+ "gpt_answer": {
+  "balance": {
+   "cash": [
+    "Cash and bank balances"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and bills receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets at fair value through profit or loss",
+    "Other financial assets"
+   ],
+   "total_assets": [
+    "Total non-current assets",
+    "Total current assets"
+   ],
+   "total_current_assets": [
+    "Total current assets"
+   ],
+   "total_current_liabilities": [
+    "Total current liabilities"
+   ],
+   "total_debt": [
+    "Convertible bonds"
+   ],
+   "total_liabilities": [
+    "Total current liabilities"
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    "Purchase of shares under the share award scheme"
+   ],
+   "capex": [
+    "Purchases of items of property, plant and equipment",
+    "Purchases of intangible assets"
+   ],
+   "cfo": [
+    "Net cash flows from operating activities"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Diluted (RMB)"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income": [
+    "PROFIT FOR THE PERIOD"
+   ],
+   "net_income_parent": [
+    "Owners of the parent"
+   ],
+   "pretax_income": [
+    "PROFIT BEFORE TAX"
+   ],
+   "revenue": [
+    "REVENUE"
+   ],
+   "rnd": [
+    "Research and development costs"
+   ],
+   "sga": [
+    "Selling and distribution expenses",
+    "Administrative expenses"
+   ]
+  }
+ },
  "kind": "report",
+ "mapping_source": "GPT 对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2024-06-30",
  "problems": [
-  "没有找到合并利润表和资产负债表（69 页）"
+  "GPT 的对照没通过核对（问了 2 次）：资产负债表没有对到 total_equity"
  ],
  "processed": "2026-12-06",
  "published": "2024-09-26",
@@ -15,7 +94,623 @@
   "525 1,288,848 OTHER COMPREHENSIVE INCOME Other comprehensive income that may be reclassified to profit or loss in subsequent periods: Exchange differences on translatio",
   "f foreign operations 84,657 463,930 Net other comprehensive income that may be reclassified to profit or loss in subsequent periods 84,657 463,930 OTHER COMPREHENSIVE I"
  ],
- "status": "no_statements",
+ "retry_version": 1,
+ "signatures": {
+  "balance": "9695a6637b24a3f7",
+  "cashflow": "222620c6a5f93bbf",
+  "income": "21581dc86d8c2b40"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "As at 30 June 2024",
+    "Notes",
+    "30 June",
+    "2024",
+    "31 December",
+    "2023",
+    "(Unaudited) (Audited)",
+    "RMB '000 RMB '000",
+    "NON-CURRENT ASSETS"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "NON-CURRENT ASSETS",
+     "2,859,333",
+     "3,045,060"
+    ],
+    [
+     "Right-of-use assets",
+     "NON-CURRENT ASSETS",
+     "449,140",
+     "234,663"
+    ],
+    [
+     "Intangible assets",
+     "NON-CURRENT ASSETS",
+     "196,620",
+     "177,416"
+    ],
+    [
+     "Financial assets at fair value through profit or loss",
+     "NON-CURRENT ASSETS",
+     "743,409",
+     "684,706"
+    ],
+    [
+     "Prepayments for purchase of property, plant and equipment",
+     "NON-CURRENT ASSETS",
+     "17,517",
+     "13,927"
+    ],
+    [
+     "Total non-current assets",
+     "NON-CURRENT ASSETS",
+     "4,266,019",
+     "4,155,772"
+    ],
+    [
+     "Inventories",
+     "CURRENT ASSETS",
+     "599,506",
+     "575,782"
+    ],
+    [
+     "Trade and bills receivables",
+     "CURRENT ASSETS",
+     "2,938,415",
+     "3,214,251"
+    ],
+    [
+     "Prepayments, other receivables and other assets",
+     "CURRENT ASSETS",
+     "370,886",
+     "236,208"
+    ],
+    [
+     "Financial assets at fair value through profit or loss",
+     "CURRENT ASSETS",
+     "320,875",
+     "512,409"
+    ],
+    [
+     "Other financial assets",
+     "CURRENT ASSETS",
+     "1,431,441",
+     "1,909,966"
+    ],
+    [
+     "Cash and bank balances",
+     "CURRENT ASSETS",
+     "21,745,333",
+     "22,434,691"
+    ],
+    [
+     "Total current assets",
+     "CURRENT ASSETS",
+     "27,406,456",
+     "28,883,307"
+    ],
+    [
+     "Trade and bills payables",
+     "CURRENT LIABILITIES",
+     "174,562",
+     "163,763"
+    ],
+    [
+     "Other payables and accruals",
+     "CURRENT LIABILITIES",
+     "2,410,159",
+     "2,375,680"
+    ],
+    [
+     "Contract liabilities",
+     "CURRENT LIABILITIES",
+     "18,161",
+     "38,471"
+    ],
+    [
+     "Lease liabilities",
+     "CURRENT LIABILITIES",
+     "15,280",
+     "16,087"
+    ],
+    [
+     "Tax payable",
+     "CURRENT LIABILITIES",
+     "5,384",
+     "85,650"
+    ],
+    [
+     "Convertible bonds",
+     "CURRENT LIABILITIES",
+     "40,255",
+     "4,183,198"
+    ],
+    [
+     "Dividends payable",
+     "CURRENT LIABILITIES",
+     "768,760",
+     "–"
+    ],
+    [
+     "Total current liabilities",
+     "CURRENT LIABILITIES",
+     "3,432,561",
+     "6,862,849"
+    ],
+    [
+     "NET CURRENT ASSETS",
+     "CURRENT LIABILITIES",
+     "23,973,895",
+     "22,020,458"
+    ],
+    [
+     "TOTAL ASSETS LESS CURRENT LIABILITIES",
+     "CURRENT LIABILITIES",
+     "28,239,914",
+     "26,176,230"
+    ]
+   ],
+   "pages": [
+    35,
+    36
+   ],
+   "unit_text": "As at 30 June 2024\nNotes\n30 June\n2024\n31 December\n2023\n(Unaudited) (Audited)\nRMB '000 RMB '000\nNON-CURRENT ASSETS\nAs at 30 June 2024\nNotes\n30 June\n2024\n31 December\n2023\n(Unaudited) (Audited)\nRMB '000 RMB '000\nNON-CURRENT ASSETS\nProperty, plant and equipment 9 2,859,333 3,045,060\nRight-of-use assets 10(a) 449,140 234,663\nIntangible assets 196,620 177,416"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "For the six months ended 30 June 2024",
+    "Notes 2024 2023",
+    "(Unaudited) (Unaudited)",
+    "RMB '000 RMB '000",
+    "CASH FLOWS FROM OPERATING ACTIVITIES"
+   ],
+   "lines": [
+    [
+     "Profit before tax",
+     "CASH FLOWS FROM OPERATING ACTIVITIES",
+     "3,118,186",
+     "1,499,883"
+    ],
+    [
+     "Impairment of trade receivables, net",
+     "Adjustments for:",
+     "6,943",
+     "5,828"
+    ],
+    [
+     "Impairment of inventories, net",
+     "Adjustments for:",
+     "6,765",
+     "(4,278)"
+    ],
+    [
+     "Impairment of property, plant and equipment, net",
+     "Adjustments for:",
+     "27,667",
+     "–"
+    ],
+    [
+     "Depreciation of items of property, plant and equipment",
+     "Adjustments for:",
+     "198,163",
+     "169,443"
+    ],
+    [
+     "Depreciation of right-of-use assets",
+     "Adjustments for:",
+     "11,713",
+     "10,305"
+    ],
+    [
+     "Amortisation of deferred income",
+     "Adjustments for:",
+     "(236)",
+     "(236)"
+    ],
+    [
+     "Amortisation of intangible assets",
+     "Adjustments for:",
+     "6,891",
+     "5,130"
+    ],
+    [
+     "Losses/(gains) on disposal of items of property, plant and equipment",
+     "Adjustments for:",
+     "499",
+     "(1,405)"
+    ],
+    [
+     "Gains on disposal of associates",
+     "Adjustments for:",
+     "–",
+     "(4,064)"
+    ],
+    [
+     "Share of loss of associates",
+     "Adjustments for:",
+     "–",
+     "2,123"
+    ],
+    [
+     "Fair value gains of financial assets at fair value through profit or loss",
+     "Adjustments for:",
+     "(55,777)",
+     "(18,020)"
+    ],
+    [
+     "Fair value gains of convertible bonds",
+     "Adjustments for:",
+     "–",
+     "(9,141)"
+    ],
+    [
+     "Investment income",
+     "Adjustments for:",
+     "(84,646)",
+     "(42,090)"
+    ],
+    [
+     "Interest income from deposits with initial term of over three months when acquired",
+     "Adjustments for:",
+     "(316,802)",
+     "(346,259)"
+    ],
+    [
+     "Interest expense",
+     "Adjustments for:",
+     "4,943",
+     "30,738"
+    ],
+    [
+     "Share-based payments",
+     "Adjustments for:",
+     "67,587",
+     "86,225"
+    ],
+    [
+     "[小计] Adjustments for:",
+     "Adjustments for:",
+     "2,991,896",
+     "1,384,182"
+    ],
+    [
+     "Decrease in trade and bills receivables",
+     "Adjustments for:",
+     "268,893",
+     "245,548"
+    ],
+    [
+     "Increase in prepayments, other receivables and other assets",
+     "Adjustments for:",
+     "(134,556)",
+     "(105,623)"
+    ],
+    [
+     "Increase in inventories",
+     "Adjustments for:",
+     "(30,489)",
+     "(148,216)"
+    ],
+    [
+     "Increase in trade and bills payables",
+     "Adjustments for:",
+     "10,799",
+     "76,126"
+    ],
+    [
+     "Increase in other payables and accruals",
+     "Adjustments for:",
+     "73,346",
+     "39,267"
+    ],
+    [
+     "(Decrease)/increase in contract liabilities",
+     "Adjustments for:",
+     "(20,310)",
+     "7,216"
+    ],
+    [
+     "Cash generated from operations",
+     "Adjustments for:",
+     "3,159,579",
+     "1,498,500"
+    ],
+    [
+     "Income tax paid",
+     "Adjustments for:",
+     "(477,196)",
+     "(352,333)"
+    ],
+    [
+     "Net cash flows from operating activities",
+     "Adjustments for:",
+     "2,682,383",
+     "1,146,167"
+    ],
+    [
+     "Proceeds from disposal of items of property, plant and equipment",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "18,917",
+     "2,381"
+    ],
+    [
+     "Proceeds from disposal of shareholdings in associates",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "–",
+     "166,532"
+    ],
+    [
+     "Purchases of items of property, plant and equipment",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(101,846)",
+     "(92,638)"
+    ],
+    [
+     "Purchases of intangible assets",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(26,230)",
+     "(102,029)"
+    ],
+    [
+     "Purchases of land use rights",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(219,668)",
+     "–"
+    ],
+    [
+     "Increases of equity investments designated at fair value through profit or loss",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(67,417)",
+     "(331,411)"
+    ],
+    [
+     "Decrease in bank deposits with initial term of over three months when acquired",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "2,733,001",
+     "3,567,676"
+    ],
+    [
+     "Increase in financial products included in other financial assets",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(625,218)",
+     "(638,568)"
+    ],
+    [
+     "Decrease/(increase) in financial products included in financial assets at fair value through profit or loss",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "191,000",
+     "(1,774,949)"
+    ],
+    [
+     "Interest income received from deposits with initial term of over three months when acquired",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "316,081",
+     "156,212"
+    ],
+    [
+     "Investment income received from financial products included in other financial assets",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "84,646",
+     "42,090"
+    ],
+    [
+     "Investment income received from financial products included in financial assets at fair value through profit or loss",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "65,603",
+     "46,576"
+    ],
+    [
+     "Net cash flows from investing activities",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "2,368,869",
+     "1,041,872"
+    ],
+    [
+     "Lease payments",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "(9,417)",
+     "(8,992)"
+    ],
+    [
+     "Repayment of convertible bonds",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "(4,183,198)",
+     "–"
+    ],
+    [
+     "Purchase of shares under the share award scheme",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "(33,693)",
+     "(79,454)"
+    ],
+    [
+     "Proceeds from employees for subscription of shares under the share award scheme",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "33,186",
+     "37,987"
+    ],
+    [
+     "New bank loans",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "500,000",
+     "–"
+    ],
+    [
+     "Repayment of bank loans",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "(500,000)",
+     "–"
+    ],
+    [
+     "Interest paid",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "(3,207)",
+     "–"
+    ],
+    [
+     "Net cash flows used in financing activities",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "(4,196,329)",
+     "(50,459)"
+    ],
+    [
+     "NET INCREASE IN CASH AND CASH EQUIVALENTS",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "854,923",
+     "2,137,580"
+    ],
+    [
+     "Cash and cash equivalents at beginning of period",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "5,980,513",
+     "2,666,132"
+    ],
+    [
+     "Effect of foreign exchange rate changes, net",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "(39,232)",
+     "(72,377)"
+    ],
+    [
+     "CASH AND CASH EQUIVALENTS AT END OF PERIOD",
+     "CASH FLOWS USED IN FINANCING ACTIVITIES",
+     "6,796,204",
+     "4,731,335"
+    ],
+    [
+     "Cash and bank balances, unrestricted",
+     "ANALYSIS OF BALANCES OF CASH AND CASH EQUIVALENTS",
+     "6,722,852",
+     "4,226,502"
+    ],
+    [
+     "Non-pledged time deposits with initial term of less than three months when acquired",
+     "ANALYSIS OF BALANCES OF CASH AND CASH EQUIVALENTS",
+     "73,352",
+     "504,833"
+    ],
+    [
+     "Cash and cash equivalents as stated in the consolidated statement of cash flows",
+     "ANALYSIS OF BALANCES OF CASH AND CASH EQUIVALENTS",
+     "6,796,204",
+     "4,731,335"
+    ]
+   ],
+   "pages": [
+    38,
+    39
+   ],
+   "unit_text": "For the six months ended 30 June 2024\nNotes 2024 2023\n(Unaudited) (Unaudited)\nRMB '000 RMB '000\nCASH FLOWS FROM OPERATING ACTIVITIES\nFor the six months ended 30 June 2024\nNotes 2024 2023\n(Unaudited) (Unaudited)\nRMB '000 RMB '000\nCASH FLOWS FROM OPERATING ACTIVITIES\nProfit before tax 3,118,186 1,499,883\nAdjustments for:\nImpairment of trade receivables, net 4 6,943 5,828\nImpairment of inventories, net 4 6,765 (4,278)\nImpairment of property, plant and equipment, net 4 27,667 –\nDepreciation of items of property, plant and equipment 5 198,163 169,443\nDepreciation of right-of-use assets 5 11,713 10,305"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "For the six months ended 30 June 2024",
+    "Notes 2024 2023",
+    "(Unaudited) (Unaudited)",
+    "RMB '000 RMB '000"
+   ],
+   "lines": [
+    [
+     "REVENUE",
+     "",
+     "6,505,501",
+     "4,511,217"
+    ],
+    [
+     "Cost of sales",
+     "",
+     "(579,218)",
+     "(535,455)"
+    ],
+    [
+     "Gross profit",
+     "",
+     "5,926,283",
+     "3,975,762"
+    ],
+    [
+     "Other income",
+     "",
+     "480,963",
+     "453,083"
+    ],
+    [
+     "Selling and distribution expenses",
+     "",
+     "(1,720,670)",
+     "(1,669,645)"
+    ],
+    [
+     "Administrative expenses",
+     "",
+     "(353,898)",
+     "(329,961)"
+    ],
+    [
+     "Research and development costs",
+     "",
+     "(1,196,454)",
+     "(929,478)"
+    ],
+    [
+     "Other (expenses)/gains, net",
+     "",
+     "(18,038)",
+     "122"
+    ],
+    [
+     "PROFIT BEFORE TAX",
+     "",
+     "3,118,186",
+     "1,499,883"
+    ],
+    [
+     "Income tax expense",
+     "",
+     "(392,661)",
+     "(211,035)"
+    ],
+    [
+     "PROFIT FOR THE PERIOD",
+     "",
+     "2,725,525",
+     "1,288,848"
+    ],
+    [
+     "Owners of the parent",
+     "Attributable to:",
+     "2,725,525",
+     "1,288,848"
+    ],
+    [
+     "Basic (RMB)",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT FOR THE PERIOD",
+     "0.46",
+     "0.22"
+    ],
+    [
+     "Diluted (RMB)",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT FOR THE PERIOD",
+     "0.46",
+     "0.22"
+    ]
+   ],
+   "pages": [
+    33
+   ],
+   "unit_text": "For the six months ended 30 June 2024\nNotes 2024 2023\n(Unaudited) (Unaudited)\nRMB '000 RMB '000\nFor the six months ended 30 June 2024\nNotes 2024 2023\n(Unaudited) (Unaudited)\nRMB '000 RMB '000\nREVENUE 4 6,505,501 4,511,217\nCost of sales (579,218) (535,455)\nGross profit 5,926,283 3,975,762\nOther income 4 480,963 453,083\nSelling and distribution expenses (1,720,670) (1,669,645)\nAdministrative expenses (353,898) (329,961)\nResearch and development costs (1,196,454) (929,478)\nOther (expenses)/gains, net 4 (18,038) 122"
+  }
+ },
+ "status": "failed",
  "style": "ifrs",
  "title": "INTERIM REPORT 2024",
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0926/2024092600907.pdf",

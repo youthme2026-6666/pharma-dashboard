@@ -2,13 +2,93 @@
  "check_version": 3,
  "doc": "2025-H1-rep",
  "fiscal_year": 2025,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    15
+   ],
+   "inventories": [
+    9
+   ],
+   "receivables": [
+    10
+   ],
+   "short_term_investments": [
+    12
+   ],
+   "total_assets": [
+    8,
+    16
+   ],
+   "total_current_assets": [
+    16
+   ],
+   "total_current_liabilities": [
+    23
+   ],
+   "total_debt": [
+    19,
+    26
+   ],
+   "total_equity": [
+    35
+   ],
+   "total_liabilities": [
+    23,
+    30
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    45
+   ],
+   "capex": [
+    29,
+    30
+   ],
+   "cfo": [
+    28
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    14
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    11
+   ],
+   "net_income": [
+    12
+   ],
+   "net_income_parent": [
+    13
+   ],
+   "pretax_income": [
+    10
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
-   ],
-   "equity_parent": [
-    "Total equity"
    ],
    "inventories": [
     "Inventories"
@@ -52,22 +132,53 @@
    "cfo": [
     "Net cash flows used in operating activities"
    ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Basic/diluted – For loss for the period"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income": [
+    "LOSS FOR THE PERIOD"
+   ],
+   "net_income_parent": [
+    "Owners of the parent"
+   ],
+   "pretax_income": [
+    "LOSS BEFORE TAX"
+   ],
+   "revenue": [
+    "REVENUE"
+   ],
+   "rnd": [
+    "Research and development costs"
+   ],
+   "sga": [
+    "Selling and distribution expenses",
+    "Administrative expenses"
+   ]
   }
  },
- "kind": "report",
  "mapping_source": "沿用 2025-H1-ann 的对照（版式相同）；GPT 对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2025-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：B35 行同时对到了 total_equity 和 equity_parent"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2025-09-25",
  "restatement_texts": [
   "780,460) OTHER COMPREHENSIVE INCOME Other comprehensive income that may be reclassified to profit or loss in subsequent periods: Exchange differences on translatio",
   "operations 1,571 2,535 Other comprehensive income/(loss) that will not be reclassified to profit or loss in subsequent periods: Equity investments designated at f"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "45ca61bbb68a440d",
   "cashflow": "55df4c80c51d4ed5",
@@ -889,9 +1000,94 @@
    "unit_text": "For the six months ended 30 June 2025\nFor the six months ended 30 June\n2025 2024\n(Unaudited) (Unaudited)\nNotes RMB'000 RMB'000\nFor the six months ended 30 June 2025\nFor the six months ended 30 June\n2025 2024\n(Unaudited) (Unaudited)\nNotes RMB'000 RMB'000\nREVENUE 5 1,091,976 739,656\nCost of sales (170,128) (169,271)\nGross profit 921,848 570,385\nOther income and gains 20,262 54,417\nSelling and distribution expenses (525,781) (389,665)\nAdministrative expenses (154,359) (155,220)\nResearch and development costs (647,216) (806,233)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "2025 Interim Report",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0925/2025092500369.pdf",
- "warnings": []
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 1271.002,
+    "equity_parent": 2357.491,
+    "inventories": 641.247,
+    "receivables": 561.592,
+    "short_term_investments": 9.171,
+    "total_assets": 5850.358,
+    "total_current_assets": 2698.184,
+    "total_current_liabilities": 2560.719,
+    "total_debt": 2604.305,
+    "total_equity": 2357.491,
+    "total_liabilities": 3492.867
+   },
+   "prior": {
+    "cash": 759.53,
+    "equity_parent": 1986.201,
+    "inventories": 659.369,
+    "receivables": 598.787,
+    "short_term_investments": 0.0,
+    "total_assets": 5498.519,
+    "total_current_assets": 2289.7980000000002,
+    "total_current_liabilities": 2188.096,
+    "total_debt": 2566.118,
+    "total_equity": 1986.201,
+    "total_liabilities": 3512.318
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": -0.0,
+    "capex": 120.553,
+    "cfo": -245.717,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": 10.961,
+    "capex": 141.80100000000002,
+    "cfo": -826.28,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 170.12800000000001,
+    "eps_diluted": -0.83,
+    "gross_profit": 921.8480000000001,
+    "income_tax": -0.0,
+    "net_income": -449.568,
+    "net_income_parent": -449.568,
+    "operating_income": null,
+    "pretax_income": -449.568,
+    "revenue": 1091.976,
+    "rnd": 647.216,
+    "sga": 680.14
+   },
+   "prior": {
+    "cost_of_sales": 169.27100000000002,
+    "eps_diluted": -1.45,
+    "gross_profit": 570.385,
+    "income_tax": -0.0,
+    "net_income": -780.46,
+    "net_income_parent": -780.46,
+    "operating_income": null,
+    "pretax_income": -780.46,
+    "revenue": 739.6560000000001,
+    "rnd": 806.2330000000001,
+    "sga": 544.885
+   }
+  }
+ },
+ "warnings": [
+  "现金流量表有 1 行读不出两列数（例如“(\"USD\") 32,000,000”）"
+ ]
 }

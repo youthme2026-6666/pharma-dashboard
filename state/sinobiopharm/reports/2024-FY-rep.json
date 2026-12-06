@@ -2,7 +2,96 @@
  "check_version": 3,
  "doc": "2024-FY-rep",
  "fiscal_year": 2024,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    18
+   ],
+   "equity_parent": [
+    47
+   ],
+   "inventories": [
+    12
+   ],
+   "receivables": [
+    13
+   ],
+   "short_term_investments": [
+    8,
+    16,
+    17
+   ],
+   "total_assets": [
+    11,
+    21
+   ],
+   "total_current_assets": [
+    21
+   ],
+   "total_current_liabilities": [
+    32
+   ],
+   "total_debt": [
+    25,
+    38,
+    29,
+    36
+   ],
+   "total_equity": [
+    49
+   ],
+   "total_liabilities": [
+    32,
+    42
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    70
+   ],
+   "capex": [
+    45
+   ],
+   "cfo": [
+    40
+   ],
+   "dividends_paid": [
+    66
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    14
+   ],
+   "net_income": [
+    17
+   ],
+   "net_income_parent": [
+    18
+   ],
+   "pretax_income": [
+    13
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    8
+   ],
+   "sga": [
+    5,
+    6
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and bank balances"
@@ -17,6 +106,7 @@
     "Trade and bills receivables"
    ],
    "short_term_investments": [
+    "Bank deposit",
     "Equity investments designated at fair value through profit or loss",
     "Financial assets at fair value through profit or loss"
    ],
@@ -32,9 +122,9 @@
    ],
    "total_debt": [
     "Interest-bearing bank borrowings",
+    "Interest-bearing bank borrowings",
     "Convertible bonds – debt component",
-    "Convertible bonds – debt component",
-    "Interest-bearing bank borrowings"
+    "Convertible bonds – debt component"
    ],
    "total_equity": [
     "Total equity"
@@ -49,8 +139,7 @@
     "Repurchase of shares"
    ],
    "capex": [
-    "Purchases of items of property, plant and equipment",
-    "Additions to intangible assets"
+    "Purchases of items of property, plant and equipment"
    ],
    "cfo": [
     "Net cash flows from operating activities"
@@ -90,14 +179,11 @@
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
  "months": 12,
  "parse_version": 2,
  "period_end": "2024-12-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表：净利润 ≠ 税前利润 − 所得税（本期：5277.468 − 492.918 ≠ 6364.682）；利润表：利润表从营收加到税前利润对不上（本期：逐行相加 188265，税前利润 5,277,468）；利润表：净利润 ≠ 税前利润 − 所得税（上期：5409.906 − 797.267 ≠ 5097.398）；利润表：利润表从营收加到税前利润对不上（上期：逐行相加 1006933，税前利润 5,409,906）"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2025-04-29",
  "restatement_texts": [
@@ -123,6 +209,7 @@
   "3. 46. COMPARATIVE AMOUNTS The comparative statement of profit or loss has been re-presented to be consistent with current year presentation. For the year ended 31 Decem",
   "ded 31 December 2023, other income with total amount of RMB378,335,000 has been re-presented to finance income. Sino Biopharmaceutical Limited 174"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "795f43d8de8209ae",
   "cashflow": "26b115a73b8fc214",
@@ -1096,9 +1183,92 @@
    "unit_text": "Year ended 31 December 2024\n2024 2023\nNotes RMB'000 RMB'000\nCONTINUING OPERATIONS\nYear ended 31 December 2024\n2024 2023\nNotes RMB'000 RMB'000\nCONTINUING OPERATIONS\nREVENUE 5 28,866,159 26,199,409\nCost of sales (5,336,218) (4,989,877)\nGross profit 23,529,941 21,209,532\nOther income 5 1,207,037 756,097\nOther losses, net 6 (1,184,526) (142,816)\nSelling and distribution costs (10,077,966) (9,193,351)\nAdministrative expenses (2,081,510) (1,873,284)\nOther expenses (6,201,656) (4,703,660)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 0.001
+ },
  "style": "ifrs",
  "title": "2024 ANNUAL REPORT",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042902680.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 9569.584,
+    "equity_parent": 31960.789,
+    "inventories": 2373.145,
+    "receivables": 4967.56,
+    "short_term_investments": 14393.493,
+    "total_assets": 65408.069,
+    "total_current_assets": 24685.331000000002,
+    "total_current_liabilities": 19556.49,
+    "total_debt": 9598.82,
+    "total_equity": 42774.07,
+    "total_liabilities": 22633.999
+   },
+   "prior": {
+    "cash": 9451.878,
+    "equity_parent": 30474.469,
+    "inventories": 1993.472,
+    "receivables": 4510.195,
+    "short_term_investments": 10425.931,
+    "total_assets": 63604.819,
+    "total_current_assets": 23805.531,
+    "total_current_liabilities": 22606.775,
+    "total_debt": 12210.362000000001,
+    "total_equity": 38169.953,
+    "total_liabilities": 25434.866
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 1252.2,
+    "capex": 960.102,
+    "cfo": 6615.12,
+    "dividends_paid": 1846.381
+   },
+   "prior": {
+    "buybacks": 396.39300000000003,
+    "capex": 1067.823,
+    "cfo": 6065.734,
+    "dividends_paid": 632.669
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 5336.218,
+    "eps_diluted": null,
+    "gross_profit": 23529.941,
+    "income_tax": null,
+    "net_income": 6364.682,
+    "net_income_parent": 3499.8340000000003,
+    "operating_income": null,
+    "pretax_income": 5277.468,
+    "revenue": 28866.159,
+    "rnd": 5089.203,
+    "sga": 12159.476
+   },
+   "prior": {
+    "cost_of_sales": 4989.877,
+    "eps_diluted": null,
+    "gross_profit": 21209.532,
+    "income_tax": null,
+    "net_income": 5097.398,
+    "net_income_parent": 2331.939,
+    "operating_income": null,
+    "pretax_income": 5409.906,
+    "revenue": 26199.409,
+    "rnd": 4402.973,
+    "sga": 11066.635
+   }
+  }
+ },
  "warnings": []
 }

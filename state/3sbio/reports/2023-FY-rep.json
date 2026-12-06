@@ -2,7 +2,99 @@
  "check_version": 3,
  "doc": "2023-FY-rep",
  "fiscal_year": 2023,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    16
+   ],
+   "equity_parent": [
+    40
+   ],
+   "inventories": [
+    11
+   ],
+   "receivables": [
+    12
+   ],
+   "short_term_investments": [
+    8,
+    14
+   ],
+   "total_assets": [
+    10,
+    17
+   ],
+   "total_current_assets": [
+    17
+   ],
+   "total_current_liabilities": [
+    24
+   ],
+   "total_debt": [
+    21,
+    27,
+    29,
+    30
+   ],
+   "total_equity": [
+    42
+   ],
+   "total_liabilities": [
+    24,
+    34
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    52
+   ],
+   "capex": [
+    33,
+    42
+   ],
+   "cfo": [
+    31
+   ],
+   "dividends_paid": [
+    55
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    18
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    12
+   ],
+   "net_income": [
+    13
+   ],
+   "net_income_parent": [
+    14
+   ],
+   "pretax_income": [
+    11
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and bank balances"
@@ -60,22 +152,44 @@
    ]
   },
   "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "— Diluted"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
    "net_income": [
     "PROFIT FOR THE YEAR"
    ],
    "net_income_parent": [
     "Owners of the parent"
+   ],
+   "pretax_income": [
+    "PROFIT BEFORE TAX"
+   ],
+   "revenue": [
+    "REVENUE"
+   ],
+   "rnd": [
+    "Research and development costs"
+   ],
+   "sga": [
+    "Selling and distribution expenses",
+    "Administrative expenses"
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "沿用 2023-FY-ann 的对照（版式相同）；GPT 对照",
  "months": 12,
  "parse_version": 2,
  "period_end": "2023-12-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：pretax_income 对到的行“PROFIT FOR THE YEAR”行名不符合（pretax_income 应是：利润总额 / Profit (loss) before tax；报表没有这样的行就给空数组）"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2024-04-30",
  "restatement_texts": [
@@ -104,10 +218,11 @@
   "ical information (a) Revenue from external customers 2023 2022 RMB'000 RMB'000 (Restated) Chinese Mainland 7,598,511 6,656,983 Others 217,427 208,752 Total reve",
   "e locations of the customers. (b) Non-current assets 2023 2022 RMB'000 RMB'000 (Restated) Chinese Mainland 9,371,178 9,218,841 Others 2,249,492 2,180,669 Total"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "da0d6d0b9fe3ff51",
   "cashflow": "357a8cfcda561f47",
-  "income": "ea0bb994d06b284a"
+  "income": "6e076400dd3fd6bb"
  },
  "statements": {
   "balance": {
@@ -831,66 +946,102 @@
    "eps_cents": false,
    "header": [
     "2023 2022",
-    "RMB'000 RMB'000",
+    "Notes RMB'000 RMB'000",
     "(Restated)"
    ],
    "lines": [
     [
-     "PROFIT FOR THE YEAR",
+     "REVENUE",
      "(Restated)",
+     "7,815,938",
+     "6,865,735"
+    ],
+    [
+     "Cost of sales",
+     "(Restated)",
+     "(1,174,298)",
+     "(1,194,161)"
+    ],
+    [
+     "Gross profit",
+     "(Restated)",
+     "6,641,640",
+     "5,671,574"
+    ],
+    [
+     "Other income and gains",
+     "(Restated)",
+     "305,062",
+     "749,917"
+    ],
+    [
+     "Selling and distribution expenses",
+     "(Restated)",
+     "(3,006,225)",
+     "(2,580,528)"
+    ],
+    [
+     "Administrative expenses",
+     "(Restated)",
+     "(480,825)",
+     "(393,431)"
+    ],
+    [
+     "Research and development costs",
+     "(Restated)",
+     "(794,794)",
+     "(693,813)"
+    ],
+    [
+     "Other expenses",
+     "(Restated)",
+     "(444,308)",
+     "(337,128)"
+    ],
+    [
+     "Finance costs",
+     "(Restated)",
+     "(212,296)",
+     "(102,748)"
+    ],
+    [
+     "A joint venture",
+     "Share of profits and losses of:",
+     "1,053",
+     "(2,555)"
+    ],
+    [
+     "Associates",
+     "Share of profits and losses of:",
+     "(30,848)",
+     "(31,692)"
+    ],
+    [
+     "PROFIT BEFORE TAX",
+     "Share of profits and losses of:",
+     "1,978,459",
+     "2,279,596"
+    ],
+    [
+     "Income tax expense",
+     "Share of profits and losses of:",
+     "(392,167)",
+     "(370,737)"
+    ],
+    [
+     "PROFIT FOR THE YEAR",
+     "Share of profits and losses of:",
      "1,586,292",
      "1,908,859"
     ],
     [
-     "Exchange differences on translation of foreign operations",
-     "Exchange differences:",
-     "14,331",
-     "71,773"
-    ],
-    [
-     "profit or loss in subsequent periods",
-     "Exchange differences:",
-     "14,331",
-     "71,773"
-    ],
-    [
-     "Changes in fair value",
-     "Equity investments designated at fair value through other comprehensive income:",
-     "(115,197)",
-     "(139,005)"
-    ],
-    [
-     "Income tax effect",
-     "Equity investments designated at fair value through other comprehensive income:",
-     "(461)",
-     "5,125"
-    ],
-    [
-     "Net other comprehensive loss that will not be reclassified to profit or loss in subsequent periods",
-     "Equity investments designated at fair value through other comprehensive income:",
-     "(115,658)",
-     "(133,880)"
-    ],
-    [
-     "OTHER COMPREHENSIVE LOSS FOR THE YEAR, NET OF TAX",
-     "Equity investments designated at fair value through other comprehensive income:",
-     "(101,327)",
-     "(62,107)"
-    ],
-    [
-     "TOTAL COMPREHENSIVE INCOME FOR THE YEAR",
-     "Equity investments designated at fair value through other comprehensive income:",
-     "1,484,965",
-     "1,846,752"
-    ],
-    [
      "Owners of the parent",
      "Attributable to:",
-     "1,447,912",
-     "1,853,620"
+     "1,549,239",
+     "1,915,727"
     ],
     [
-     "Non-controlling interest",
+     "Non-controlling interests/(losses)",
      "Attributable to:",
      "37,053",
      "(6,868)"
@@ -898,19 +1049,117 @@
     [
      "[小计] Attributable to:",
      "Attributable to:",
-     "1,484,965",
-     "1,846,752"
+     "1,586,292",
+     "1,908,859"
+    ],
+    [
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT — Basic",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT",
+     "RMB0.64",
+     "RMB0.78"
+    ],
+    [
+     "— Diluted",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT",
+     "RMB0.62",
+     "RMB0.74"
     ]
    ],
    "pages": [
+    93,
     94
    ],
-   "unit_text": "2023 2022\nRMB'000 RMB'000\n(Restated)\n2023 2022\nRMB'000 RMB'000\n(Restated)\nPROFIT FOR THE YEAR 1,586,292 1,908,859\nOTHER COMPREHENSIVE LOSS\nOther comprehensive income that may be reclassified to\nprofit or loss in subsequent periods:\nExchange differences:\nExchange differences on translation of foreign operations 14,331 71,773\nNet other comprehensive income that may be reclassified to\nprofit or loss in subsequent periods 14,331 71,773\nOther comprehensive loss that will not be reclassified to"
+   "unit_text": "2023 2022\nNotes RMB'000 RMB'000\n(Restated)\n2023 2022\nNotes RMB'000 RMB'000\n(Restated)\nREVENUE 5 7,815,938 6,865,735\nCost of sales 6 (1,174,298) (1,194,161)\nGross profit 6,641,640 5,671,574\nOther income and gains 5 305,062 749,917\nSelling and distribution expenses (3,006,225) (2,580,528)\nAdministrative expenses (480,825) (393,431)\nResearch and development costs (794,794) (693,813)\nOther expenses 6 (444,308) (337,128)\nFinance costs 7 (212,296) (102,748)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "2023 Annual Report",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0430/2024043000942.pdf",
- "warnings": []
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2689.485,
+    "equity_parent": 14033.771,
+    "inventories": 777.539,
+    "receivables": 1095.132,
+    "short_term_investments": 5317.943,
+    "total_assets": 23625.028000000002,
+    "total_current_assets": 9192.683,
+    "total_current_liabilities": 3727.61,
+    "total_debt": 4800.295,
+    "total_equity": 16513.6,
+    "total_liabilities": 7111.428
+   },
+   "prior": {
+    "cash": 2151.746,
+    "equity_parent": 12925.805,
+    "inventories": 712.742,
+    "receivables": 1311.805,
+    "short_term_investments": 5062.237,
+    "total_assets": 22008.962,
+    "total_current_assets": 9750.529,
+    "total_current_liabilities": 1843.911,
+    "total_debt": 4478.742,
+    "total_equity": 15363.581,
+    "total_liabilities": 6645.381
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": -0.0,
+    "capex": 704.336,
+    "cfo": 2082.857,
+    "dividends_paid": 224.883
+   },
+   "prior": {
+    "buybacks": 475.68,
+    "capex": 974.778,
+    "cfo": 2134.263,
+    "dividends_paid": 417.14
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 1174.298,
+    "eps_diluted": 0.62,
+    "gross_profit": 6641.64,
+    "income_tax": 392.16700000000003,
+    "net_income": 1586.2920000000001,
+    "net_income_parent": 1549.239,
+    "operating_income": null,
+    "pretax_income": 1978.459,
+    "revenue": 7815.938,
+    "rnd": 794.794,
+    "sga": 3487.05
+   },
+   "prior": {
+    "cost_of_sales": 1194.161,
+    "eps_diluted": 0.74,
+    "gross_profit": 5671.5740000000005,
+    "income_tax": 370.737,
+    "net_income": 1908.8590000000002,
+    "net_income_parent": 1915.727,
+    "operating_income": null,
+    "pretax_income": 2279.596,
+    "revenue": 6865.735000000001,
+    "rnd": 693.813,
+    "sga": 2973.9590000000003
+   }
+  }
+ },
+ "warnings": [
+  "现金流量表有 1 行读不出两列数（例如“2,700,000,000”）"
+ ]
 }

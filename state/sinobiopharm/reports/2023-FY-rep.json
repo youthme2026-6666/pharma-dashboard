@@ -17,6 +17,7 @@
     "Trade and bills receivables"
    ],
    "short_term_investments": [
+    "Bank deposit",
     "Equity investments designated at fair value through profit or loss",
     "Financial assets at fair value through profit or loss"
    ],
@@ -32,8 +33,8 @@
    ],
    "total_debt": [
     "Interest-bearing bank borrowings",
-    "Convertible bonds – debt component",
-    "Interest-bearing bank borrowings"
+    "Interest-bearing bank borrowings",
+    "Convertible bonds – debt component"
    ],
    "total_equity": [
     "Total equity"
@@ -48,8 +49,7 @@
     "Repurchase of shares"
    ],
    "capex": [
-    "Purchases of items of property, plant and equipment",
-    "Additions to intangible assets"
+    "Purchases of items of property, plant and equipment"
    ],
    "cfo": [
     "Net cash flows from operating activities"
@@ -61,9 +61,6 @@
   "income": {
    "cost_of_sales": [
     "Cost of sales"
-   ],
-   "eps_diluted": [
-    "Diluted – For profit for the year"
    ],
    "gross_profit": [
     "Gross profit"
@@ -98,7 +95,7 @@
  "parse_version": 2,
  "period_end": "2023-12-31",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表：净利润 ≠ 税前利润 − 所得税（本期：5409.906 − 797.267 ≠ 5097.398）；利润表：利润表从营收加到税前利润对不上（本期：逐行相加 1006933，税前利润 5,409,906）；利润表：净利润 ≠ 税前利润 − 所得税（上期：5214.869 − 696.716 ≠ 5002.618）；利润表：利润表从营收加到税前利润对不上（上期：逐行相加 1050371，税前利润 5,214,869）"
+  "GPT 的对照没通过核对（问了 2 次）：eps_diluted 只能对一行：['I21', 'I22']"
  ],
  "processed": "2026-12-06",
  "published": "2024-04-29",
@@ -128,6 +125,7 @@
   "hat significantly modifies the cash flows that would otherwise be required or a reclassification of a financial asset out of the fair value through profit or loss categ",
   "redit risk which are presented in other comprehensive income with no subsequent reclassification to profit or loss. The net fair value gain or loss recognised in the st"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "ad782b1d7c66e097",
   "cashflow": "ab8c112782909672",

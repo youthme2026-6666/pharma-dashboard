@@ -3,44 +3,13 @@
  "doc": "2025-H1-rep",
  "fiscal_year": 2025,
  "gpt_answer": {
-  "balance": {
-   "cash": [
-    "Cash and cash equivalents"
-   ],
-   "equity_parent": [
-    "Equity attributable to owners of the parent"
-   ],
-   "inventories": [
-    "Inventories"
-   ],
-   "receivables": [
-    "Trade and notes receivables"
-   ],
-   "short_term_investments": [
-    "Financial assets at fair value through profit or loss",
-    "Non-pledged time deposits"
-   ],
-   "total_current_assets": [
-    "Total current assets"
-   ],
-   "total_current_liabilities": [
-    "Total current liabilities"
-   ],
-   "total_debt": [
-    "Interest-bearing bank and other borrowings",
-    "Interest-bearing bank and other borrowings"
-   ],
-   "total_equity": [
-    "Total equity"
-   ],
-   "total_liabilities": [
-    "Total current liabilities",
-    "Total non-current liabilities"
-   ]
-  },
   "cashflow": {
    "buybacks": [
     "Repurchase of treasury shares"
+   ],
+   "capex": [
+    "Purchase of items of property, plant and equipment",
+    "Additions to other intangible assets"
    ],
    "cfo": [
     "Net cash flows from operating activities"
@@ -59,12 +28,12 @@
   }
  },
  "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "沿用 2024-FY-rep 的对照（版式相同）；GPT 对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2025-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：pretax_income 对到的行“PROFIT FOR THE PERIOD”行名不符合（pretax_income 应是：利润总额 / Profit (loss) before tax；报表没有这样的行就给空数组）；total_assets 对到的行“TOTAL ASSETS LESS CURRENT LIABILITIES”行名不符合（total_assets 应是：资产总计 / Total assets；报表没有这一行时，给非流动资产小计和流动资产小计两行（程序相加）；报表没有这样的行就给空数组）；capex 对到的行“Prepayments for exclusive distribution r”行名不符合（capex 应是：购建固定资产、无形资产和其他长期资产支付的现金 / Purchase(s) of property, plant and；报表没有这样的行就给空数组）"
+  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 revenue、pretax_income"
  ],
  "processed": "2026-12-06",
  "published": "2025-09-30",
@@ -74,6 +43,7 @@
   "ubsequent periods (45,640) 6,389 Other comprehensive income that will not be reclassified to profit or loss in subsequent periods: Equity investments designated at f",
   "in fair value 31,496 48,473 Net other comprehensive income that will not be reclassified to profit or loss in subsequent periods 31,496 48,473 OTHER COMPREHENSIV"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "a783ddab5c7062f1",
   "cashflow": "55b040ddaaad84c0",

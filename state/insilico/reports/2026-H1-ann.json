@@ -1,0 +1,728 @@
+{
+ "check_version": 3,
+ "doc": "2026-H1-ann",
+ "fiscal_year": 2026,
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    8
+   ],
+   "receivables": [
+    7
+   ],
+   "short_term_investments": [
+    3,
+    6,
+    9
+   ],
+   "total_assets": [
+    5,
+    10
+   ],
+   "total_current_assets": [
+    10
+   ],
+   "total_current_liabilities": [
+    16
+   ],
+   "total_debt": [
+    12
+   ],
+   "total_equity": [
+    23
+   ],
+   "total_liabilities": [
+    16,
+    19
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    7,
+    8
+   ],
+   "cfo": [
+    0
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    18
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    13
+   ],
+   "net_income": [
+    14
+   ],
+   "pretax_income": [
+    12
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    4
+   ],
+   "sga": [
+    3,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Bank balances and cash"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets at FVTPL",
+    "Financial assets at FVTPL",
+    "Term deposits with initial term of over three months"
+   ],
+   "total_assets": [
+    "[小计] Non-current Assets",
+    "[小计] Current Assets"
+   ],
+   "total_current_assets": [
+    "[小计] Current Assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current Liabilities"
+   ],
+   "total_debt": [
+    "Borrowings"
+   ],
+   "total_equity": [
+    "Total Equity"
+   ],
+   "total_liabilities": [
+    "[小计] Current Liabilities",
+    "Lease liabilities"
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    "Purchase of property and equipment",
+    "Purchase of other intangible assets"
+   ],
+   "cfo": [
+    "USD'000 USD'000 NET CASH FROM (USED IN) OPERATING ACTIVITIES"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of revenue"
+   ],
+   "eps_diluted": [
+    "Earnings (loss) per share – Basic and diluted (USD)"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income": [
+    "Profit (loss) for the period"
+   ],
+   "pretax_income": [
+    "Profit (loss) before tax"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Selling and marketing expenses",
+    "Administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "GPT 对照",
+ "months": 6,
+ "parse_version": 2,
+ "period_end": "2026-06-30",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2026-08-26",
+ "restatement_texts": [
+  "are Plan adopted by the Company and effective on March 15, 2019 as amended and restated on December 31, 2019 \"2021 Equity Incentive Plan\" the 2021 Equity Incentive P",
+  "mputer systems \"Articles of Association\" or \"Articles\" the eighth amended and restated articles of association of our Company adopted on December 15, 2025, as amen",
+  "-IPO Equity Incentive Plans, which include: (i) 2019 Share Plan (as amended and restated on December 31, 2019) adopted on March 15, 2019; (ii) 2019 Equity Incentive P",
+  "oss) for the period 35,537 (19,215) Other comprehensive income Item that may be reclassified subsequently to profit or loss: Exchange differences arising on translation",
+  "on any of the terms of the options. The new plan was subsequently amended and restated on December 31, 2019 and August 13, 2020, respectively (collectively called"
+ ],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "e46d40495f95fb7d",
+  "cashflow": "f3f8465adefec979",
+  "income": "16edf79edf997730"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "AS AT JUNE 30, 2026",
+    "As at",
+    "June 30,",
+    "As at",
+    "December 31,",
+    "2026 2025",
+    "NOTES USD'000 USD'000",
+    "(unaudited) (audited)",
+    "Non-current Assets"
+   ],
+   "lines": [
+    [
+     "Property and equipment",
+     "Non-current Assets",
+     "6,945",
+     "7,402"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current Assets",
+     "4,808",
+     "5,766"
+    ],
+    [
+     "Other intangible assets",
+     "Non-current Assets",
+     "225",
+     "267"
+    ],
+    [
+     "Financial assets at FVTPL",
+     "Non-current Assets",
+     "5,097",
+     "718"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current Assets",
+     "1,552",
+     "1,552"
+    ],
+    [
+     "[小计] Non-current Assets",
+     "Non-current Assets",
+     "18,627",
+     "15,705"
+    ],
+    [
+     "Financial assets at FVTPL",
+     "Current Assets",
+     "118,251",
+     "53,933"
+    ],
+    [
+     "Trade and other receivables",
+     "Current Assets",
+     "16,244",
+     "27,007"
+    ],
+    [
+     "Bank balances and cash",
+     "Current Assets",
+     "357,617",
+     "393,338"
+    ],
+    [
+     "Term deposits with initial term of over three months",
+     "Current Assets",
+     "108,950",
+     "–"
+    ],
+    [
+     "[小计] Current Assets",
+     "Current Assets",
+     "601,062",
+     "474,278"
+    ],
+    [
+     "Trade and other payables",
+     "Current Liabilities",
+     "23,593",
+     "29,686"
+    ],
+    [
+     "Borrowings",
+     "Current Liabilities",
+     "14,682",
+     "–"
+    ],
+    [
+     "Lease liabilities",
+     "Current Liabilities",
+     "1,390",
+     "1,895"
+    ],
+    [
+     "Contract liabilities",
+     "Current Liabilities",
+     "29,184",
+     "2,109"
+    ],
+    [
+     "Deferred income",
+     "Current Liabilities",
+     "201",
+     "203"
+    ],
+    [
+     "[小计] Current Liabilities",
+     "Current Liabilities",
+     "69,050",
+     "33,893"
+    ],
+    [
+     "Net Current Assets",
+     "Current Liabilities",
+     "532,012",
+     "440,385"
+    ],
+    [
+     "Total Assets less Current Liabilities",
+     "Current Liabilities",
+     "550,639",
+     "456,090"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current Liability",
+     "3,584",
+     "4,064"
+    ],
+    [
+     "Net Assets",
+     "Non-current Liability",
+     "547,055",
+     "452,026"
+    ],
+    [
+     "Treasury shares",
+     "Share capital 20 –* –*",
+     "–",
+     "–"
+    ],
+    [
+     "Share premium and reserves",
+     "Share capital 20 –* –*",
+     "547,055",
+     "452,026"
+    ],
+    [
+     "Total Equity",
+     "Share capital 20 –* –*",
+     "547,055",
+     "452,026"
+    ]
+   ],
+   "pages": [
+    58,
+    59
+   ],
+   "unit_text": "AS AT JUNE 30, 2026\nAs at\nJune 30,\nAs at\nDecember 31,\n2026 2025\nNOTES USD'000 USD'000\n(unaudited) (audited)\nNon-current Assets\nAS AT JUNE 30, 2026\nAs at\nJune 30,\nAs at\nDecember 31,\n2026 2025\nNOTES USD'000 USD'000\n(unaudited) (audited)\nNon-current Assets\nProperty and equipment 12 6,945 7,402\nRight-of-use assets 13 4,808 5,766\nOther intangible assets 225 267"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "FOR THE SIX MONTHS ENDED JUNE 30, 2026",
+    "Six months ended June 30,",
+    "2026 2025",
+    "USD'000 USD'000",
+    "(unaudited) (audited)"
+   ],
+   "lines": [
+    [
+     "USD'000 USD'000 NET CASH FROM (USED IN) OPERATING ACTIVITIES",
+     "",
+     "78,985",
+     "(36,842)"
+    ],
+    [
+     "Bank interest received",
+     "INVESTING ACTIVITIES",
+     "5,752",
+     "3,226"
+    ],
+    [
+     "Investment income received from money market funds",
+     "INVESTING ACTIVITIES",
+     "684",
+     "614"
+    ],
+    [
+     "Proceeds on disposal of property and equipment",
+     "INVESTING ACTIVITIES",
+     "4",
+     "6"
+    ],
+    [
+     "Withdrawal of term deposits with initial term of over three months",
+     "INVESTING ACTIVITIES",
+     "65,898",
+     "–"
+    ],
+    [
+     "Withdrawal of money market funds",
+     "INVESTING ACTIVITIES",
+     "54,189",
+     "95,010"
+    ],
+    [
+     "Payments for lease deposits",
+     "INVESTING ACTIVITIES",
+     "–",
+     "(474)"
+    ],
+    [
+     "Purchase of property and equipment",
+     "INVESTING ACTIVITIES",
+     "(932)",
+     "(920)"
+    ],
+    [
+     "Purchase of other intangible assets",
+     "INVESTING ACTIVITIES",
+     "–",
+     "(58)"
+    ],
+    [
+     "Purchases of term deposits with initial term of over three months",
+     "INVESTING ACTIVITIES",
+     "(174,848)",
+     "–"
+    ],
+    [
+     "Purchases of financial assets at FVTPL",
+     "INVESTING ACTIVITIES",
+     "(122,005)",
+     "(95,010)"
+    ],
+    [
+     "NET CASH (USED IN) FROM INVESTING ACTIVITIES",
+     "INVESTING ACTIVITIES",
+     "(171,258)",
+     "2,394"
+    ],
+    [
+     "Repayments of lease liabilities",
+     "FINANCING ACTIVITIES",
+     "(796)",
+     "(966)"
+    ],
+    [
+     "Interests paid",
+     "FINANCING ACTIVITIES",
+     "(166)",
+     "(97)"
+    ],
+    [
+     "Net proceeds from issuance of convertible redeemable preferred shares",
+     "FINANCING ACTIVITIES",
+     "–",
+     "121,644"
+    ],
+    [
+     "Accrued issue costs paid",
+     "FINANCING ACTIVITIES",
+     "(444)",
+     "(209)"
+    ],
+    [
+     "Net proceeds from issuance of ordinary shares upon exercise of options",
+     "FINANCING ACTIVITIES",
+     "374",
+     "15"
+    ],
+    [
+     "New borrowings raised",
+     "FINANCING ACTIVITIES",
+     "17,488",
+     "–"
+    ],
+    [
+     "Repayments of borrowings",
+     "FINANCING ACTIVITIES",
+     "(2,936)",
+     "–"
+    ],
+    [
+     "Proceeds from issuance of ordinary shares in connection with exercise of over-allotment option, net of issuing costs",
+     "FINANCING ACTIVITIES",
+     "41,612",
+     "–"
+    ],
+    [
+     "NET CASH FROM FINANCING ACTIVITIES",
+     "FINANCING ACTIVITIES",
+     "55,132",
+     "120,387"
+    ],
+    [
+     "NET (DECREASE) INCREASE IN CASH AND CASH EQUIVALENTS",
+     "FINANCING ACTIVITIES",
+     "(37,141)",
+     "85,939"
+    ],
+    [
+     "CASH AND CASH EQUIVALENTS AT THE BEGINNING OF THE PERIOD",
+     "FINANCING ACTIVITIES",
+     "393,338",
+     "125,942"
+    ],
+    [
+     "Effect of foreign exchange rate changes",
+     "FINANCING ACTIVITIES",
+     "1,420",
+     "249"
+    ],
+    [
+     "CASH AND CASH EQUIVALENTS AT THE END OF THE PERIOD",
+     "FINANCING ACTIVITIES",
+     "357,617",
+     "212,130"
+    ]
+   ],
+   "pages": [
+    61
+   ],
+   "unit_text": "FOR THE SIX MONTHS ENDED JUNE 30, 2026\nSix months ended June 30,\n2026 2025\nUSD'000 USD'000\n(unaudited) (audited)\nFOR THE SIX MONTHS ENDED JUNE 30, 2026\nSix months ended June 30,\n2026 2025\nUSD'000 USD'000\n(unaudited) (audited)\nNET CASH FROM (USED IN) OPERATING ACTIVITIES 78,985 (36,842)\nINVESTING ACTIVITIES\nBank interest received 5,752 3,226\nInvestment income received from money market funds 684 614\nProceeds on disposal of property and equipment 4 6\nWithdrawal of term deposits with initial term of over three months 65,898 –\nWithdrawal of money market funds 54,189 95,010"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "FOR THE SIX MONTHS ENDED JUNE 30, 2026",
+    "Six months ended June 30,",
+    "2026 2025",
+    "NOTES USD'000 USD'000",
+    "(unaudited) (audited)"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "NOTES USD'000 USD'000",
+     "106,303",
+     "27,456"
+    ],
+    [
+     "Cost of revenue",
+     "NOTES USD'000 USD'000",
+     "(10,338)",
+     "(4,437)"
+    ],
+    [
+     "Gross profit",
+     "NOTES USD'000 USD'000",
+     "95,965",
+     "23,019"
+    ],
+    [
+     "Selling and marketing expenses",
+     "NOTES USD'000 USD'000",
+     "(6,365)",
+     "(2,633)"
+    ],
+    [
+     "Research and development expenses",
+     "NOTES USD'000 USD'000",
+     "(49,328)",
+     "(35,571)"
+    ],
+    [
+     "Administrative expenses",
+     "NOTES USD'000 USD'000",
+     "(12,577)",
+     "(7,007)"
+    ],
+    [
+     "Listing expenses",
+     "NOTES USD'000 USD'000",
+     "–",
+     "(2,073)"
+    ],
+    [
+     "Other income",
+     "NOTES USD'000 USD'000",
+     "8,862",
+     "4,403"
+    ],
+    [
+     "Other gains and losses, net",
+     "NOTES USD'000 USD'000",
+     "(1,151)",
+     "1,218"
+    ],
+    [
+     "Finance costs",
+     "NOTES USD'000 USD'000",
+     "(166)",
+     "(97)"
+    ],
+    [
+     "Loss from changes in fair value of financial liabilities at fair value through profit or loss ( \"FVTPL\")",
+     "NOTES USD'000 USD'000",
+     "–",
+     "(266)"
+    ],
+    [
+     "Impairment losses (including reversals of impairment losses or impairment gains) on financial assets",
+     "NOTES USD'000 USD'000",
+     "576",
+     "(167)"
+    ],
+    [
+     "Profit (loss) before tax",
+     "NOTES USD'000 USD'000",
+     "35,816",
+     "(19,174)"
+    ],
+    [
+     "Income tax expense",
+     "NOTES USD'000 USD'000",
+     "(279)",
+     "(41)"
+    ],
+    [
+     "Profit (loss) for the period",
+     "NOTES USD'000 USD'000",
+     "35,537",
+     "(19,215)"
+    ],
+    [
+     "Exchange differences arising on translation of foreign operations",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "1,816",
+     "292"
+    ],
+    [
+     "Other comprehensive income for the period, net of income tax",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "1,816",
+     "292"
+    ],
+    [
+     "Total comprehensive income (expense) for the period",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "37,353",
+     "(18,923)"
+    ],
+    [
+     "Earnings (loss) per share – Basic and diluted (USD)",
+     "Earnings (loss) per share",
+     "0.06",
+     "(0.25)"
+    ]
+   ],
+   "pages": [
+    57
+   ],
+   "unit_text": "FOR THE SIX MONTHS ENDED JUNE 30, 2026\nSix months ended June 30,\n2026 2025\nNOTES USD'000 USD'000\n(unaudited) (audited)\nFOR THE SIX MONTHS ENDED JUNE 30, 2026\nSix months ended June 30,\n2026 2025\nNOTES USD'000 USD'000\n(unaudited) (audited)\nRevenue 3 106,303 27,456\nCost of revenue (10,338) (4,437)\nGross profit 95,965 23,019\nSelling and marketing expenses (6,365) (2,633)\nResearch and development expenses (49,328) (35,571)\nAdministrative expenses (12,577) (7,007)\nListing expenses – (2,073)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
+ "style": "ifrs",
+ "title": "INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED JUNE 30, 2026",
+ "unit": {
+  "currency": "USD",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "USD'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600474.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 357.617,
+    "equity_parent": 547.0550000000001,
+    "inventories": null,
+    "receivables": 16.244,
+    "short_term_investments": 232.298,
+    "total_assets": 619.689,
+    "total_current_assets": 601.062,
+    "total_current_liabilities": 69.05,
+    "total_debt": 14.682,
+    "total_equity": 547.0550000000001,
+    "total_liabilities": 72.634
+   },
+   "prior": {
+    "cash": 393.338,
+    "equity_parent": 452.026,
+    "inventories": null,
+    "receivables": 27.007,
+    "short_term_investments": 54.651,
+    "total_assets": 489.983,
+    "total_current_assets": 474.278,
+    "total_current_liabilities": 33.893,
+    "total_debt": 0.0,
+    "total_equity": 452.026,
+    "total_liabilities": 37.957
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 0.932,
+    "cfo": 78.985,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 0.978,
+    "cfo": -36.842,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 10.338000000000001,
+    "eps_diluted": 0.06,
+    "gross_profit": 95.965,
+    "income_tax": 0.279,
+    "net_income": 35.537,
+    "net_income_parent": 35.537,
+    "operating_income": null,
+    "pretax_income": 35.816,
+    "revenue": 106.303,
+    "rnd": 49.328,
+    "sga": 18.942
+   },
+   "prior": {
+    "cost_of_sales": 4.437,
+    "eps_diluted": -0.25,
+    "gross_profit": 23.019000000000002,
+    "income_tax": 0.041,
+    "net_income": -19.215,
+    "net_income_parent": -19.215,
+    "operating_income": null,
+    "pretax_income": -19.174,
+    "revenue": 27.456,
+    "rnd": 35.571,
+    "sga": 9.64
+   }
+  }
+ },
+ "warnings": []
+}

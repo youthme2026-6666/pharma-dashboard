@@ -2,7 +2,83 @@
  "check_version": 3,
  "doc": "2024-FY-ann",
  "fiscal_year": 2024,
- "gpt_answer": {
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    18
+   ],
+   "equity_parent": [
+    47
+   ],
+   "inventories": [
+    12
+   ],
+   "receivables": [
+    13
+   ],
+   "short_term_investments": [
+    8,
+    16,
+    17
+   ],
+   "total_assets": [
+    11,
+    21
+   ],
+   "total_current_assets": [
+    21
+   ],
+   "total_current_liabilities": [
+    32
+   ],
+   "total_debt": [
+    25,
+    38
+   ],
+   "total_equity": [
+    49
+   ],
+   "total_liabilities": [
+    32,
+    42
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    23
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    14
+   ],
+   "net_income": [
+    17
+   ],
+   "net_income_parent": [
+    18
+   ],
+   "pretax_income": [
+    13
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    8
+   ],
+   "sga": [
+    5,
+    6
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and bank balances"
@@ -17,8 +93,13 @@
     "Trade and bills receivables"
    ],
    "short_term_investments": [
+    "Bank deposits",
     "Equity investments designated at fair value through profit or loss",
     "Financial assets at fair value through profit or loss"
+   ],
+   "total_assets": [
+    "Total non-current assets",
+    "Total current assets"
    ],
    "total_current_assets": [
     "Total current assets"
@@ -28,8 +109,6 @@
    ],
    "total_debt": [
     "Interest-bearing bank borrowings",
-    "Convertible bonds – debt component",
-    "Convertible bonds – debt component",
     "Interest-bearing bank borrowings"
    ],
    "total_equity": [
@@ -59,6 +138,9 @@
    "net_income_parent": [
     "Owners of the parent"
    ],
+   "pretax_income": [
+    "PROFIT BEFORE TAX FROM CONTINUING OPERATIONS"
+   ],
    "revenue": [
     "CONTINUING OPERATIONS REVENUE"
    ],
@@ -71,14 +153,11 @@
    ]
   }
  },
- "kind": "announcement",
  "mapping_source": "GPT 对照",
  "months": 12,
  "parse_version": 2,
  "period_end": "2024-12-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：pretax_income 只能对一行：['I13', 'I16']；total_assets 对到的行“TOTAL ASSETS LESS CURRENT LIABILITIES”行名不符合（total_assets 应是：资产总计 / Total assets；报表没有这一行时，给非流动资产小计和流动资产小计两行（程序相加）；报表没有这样的行就给空数组）"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2025-03-20",
  "restatement_texts": [
@@ -91,6 +170,7 @@
   "14. COMPARATIVE AMOUNTS The comparative statement of profit or loss has been re-presented to be consistent with current year presentation. For the year ended 31 Decem",
   "ded 31 December 2023, other income with total amount of RMB378,335,000 has been re-presented to finance income."
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "f173354818103285",
   "income": "18a23b9aaafa057d"
@@ -580,9 +660,77 @@
    "unit_text": "For the year ended 31 December\n2024 2023\nNotes RMB'000 RMB'000\nCONTINUING OPERATIONS\nFor the year ended 31 December\n2024 2023\nNotes RMB'000 RMB'000\nCONTINUING OPERATIONS\nREVENUE 3 28,866,159 26,199,409\nCost of sales (5,336,218) (4,989,877)\nGross profit 23,529,941 21,209,532\nOther income 3 1,207,037 756,097\nOther losses, net 3 (1,184,526) (142,816)\nSelling and distribution costs (10,077,966) (9,193,351)\nAdministrative expenses (2,081,510) (1,873,284)\nOther expenses (6,201,656) (4,703,660)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "ANNUAL RESULTS ANNOUNCEMENT FOR THE YEAR ENDED 31 DECEMBER 2024",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "cents",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0320/2025032000393.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 9569.584,
+    "equity_parent": 31960.789,
+    "inventories": 2373.145,
+    "receivables": 4967.56,
+    "short_term_investments": 14393.493,
+    "total_assets": 65408.069,
+    "total_current_assets": 24685.331000000002,
+    "total_current_liabilities": 19556.49,
+    "total_debt": 9582.577,
+    "total_equity": 42774.07,
+    "total_liabilities": 22633.999
+   },
+   "prior": {
+    "cash": 9451.878,
+    "equity_parent": 30474.469,
+    "inventories": 1993.472,
+    "receivables": 4510.195,
+    "short_term_investments": 10425.931,
+    "total_assets": 63604.819,
+    "total_current_assets": 23805.531,
+    "total_current_liabilities": 22606.775,
+    "total_debt": 12193.884,
+    "total_equity": 38169.953,
+    "total_liabilities": 25434.866
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 5336.218,
+    "eps_diluted": 0.1913,
+    "gross_profit": 23529.941,
+    "income_tax": null,
+    "net_income": 6364.682,
+    "net_income_parent": 3499.8340000000003,
+    "operating_income": null,
+    "pretax_income": 5277.468,
+    "revenue": 28866.159,
+    "rnd": 5089.203,
+    "sga": 12159.476
+   },
+   "prior": {
+    "cost_of_sales": 4989.877,
+    "eps_diluted": 0.1259,
+    "gross_profit": 21209.532,
+    "income_tax": null,
+    "net_income": 5097.398,
+    "net_income_parent": 2331.939,
+    "operating_income": null,
+    "pretax_income": 5409.906,
+    "revenue": 26199.409,
+    "rnd": 4402.973,
+    "sga": 11066.635
+   }
+  }
+ },
  "warnings": []
 }

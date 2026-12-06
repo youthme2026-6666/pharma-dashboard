@@ -2,13 +2,93 @@
  "check_version": 3,
  "doc": "2024-H1-rep",
  "fiscal_year": 2024,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    14
+   ],
+   "inventories": [
+    9
+   ],
+   "receivables": [
+    10
+   ],
+   "short_term_investments": [
+    12
+   ],
+   "total_assets": [
+    8,
+    15
+   ],
+   "total_current_assets": [
+    15
+   ],
+   "total_current_liabilities": [
+    22
+   ],
+   "total_debt": [
+    18,
+    25
+   ],
+   "total_equity": [
+    34
+   ],
+   "total_liabilities": [
+    22,
+    29
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    41
+   ],
+   "capex": [
+    27,
+    28
+   ],
+   "cfo": [
+    26
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    14
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    11
+   ],
+   "net_income": [
+    12
+   ],
+   "net_income_parent": [
+    13
+   ],
+   "pretax_income": [
+    10
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
-   ],
-   "equity_parent": [
-    "Total equity"
    ],
    "inventories": [
     "Inventories"
@@ -87,20 +167,18 @@
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "沿用 2024-H1-ann 的对照（版式相同）；GPT 对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2024-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：B34 行同时对到了 total_equity 和 equity_parent"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2024-09-25",
  "restatement_texts": [
   ") (703,362) OTHER COMPREHENSIVE LOSS Other comprehensive income that may be reclassified to profit or loss in subsequent periods: Exchange differences on translat",
   "of foreign operations 2,535 1,469 Other comprehensive loss that will not be reclassified to profit or loss in subsequent periods: Equity investments designated at"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "9ed49e35b670ac3d",
   "cashflow": "044eb27003446298",
@@ -852,9 +930,94 @@
    "unit_text": "For the six months ended 30 June 2024\nInterim Report 2024\n2024 2023\n(Unaudited) (Unaudited)\nNotes RMB'000 RMB'000\nFor the six months ended 30 June 2024\nInterim Report 2024\n47\n2024 2023\n(Unaudited) (Unaudited)\nNotes RMB'000 RMB'000\nREVENUE 5 739,656 419,073\nCost of sales (169,271) (102,655)\nGross profit 570,385 316,418\nOther income and gains 54,417 55,013\nSelling and distribution expenses (389,665) (350,168)\nAdministrative expenses (155,220) (168,609)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "2024 Interim Report",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0925/2024092500682.pdf",
- "warnings": []
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 673.322,
+    "equity_parent": 2664.61,
+    "inventories": 740.65,
+    "receivables": 540.624,
+    "short_term_investments": 200.238,
+    "total_assets": 5754.537,
+    "total_current_assets": 2493.879,
+    "total_current_liabilities": 1648.428,
+    "total_debt": 2274.5280000000002,
+    "total_equity": 2664.61,
+    "total_liabilities": 3089.927
+   },
+   "prior": {
+    "cash": 726.552,
+    "equity_parent": 3437.2690000000002,
+    "inventories": 741.5600000000001,
+    "receivables": 420.419,
+    "short_term_investments": 0.0,
+    "total_assets": 5528.243,
+    "total_current_assets": 2228.933,
+    "total_current_liabilities": 1137.541,
+    "total_debt": 1126.9370000000001,
+    "total_equity": 3437.2690000000002,
+    "total_liabilities": 2090.974
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 10.961,
+    "capex": 141.80100000000002,
+    "cfo": -826.28,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": 56.918,
+    "capex": 431.687,
+    "cfo": -724.124,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 169.27100000000002,
+    "eps_diluted": -1.45,
+    "gross_profit": 570.385,
+    "income_tax": -0.0,
+    "net_income": -780.46,
+    "net_income_parent": -780.46,
+    "operating_income": null,
+    "pretax_income": -780.46,
+    "revenue": 739.6560000000001,
+    "rnd": 806.2330000000001,
+    "sga": 544.885
+   },
+   "prior": {
+    "cost_of_sales": 102.655,
+    "eps_diluted": -1.3,
+    "gross_profit": 316.418,
+    "income_tax": -0.0,
+    "net_income": -703.362,
+    "net_income_parent": -703.362,
+    "operating_income": null,
+    "pretax_income": -703.362,
+    "revenue": 419.07300000000004,
+    "rnd": 540.453,
+    "sga": 518.777
+   }
+  }
+ },
+ "warnings": [
+  "现金流量表有 3 行读不出两列数（例如“1,000,000”）"
+ ]
 }

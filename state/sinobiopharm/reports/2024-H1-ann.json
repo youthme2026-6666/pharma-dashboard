@@ -2,7 +2,85 @@
  "check_version": 3,
  "doc": "2024-H1-ann",
  "fiscal_year": 2024,
- "gpt_answer": {
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    18
+   ],
+   "equity_parent": [
+    47
+   ],
+   "inventories": [
+    12
+   ],
+   "receivables": [
+    13
+   ],
+   "short_term_investments": [
+    8,
+    16,
+    17
+   ],
+   "total_assets": [
+    11,
+    21
+   ],
+   "total_current_assets": [
+    21
+   ],
+   "total_current_liabilities": [
+    32
+   ],
+   "total_debt": [
+    25,
+    38,
+    29,
+    36
+   ],
+   "total_equity": [
+    49
+   ],
+   "total_liabilities": [
+    32,
+    42
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    21
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    12
+   ],
+   "net_income": [
+    15
+   ],
+   "net_income_parent": [
+    16
+   ],
+   "pretax_income": [
+    11
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    8
+   ],
+   "sga": [
+    5,
+    6
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and bank balances"
@@ -17,6 +95,7 @@
     "Trade and bills receivables"
    ],
    "short_term_investments": [
+    "Bank deposits",
     "Equity investments designated at fair value through profit or loss",
     "Financial assets at fair value through profit or loss"
    ],
@@ -78,14 +157,11 @@
    ]
   }
  },
- "kind": "announcement",
  "mapping_source": "GPT 对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2024-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表：净利润 ≠ 税前利润 − 所得税（本期：3614.016 − 614.093 ≠ 4606.688）；利润表：利润表从营收加到税前利润对不上（本期：逐行相加 1035674，税前利润 3,614,016）；利润表：净利润 ≠ 税前利润 − 所得税（上期：3054.122 − 497.992 ≠ 2699.424）；利润表：利润表从营收加到税前利润对不上（上期：逐行相加 728687，税前利润 3,054,122）"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2024-08-13",
  "restatement_texts": [
@@ -108,6 +184,7 @@
   "six months ended 30 June 2024 2023 RMB'000 RMB'000 (Unaudited) (Unaudited and restated) Group: Current – Hong Kong – – Current – Chinese Mainland 539,166 565,177",
   "14. COMPARATIVE AMOUNTS The comparative statement of profit or loss has been re-presented as if the operations discontinued during the period has been discontinued at"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "c6d98a84441861c3",
   "income": "4972d3ac7a6ce2bf"
@@ -588,9 +665,77 @@
    "unit_text": "For the six months ended 30 June\n2024 2023\nNotes RMB'000 RMB'000\n(Unaudited) (Unaudited and\nrestated)\nCONTINUING OPERATIONS\nFor the six months ended 30 June\n2024 2023\nNotes RMB'000 RMB'000\n(Unaudited) (Unaudited and\nrestated)\nCONTINUING OPERATIONS\nREVENUE 3 15,874,403 14,283,672\nCost of sales (2,844,780) (2,599,759)\nGross profit 13,029,623 11,683,913\nOther income 3 499,080 575,166\nOther gains/(losses), net 3 (108,027) (46,741)\nSelling and distribution costs (5,796,755) (5,220,925)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED 30 JUNE 2024",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "cents",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0813/2024081300215.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 8549.473,
+    "equity_parent": 32844.984000000004,
+    "inventories": 1837.297,
+    "receivables": 7215.537,
+    "short_term_investments": 13810.763,
+    "total_assets": 66703.741,
+    "total_current_assets": 25221.996,
+    "total_current_liabilities": 21949.212,
+    "total_debt": 9511.115,
+    "total_equity": 42121.682,
+    "total_liabilities": 24582.059
+   },
+   "prior": {
+    "cash": 9451.878,
+    "equity_parent": 30474.469,
+    "inventories": 1993.472,
+    "receivables": 4510.195,
+    "short_term_investments": 10425.931,
+    "total_assets": 63604.819,
+    "total_current_assets": 23805.531,
+    "total_current_liabilities": 22606.775,
+    "total_debt": 12210.362000000001,
+    "total_equity": 38169.953,
+    "total_liabilities": 25434.866
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 2844.78,
+    "eps_diluted": 0.1639,
+    "gross_profit": 13029.623,
+    "income_tax": null,
+    "net_income": 4606.688,
+    "net_income_parent": 3017.1620000000003,
+    "operating_income": null,
+    "pretax_income": 3614.016,
+    "revenue": 15874.403,
+    "rnd": 2578.342,
+    "sga": 6847.942
+   },
+   "prior": {
+    "cost_of_sales": 2599.759,
+    "eps_diluted": 0.0678,
+    "gross_profit": 11683.913,
+    "income_tax": null,
+    "net_income": 2699.424,
+    "net_income_parent": 1258.784,
+    "operating_income": null,
+    "pretax_income": 3054.122,
+    "revenue": 14283.672,
+    "rnd": 2325.435,
+    "sga": 6226.045
+   }
+  }
+ },
  "warnings": []
 }

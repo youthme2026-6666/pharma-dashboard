@@ -70,79 +70,6 @@
   }
  },
  "kind": "report",
- "mapping": {
-  "balance": {
-   "cash": [
-    16
-   ],
-   "inventories": [
-    9
-   ],
-   "receivables": [
-    10
-   ],
-   "short_term_investments": [
-    15
-   ],
-   "total_assets": [
-    18
-   ],
-   "total_current_liabilities": [
-    37
-   ],
-   "total_debt": [
-    25,
-    32
-   ],
-   "total_equity": [
-    24
-   ],
-   "total_liabilities": [
-    38
-   ]
-  },
-  "cashflow": {
-   "capex": [
-    5
-   ],
-   "cfo": [
-    0
-   ]
-  },
-  "income": {
-   "cost_of_sales": [
-    1
-   ],
-   "eps_diluted": [
-    22
-   ],
-   "income_tax": [
-    16
-   ],
-   "net_income": [
-    17
-   ],
-   "net_income_parent": [
-    18
-   ],
-   "operating_income": [
-    8
-   ],
-   "pretax_income": [
-    15
-   ],
-   "revenue": [
-    0
-   ],
-   "rnd": [
-    3
-   ],
-   "sga": [
-    2,
-    4
-   ]
-  }
- },
  "mapping_source": "GPT 对照",
  "months": 12,
  "parse_version": 2,
@@ -150,7 +77,7 @@
  "problems": [
   "GPT 的对照没通过核对（问了 2 次）：capex 对到的行“˹ಛ”行名不符合（capex 应是：购建固定资产、无形资产和其他长期资产支付的现金 / Purchase(s) of property, plant and；报表没有这样的行就给空数组）"
  ],
- "processed": "2026-11-23",
+ "processed": "2026-12-06",
  "published": "2026-04-17",
  "restatement_texts": [
   "69) Other comprehensive (loss)/income Չ˼Όࠦ ᑦฦ Ŋϗू Items that will not be reclassified to profit or loss ਗ਼ʔึࠠอɦᗳՑฦूٙ ධͦ – C hanges in fair value of convertible",
@@ -165,6 +92,7 @@
   "ns, net\". During the year ended 31 December 2025, certain investments has been reclassified from \"A series of Unlisted equity securities shares\" to \"Other unlisted equ",
   "nual Report 2025 釋義 Definitions \"Articles of Association\" the ninth amended and restated articles of association of the Company adopted by special resolution on 28 M"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "436a70a82f330186",
   "cashflow": "0ed9ca0dd4ae02d8",
@@ -804,12 +732,6 @@
  "status": "failed",
  "style": "ifrs",
  "title": "Annual Report 2025",
- "unit": {
-  "currency": "CNY",
-  "eps_unit": "cents",
-  "scale": 0.001,
-  "text": "RMB'000"
- },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0417/2026041701551.pdf",
  "warnings": []
 }

@@ -2,7 +2,94 @@
  "check_version": 3,
  "doc": "2025-FY-rep",
  "fiscal_year": 2025,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    11
+   ],
+   "inventories": [
+    6
+   ],
+   "receivables": [
+    7
+   ],
+   "short_term_investments": [
+    3,
+    9,
+    10
+   ],
+   "total_assets": [
+    5,
+    12
+   ],
+   "total_current_assets": [
+    12
+   ],
+   "total_current_liabilities": [
+    19
+   ],
+   "total_debt": [
+    16
+   ],
+   "total_equity": [
+    30
+   ],
+   "total_liabilities": [
+    19,
+    25
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    45
+   ],
+   "capex": [
+    27,
+    28
+   ],
+   "cfo": [
+    24
+   ],
+   "dividends_paid": [
+    43
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    14
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    10
+   ],
+   "net_income": [
+    11
+   ],
+   "net_income_parent": [
+    12
+   ],
+   "pretax_income": [
+    9
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and bank balances"
@@ -55,22 +142,44 @@
    ]
   },
   "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Diluted (RMB)"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
    "net_income": [
     "PROFIT FOR THE YEAR"
    ],
    "net_income_parent": [
     "Attributable to owners of the parent"
+   ],
+   "pretax_income": [
+    "PROFIT BEFORE TAX"
+   ],
+   "revenue": [
+    "REVENUE"
+   ],
+   "rnd": [
+    "Research and development costs"
+   ],
+   "sga": [
+    "Selling and distribution expenses",
+    "Administrative expenses"
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "沿用 2025-FY-ann 的对照（版式相同）；GPT 对照（第 2 次才通过核对）",
  "months": 12,
  "parse_version": 2,
  "period_end": "2025-12-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：pretax_income 对到的行“PROFIT FOR THE YEAR”行名不符合（pretax_income 应是：利润总额 / Profit (loss) before tax；报表没有这样的行就给空数组）"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2026-04-28",
  "restatement_texts": [
@@ -85,10 +194,11 @@
   "y and presentation currency are the currency of a hyperinflationary economy to restate the comparative amounts of a foreign operation whose functional currency is t",
   "ss is stated at cost less any impairment losses, and is not depreciated. It is reclassified to the appropriate category of property, plant and equipment when completed"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "0cbf452234265089",
   "cashflow": "124537e81bbe24a9",
-  "income": "c10cb4cd5d5b6d5e"
+  "income": "25d5642c5356aef8"
  },
  "statements": {
   "balance": {
@@ -659,10 +769,76 @@
    "eps_cents": false,
    "header": [
     "Year ended 31 December 2025",
-    "2025 2024",
+    "Notes 2025 2024",
     "RMB '000 RMB '000"
    ],
    "lines": [
+    [
+     "REVENUE",
+     "",
+     "15,028,324",
+     "12,260,814"
+    ],
+    [
+     "Cost of sales",
+     "",
+     "(1,497,867)",
+     "(1,105,408)"
+    ],
+    [
+     "Gross profit",
+     "",
+     "13,530,457",
+     "11,155,406"
+    ],
+    [
+     "Other income",
+     "",
+     "1,208,919",
+     "1,133,336"
+    ],
+    [
+     "Selling and distribution expenses",
+     "",
+     "(4,063,790)",
+     "(3,795,848)"
+    ],
+    [
+     "Administrative expenses",
+     "",
+     "(671,716)",
+     "(712,546)"
+    ],
+    [
+     "Research and development costs",
+     "",
+     "(3,357,981)",
+     "(2,701,650)"
+    ],
+    [
+     "Other (expenses)/gains, net",
+     "",
+     "(92,146)",
+     "13,173"
+    ],
+    [
+     "Finance costs",
+     "",
+     "(3,162)",
+     "(6,689)"
+    ],
+    [
+     "PROFIT BEFORE TAX",
+     "",
+     "6,550,581",
+     "5,085,182"
+    ],
+    [
+     "Income tax expense",
+     "",
+     "(995,120)",
+     "(713,357)"
+    ],
     [
      "PROFIT FOR THE YEAR",
      "",
@@ -670,45 +846,116 @@
      "4,371,825"
     ],
     [
-     "Exchange differences on translation of foreign operations",
-     "OTHER COMPREHENSIVE (LOSS)/INCOME profit or loss in subsequent periods:",
-     "(583,679)",
-     "234,447"
-    ],
-    [
-     "to profit or loss in subsequent periods",
-     "OTHER COMPREHENSIVE (LOSS)/INCOME profit or loss in subsequent periods:",
-     "(583,679)",
-     "234,447"
-    ],
-    [
-     "OTHER COMPREHENSIVE (LOSS)/INCOME FOR THE YEAR, NET OF TAX",
-     "OTHER COMPREHENSIVE (LOSS)/INCOME profit or loss in subsequent periods:",
-     "(583,679)",
-     "234,447"
-    ],
-    [
-     "TOTAL COMPREHENSIVE INCOME FOR THE YEAR",
-     "OTHER COMPREHENSIVE (LOSS)/INCOME profit or loss in subsequent periods:",
-     "4,971,782",
-     "4,606,272"
-    ],
-    [
      "Attributable to owners of the parent",
-     "OTHER COMPREHENSIVE (LOSS)/INCOME profit or loss in subsequent periods:",
-     "4,971,782",
-     "4,606,272"
+     "",
+     "5,555,461",
+     "4,371,825"
+    ],
+    [
+     "Basic (RMB)",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT",
+     "0.93",
+     "0.74"
+    ],
+    [
+     "Diluted (RMB)",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT",
+     "0.93",
+     "0.73"
     ]
    ],
    "pages": [
-    84
+    83
    ],
-   "unit_text": "Year ended 31 December 2025\n2025 2024\nRMB '000 RMB '000\nYear ended 31 December 2025\n2025 2024\nRMB '000 RMB '000\nPROFIT FOR THE YEAR 5,555,461 4,371,825\nOTHER COMPREHENSIVE (LOSS)/INCOME\nOther comprehensive (loss)/income that may be reclassified to\nprofit or loss in subsequent periods:\nExchange differences on translation of foreign operations (583,679) 234,447\nNet other comprehensive (loss)/income that may be reclassified\nto profit or loss in subsequent periods (583,679) 234,447\nOTHER COMPREHENSIVE (LOSS)/INCOME FOR THE YEAR, NET OF\nTAX (583,679) 234,447"
+   "unit_text": "Year ended 31 December 2025\nNotes 2025 2024\nRMB '000 RMB '000\nYear ended 31 December 2025\nNotes 2025 2024\nRMB '000 RMB '000\nREVENUE 5 15,028,324 12,260,814\nCost of sales (1,497,867) (1,105,408)\nGross profit 13,530,457 11,155,406\nOther income 5 1,208,919 1,133,336\nSelling and distribution expenses (4,063,790) (3,795,848)\nAdministrative expenses (671,716) (712,546)\nResearch and development costs (3,357,981) (2,701,650)\nOther (expenses)/gains, net 5 (92,146) 13,173\nFinance costs 7 (3,162) (6,689)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "ANNUAL REPORT 2025",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB '000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803831.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 31548.668,
+    "equity_parent": 35364.451,
+    "inventories": 608.922,
+    "receivables": 3060.5170000000003,
+    "short_term_investments": 790.0980000000001,
+    "total_assets": 39900.351,
+    "total_current_assets": 35555.342000000004,
+    "total_current_liabilities": 4394.934,
+    "total_debt": 40.501,
+    "total_equity": 35364.451,
+    "total_liabilities": 4535.900000000001
+   },
+   "prior": {
+    "cash": 22621.566,
+    "equity_parent": 28679.914,
+    "inventories": 651.224,
+    "receivables": 3169.763,
+    "short_term_investments": 1466.988,
+    "total_assets": 31657.849000000002,
+    "total_current_assets": 27441.795000000002,
+    "total_current_liabilities": 2695.218,
+    "total_debt": 40.874,
+    "total_equity": 28679.914,
+    "total_liabilities": 2977.935
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": -0.0,
+    "capex": 489.461,
+    "cfo": 6738.246,
+    "dividends_paid": 2012.184
+   },
+   "prior": {
+    "buybacks": 33.693,
+    "capex": 305.267,
+    "cfo": 3862.355,
+    "dividends_paid": 1858.348
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 1497.867,
+    "eps_diluted": 0.93,
+    "gross_profit": 13530.457,
+    "income_tax": 995.12,
+    "net_income": 5555.461,
+    "net_income_parent": 5555.461,
+    "operating_income": null,
+    "pretax_income": 6550.581,
+    "revenue": 15028.324,
+    "rnd": 3357.981,
+    "sga": 4735.506
+   },
+   "prior": {
+    "cost_of_sales": 1105.4080000000001,
+    "eps_diluted": 0.73,
+    "gross_profit": 11155.406,
+    "income_tax": 713.357,
+    "net_income": 4371.825,
+    "net_income_parent": 4371.825,
+    "operating_income": null,
+    "pretax_income": 5085.182,
+    "revenue": 12260.814,
+    "rnd": 2701.65,
+    "sga": 4508.394
+   }
+  }
+ },
  "warnings": []
 }

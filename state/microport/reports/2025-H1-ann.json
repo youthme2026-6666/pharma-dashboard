@@ -30,8 +30,8 @@
    ],
    "total_debt": [
     "Interest-bearing borrowings",
-    "Interest-bearing borrowings",
     "Convertible bonds",
+    "Interest-bearing borrowings",
     "Convertible bonds"
    ],
    "total_equity": [
@@ -82,7 +82,7 @@
  "parse_version": 2,
  "period_end": "2025-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：equity_parent 对到的行“Total equity attributable to equity shar”行名不符合（equity_parent 应是：归属于母公司所有者权益合计 / Equity attributable to owners of the Company；报表没有这样的行就给空数组）"
+  "GPT 的对照没通过核对（问了 2 次）：资产负债表：资产 ≠ 负债 + 权益（期末：3771.642 ≠ 2593.568 + 1181.364）；资产负债表：流动资产净值 ≠ 流动资产 − 流动负债（期末）；资产负债表：总资产减流动负债 ≠ 资产 − 流动负债（期末）；资产负债表：资产 ≠ 负债 + 权益（上期末：3630.322 ≠ 2488.578 + 1144.844）；资产负债表：流动资产净值 ≠ 流动资产 − 流动负债（上期末）；资产负债表：总资产减流动负债 ≠ 资产 − 流动负债（上期末）"
  ],
  "processed": "2026-12-06",
  "published": "2025-08-29",
@@ -99,6 +99,7 @@
   "ne Percentage change 2025 2024 in US$ excluding the foreign exchange impact (re-presented) Orthopedics devices business 124,040 126,807 (2.2%) (3.7%) – US 37,748 42,80",
   "June Percent change 2025 2024 in US$ excluding the foreign exchange impact (re-presented) CRM business 114,103 113,361 0.7% (1.4%) – Europe, Middle East and Africa 94"
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "3b87ed6833ead64c",
   "income": "38bf75deb830a55a"

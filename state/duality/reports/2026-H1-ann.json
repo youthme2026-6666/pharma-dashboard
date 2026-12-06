@@ -2,7 +2,73 @@
  "check_version": 3,
  "doc": "2026-H1-ann",
  "fiscal_year": 2026,
- "gpt_answer": {
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    5
+   ],
+   "equity_parent": [
+    19
+   ],
+   "receivables": [
+    10
+   ],
+   "short_term_investments": [
+    7,
+    8
+   ],
+   "total_assets": [
+    14
+   ],
+   "total_current_assets": [
+    13
+   ],
+   "total_current_liabilities": [
+    33
+   ],
+   "total_debt": [
+    21,
+    30
+   ],
+   "total_equity": [
+    20
+   ],
+   "total_liabilities": [
+    34
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    17
+   ],
+   "income_tax": [
+    12
+   ],
+   "net_income_parent": [
+    13
+   ],
+   "operating_income": [
+    7
+   ],
+   "pretax_income": [
+    11
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    3
+   ],
+   "sga": [
+    4
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -67,14 +133,11 @@
    ]
   }
  },
- "kind": "announcement",
- "mapping_source": "GPT 对照",
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
  "months": 6,
  "parse_version": 2,
  "period_end": "2026-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 net_income"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2026-08-28",
  "restatement_texts": [
@@ -82,6 +145,7 @@
   "conciliation for each line item in the statement of profit or loss between the restated amounts presented by applying HKFRS 18 and the amounts previously presented",
   "omparative information for the financial year ending December 31, 2026 will be restated in accordance with HKFRS 18."
  ],
+ "retry_version": 1,
  "signatures": {
   "balance": "56c078f1afc0c146",
   "income": "18c19d35d386bc15"
@@ -448,9 +512,77 @@
    "unit_text": "For the six months\nended June 30,\n2026 2025\nNotes RMB'000 RMB'000\n(Unaudited) (Unaudited)\nFor the six months\nended June 30,\n2026 2025\nNotes RMB'000 RMB'000\n(Unaudited) (Unaudited)\nRevenue 4 219,330 1,228,934\nCost of revenue 5 (452,689) (639,534)\nGross (loss)/profit (233,359) 589,400\nResearch and development expenses 5 (606,667) (349,387)\nAdministrative expenses 5 (81,549) (125,548)\nOther income 7 3,225 1,092\nOther losses, net 8 (48,546) (8,529)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "income": 0.0001
+ },
  "style": "ifrs",
  "title": "INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED JUNE 30, 2026",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801589.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2265.488,
+    "equity_parent": 1450.718,
+    "inventories": null,
+    "receivables": 147.877,
+    "short_term_investments": 770.943,
+    "total_assets": 3506.801,
+    "total_current_assets": 3464.435,
+    "total_current_liabilities": 1742.278,
+    "total_debt": 372.652,
+    "total_equity": 1450.718,
+    "total_liabilities": 2056.083
+   },
+   "prior": {
+    "cash": 1276.3990000000001,
+    "equity_parent": 2426.664,
+    "inventories": null,
+    "receivables": 277.916,
+    "short_term_investments": 2097.561,
+    "total_assets": 3892.8740000000003,
+    "total_current_assets": 3834.148,
+    "total_current_liabilities": 1051.8600000000001,
+    "total_debt": 141.056,
+    "total_equity": 2426.664,
+    "total_liabilities": 1466.21
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 452.689,
+    "eps_diluted": -10.2,
+    "gross_profit": -233.359,
+    "income_tax": -0.0,
+    "net_income": -917.5450000000001,
+    "net_income_parent": -917.5450000000001,
+    "operating_income": -966.8960000000001,
+    "pretax_income": -917.5450000000001,
+    "revenue": 219.33,
+    "rnd": 606.667,
+    "sga": 81.549
+   },
+   "prior": {
+    "cost_of_sales": 639.534,
+    "eps_diluted": -49.7,
+    "gross_profit": 589.4,
+    "income_tax": -0.0,
+    "net_income": -2073.8650000000002,
+    "net_income_parent": -2073.8650000000002,
+    "operating_income": 107.028,
+    "pretax_income": -2073.8650000000002,
+    "revenue": 1228.934,
+    "rnd": 349.387,
+    "sga": 125.548
+   }
+  }
+ },
  "warnings": []
 }
