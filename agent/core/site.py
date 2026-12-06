@@ -147,8 +147,10 @@ def build(root, out_dir, reg, updated, data_root=None):
             if co["source"] == "lilly_deep":
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary, hub=hub)
             else:
+                page = company_page(src, co, glossary)
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
-                                       company=company_page(src, co, glossary), hub=hub)
+                                       company=page, hub=hub)
+                problems += ["%s：%s" % (co["id"], w) for w in page.get("warnings", [])]
         except Exception as ex:  # noqa: BLE001 — 一家公司的页面出错不影响其他公司
             if os.path.isdir(page_dir):
                 shutil.rmtree(page_dir)
