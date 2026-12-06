@@ -308,7 +308,9 @@ def balance_rows(balance):
             cash = g("cash") + (g("short_term_investments") or 0)
         tca, tcl, tl, te = g("total_current_assets"), g("total_current_liabilities"), g("total_liabilities"), g("total_equity")
         if tl is None and te is not None:
-            tl = ta - te
+            tl = ta - te - (g("temporary_equity") or 0)
+        if tl is not None and g("temporary_equity"):
+            tl += g("temporary_equity")   # 夹层权益（可赎回少数股东权益等）在页面上计入非流动负债（未细分），资产负债表才能配平
         recv, inv = g("receivables"), g("inventories")
         oca = tca - cash - (recv or 0) - (inv or 0) if tca is not None and cash is not None else None
         row = {
@@ -370,6 +372,9 @@ def company_page(data_dir, co, glossary):
     has_region = bool(pv or pva)
     has_prv = any(r.get(k) is not None for r in pv + pva for k in ("price", "rate", "volume"))
     has_split = any(r.get("us") is not None for r in products)
+    has_mz = any(_num(r.get("temporary_equity")) for r in balance)
+    if has_mz:
+        profile["bs_labels"]["other_noncurrent_liabilities"] = "非流动负债（未细分，含长期债务和夹层权益）"
     fy_note = ("财年截至 %d 月，季度和年份都按财年编号（例如 %s 财年第一季度）。" % (profile["fiscal_year_end_month"], "2027")) if fiscal else ""
     eyebrow = "%s · %s · 季度财务，金额为美元" % (e(en), e(_listing(co)))
     if fiscal:
@@ -391,7 +396,7 @@ def company_page(data_dir, co, glossary):
         "p-intl": "KEEP" if has_split else None,
         "stmt-note": '<span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，GAAP 口径，单位百万美元（每股收益为美元）。点开“营收”可以逐级看到分组和产品。年度视图用公司公布的全年数字；当年未满四个季度时为已公布季度之和，只与上年相同季度之和比较。基数为负时不计算变化率。',
         "ev-note": "取自公司官网新闻稿（GPT 检索、规则核对后收录），所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。",
-        "notes": NOTES.format(zh=e(zh), fy_note=fy_note),
+        "notes": NOTES.format(zh=e(zh), fy_note=fy_note, mz_note=MZ_NOTE if has_mz else ""),
     }
     downloads = [(fn, label) for fn, label in (("income.csv", "利润表"), ("balance.csv", "资产负债表"), ("cashflow.csv", "现金流量表"),
                                                 ("segments.csv", "收入构成"), ("events.json", "重大事件"))
@@ -412,7 +417,7 @@ NOTES = """<summary>数据来源与口径</summary>
       <dt>分组与产品</dt><dd>产品按公司在收入附注里给出的分组归类（业务分部或治疗领域），同一产品取最近一期的名称和分组，历史期间也按这个归类；没有分组的归入“其他”。有的公司只按业务线或收入类型披露，这里照样列出。</dd>
       <dt>其他营业费用</dt><dd>毛利减去研发、销售管理、外购在研和营业利润后的差额，由营业利润倒算得出，通常包括无形资产摊销、减值和重组费用。其他收支净额为税前利润减营业利润。</dd>
       <dt>年度口径</dt><dd>利润表用公司公布的全年数字；当年未满四个季度时，把已公布的季度相加得到年初至今，只与上年相同季度之和比较（相加得出的数字没有每股收益）。分产品收入按季度加总。</dd>
-      <dt>资产负债表</dt><dd>SEC 标准科目给出现金及短期投资、应收账款、存货、流动资产和流动负债合计、总资产、总负债、债务合计和股东权益；其余部分归入“其他流动资产”和“未细分”的非流动资产、流动负债、非流动负债，由合计数相减得出。有息负债取债务合计。</dd>
+      <dt>资产负债表</dt><dd>SEC 标准科目给出现金及短期投资、应收账款、存货、流动资产和流动负债合计、总资产、总负债、债务合计和股东权益；其余部分归入“其他流动资产”和“未细分”的非流动资产、流动负债、非流动负债，由合计数相减得出。有息负债取债务合计。{mz_note}</dd>
       <dt>地区</dt><dd>取自收入附注的分地区收入，只显示各地区之和与营收对得上的期间；地区同比为与去年同期相比算出。</dd>
       <dt>自动更新</dt><dd>每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，四个季度之和 = 全年，各产品之和 = 营收）才写入。</dd>
     </dl>
@@ -425,6 +430,9 @@ NOTES = """<summary>数据来源与口径</summary>
       <li>研发管线进展</li>
       <li>股价与估值</li>
     </ul>"""
+
+
+MZ_NOTE = "这家公司有夹层权益（可赎回少数股东权益、上市前的可转换优先股等，列在负债和权益之间），页面上计入非流动负债（未细分）。"
 
 
 def _element_span(s, key):
