@@ -59,7 +59,7 @@ def load_filing(folder):
 
 class FakeSEC:
     """把 SEC 的网址对应到固定样本。没有样本的申报目录当作空目录（没有 XBRL 实例）。"""
-    CF = {59478: "lly_companyfacts.json", 318154: "amgn_companyfacts.json"}
+    CF = {59478: "lly_companyfacts.json", 318154: "amgn_companyfacts.json", 353278: "nvo_companyfacts.json"}
     SUB = {318154: "amgn_submissions.json", 353278: "nvo_submissions.json"}
 
     def __init__(self):
@@ -567,11 +567,15 @@ class TestAdapter(unittest.TestCase):
         self.assertEqual((res2.ok, res2.rows), (True, {}))
         self.assertIn("没有新的 10-K/10-Q", " ".join(l for t, ls in res2.notes for l in ls))
 
-    def test_foreign_issuer_is_skipped(self):
+    def test_foreign_issuer_annual_only_is_held_back(self):
+        """20-F 公司走 sec_foreign：诺和诺德的 6-K 没有 XBRL，只有全年数，数据不写、等季度数接入（不算失败）。"""
         res = A.update(RG.get(self.reg, "nvo"), self.ctx())
-        self.assertTrue(res.ok)
-        self.assertIn("第 5 阶段", res.skipped)
-        self.assertEqual(self.ctx().load_state("nvo")["form_type"], "20-F")
+        self.assertTrue(res.ok, res.errors)
+        self.assertIn("只有 20-F 全年数", res.skipped)
+        self.assertFalse(res.rows)
+        st = self.ctx().load_state("nvo")
+        self.assertEqual((st["form_type"], st["taxonomy"], st["cadence"]), ("20-F", "ifrs-full", "y"))
+        self.assertIn("报告币种 DKK", " ".join(l for t, ls in res.notes for l in ls))
 
     def test_unknown_ticker_and_network_errors_only_warn(self):
         co = dict(RG.get(self.reg, "amgn"), id="zzzz", listings=[{"exchange": "NASDAQ", "code": "ZZZZ"}])
