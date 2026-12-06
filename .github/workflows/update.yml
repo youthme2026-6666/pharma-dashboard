@@ -10,7 +10,7 @@ on:
     - cron: "23 13 * * *"   # 每天 13:23 UTC（北京时间 21:23；美股公司多在美东早上发布业绩）
   push:                     # 合并改动到 main（页面、程序、公司清单、金字塔与药城模块）后马上跑一次，不用等第二天；机器人自己的数据提交不会触发
     branches: [main]
-    paths: ["page/**", "agent/**", "companies/**", "disease_pyramid/**", "yaocheng/**", ".github/workflows/update.yml"]
+    paths: ["page/**", "agent/**", "companies/**", "disease_pyramid/**", ".github/workflows/update.yml"]
   workflow_dispatch:
     inputs:
       mode:

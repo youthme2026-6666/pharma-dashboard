@@ -391,9 +391,10 @@ class Build(unittest.TestCase):
             s = art.index('<script id="PYR" type="application/json">') + len('<script id="PYR" type="application/json">')
             data = json.loads(art[s:art.index('</script>', s)].replace('<\\/', '</'))
             self.assertEqual(len(data['r']), len(DB(root).recs['drug']))
+            self.assertEqual(sorted(os.listdir(out)), ['disease_pyramid.html', 'disease_pyramid_artifact.html'])   # 不再有 clinical*.html
 
     def test_site_variant_hub_links(self):
-        """网站版：links 可以带全景页跳转表；金字塔页的实体面板、临床页的试验卡片据此显示“在整个项目里看”。"""
+        """网站版：links 可以带全景页跳转表；金字塔页的实体面板据此显示“在整个项目里看”。"""
         with Copy() as root:
             out = os.path.join(root, 'site')
             hub = {'base': '../hub/', 'r': {'osimertinib': 'drug/osimertinib'}, 'c': {'az': 'co/az'}}
@@ -404,9 +405,8 @@ class Build(unittest.TestCase):
             data = json.loads(page[s:page.index('</script>', s)].replace('<\\/', '</'))
             self.assertEqual(data['links']['c'], {'az': '../#co-azn'})
             self.assertEqual(data['links']['hub']['r']['osimertinib'], 'drug/osimertinib')
-            cl = open(os.path.join(out, 'clinical.html'), encoding='utf-8').read()
-            self.assertIn('"hub":"../hub/"', cl)
-            self.assertIn('"hubR":{"osimertinib":"drug/osimertinib"}', cl)
+            self.assertFalse(os.path.exists(os.path.join(out, 'clinical.html')))   # 临床竞争页 2026-12 起不再生成
+            self.assertEqual(data['pages'], {'pyramid': 'index.html'})
             # 旧格式（只有公司）照常可用
             with contextlib.redirect_stdout(io.StringIO()):
                 BD.build(DB(root), out_dir=out, variant='site', home='../', links={'az': '../#co-azn'})
@@ -432,56 +432,6 @@ class Build(unittest.TestCase):
             self.assertTrue(all(x in dis for x in d.get('dis', [])), d['id'])
         code, out = run(ROOT, 'export-hub', '--out', os.path.join(tempfile.mkdtemp(), 'h.json'), '--quiet')
         self.assertEqual(code, 0, out)
-
-    def test_clinical_page(self):
-        """临床对比页：离线、在线两个版本都生成；页面之间互相链接；对照组文字能对上已有药物。"""
-        with Copy() as root:
-            out = os.path.join(root, 'dist')
-            with contextlib.redirect_stdout(io.StringIO()):
-                BD.build(DB(root), out_dir=out)
-            off = open(os.path.join(out, 'clinical.html'), encoding='utf-8').read()
-            art = open(os.path.join(out, 'clinical_artifact.html'), encoding='utf-8').read()
-            self.assertTrue(off.startswith('<!doctype html>'))
-            self.assertIn('<title>临床竞争</title>', art)
-            self.assertNotIn('three.min.js', art)          # 地形是 SVG，不再加载三维库
-            self.assertNotIn('three.r128', off)
-            for el in ('id="flStage"', 'id="flBg"', 'id="flPt"', 'id="flSvg"', 'data-mode="flow"'):
-                self.assertIn(el, art)                     # 粒子流视图在页面里
-            self.assertIn('粒子不代表病人数量', art)           # 粒子流的口径说明必须在
-            for el in ('id="niche"', 'id="niSvg"', 'id="niCard"', 'data-mode="niche"'):
-                self.assertIn(el, art)                     # 生态位视图在页面里（默认打开）
-            self.assertIn('只并排看，不排名、不换算', art)      # 生态位的口径说明必须在
-            tag = '<script id="CLN" type="application/json">'
-            data = json.loads(art[art.index(tag) + len(tag):art.index('</script>', art.index(tag))].replace('<\\/', '</'))
-            self.assertEqual(data['pages'], {'pyramid': 'index.html', 'clinical': 'clinical.html', 'sandbox': True})
-            self.assertTrue(art.startswith('<!doctype html>'))
-            self.assertEqual(len(data['trials']), len(DB(root).recs['trial']))
-            for t in data['trials']:
-                self.assertTrue(set([t['drug']] + t['cq']) <= set(data['drugs']), t['id'])
-            pyr = open(os.path.join(out, 'disease_pyramid.html'), encoding='utf-8').read()
-            self.assertIn('"pages":{"pyramid":"disease_pyramid.html","clinical":"clinical.html"}', pyr)
-            # 页面代码里不写具体内容（AGENTS.md 硬规则 4）
-            js = open(os.path.join(ROOT, 'web', 'clinical', 'app.js'), encoding='utf-8').read()
-            for r in DB(root).recs['drug'][:200]:
-                if r.get('name') and len(r['name']) >= 3:
-                    self.assertNotIn(r['name'], js)
-            for kind in ('arena', 'regimen'):
-                for r in DB(root).recs[kind]:
-                    self.assertNotIn(r['id'], js)
-                    if len(r.get('name') or '') >= 4:
-                        self.assertNotIn(r['name'], js)
-            # 战场数据：每块战场都在，方案里的药都带上了
-            self.assertEqual({a['id'] for a in data['arenas']}, {a['id'] for a in DB(root).recs['arena']})
-            for r in data['regimens'].values():
-                self.assertTrue(set(r.get('drugs') or []) <= set(data['drugs']))
-
-    def test_comparator_matching(self):
-        db = DB(ROOT)
-        find = BD._comparator_drugs(db)
-        some = next(r for r in db.recs['drug'] if r.get('name') and len(r['name']) >= 3 and r.get('en') and len(r['en']) >= 6 and '_' not in r['id'])
-        self.assertEqual(find('安慰剂 + ' + some['name'] + '单药'), [some['id']])
-        self.assertEqual(find(some['en'].upper()), [some['id']])
-        self.assertEqual(find('安慰剂'), [])
 
     def test_docs_cover_all_rules(self):
         with Copy() as root:
@@ -564,23 +514,3 @@ class Arenas(unittest.TestCase):
             r = DB(root).idx['trial'][t['id']]
             self.assertNotIn('cells', r)
             self.assertNotIn('expect', r)
-
-    def test_payload_arenas_and_approvals(self):
-        db = DB(ROOT)
-        p = BD.clinical_payload(db, {})
-        self.assertTrue(p['arenas'])
-        by = {t['id']: t for t in p['trials']}
-        on = [t for t in p['trials'] if t.get('arena')]
-        self.assertTrue(on)
-        # 战场上的试验都标了格子和方案（check 的 C077 为 0 时）
-        if not [i for i in C.run(db)[0] if i.code == 'C077']:
-            self.assertTrue(all(t.get('cells') is not None and t.get('arm_rx') and t.get('ctrl_rx') for t in on))
-        # 已获批的适应证能对上试验：至少有一项试验带上了获批状态
-        self.assertTrue(any(t.get('appr') for t in on))
-        for t in on:
-            for g, v in (t.get('appr') or {}).items():
-                self.assertIn(g, ('us', 'cn'))
-                self.assertIn(v['status'], {x['id'] for x in db.taxonomy['regstatus']})
-        self.assertIn('rxcls', p['tax'])
-        for r in p['regimens'].values():
-            self.assertIn(r.get('cls', 'chemo'), p['tax']['rxcls'])

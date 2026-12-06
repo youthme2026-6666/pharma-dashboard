@@ -2,7 +2,7 @@
 
 这个仓库是医药行业财务看板（多公司）：`companies/` 是公司清单，`data/<公司>/` 是数据，`agent/core/` 是多公司框架，`agent/adapters/` 是各数据来源的适配器，`agent/pipeline/` 是礼来细数据流程，`page/` 是公司详情页（以礼来为标准，所有公司共用，其他公司的数据由 `agent/core/pagedata.py` 换算）。完整说明见 `agent/SPEC.md`（第 0 部分是框架），动手之前先读它。
 
-网站上还有三个独立维护的模块：`disease_pyramid/`（疾病金字塔与临床竞争页，规则见它自己的 `AGENTS.md`，数据只用它的 `pyr.py` 改）、`yaocheng/`（药城统一空间和空间盒子，说明见 `yaocheng/README.md`），以及把它们和看板连起来的全景页 `/hub/`（`agent/core/hub.py`，见 SPEC 0.6）。
+网站上还有独立维护的 `disease_pyramid/`（疾病金字塔，规则见它自己的 `AGENTS.md`，数据只用它的 `pyr.py` 改），以及把它和看板连起来的全景页 `/hub/`（`agent/core/hub.py`，见 SPEC 0.6）。临床竞争页、药城统一空间、空间盒子已下线，代码在分支 `archive/space-box-clinical`；没有用户要求不要加回来。
 
 ## 常用命令（在仓库根目录运行）
 
@@ -27,5 +27,5 @@ python -m agent.core.run auto --company <id>          # 只更新一家公司
 7. 页面：样式只用设计变量；公司页面（礼来为标准）的 CSS 类以 `ly-` 开头，首页以 `hm-` 开头，全景页以 `hb-` 开头；改公司页面后礼来不能变样、其他公司不能报错，带 `data-co` 的元素不要删（见 SPEC 0.5）；静态文字写在 HTML 里，脚本只在 `data-draw` 元素里写内容；不写死任何财务数字。所有指标、报表行、图例都要中英对照，英文取自 `agent/glossary.json`（新术语先加进术语表）。
 8. 一家公司出问题不能影响其他公司：适配器里的网络、GPT 偶发失败只记提醒；可能写错数据时才算“必过”项失败。
 9. 不要把任何密钥写进代码或提交记录；它们放在 GitHub Secrets。提交作者用 GitHub 的匿名邮箱。
-10. 跨模块的公司对照（`disease_pyramid/config/dashboard_links.json`、`yaocheng/config/dashboard_links.json`）只登记确认是同一家公司的；不确定就不写。全景页、统一空间、空间盒子里来自研究僧随笔的内容（物料状态、供应关系、公开映射）要标“据研究僧（未外核）”，不收录原文。
+10. 跨模块的公司对照（`disease_pyramid/config/dashboard_links.json`）只登记确认是同一家公司的；不确定就不写。
 11. 处理 `dashboard-bot` issue 时：先看报告里“需要处理的问题”和是哪家公司，对照 SPEC 第 10 节；修好后在 issue 里说明原因和改动，并附上测试和回测结果。
