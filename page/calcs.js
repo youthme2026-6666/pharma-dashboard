@@ -1,5 +1,6 @@
-// 礼来财务看板：页面上所有派生数字的计算。每个计算只读附带的数据文件（或另一个计算），读者可以在“数据来源”里看到公式。
-// 期间（period）有两种：季度（kind q，如 2026Q3）和年度（kind y，如 2025；当年未满四个季度时为年初至今）。
+// 公司财务看板：页面上所有派生数字的计算。每个计算只读附带的数据文件（或另一个计算），读者可以在“数据来源”里看到公式。
+// 礼来是标准页面；其他公司用同一份计算，数据由统一格式换算成同样的 7 个文件（agent/core/pagedata.py），没披露的项目留空。
+// 期间（period）有两种：季度（kind q，如 2026Q3）和年度（kind y，如 2025；当年未满四个季度时为年初至今）。财年不按自然年的公司用财年编号。
 
 dash.calc('kpi', {
   title: '核心指标',
@@ -175,19 +176,28 @@ dash.calc('product_p', {
 
 dash.calc('mix_p', {
   title: '收入结构',
-  description: '每个季度和年度：美国收入占总收入的比例，以及替尔泊肽（Mounjaro 与 Zepbound）的合计收入（亿美元）和占比。美国收入按产品加总；某个期间有产品只披露合计时，改用分地区收入里的美国收入。',
+  description: '每个季度和年度：美国收入占总收入的比例，以及重点产品的合计收入（亿美元）和占比。重点产品：数据里有替尔泊肽（Mounjaro 与 Zepbound）时取这两个产品（礼来）；否则取最近四个季度收入最高的单个产品（名字以 Other 开头的“其他”项除外）。美国收入按产品加总；某个期间有产品只披露合计时，改用分地区收入里的美国收入。',
   inputs: ['product_revenue', 'price_volume'],
   fn: (product_revenue, price_volume) => {
     const usRev = new Map();
     for (const r of price_volume) if (r.region === 'U.S.' && r.revenue != null && r.revenue !== '') usRev.set(r.quarter, Number(r.revenue));
+    const TIRZ = ['Mounjaro', 'Zepbound'];
+    let focus = TIRZ.filter((p) => product_revenue.some((r) => r.product === p)), focusName = '替尔泊肽';
+    if (!focus.length) {
+      const quarters = [...new Set(product_revenue.map((r) => r.quarter))].sort(), recent = new Set(quarters.slice(-4)), ttm = new Map();
+      for (const r of product_revenue) if (recent.has(r.quarter) && !r.product.startsWith('Other')) ttm.set(r.product, (ttm.get(r.product) || 0) + Number(r.total));
+      const top = [...ttm.entries()].sort((a, b) => b[1] - a[1])[0];
+      focus = top ? [top[0]] : [];
+      focusName = top ? top[0] : null;
+    }
     const m = new Map();
     const add = (period, kind, r) => {
-      const s = m.get(period) || { period, kind, total: 0, us: 0, tirz: 0, split: true, qs: new Set() };
+      const s = m.get(period) || { period, kind, total: 0, us: 0, focus: 0, split: true, qs: new Set() };
       const t = Number(r.total);
       s.total += t; s.qs.add(r.quarter);
       if (r.us == null || r.us === '') s.split = false;
       else s.us += Number(r.us);
-      if (r.product === 'Mounjaro' || r.product === 'Zepbound') s.tirz += t;
+      if (focus.includes(r.product)) s.focus += t;
       m.set(period, s);
     };
     for (const r of product_revenue) {
@@ -198,7 +208,9 @@ dash.calc('mix_p', {
     return [...m.values()].map((s) => {
       const qs = [...s.qs];
       const us = s.split ? s.us : qs.every((q) => usRev.has(q)) ? qs.reduce((a, q) => a + usRev.get(q), 0) : null;
-      return { period: s.period, kind: s.kind, us_share: us == null ? null : r4(us / s.total), tirz_yi: Math.round(s.tirz / 10) / 10, tirz_share: r4(s.tirz / s.total) };
+      const yi = Math.round(s.focus / 10) / 10, share = r4(s.focus / s.total);
+      // tirz_* 是礼来页面原有的字段名，保留；focus_* 对所有公司通用
+      return { period: s.period, kind: s.kind, us_share: us == null ? null : r4(us / s.total), tirz_yi: yi, tirz_share: share, focus_name: focusName, focus_yi: yi, focus_share: share };
     });
   },
 });
@@ -210,29 +222,43 @@ dash.calc('prv_p', {
   fn: (price_volume, price_volume_annual) => {
     const n = (v) => (v === '' || v == null ? null : Number(v));
     const row = (period, kind, r) => ({ period, kind, region: r.region, revenue: Number(r.revenue), price: n(r.price), rate: n(r.rate), volume: n(r.volume), total_change: n(r.total_change) });
-    return [...price_volume.map((r) => row(String(r.quarter), 'q', r)), ...price_volume_annual.map((r) => row(String(r.year), 'y', r))];
+    return [...price_volume.map((r) => row(String(r.quarter), 'q', r)), ...price_volume_annual.map((r) => ({ ...row(String(r.year), 'y', r), months: n(r.months) }))];
   },
 });
 
 dash.calc('region_p', {
   title: '地区收入',
-  description: '各地区每个季度和年度的收入（百万美元）、占总收入的比例，以及礼来公布的收入同比增速。',
+  description: '各地区每个季度和年度的收入（百万美元）、占总收入的比例，以及公司公布的收入同比增速（礼来）；公司没有公布增速时，yoy 是与去年同期同一地区收入相比算出的增速（年度只在月数相同时比较）。',
   inputs: ['prv_p'],
   fn: (prv_p) => {
     const total = new Map(prv_p.filter((r) => /total/i.test(r.region)).map((r) => [r.period, r.revenue]));
-    return prv_p.filter((r) => !/total/i.test(r.region)).map((r) => ({ period: r.period, kind: r.kind, region: r.region, revenue: r.revenue, share: Math.round((r.revenue / total.get(r.period)) * 10000) / 10000, total_change: r.total_change }));
+    const months = new Map(prv_p.filter((r) => r.kind === 'y').map((r) => [r.period, r.months]));
+    const rev = new Map(prv_p.map((r) => [`${r.period}|${r.region}`, r.revenue]));
+    const lastYear = (r) => (r.kind === 'y' ? String(Number(r.period) - 1) : Number(r.period.slice(0, 4)) - 1 + r.period.slice(4));
+    const yoy = (r) => {
+      const py = lastYear(r), b = rev.get(`${py}|${r.region}`);
+      if (b == null || !(b > 0) || r.revenue < 0 || (r.kind === 'y' && months.get(py) !== months.get(r.period))) return null;
+      return Math.round((r.revenue / b - 1) * 10000) / 10000;
+    };
+    return prv_p.filter((r) => !/total/i.test(r.region)).map((r) => ({ period: r.period, kind: r.kind, region: r.region, revenue: r.revenue, share: Math.round((r.revenue / total.get(r.period)) * 10000) / 10000, total_change: r.total_change, yoy: yoy(r) }));
   },
 });
 
 dash.calc('cost_flow', {
   title: '营收去向',
-  description: '每个季度和年度的营收在营业成本、各项费用、所得税和净利润之间的分配（百万美元）及各项占营收的比例；其他收支为净收益时单列为流入。',
+  description: '每个季度和年度的营收在营业成本、各项费用、所得税和净利润之间的分配（百万美元）及各项占营收的比例；其他收支为净收益时单列为流入。数据里有“其他营业费用”（other_opex，由营业利润倒算，非礼来公司才有）时单列一项。',
   inputs: ['income_statement', 'income_annual'],
   fn: (income_statement, income_annual) => {
     const out = [];
     const add = (period, kind, r) => {
       const v = (k) => Number(r[k] || 0), revenue = v('revenue'), other = v('other_net');
       const items = [['revenue', revenue], ['cost_of_sales', v('cost_of_sales')], ['rnd', v('rnd')], ['msa', v('msa')], ['acquired_iprd', v('acquired_iprd')], ['impairment_restructuring', v('impairment_restructuring')], ['other_expense', other < 0 ? -other : 0], ['income_tax', v('income_tax')], ['net_income', v('net_income')], ['other_income', other > 0 ? other : 0]];
+      if (r.other_opex != null && r.other_opex !== '') {
+        // 倒算出的其他营业费用为负数时是营业性收益（例如出售业务的收益），和其他收支净收益一样算作流入
+        const oo = v('other_opex');
+        items.splice(6, 0, ['other_opex', oo > 0 ? oo : 0]);
+        if (oo < 0) items[items.length - 1][1] += -oo;
+      }
       items.forEach(([item, amount], order) => out.push({ period, kind, item, order, amount: Math.round(amount * 10) / 10, share: Math.round((amount / revenue) * 10000) / 10000 }));
     };
     income_statement.forEach((r) => add(r.quarter, 'q', r));
@@ -248,7 +274,7 @@ dash.calc('is_lines', {
   description: '利润表每一行在每个季度和年度的金额（百万美元，每股收益为美元）、占营收的比例，以及与去年同期（年度为上年相同月数）、上一季度相比的变化率；基数为负时不计算变化率。',
   inputs: ['income_statement', 'income_annual'],
   fn: (income_statement, income_annual) => {
-    const lines = ['revenue', 'cost_of_sales', 'gross_margin', 'rnd', 'msa', 'acquired_iprd', 'impairment_restructuring', 'operating_income', 'other_net', 'pretax_income', 'income_tax', 'net_income', 'eps_diluted', 'ng_gross_margin', 'ng_operating_income', 'ng_net_income', 'ng_eps_diluted'];
+    const lines = ['revenue', 'cost_of_sales', 'gross_margin', 'rnd', 'msa', 'acquired_iprd', 'impairment_restructuring', 'other_opex', 'operating_income', 'other_net', 'pretax_income', 'income_tax', 'net_income', 'eps_diluted', 'ng_gross_margin', 'ng_operating_income', 'ng_net_income', 'ng_eps_diluted'];
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
     const prevQ = (q) => (q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
     const r4 = (x) => Math.round(x * 10000) / 10000;
@@ -278,21 +304,24 @@ dash.calc('is_lines', {
 
 dash.calc('bs_kpi', {
   title: '资产负债表核心指标',
-  description: '每个季度末（年度取年末，当年未满四个季度时取最近一个季度末）的总资产、现金及短期投资、有息负债（短期借款加长期债务）、净负债、股东权益（亿美元），资产负债率、流动比率，以及与去年同期相比的变化；liab_ratio_pp 是资产负债率变化的百分点。',
+  description: '每个季度末（年度取年末，当年未满四个季度时取最近一个季度末）的总资产、现金及短期投资、有息负债（短期借款加长期债务；没有拆分时用公司披露的债务合计 total_debt）、净负债、股东权益（亿美元），资产负债率、流动比率，以及与去年同期相比的变化；liab_ratio_pp 是资产负债率变化的百分点。没披露的项目留空。',
   inputs: ['balance_sheet'],
   fn: (balance_sheet) => {
     const rows = [...balance_sheet].sort((a, b) => (a.quarter < b.quarter ? -1 : 1));
     const byQ = new Map(rows.map((r) => [r.quarter, r]));
-    const v = (r, k) => Number(r[k]);
+    const v = (r, k) => (r[k] == null || r[k] === '' ? null : Number(r[k]));
     const r4 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10000) / 10000);
-    const r2 = (x) => Math.round(x * 100) / 100;
-    const yi = (m) => Math.round(m / 10) / 10;
+    const r2 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 100) / 100);
+    const yi = (m) => (m == null ? null : Math.round(m / 10) / 10);
+    const sub = (a, b) => (a == null || b == null ? null : a - b);
+    const div = (a, b) => (a == null || !b ? null : a / b);
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
     const metrics = (r) => {
-      const debt = v(r, 'short_term_debt') + v(r, 'long_term_debt');
-      return { assets: v(r, 'total_assets'), cash: v(r, 'cash_and_sti'), debt, netDebt: debt - v(r, 'cash_and_sti'), equity: v(r, 'total_equity'), liab: v(r, 'total_liabilities') / v(r, 'total_assets'), current: v(r, 'total_current_assets') / v(r, 'total_current_liabilities') };
+      const st = v(r, 'short_term_debt'), lt = v(r, 'long_term_debt');
+      const debt = st != null && lt != null ? st + lt : v(r, 'total_debt');
+      return { assets: v(r, 'total_assets'), cash: v(r, 'cash_and_sti'), debt, netDebt: sub(debt, v(r, 'cash_and_sti')), equity: v(r, 'total_equity'), liab: div(v(r, 'total_liabilities'), v(r, 'total_assets')), current: div(v(r, 'total_current_assets'), v(r, 'total_current_liabilities')) };
     };
-    const growth = (a, b) => (b > 0 ? r4(a / b - 1) : null);
+    const growth = (a, b) => (a != null && b > 0 ? r4(a / b - 1) : null);
     const build = (period, kind, q) => {
       const c = metrics(byQ.get(q)), prior = byQ.get(lastYear(q)), p = prior ? metrics(prior) : null;
       return {
@@ -302,8 +331,8 @@ dash.calc('bs_kpi', {
         debt_yi: yi(c.debt), debt_yoy: p ? growth(c.debt, p.debt) : null,
         net_debt_yi: yi(c.netDebt),
         equity_yi: yi(c.equity), equity_yoy: p ? growth(c.equity, p.equity) : null,
-        liab_ratio: r4(c.liab), liab_ratio_pp: p ? Math.round((c.liab - p.liab) * 1000) / 10 : null,
-        current_ratio: r2(c.current), current_ratio_chg: p ? r2(c.current - p.current) : null,
+        liab_ratio: r4(c.liab), liab_ratio_pp: p && c.liab != null && p.liab != null ? Math.round((c.liab - p.liab) * 1000) / 10 : null,
+        current_ratio: r2(c.current), current_ratio_chg: p && c.current != null && p.current != null ? r2(c.current - p.current) : null,
       };
     };
     const out = rows.map((r) => build(r.quarter, 'q', r.quarter));
@@ -317,11 +346,13 @@ dash.calc('bs_kpi', {
 
 dash.calc('bs_lines', {
   title: '资产负债表逐项对比',
-  description: '资产负债表各项在每个季度末（年度取年末，当年未满四个季度时取最近一个季度末）的金额（百万美元）、占总资产的比例，以及与去年同期、上一季度末相比的变化率；非流动资产、非流动负债由合计数相减得出。',
+  description: '资产负债表各项在每个季度末（年度取年末，当年未满四个季度时取最近一个季度末）的金额（百万美元）、占总资产的比例，以及与去年同期、上一季度末相比的变化率；非流动资产、非流动负债由合计数相减得出。公司没有单独披露的项目不列出。',
   inputs: ['balance_sheet'],
   fn: (balance_sheet) => {
     const lines = ['cash_and_sti', 'accounts_receivable', 'inventories', 'other_current_assets', 'total_current_assets', 'investments', 'goodwill_intangibles', 'ppe', 'other_noncurrent_assets', 'noncurrent_assets', 'total_assets', 'short_term_debt', 'accounts_payable', 'sales_rebates', 'other_current_liabilities', 'total_current_liabilities', 'long_term_debt', 'other_noncurrent_liabilities', 'noncurrent_liabilities', 'total_liabilities', 'total_equity', 'total_liabilities_equity'];
-    const val = (r, line) => (line === 'noncurrent_assets' ? Number(r.total_assets) - Number(r.total_current_assets) : line === 'noncurrent_liabilities' ? Number(r.total_liabilities) - Number(r.total_current_liabilities) : Number(r[line]));
+    const raw = (r, k) => (r[k] == null || r[k] === '' ? null : Number(r[k]));
+    const diff = (a, b) => (a == null || b == null ? null : a - b);
+    const val = (r, line) => (line === 'noncurrent_assets' ? diff(raw(r, 'total_assets'), raw(r, 'total_current_assets')) : line === 'noncurrent_liabilities' ? diff(raw(r, 'total_liabilities'), raw(r, 'total_current_liabilities')) : raw(r, line));
     const rows = [...balance_sheet].sort((a, b) => (a.quarter < b.quarter ? -1 : 1));
     const byQ = new Map(rows.map((r) => [r.quarter, r]));
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
@@ -332,7 +363,9 @@ dash.calc('bs_lines', {
     const emit = (period, kind, q, withQoq) => {
       const r = byQ.get(q), py = byQ.get(lastYear(q)), pq = withQoq ? byQ.get(prevQ(q)) : null, ta = Number(r.total_assets);
       for (const line of lines) {
-        const v = r1(val(r, line));
+        const v0 = val(r, line);
+        if (v0 == null) continue;
+        const v = r1(v0);
         out.push({ period, kind, as_of: r.period_end, line, value: v, pct_assets: r4(v / ta), yoy: py ? rate(v, val(py, line)) : null, qoq: pq ? rate(v, val(pq, line)) : null });
       }
     };

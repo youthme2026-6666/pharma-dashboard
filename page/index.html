@@ -1,6 +1,7 @@
 <meta name="dash-one-writer">
 <style>
-  /* 布局：顶部标题与核心指标，下面按“趋势 → 结构 → 去向 → 增长 → 产品 → 报表 → 事件”分卡片，窄屏时全部单列。 */
+  /* 礼来是标准页面，其他公司用同一份页面：带 data-co 的元素由 agent/core/pagedata.py 在生成网页时换成该公司的文字或删掉。
+     布局：顶部标题与核心指标，下面按“趋势 → 结构 → 去向 → 增长 → 产品 → 报表 → 事件”分卡片，窄屏时全部单列。 */
   .ly-page { display: grid; gap: var(--cds-gap-lg); max-width: 84rem; margin-inline: auto; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
   .ly-page p, .ly-page h1, .ly-page h2, .ly-page h3, .ly-page ul, .ly-page dl, .ly-page dd { margin: 0; }
   .ly-page .ly-num, .ly-page .ly-kpi-num, .ly-page b { font-variant-numeric: tabular-nums; }
@@ -168,9 +169,9 @@
 <div class="ly-page" lang="zh-CN">
   <header class="ly-head" id="overview">
     <div class="ly-head-main">
-      <p class="ly-eyebrow">Eli Lilly and Company · NYSE: LLY · 季度财务，金额为美元</p>
-      <h1 class="ly-title">礼来财务看板 <span class="ly-en">Eli Lilly Financial Dashboard</span></h1>
-      <p class="ly-take"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，营收 <b data-draw="kpinum" data-k="revenue_yi">—</b> 亿美元，同比 <b data-draw="kpidelta" data-k="revenue_yoy">—</b>；替尔泊肽（Mounjaro 和 Zepbound）占总营收的 <b data-draw="mixnum" data-k="tirz_share">—</b>，营业利润率 <b data-draw="kpinum" data-k="op_margin">—</b>。</p>
+      <p class="ly-eyebrow" data-co="eyebrow">Eli Lilly and Company · NYSE: LLY · 季度财务，金额为美元</p>
+      <h1 class="ly-title" data-co="title">礼来财务看板 <span class="ly-en">Eli Lilly Financial Dashboard</span></h1>
+      <p class="ly-take"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，营收 <b data-draw="kpinum" data-k="revenue_yi">—</b> 亿美元，同比 <b data-draw="kpidelta" data-k="revenue_yoy">—</b>；<span data-co="focus">替尔泊肽（Mounjaro 和 Zepbound）占总营收的 <b data-draw="mixnum" data-k="tirz_share">—</b></span>，营业利润率 <b data-draw="kpinum" data-k="op_margin">—</b>。</p>
     </div>
     <div class="ly-head-ctrl">
       <span class="ly-ctrl-label" id="ly-per-label">查看期间</span>
@@ -217,7 +218,7 @@
     <div class="ly-kpi" id="kpi-eps">
       <p class="ly-kpi-label">稀释每股收益 <span class="ly-en">Diluted EPS</span></p>
       <p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="kpinum" data-k="eps">—</span><span class="ly-kpi-unit">美元</span></p>
-      <p class="ly-kpi-delta">同比 <span data-draw="kpidelta" data-k="eps_yoy">—</span> · 非 GAAP <span data-draw="kpinum" data-k="eps_ng">—</span> 美元</p>
+      <p class="ly-kpi-delta">同比 <span data-draw="kpidelta" data-k="eps_yoy">—</span><span data-co="eps-ng"> · 非 GAAP <span data-draw="kpinum" data-k="eps_ng">—</span> 美元</span></p>
       <div class="ly-spark" data-draw="spark" data-k="eps" data-source="kpi"></div>
     </div>
   </section>
@@ -228,7 +229,7 @@
         <h2 class="ly-card-title">收入趋势 <span class="ly-en">Revenue trend</span></h2>
         <div class="ly-ctrls">
           <div class="ly-seg" role="group" aria-label="分组方式">
-            <button type="button" data-param="tv" data-value="area">按领域 <span class="ly-en">By area</span></button>
+            <button type="button" data-param="tv" data-value="area" data-co="tv-area">按领域 <span class="ly-en">By area</span></button>
             <button type="button" data-param="tv" data-value="series">按产品 <span class="ly-en">By product</span></button>
           </div>
           <div class="ly-seg" role="group" aria-label="显示口径">
@@ -251,9 +252,9 @@
       <div class="ly-card-head">
         <h2 class="ly-card-title">收入构成 <span class="ly-en">Revenue mix</span></h2>
         <div class="ly-seg" role="group" aria-label="构成维度">
-          <button type="button" data-param="cv" data-value="area">领域</button>
+          <button type="button" data-param="cv" data-value="area" data-co="cv-area">领域</button>
           <button type="button" data-param="cv" data-value="product">产品</button>
-          <button type="button" data-param="cv" data-value="region">地区</button>
+          <button type="button" data-param="cv" data-value="region" data-co="cv-region">地区</button>
         </div>
       </div>
       <p class="ly-card-note"><span data-draw="qtext" data-k="view" data-source="kpi">—</span>的收入由哪些部分组成。悬停左侧趋势图的柱子可以预览其他季度；在“产品”视图里点击一行查看该产品。</p>
@@ -278,7 +279,7 @@
       <h2 class="ly-card-title">资产负债表 <span class="ly-en">Balance sheet</span></h2>
       <span class="ly-card-note">截至 <span data-draw="bsasof">—</span></span>
     </div>
-    <p class="ly-card-note">季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债为短期借款与长期债务之和，净负债再减去现金及短期投资。</p>
+    <p class="ly-card-note" data-co="bs-note">季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债为短期借款与长期债务之和，净负债再减去现金及短期投资。</p>
     <div class="ly-bskpis">
       <div class="ly-bskpi"><p class="ly-kpi-label">总资产 <span class="ly-en">Total assets</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="total_assets_yi">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="total_assets_yoy">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">现金及短期投资 <span class="ly-en">Cash and short-term investments</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="cash_yi">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="cash_yoy">—</span></p></div>
@@ -317,7 +318,7 @@
     </article>
   </section>
 
-  <article class="ly-card" id="growth">
+  <article class="ly-card" id="growth" data-co="growth">
     <div class="ly-card-head">
       <h2 class="ly-card-title">增长从哪里来 <span class="ly-en">Price, FX and volume</span></h2>
       <div class="ly-seg" role="group" aria-label="地区" data-draw="rgsel" data-source="prv_p"></div>
@@ -349,7 +350,7 @@
   <section class="ly-row">
     <article class="ly-card" id="tree">
       <div class="ly-card-head"><h2 class="ly-card-title">产品版图 <span class="ly-en">Product map</span></h2></div>
-      <p class="ly-card-note"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>各产品收入的相对大小，按治疗领域分组。点击方块查看产品详情。</p>
+      <p class="ly-card-note"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>各产品收入的相对大小，按<span data-co="area-word">治疗领域</span>分组。点击方块查看产品详情。</p>
       <div class="ly-chart ly-chart-tree" data-draw="tree" data-source="product_p"></div>
     </article>
 
@@ -362,11 +363,11 @@
         <div><p class="ly-kpi-label">当季收入 <span class="ly-en">Quarterly revenue</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="total_yi">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
         <div><p class="ly-kpi-label">同比 <span class="ly-en">YoY</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="yoy">—</span></p></div>
         <div><p class="ly-kpi-label">占总营收 <span class="ly-en">Share of revenue</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="share">—</span></p></div>
-        <div><p class="ly-kpi-label">美国 / 国际（百万美元） <span class="ly-en">U.S. / International ($M)</span></p><p class="ly-kpi-value ly-small"><span class="ly-num" data-draw="pnum" data-k="us">—</span> / <span class="ly-num" data-draw="pnum" data-k="intl">—</span></p></div>
+        <div data-co="p-split"><p class="ly-kpi-label">美国 / 国际（百万美元） <span class="ly-en">U.S. / International ($M)</span></p><p class="ly-kpi-value ly-small"><span class="ly-num" data-draw="pnum" data-k="us">—</span> / <span class="ly-num" data-draw="pnum" data-k="intl">—</span></p></div>
       </div>
       <div class="ly-legend">
-        <span class="ly-leg"><span class="ly-sw" data-draw="swatch" data-k="0"></span>美国 <span class="ly-en">U.S.</span></span>
-        <span class="ly-leg"><span class="ly-sw" data-draw="swatch" data-k="2"></span>国际 <span class="ly-en">International</span></span>
+        <span class="ly-leg" data-co="p-us"><span class="ly-sw" data-draw="swatch" data-k="0"></span>美国 <span class="ly-en">U.S.</span></span>
+        <span class="ly-leg" data-co="p-intl"><span class="ly-sw" data-draw="swatch" data-k="2"></span>国际 <span class="ly-en">International</span></span>
         <span class="ly-leg" data-draw="pwhole" data-source="product_p" hidden></span>
       </div>
       <div class="ly-chart ly-chart-pchart" data-draw="pchart" data-source="product_p events"></div>
@@ -385,7 +386,7 @@
           <button type="button" data-param="cmp" data-value="qoq">比上季度</button>
         </div>
       </div>
-      <p class="ly-card-note"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，GAAP 口径，单位百万美元（每股收益为美元）。点开“营收”可以逐级看到治疗领域和产品；标着“非 GAAP”的是礼来自己公布的调整后数字。年度视图用礼来公布的全年（或年初至今）数字，只与上年相同月数比较。基数为负时不计算变化率。</p>
+      <p class="ly-card-note" data-co="stmt-note"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，GAAP 口径，单位百万美元（每股收益为美元）。点开“营收”可以逐级看到治疗领域和产品；标着“非 GAAP”的是礼来自己公布的调整后数字。年度视图用礼来公布的全年（或年初至今）数字，只与上年相同月数比较。基数为负时不计算变化率。</p>
       <div class="ly-srow ly-shead" aria-hidden="true"><span>项目</span><span>金额</span><span>占营收</span><span>变化</span></div>
       <div data-draw="stmt" data-source="is_lines area_p product_p"></div>
     </article>
@@ -401,7 +402,7 @@
         <button type="button" data-param="et" data-value="临床"><span class="ly-glyph" data-draw="glyph" data-k="临床"></span>临床 <span class="ly-en">Clinical</span> <span data-draw="ecount" data-k="临床">—</span></button>
         <button type="button" data-param="et" data-value="产能"><span class="ly-glyph" data-draw="glyph" data-k="产能"></span>产能 <span class="ly-en">Manufacturing</span> <span data-draw="ecount" data-k="产能">—</span></button>
       </div>
-      <p class="ly-card-note">取自礼来官网新闻稿，所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。</p>
+      <p class="ly-card-note" data-co="ev-note">取自礼来官网新闻稿，所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。</p>
       <div class="ly-tablebox">
         <table class="ly-etable" data-source="events" data-row-key="id">
           <thead><tr><th data-field="date">日期 <span class="ly-en">Date</span></th><th data-field="quarter">季度 <span class="ly-en">Quarter</span></th><th data-field="type">类型 <span class="ly-en">Type</span></th><th data-field="product">产品 <span class="ly-en">Product</span></th><th data-field="title">事件 <span class="ly-en">Event</span></th></tr></thead>
@@ -411,7 +412,7 @@
     </article>
   </section>
 
-  <details class="ly-notes" id="notes">
+  <details class="ly-notes" id="notes" data-co="notes">
     <summary>数据来源与口径</summary>
     <dl>
       <dt>来源</dt><dd>礼来投资者关系网站每季度发布的 Financial Workbook：利润表取自各季度的 Income Statement 页，分产品收入取自各年最后一份 Workbook 的 Revenue 页，价格、汇率与销量拆分取自 PRV 页。关键事件取自礼来官网新闻稿。</dd>

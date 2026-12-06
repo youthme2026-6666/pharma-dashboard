@@ -1,0 +1,182 @@
+"""通用公司页面：统一格式数据换算成礼来页面的数据集（agent/core/pagedata.py），以及页面文字替换。不访问网络。"""
+import csv
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+
+from agent.core import pagedata as PD  # noqa: E402
+from agent.core import schema as S  # noqa: E402
+from agent.core.site import build as build_site, load_glossary  # noqa: E402
+
+def load_registry():
+    with open(os.path.join(ROOT, "companies", "registry.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+CO = {"id": "demo", "name_en": "Demo Pharma", "name_zh": "示例制药", "listings": [{"exchange": "NYSE", "code": "DEMO"}],
+      "source": "sec", "currency": "USD", "fiscal_year_end_month": 12, "status": "active", "categories": ["big_pharma_us"], "batch": 1}
+
+
+def write_csv(path, cols, rows):
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in cols})
+
+
+def make_company(d):
+    """2025 全年 + 2025Q1~Q4 + 2026Q1~Q2；两个产品（一个改过名、带商标符号），两个地区（2026Q2 的地区对不上营收）。"""
+    os.makedirs(d, exist_ok=True)
+    base = {"currency": "USD", "unit": "millions", "basis": "reported", "source": "test"}
+    inc, seg, bal = [], [], []
+    quarters = [("2025", "Q1", "2025-03-31", 100), ("2025", "Q2", "2025-06-30", 110), ("2025", "Q3", "2025-09-30", 120),
+                ("2025", "Q4", "2025-12-31", 130), ("2026", "Q1", "2026-03-31", 140), ("2026", "Q2", "2026-06-30", 150)]
+    for fy, fp, end, rev in quarters:
+        # 营业成本 30%，研发 20，SG&A 15，摊销 5（不在任何一栏，由营业利润倒算出来），营业外 −2，税 10%
+        op = rev * 0.7 - 20 - 15 - 5
+        pt = op - 2
+        inc.append(dict(base, fiscal_year=fy, fiscal_period=fp, period_end=end, months=3, revenue=rev, cost_of_sales=rev * 0.3,
+                        gross_profit=rev * 0.7, rnd=20, sga=15, operating_income=op, pretax_income=pt, income_tax=pt * 0.1,
+                        net_income=pt * 0.9, eps_diluted=1.0, shares_diluted=100))
+        name_a = "Alpha®" if fy == "2025" else "Alpha"
+        seg.append(dict(base, fiscal_year=fy, fiscal_period=fp, period_end=end, months=3, axis="product", member="Alpha", name_en=name_a,
+                        name_zh="阿尔法", group="Oncology" if fp != "Q1" else "", value=rev * 0.6))
+        seg.append(dict(base, fiscal_year=fy, fiscal_period=fp, period_end=end, months=3, axis="product", member="OtherNotItemized",
+                        name_en="Other (not itemized)", name_zh="其他", group="", value=rev * 0.4))
+        us = rev * 0.5 if end != "2026-06-30" else rev * 0.9
+        seg.append(dict(base, fiscal_year=fy, fiscal_period=fp, period_end=end, months=3, axis="geography", member="US", name_en="UNITED STATES",
+                        name_zh="美国", group="", value=us))
+        seg.append(dict(base, fiscal_year=fy, fiscal_period=fp, period_end=end, months=3, axis="geography", member="NonUs", name_en="Rest of world - total revenue",
+                        name_zh="美国以外", group="", value=rev * 0.5))
+        bal.append(dict(base, fiscal_year=fy, fiscal_period=fp, period_end=end, cash_and_sti=50, receivables=20, inventories=10,
+                        total_current_assets=100, total_assets=300, total_current_liabilities=60, total_debt=90, total_liabilities=200, total_equity=100))
+    fy_rev = 100 + 110 + 120 + 130
+    fy_op = fy_rev * 0.7 - 4 * 40
+    inc.append(dict(base, fiscal_year="2025", fiscal_period="FY", period_end="2025-12-31", months=12, revenue=fy_rev, cost_of_sales=fy_rev * 0.3,
+                    gross_profit=fy_rev * 0.7, rnd=80, sga=60, operating_income=fy_op, pretax_income=fy_op - 8, income_tax=(fy_op - 8) * 0.1,
+                    net_income=(fy_op - 8) * 0.9, eps_diluted=4.0, shares_diluted=100))
+    write_csv(os.path.join(d, "income.csv"), S.FILES["income"], inc)
+    write_csv(os.path.join(d, "segments.csv"), S.FILES["segments"], seg)
+    write_csv(os.path.join(d, "balance.csv"), S.FILES["balance"], bal)
+    write_csv(os.path.join(d, "cashflow.csv"), S.FILES["cashflow"], [])
+
+
+class TestPageData(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.d = os.path.join(self.tmp, "data", "demo")
+        make_company(self.d)
+        self.g = load_glossary(ROOT)
+        self.p = PD.company_page(self.d, CO, self.g)
+        self.rows = self.p["rows"]
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_income(self):
+        qs = self.rows["income_statement"]
+        self.assertEqual([r["quarter"] for r in qs], ["2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1", "2026Q2"])
+        for r in qs:
+            # 倒算的其他营业费用让利润表配平：毛利 − 研发 − SG&A − 其他营业费用 = 营业利润
+            self.assertAlmostEqual(r["gross_margin"] - r["rnd"] - r["msa"] - r["other_opex"], r["operating_income"], places=6)
+            self.assertAlmostEqual(r["other_opex"], 5, places=6)
+            self.assertAlmostEqual(r["other_net"], -2, places=6)
+            self.assertEqual(r["diluted_shares_k"], 100000)
+        ann = {(r["year"], r["months"]): r for r in self.rows["income_annual"]}
+        self.assertEqual(set(ann), {("2025", 12), ("2026", 6), ("2025", 6)})
+        self.assertEqual(ann[("2025", 12)]["eps_diluted"], 4.0)        # 全年用公司公布的数
+        self.assertEqual(ann[("2026", 6)]["revenue"], 290)               # 年初至今 = 已公布季度之和
+        self.assertIsNone(ann[("2026", 6)]["eps_diluted"])              # 相加得出的没有每股收益
+        self.assertEqual(ann[("2025", 6)]["revenue"], 210)               # 上年相同季度之和，用于同比
+
+    def test_products_and_areas(self):
+        pr = self.rows["product_revenue"]
+        names = {r["product"] for r in pr}
+        self.assertEqual(names, {"Alpha", "Other (not itemized)"})       # 商标符号去掉，改名前后合并成一个产品
+        self.assertTrue(all(r["area"] == "Oncology" for r in pr if r["product"] == "Alpha"))  # 分组取最近一期
+        rev = {r["quarter"]: r["revenue"] for r in self.rows["income_statement"]}
+        for q in rev:
+            self.assertAlmostEqual(sum(r["total"] for r in pr if r["quarter"] == q), rev[q], places=6)
+        self.assertEqual(self.p["profile"]["areas"], ["Oncology", "Other"])
+        self.assertEqual(self.p["profile"]["area_zh"]["Oncology"], "肿瘤")
+
+    def test_regions(self):
+        pv = self.rows["price_volume"]
+        self.assertNotIn("2026Q2", {r["quarter"] for r in pv})           # 各地区之和对不上营收的季度不用
+        self.assertEqual({r["region"] for r in pv}, {"United States", "Rest of world", "Total Revenue"})
+        for q in {r["quarter"] for r in pv}:
+            here = [r for r in pv if r["quarter"] == q]
+            total = [r["revenue"] for r in here if r["region"] == "Total Revenue"][0]
+            self.assertAlmostEqual(sum(r["revenue"] for r in here if r["region"] != "Total Revenue"), total, places=6)
+        years = {(r["year"], r["months"]) for r in self.rows["price_volume_annual"]}
+        self.assertEqual(years, {("2025", 12)})                          # 2026 上半年有一个季度对不上，不出年初至今
+        self.assertEqual(self.p["profile"]["region_zh"]["United States"], "美国")
+
+    def test_balance(self):
+        b = self.rows["balance_sheet"][-1]
+        self.assertEqual(b["quarter"], "2026Q2")
+        self.assertEqual(b["cash_and_sti"] + b["accounts_receivable"] + b["inventories"] + b["other_current_assets"], b["total_current_assets"])
+        self.assertEqual(b["total_current_assets"] + b["other_noncurrent_assets"], b["total_assets"])
+        self.assertEqual(b["other_current_liabilities"] + b["other_noncurrent_liabilities"], b["total_liabilities"])
+        self.assertIsNone(b["ppe"])                                      # 没披露的留空，不填 0
+        self.assertEqual(b["total_debt"], 90)
+
+    def test_subs(self):
+        with open(os.path.join(ROOT, "page", "index.html"), encoding="utf-8") as f:
+            page = f.read()
+        body = PD.apply_subs(page, self.p["subs"])
+        text = re.sub(r"<style>.*?</style>", "", body, flags=re.S)        # 样式里的注释不算页面文字
+        self.assertNotIn("礼来", text)
+        self.assertNotIn("替尔泊肽", text)
+        self.assertIn("示例制药财务看板", body)
+        self.assertNotIn('data-co="growth"', body)                      # 没有价格/销量拆分，整块删掉
+        self.assertNotIn('data-co="eps-ng"', body)
+        self.assertIn('data-draw="mixname"', body)
+        self.assertEqual(body.count("<article"), body.count("</article>"))
+        self.assertEqual(body.count("<section"), body.count("</section>"))
+        with self.assertRaises(KeyError):
+            PD.apply_subs(page, {"no-such-key": "x"})
+
+    def test_site_links_every_page(self):
+        reg = load_registry()
+        reg["companies"] = [dict(CO)] + [dict(c, status="planned") for c in reg["companies"]]
+        info = build_site(ROOT, os.path.join(self.tmp, "_site"), reg, "2026-12-06", data_root=os.path.join(self.tmp, "data"))
+        self.assertEqual(info["pages"], ["index.html", "c/demo/index.html"])
+        self.assertEqual(info["problems"], [])
+        with open(os.path.join(self.tmp, "_site", "index.html"), encoding="utf-8") as f:
+            self.assertIn('href="c/demo/"', f.read())
+        with open(os.path.join(self.tmp, "_site", "c", "demo", "index.html"), encoding="utf-8") as f:
+            page = f.read()
+        self.assertIn("window.__COMPANY__", page)
+        self.assertIn("<title>示例制药财务看板 · Demo Pharma</title>", page)
+        self.assertTrue(os.path.exists(os.path.join(self.tmp, "_site", "c", "demo", "data", "income.csv")))
+
+    def test_failed_page_is_not_linked(self):
+        reg = load_registry()
+        reg["companies"] = [dict(CO)] + [dict(c, status="planned") for c in reg["companies"]]
+        # 收入构成文件坏了（缺 member 列）：页面生成出错，记进 problems，首页卡片不加链接
+        with open(os.path.join(self.d, "segments.csv"), "w", encoding="utf-8") as f:
+            f.write("fiscal_year,fiscal_period,axis,value\n2026,Q1,product,5\n")
+        info = build_site(ROOT, os.path.join(self.tmp, "_site"), reg, "2026-12-06", data_root=os.path.join(self.tmp, "data"))
+        self.assertEqual(info["pages"], ["index.html"])
+        self.assertIn("demo 的页面没有生成", info["problems"][0])
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "_site", "c", "demo")))
+        with open(os.path.join(self.tmp, "_site", "index.html"), encoding="utf-8") as f:
+            self.assertNotIn('href="c/demo/"', f.read())
+        # 还没有数据：不生成页面
+        os.remove(os.path.join(self.d, "income.csv"))
+        info = build_site(ROOT, os.path.join(self.tmp, "_site"), reg, "2026-12-06", data_root=os.path.join(self.tmp, "data"))
+        self.assertEqual(info["pages"], ["index.html"])
+        self.assertIn("还没有数据", info["problems"][0])
+
+
+if __name__ == "__main__":
+    unittest.main()
