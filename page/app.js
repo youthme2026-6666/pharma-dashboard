@@ -1,4 +1,5 @@
-// 礼来财务看板：页面绘制。页面上的数字都来自附带的数据文件或 calcs.js 里的计算。
+// 公司财务看板：页面绘制。页面上的数字都来自附带的数据文件或 calcs.js 里的计算。
+// 礼来是标准页面；其他公司用同一份页面，公司自己的分组、地区名、财年等由 window.__COMPANY__ 给出（agent/core/pagedata.py 生成），没有时按礼来。
 // 期间：季度（2026Q3）或年度（2025；当年未满四个季度时为年初至今），整页共用一个所选期间，参数名 q。
 // 页面状态：更新页面时旧对象会被保留，所以逐项补齐，不能只在第一次创建时给默认值。
 const L = (window.__lly = window.__lly || {});
@@ -7,13 +8,20 @@ if (typeof L.openRev !== 'boolean') L.openRev = false;
 if (!L.openArea || typeof L.openArea !== 'object') L.openArea = {};
 if (!L.openBs || typeof L.openBs !== 'object') L.openBs = {};
 
-const AREAS = ['Cardiometabolic Health', 'Oncology', 'Immunology', 'Neuroscience', 'Other'];
-const AREA_ZH = { 'Cardiometabolic Health': '心血管代谢', Oncology: '肿瘤', Immunology: '免疫', Neuroscience: '神经科学', Other: '其他' };
-const REGION_ZH = { 'U.S.': '美国', 'Outside U.S.': '美国以外', Europe: '欧洲', Japan: '日本', China: '中国', ROW: '其他地区', 'Total Revenue': '全球' };
+const CO = window.__COMPANY__ || {};
+const AREAS = CO.areas || ['Cardiometabolic Health', 'Oncology', 'Immunology', 'Neuroscience', 'Other'];
+const AREA_ZH = CO.area_zh || { 'Cardiometabolic Health': '心血管代谢', Oncology: '肿瘤', Immunology: '免疫', Neuroscience: '神经科学', Other: '其他' };
+const REGION_ZH = Object.assign({ 'U.S.': '美国', 'Outside U.S.': '美国以外', Europe: '欧洲', Japan: '日本', China: '中国', ROW: '其他地区', 'Total Revenue': '全球' }, CO.region_zh || {});
+// 财年不按自然年的公司（如美敦力）期间写成“2027 财年”；LBL 覆盖个别报表行的中文名，TERM 指向术语表里更合适的英文。
+const FY = CO.fiscal ? ' 财年' : ' 年';
+const LBL = CO.labels || {};
+const TERM = CO.terms || {};
+const lbl = (k, zh) => LBL[k] || zh;
+const termEn = (k) => enOf('terms', TERM[k] || k);
 const TYPE_ORDER = ['获批', '并购', '业绩说明', '定价与可及', '临床', '产能'];
 const TYPE_SYMBOL = { 获批: d3.symbolCircle, 并购: d3.symbolDiamond, 业绩说明: d3.symbolSquare, 定价与可及: d3.symbolTriangle, 临床: d3.symbolStar, 产能: d3.symbolCross };
 const DEFAULTS = { tv: 'area', tm: 'total', tg: 'q', ol: 'margin', cv: 'area', rg: 'Total Revenue', hm: 'rev', cmp: 'yoy', et: '全部', bsv: 'assets' };
-const FLOW = { cost_of_sales: ['营业成本', 4], rnd: ['研发', 1], msa: ['销售及管理', 2], acquired_iprd: ['外购在研项目', 3], impairment_restructuring: ['减值与重组', 6], other_expense: ['其他净支出', 7], income_tax: ['所得税', 5], net_income: ['净利润', 0] };
+const FLOW = { cost_of_sales: ['营业成本', 4], rnd: ['研发', 1], msa: [lbl('flow_msa', '销售及管理'), 2], acquired_iprd: ['外购在研项目', 3], impairment_restructuring: ['减值与重组', 6], other_opex: ['其他营业费用', 6], other_expense: ['其他净支出', 7], income_tax: ['所得税', 5], net_income: ['净利润', 0] };
 const PRV_KEYS = [['volume', '销量', 0], ['price', '价格', 3], ['rate', '汇率', 6]];
 // 热力图只列出最近 HEAT_WINDOW 个季度收入合计不少于 HEAT_MIN（百万美元）的产品。
 const HEAT_WINDOW = 4;
@@ -24,9 +32,10 @@ const STMT = [
   ['cost_of_sales', '营业成本', ''],
   ['gross_margin', '毛利', 'sum', 'ng_gross_margin'],
   ['rnd', '研发费用', ''],
-  ['msa', '销售及管理费用', ''],
-  ['acquired_iprd', '外购在研项目及里程碑', ''],
+  ['msa', lbl('msa', '销售及管理费用'), ''],
+  ['acquired_iprd', lbl('acquired_iprd', '外购在研项目及里程碑'), ''],
   ['impairment_restructuring', '资产减值、重组及其他特殊费用', ''],
+  ['other_opex', '其他营业费用（由营业利润倒算）', ''],
   ['operating_income', '营业利润', 'sum', 'ng_operating_income'],
   ['other_net', '其他收支净额', ''],
   ['pretax_income', '税前利润', 'sum'],
@@ -54,12 +63,16 @@ const BS_TREE = [
   { key: 'total_equity', label: '股东权益', sum: true },
   { key: 'total_liabilities_equity', label: '负债和股东权益合计', sum: true },
 ];
-const BS_LABEL = {
+const BS_LABEL = Object.assign({
   cash_and_sti: '现金及短期投资', accounts_receivable: '应收账款', inventories: '存货', other_current_assets: '其他流动资产（含其他应收款、预付款）',
   investments: '长期投资', goodwill_intangibles: '商誉及其他无形资产', ppe: '固定资产（净额）', other_noncurrent_assets: '其他非流动资产（含递延所得税资产）',
   short_term_debt: '短期借款及一年内到期的长期债务', accounts_payable: '应付账款', sales_rebates: '应付销售返利及折扣', other_current_liabilities: '其他流动负债',
   long_term_debt: '长期债务', other_noncurrent_liabilities: '其他非流动负债（含退休福利、长期应交税费）',
-};
+}, CO.bs_labels || {});
+// 结构条和图例的短名：公司只披露合计时（例如非流动资产没有细分），用 bs_short 换成“非流动资产（未细分）”这样的名字。
+[BS_ASSETS, BS_CLAIMS].forEach((defs) => defs.forEach((d) => {
+  if (CO.bs_short && CO.bs_short[d[0]]) d[1] = CO.bs_short[d[0]];
+}));
 
 // 数字格式：用 ASCII 负号，千分位用逗号。
 const LOC = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['$', ''], minus: '-' });
@@ -115,8 +128,8 @@ const quartersIn = (p) => (isYear(p) ? allQ().filter((q) => q.startsWith(p)) : p
 const inPer = (q, p) => (isYear(p) ? String(q).startsWith(p) : q === p);
 const perName = (p) => {
   if (!p) return '—';
-  if (isYear(p)) return `${p} 年${YTD_ZH[monthsOf(p)] || '全年'}`;
-  return `${p.slice(0, 4)} 年第 ${p.slice(5)} 季度`;
+  if (isYear(p)) return `${p}${FY}${YTD_ZH[monthsOf(p)] || '全年'}`;
+  return `${p.slice(0, 4)}${FY}第 ${p.slice(5)} 季度`;
 };
 const perTick = (p) => (isYear(p) ? (monthsOf(p) < 12 ? `${p} ${YTD_ZH[monthsOf(p)]}` : `${p} 全年`) : `${p.slice(2, 4)}Q${p.slice(5)}`);
 const qTick = (q) => `${q.slice(2, 4)}Q${q.slice(5)}`;
@@ -148,6 +161,9 @@ const withEn = (node, en) => {
 };
 // 纯文字的场合（提示框标题和行名）用“中文 English”
 const zhEn = (zh, en) => (en ? `${zh} ${en}` : zh);
+// 分组、地区的英文：术语表里有就用术语表；没有时（其他公司自己的分组名）用数据里的英文原名。
+const areaEn = (a) => enOf('areas', a) || (AREA_ZH[a] && AREA_ZH[a] !== a ? a : '');
+const regionEn = (r) => enOf('regions', r) || (REGION_ZH[r] && REGION_ZH[r] !== r ? r : '');
 
 // 加载与失败状态：图表留空并显示骨架，文字放回“—”，失败时显示一行提示。
 const BAD = ['error', 'connect', 'declined', 'missing'];
@@ -294,7 +310,7 @@ dash.draw('ysel', (sel) => {
     sel.replaceChildren();
     return;
   }
-  sel.replaceChildren(...ys.slice().reverse().map((y) => new Option(`${y} 年`, y)));
+  sel.replaceChildren(...ys.slice().reverse().map((y) => new Option(`${y}${FY}`, y)));
   sel.value = p.slice(0, 4);
   sel.onchange = () => {
     const y = sel.value, cur = selPer();
@@ -359,6 +375,12 @@ dash.draw('mixnum', (el) => {
   }
   el.replaceChildren(markEl('span', 'mix_p', k, whereOf({ period: p }), k.endsWith('_share') ? fPct(Number(v)) : fYi(Number(v))));
 });
+// 重点产品的名字（礼来以外的公司：最近四个季度收入最高的产品）
+dash.draw('mixname', (el) => {
+  if (!guard(el, ['mix_p'])) return;
+  const row = rowsOf('mix_p').find((r) => r.focus_name);
+  el.textContent = row ? row.focus_name : '—';
+});
 
 let gradSeq = 0;
 const sparkline = (el, rows, k, endIndex, colorValue) => {
@@ -405,7 +427,7 @@ dash.draw('trendlegend', (el) => {
     const sw = make('span', 'ly-sw');
     sw.style.background = byArea ? areaColor(k) : seriesColor(k, rank.get(k));
     it.append(sw, document.createTextNode(byArea ? AREA_ZH[k] || k : k));
-    if (byArea) withEn(it, enOf('areas', k));
+    if (byArea) withEn(it, areaEn(k));
     return it;
   });
   if (!yearly && param('ol') === 'margin') {
@@ -454,7 +476,9 @@ dash.draw('trend', (el) => {
   const y = d3.scaleLinear([lo, hi], [bottom, topY]).nice(5);
   const ticks = y.ticks(5);
   const leftW = Math.ceil(textWidth(svg, ticks.map((t) => fInt(t)), 'ly-tick')) + 12;
-  const margin = new Map(kpi.filter((r) => r.kind === 'q').map((r) => [r.period, r.op_margin == null ? null : Number(r.op_margin)]));
+  // 营业利润率超出 ±100% 的季度（收入很小的公司）不画进折线，否则右轴会被拉得看不清；悬停提示里照常显示。
+  const marginAll = new Map(kpi.filter((r) => r.kind === 'q').map((r) => [r.period, r.op_margin == null ? null : Number(r.op_margin)]));
+  const margin = new Map([...marginAll].map(([p, v]) => [p, v != null && Math.abs(v) <= 1 ? v : null]));
   const mVals = table.map((o) => margin.get(o.period)).filter((v) => v != null);
   const yM = d3.scaleLinear([Math.min(0, d3.min(mVals) ?? 0), Math.max(0.1, d3.max(mVals) ?? 0.1)], [bottom, topY]).nice(4);
   const rightW = withLine ? Math.ceil(textWidth(svg, yM.ticks(4).map((t) => fPct0(t)), 'ly-tick')) + 12 : 8;
@@ -518,14 +542,14 @@ dash.draw('trend', (el) => {
       hoverBand.attr('x', x(o.period) - off).attr('fill-opacity', 0.05);
       const [px, py] = d3.pointer(event, el);
       showTip(tip, el, px, py, (t) => {
-        tipHead(t, yearly ? `${o.period} 年${o.n < 4 ? `（前 ${o.n} 个季度）` : ''}` : perName(o.period));
+        tipHead(t, yearly ? `${o.period}${FY}${o.n < 4 ? `（前 ${o.n} 个季度）` : ''}` : perName(o.period));
         keys.slice().reverse().forEach((k) => {
           if (o[k] == null || o[k] === 0) return;
           tipLine(t, colorOf(k), nameOf(k), tm === 'delta' ? `${signYi(o[k])} 亿` : `${yiText(o[k])} 亿`);
         });
         const sum = d3.sum(keys, (k) => o[k] || 0);
         tipLine(t, null, tm === 'delta' ? '合计变化' : '合计', tm === 'delta' ? `${signYi(sum)} 亿美元` : `${yiText(sum)} 亿美元`);
-        if (withLine && margin.get(o.period) != null) tipLine(t, null, '营业利润率', fPct(margin.get(o.period)));
+        if (withLine && marginAll.get(o.period) != null) tipLine(t, null, '营业利润率', fPct(marginAll.get(o.period)));
         if (!yearly) tipEvents(t, events.filter((e) => e.quarter === o.period));
       });
       if (!yearly) setHover(o.period);
@@ -544,9 +568,10 @@ const mixItems = () => {
   const cv = param('cv'), rows = rowsOf(mixSource());
   if (!rows) return null;
   const here = rows.filter((r) => r.period === viewPer());
-  if (cv === 'area') return AREAS.map((a) => here.find((r) => r.area === a)).filter(Boolean).map((r) => ({ key: r.area, name: AREA_ZH[r.area] || r.area, en: enOf('areas', r.area), value: Number(r.total), share: Number(r.share), change: r.yoy == null ? null : Number(r.yoy), color: areaColor(r.area) }));
+  if (cv === 'area') return AREAS.map((a) => here.find((r) => r.area === a)).filter(Boolean).map((r) => ({ key: r.area, name: AREA_ZH[r.area] || r.area, en: areaEn(r.area), value: Number(r.total), share: Number(r.share), change: r.yoy == null ? null : Number(r.yoy), color: areaColor(r.area) }));
   if (cv === 'product') return here.slice().sort((a, b) => a.rank - b.rank).filter((r) => Number(r.total) !== 0).map((r) => ({ key: r.series, name: r.series, value: Number(r.total), share: Number(r.share), change: r.yoy == null ? null : Number(r.yoy), color: seriesColor(r.series, r.rank), product: r.series !== '其他产品' }));
-  return here.map((r, i) => ({ key: r.region, name: REGION_ZH[r.region] || r.region, en: enOf('regions', r.region), value: Number(r.revenue), share: Number(r.share), change: r.total_change == null ? null : Number(r.total_change), color: color(i) }));
+  // 同比：公司公布的增速优先（礼来）；没有时用 region_p 算出的 yoy。
+  return here.map((r, i) => ({ key: r.region, name: REGION_ZH[r.region] || r.region, en: regionEn(r.region), value: Number(r.revenue), share: Number(r.share), change: r.total_change != null ? Number(r.total_change) : r.yoy != null ? Number(r.yoy) : null, color: color(i) }));
 };
 const highlightMix = (key) => {
   document.querySelectorAll('.ly-donut path[data-key]').forEach((p) => p.classList.toggle('ly-dim', key != null && p.dataset.key !== key));
@@ -575,6 +600,10 @@ dash.draw('mixlist', (el) => {
   const items = mixItems();
   el.replaceChildren();
   if (!items) return;
+  if (!items.length) {
+    el.append(make('p', 'ly-card-note', '这个期间没有这一维度的数据。'));
+    return;
+  }
   items.forEach((it) => {
     const row = make(it.product ? 'button' : 'div', 'ly-mixrow');
     row.dataset.key = it.key;
@@ -650,7 +679,7 @@ dash.draw('flow', (el) => {
     const row = make('div', 'ly-flowrow');
     const sw = make('span', 'ly-sw');
     sw.style.background = color(FLOW[r.item][1]);
-    row.append(sw, withEn(make('span', 'ly-flowname', FLOW[r.item][0]), enOf('terms', r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.share))));
+    row.append(sw, withEn(make('span', 'ly-flowname', FLOW[r.item][0]), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.share))));
     row.addEventListener('pointerenter', () => highlightFlow(r.item));
     row.addEventListener('pointerleave', () => highlightFlow(null));
     legRows.set(r.item, row);
@@ -659,7 +688,8 @@ dash.draw('flow', (el) => {
   el.append(legend);
   const notes = [];
   if (net && Number(net.amount) < 0) notes.push(`当期净亏损 ${yiText(-Number(net.amount))} 亿美元：各项支出合计超过营收，竖线右侧的斜纹部分即超出的金额。`);
-  if (inflow) notes.push(`当期其他收支为净收益 ${yiText(Number(inflow.amount))} 亿美元，所以各项去向合计略高于营收（竖线右侧的斜纹部分）。`);
+  const what = rows.some((r) => r.item === 'other_opex') ? '其他收支和其他营业收益合计' : '其他收支';
+  if (inflow) notes.push(`当期${what}为净收益 ${yiText(Number(inflow.amount))} 亿美元，所以各项去向合计略高于营收（竖线右侧的斜纹部分）。`);
   if (notes.length) el.append(make('p', 'ly-flownote', notes.join(' ')));
 });
 
@@ -724,7 +754,7 @@ dash.draw('bsbars', (el) => {
       seg.addEventListener('pointermove', (event) => {
         const [px, py] = d3.pointer(event, el);
         showTip(tip, el, px, py, (t) => {
-          tipHead(t, `${zhEn(BS_LABEL[key] || label, enOf('terms', key))} · ${r.as_of}`);
+          tipHead(t, `${zhEn(BS_LABEL[key] || label, termEn(key))} · ${r.as_of}`);
           tipLine(t, null, '金额', `${yiText(Number(r.value))} 亿美元`);
           tipLine(t, null, '占总资产', fPct(Number(r.pct_assets)));
           tipLine(t, null, '比去年同期', r.yoy == null ? '—' : fSPct(Number(r.yoy)));
@@ -752,7 +782,7 @@ dash.draw('bsbars', (el) => {
       const sw = make('span', 'ly-sw');
       sw.style.background = bsColor(ci);
       sw.style.opacity = String(alpha);
-      line.append(sw, withEn(make('span', 'ly-flowname', label), enOf('terms', key)), make('span', 'ly-num', `${yiText(Number(r.value))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.pct_assets))));
+      line.append(sw, withEn(make('span', 'ly-flowname', label), termEn(key)), make('span', 'ly-num', `${yiText(Number(r.value))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.pct_assets))));
       line.addEventListener('pointerenter', () => hl(key));
       line.addEventListener('pointerleave', () => hl(null));
       legMap.set(key, line);
@@ -827,7 +857,9 @@ dash.draw('bstrend', (el) => {
 
 dash.draw('bslegend', (el) => {
   if (!guard(el, ['bs_lines'], 'chart')) return;
-  const defs = param('bsv') === 'claims' ? BS_CLAIMS : BS_ASSETS;
+  // 只列出这家公司披露过的项目（礼来全部都有）
+  const have = new Set(rowsOf('bs_lines').filter((r) => r.kind === 'q').map((r) => r.line));
+  const defs = (param('bsv') === 'claims' ? BS_CLAIMS : BS_ASSETS).filter((d) => have.has(d[0]));
   const items = defs.map(([, label, ci, alpha]) => {
     const it = make('span', 'ly-leg');
     const sw = make('span', 'ly-sw');
@@ -872,13 +904,13 @@ dash.draw('bsstmt', (el) => {
       });
       lab.append(b);
     } else lab.append(document.createTextNode(node.label));
-    withEn(lab, enOf('terms', node.key));
+    withEn(lab, termEn(node.key));
     row.append(lab, ...cell(node.key));
     box.append(row);
     if (node.kids && L.openBs[node.key]) node.kids.forEach((kid) => {
       if (!vals.get(kid)) return;
       const krow = make('div', 'ly-srow ly-srow-l1');
-      krow.append(withEn(make('span', 'ly-slabel', BS_LABEL[kid] || kid), enOf('terms', kid)), ...cell(kid));
+      krow.append(withEn(make('span', 'ly-slabel', BS_LABEL[kid] || kid), termEn(kid)), ...cell(kid));
       box.append(krow);
     });
   });
@@ -900,7 +932,7 @@ dash.draw('rgsel', (el) => {
   const cur = selRegion(), regs = pvRegions();
   const ordered = [...regs.filter((r) => /total/i.test(r)), ...regs.filter((r) => !/total/i.test(r))];
   el.replaceChildren(...ordered.map((r) => {
-    const b = withEn(make('button', null, REGION_ZH[r] || r), enOf('regions', r));
+    const b = withEn(make('button', null, REGION_ZH[r] || r), regionEn(r));
     b.type = 'button';
     b.setAttribute('aria-pressed', String(r === cur));
     b.addEventListener('click', () => dash.setParams({ rg: r }));
@@ -946,7 +978,7 @@ dash.draw('prv', (el) => {
       hoverBand.attr('x', x(d.quarter) - off).attr('fill-opacity', 0.05);
       const [px, py] = d3.pointer(event, el);
       showTip(tip, el, px, py, (t) => {
-        tipHead(t, `${perName(d.quarter)} · ${zhEn(REGION_ZH[rg] || rg, enOf('regions', rg))}`);
+        tipHead(t, `${perName(d.quarter)} · ${zhEn(REGION_ZH[rg] || rg, regionEn(rg))}`);
         PRV_KEYS.forEach(([k, name, ci]) => tipLine(t, color(ci), zhEn(name, enOf('terms', k)), d[k] == null ? 'NM' : fSPct0(d[k])));
         tipLine(t, null, '合计增速', d.total == null ? 'NM' : fSPct0(d.total));
       });
@@ -1113,7 +1145,7 @@ dash.draw('tree', (el) => {
     const [px, py] = d3.pointer(event, el);
     showTip(tip, el, px, py, (t) => {
       tipHead(t, `${d.data.name} · ${perName(per)}`);
-      tipLine(t, areaColor(d.data.area), zhEn(AREA_ZH[d.data.area] || d.data.area, enOf('areas', d.data.area)), `${fNum(d.value)} 百万美元`);
+      tipLine(t, areaColor(d.data.area), zhEn(AREA_ZH[d.data.area] || d.data.area, areaEn(d.data.area)), `${fNum(d.value)} 百万美元`);
       tipLine(t, null, '占总营收', fPct(Number(d.data.row.share)));
       tipLine(t, null, '同比', d.data.row.yoy == null ? '—' : fSPct(Number(d.data.row.yoy)));
     });
@@ -1291,7 +1323,7 @@ dash.draw('stmt', (el) => {
       dash.draw('stmt');
     }));
     else lab.append(document.createTextNode(label));
-    withEn(lab, enOf('terms', line));
+    withEn(lab, termEn(line));
     const ngRow = ng ? lines.get(ng) : null;
     if (ngRow) {
       const n = make('span', 'ly-sng');
@@ -1316,7 +1348,7 @@ dash.draw('stmt', (el) => {
           L.openArea[a] = !L.openArea[a];
           dash.draw('stmt');
         }));
-        withEn(alab, enOf('areas', a));
+        withEn(alab, areaEn(a));
         const aAmt = markEl('span', 'area_p', 'total', aw, fNum(Number(ar.total)));
         aAmt.className = 'ly-num';
         const aPct = markEl('span', 'area_p', 'share', aw, fPct(Number(ar.share)));
@@ -1362,6 +1394,13 @@ dash.draw('erows', (tb) => {
   if (!guard(tb, ['events'], 'table')) return;
   const et = param('et'), per = selPer(), qs = allQ();
   const rows = rowsOf('events').filter((e) => et === '全部' || e.type === et).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  if (!rows.length) {
+    const tr = document.createElement('tr'), td = make('td', 'ly-muted', '暂无收录的事件。');
+    td.colSpan = 5;
+    tr.append(td);
+    tb.replaceChildren(tr);
+    return;
+  }
   tb.replaceChildren(...rows.map((e) => {
     const tr = document.createElement('tr');
     tr.dataset.key = e.id;

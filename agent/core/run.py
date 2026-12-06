@@ -163,7 +163,7 @@ def main(argv=None, root=None):
             report.section("GPT 预算", ["本月已用约 %.2f 美元，上限 %.0f 美元" % (ctx.budget.spent(), ctx.budget.limit)])
     if args.mode in ("auto", "site") and not probs:
         info = build_site(root, os.path.join(root, "_site"), reg, today.isoformat())
-        report.section("网页", ["已生成 %d 个页面（共 %.0f KB）" % (len(info["pages"]), info["bytes"] / 1024)])
+        report.section("网页", ["已生成 %d 个页面（共 %.0f KB）" % (len(info["pages"]), info["bytes"] / 1024)] + ["提醒：" + p for p in info.get("problems", [])])
     report.write(os.path.join(root, "agent", "output"))
     return 1 if report.failed else 0
 

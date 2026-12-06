@@ -1,7 +1,9 @@
 """多公司网站：首页（按方向分组的公司）、每家公司的页面（/c/<id>/）、统一格式数据下载（/data/<id>/）。
 
-第 0 阶段的首页是静态生成的公司目录；横向比较表和通用公司页在第 2 阶段补上（见 agent/SPEC.md）。
-礼来沿用现有的细页面（agent/pipeline/site.py），加上返回首页的链接和中英术语表。
+首页是静态生成的公司目录；横向比较表在第 2 阶段补上（见 agent/SPEC.md）。
+公司页面以礼来的页面为标准（agent/pipeline/site.py，page/ 下同一份页面、计算和绘图代码）：
+礼来用自己的 7 份细数据；其他已上线公司用 agent/core/pagedata.py 把统一格式数据换算成同样的数据集。
+每个已上线公司都有页面，首页卡片的链接不会落空。
 """
 import html
 import json
@@ -10,6 +12,7 @@ import shutil
 
 from ..pipeline.site import build_site as build_deep_page
 from . import registry as RG
+from .pagedata import company_page
 from .store import UnifiedStore
 
 CURRENCY_YI = {"USD": "亿美元", "CNY": "亿元", "HKD": "亿港元", "EUR": "亿欧元", "GBP": "亿英镑", "DKK": "亿丹麦克朗", "CHF": "亿瑞士法郎", "JPY": "亿日元"}
@@ -52,7 +55,7 @@ def _pct(x, signed=False):
     return "—" if x is None else (("%+.1f%%" if signed else "%.1f%%") % (x * 100))
 
 
-def _card(co, info):
+def _card(co, info, linked=True):
     e = html.escape
     st_zh, st_en = STATUS.get(co["status"], (co["status"], co["status"]))
     head = '<div class="hm-name">%s<span class="hm-en">%s</span></div><div class="hm-code">%s</div>' % (
@@ -69,12 +72,13 @@ def _card(co, info):
             e(info["period"]), info["revenue"] / 100, unit, "hm-up" if (info["yoy"] or 0) >= 0 else "hm-down",
             _pct(info["yoy"], True), _pct(info["gross_margin"]), _pct(info["op_margin"]))
     inner = head + badge + body
-    if co["status"] == "active":
+    if co["status"] == "active" and linked:
         return '<a class="hm-card hm-live" href="c/%s/">%s</a>' % (e(co["id"]), inner)
     return '<div class="hm-card">%s</div>' % inner
 
 
-def render_home(root, reg, updated, data_root=None):
+def render_home(root, reg, updated, data_root=None, linked=None):
+    """linked：已生成页面的公司 id；不在其中的已上线公司卡片不加链接（页面生成失败时不会点出 404）。"""
     e = html.escape
     cos = [c for c in reg["companies"] if c.get("status") != "removed"]
     live = [c for c in cos if c["status"] == "active"]
@@ -87,7 +91,7 @@ def render_home(root, reg, updated, data_root=None):
             continue
         members.sort(key=lambda c: ({"active": 0, "onboarding": 1, "planned": 2, "paused": 3}.get(c["status"], 9), c["batch"], c["id"]))
         sections.append('<section class="hm-sec"><h2>%s <span class="hm-en">%s</span><span class="hm-count">%d</span></h2><div class="hm-grid">%s</div></section>' % (
-            e(cat["zh"]), e(cat["en"]), len(members), "".join(_card(c, infos.get(c["id"])) for c in members)))
+            e(cat["zh"]), e(cat["en"]), len(members), "".join(_card(c, infos.get(c["id"]), linked is None or c["id"] in linked) for c in members)))
     with open(os.path.join(root, "agent", "web", "theme.css"), encoding="utf-8") as f:
         css = f.read()
     return HOME.replace("{{css}}", css + HOME_CSS).replace("{{sections}}", "\n".join(sections)).replace(
@@ -95,31 +99,50 @@ def render_home(root, reg, updated, data_root=None):
 
 
 def build(root, out_dir, reg, updated, data_root=None):
-    """生成整个网站；返回 {pages, bytes}。"""
+    """生成整个网站；返回 {pages, bytes, problems}。
+
+    先生成各公司页面，再生成首页：一家公司的页面生成失败只记进 problems（工作流报告里显示），
+    首页上这家公司的卡片不加链接，其他公司照常。"""
     data_root = data_root or os.path.join(root, "data")
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
     glossary = load_glossary(root)
-    doc = render_home(root, reg, updated, data_root)
-    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(doc)
-    pages, total = ["index.html"], len(doc.encode("utf-8"))
+    pages, total, problems, linked = [], 0, [], set()
     for co in reg["companies"]:
         if co.get("status") != "active":
             continue
         src = os.path.join(data_root, co["id"])
-        if co["source"] == "lilly_deep":
-            info = build_deep_page(root, os.path.join(out_dir, "c", co["id"]), updated=updated, data_dir=src, home="../../", glossary=glossary)
+        page_dir = os.path.join(out_dir, "c", co["id"])
+        if co["source"] != "lilly_deep" and not os.path.exists(os.path.join(src, "income.csv")):
+            problems.append("%s 还没有数据，没有生成页面" % co["id"])
+            continue
+        try:
+            if co["source"] == "lilly_deep":
+                info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary)
+            else:
+                info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
+                                       company=company_page(src, co, glossary))
+        except Exception as ex:  # noqa: BLE001 — 一家公司的页面出错不影响其他公司
+            if os.path.isdir(page_dir):
+                shutil.rmtree(page_dir)
+            problems.append("%s 的页面没有生成：%s" % (co["id"], ex))
+        else:
             pages.append("c/%s/index.html" % co["id"])
             total += info["bytes"]
+            linked.add(co["id"])
         dl = os.path.join(out_dir, "data", co["id"])
         os.makedirs(dl, exist_ok=True)
         for fn in ("income.csv", "balance.csv", "cashflow.csv", "segments.csv", "events.json", "meta.json"):
             if os.path.exists(os.path.join(src, fn)):
                 shutil.copy(os.path.join(src, fn), os.path.join(dl, fn))
+    doc = render_home(root, reg, updated, data_root, linked=linked)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(doc)
+    pages.insert(0, "index.html")
+    total += len(doc.encode("utf-8"))
     open(os.path.join(out_dir, ".nojekyll"), "w").close()
-    return {"pages": pages, "bytes": total}
+    return {"pages": pages, "bytes": total, "problems": problems}
 
 
 HOME_CSS = """

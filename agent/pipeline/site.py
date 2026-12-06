@@ -1,4 +1,7 @@
-"""生成独立网页版（GitHub Pages）：沿用 page/ 下同一份页面、计算和绘图代码，数据来自 data/。"""
+"""生成独立网页版（GitHub Pages）：沿用 page/ 下同一份页面、计算和绘图代码，数据来自 data/。
+
+礼来的页面是标准页面；其他公司传入 company（agent/core/pagedata.py 的 company_page 结果），
+用同一份页面，数据换成由统一格式换算的 7 个数据集，公司专属文字按 data-co 替换。"""
 import csv
 import datetime as dt
 import html
@@ -44,8 +47,9 @@ def _wrap(code, name):
     return "(function () {\n" + code + "\n}).call(this);\n//# sourceURL=" + name + "\n"
 
 
-def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None):
-    """home：首页的相对地址（多公司网站里显示“返回全部公司”）；glossary：中英术语表（agent/glossary.json），页面据此显示英文。"""
+def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None, company=None):
+    """home：首页的相对地址（多公司网站里显示“返回全部公司”）；glossary：中英术语表（agent/glossary.json），页面据此显示英文；
+    company：其他公司的页面内容（见 agent/core/pagedata.py），不传时生成礼来页面。"""
     page_dir, web_dir = os.path.join(root, "page"), os.path.join(root, "agent", "web")
     data_dir = data_dir or os.path.join(root, "data", "lly")
     with open(os.path.join(page_dir, "index.html"), encoding="utf-8") as f:
@@ -55,13 +59,22 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(os.path.join(out_dir, "data"))
-    rows = load_rows(data_dir)
-    latest = latest or max(r["quarter"] for r in rows["income_statement"])
+    if company:
+        from ..core.pagedata import apply_subs
+        rows = {n: [{k: _cell(v) for k, v in r.items()} for r in company["rows"][n]] for n in NAMES}
+        body = apply_subs(body, company["subs"])
+        for fn, _ in company["downloads"]:
+            shutil.copy(os.path.join(data_dir, fn), os.path.join(out_dir, "data", fn))
+        links = " · ".join('<a href="data/%s">%s</a>' % (fn, html.escape(t)) for fn, t in company["downloads"])
+    else:
+        rows = load_rows(data_dir)
+        for n in NAMES:
+            fn = n + (".json" if n == "events" else ".csv")
+            shutil.copy(os.path.join(data_dir, fn), os.path.join(out_dir, "data", fn))
+        links = " · ".join('<a href="data/%s">%s</a>' % (n + (".json" if n == "events" else ".csv"), html.escape(t)) for n, t in FILES.items())
+    quarters = [r["quarter"] for r in rows["income_statement"]]
+    latest = latest or (max(quarters) if quarters else "—")
     updated = updated or dt.date.today().isoformat()
-    for n in NAMES:
-        fn = n + (".json" if n == "events" else ".csv")
-        shutil.copy(os.path.join(data_dir, fn), os.path.join(out_dir, "data", fn))
-    links = " · ".join('<a href="data/%s">%s</a>' % (n + (".json" if n == "events" else ".csv"), html.escape(t)) for n, t in FILES.items())
 
     def read(path):
         with open(path, encoding="utf-8") as f:
@@ -72,6 +85,8 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
         return "<script>\n" + code.replace("</script", "<\\/script") + "\n</script>"
 
     data_js = "window.__DASH_DATA__ = " + json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
+    if company:
+        data_js += "\nwindow.__COMPANY__ = " + json.dumps(company["profile"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
     if glossary:
         data_js += "\nwindow.__GLOSSARY__ = " + json.dumps(glossary, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
     nav = ('<nav class="site-nav"><a href="%s">← 医药行业财务看板 <span class="site-en">All companies</span></a></nav>' % html.escape(home)) if home else ""
@@ -91,6 +106,12 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
             script("dash.__start();"),
         ]),
     }
+    if company:
+        parts["title"] = html.escape(company["title"])
+        parts["description"] = html.escape(company["description"])
+        parts["source"] = html.escape(company["footer"])
+    else:
+        parts.update(title=LILLY_TITLE, description=LILLY_DESCRIPTION, source=LILLY_SOURCE)
     doc = TEMPLATE
     for k, v in parts.items():
         doc = doc.replace("{{" + k + "}}", v)
@@ -100,14 +121,18 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
     return {"files": sorted(os.listdir(out_dir)), "rows": {k: len(v) for k, v in rows.items()}, "bytes": len(doc.encode("utf-8"))}
 
 
+LILLY_TITLE = "礼来财务看板 · Eli Lilly"
+LILLY_DESCRIPTION = "礼来（Eli Lilly）季度财务数据看板：营收、利润、产品、价格与销量、资产负债表和重大事件，每天自动检查更新。"
+LILLY_SOURCE = "非官方看板，仅供参考，不构成投资建议。数据来自礼来向美国证监会（SEC）提交的 10-Q、10-K 和 8-K 业绩新闻稿；2026 年第三季度及以前的细分产品和分地区明细来自礼来投资者关系网站的财务数据表。"
+
 TEMPLATE = """<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>礼来财务看板 · Eli Lilly</title>
+<title>{{title}}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect x=%271%27 y=%279%27 width=%273%27 height=%276%27 fill=%27%232a78d6%27/%3E%3Crect x=%276.5%27 y=%275%27 width=%273%27 height=%2710%27 fill=%27%231baf7a%27/%3E%3Crect x=%2712%27 y=%271%27 width=%273%27 height=%2714%27 fill=%27%23eb6834%27/%3E%3C/svg%3E">
-<meta name="description" content="礼来（Eli Lilly）季度财务数据看板：营收、利润、产品、价格与销量、资产负债表和重大事件，每天自动检查更新。">
+<meta name="description" content="{{description}}">
 <style>
 {{css}}
 </style>
@@ -119,7 +144,7 @@ TEMPLATE = """<!doctype html>
 {{body}}
 </main>
 <footer class="site-foot">
-<p>非官方看板，仅供参考，不构成投资建议。数据来自礼来向美国证监会（SEC）提交的 10-Q、10-K 和 8-K 业绩新闻稿；2026 年第三季度及以前的细分产品和分地区明细来自礼来投资者关系网站的财务数据表。</p>
+<p>{{source}}</p>
 <p>数据每天自动检查，最近更新 {{updated}}，最新季度 {{latest}}。下载数据：{{links}}</p>
 </footer>
 <script src="{{d3}}"></script>
