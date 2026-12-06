@@ -150,6 +150,7 @@ GPT（OpenAI Responses API）                           ▼
 | `events.json` | 一个事件 | id, date, quarter, type, product, title, title_en, url | GPT 联网检索 + 规则核对（第 8 节） |
 
 治疗领域固定为 5 个：Cardiometabolic Health（心血管代谢）、Oncology（肿瘤）、Immunology（免疫）、Neuroscience（神经科学）、Other（其他）。
+历史数据的处理：2023 年的分产品收入原表以美元计，抽取时已换算成百万美元；早年的 Diabetes 统一改称 Cardiometabolic Health；没有减值费用的季度补 0（经营业利润勾稽验证）。
 事件类型固定为 6 个：获批、并购、业绩说明、定价与可及、临床、产能。
 
 ---
