@@ -42,7 +42,7 @@ def code_hash():
     """解析程序的指纹：sec*.py 有改动就变，用来决定要不要重新回测、重新生成数据。"""
     h = hashlib.sha1()
     d = os.path.dirname(os.path.abspath(__file__))
-    for name in ("sec.py", "sec_facts.py", "sec_xbrl.py", "sec_foreign.py"):
+    for name in ("sec.py", "sec_facts.py", "sec_xbrl.py", "sec_foreign.py", "sec_release.py"):
         with open(os.path.join(d, name), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:12]

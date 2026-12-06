@@ -479,7 +479,7 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
     known = sorted(facts.filings)
     have_data = os.path.exists(os.path.join(ctx.data_dir(co["id"]), "income.csv"))
     if (run.state.get("foreign_filings") == known and run.state.get("code_hash") == code_hash and have_data
-            and not force):
+            and not force and run.state.get("cadence") != "y"):      # 季度数来自业绩公告的公司每次都看有没有新公告
         res.notes.append(("SEC", ["没有新的 20-F/6-K"]))
         run.state["last_check"] = ctx.today.isoformat()
         if write_state:
@@ -509,14 +509,54 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
              if rows["income"] and all(r.get(k) is None for r in rows["income"])]
     if empty:
         res.notes.append(("没有披露（留空）", ["%s：XBRL 里没有对应的标准科目" % "、".join(empty)]))
-    if needs_interim(built):
-        res.skipped = ("只有 20-F 全年数：季度和半年数只在新闻稿里（6-K 没有 XBRL），页面要按季度或半年展示，"
-                       "这家公司等季度数接入后再上线")
-        rows = None
     run.state.update(code_hash=code_hash, last_check=ctx.today.isoformat(), foreign_filings=known, taxonomy=tax,
                      cadence=built.cadence, periods=len(built.rows["income"]))
     if write_state:
         run.save()
     run.tols = tols
     res._run = run
+    if needs_interim(built):
+        if not write_state:
+            res.skipped = "只有 20-F 全年数；季度数来自业绩公告（回测不读公告）"
+            return None
+        return from_releases(co, ctx, res, rows)
+    return rows
+
+
+def from_releases(co, ctx, res, xbrl_rows):
+    """6-K 里没有 XBRL 的公司：季度数从业绩公告读（sec_release.py，用港股、A 股那套核对），
+    每个全年再和 20-F 的 XBRL 对一遍（营收、税前利润、净利润、归母净利润、总资产，各差不超过 1 百万：两边都按百万四舍五入）。"""
+    from . import cn_pdf as P
+    from . import sec_release as R
+    rr = P.run_update(co, ctx, R)
+    res.checks += rr.checks
+    res.warnings += rr.warnings
+    res.notes += rr.notes
+    if not rr.rows:
+        res.skipped = rr.skipped or "季度业绩公告还没有读完（见提醒）"
+        return None
+    rows = dict(rr.rows)
+    rows["segments"] = []
+    xi = {(r["fiscal_year"], r["fiscal_period"]): r for r in xbrl_rows["income"]}
+    xb = {r["period_end"]: r for r in xbrl_rows["balance"]}
+    bad, n = [], 0
+    for r in rows["income"]:
+        x = xi.get((r["fiscal_year"], "FY")) if r["fiscal_period"] == "FY" else None
+        for f in ("revenue", "pretax_income", "net_income", "net_income_parent") if x else ():
+            if r.get(f) is not None and x.get(f) is not None:
+                n += 1
+                if abs(r[f] - x[f]) > 1.0:
+                    bad.append("%s 年 %s：业绩公告 %.1f，20-F %.1f" % (r["fiscal_year"], f, r[f], x[f]))
+    for r in rows["balance"]:
+        x = xb.get(r["period_end"])
+        if x and r.get("total_assets") is not None and x.get("total_assets") is not None:
+            n += 1
+            if abs(r["total_assets"] - x["total_assets"]) > 1.0:
+                bad.append("%s 总资产：业绩公告 %.1f，20-F %.1f" % (r["period_end"], r["total_assets"], x["total_assets"]))
+    if not n:
+        res.warnings.append("业绩公告里还没有可以和 20-F 比较的全年数")
+    else:
+        res.check("业绩公告的全年数 = 20-F（XBRL）", not bad, "；".join(bad[:6]))
+    if not bad and n:
+        res.notes.append(("与 20-F 核对", ["业绩公告的全年数和 20-F 的 XBRL 一致（比较了 %d 个数）" % n]))
     return rows

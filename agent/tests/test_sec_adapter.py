@@ -567,11 +567,18 @@ class TestAdapter(unittest.TestCase):
         self.assertEqual((res2.ok, res2.rows), (True, {}))
         self.assertIn("没有新的 10-K/10-Q", " ".join(l for t, ls in res2.notes for l in ls))
 
-    def test_foreign_issuer_annual_only_is_held_back(self):
-        """20-F 公司走 sec_foreign：诺和诺德的 6-K 没有 XBRL，只有全年数，数据不写、等季度数接入（不算失败）。"""
-        res = A.update(RG.get(self.reg, "nvo"), self.ctx())
+    def test_foreign_issuer_annual_only_reads_releases(self):
+        """20-F 公司走 sec_foreign：诺和诺德的 6-K 没有 XBRL，只有全年数，季度数要从业绩公告读（sec_release）；
+        这里没有公告样本（discover 换成空的），数据不写、不算失败。"""
+        from agent.adapters import sec_release
+        old = sec_release.discover
+        sec_release.discover = lambda *a, **k: []
+        try:
+            res = A.update(RG.get(self.reg, "nvo"), self.ctx())
+        finally:
+            sec_release.discover = old
         self.assertTrue(res.ok, res.errors)
-        self.assertIn("只有 20-F 全年数", res.skipped)
+        self.assertIn("业绩公告", res.skipped)
         self.assertFalse(res.rows)
         st = self.ctx().load_state("nvo")
         self.assertEqual((st["form_type"], st["taxonomy"], st["cadence"]), ("20-F", "ifrs-full", "y"))

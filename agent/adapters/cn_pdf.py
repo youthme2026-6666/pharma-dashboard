@@ -734,7 +734,7 @@ def unit_of(text):
             cur = _CUR_ZH[m2.group(1)]
         return {"元": 1e-6, "千元": 1e-3, "万元": 1e-2, "百万元": 1.0}[m.group(2)], cur
     cur_map = (("rmb", "CNY"), ("renminbi", "CNY"), ("us$", "USD"), ("usd", "USD"), ("us dollar", "USD"), ("united states dollar", "USD"),
-               ("hk$", "HKD"), ("hkd", "HKD"), ("hong kong dollar", "HKD"))
+               ("hk$", "HKD"), ("hkd", "HKD"), ("hong kong dollar", "HKD"), ("gbp", "GBP"), ("dkk", "DKK"), ("eur", "EUR"), ("chf", "CHF"))
     low = t.lower()
 
     def cur_in(s):
@@ -745,7 +745,7 @@ def unit_of(text):
     m = re.search(r"(rmb|renminbi|us\$|usd|hk\$|hkd)\s*'\s*000\b", low)
     if m:
         return 1e-3, cur_in(m.group(1))
-    m = re.search(r"(rmb|renminbi|us\$|usd|hk\$|hkd)\s*(?:in\s+)?(million|thousand)s?\b", low)
+    m = re.search(r"(rmb|renminbi|us\$|usd|hk\$|hkd|gbp|dkk|eur|chf)\s*(?:in\s+)?(million|thousand)s?\b", low)
     if m:
         return (1.0 if m.group(2) == "million" else 1e-3), cur_in(m.group(1))
     m = re.search(r"in (thousands|millions) of (renminbi|rmb|us dollars|united states dollars|hong kong dollars|hk\$|us\$)", low)
@@ -1465,8 +1465,13 @@ def process_doc(doc, company, ctx, http, records, style, old=None):
     """处理一份报告：下载 → 抽文字 → 找报表 → 拆行 → 对照 → 核对。返回 (record, 提醒)。
     record["status"]：ok / failed（数字核对不过）/ no_statements（找不到报表）。网络或 GPT 失败时抛异常，下次再试。"""
     fye = company.get("fiscal_year_end_month", 12)
-    pages = pdf_pages(http, doc["url"])
-    stmts = parse_document(pages, layout=lambda nums: pdf_layout(http, doc["url"], nums))
+    if doc.get("format") == "html":          # 外国发行人随 6-K 提交的业绩公告：报表已经按“本期 上期”写成文字（sec_release.py）
+        from . import sec_release
+        pages = sec_release.doc_pages(http, doc)
+        stmts = parse_document(pages)
+    else:
+        pages = pdf_pages(http, doc["url"])
+        stmts = parse_document(pages, layout=lambda nums: pdf_layout(http, doc["url"], nums))
     pe = doc_period_end(doc, fye)
     rec = {"doc": doc["id"], "title": doc["title"], "url": doc["url"], "published": doc["published"], "kind": doc["kind"],
            "fiscal_year": doc["fiscal_year"], "months": doc["months"], "period_end": pe.isoformat(),
