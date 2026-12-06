@@ -1,0 +1,797 @@
+{
+ "check_version": 3,
+ "doc": "2025-FY-rep",
+ "fiscal_year": 2025,
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    8
+   ],
+   "receivables": [
+    7
+   ],
+   "short_term_investments": [
+    3,
+    6
+   ],
+   "total_assets": [
+    5,
+    9
+   ],
+   "total_current_assets": [
+    9
+   ],
+   "total_current_liabilities": [
+    16
+   ],
+   "total_equity": [
+    23
+   ],
+   "total_liabilities": [
+    16,
+    19
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    25,
+    26
+   ],
+   "cfo": [
+    20
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    13
+   ],
+   "net_income": [
+    14
+   ],
+   "pretax_income": [
+    12
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    4
+   ],
+   "sga": [
+    3,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Bank balances and cash"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets at FVTPL",
+    "Financial assets at FVTPL"
+   ],
+   "total_assets": [
+    "[小计] Non-current assets",
+    "[小计] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_equity": [
+    "Total equity (deficits)"
+   ],
+   "total_liabilities": [
+    "[小计] Current liabilities",
+    "Lease liabilities"
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    "Purchase of property and equipment",
+    "Purchase of other intangible assets"
+   ],
+   "cfo": [
+    "NET CASH USED IN OPERATING ACTIVITIES"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of revenue"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income": [
+    "Loss for the year"
+   ],
+   "pretax_income": [
+    "Loss before tax"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Selling and marketing expenses",
+    "Administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
+ "months": 12,
+ "parse_version": 2,
+ "period_end": "2025-12-31",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2026-04-28",
+ "restatement_texts": [
+  "are Plan adopted by the Company and effective on March 15, 2019 as amended and restated on December 31, 2019 \"2021 Equity Incentive Plan\" the 2021 Equity Incentive P",
+  "ite blood cells \"Articles of Association\" or \"Articles\" the eighth amended and restated articles of association of our Company adopted on December 15, 2025, as amen",
+  "-IPO Equity Incentive Plans, which include: (i) 2019 Share Plan (as amended and restated on December 31, 2019) adopted on March 15, 2019; (ii) 2019 Equity Incentive P",
+  "ear (352,316) (17,096) Other comprehensive income (expense) Item that may be reclassified subsequently to profit or loss: Exchange differences arising on translation",
+  "by initial public offering, net of issuing costs – 274,984 – – – – – 274,984 Reclassification of financial liabilities recognized for preferential rights issued to",
+  "dit risk that are recognized in other comprehensive income are not subsequently reclassified to profit or loss; instead, they are transferred to accumulated losses upon",
+  "122,773 Changes in fair value 14,223 80,127 141,900 8,413 27,822 24,216 296,701 Reclassification of financial liabilities issued to investors to equity (45,213) (260,2",
+  "al liabilities of USD1,185,581,000 recognized for the preferential rights were reclassified to equity. 25. DEFERRED INCOME As at December 31, 2025 2024 USD'000 USD'000",
+  "on any of the terms of the options. The new plan was subsequently amended and restated on December 31, 2019 and August 13, 2020, respectively (collectively called",
+  "296,701 – 296,701 Finance costs 209 – – 209 New leases entered 5,454 – – 5,454 Reclassification of financial liabilities recognized for preferential rights issued to",
+  "shares from RSU – (7,862) 7,862 – – – Issue of shares 274,984 – – – – 274,984 Reclassification of financial liabilities recognized for preferential rights issued to"
+ ],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "f1bb366309972f41",
+  "cashflow": "b63d687564d22f3e",
+  "income": "a08e22b6c9984192"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "As at December 31,",
+    "2025 2024",
+    "NOTES USD'000 USD'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property and equipment",
+     "Non-current assets",
+     "7,402",
+     "6,979"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "5,766",
+     "2,459"
+    ],
+    [
+     "Other intangible assets",
+     "Non-current assets",
+     "267",
+     "274"
+    ],
+    [
+     "Financial assets at FVTPL",
+     "Non-current assets",
+     "718",
+     "246"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "1,552",
+     "635"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "15,705",
+     "10,593"
+    ],
+    [
+     "Financial assets at FVTPL",
+     "Current assets",
+     "53,933",
+     "–"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "27,007",
+     "7,467"
+    ],
+    [
+     "Bank balances and cash",
+     "Current assets",
+     "393,338",
+     "125,942"
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "474,278",
+     "133,409"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "29,686",
+     "28,002"
+    ],
+    [
+     "Amount due to a related party",
+     "Current liabilities",
+     "–",
+     "4,176"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "1,895",
+     "1,503"
+    ],
+    [
+     "Financial liabilities at FVTPL",
+     "Current liabilities",
+     "–",
+     "766,107"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "2,109",
+     "6,864"
+    ],
+    [
+     "Deferred income",
+     "Current liabilities",
+     "203",
+     "215"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "33,893",
+     "806,867"
+    ],
+    [
+     "Net current assets (liabilities)",
+     "Current liabilities",
+     "440,385",
+     "(673,458)"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "456,090",
+     "(662,865)"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liability",
+     "4,064",
+     "1,058"
+    ],
+    [
+     "Net assets (liabilities)",
+     "Non-current liability",
+     "452,026",
+     "(663,923)"
+    ],
+    [
+     "Treasury shares",
+     "Share capital 26 –* –*",
+     "–",
+     "(2,047)"
+    ],
+    [
+     "Share premium and reserves",
+     "Share capital 26 –* –*",
+     "452,026",
+     "(661,876)"
+    ],
+    [
+     "Total equity (deficits)",
+     "Share capital 26 –* –*",
+     "452,026",
+     "(663,923)"
+    ]
+   ],
+   "pages": [
+    138,
+    139
+   ],
+   "unit_text": "As at December 31,\n2025 2024\nNOTES USD'000 USD'000\nNon-current assets\nAs at December 31,\n2025 2024\nNOTES USD'000 USD'000\nNon-current assets\nProperty and equipment 15 7,402 6,979\nRight-of-use assets 16 5,766 2,459\nOther intangible assets 267 274\nFinancial assets at FVTPL 17 718 246\nOther non-current assets 18 1,552 635\n15,705 10,593\nCurrent assets\nFinancial assets at FVTPL 17 53,933 –"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "Year ended December 31,",
+    "2025 2024",
+    "USD'000 USD'000",
+    "OPERATING ACTIVITIES"
+   ],
+   "lines": [
+    [
+     "Loss for the year",
+     "USD'000 USD'000 OPERATING ACTIVITIES",
+     "(352,316)",
+     "(17,096)"
+    ],
+    [
+     "Bank interest income",
+     "Adjustments for:",
+     "(5,545)",
+     "(6,528)"
+    ],
+    [
+     "Finance costs",
+     "Adjustments for:",
+     "209",
+     "91"
+    ],
+    [
+     "Depreciation of property and equipment",
+     "Adjustments for:",
+     "2,579",
+     "4,285"
+    ],
+    [
+     "Depreciation of right-of-use assets",
+     "Adjustments for:",
+     "2,073",
+     "1,579"
+    ],
+    [
+     "Amortization of other intangible assets",
+     "Adjustments for:",
+     "122",
+     "181"
+    ],
+    [
+     "Impairment losses under ECL model, net of reversal",
+     "Adjustments for:",
+     "711",
+     "(7)"
+    ],
+    [
+     "Share-based payment expenses",
+     "Adjustments for:",
+     "6,507",
+     "3,259"
+    ],
+    [
+     "Net foreign exchange losses (gains)",
+     "Adjustments for:",
+     "257",
+     "(466)"
+    ],
+    [
+     "Loss on disposal of property and equipment",
+     "Adjustments for:",
+     "117",
+     "–"
+    ],
+    [
+     "Loss on disposal of intangible assets",
+     "Adjustments for:",
+     "11",
+     "–"
+    ],
+    [
+     "Issuance cost of convertible redeemable preferred shares",
+     "Adjustments for:",
+     "1,677",
+     "–"
+    ],
+    [
+     "Gain from changes in fair value of financial assets at FVTPL",
+     "Adjustments for:",
+     "(2,298)",
+     "(559)"
+    ],
+    [
+     "Loss (gain) from changes in fair value of financial liabilities at FVTPL",
+     "Adjustments for:",
+     "296,701",
+     "(9,004)"
+    ],
+    [
+     "Operating cash flow before movements in working capital",
+     "Adjustments for:",
+     "(49,195)",
+     "(24,265)"
+    ],
+    [
+     "(Increase) decrease in trade and other receivables",
+     "Adjustments for:",
+     "(19,841)",
+     "2,864"
+    ],
+    [
+     "(Decrease) increase in trade and other payables",
+     "Adjustments for:",
+     "(1,246)",
+     "291"
+    ],
+    [
+     "Decrease in amount due to a related party",
+     "Adjustments for:",
+     "(1,717)",
+     "(727)"
+    ],
+    [
+     "Decrease in contract liabilities",
+     "Adjustments for:",
+     "(4,755)",
+     "(35,278)"
+    ],
+    [
+     "Decrease in deferred income",
+     "Adjustments for:",
+     "(12)",
+     "(286)"
+    ],
+    [
+     "NET CASH USED IN OPERATING ACTIVITIES",
+     "Adjustments for:",
+     "(76,766)",
+     "(57,401)"
+    ],
+    [
+     "Bank interest received",
+     "INVESTING ACTIVITIES",
+     "5,699",
+     "7,692"
+    ],
+    [
+     "Investment income received from Money Market Fund",
+     "INVESTING ACTIVITIES",
+     "1,125",
+     "727"
+    ],
+    [
+     "Withdrawal of Money Market Fund",
+     "INVESTING ACTIVITIES",
+     "180,510",
+     "138,050"
+    ],
+    [
+     "Payments for lease deposits",
+     "INVESTING ACTIVITIES",
+     "(917)",
+     "(73)"
+    ],
+    [
+     "Purchase of property and equipment",
+     "INVESTING ACTIVITIES",
+     "(2,856)",
+     "(844)"
+    ],
+    [
+     "Purchase of other intangible assets",
+     "INVESTING ACTIVITIES",
+     "(119)",
+     "(81)"
+    ],
+    [
+     "Payments of purchase Money Market Fund",
+     "INVESTING ACTIVITIES",
+     "(233,737)",
+     "(138,050)"
+    ],
+    [
+     "NET CASH (USED IN) FROM INVESTING ACTIVITIES",
+     "INVESTING ACTIVITIES",
+     "(50,295)",
+     "7,421"
+    ],
+    [
+     "Repayments of lease liabilities",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "(2,077)",
+     "(1,559)"
+    ],
+    [
+     "Interests paid",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "(209)",
+     "(91)"
+    ],
+    [
+     "Net proceeds from issuance of convertible redeemable preferred shares",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "121,096",
+     "–"
+    ],
+    [
+     "Accrued issue costs paid",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "(463)",
+     "(293)"
+    ],
+    [
+     "Net proceeds from issuance of ordinary shares upon exercise of options",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "413",
+     "405"
+    ],
+    [
+     "Proceeds from issuance of ordinary shares by IPO, net of issuing costs",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "274,984",
+     "–"
+    ],
+    [
+     "NET CASH FROM (USED IN) FINANCING ACTIVITIES",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "393,744",
+     "(1,538)"
+    ],
+    [
+     "NET INCREASE (DECREASE) IN CASH AND CASH EQUIVALENTS",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "266,683",
+     "(51,518)"
+    ],
+    [
+     "CASH AND CASH EQUIVALENTS AT THE BEGINNING OF THE YEAR",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "125,942",
+     "177,181"
+    ],
+    [
+     "Effect of foreign exchange rate changes",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "713",
+     "279"
+    ],
+    [
+     "CASH AND CASH EQUIVALENTS AT THE END OF THE YEAR",
+     "USD'000 USD'000 FINANCING ACTIVITIES",
+     "393,338",
+     "125,942"
+    ]
+   ],
+   "pages": [
+    141,
+    142
+   ],
+   "unit_text": "Year ended December 31,\n2025 2024\nUSD'000 USD'000\nOPERATING ACTIVITIES\nYear ended December 31,\n2025 2024\nUSD'000 USD'000\nOPERATING ACTIVITIES\nLoss for the year (352,316) (17,096)\nAdjustments for:\nBank interest income (5,545) (6,528)\nFinance costs 209 91\nDepreciation of property and equipment 2,579 4,285\nDepreciation of right-of-use assets 2,073 1,579\nAmortization of other intangible assets 122 181\nImpairment losses under ECL model, net of reversal 711 (7)"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "Year ended December 31,",
+    "2025 2024",
+    "NOTES USD'000 USD'000"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "NOTES USD'000 USD'000",
+     "56,239",
+     "85,834"
+    ],
+    [
+     "Cost of revenue",
+     "NOTES USD'000 USD'000",
+     "(10,391)",
+     "(8,257)"
+    ],
+    [
+     "Gross profit",
+     "NOTES USD'000 USD'000",
+     "45,848",
+     "77,577"
+    ],
+    [
+     "Selling and marketing expenses",
+     "NOTES USD'000 USD'000",
+     "(6,328)",
+     "(5,532)"
+    ],
+    [
+     "Research and development expenses",
+     "NOTES USD'000 USD'000",
+     "(81,379)",
+     "(91,895)"
+    ],
+    [
+     "Administrative expenses",
+     "NOTES USD'000 USD'000",
+     "(17,416)",
+     "(17,487)"
+    ],
+    [
+     "Listing expenses",
+     "NOTES USD'000 USD'000",
+     "(5,274)",
+     "(176)"
+    ],
+    [
+     "Other income",
+     "NOTES USD'000 USD'000",
+     "8,001",
+     "10,633"
+    ],
+    [
+     "Other gains and losses, net",
+     "NOTES USD'000 USD'000",
+     "1,913",
+     "1,025"
+    ],
+    [
+     "Finance costs",
+     "NOTES USD'000 USD'000",
+     "(209)",
+     "(91)"
+    ],
+    [
+     "(Loss) gain from changes in fair value of financial liabilities at fair value through profit or loss (\"FVTPL\")",
+     "NOTES USD'000 USD'000",
+     "(296,701)",
+     "9,004"
+    ],
+    [
+     "Impairment losses (including reversals of impairment losses or impairment gains) on financial assets",
+     "NOTES USD'000 USD'000",
+     "(711)",
+     "7"
+    ],
+    [
+     "Loss before tax",
+     "NOTES USD'000 USD'000",
+     "(352,256)",
+     "(16,935)"
+    ],
+    [
+     "Income tax expense",
+     "NOTES USD'000 USD'000",
+     "(60)",
+     "(161)"
+    ],
+    [
+     "Loss for the year",
+     "NOTES USD'000 USD'000",
+     "(352,316)",
+     "(17,096)"
+    ],
+    [
+     "Exchange differences arising on translation of foreign operations",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "780",
+     "(333)"
+    ],
+    [
+     "Total comprehensive expense for the year",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "(351,536)",
+     "(17,429)"
+    ],
+    [
+     "Loss per share – Basic and diluted (USD)",
+     "Loss per share",
+     "(4.48)",
+     "(0.24)"
+    ]
+   ],
+   "pages": [
+    137
+   ],
+   "unit_text": "Year ended December 31,\n2025 2024\nNOTES USD'000 USD'000\nYear ended December 31,\n2025 2024\nNOTES USD'000 USD'000\nRevenue 5 56,239 85,834\nCost of revenue (10,391) (8,257)\nGross profit 45,848 77,577\nSelling and marketing expenses (6,328) (5,532)\nResearch and development expenses (81,379) (91,895)\nAdministrative expenses (17,416) (17,487)\nListing expenses (5,274) (176)\nOther income 7 8,001 10,633\nOther gains and losses, net 8 1,913 1,025"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
+ "style": "ifrs",
+ "title": "2025 ANNUAL REPORT",
+ "unit": {
+  "currency": "USD",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "USD'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803625.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 393.338,
+    "equity_parent": 452.026,
+    "inventories": null,
+    "receivables": 27.007,
+    "short_term_investments": 54.651,
+    "total_assets": 489.983,
+    "total_current_assets": 474.278,
+    "total_current_liabilities": 33.893,
+    "total_debt": null,
+    "total_equity": 452.026,
+    "total_liabilities": 37.957
+   },
+   "prior": {
+    "cash": 125.94200000000001,
+    "equity_parent": -663.923,
+    "inventories": null,
+    "receivables": 7.4670000000000005,
+    "short_term_investments": 0.246,
+    "total_assets": 144.002,
+    "total_current_assets": 133.409,
+    "total_current_liabilities": 806.867,
+    "total_debt": null,
+    "total_equity": -663.923,
+    "total_liabilities": 807.9250000000001
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 2.975,
+    "cfo": -76.766,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 0.925,
+    "cfo": -57.401,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 10.391,
+    "eps_diluted": null,
+    "gross_profit": 45.848,
+    "income_tax": 0.06,
+    "net_income": -352.31600000000003,
+    "net_income_parent": -352.31600000000003,
+    "operating_income": null,
+    "pretax_income": -352.25600000000003,
+    "revenue": 56.239000000000004,
+    "rnd": 81.379,
+    "sga": 23.744
+   },
+   "prior": {
+    "cost_of_sales": 8.257,
+    "eps_diluted": null,
+    "gross_profit": 77.577,
+    "income_tax": 0.161,
+    "net_income": -17.096,
+    "net_income_parent": -17.096,
+    "operating_income": null,
+    "pretax_income": -16.935,
+    "revenue": 85.834,
+    "rnd": 91.895,
+    "sga": 23.019000000000002
+   }
+  }
+ },
+ "warnings": []
+}

@@ -1,0 +1,325 @@
+{
+ "check_version": 3,
+ "doc": "2025-FY-ann",
+ "fiscal_year": 2025,
+ "gpt_answer": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets measured at FVPL",
+    "Pledged deposits and time deposits"
+   ],
+   "total_assets": [
+    "[小计 2，含上一行“Other non-current assets”] Non-current assets",
+    "[小计 2，含上一行“Assets classified as held-for-sale”] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计 2，含上一行“Assets classified as held-for-sale”] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_debt": [
+    "Interest-bearing borrowings",
+    "Convertible bonds"
+   ]
+  },
+  "cashflow": {
+   "cfo": [
+    "Net cash generated from/(used in) operating activities"
+   ]
+  }
+ },
+ "kind": "announcement",
+ "mapping_source": "GPT 对照",
+ "months": 12,
+ "parse_version": 2,
+ "period_end": "2025-12-31",
+ "problems": [
+  "GPT 的对照没通过核对（问了 2 次）：资产负债表没有对到 total_liabilities、total_equity"
+ ],
+ "processed": "2026-12-06",
+ "published": "2026-03-31",
+ "restatement_texts": [
+  "Other comprehensive income for the year, net of tax Item that will not be reclassified to profit or loss: Remeasurement of net defined benefit liabilities 850 – 85",
+  "rement of net defined benefit liabilities 850 – 850 694 – 694 Items that may be reclassified subsequently to profit or loss: Exchange differences on translation of fina",
+  "coverable amounts, to provide for further liabilities which might arise and to reclassify non-current assets and non-current liabilities as current assets and current l",
+  "15 2024 (Re-presented) Continuing operations Discontinued operation Cardiovascular devices bu",
+  ",392 1,837,281 Note: The comparative information of segment reporting has been re-presented to reflect the changes in allocation of resources and assessment of performa",
+  "er Percentage change 2025 2024 in US$ excluding the foreign exchange impact (Re-presented) (Note) Continuing operations Cardiovascular devices business 182,181 165,735",
+  "52 Note: The comparative information of segment revenue has been re-presented to reflect the changes in allocation of resources and assessment of performa"
+ ],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "b7512c8f5e91f104",
+  "cashflow": "62ce6aa4a3fc39ab"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "(Expressed in United States dollars)",
+    "Note",
+    "31 December",
+    "2025",
+    "31 December",
+    "2024",
+    "US$'000 US$'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Investment properties",
+     "Non-current assets",
+     "4,191",
+     "4,214"
+    ],
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "871,677",
+     "934,159"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "875,868",
+     "938,373"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "183,305",
+     "234,317"
+    ],
+    [
+     "Goodwill",
+     "Non-current assets",
+     "201,111",
+     "188,514"
+    ],
+    [
+     "Equity-accounted investees",
+     "Non-current assets",
+     "686,923",
+     "382,861"
+    ],
+    [
+     "Financial assets measured at fair value through profit or loss (\"FVPL\")",
+     "Non-current assets",
+     "6,997",
+     "9,883"
+    ],
+    [
+     "Derivative financial assets",
+     "Non-current assets",
+     "2,933",
+     "–"
+    ],
+    [
+     "Deferred tax assets",
+     "Non-current assets",
+     "21,550",
+     "18,488"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "84,455",
+     "123,713"
+    ],
+    [
+     "[小计 2，含上一行“Other non-current assets”] Non-current assets",
+     "Non-current assets",
+     "2,063,142",
+     "1,896,149"
+    ],
+    [
+     "Financial assets measured at FVPL",
+     "Current assets",
+     "19,904",
+     "51,817"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "349,199",
+     "379,288"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "468,967",
+     "376,564"
+    ],
+    [
+     "Pledged deposits and time deposits",
+     "Current assets",
+     "111,516",
+     "213,509"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "682,508",
+     "712,995"
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "1,632,094",
+     "1,734,173"
+    ],
+    [
+     "Assets classified as held-for-sale",
+     "Current assets",
+     "1,439",
+     "3,100"
+    ],
+    [
+     "[小计 2，含上一行“Assets classified as held-for-sale”] Current assets",
+     "Current assets",
+     "1,633,533",
+     "1,737,273"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "434,260",
+     "638,997"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "27,489",
+     "19,863"
+    ],
+    [
+     "Interest-bearing borrowings",
+     "Current liabilities",
+     "414,387",
+     "318,066"
+    ],
+    [
+     "Convertible bonds",
+     "Current liabilities",
+     "215,873",
+     "147,133"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "20,874",
+     "40,143"
+    ],
+    [
+     "Income tax payable",
+     "Current liabilities",
+     "16,129",
+     "7,311"
+    ],
+    [
+     "Derivative financial liabilities",
+     "Current liabilities",
+     "–",
+     "7,500"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "1,129,012",
+     "1,179,013"
+    ],
+    [
+     "Net current assets",
+     "Current liabilities",
+     "504,521",
+     "558,260"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "2,567,663",
+     "2,454,409"
+    ]
+   ],
+   "pages": [
+    6
+   ],
+   "unit_text": "(Expressed in United States dollars)\nNote\n31 December\n2025\n31 December\n2024\nUS$'000 US$'000\nNon-current assets\n(Expressed in United States dollars)\nNote\n31 December\n2025\n31 December\n2024\nUS$'000 US$'000\nNon-current assets\nInvestment properties 4,191 4,214\nProperty, plant and equipment 871,677 934,159\n875,868 938,373\nIntangible assets 183,305 234,317"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "for the year ended 31 December 2025",
+    "(Expressed in United States dollars)",
+    "2025 2024",
+    "Note US$'000 US$'000",
+    "Net cash generated from/(used in) operating"
+   ],
+   "lines": [
+    [
+     "Net cash generated from/(used in) operating activities",
+     "Note US$'000 US$'000",
+     "69,132",
+     "(49,669)"
+    ],
+    [
+     "Net cash generated from/(used in) investing activities",
+     "Note US$'000 US$'000",
+     "16,155",
+     "(149,730)"
+    ],
+    [
+     "Net cash used in financing activities",
+     "Note US$'000 US$'000",
+     "(129,110)",
+     "(97,919)"
+    ],
+    [
+     "Net decrease in cash and cash equivalents",
+     "Note US$'000 US$'000",
+     "(43,823)",
+     "(297,318)"
+    ],
+    [
+     "Cash and cash equivalents at 1 January",
+     "Note US$'000 US$'000",
+     "712,995",
+     "1,019,551"
+    ],
+    [
+     "Effect of foreign exchange rate changes",
+     "Note US$'000 US$'000",
+     "13,336",
+     "(9,238)"
+    ],
+    [
+     "Cash and cash equivalents at 31 December",
+     "Note US$'000 US$'000",
+     "682,508",
+     "712,995"
+    ]
+   ],
+   "pages": [
+    8
+   ],
+   "unit_text": "for the year ended 31 December 2025\n(Expressed in United States dollars)\n2025 2024\nNote US$'000 US$'000\nNet cash generated from/(used in) operating\nfor the year ended 31 December 2025\n(Expressed in United States dollars)\n2025 2024\nNote US$'000 US$'000\nNet cash generated from/(used in) operating\nactivities 69,132 (49,669)\nNet cash generated from/(used in) investing activities 16,155 (149,730)\nNet cash used in financing activities (129,110) (97,919)\nNet decrease in cash and cash equivalents (43,823) (297,318)\nCash and cash equivalents at 1 January 712,995 1,019,551\nEffect of foreign exchange rate changes 13,336 (9,238)\nCash and cash equivalents at 31 December 682,508 712,995"
+  }
+ },
+ "status": "failed",
+ "style": "ifrs",
+ "title": "ANNOUNCEMENT OF ANNUAL RESULTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033103887.pdf",
+ "warnings": []
+}

@@ -1,0 +1,971 @@
+{
+ "check_version": 3,
+ "doc": "2025-H1-rep",
+ "fiscal_year": 2025,
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    20
+   ],
+   "equity_parent": [
+    42
+   ],
+   "inventories": [
+    12
+   ],
+   "receivables": [
+    13
+   ],
+   "short_term_investments": [
+    7,
+    18,
+    19,
+    10
+   ],
+   "total_assets": [
+    11,
+    22
+   ],
+   "total_current_assets": [
+    22
+   ],
+   "total_current_liabilities": [
+    32
+   ],
+   "total_debt": [
+    31
+   ],
+   "total_equity": [
+    44
+   ],
+   "total_liabilities": [
+    32,
+    38
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    30
+   ],
+   "capex": [
+    1,
+    3
+   ],
+   "cfo": [
+    0
+   ],
+   "dividends_paid": [
+    22
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    19
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    13
+   ],
+   "net_income": [
+    14
+   ],
+   "net_income_parent": [
+    15
+   ],
+   "pretax_income": [
+    12
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    7
+   ],
+   "sga": [
+    5,
+    6
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Bank deposits, balances and cash"
+   ],
+   "equity_parent": [
+    "Equity attributable to owners of the Company"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade receivables"
+   ],
+   "short_term_investments": [
+    "Other financial assets",
+    "Other financial assets",
+    "Structured bank deposits",
+    "Bank deposits"
+   ],
+   "total_assets": [
+    "[小计] Non-current assets",
+    "[小计] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_debt": [
+    "Bank borrowings"
+   ],
+   "total_equity": [
+    "Total equity"
+   ],
+   "total_liabilities": [
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    "Repurchase of ordinary shares"
+   ],
+   "capex": [
+    "Purchase of property, plant and equipment",
+    "Purchase of intangible assets"
+   ],
+   "cfo": [
+    "Net cash from operating activities"
+   ],
+   "dividends_paid": [
+    "Dividends paid"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "— Diluted"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income": [
+    "Profit for the period"
+   ],
+   "net_income_parent": [
+    "Owners of the Company"
+   ],
+   "pretax_income": [
+    "Profit before tax"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Selling and distribution expenses",
+    "Administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "沿用 2025-H1-ann 的对照（版式相同）；GPT 对照",
+ "months": 6,
+ "parse_version": 2,
+ "period_end": "2025-06-30",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2025-09-18",
+ "restatement_texts": [
+  "4,050 3,051,466 Other comprehensive (expense) income: Item that will not be reclassified to profit or loss: Fair value (loss) gain on financial assets measured at",
+  "ther comprehensive income, net of income tax (120,631) 931,249 Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of forei"
+ ],
+ "signatures": {
+  "balance": "07d1e47a743ff857",
+  "cashflow": "591c63bd4a0d85ca",
+  "income": "6d0ab104417f28b1"
+ },
+ "statements": {
+  "balance": {
+   "bad": [
+    "6,777,199"
+   ],
+   "eps_cents": false,
+   "header": [
+    "As at 30 June 2025 (Unaudited)",
+    "31INTERIM REPORT 2025",
+    "30 June 2025 31 December 2024",
+    "NOTE RMB'000 RMB'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "11,771,719",
+     "11,374,442"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "1,242,424",
+     "1,128,458"
+    ],
+    [
+     "Investment property",
+     "Non-current assets",
+     "54,474",
+     "56,127"
+    ],
+    [
+     "Goodwill",
+     "Non-current assets",
+     "234,904",
+     "234,904"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "2,655,352",
+     "2,609,506"
+    ],
+    [
+     "Interests in associates",
+     "Non-current assets",
+     "800,385",
+     "815,094"
+    ],
+    [
+     "Interests in joint ventures",
+     "Non-current assets",
+     "722,739",
+     "711,799"
+    ],
+    [
+     "Other financial assets",
+     "Non-current assets",
+     "2,370,593",
+     "2,334,120"
+    ],
+    [
+     "Deferred tax assets",
+     "Non-current assets",
+     "203,302",
+     "250,297"
+    ],
+    [
+     "Deposits, prepayments and other receivables",
+     "Non-current assets",
+     "616,374",
+     "576,100"
+    ],
+    [
+     "Bank deposits",
+     "Non-current assets",
+     "2,720,000",
+     "2,410,000"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "23,392,266",
+     "22,500,847"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "2,870,785",
+     "3,130,014"
+    ],
+    [
+     "Trade receivables",
+     "Current assets",
+     "5,841,885",
+     "5,160,672"
+    ],
+    [
+     "Deposits, prepayments and other receivables",
+     "Current assets",
+     "1,184,227",
+     "887,059"
+    ],
+    [
+     "Bills receivables",
+     "Current assets",
+     "2,580,340",
+     "4,035,490"
+    ],
+    [
+     "Amounts due from related companies",
+     "Current assets",
+     "310,399",
+     "359,123"
+    ],
+    [
+     "Amounts due from joint ventures",
+     "Current assets",
+     "119,021",
+     "65,475"
+    ],
+    [
+     "Other financial assets",
+     "Current assets",
+     "196,049",
+     "166,105"
+    ],
+    [
+     "Structured bank deposits",
+     "Current assets",
+     "1,936,451",
+     "1,307,007"
+    ],
+    [
+     "Bank deposits, balances and cash",
+     "Current assets",
+     "7,570,931",
+     "6,777,199"
+    ],
+    [
+     "",
+     "Current assets",
+     "6,777,199",
+     ""
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "22,610,088",
+     "21,888,144"
+    ],
+    [
+     "Trade payables",
+     "Current liabilities",
+     "1,678,187",
+     "1,667,247"
+    ],
+    [
+     "Other payables",
+     "Current liabilities",
+     "6,208,638",
+     "5,741,793"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "659,756",
+     "283,901"
+    ],
+    [
+     "Bills payables",
+     "Current liabilities",
+     "609,456",
+     "945,753"
+    ],
+    [
+     "Amounts due to related companies",
+     "Current liabilities",
+     "255,780",
+     "272,659"
+    ],
+    [
+     "Amounts due to joint ventures",
+     "Current liabilities",
+     "220,450",
+     "133,965"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "88,791",
+     "58,991"
+    ],
+    [
+     "Tax liabilities",
+     "Current liabilities",
+     "143,984",
+     "137,514"
+    ],
+    [
+     "Bank borrowings",
+     "Current liabilities",
+     "247,459",
+     "392,204"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "10,112,501",
+     "9,634,027"
+    ],
+    [
+     "Net current assets",
+     "Current liabilities",
+     "12,497,587",
+     "12,254,117"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "35,889,853",
+     "34,754,964"
+    ],
+    [
+     "Other payables",
+     "Non-current liabilities",
+     "439,678",
+     "407,808"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "158,750",
+     "56,135"
+    ],
+    [
+     "Deferred tax liabilities",
+     "Non-current liabilities",
+     "427,549",
+     "424,731"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "1,025,977",
+     "888,674"
+    ],
+    [
+     "Net assets",
+     "Non-current liabilities",
+     "34,863,876",
+     "33,866,290"
+    ],
+    [
+     "Share capital",
+     "Capital and reserves",
+     "11,036,169",
+     "11,032,752"
+    ],
+    [
+     "Reserves",
+     "Capital and reserves",
+     "22,213,460",
+     "21,231,943"
+    ],
+    [
+     "Equity attributable to owners of the Company",
+     "Capital and reserves",
+     "33,249,629",
+     "32,264,695"
+    ],
+    [
+     "Non-controlling interests",
+     "Capital and reserves",
+     "1,614,247",
+     "1,601,595"
+    ],
+    [
+     "Total equity",
+     "Capital and reserves",
+     "34,863,876",
+     "33,866,290"
+    ]
+   ],
+   "pages": [
+    32,
+    33
+   ],
+   "unit_text": "As at 30 June 2025 (Unaudited)\n31INTERIM REPORT 2025\n30 June 2025 31 December 2024\nNOTE RMB'000 RMB'000\nNon-current assets\nAs at 30 June 2025 (Unaudited)\n31INTERIM REPORT 2025\n30 June 2025 31 December 2024\nNOTE RMB'000 RMB'000\nNon-current assets\nProperty, plant and equipment 8 11,771,719 11,374,442\nRight-of-use assets 9 1,242,424 1,128,458\nInvestment property 54,474 56,127\nGoodwill 234,904 234,904\nIntangible assets 10 2,655,352 2,609,506\nInterests in associates 800,385 815,094\nInterests in joint ventures 722,739 711,799"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "34 CSPC PHARMACEUTICAL GROUP LIMITED",
+    "Six months ended 30 June",
+    "2025 2024",
+    "RMB'000 RMB'000"
+   ],
+   "lines": [
+    [
+     "Net cash from operating activities",
+     "34 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "3,187,376",
+     "1,425,425"
+    ],
+    [
+     "Purchase of property, plant and equipment",
+     "Net cash used in investing activities:",
+     "(1,203,202)",
+     "(649,199)"
+    ],
+    [
+     "Purchase of right-of-use assets",
+     "Net cash used in investing activities:",
+     "–",
+     "(2,300)"
+    ],
+    [
+     "Purchase of intangible assets",
+     "Net cash used in investing activities:",
+     "(223,810)",
+     "(95,018)"
+    ],
+    [
+     "Purchase of other financial assets",
+     "Net cash used in investing activities:",
+     "(100,836)",
+     "(22,619)"
+    ],
+    [
+     "Capital injection to an associate",
+     "Net cash used in investing activities:",
+     "–",
+     "(47,500)"
+    ],
+    [
+     "Capital injection to a joint venture",
+     "Net cash used in investing activities:",
+     "(29,000)",
+     "(93,000)"
+    ],
+    [
+     "Receipt of government grants",
+     "Net cash used in investing activities:",
+     "114,250",
+     "24,079"
+    ],
+    [
+     "Refund of deposits paid for right-of-use assets",
+     "Net cash used in investing activities:",
+     "18,500",
+     "2,200"
+    ],
+    [
+     "Placement of structured bank deposits",
+     "Net cash used in investing activities:",
+     "(775,000)",
+     "(1,697,000)"
+    ],
+    [
+     "Placement of bank deposits",
+     "Net cash used in investing activities:",
+     "(690,000)",
+     "(500,000)"
+    ],
+    [
+     "Placement of restricted and pledged deposits",
+     "Net cash used in investing activities:",
+     "(18,132)",
+     "(11,914)"
+    ],
+    [
+     "Withdrawal of structured bank deposits",
+     "Net cash used in investing activities:",
+     "157,038",
+     "354,507"
+    ],
+    [
+     "Withdrawal of bank deposits",
+     "Net cash used in investing activities:",
+     "400,000",
+     "376,130"
+    ],
+    [
+     "Withdrawal of restricted and pledged bank deposits",
+     "Net cash used in investing activities:",
+     "50,135",
+     "10,864"
+    ],
+    [
+     "Interest received",
+     "Net cash used in investing activities:",
+     "100,235",
+     "124,782"
+    ],
+    [
+     "Dividend received from a joint venture",
+     "Net cash used in investing activities:",
+     "20,000",
+     "20,000"
+    ],
+    [
+     "Dividend received from an associate",
+     "Net cash used in investing activities:",
+     "–",
+     "5,070"
+    ],
+    [
+     "Proceeds from distribution of other financial assets",
+     "Net cash used in investing activities:",
+     "58,089",
+     "17,610"
+    ],
+    [
+     "Proceeds from disposal of property, plant and equipment",
+     "Net cash used in investing activities:",
+     "5,303",
+     "49,900"
+    ],
+    [
+     "[小计] Net cash used in investing activities:",
+     "Net cash used in investing activities:",
+     "(2,116,430)",
+     "(2,133,408)"
+    ],
+    [
+     "Dividends paid to non-controlling interests",
+     "Net cash used in financing activities:",
+     "(7,174)",
+     "(98,496)"
+    ],
+    [
+     "Dividends paid",
+     "Net cash used in financing activities:",
+     "–",
+     "(1,531,855)"
+    ],
+    [
+     "Interest on lease liabilities",
+     "Net cash used in financing activities:",
+     "(4,216)",
+     "(4,551)"
+    ],
+    [
+     "Interest on bank borrowings",
+     "Net cash used in financing activities:",
+     "(631)",
+     "–"
+    ],
+    [
+     "Repayment of lease liabilities",
+     "Net cash used in financing activities:",
+     "(73,278)",
+     "(71,196)"
+    ],
+    [
+     "Repayment of bank borrowings",
+     "Net cash used in financing activities:",
+     "–",
+     "(8,766)"
+    ],
+    [
+     "New bank borrowings raised",
+     "Net cash used in financing activities:",
+     "21,000",
+     "–"
+    ],
+    [
+     "Advances drawn on bill receivables discounted with recourse",
+     "Net cash used in financing activities:",
+     "182,734",
+     "232,265"
+    ],
+    [
+     "Capital contribution from non-controlling interests",
+     "Net cash used in financing activities:",
+     "–",
+     "1,959"
+    ],
+    [
+     "Repurchase of ordinary shares",
+     "Net cash used in financing activities:",
+     "(277,634)",
+     "(353,166)"
+    ],
+    [
+     "Acquisition of additional interests in a subsidiary",
+     "Net cash used in financing activities:",
+     "(67,754)",
+     "(38,865)"
+    ],
+    [
+     "Purchase of shares under share award scheme",
+     "Net cash used in financing activities:",
+     "–",
+     "(522,453)"
+    ],
+    [
+     "Proceeds from issue of shares upon exercise of options",
+     "Net cash used in financing activities:",
+     "2,727",
+     "106,430"
+    ],
+    [
+     "[小计] Net cash used in financing activities:",
+     "Net cash used in financing activities:",
+     "(224,226)",
+     "(2,288,694)"
+    ],
+    [
+     "Net increase (decrease) in cash and cash equivalents",
+     "Net cash used in financing activities:",
+     "846,720",
+     "(2,996,677)"
+    ],
+    [
+     "Cash and cash equivalents at 1 January",
+     "Net cash used in financing activities:",
+     "5,917,376",
+     "10,490,845"
+    ],
+    [
+     "Effect of foreign exchange rate changes",
+     "Net cash used in financing activities:",
+     "(985)",
+     "1,223"
+    ],
+    [
+     "represented by bank balances and cash",
+     "Net cash used in financing activities:",
+     "6,763,111",
+     "7,495,391"
+    ]
+   ],
+   "pages": [
+    35,
+    36
+   ],
+   "unit_text": "34 CSPC PHARMACEUTICAL GROUP LIMITED\nSix months ended 30 June\n2025 2024\nRMB'000 RMB'000\n34 CSPC PHARMACEUTICAL GROUP LIMITED\nSix months ended 30 June\n2025 2024\nRMB'000 RMB'000\nNet cash from operating activities 3,187,376 1,425,425\nNet cash used in investing activities:\nPurchase of property, plant and equipment (1,203,202) (649,199)\nPurchase of right-of-use assets – (2,300)\nPurchase of intangible assets (223,810) (95,018)\nPurchase of other financial assets (100,836) (22,619)\nCapital injection to an associate – (47,500)\nCapital injection to a joint venture (29,000) (93,000)"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": true,
+   "header": [
+    "29INTERIM REPORT 2025",
+    "Six months ended 30 June",
+    "2025 2024",
+    "NOTE RMB'000 RMB'000"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "",
+     "13,273,416",
+     "16,284,282"
+    ],
+    [
+     "Cost of sales",
+     "",
+     "(4,563,224)",
+     "(4,629,735)"
+    ],
+    [
+     "Gross profit",
+     "",
+     "8,710,192",
+     "11,654,547"
+    ],
+    [
+     "Other income",
+     "",
+     "419,259",
+     "314,988"
+    ],
+    [
+     "Other gains or losses, net",
+     "",
+     "185,035",
+     "(107,667)"
+    ],
+    [
+     "Selling and distribution expenses",
+     "",
+     "(3,049,160)",
+     "(4,777,410)"
+    ],
+    [
+     "Administrative expenses",
+     "",
+     "(401,715)",
+     "(632,842)"
+    ],
+    [
+     "Research and development expenses",
+     "",
+     "(2,682,631)",
+     "(2,541,991)"
+    ],
+    [
+     "Other expenses",
+     "",
+     "(28,892)",
+     "(34,851)"
+    ],
+    [
+     "Share of results of associates",
+     "",
+     "(14,709)",
+     "(27,239)"
+    ],
+    [
+     "Share of results of joint ventures",
+     "",
+     "1,940",
+     "(24,430)"
+    ],
+    [
+     "Finance costs",
+     "",
+     "(21,652)",
+     "(21,975)"
+    ],
+    [
+     "Profit before tax",
+     "",
+     "3,117,667",
+     "3,801,130"
+    ],
+    [
+     "Income tax expense",
+     "",
+     "(543,617)",
+     "(749,664)"
+    ],
+    [
+     "Profit for the period",
+     "",
+     "2,574,050",
+     "3,051,466"
+    ],
+    [
+     "Owners of the Company",
+     "Profit for the period attributable to:",
+     "2,547,851",
+     "3,020,374"
+    ],
+    [
+     "Non-controlling interests",
+     "Profit for the period attributable to:",
+     "26,199",
+     "31,092"
+    ],
+    [
+     "[小计] Profit for the period attributable to:",
+     "Profit for the period attributable to:",
+     "2,574,050",
+     "3,051,466"
+    ],
+    [
+     "Earnings per share — Basic",
+     "Earnings per share",
+     "22.29",
+     "25.51"
+    ],
+    [
+     "— Diluted",
+     "Earnings per share",
+     "22.29",
+     "25.51"
+    ]
+   ],
+   "pages": [
+    30
+   ],
+   "unit_text": "29INTERIM REPORT 2025\nSix months ended 30 June\n2025 2024\nNOTE RMB'000 RMB'000\n29INTERIM REPORT 2025\nSix months ended 30 June\n2025 2024\nNOTE RMB'000 RMB'000\nRevenue 3 13,273,416 16,284,282\nCost of sales (4,563,224) (4,629,735)\nGross profit 8,710,192 11,654,547\nOther income 419,259 314,988\nOther gains or losses, net 185,035 (107,667)\nSelling and distribution expenses (3,049,160) (4,777,410)\nAdministrative expenses (401,715) (632,842)\nResearch and development expenses (2,682,631) (2,541,991)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
+ "style": "ifrs",
+ "title": "2025 INTERIM REPORT",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "cents",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0918/2025091801145.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 7570.9310000000005,
+    "equity_parent": 33249.629,
+    "inventories": 2870.785,
+    "receivables": 5841.885,
+    "short_term_investments": 7223.093,
+    "total_assets": 46002.354,
+    "total_current_assets": 22610.088,
+    "total_current_liabilities": 10112.501,
+    "total_debt": 247.459,
+    "total_equity": 34863.876000000004,
+    "total_liabilities": 11138.478000000001
+   },
+   "prior": {
+    "cash": 6777.1990000000005,
+    "equity_parent": 32264.695,
+    "inventories": 3130.014,
+    "receivables": 5160.6720000000005,
+    "short_term_investments": 6217.232,
+    "total_assets": 44388.991,
+    "total_current_assets": 21888.144,
+    "total_current_liabilities": 9634.027,
+    "total_debt": 392.204,
+    "total_equity": 33866.29,
+    "total_liabilities": 10522.701000000001
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 277.634,
+    "capex": 1427.012,
+    "cfo": 3187.376,
+    "dividends_paid": -0.0
+   },
+   "prior": {
+    "buybacks": 353.166,
+    "capex": 744.217,
+    "cfo": 1425.425,
+    "dividends_paid": 1531.855
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 4563.224,
+    "eps_diluted": 0.2229,
+    "gross_profit": 8710.192000000001,
+    "income_tax": 543.617,
+    "net_income": 2574.05,
+    "net_income_parent": 2547.851,
+    "operating_income": null,
+    "pretax_income": 3117.667,
+    "revenue": 13273.416000000001,
+    "rnd": 2682.631,
+    "sga": 3450.875
+   },
+   "prior": {
+    "cost_of_sales": 4629.735,
+    "eps_diluted": 0.2551,
+    "gross_profit": 11654.547,
+    "income_tax": 749.664,
+    "net_income": 3051.466,
+    "net_income_parent": 3020.3740000000003,
+    "operating_income": null,
+    "pretax_income": 3801.13,
+    "revenue": 16284.282000000001,
+    "rnd": 2541.991,
+    "sga": 5410.252
+   }
+  }
+ },
+ "warnings": [
+  "资产负债表有 1 行读不出两列数（例如“6,777,199”）"
+ ]
+}

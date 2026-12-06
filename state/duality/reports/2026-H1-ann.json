@@ -1,0 +1,588 @@
+{
+ "check_version": 3,
+ "doc": "2026-H1-ann",
+ "fiscal_year": 2026,
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    5
+   ],
+   "equity_parent": [
+    19
+   ],
+   "receivables": [
+    10
+   ],
+   "short_term_investments": [
+    7,
+    8
+   ],
+   "total_assets": [
+    14
+   ],
+   "total_current_assets": [
+    13
+   ],
+   "total_current_liabilities": [
+    33
+   ],
+   "total_debt": [
+    21,
+    30
+   ],
+   "total_equity": [
+    20
+   ],
+   "total_liabilities": [
+    34
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    17
+   ],
+   "income_tax": [
+    12
+   ],
+   "net_income_parent": [
+    13
+   ],
+   "operating_income": [
+    7
+   ],
+   "pretax_income": [
+    11
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    3
+   ],
+   "sga": [
+    4
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "equity_parent": [
+    "Equity attributable to the owners of the Company"
+   ],
+   "receivables": [
+    "Trade receivables"
+   ],
+   "short_term_investments": [
+    "Term deposits with initial term over three months",
+    "Financial assets at fair value through profit or loss"
+   ],
+   "total_assets": [
+    "Total assets"
+   ],
+   "total_current_assets": [
+    "Total current assets"
+   ],
+   "total_current_liabilities": [
+    "Total current liabilities"
+   ],
+   "total_debt": [
+    "Long term bank borrowings",
+    "Bank borrowings"
+   ],
+   "total_equity": [
+    "Total Equity"
+   ],
+   "total_liabilities": [
+    "Total liabilities"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of revenue"
+   ],
+   "eps_diluted": [
+    "Basic and diluted loss per share (in RMB)"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income_parent": [
+    "Loss for the period attributable to the owners of the Company"
+   ],
+   "operating_income": [
+    "Operating (loss)/profit"
+   ],
+   "pretax_income": [
+    "Loss before income tax"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
+ "months": 6,
+ "parse_version": 2,
+ "period_end": "2026-06-30",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2026-08-28",
+ "restatement_texts": [
+  "Company (917,545) (2,073,865) Other comprehensive loss: Items that will not be reclassified to profit or loss Exchange differences on translation (38,738) (30,340) Othe",
+  "conciliation for each line item in the statement of profit or loss between the restated amounts presented by applying HKFRS 18 and the amounts previously presented",
+  "omparative information for the financial year ending December 31, 2026 will be restated in accordance with HKFRS 18."
+ ],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "56c078f1afc0c146",
+  "income": "18c19d35d386bc15"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "June 30, December 31,",
+    "2026 2025",
+    "Notes RMB'000 RMB'000",
+    "(Unaudited) (Audited)",
+    "ASSETS",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "24,068",
+     "20,037"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "3,073",
+     "3,771"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "6,835",
+     "8,638"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "8,390",
+     "26,280"
+    ],
+    [
+     "Total non-current assets",
+     "Non-current assets",
+     "42,366",
+     "58,726"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "2,265,488",
+     "1,276,399"
+    ],
+    [
+     "Restricted cash",
+     "Current assets",
+     "67,823",
+     "49,709"
+    ],
+    [
+     "Term deposits with initial term over three months",
+     "Current assets",
+     "673,147",
+     "1,998,421"
+    ],
+    [
+     "Financial assets at fair value through profit or loss",
+     "Current assets",
+     "97,796",
+     "99,140"
+    ],
+    [
+     "Contract fulfilment costs",
+     "Current assets",
+     "41,285",
+     "35,556"
+    ],
+    [
+     "Trade receivables",
+     "Current assets",
+     "147,877",
+     "277,916"
+    ],
+    [
+     "Prepayments and other receivables",
+     "Current assets",
+     "138,964",
+     "59,146"
+    ],
+    [
+     "Other current assets",
+     "Current assets",
+     "32,055",
+     "37,861"
+    ],
+    [
+     "Total current assets",
+     "Current assets",
+     "3,464,435",
+     "3,834,148"
+    ],
+    [
+     "Total assets",
+     "Current assets",
+     "3,506,801",
+     "3,892,874"
+    ],
+    [
+     "Share capital",
+     "EQUITY",
+     "65",
+     "64"
+    ],
+    [
+     "Treasury shares",
+     "EQUITY",
+     "(68,127)",
+     "–"
+    ],
+    [
+     "Other reserves",
+     "EQUITY",
+     "7,291,087",
+     "7,281,362"
+    ],
+    [
+     "Accumulated losses",
+     "EQUITY",
+     "(5,772,307)",
+     "(4,854,762)"
+    ],
+    [
+     "Equity attributable to the owners of the Company",
+     "EQUITY",
+     "1,450,718",
+     "2,426,664"
+    ],
+    [
+     "Total Equity",
+     "EQUITY",
+     "1,450,718",
+     "2,426,664"
+    ],
+    [
+     "Long term bank borrowings",
+     "Non-current liabilities",
+     "133,646",
+     "–"
+    ],
+    [
+     "Contract liabilities",
+     "Non-current liabilities",
+     "5,957",
+     "238,517"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "2,756",
+     "3,907"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "1,920",
+     "2,400"
+    ],
+    [
+     "Other non-current liabilities",
+     "Non-current liabilities",
+     "169,526",
+     "169,526"
+    ],
+    [
+     "Total non-current liabilities",
+     "Non-current liabilities",
+     "313,805",
+     "414,350"
+    ],
+    [
+     "Trade and notes payables",
+     "Current liabilities",
+     "1,023,941",
+     "761,938"
+    ],
+    [
+     "Other payables",
+     "Current liabilities",
+     "109,183",
+     "66,285"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "347,432",
+     "77,769"
+    ],
+    [
+     "Bank borrowings",
+     "Current liabilities",
+     "239,006",
+     "141,056"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "4,052",
+     "4,812"
+    ],
+    [
+     "Other current liabilities",
+     "Current liabilities",
+     "18,664",
+     "–"
+    ],
+    [
+     "Total current liabilities",
+     "Current liabilities",
+     "1,742,278",
+     "1,051,860"
+    ],
+    [
+     "Total liabilities",
+     "Current liabilities",
+     "2,056,083",
+     "1,466,210"
+    ],
+    [
+     "Total equity and liabilities",
+     "Current liabilities",
+     "3,506,801",
+     "3,892,874"
+    ]
+   ],
+   "pages": [
+    8,
+    9
+   ],
+   "unit_text": "June 30, December 31,\n2026 2025\nNotes RMB'000 RMB'000\n(Unaudited) (Audited)\nASSETS\nNon-current assets\nJune 30, December 31,\n2026 2025\nNotes RMB'000 RMB'000\n(Unaudited) (Audited)\nASSETS\nNon-current assets\nProperty, plant and equipment 24,068 20,037\nIntangible assets 3,073 3,771\nRight-of-use assets 6,835 8,638\nOther non-current assets 8,390 26,280\nTotal non-current assets 42,366 58,726\nCurrent assets"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "For the six months",
+    "ended June 30,",
+    "2026 2025",
+    "Notes RMB'000 RMB'000",
+    "(Unaudited) (Unaudited)"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "",
+     "219,330",
+     "1,228,934"
+    ],
+    [
+     "Cost of revenue",
+     "",
+     "(452,689)",
+     "(639,534)"
+    ],
+    [
+     "Gross (loss)/profit",
+     "",
+     "(233,359)",
+     "589,400"
+    ],
+    [
+     "Research and development expenses",
+     "",
+     "(606,667)",
+     "(349,387)"
+    ],
+    [
+     "Administrative expenses",
+     "",
+     "(81,549)",
+     "(125,548)"
+    ],
+    [
+     "Other income",
+     "",
+     "3,225",
+     "1,092"
+    ],
+    [
+     "Other losses, net",
+     "",
+     "(48,546)",
+     "(8,529)"
+    ],
+    [
+     "Operating (loss)/profit",
+     "",
+     "(966,896)",
+     "107,028"
+    ],
+    [
+     "Finance income",
+     "",
+     "51,894",
+     "39,465"
+    ],
+    [
+     "Finance costs",
+     "",
+     "(2,543)",
+     "(573)"
+    ],
+    [
+     "Fair value change of financial liabilities at fair value through profit or loss",
+     "",
+     "–",
+     "(2,219,785)"
+    ],
+    [
+     "Loss before income tax",
+     "",
+     "(917,545)",
+     "(2,073,865)"
+    ],
+    [
+     "Income tax expense",
+     "",
+     "–",
+     "–"
+    ],
+    [
+     "Loss for the period attributable to the owners of the Company",
+     "",
+     "(917,545)",
+     "(2,073,865)"
+    ],
+    [
+     "Exchange differences on translation",
+     "Items that will not be reclassified to profit or loss",
+     "(38,738)",
+     "(30,340)"
+    ],
+    [
+     "Other comprehensive loss for the period, net of tax",
+     "Items that will not be reclassified to profit or loss",
+     "(38,738)",
+     "(30,340)"
+    ],
+    [
+     "Total comprehensive loss for the period attributable to the owners of the Company",
+     "Items that will not be reclassified to profit or loss",
+     "(956,283)",
+     "(2,104,205)"
+    ],
+    [
+     "Basic and diluted loss per share (in RMB)",
+     "Loss per share for the loss attributable to owners of the Company",
+     "(10.2)",
+     "(49.7)"
+    ]
+   ],
+   "pages": [
+    7
+   ],
+   "unit_text": "For the six months\nended June 30,\n2026 2025\nNotes RMB'000 RMB'000\n(Unaudited) (Unaudited)\nFor the six months\nended June 30,\n2026 2025\nNotes RMB'000 RMB'000\n(Unaudited) (Unaudited)\nRevenue 4 219,330 1,228,934\nCost of revenue 5 (452,689) (639,534)\nGross (loss)/profit (233,359) 589,400\nResearch and development expenses 5 (606,667) (349,387)\nAdministrative expenses 5 (81,549) (125,548)\nOther income 7 3,225 1,092\nOther losses, net 8 (48,546) (8,529)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "income": 0.0001
+ },
+ "style": "ifrs",
+ "title": "INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED JUNE 30, 2026",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801589.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2265.488,
+    "equity_parent": 1450.718,
+    "inventories": null,
+    "receivables": 147.877,
+    "short_term_investments": 770.943,
+    "total_assets": 3506.801,
+    "total_current_assets": 3464.435,
+    "total_current_liabilities": 1742.278,
+    "total_debt": 372.652,
+    "total_equity": 1450.718,
+    "total_liabilities": 2056.083
+   },
+   "prior": {
+    "cash": 1276.3990000000001,
+    "equity_parent": 2426.664,
+    "inventories": null,
+    "receivables": 277.916,
+    "short_term_investments": 2097.561,
+    "total_assets": 3892.8740000000003,
+    "total_current_assets": 3834.148,
+    "total_current_liabilities": 1051.8600000000001,
+    "total_debt": 141.056,
+    "total_equity": 2426.664,
+    "total_liabilities": 1466.21
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 452.689,
+    "eps_diluted": -10.2,
+    "gross_profit": -233.359,
+    "income_tax": -0.0,
+    "net_income": -917.5450000000001,
+    "net_income_parent": -917.5450000000001,
+    "operating_income": -966.8960000000001,
+    "pretax_income": -917.5450000000001,
+    "revenue": 219.33,
+    "rnd": 606.667,
+    "sga": 81.549
+   },
+   "prior": {
+    "cost_of_sales": 639.534,
+    "eps_diluted": -49.7,
+    "gross_profit": 589.4,
+    "income_tax": -0.0,
+    "net_income": -2073.8650000000002,
+    "net_income_parent": -2073.8650000000002,
+    "operating_income": 107.028,
+    "pretax_income": -2073.8650000000002,
+    "revenue": 1228.934,
+    "rnd": 349.387,
+    "sga": 125.548
+   }
+  }
+ },
+ "warnings": []
+}

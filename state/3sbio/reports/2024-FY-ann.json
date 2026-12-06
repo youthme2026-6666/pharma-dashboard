@@ -1,0 +1,789 @@
+{
+ "check_version": 3,
+ "doc": "2024-FY-ann",
+ "fiscal_year": 2024,
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    18
+   ],
+   "equity_parent": [
+    42
+   ],
+   "inventories": [
+    11
+   ],
+   "receivables": [
+    12
+   ],
+   "short_term_investments": [
+    14,
+    17
+   ],
+   "total_assets": [
+    10,
+    19
+   ],
+   "total_current_assets": [
+    19
+   ],
+   "total_current_liabilities": [
+    27
+   ],
+   "total_debt": [
+    23,
+    30,
+    25,
+    32
+   ],
+   "total_equity": [
+    44
+   ],
+   "total_liabilities": [
+    27,
+    36
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    18
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    12
+   ],
+   "net_income": [
+    13
+   ],
+   "net_income_parent": [
+    14
+   ],
+   "pretax_income": [
+    11
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "equity_parent": [
+    "Equity attributable to owners of the parent"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and notes receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets at fair value through profit or loss",
+    "Non-pledged time deposits"
+   ],
+   "total_assets": [
+    "Total non-current assets",
+    "Total current assets"
+   ],
+   "total_current_assets": [
+    "Total current assets"
+   ],
+   "total_current_liabilities": [
+    "Total current liabilities"
+   ],
+   "total_debt": [
+    "Interest-bearing bank and other borrowings",
+    "Interest-bearing bank and other borrowings",
+    "Bonds payable",
+    "Bonds payable"
+   ],
+   "total_equity": [
+    "Total equity"
+   ],
+   "total_liabilities": [
+    "Total current liabilities",
+    "Total non-current liabilities"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "— Diluted"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income": [
+    "PROFIT FOR THE YEAR"
+   ],
+   "net_income_parent": [
+    "Owners of the parent"
+   ],
+   "pretax_income": [
+    "PROFIT BEFORE TAX"
+   ],
+   "revenue": [
+    "REVENUE"
+   ],
+   "rnd": [
+    "Research and development costs"
+   ],
+   "sga": [
+    "Selling and distribution expenses",
+    "Administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "GPT 对照",
+ "months": 12,
+ "parse_version": 2,
+ "period_end": "2024-12-31",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2025-03-25",
+ "restatement_texts": [
+  ",292 OTHER COMPREHENSIVE INCOME/(LOSS) Other comprehensive income that may be reclassified to profit or loss in subsequent periods: Exchange differences: Exchange dif",
+  "f foreign operations 38,657 14,331 Net other comprehensive income that may be reclassified to profit or loss in subsequent periods 38,657 14,331 Other comprehensive",
+  "uent periods 38,657 14,331 Other comprehensive income/(loss) that will not be reclassified to profit or loss in subsequent periods: Equity investments designated at f",
+  "effect (1,564) (461) Net other comprehensive income/(loss) that will not be reclassified to profit or loss in subsequent periods 28,999 (115,658) OTHER COMPREHENSI",
+  "p's share of components previously recognised in other comprehensive income is reclassified to profit or loss or retained profits, as appropriate, on the same basis as",
+  "ecrease in net current assets and current ratio was mainly attributable to the reclassification of the Panda Bonds, which mature in 2025, from non- current liabilities"
+ ],
+ "signatures": {
+  "balance": "360974f0c69f9cc8",
+  "income": "e60921b53b184cae"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "31 December 2024",
+    "31 December",
+    "2024",
+    "31 December",
+    "2023",
+    "Notes RMB'000 RMB'000",
+    "NON-CURRENT ASSETS"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "NON-CURRENT ASSETS",
+     "4,993,461",
+     "4,692,152"
+    ],
+    [
+     "Right-of-use assets",
+     "NON-CURRENT ASSETS",
+     "374,056",
+     "375,606"
+    ],
+    [
+     "Goodwill",
+     "NON-CURRENT ASSETS",
+     "4,252,618",
+     "4,199,458"
+    ],
+    [
+     "Other intangible assets",
+     "NON-CURRENT ASSETS",
+     "1,684,510",
+     "1,554,451"
+    ],
+    [
+     "Investments in joint ventures",
+     "NON-CURRENT ASSETS",
+     "637",
+     "2,265"
+    ],
+    [
+     "Investments in associates",
+     "NON-CURRENT ASSETS",
+     "498,519",
+     "593,316"
+    ],
+    [
+     "Equity investments designated at fair value through other comprehensive income",
+     "NON-CURRENT ASSETS",
+     "817,951",
+     "521,724"
+    ],
+    [
+     "Prepayments, other receivables and other assets",
+     "NON-CURRENT ASSETS",
+     "326,756",
+     "203,422"
+    ],
+    [
+     "Non-pledged time deposits",
+     "NON-CURRENT ASSETS",
+     "1,621,381",
+     "2,015,347"
+    ],
+    [
+     "Deferred tax assets",
+     "NON-CURRENT ASSETS",
+     "295,917",
+     "274,604"
+    ],
+    [
+     "Total non-current assets",
+     "NON-CURRENT ASSETS",
+     "14,865,806",
+     "14,432,345"
+    ],
+    [
+     "Inventories",
+     "CURRENT ASSETS",
+     "795,191",
+     "777,539"
+    ],
+    [
+     "Trade and notes receivables",
+     "CURRENT ASSETS",
+     "1,305,160",
+     "1,095,132"
+    ],
+    [
+     "Prepayments, other receivables and other assets",
+     "CURRENT ASSETS",
+     "741,138",
+     "1,132,499"
+    ],
+    [
+     "Financial assets at fair value through profit or loss",
+     "CURRENT ASSETS",
+     "3,769,187",
+     "3,302,596"
+    ],
+    [
+     "Derivative financial instruments",
+     "CURRENT ASSETS",
+     "8,547",
+     "—"
+    ],
+    [
+     "Pledged deposits",
+     "CURRENT ASSETS",
+     "178,568",
+     "195,432"
+    ],
+    [
+     "Non-pledged time deposits",
+     "CURRENT ASSETS",
+     "406,492",
+     "78,324"
+    ],
+    [
+     "Cash and cash equivalents",
+     "CURRENT ASSETS",
+     "2,142,651",
+     "2,611,161"
+    ],
+    [
+     "Total current assets",
+     "CURRENT ASSETS",
+     "9,346,934",
+     "9,192,683"
+    ],
+    [
+     "Trade and bills payables",
+     "CURRENT LIABILITIES",
+     "179,561",
+     "212,062"
+    ],
+    [
+     "Other payables and accruals",
+     "CURRENT LIABILITIES",
+     "1,721,896",
+     "1,332,393"
+    ],
+    [
+     "Deferred income",
+     "CURRENT LIABILITIES",
+     "27,131",
+     "29,152"
+    ],
+    [
+     "Interest-bearing bank and other borrowings",
+     "CURRENT LIABILITIES",
+     "2,243,750",
+     "2,111,603"
+    ],
+    [
+     "Lease liabilities",
+     "CURRENT LIABILITIES",
+     "15,269",
+     "9,735"
+    ],
+    [
+     "Bonds payable",
+     "CURRENT LIABILITIES",
+     "1,226,098",
+     "–"
+    ],
+    [
+     "Tax payable",
+     "CURRENT LIABILITIES",
+     "49,819",
+     "32,665"
+    ],
+    [
+     "Total current liabilities",
+     "CURRENT LIABILITIES",
+     "5,463,524",
+     "3,727,610"
+    ],
+    [
+     "NET CURRENT ASSETS",
+     "CURRENT LIABILITIES",
+     "3,883,410",
+     "5,465,073"
+    ],
+    [
+     "TOTAL ASSETS LESS CURRENT LIABILITIES",
+     "CURRENT LIABILITIES",
+     "18,749,216",
+     "19,897,418"
+    ],
+    [
+     "Interest-bearing bank and other borrowings",
+     "NON-CURRENT LIABILITIES",
+     "37,628",
+     "1,462,733"
+    ],
+    [
+     "Lease liabilities",
+     "NON-CURRENT LIABILITIES",
+     "31,660",
+     "27,813"
+    ],
+    [
+     "Bonds payable",
+     "NON-CURRENT LIABILITIES",
+     "—",
+     "1,225,959"
+    ],
+    [
+     "Deferred income",
+     "NON-CURRENT LIABILITIES",
+     "390,290",
+     "412,156"
+    ],
+    [
+     "Deferred tax liabilities",
+     "NON-CURRENT LIABILITIES",
+     "248,835",
+     "250,554"
+    ],
+    [
+     "Other non-current liabilities",
+     "NON-CURRENT LIABILITIES",
+     "4,473",
+     "4,603"
+    ],
+    [
+     "Total non-current liabilities",
+     "NON-CURRENT LIABILITIES",
+     "712,886",
+     "3,383,818"
+    ],
+    [
+     "Net assets",
+     "NON-CURRENT LIABILITIES",
+     "18,036,330",
+     "16,513,600"
+    ],
+    [
+     "Share capital",
+     "Equity attributable to owners of the parent",
+     "146",
+     "149"
+    ],
+    [
+     "Treasury shares",
+     "Equity attributable to owners of the parent",
+     "(235,641)",
+     "(235,641)"
+    ],
+    [
+     "Share premium",
+     "Equity attributable to owners of the parent",
+     "2,729,341",
+     "3,517,283"
+    ],
+    [
+     "Reserves",
+     "Equity attributable to owners of the parent",
+     "12,942,412",
+     "10,751,980"
+    ],
+    [
+     "Equity attributable to owners of the parent",
+     "Equity attributable to owners of the parent",
+     "15,436,258",
+     "14,033,771"
+    ],
+    [
+     "Non-controlling interests",
+     "Equity attributable to owners of the parent",
+     "2,600,072",
+     "2,479,829"
+    ],
+    [
+     "Total equity",
+     "Equity attributable to owners of the parent",
+     "18,036,330",
+     "16,513,600"
+    ],
+    [
+     "Mainland China",
+     "Geographical information (a) Revenue from external customers",
+     "8,850,696",
+     "7,598,511"
+    ],
+    [
+     "Others",
+     "Geographical information (a) Revenue from external customers",
+     "257,282",
+     "217,427"
+    ],
+    [
+     "Total revenue",
+     "Geographical information (a) Revenue from external customers",
+     "9,107,978",
+     "7,815,938"
+    ],
+    [
+     "Mainland China",
+     "The revenue information above is based on the locations of the customers. (b) Non-current assets",
+     "10,169,932",
+     "9,371,178"
+    ],
+    [
+     "Others",
+     "The revenue information above is based on the locations of the customers. (b) Non-current assets",
+     "1,960,625",
+     "2,249,492"
+    ],
+    [
+     "Total non-current assets",
+     "The revenue information above is based on the locations of the customers. (b) Non-current assets",
+     "12,130,557",
+     "11,620,670"
+    ],
+    [
+     "Sale of biopharmaceuticals",
+     "Revenue from contracts with customers",
+     "8,927,872",
+     "7,641,957"
+    ],
+    [
+     "Contract development and manufacturing operation business",
+     "Revenue from contracts with customers",
+     "180,106",
+     "173,981"
+    ],
+    [
+     "Total",
+     "Revenue from contracts with customers",
+     "9,107,978",
+     "7,815,938"
+    ],
+    [
+     "Sale of biopharmaceuticals",
+     "Types of goods or services",
+     "8,927,872",
+     "7,641,957"
+    ],
+    [
+     "Contract development and manufacturing operation business",
+     "Types of goods or services",
+     "180,106",
+     "173,981"
+    ],
+    [
+     "Total",
+     "Types of goods or services",
+     "9,107,978",
+     "7,815,938"
+    ],
+    [
+     "Mainland China",
+     "Geographical markets",
+     "8,850,696",
+     "7,598,511"
+    ],
+    [
+     "Others",
+     "Geographical markets",
+     "257,282",
+     "217,427"
+    ],
+    [
+     "Total",
+     "Geographical markets",
+     "9,107,978",
+     "7,815,938"
+    ],
+    [
+     "Goods transferred at a point in time",
+     "Timing of revenue recognition",
+     "8,927,872",
+     "7,641,957"
+    ],
+    [
+     "Services transferred at a point in time",
+     "Timing of revenue recognition",
+     "180,106",
+     "173,981"
+    ],
+    [
+     "Total",
+     "Timing of revenue recognition",
+     "9,107,978",
+     "7,815,938"
+    ],
+    [
+     "Sale of biopharmaceuticals",
+     "Revenue recognised that was included in contract liabilities at the beginning of the reporting period:",
+     "19,877",
+     "37,552"
+    ]
+   ],
+   "pages": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "unit_text": "31 December 2024\n31 December\n2024\n31 December\n2023\nNotes RMB'000 RMB'000\nNON-CURRENT ASSETS\n31 December 2024\n31 December\n2024\n31 December\n2023\nNotes RMB'000 RMB'000\nNON-CURRENT ASSETS\nProperty, plant and equipment 4,993,461 4,692,152\nRight-of-use assets 374,056 375,606\nGoodwill 4,252,618 4,199,458\nOther intangible assets 1,684,510 1,554,451\nInvestments in joint ventures 637 2,265"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "Year ended 31 December 2024",
+    "2024 2023",
+    "Notes RMB'000 RMB'000"
+   ],
+   "lines": [
+    [
+     "REVENUE",
+     "",
+     "9,107,978",
+     "7,815,938"
+    ],
+    [
+     "Cost of sales",
+     "",
+     "(1,279,602)",
+     "(1,174,298)"
+    ],
+    [
+     "Gross profit",
+     "",
+     "7,828,376",
+     "6,641,640"
+    ],
+    [
+     "Other income and gains",
+     "",
+     "4,701",
+     "(53,486)"
+    ],
+    [
+     "Selling and distribution expenses",
+     "",
+     "(3,351,349)",
+     "(3,006,225)"
+    ],
+    [
+     "Administrative expenses",
+     "",
+     "(501,948)",
+     "(480,825)"
+    ],
+    [
+     "Research and development costs",
+     "",
+     "(1,326,530)",
+     "(794,794)"
+    ],
+    [
+     "Other expenses",
+     "",
+     "(93,251)",
+     "(85,760)"
+    ],
+    [
+     "Finance costs",
+     "",
+     "(190,846)",
+     "(212,296)"
+    ],
+    [
+     "Joint ventures",
+     "Share of profits and losses of:",
+     "(1,628)",
+     "1,053"
+    ],
+    [
+     "Associates",
+     "Share of profits and losses of:",
+     "350,560",
+     "(30,848)"
+    ],
+    [
+     "PROFIT BEFORE TAX",
+     "Share of profits and losses of:",
+     "2,718,085",
+     "1,978,459"
+    ],
+    [
+     "Income tax expense",
+     "Share of profits and losses of:",
+     "(500,536)",
+     "(392,167)"
+    ],
+    [
+     "PROFIT FOR THE YEAR",
+     "Share of profits and losses of:",
+     "2,217,549",
+     "1,586,292"
+    ],
+    [
+     "Owners of the parent",
+     "Attributable to:",
+     "2,090,320",
+     "1,549,239"
+    ],
+    [
+     "Non-controlling interests",
+     "Attributable to:",
+     "127,229",
+     "37,053"
+    ],
+    [
+     "[小计] Attributable to:",
+     "Attributable to:",
+     "2,217,549",
+     "1,586,292"
+    ],
+    [
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT — Basic",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT",
+     "RMB0.86",
+     "RMB0.64"
+    ],
+    [
+     "— Diluted",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT",
+     "RMB0.85",
+     "RMB0.62"
+    ]
+   ],
+   "pages": [
+    3
+   ],
+   "unit_text": "Year ended 31 December 2024\n2024 2023\nNotes RMB'000 RMB'000\nYear ended 31 December 2024\n2024 2023\nNotes RMB'000 RMB'000\nREVENUE 5 9,107,978 7,815,938\nCost of sales 6 (1,279,602) (1,174,298)\nGross profit 7,828,376 6,641,640\nOther income and gains 5 4,701 (53,486)\nSelling and distribution expenses (3,351,349) (3,006,225)\nAdministrative expenses (501,948) (480,825)\nResearch and development costs (1,326,530) (794,794)\nOther expenses 6 (93,251) (85,760)\nFinance costs 7 (190,846) (212,296)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "income": 1e-05
+ },
+ "style": "ifrs",
+ "title": "ANNUAL RESULTS ANNOUNCEMENT FOR THE YEAR ENDED 31 DECEMBER 2024",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0325/2025032501183.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2142.651,
+    "equity_parent": 15436.258,
+    "inventories": 795.191,
+    "receivables": 1305.16,
+    "short_term_investments": 4175.679,
+    "total_assets": 24212.74,
+    "total_current_assets": 9346.934,
+    "total_current_liabilities": 5463.524,
+    "total_debt": 3507.476,
+    "total_equity": 18036.33,
+    "total_liabilities": 6176.41
+   },
+   "prior": {
+    "cash": 2611.161,
+    "equity_parent": 14033.771,
+    "inventories": 777.539,
+    "receivables": 1095.132,
+    "short_term_investments": 3380.92,
+    "total_assets": 23625.028000000002,
+    "total_current_assets": 9192.683,
+    "total_current_liabilities": 3727.61,
+    "total_debt": 4800.295,
+    "total_equity": 16513.6,
+    "total_liabilities": 7111.428
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 1279.602,
+    "eps_diluted": 0.85,
+    "gross_profit": 7828.376,
+    "income_tax": 500.536,
+    "net_income": 2217.549,
+    "net_income_parent": 2090.32,
+    "operating_income": null,
+    "pretax_income": 2718.085,
+    "revenue": 9107.978000000001,
+    "rnd": 1326.53,
+    "sga": 3853.297
+   },
+   "prior": {
+    "cost_of_sales": 1174.298,
+    "eps_diluted": 0.62,
+    "gross_profit": 6641.64,
+    "income_tax": 392.16700000000003,
+    "net_income": 1586.2920000000001,
+    "net_income_parent": 1549.239,
+    "operating_income": null,
+    "pretax_income": 1978.459,
+    "revenue": 7815.938,
+    "rnd": 794.794,
+    "sga": 3487.05
+   }
+  }
+ },
+ "warnings": []
+}

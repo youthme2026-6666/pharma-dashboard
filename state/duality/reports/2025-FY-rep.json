@@ -1,0 +1,636 @@
+{
+ "check_version": 3,
+ "doc": "2025-FY-rep",
+ "fiscal_year": 2025,
+ "gpt_answer": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "equity_parent": [
+    "Equity/(Deficits) attributable to the owners of the Company"
+   ],
+   "receivables": [
+    "Trade receivables"
+   ],
+   "short_term_investments": [
+    "Term deposits with initial term over three months",
+    "Financial assets at fair value through profit or loss"
+   ],
+   "total_assets": [
+    "Total assets"
+   ],
+   "total_current_assets": [
+    "Total current assets"
+   ],
+   "total_current_liabilities": [
+    "Total current liabilities"
+   ],
+   "total_debt": [
+    "Bank borrowings"
+   ],
+   "total_equity": [
+    "Total equity/(deficits)"
+   ],
+   "total_liabilities": [
+    "Total liabilities"
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    "Purchase of property, plant and equipment",
+    "Purchase of intangible assets"
+   ],
+   "cfo": [
+    "Net cash inflow from operating activities"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of revenue"
+   ],
+   "eps_diluted": [
+    "Basic and diluted loss per share (in RMB)"
+   ],
+   "gross_profit": [
+    "Gross Profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income_parent": [
+    "Loss for the year attributable to the owners of the Company"
+   ],
+   "pretax_income": [
+    "Loss before income tax"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Administrative expenses"
+   ]
+  }
+ },
+ "kind": "report",
+ "mapping_source": "GPT 对照",
+ "months": 12,
+ "parse_version": 2,
+ "period_end": "2025-12-31",
+ "problems": [
+  "GPT 的对照没通过核对（问了 2 次）：GPT 说每股收益以分计，但原文没有写 cents"
+ ],
+ "processed": "2026-12-06",
+ "published": "2026-04-26",
+ "restatement_texts": [
+  "ust deed entered or to be entered into between the Company and the Trustee (as restated, supplemented and amended from time to time) in respect of the 2025 Share Sc",
+  "ompany (2,594,827) (1,050,434) Other comprehensive loss: Items that will not be reclassified to profit or loss Exchange differences on translation (71,078) (37,950) Chan",
+  "us reserves – 39,034 (39,034) – Other comprehensive loss Items that will not be reclassified to profit or loss Exchange differences on translation – (37,950) – (37,950)",
+  "us reserves – 20,507 (20,507) – Other comprehensive loss Items that will not be reclassified to profit or loss Exchange differences on translation – (71,078) – (71,078)",
+  "conciliation for each line item in the statement of profit or loss between the restated amounts presented by applying HKFRS 18 and the amounts previously presented",
+  "comparative information for the financial year ending 31 December 2026 will be restated in accordance with HKFRS 18. 3 FINANCIAL RISK MANAGEMENT 3.1 Financial risk f",
+  "he year – – (904,650) (904,650) Other comprehensive loss Items that will not be reclassified to profit or loss Exchange differences on translation – (24,048) – (24,048)",
+  "ear – – (2,222,936) (2,222,936) Other comprehensive loss Items that will not be reclassified to profit or loss Exchange differences on translation – (102,893) – (102,89",
+  "t is derecognised, the cumulative gain or loss previously recognised in OCI is reclassified from equity to profit or loss and recognised in other (losses)/gains. Inter"
+ ],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "06e33e61647ec1c7",
+  "cashflow": "1efa99a76f8eb9aa",
+  "income": "59d31e7054b73c57"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "As at 31 December",
+    "2025 2024",
+    "Notes RMB'000 RMB'000",
+    "ASSETS",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "20,037",
+     "13,072"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "3,771",
+     "46,237"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "8,638",
+     "5,523"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "26,280",
+     "115,555"
+    ],
+    [
+     "Total non-current assets",
+     "Non-current assets",
+     "58,726",
+     "180,387"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "1,276,399",
+     "1,208,906"
+    ],
+    [
+     "Restricted cash",
+     "Current assets",
+     "49,709",
+     "45,155"
+    ],
+    [
+     "Term deposits with initial term over three months",
+     "Current assets",
+     "1,998,421",
+     "181,766"
+    ],
+    [
+     "Financial assets at fair value through profit or loss",
+     "Current assets",
+     "99,140",
+     "–"
+    ],
+    [
+     "Contract fulfilment costs",
+     "Current assets",
+     "35,556",
+     "–"
+    ],
+    [
+     "Trade receivables",
+     "Current assets",
+     "277,916",
+     "379,021"
+    ],
+    [
+     "Prepayments and other receivables",
+     "Current assets",
+     "59,146",
+     "24,598"
+    ],
+    [
+     "Other current assets",
+     "Current assets",
+     "37,861",
+     "70,389"
+    ],
+    [
+     "Total current assets",
+     "Current assets",
+     "3,834,148",
+     "1,909,835"
+    ],
+    [
+     "Total assets",
+     "Current assets",
+     "3,892,874",
+     "2,090,222"
+    ],
+    [
+     "Share capital",
+     "EQUITY/(DEFICITS)",
+     "64",
+     "6"
+    ],
+    [
+     "Other reserves",
+     "EQUITY/(DEFICITS)",
+     "7,281,362",
+     "223,343"
+    ],
+    [
+     "Accumulated losses",
+     "EQUITY/(DEFICITS)",
+     "(4,854,762)",
+     "(2,245,248)"
+    ],
+    [
+     "Equity/(Deficits) attributable to the owners of the Company",
+     "EQUITY/(DEFICITS)",
+     "2,426,664",
+     "(2,021,899)"
+    ],
+    [
+     "Total equity/(deficits)",
+     "EQUITY/(DEFICITS)",
+     "2,426,664",
+     "(2,021,899)"
+    ],
+    [
+     "Contract liabilities",
+     "Non-current liabilities",
+     "238,517",
+     "238,251"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "3,907",
+     "2,302"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "2,400",
+     "–"
+    ],
+    [
+     "Other non-current liabilities",
+     "Non-current liabilities",
+     "169,526",
+     "–"
+    ],
+    [
+     "Total non-current liabilities",
+     "Non-current liabilities",
+     "414,350",
+     "240,553"
+    ],
+    [
+     "Financial liabilities at fair value through profit or loss",
+     "Current liabilities",
+     "–",
+     "3,046,784"
+    ],
+    [
+     "Trade and notes payables",
+     "Current liabilities",
+     "761,938",
+     "670,910"
+    ],
+    [
+     "Other payables",
+     "Current liabilities",
+     "66,285",
+     "60,631"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "77,769",
+     "90,256"
+    ],
+    [
+     "Bank borrowings",
+     "Current liabilities",
+     "141,056",
+     "–"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "4,812",
+     "2,987"
+    ],
+    [
+     "Total current liabilities",
+     "Current liabilities",
+     "1,051,860",
+     "3,871,568"
+    ],
+    [
+     "Total liabilities",
+     "Current liabilities",
+     "1,466,210",
+     "4,112,121"
+    ],
+    [
+     "Total equity/(deficits) and liabilities",
+     "Current liabilities",
+     "3,892,874",
+     "2,090,222"
+    ]
+   ],
+   "pages": [
+    129,
+    130
+   ],
+   "unit_text": "As at 31 December\n2025 2024\nNotes RMB'000 RMB'000\nASSETS\nNon-current assets\nAs at 31 December\n2025 2024\nNotes RMB'000 RMB'000\nASSETS\nNon-current assets\nProperty, plant and equipment 14 20,037 13,072\nIntangible assets 3,771 46,237\nRight-of-use assets 15 8,638 5,523\nOther non-current assets 23 26,280 115,555\nTotal non-current assets 58,726 180,387\nCurrent assets\nCash and cash equivalents 17 1,276,399 1,208,906"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "For the year ended",
+    "31 December",
+    "2025 2024",
+    "Notes RMB'000 RMB'000",
+    "Cash flows from operating activities"
+   ],
+   "lines": [
+    [
+     "Cash generated from operating activities",
+     "Cash flows from operating activities",
+     "23,635",
+     "292,209"
+    ],
+    [
+     "Income tax paid",
+     "Cash flows from operating activities",
+     "(7,170)",
+     "(54,540)"
+    ],
+    [
+     "Income tax refund received",
+     "Cash flows from operating activities",
+     "97,219",
+     "–"
+    ],
+    [
+     "Interest received",
+     "Cash flows from operating activities",
+     "80,899",
+     "48,112"
+    ],
+    [
+     "Net cash inflow from operating activities",
+     "Cash flows from operating activities",
+     "194,583",
+     "285,781"
+    ],
+    [
+     "Purchase of property, plant and equipment",
+     "Cash flows from investing activities",
+     "(11,503)",
+     "(4,079)"
+    ],
+    [
+     "Purchase of intangible assets",
+     "Cash flows from investing activities",
+     "(2,222)",
+     "(27,100)"
+    ],
+    [
+     "Payments for financial assets at fair value through profit or loss",
+     "Cash flows from investing activities",
+     "(1,056,832)",
+     "(1,362,145)"
+    ],
+    [
+     "Redemption of financial assets at fair value through profit or loss",
+     "Cash flows from investing activities",
+     "960,786",
+     "1,364,393"
+    ],
+    [
+     "Increase in term deposits with initial term over three months",
+     "Cash flows from investing activities",
+     "(3,587,849)",
+     "(179,710)"
+    ],
+    [
+     "Maturity of term deposits with initial term over three months",
+     "Cash flows from investing activities",
+     "1,789,604",
+     "–"
+    ],
+    [
+     "Changes in restricted cash balances",
+     "Cash flows from investing activities",
+     "(4,554)",
+     "(2,510)"
+    ],
+    [
+     "Net cash outflow from investing activities",
+     "Cash flows from investing activities",
+     "(1,912,570)",
+     "(211,151)"
+    ],
+    [
+     "IPO proceeds from Global Offering",
+     "Cash flows from financing activities",
+     "1,752,153",
+     "–"
+    ],
+    [
+     "Payment for listing expense through equity",
+     "Cash flows from financing activities",
+     "(83,436)",
+     "(3,321)"
+    ],
+    [
+     "Proceeds from bank borrowings",
+     "Cash flows from financing activities",
+     "141,056",
+     "–"
+    ],
+    [
+     "Payment for interest of bank borrowings",
+     "Cash flows from financing activities",
+     "(973)",
+     "–"
+    ],
+    [
+     "Deposits in relation to lease agreements",
+     "Cash flows from financing activities",
+     "–",
+     "(653)"
+    ],
+    [
+     "Principal element of lease payments",
+     "Cash flows from financing activities",
+     "(4,433)",
+     "(3,397)"
+    ],
+    [
+     "Interests elements of lease payments",
+     "Cash flows from financing activities",
+     "(237)",
+     "(250)"
+    ],
+    [
+     "Exercise of pre-IPO share option",
+     "Cash flows from financing activities",
+     "4,679",
+     "–"
+    ],
+    [
+     "Net cash inflow/(outflow) from financing activities",
+     "Cash flows from financing activities",
+     "1,808,809",
+     "(7,621)"
+    ],
+    [
+     "Net increase in cash and cash equivalents",
+     "Cash flows from financing activities",
+     "90,822",
+     "67,009"
+    ],
+    [
+     "Cash and cash equivalents at the beginning of year",
+     "Cash flows from financing activities",
+     "1,208,906",
+     "1,130,889"
+    ],
+    [
+     "Effect of foreign exchange rate changes on cash and cash equivalents",
+     "Cash flows from financing activities",
+     "(23,329)",
+     "11,008"
+    ],
+    [
+     "Cash and cash equivalents at end of year",
+     "Cash flows from financing activities",
+     "1,276,399",
+     "1,208,906"
+    ]
+   ],
+   "pages": [
+    132
+   ],
+   "unit_text": "For the year ended\n31 December\n2025 2024\nNotes RMB'000 RMB'000\nCash flows from operating activities\nFor the year ended\n31 December\n2025 2024\nNotes RMB'000 RMB'000\nCash flows from operating activities\nCash generated from operating activities 33 23,635 292,209\nIncome tax paid (7,170) (54,540)\nIncome tax refund received 97,219 –\nInterest received 80,899 48,112\nNet cash inflow from operating activities 194,583 285,781\nCash flows from investing activities\nPurchase of property, plant and equipment (11,503) (4,079)"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "Year ended 31 December",
+    "2025 2024",
+    "Notes RMB'000 RMB'000"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "",
+     "1,851,735",
+     "1,941,257"
+    ],
+    [
+     "Cost of revenue",
+     "",
+     "(1,262,642)",
+     "(1,156,590)"
+    ],
+    [
+     "Gross Profit",
+     "",
+     "589,093",
+     "784,667"
+    ],
+    [
+     "Research and development expenses",
+     "",
+     "(837,770)",
+     "(836,726)"
+    ],
+    [
+     "Administrative expenses",
+     "",
+     "(214,606)",
+     "(158,692)"
+    ],
+    [
+     "Other income",
+     "",
+     "8,282",
+     "7,338"
+    ],
+    [
+     "Other (losses)/gains, net",
+     "",
+     "(31,867)",
+     "14,421"
+    ],
+    [
+     "Operating loss",
+     "",
+     "(486,868)",
+     "(188,992)"
+    ],
+    [
+     "Finance income",
+     "",
+     "99,309",
+     "48,112"
+    ],
+    [
+     "Finance costs",
+     "",
+     "(1,210)",
+     "(250)"
+    ],
+    [
+     "Fair value change of financial liabilities at fair value through profit or loss",
+     "",
+     "(2,206,058)",
+     "(873,416)"
+    ],
+    [
+     "Loss before income tax",
+     "",
+     "(2,594,827)",
+     "(1,014,546)"
+    ],
+    [
+     "Income tax expense",
+     "",
+     "–",
+     "(35,888)"
+    ],
+    [
+     "Loss for the year attributable to the owners of the Company",
+     "",
+     "(2,594,827)",
+     "(1,050,434)"
+    ],
+    [
+     "Exchange differences on translation",
+     "Items that will not be reclassified to profit or loss",
+     "(71,078)",
+     "(37,950)"
+    ],
+    [
+     "Changes in fair value of financial liabilities from own credit risk",
+     "Items that will not be reclassified to profit or loss",
+     "–",
+     "(15)"
+    ],
+    [
+     "Other comprehensive loss for the year, net of tax",
+     "Items that will not be reclassified to profit or loss",
+     "(71,078)",
+     "(37,965)"
+    ],
+    [
+     "Total comprehensive loss for the year attributable to the owners of the Company",
+     "Items that will not be reclassified to profit or loss",
+     "(2,665,905)",
+     "(1,088,399)"
+    ],
+    [
+     "Basic and diluted loss per share (in RMB)",
+     "Loss per share for the loss attributable to owners of the Company",
+     "(39.8)",
+     "(131.3)"
+    ]
+   ],
+   "pages": [
+    128
+   ],
+   "unit_text": "Year ended 31 December\n2025 2024\nNotes RMB'000 RMB'000\nYear ended 31 December\n2025 2024\nNotes RMB'000 RMB'000\nRevenue 5 1,851,735 1,941,257\nCost of revenue 6 (1,262,642) (1,156,590)\nGross Profit 589,093 784,667\nResearch and development expenses 6 (837,770) (836,726)\nAdministrative expenses 6 (214,606) (158,692)\nOther income 8 8,282 7,338\nOther (losses)/gains, net 9 (31,867) 14,421\nOperating loss (486,868) (188,992)\nFinance income 10 99,309 48,112"
+  }
+ },
+ "status": "failed",
+ "style": "ifrs",
+ "title": "2025 Annual Report",
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0426/2026042600131.pdf",
+ "warnings": []
+}

@@ -1,0 +1,959 @@
+{
+ "check_version": 3,
+ "doc": "2023-H1-rep",
+ "fiscal_year": 2023,
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    19
+   ],
+   "equity_parent": [
+    47
+   ],
+   "inventories": [
+    12
+   ],
+   "receivables": [
+    13
+   ],
+   "short_term_investments": [
+    8,
+    16,
+    17
+   ],
+   "total_assets": [
+    11,
+    20
+   ],
+   "total_current_assets": [
+    20
+   ],
+   "total_current_liabilities": [
+    31
+   ],
+   "total_debt": [
+    24,
+    38,
+    35
+   ],
+   "total_equity": [
+    49
+   ],
+   "total_liabilities": [
+    31,
+    42
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    13
+   ],
+   "capex": [
+    1
+   ],
+   "cfo": [
+    0
+   ],
+   "dividends_paid": [
+    12
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    18
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    12
+   ],
+   "net_income": [
+    13
+   ],
+   "net_income_parent": [
+    14
+   ],
+   "pretax_income": [
+    11
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    8
+   ],
+   "sga": [
+    5,
+    6
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and bank balances"
+   ],
+   "equity_parent": [
+    "[小计] Equity attributable to owners of the parent"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and bills receivables"
+   ],
+   "short_term_investments": [
+    "Bank deposit",
+    "Equity investments designated at fair value through profit or loss",
+    "Financial assets at fair value through profit or loss"
+   ],
+   "total_assets": [
+    "Total non-current assets",
+    "Total current assets"
+   ],
+   "total_current_assets": [
+    "Total current assets"
+   ],
+   "total_current_liabilities": [
+    "Total current liabilities"
+   ],
+   "total_debt": [
+    "Interest-bearing bank borrowings",
+    "Interest-bearing bank borrowings",
+    "Convertible bonds – debt component"
+   ],
+   "total_equity": [
+    "Total equity"
+   ],
+   "total_liabilities": [
+    "Total current liabilities",
+    "Total non-current liabilities"
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    "Repurchase of shares"
+   ],
+   "capex": [
+    "Purchase of items of property, plant and equipment"
+   ],
+   "cfo": [
+    "Net cash flows from operating activities"
+   ],
+   "dividends_paid": [
+    "Dividends paid to non-controlling shareholders"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "– Diluted"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income": [
+    "PROFIT FOR THE PERIOD"
+   ],
+   "net_income_parent": [
+    "Owners of the parent"
+   ],
+   "pretax_income": [
+    "PROFIT BEFORE TAX"
+   ],
+   "revenue": [
+    "REVENUE"
+   ],
+   "rnd": [
+    "Including: Research and development costs"
+   ],
+   "sga": [
+    "Selling and distribution costs",
+    "Administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "GPT 对照",
+ "months": 6,
+ "parse_version": 2,
+ "period_end": "2023-06-30",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2023-09-26",
+ "restatement_texts": [
+  "4 3,183,221 OTHER COMPREHENSIVE INCOME Other comprehensive income that may be reclassified to profit or loss in subsequent periods: Net gain on hedge of net investme",
+  "reign operations 147,151 (376,949) Net other comprehensive income that may be reclassified to profit or loss in subsequent periods 210,904 (376,949) Other comprehe",
+  "sequent periods 210,904 (376,949) Other comprehensive income that will not be reclassified to profit or loss in subsequent periods: Equity investments designated at",
+  "30,781) Income tax effect – – Net other comprehensive income that will not be reclassified to profit or loss in subsequent periods (34,355) (230,781) OTHER COMPREHE"
+ ],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "b93a8df96892643c",
+  "cashflow": "4f094e2877237017",
+  "income": "e7b97a62d926b438"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "30 June, 31 December,",
+    "2023 2022",
+    "Notes RMB'000 RMB'000",
+    "(Unaudited) (Audited)",
+    "NON-CURRENT ASSETS"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "NON-CURRENT ASSETS",
+     "7,897,904",
+     "7,759,592"
+    ],
+    [
+     "Investment properties",
+     "NON-CURRENT ASSETS",
+     "713,651",
+     "720,754"
+    ],
+    [
+     "Right-of-use assets",
+     "NON-CURRENT ASSETS",
+     "1,686,344",
+     "1,491,591"
+    ],
+    [
+     "Goodwill",
+     "NON-CURRENT ASSETS",
+     "812,083",
+     "662,611"
+    ],
+    [
+     "Intangible assets",
+     "NON-CURRENT ASSETS",
+     "2,129,608",
+     "1,251,839"
+    ],
+    [
+     "Investments in associates and a joint venture",
+     "NON-CURRENT ASSETS",
+     "13,083,084",
+     "13,198,157"
+    ],
+    [
+     "Equity investments designated at fair value through other comprehensive income",
+     "NON-CURRENT ASSETS",
+     "1,459,023",
+     "1,574,808"
+    ],
+    [
+     "Financial assets at fair value through profit or loss",
+     "NON-CURRENT ASSETS",
+     "5,496,232",
+     "4,104,618"
+    ],
+    [
+     "Bank deposit",
+     "NON-CURRENT ASSETS",
+     "4,225,000",
+     "6,352,000"
+    ],
+    [
+     "Deferred tax assets",
+     "NON-CURRENT ASSETS",
+     "508,906",
+     "505,148"
+    ],
+    [
+     "Prepayments and other asset",
+     "NON-CURRENT ASSETS",
+     "651,783",
+     "508,261"
+    ],
+    [
+     "Total non-current assets",
+     "NON-CURRENT ASSETS",
+     "38,663,618",
+     "38,129,379"
+    ],
+    [
+     "Inventories",
+     "CURRENT ASSETS",
+     "2,018,498",
+     "2,328,844"
+    ],
+    [
+     "Trade and bills receivables",
+     "CURRENT ASSETS",
+     "7,108,970",
+     "4,638,396"
+    ],
+    [
+     "Prepayments, other receivables and other assets",
+     "CURRENT ASSETS",
+     "2,093,515",
+     "1,663,260"
+    ],
+    [
+     "Amounts due from related companies",
+     "CURRENT ASSETS",
+     "79,886",
+     "382,742"
+    ],
+    [
+     "Equity investments designated at fair value through profit or loss",
+     "CURRENT ASSETS",
+     "132,057",
+     "312,207"
+    ],
+    [
+     "Financial assets at fair value through profit or loss",
+     "CURRENT ASSETS",
+     "3,807,019",
+     "4,543,239"
+    ],
+    [
+     "Equity investments designated at fair value through other comprehensive income",
+     "CURRENT ASSETS",
+     "160,135",
+     "–"
+    ],
+    [
+     "Cash and bank balances",
+     "CURRENT ASSETS",
+     "11,577,189",
+     "12,066,217"
+    ],
+    [
+     "Total current assets",
+     "CURRENT ASSETS",
+     "26,977,269",
+     "25,934,905"
+    ],
+    [
+     "Trade and bills payables",
+     "CURRENT LIABILITIES",
+     "2,137,213",
+     "1,637,351"
+    ],
+    [
+     "Tax payable",
+     "CURRENT LIABILITIES",
+     "178,077",
+     "107,455"
+    ],
+    [
+     "Other payables and accruals",
+     "CURRENT LIABILITIES",
+     "13,981,167",
+     "8,153,130"
+    ],
+    [
+     "Interest-bearing bank borrowings",
+     "CURRENT LIABILITIES",
+     "10,484,951",
+     "6,217,153"
+    ],
+    [
+     "Amounts due to related companies",
+     "CURRENT LIABILITIES",
+     "30,954",
+     "382,579"
+    ],
+    [
+     "Contingent consideration",
+     "CURRENT LIABILITIES",
+     "15,264",
+     "–"
+    ],
+    [
+     "Lease liabilities",
+     "CURRENT LIABILITIES",
+     "37,789",
+     "60,431"
+    ],
+    [
+     "Derivative financial liabilities",
+     "CURRENT LIABILITIES",
+     "–",
+     "110,506"
+    ],
+    [
+     "Convertible bonds – debt component",
+     "CURRENT LIABILITIES",
+     "–",
+     "3,446,257"
+    ],
+    [
+     "Convertible bonds – embedded derivative instrument",
+     "CURRENT LIABILITIES",
+     "–",
+     "35,815"
+    ],
+    [
+     "Total current liabilities",
+     "CURRENT LIABILITIES",
+     "26,865,415",
+     "20,150,677"
+    ],
+    [
+     "NET CURRENT ASSETS",
+     "CURRENT LIABILITIES",
+     "111,854",
+     "5,784,228"
+    ],
+    [
+     "TOTAL ASSETS LESS CURRENT LIABILITIES",
+     "CURRENT LIABILITIES",
+     "38,775,472",
+     "43,913,607"
+    ],
+    [
+     "TOTAL ASSETS LESS CURRENT LIABILITIES",
+     "CURRENT LIABILITIES",
+     "38,775,472",
+     "43,913,607"
+    ],
+    [
+     "Convertible bonds – debt component",
+     "NON-CURRENT LIABILITIES",
+     "16,447",
+     "–"
+    ],
+    [
+     "Convertible bonds – embedded derivative instrument",
+     "NON-CURRENT LIABILITIES",
+     "15",
+     "–"
+    ],
+    [
+     "Deferred government grants",
+     "NON-CURRENT LIABILITIES",
+     "525,684",
+     "749,070"
+    ],
+    [
+     "Interest-bearing bank borrowings",
+     "NON-CURRENT LIABILITIES",
+     "685,632",
+     "3,933,859"
+    ],
+    [
+     "Lease liabilities",
+     "NON-CURRENT LIABILITIES",
+     "329,246",
+     "324,263"
+    ],
+    [
+     "Contingent consideration",
+     "NON-CURRENT LIABILITIES",
+     "136,196",
+     "131,076"
+    ],
+    [
+     "Deferred tax liabilities",
+     "NON-CURRENT LIABILITIES",
+     "623,447",
+     "831,791"
+    ],
+    [
+     "Total non-current liabilities",
+     "NON-CURRENT LIABILITIES",
+     "2,316,667",
+     "5,970,059"
+    ],
+    [
+     "Net assets",
+     "NON-CURRENT LIABILITIES",
+     "36,458,805",
+     "37,943,548"
+    ],
+    [
+     "Share capital",
+     "Equity attributable to owners of the parent",
+     "414,615",
+     "414,899"
+    ],
+    [
+     "Treasury shares",
+     "Equity attributable to owners of the parent",
+     "(1,626,773)",
+     "(1,432,484)"
+    ],
+    [
+     "Reserves",
+     "Equity attributable to owners of the parent",
+     "31,201,453",
+     "30,764,620"
+    ],
+    [
+     "[小计] Equity attributable to owners of the parent",
+     "Equity attributable to owners of the parent",
+     "29,989,295",
+     "29,747,035"
+    ],
+    [
+     "Non-controlling interests",
+     "Equity attributable to owners of the parent",
+     "6,469,510",
+     "8,196,513"
+    ],
+    [
+     "Total equity",
+     "Equity attributable to owners of the parent",
+     "36,458,805",
+     "37,943,548"
+    ]
+   ],
+   "pages": [
+    24,
+    25
+   ],
+   "unit_text": "30 June, 31 December,\n2023 2022\nNotes RMB'000 RMB'000\n(Unaudited) (Audited)\nNON-CURRENT ASSETS\n23\n30 June, 31 December,\n2023 2022\nNotes RMB'000 RMB'000\n(Unaudited) (Audited)\nNON-CURRENT ASSETS\nProperty, plant and equipment 9 7,897,904 7,759,592\nInvestment properties 713,651 720,754\nRight-of-use assets 1,686,344 1,491,591\nGoodwill 812,083 662,611\nIntangible assets 2,129,608 1,251,839\nInvestments in associates and a joint venture 13,083,084 13,198,157"
+  },
+  "cashflow": {
+   "bad": [
+    "Sales to external customers 14,963,976 – 313,061 15,277,037",
+    "Segment results 3,631,027 117,909 (125,610) 3,623,326",
+    "Interest and unallocated gains 189,014",
+    "a joint venture (219,438)",
+    "Unallocated expenses (368,735)",
+    "Profit before tax 3,224,167",
+    "Income tax expense (524,743)",
+    "Profit for the period 2,699,424"
+   ],
+   "eps_cents": false,
+   "header": [
+    "For the six months ended 30 June,",
+    "2023 2022",
+    "RMB'000 RMB'000",
+    "(Unaudited) (Unaudited)",
+    "CASH FLOWS FROM OPERATING ACTIVITIES"
+   ],
+   "lines": [
+    [
+     "Net cash flows from operating activities",
+     "CASH FLOWS FROM OPERATING ACTIVITIES",
+     "2,671,118",
+     "3,948,941"
+    ],
+    [
+     "Purchase of items of property, plant and equipment",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(753,908)",
+     "(626,972)"
+    ],
+    [
+     "Net cash inflow for acquisition of subsidiary/business",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "458",
+     "–"
+    ],
+    [
+     "Decrease/(increase) in wealth management products recorded in financial assets at fair value through profit or loss",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "752,884",
+     "(3,372,051)"
+    ],
+    [
+     "Decrease in wealth management products recorded in other receivables",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "–",
+     "569,500"
+    ],
+    [
+     "Investment in financial assets designated at fair value through profit or loss",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(1,137,331)",
+     "–"
+    ],
+    [
+     "Increase in time deposits with original maturity of more than three months",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(2,744,813)",
+     "(2,603,575)"
+    ],
+    [
+     "Other investing cash (outflows)/inflows, net",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(191,989)",
+     "43,439"
+    ],
+    [
+     "Net cash flows used in investing activities",
+     "CASH FLOWS FROM INVESTING ACTIVITIES",
+     "(4,074,699)",
+     "(5,989,659)"
+    ],
+    [
+     "New bank loans",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "10,926,260",
+     "7,719,271"
+    ],
+    [
+     "Redemption/repurchase of convertible bonds",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "(3,666,276)",
+     "(1,542,993)"
+    ],
+    [
+     "Repayment of bank loans",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "(10,203,045)",
+     "(6,578,135)"
+    ],
+    [
+     "Dividends paid to non-controlling shareholders",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "(546,045)",
+     "(91,896)"
+    ],
+    [
+     "Repurchase of shares",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "(235,700)",
+     "(809,316)"
+    ],
+    [
+     "Other financing cash outflow, net",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "(317,281)",
+     "(157,458)"
+    ],
+    [
+     "Net cash flows used in financing activities",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "(4,042,087)",
+     "(1,460,527)"
+    ],
+    [
+     "NET DECREASE IN CASH AND CASH EQUIVALENTS",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "(5,445,668)",
+     "(3,501,245)"
+    ],
+    [
+     "Cash and cash equivalents at beginning of period",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "8,654,805",
+     "9,599,537"
+    ],
+    [
+     "Effect of foreign exchange rate changes, net",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "84,827",
+     "(32,850)"
+    ],
+    [
+     "CASH AND CASH EQUIVALENTS AT END OF PERIOD",
+     "CASH FLOWS FROM FINANCING ACTIVITIES",
+     "3,293,964",
+     "6,065,442"
+    ],
+    [
+     "Cash and bank balances",
+     "ANALYSIS OF BALANCES OF CASH AND CASH EQUIVALENTS",
+     "2,821,838",
+     "4,212,456"
+    ],
+    [
+     "Time deposits with original maturity of less than three months when acquired",
+     "ANALYSIS OF BALANCES OF CASH AND CASH EQUIVALENTS",
+     "472,126",
+     "1,852,986"
+    ],
+    [
+     "[小计] ANALYSIS OF BALANCES OF CASH AND CASH EQUIVALENTS",
+     "ANALYSIS OF BALANCES OF CASH AND CASH EQUIVALENTS",
+     "3,293,964",
+     "6,065,442"
+    ],
+    [
+     "Amendment to HKFRS 17 Initial Application of HKFRS 17 and HKFRS",
+     "Amendments to HKFRS 17 Insurance Contracts",
+     "9",
+     "–"
+    ],
+    [
+     "Interest and unallocated gains",
+     "Segment revenue",
+     "189,014",
+     ""
+    ],
+    [
+     "Share of profits and losses of associates and a joint venture",
+     "Segment revenue",
+     "(219,438)",
+     ""
+    ],
+    [
+     "Unallocated expenses",
+     "Segment revenue",
+     "(368,735)",
+     ""
+    ],
+    [
+     "Profit before tax",
+     "Segment revenue",
+     "3,224,167",
+     ""
+    ],
+    [
+     "Income tax expense",
+     "Segment revenue",
+     "(524,743)",
+     ""
+    ],
+    [
+     "Profit for the period",
+     "Segment revenue",
+     "2,699,424",
+     ""
+    ]
+   ],
+   "pages": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "unit_text": "For the six months ended 30 June,\n2023 2022\nRMB'000 RMB'000\n(Unaudited) (Unaudited)\nCASH FLOWS FROM OPERATING ACTIVITIES\n26\nFor the six months ended 30 June,\n2023 2022\nRMB'000 RMB'000\n(Unaudited) (Unaudited)\nCASH FLOWS FROM OPERATING ACTIVITIES\nNet cash flows from operating activities 2,671,118 3,948,941\nCASH FLOWS FROM INVESTING ACTIVITIES\nPurchase of items of property, plant and equipment (753,908) (626,972)\nNet cash inflow for acquisition of subsidiary/business 458 –\nDecrease/(increase) in wealth management products\nrecorded in financial assets at fair value through"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": true,
+   "header": [
+    "RESULTS",
+    "The Board of the Company announces the unaudited interim condensed consolidated results of the",
+    "Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+    "For the six months ended 30 June,",
+    "2023 2022",
+    "Notes RMB'000 RMB'000",
+    "(Unaudited) (Unaudited)"
+   ],
+   "lines": [
+    [
+     "REVENUE",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "15,277,037",
+     "15,193,738"
+    ],
+    [
+     "Cost of sales",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "(3,256,505)",
+     "(2,959,599)"
+    ],
+    [
+     "Gross profit",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "12,020,532",
+     "12,234,139"
+    ],
+    [
+     "Other income",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "604,085",
+     "290,817"
+    ],
+    [
+     "Other gains/(losses), net",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "18,300",
+     "(31,552)"
+    ],
+    [
+     "Selling and distribution costs",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "(5,382,213)",
+     "(5,751,550)"
+    ],
+    [
+     "Administrative expenses",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "(1,062,151)",
+     "(1,182,354)"
+    ],
+    [
+     "Other expenses",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "(2,450,811)",
+     "(2,138,772)"
+    ],
+    [
+     "Including: Research and development costs",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "(2,357,257)",
+     "(2,048,604)"
+    ],
+    [
+     "Finance costs",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "(304,137)",
+     "(169,271)"
+    ],
+    [
+     "Share of profits and losses of associates and a joint venture",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "(219,438)",
+     "503,155"
+    ],
+    [
+     "PROFIT BEFORE TAX",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "3,224,167",
+     "3,754,612"
+    ],
+    [
+     "Income tax expense",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "(524,743)",
+     "(571,391)"
+    ],
+    [
+     "PROFIT FOR THE PERIOD",
+     "The Board of the Company announces the unaudited interim condensed consolidated results of the Group for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:",
+     "2,699,424",
+     "3,183,221"
+    ],
+    [
+     "Owners of the parent",
+     "Profit attributable to:",
+     "1,258,784",
+     "1,921,037"
+    ],
+    [
+     "Non-controlling interests",
+     "Profit attributable to:",
+     "1,440,640",
+     "1,262,184"
+    ],
+    [
+     "[小计] Profit attributable to:",
+     "Profit attributable to:",
+     "2,699,424",
+     "3,183,221"
+    ],
+    [
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT – Basic",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT",
+     "RMB6.78",
+     "RMB10.30"
+    ],
+    [
+     "– Diluted",
+     "EARNINGS PER SHARE ATTRIBUTABLE TO ORDINARY EQUITY HOLDERS OF THE PARENT",
+     "RMB6.78",
+     "RMB9.20"
+    ]
+   ],
+   "pages": [
+    22
+   ],
+   "unit_text": "RESULTS\nThe Board of the Company announces the unaudited interim condensed consolidated results of the\nGroup for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:\nFor the six months ended 30 June,\n2023 2022\nNotes RMB'000 RMB'000\n(Unaudited) (Unaudited)\n21\nRESULTS\nThe Board of the Company announces the unaudited interim condensed consolidated results of the\nGroup for the six months ended 30 June, 2023 together with the comparative figures for 2022 as follows:\nFor the six months ended 30 June,\n2023 2022\nNotes RMB'000 RMB'000\n(Unaudited) (Unaudited)\nREVENUE 3 15,277,037 15,193,738\nCost of sales (3,256,505) (2,959,599)\nGross profit 12,020,532 12,234,139\nOther income 3 604,085 290,817"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
+ "style": "ifrs",
+ "title": "2023 INTERIM REPORT",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "cents",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0926/2023092600529.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 11577.189,
+    "equity_parent": 29989.295000000002,
+    "inventories": 2018.498,
+    "receivables": 7108.97,
+    "short_term_investments": 8164.076,
+    "total_assets": 65640.887,
+    "total_current_assets": 26977.269,
+    "total_current_liabilities": 26865.415,
+    "total_debt": 11187.03,
+    "total_equity": 36458.805,
+    "total_liabilities": 29182.082000000002
+   },
+   "prior": {
+    "cash": 12066.217,
+    "equity_parent": 29747.035,
+    "inventories": 2328.844,
+    "receivables": 4638.396,
+    "short_term_investments": 11207.446,
+    "total_assets": 64064.284,
+    "total_current_assets": 25934.905,
+    "total_current_liabilities": 20150.677,
+    "total_debt": 10151.012,
+    "total_equity": 37943.548,
+    "total_liabilities": 26120.736
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 235.70000000000002,
+    "capex": 753.908,
+    "cfo": 2671.118,
+    "dividends_paid": 546.045
+   },
+   "prior": {
+    "buybacks": 809.316,
+    "capex": 626.972,
+    "cfo": 3948.9410000000003,
+    "dividends_paid": 91.896
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 3256.505,
+    "eps_diluted": 0.0678,
+    "gross_profit": 12020.532000000001,
+    "income_tax": 524.743,
+    "net_income": 2699.424,
+    "net_income_parent": 1258.784,
+    "operating_income": null,
+    "pretax_income": 3224.167,
+    "revenue": 15277.037,
+    "rnd": 2357.257,
+    "sga": 6444.3640000000005
+   },
+   "prior": {
+    "cost_of_sales": 2959.599,
+    "eps_diluted": 0.092,
+    "gross_profit": 12234.139000000001,
+    "income_tax": 571.391,
+    "net_income": 3183.221,
+    "net_income_parent": 1921.037,
+    "operating_income": null,
+    "pretax_income": 3754.612,
+    "revenue": 15193.738000000001,
+    "rnd": 2048.6040000000003,
+    "sga": 6933.904
+   }
+  }
+ },
+ "warnings": [
+  "现金流量表有 8 行读不出两列数（例如“Sales to external customers 14,963,976 –”）"
+ ]
+}

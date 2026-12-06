@@ -1,0 +1,547 @@
+{
+ "check_version": 3,
+ "doc": "2025-FY-rep",
+ "fiscal_year": 2025,
+ "gpt_answer": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets measured at FVPL",
+    "Pledged deposits and time deposits"
+   ],
+   "total_assets": [
+    "[小计 2，含上一行“Other non-current assets”] Non-current assets",
+    "[小计 2，含上一行“Assets classified as held-for-sale”] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计 2，含上一行“Assets classified as held-for-sale”] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_debt": [
+    "Interest-bearing borrowings",
+    "Convertible bonds"
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    "Payments for repurchase of shares under share award scheme and restricted share unit plan"
+   ],
+   "capex": [
+    "Payments for the purchase of property, plant and equipment",
+    "Payments for intangible assets, including expenditure on development costs"
+   ],
+   "cfo": [
+    "Net cash generated from/(used in) operating activities"
+   ]
+  }
+ },
+ "kind": "report",
+ "mapping_source": "GPT 对照",
+ "months": 12,
+ "parse_version": 2,
+ "period_end": "2025-12-31",
+ "problems": [
+  "GPT 的对照没通过核对（问了 2 次）：资产负债表没有对到 total_liabilities、total_equity"
+ ],
+ "processed": "2026-12-06",
+ "published": "2026-04-30",
+ "restatement_texts": [
+  "December 2025 Revenue by Business Segment For the Year Ended 31 December 2024 (restated) Orthopedics 21.2% Cardiovascular 16.4% CRM 20.8% Endovascular and periphera",
+  "ber Percentage change 2025 2024 in US$ excluding the foreign exchange impact (Re-presented) (Note) Continuing operations Cardiovascular devices business 182,181 1",
+  ",324 94.0% 106.6% Note: The comparative information of segment revenue has been re-presented to reflect the changes in allocation of resources and assessment of performan",
+  "ective on 27 June 2025 respectively, such share options held by them have been reclassified at the beginning of 2025. Note 2: Fair value of such share options as at the",
+  "Other comprehensive income for the year, net of tax Item that will not be reclassified to profit or loss: Remeasurement of net defined benefit liabilities 850 – 85",
+  "rement of net defined benefit liabilities 850 – 850 694 – 694 Items that may be reclassified subsequently to profit or loss: Exchange differences on translation of fi",
+  "coverable amounts, to provide for further liabilities which might arise and to reclassify non-current assets and non-current liabilities as current assets and current l",
+  "lus is transferred from the revaluation reserve to retained profits and is not reclassified to profit or loss. Depreciation is calculated to write off the cost of items",
+  "the contract. Contract assets are assessed for ECLs (see note 1(m)(i)) and are reclassified to receivables when the right to the consideration becomes unconditional (s",
+  "cumulative amount in the exchange reserve related to that foreign operation is reclassified to profit or loss as part of the gain or loss on disposal. On disposal of a",
+  "on that have been attributed to the NCI shall be derecognised, but shall not be reclassified to profit or loss. If the Group disposes of part of its interest in a subsi",
+  "nfluence or joint control, the relevant proportion of the cumulative amount is reclassified to profit or loss. (bb) Borrowing costs Borrowing costs that are directly at",
+  "discontinued operation, the comparative statement of profit or loss and OCI is re-presented as if the operation had been discontinued from the start of the comparative",
+  "rting (continued) (i) Segment results, assets and liabilities (continued) 2024 (Re-presented) Continuing operations Discontinued operation Cardiovascular devices busin",
+  ",392 1,837,281 Note: The comparative information of segment reporting has been re-presented to reflect the changes in allocation of resources and assessment of performa"
+ ],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "b7512c8f5e91f104",
+  "cashflow": "a374cae3d42dbc86"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "Note",
+    "31 December",
+    "2025",
+    "31 December",
+    "2024",
+    "US$'000 US$'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Investment properties",
+     "Non-current assets",
+     "4,191",
+     "4,214"
+    ],
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "871,677",
+     "934,159"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "875,868",
+     "938,373"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "183,305",
+     "234,317"
+    ],
+    [
+     "Goodwill",
+     "Non-current assets",
+     "201,111",
+     "188,514"
+    ],
+    [
+     "Equity-accounted investees",
+     "Non-current assets",
+     "686,923",
+     "382,861"
+    ],
+    [
+     "Financial assets measured at fair value through profit or loss (\"FVPL\")",
+     "Non-current assets",
+     "6,997",
+     "9,883"
+    ],
+    [
+     "Derivative financial assets",
+     "Non-current assets",
+     "2,933",
+     "–"
+    ],
+    [
+     "Deferred tax assets",
+     "Non-current assets",
+     "21,550",
+     "18,488"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "84,455",
+     "123,713"
+    ],
+    [
+     "[小计 2，含上一行“Other non-current assets”] Non-current assets",
+     "Non-current assets",
+     "2,063,142",
+     "1,896,149"
+    ],
+    [
+     "Financial assets measured at FVPL",
+     "Current assets",
+     "19,904",
+     "51,817"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "349,199",
+     "379,288"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "468,967",
+     "376,564"
+    ],
+    [
+     "Pledged deposits and time deposits",
+     "Current assets",
+     "111,516",
+     "213,509"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "682,508",
+     "712,995"
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "1,632,094",
+     "1,734,173"
+    ],
+    [
+     "Assets classified as held-for-sale",
+     "Current assets",
+     "1,439",
+     "3,100"
+    ],
+    [
+     "[小计 2，含上一行“Assets classified as held-for-sale”] Current assets",
+     "Current assets",
+     "1,633,533",
+     "1,737,273"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "434,260",
+     "638,997"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "27,489",
+     "19,863"
+    ],
+    [
+     "Interest-bearing borrowings",
+     "Current liabilities",
+     "414,387",
+     "318,066"
+    ],
+    [
+     "Convertible bonds",
+     "Current liabilities",
+     "215,873",
+     "147,133"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "20,874",
+     "40,143"
+    ],
+    [
+     "Income tax payable",
+     "Current liabilities",
+     "16,129",
+     "7,311"
+    ],
+    [
+     "Derivative financial liabilities",
+     "Current liabilities",
+     "–",
+     "7,500"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "1,129,012",
+     "1,179,013"
+    ],
+    [
+     "Net current assets",
+     "Current liabilities",
+     "504,521",
+     "558,260"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "2,567,663",
+     "2,454,409"
+    ]
+   ],
+   "pages": [
+    91,
+    92
+   ],
+   "unit_text": "Note\n31 December\n2025\n31 December\n2024\nUS$'000 US$'000\nNon-current assets\nNote\n31 December\n2025\n31 December\n2024\nUS$'000 US$'000\nNon-current assets\nInvestment properties 10 4,191 4,214\nProperty, plant and equipment 10 871,677 934,159\n875,868 938,373\nIntangible assets 11 183,305 234,317\nGoodwill 12 201,111 188,514"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "Note 2025 2024",
+    "US$'000 US$'000",
+    "Operating activities"
+   ],
+   "lines": [
+    [
+     "Cash generated from/(used in) operations",
+     "Operating activities",
+     "101,189",
+     "(19,122)"
+    ],
+    [
+     "Income tax refund received",
+     "Operating activities",
+     "9,395",
+     "19,149"
+    ],
+    [
+     "Income tax paid",
+     "Operating activities",
+     "(41,452)",
+     "(49,696)"
+    ],
+    [
+     "Net cash generated from/(used in) operating activities",
+     "Operating activities",
+     "69,132",
+     "(49,669)"
+    ],
+    [
+     "Payments for the purchase of property, plant and equipment",
+     "Investing activities",
+     "(86,814)",
+     "(88,284)"
+    ],
+    [
+     "Payments for acquisition of subsidiaries, net of cash acquired",
+     "Investing activities",
+     "–",
+     "(63,442)"
+    ],
+    [
+     "Settlements of consideration in connection with previous year's acquisitions of subsidiaries",
+     "Investing activities",
+     "(730)",
+     "(703)"
+    ],
+    [
+     "Proceeds from disposal of subsidiaries, net of cash disposed",
+     "Investing activities",
+     "60,205",
+     "13,980"
+    ],
+    [
+     "Proceeds from sale of property, plant and equipment",
+     "Investing activities",
+     "12,792",
+     "10,603"
+    ],
+    [
+     "Payments for intangible assets, including expenditure on development costs",
+     "Investing activities",
+     "(14,944)",
+     "(20,149)"
+    ],
+    [
+     "Decrease in pledged deposits and time deposits",
+     "Investing activities",
+     "101,993",
+     "4,817"
+    ],
+    [
+     "Interest received",
+     "Investing activities",
+     "8,445",
+     "9,377"
+    ],
+    [
+     "Proceeds from the disposal of interest in equity-accounted investees",
+     "Investing activities",
+     "5,410",
+     "19,392"
+    ],
+    [
+     "Payments for the investments in equity-accounted investees",
+     "Investing activities",
+     "(17,932)",
+     "(19,843)"
+    ],
+    [
+     "Payments for the investments in financial assets at FVPL",
+     "Investing activities",
+     "(1,053,629)",
+     "(723,697)"
+    ],
+    [
+     "Redemption of financial assets at FVPL",
+     "Investing activities",
+     "1,032,230",
+     "716,968"
+    ],
+    [
+     "Loans to equity-accounted investees",
+     "Investing activities",
+     "(23,984)",
+     "(5,699)"
+    ],
+    [
+     "Loans repaid by equity-accounted investees",
+     "Investing activities",
+     "11,355",
+     "1,623"
+    ],
+    [
+     "Others",
+     "Investing activities",
+     "(18,482)",
+     "(4,673)"
+    ],
+    [
+     "Net cash generated from/(used in) investing activities",
+     "Investing activities",
+     "16,155",
+     "(149,730)"
+    ],
+    [
+     "Capital element of lease rentals paid",
+     "Financing activities",
+     "(42,034)",
+     "(40,249)"
+    ],
+    [
+     "Interest element of lease rentals paid",
+     "Financing activities",
+     "(4,650)",
+     "(5,526)"
+    ],
+    [
+     "Proceeds from interest-bearing borrowings, net of transaction costs",
+     "Financing activities",
+     "664,842",
+     "654,908"
+    ],
+    [
+     "Repayments of interest-bearing borrowings",
+     "Financing activities",
+     "(578,584)",
+     "(376,431)"
+    ],
+    [
+     "Proceeds from issuance of convertible bonds, net of transaction costs",
+     "Financing activities",
+     "–",
+     "244,213"
+    ],
+    [
+     "Payments for repurchase of convertible bonds",
+     "Financing activities",
+     "(170,080)",
+     "(461,619)"
+    ],
+    [
+     "Proceeds from issuance of financial instruments with redemption rights",
+     "Financing activities",
+     "–",
+     "1,407"
+    ],
+    [
+     "Payments for acquisition of non-controlling interests",
+     "Financing activities",
+     "(17,332)",
+     "(29,187)"
+    ],
+    [
+     "Capital contributions from non-controlling interests, net of transaction costs",
+     "Financing activities",
+     "63,187",
+     "55,497"
+    ],
+    [
+     "Proceeds from disposal of subsidiaries without losing control",
+     "Financing activities",
+     "44,581",
+     "–"
+    ],
+    [
+     "Proceeds from shares issued under the share option scheme",
+     "Financing activities",
+     "12,867",
+     "5,205"
+    ],
+    [
+     "Interests paid for convertible bonds",
+     "Financing activities",
+     "(32,425)",
+     "(28,198)"
+    ],
+    [
+     "Interests paid for interest-bearing borrowings",
+     "Financing activities",
+     "(35,954)",
+     "(34,481)"
+    ],
+    [
+     "Payments for repurchase of shares under share award scheme and restricted share unit plan",
+     "Financing activities",
+     "(21,102)",
+     "(39,626)"
+    ],
+    [
+     "Dividends paid to non-controlling interests",
+     "Financing activities",
+     "(21,960)",
+     "(43,832)"
+    ],
+    [
+     "Others",
+     "Financing activities",
+     "9,534",
+     "–"
+    ],
+    [
+     "Net cash used in financing activities",
+     "Financing activities",
+     "(129,110)",
+     "(97,919)"
+    ],
+    [
+     "Net decrease in cash and cash equivalents",
+     "Financing activities",
+     "(43,823)",
+     "(297,318)"
+    ],
+    [
+     "Cash and cash equivalents at 1 January",
+     "Financing activities",
+     "712,995",
+     "1,019,551"
+    ],
+    [
+     "Effect of foreign exchange rate changes",
+     "Financing activities",
+     "13,336",
+     "(9,238)"
+    ],
+    [
+     "Cash and cash equivalents at 31 December",
+     "Financing activities",
+     "682,508",
+     "712,995"
+    ]
+   ],
+   "pages": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+   ],
+   "unit_text": "Note 2025 2024\nUS$'000 US$'000\nOperating activities\nNote 2025 2024\nUS$'000 US$'000\nOperating activities\nCash generated from/(used in) operations 20(c) 101,189 (19,122)\nIncome tax refund received 9,395 19,149\nIncome tax paid (41,452) (49,696)\nNet cash generated from/(used in) operating activities  69,132 (49,669)\nInvesting activities\nPayments for the purchase of property, plant and equipment  (86,814) (88,284)\nPayments for acquisition of subsidiaries, net of cash acquired  – (63,442)\nSettlements of consideration in connection with previous year's\nacquisitions of subsidiaries  (730) (703)"
+  }
+ },
+ "status": "failed",
+ "style": "ifrs",
+ "title": "ANNUAL REPORT 2025",
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043001292.pdf",
+ "warnings": []
+}
