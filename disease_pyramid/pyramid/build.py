@@ -194,7 +194,9 @@ def build(db, force=False, out_dir=None, quiet=False, variant='all', home=None, 
     """variant：
     - all（默认）：dist/disease_pyramid.html（离线，three.js 内置）+ dist/disease_pyramid_artifact.html（在线页面）
     - site：out_dir/index.html，给财务看板网站用（完整 HTML、three.js 走 CDN）；home 是“返回看板”的链接，
-      links 是 {金字塔公司 id: 看板网址}，页面上对得上的公司可以点回看板。
+      links 是 {金字塔公司 id: 看板网址}，页面上对得上的公司可以点回看板；
+      也可以是 {"c": {公司 id: 看板网址}, "hub": {"base": 全景页网址, "d"/"x"/"g"/"r"/"t"/"c": {id: 全景页键}}}，
+      这时每个实体面板多一个“在整个项目里看”按钮，临床竞争页的试验卡片也能跳到药物的全景。
     """
     res = LY.compute(db)
     issues, g = C.run(db, res)
@@ -207,7 +209,8 @@ def build(db, force=False, out_dir=None, quiet=False, variant='all', home=None, 
     if home:
         extra['home'] = home
     if links:
-        extra['links'] = {'c': links}
+        extra['links'] = links if ('c' in links and isinstance(links['c'], dict)) or 'hub' in links else {'c': links}
+    hub = (extra.get('links') or {}).get('hub') or {}
     data = json.dumps(payload(db, res, issues, dict(extra, pages={'pyramid': 'index.html', 'clinical': 'clinical.html'})), ensure_ascii=False, separators=(',', ':'))
     out_dir = out_dir or os.path.join(db.root, 'dist')
     os.makedirs(out_dir, exist_ok=True)
@@ -215,7 +218,10 @@ def build(db, force=False, out_dir=None, quiet=False, variant='all', home=None, 
         return json.dumps(clinical_payload(db, pages), ensure_ascii=False, separators=(',', ':'))
     if variant == 'site':
         html = page(db, data, CDN, skeleton=True)
-        chtml = clinical_page(db, cl({'pyramid': 'index.html', 'clinical': 'clinical.html', 'home': home}), '', skeleton=True)   # 临床页不用三维库
+        cpages = {'pyramid': 'index.html', 'clinical': 'clinical.html', 'home': home}
+        if hub.get('base'):
+            cpages.update(hub=hub['base'], hubR=hub.get('r') or {})
+        chtml = clinical_page(db, cl(cpages), '', skeleton=True)   # 临床页不用三维库
         for name, h in (('index.html', html), ('clinical.html', chtml)):
             with open(os.path.join(out_dir, name), 'w', encoding='utf-8') as f:
                 f.write(h)

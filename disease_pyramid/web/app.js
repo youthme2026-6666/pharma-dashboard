@@ -456,6 +456,9 @@ const chipJ = j => `<button class="chip" data-j-start="${j}" style="--c:${(MOD[J
 const CO_LINK = ((PYR.links || {}).c) || {};
 const coColor = c => (CO_LINK[CO[c].id] ? '#6fa8ff' : '#9fb3c8');
 const chipC = (c, role) => chip('c', c, CO[c].name, coColor(c), role ? `<span class="c">${esc(role)}</span>` : '');
+/* 全景页（网站版）：PYR.links.hub = {base, 类型字母: {id: 全景页键}}；对得上的实体在面板顶部多一个按钮 */
+const HUB = ((PYR.links || {}).hub) || {};
+const hubBtn = (k, i) => { const key = HUB.base && (HUB[k] || {})[keyOf(k, i)]; return key ? `<a class="btn hub" href="${esc(HUB.base + '#' + key)}" target="_top">在整个项目里看 ↗</a>` : ''; };
 const dashLink = c => { const u = CO_LINK[CO[c].id]; return u ? `<a class="btn pri" href="${esc(u)}" target="_top">在财务看板里看 ${esc(CO[c].name)} ↗</a>` : ''; };
 /* 分页：长面板拆成几页，记住每类实体上次看的那一页 */
 function tabs(kind, list) {
@@ -901,7 +904,7 @@ function renderPanel() {
     else if (!s) h = panelHome();
     else h = { d: panelDisease, x: panelCatalog, s: panelSub, g: panelTarget, r: panelDrug, t: panelNode, c: panelCompany }[s.k](s.i);
   } catch (e) { console.error(e); h = `<h2>面板出错</h2><p class="desc">${esc(e.message)}</p>`; }
-  const nav = S.sel || S.journey ? `<div class="lg-nav"><button class="btn" data-act="back">← 返回</button><button class="btn" data-act="home">总览</button></div>` : '';
+  const nav = S.sel || S.journey ? `<div class="lg-nav"><button class="btn" data-act="back">← 返回</button><button class="btn" data-act="home">总览</button>${S.sel && !S.journey ? hubBtn(S.sel.k, S.sel.i) : ''}</div>` : '';
   el.innerHTML = `<div class="lg">${nav}${h}</div>`; el.scrollTop = 0;
   syncLegend();
 }
@@ -1049,6 +1052,7 @@ function updateObstacles() {
 function boot() {
   if (PYR.home) { const h = $('#homeLink'); if (h) { h.href = PYR.home; h.hidden = false; } }
   if (CLIN) { const c = $('#clinLink'); if (c) { c.href = CLIN; c.hidden = false; } }
+  if (HUB.base) { const hb = $('#hubLink'); if (hb) { hb.href = HUB.base; hb.hidden = false; } }
   $('#hud-stat').textContent = `${D.length + X.length} 种疾病 · ${TG.length} 个靶点 · ${DR.length} 个药物 · ${CO.filter(o => o.dr.length).length} 家公司 · ${ND.length} 个技术与证据节点`;
   renderRail(); renderLegend(); bindSearch(); bindUI();
   const ok = initGL({ onHover, onClick, onResize: () => requestAnimationFrame(updateObstacles) });

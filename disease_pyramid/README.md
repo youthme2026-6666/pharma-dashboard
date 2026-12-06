@@ -47,6 +47,17 @@ docs/                  文档（见下）
 tests/                 python3 -m unittest discover -s tests ；浏览器冒烟测试 tests/smoke.js（可选）
 ```
 
+## 在财务看板网站里
+
+这个包放在财务看板仓库里，网站生成时（`python -m agent.core.run site`，在仓库根目录）会在子进程里调用：
+
+- `pyr.py build --variant site --out _site/pyramid --home ../ --links <文件>`：生成 `/pyramid/` 和 `/pyramid/clinical.html`（完整 HTML，三维库走 CDN）。
+  `--links` 的 JSON 可以是旧格式 `{公司 id: 看板网址}`，也可以是 `{"c": {公司 id: 看板网址}, "hub": {"base": "../hub/", "d"/"x"/"g"/"r"/"t"/"c": {id: 全景页键}}}`；
+  有 `hub` 时每个实体面板顶部多一个“在整个项目里看”，临床竞争页的试验卡片能跳到药物的全景。
+- `pyr.py export-hub --out <文件>`：给仓库全景页（`/hub/`）的精简导出（名字、连线、战场归属、获批状态），全景页只读这份导出，不直接读 `data/`。
+
+这两条都不改 `data/`，也不经过发布门槛；在线 artifact 版本照旧用 `release --target artifact` 发布。
+
 ## 文档
 
 | 文件 | 内容 |

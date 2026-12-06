@@ -313,7 +313,7 @@
         <dt>${t.ongoing ? '预计读出' : '结果公布'}</dt><dd>${t.ongoing ? esc(t.win ? t.win.label : '未公布') + (t.expect_note ? `<br><span class="muted">${esc(t.expect_note)}</span>` : '') : esc(t.date ? (t.approx ? '约 ' : '') + t.date : '不详')}</dd>
         ${t.eps.filter(hasVal).map(e => `<dt>${esc(epKey(e.name))}${e.primary ? '·主' : ''}</dt><dd class="num">${esc(epLine(e))}${e.note ? `<br><span class="muted" style="font-family:var(--f-body)">${esc(e.note)}</span>` : ''}</dd>`).join('')}
         ${t.note ? `<dt>备注</dt><dd>${esc(t.note)}</dd>` : ''}
-        <dt>来源</dt><dd>${(t.sources || []).map((x, k) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url) || '链接' + (k + 1))}</a>`).join(' · ') || '—'} · 可信度 ${esc(t.conf || 'C')}</dd></dl></div>`;
+        <dt>来源</dt><dd>${(t.sources || []).map((x, k) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url) || '链接' + (k + 1))}</a>`).join(' · ') || '—'} · 可信度 ${esc(t.conf || 'C')}</dd></dl>${hubDrug(t.drug)}</div>`;
     }
     $('#cellCard').innerHTML = `<div class="cc-h"><b>${esc(head)}</b>${S.cell ? '<button data-act="clearCell">看整块战场</button>' : ''}</div>
       <div class="cc-sub">${S.cell ? '站在这一格上的试验（人群覆盖这一格）' : '点地面上的格子，只看那一群病人'}</div>
@@ -895,6 +895,8 @@
     const r2 = t.ongoing ? `进行中 · 预计 ${t.win ? t.win.label : '未公布'}` : `${(t.date || '').slice(0, 7)} · ${e ? `${epKey(e.name)} ${epLine(e)}${g != null && e.arm == null ? `，多出 ${f1(g)} 个月` : g != null ? `（+${f1(g)}）` : ''}` : '结果待补'}${t.neg ? ' · 未达到' : ''}`;
     return `<button class="ni-row${out ? ' out' : ''}" data-nitrial="${t.i}"><b>${esc(t.name)}</b> ${esc(rxName(t.arm_rx))}${why ? ` <span class="muted">对 ${esc(rxName(t.ctrl_rx))}</span>` : ''}${regionTag(t.region)}<span class="r2">${esc(r2)}${out ? ' · 不在当前病人群' : ''}</span></button>`;
   }
+  /* 全景页（网站版）：PAGES.hub 是全景页网址，PAGES.hubR = {药物 id: 全景页键} */
+  const hubDrug = id => { const key = PAGES.hub && (PAGES.hubR || {})[id]; return key ? `<a class="hublink" href="${esc(PAGES.hub + '#' + key)}" target="_top">在整个项目里看${esc(drugName(id))} ↗</a>` : ''; };
   function niCard() {
     const c = $('#niCard'), M = model(S.arena), a = M.a, t = NI.focus != null ? TR[NI.focus] : null;
     if (!t || t.arena !== S.arena) { c.innerHTML = '<div class="muted">点图里的任意一项试验，看它在这块战场里的位置：打的是谁、谁还在打同一个对手、同一个药还有哪些试验。</div>'; return; }
@@ -911,6 +913,7 @@
     const apr = approvedIn(t).map(([g, v]) => `${g === 'cn' ? '中国' : g === 'us' ? '美国' : g}${v.status === 'accel' ? '加速' : ''}获批${v.date ? ' ' + String(v.date).slice(0, 7) : ''}`).join('、');
     c.innerHTML = `<h3>${esc(t.name)}</h3>${regionTag(t.region)}${t.neg ? '<span class="tag neg">未达到</span>' : ''}${t.n ? `<span class="tag">n=${t.n}</span>` : ''}${t.nct ? `<span class="tag">${esc(t.nct)}</span>` : ''}
       <div class="who">${esc(rxName(t.arm_rx))} <span class="muted">对</span> ${esc(rxName(t.ctrl_rx))}</div>
+      ${hubDrug(t.drug)}
       <div class="cov">覆盖：${esc(covText(a, t))}${t.population ? ' · ' + esc(t.population) : ''}${apr ? ' · ' + esc(apr) : ''}</div>
       ${epH || '<div class="muted" style="margin-top:6px">结果待补</div>'}
       ${t.note ? `<div class="cov" style="margin-top:4px">${esc(t.note)}</div>` : ''}

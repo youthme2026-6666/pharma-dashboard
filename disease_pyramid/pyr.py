@@ -990,6 +990,16 @@ def cmd_export(db, a):
     return 0
 
 
+def cmd_export_hub(db, a):
+    from pyramid import hubfeed
+    out = a.out or os.path.join(db.root, 'dist', 'hub_feed.json')
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    write_json(out, hubfeed.export(db))
+    if not a.quiet:
+        print(f'已导出 {out}（{os.path.getsize(out) / 1e6:.2f} MB）')
+    return 0
+
+
 def cmd_import_ind(db, a):
     from pyramid import indications as IX
     rows = IX.read_rows(a.file)
@@ -1278,7 +1288,7 @@ def main(argv=None):
     p.add_argument('--out')
     p.add_argument('--variant', choices=['all', 'site'], default='all', help='site：给财务看板网站用的一个 index.html')
     p.add_argument('--home', help='site 版“返回看板”的链接，例如 ../')
-    p.add_argument('--links', help='site 版公司链接：JSON 文件 {金字塔公司 id: 看板网址}')
+    p.add_argument('--links', help='site 版链接：JSON 文件 {金字塔公司 id: 看板网址}，或 {"c": {公司 id: 看板网址}, "hub": {"base": 全景页网址, 类型字母: {id: 全景页键}}}')
 
     p = sub('diff', '与上一个发布版本（或 --against 指定版本）比较数据和连线', cmd_diff)
     p.add_argument('--against')
@@ -1293,6 +1303,10 @@ def main(argv=None):
 
     p = sub('export', '导出给药城统一空间的数据（不过门槛；正式请用 release --target v7-feed）', cmd_export)
     p.add_argument('--out')
+
+    p = sub('export-hub', '导出给仓库全景页（财务看板网站 /hub/）的精简数据：名字、连线、概况', cmd_export_hub)
+    p.add_argument('--out')
+    p.add_argument('--quiet', action='store_true')
 
     p = sub('import-ind', '导入适应证调研结果（CSV / TSV / JSON）：逐行校验、合并、同步到药物，写导入报告', cmd_import_ind)
     p.add_argument('file')

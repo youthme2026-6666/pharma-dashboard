@@ -392,6 +392,47 @@ class Build(unittest.TestCase):
             data = json.loads(art[s:art.index('</script>', s)].replace('<\\/', '</'))
             self.assertEqual(len(data['r']), len(DB(root).recs['drug']))
 
+    def test_site_variant_hub_links(self):
+        """网站版：links 可以带全景页跳转表；金字塔页的实体面板、临床页的试验卡片据此显示“在整个项目里看”。"""
+        with Copy() as root:
+            out = os.path.join(root, 'site')
+            hub = {'base': '../hub/', 'r': {'osimertinib': 'drug/osimertinib'}, 'c': {'az': 'co/az'}}
+            with contextlib.redirect_stdout(io.StringIO()):
+                BD.build(DB(root), out_dir=out, variant='site', home='../', links={'c': {'az': '../#co-azn'}, 'hub': hub})
+            page = open(os.path.join(out, 'index.html'), encoding='utf-8').read()
+            s = page.index('<script id="PYR" type="application/json">') + len('<script id="PYR" type="application/json">')
+            data = json.loads(page[s:page.index('</script>', s)].replace('<\\/', '</'))
+            self.assertEqual(data['links']['c'], {'az': '../#co-azn'})
+            self.assertEqual(data['links']['hub']['r']['osimertinib'], 'drug/osimertinib')
+            cl = open(os.path.join(out, 'clinical.html'), encoding='utf-8').read()
+            self.assertIn('"hub":"../hub/"', cl)
+            self.assertIn('"hubR":{"osimertinib":"drug/osimertinib"}', cl)
+            # 旧格式（只有公司）照常可用
+            with contextlib.redirect_stdout(io.StringIO()):
+                BD.build(DB(root), out_dir=out, variant='site', home='../', links={'az': '../#co-azn'})
+            page = open(os.path.join(out, 'index.html'), encoding='utf-8').read()
+            self.assertIn('"links":{"c":{"az":"../#co-azn"}}', page)
+
+    def test_export_hub(self):
+        """全景页导出：每个实体都在，试验按金字塔自己的规则归到战场，连线指向存在的实体。"""
+        from pyramid import hubfeed
+        db = DB(ROOT)
+        f = hubfeed.export(db)
+        self.assertEqual(len(f['drugs']), len(db.recs['drug']))
+        self.assertEqual(len(f['nodes']), len(db.recs['node']))
+        self.assertEqual(len(f['trials']), len(db.recs['trial']))
+        self.assertEqual({d['id'] for d in f['diseases']}, {r['id'] for r in db.recs['disease']} | {r['id'] for r in db.recs['catalog']})
+        arenas = {a['id'] for a in f['arenas']}
+        self.assertTrue(any(t.get('arena') for t in f['trials']))
+        self.assertTrue(all(t['arena'] in arenas for t in f['trials'] if t.get('arena')))
+        cos = {c['id'] for c in f['companies']}
+        dis = {d['id'] for d in f['diseases']}
+        for d in f['drugs']:
+            self.assertTrue(all(c in cos for c, _ in d.get('cos', [])), d['id'])
+            self.assertTrue(all(x in dis for x in d.get('dis', [])), d['id'])
+        code, out = run(ROOT, 'export-hub', '--out', os.path.join(tempfile.mkdtemp(), 'h.json'), '--quiet')
+        self.assertEqual(code, 0, out)
+
     def test_clinical_page(self):
         """临床对比页：离线、在线两个版本都生成；页面之间互相链接；对照组文字能对上已有药物。"""
         with Copy() as root:
