@@ -16,8 +16,8 @@ jobs:
           python-version: "3.12"
       - env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: python tools/dump_cf.py AZN GSK NVO NVS SNY BNTX LEGN HCM LLY
+        run: python tools/dump_6k.py
       - run: |
           git config user.name "pharma-dashboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/cf && git commit -qm "临时：外国发行人 SEC 数据（不合并）" && git push
+          git add tools/k6 && git commit -qm "临时：外国发行人 SEC 数据（不合并）" && git push
