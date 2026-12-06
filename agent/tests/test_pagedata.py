@@ -149,7 +149,7 @@ class TestPageData(unittest.TestCase):
         reg = load_registry()
         reg["companies"] = [dict(CO)] + [dict(c, status="planned") for c in reg["companies"]]
         info = build_site(ROOT, os.path.join(self.tmp, "_site"), reg, "2026-12-06", data_root=os.path.join(self.tmp, "data"))
-        self.assertEqual(info["pages"], ["index.html", "c/demo/index.html"])
+        self.assertEqual([p for p in info["pages"] if p == "index.html" or p.startswith("c/")], ["index.html", "c/demo/index.html"])
         self.assertEqual(info["problems"], [])
         with open(os.path.join(self.tmp, "_site", "index.html"), encoding="utf-8") as f:
             self.assertIn('href="c/demo/"', f.read())
@@ -166,7 +166,7 @@ class TestPageData(unittest.TestCase):
         with open(os.path.join(self.d, "segments.csv"), "w", encoding="utf-8") as f:
             f.write("fiscal_year,fiscal_period,axis,value\n2026,Q1,product,5\n")
         info = build_site(ROOT, os.path.join(self.tmp, "_site"), reg, "2026-12-06", data_root=os.path.join(self.tmp, "data"))
-        self.assertEqual(info["pages"], ["index.html"])
+        self.assertEqual([p for p in info["pages"] if p == "index.html" or p.startswith("c/")], ["index.html"])
         self.assertIn("demo 的页面没有生成", info["problems"][0])
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "_site", "c", "demo")))
         with open(os.path.join(self.tmp, "_site", "index.html"), encoding="utf-8") as f:
@@ -174,7 +174,7 @@ class TestPageData(unittest.TestCase):
         # 还没有数据：不生成页面
         os.remove(os.path.join(self.d, "income.csv"))
         info = build_site(ROOT, os.path.join(self.tmp, "_site"), reg, "2026-12-06", data_root=os.path.join(self.tmp, "data"))
-        self.assertEqual(info["pages"], ["index.html"])
+        self.assertEqual([p for p in info["pages"] if p == "index.html" or p.startswith("c/")], ["index.html"])
         self.assertIn("还没有数据", info["problems"][0])
 
 

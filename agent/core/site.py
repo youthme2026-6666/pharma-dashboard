@@ -16,6 +16,7 @@ import tempfile
 
 from ..pipeline.site import build_site as build_deep_page
 from . import registry as RG
+from . import pages as PG
 from .pagedata import company_page
 from .store import UnifiedStore
 
@@ -79,6 +80,10 @@ def _card(co, info, linked=True):
     if co["status"] == "active" and linked:
         return '<a class="hm-card hm-live" id="co-%s" href="c/%s/">%s</a>' % (e(co["id"]), e(co["id"]), inner)
     return '<div class="hm-card" id="co-%s">%s</div>' % (e(co["id"]), inner)
+
+
+def currency_yi(cur):
+    return CURRENCY_YI.get(cur, "亿 " + cur)
 
 
 def feature_link(href, zh, en, desc_zh, desc_en):
@@ -148,6 +153,17 @@ def build(root, out_dir, reg, updated, data_root=None):
             if os.path.exists(os.path.join(src, fn)):
                 shutil.copy(os.path.join(src, fn), os.path.join(dl, fn))
     features = []
+    try:
+        doc = PG.render_compare(root, reg, data_root, glossary, updated, currency_yi, {cid: "../c/%s/" % cid for cid in linked})
+    except Exception as ex:  # noqa: BLE001 — 比较表出错不影响其他页面
+        problems.append("横向比较表没有生成：%s" % ex)
+    else:
+        os.makedirs(os.path.join(out_dir, "compare"), exist_ok=True)
+        with open(os.path.join(out_dir, "compare", "index.html"), "w", encoding="utf-8") as f:
+            f.write(doc)
+        pages.append("compare/index.html")
+        total += len(doc.encode("utf-8"))
+        features.append(COMPARE_LINK)
     pyr = build_pyramid(root, out_dir, reg, linked)
     if pyr.get("error"):
         problems.append("疾病金字塔没有生成：%s" % pyr["error"])
@@ -219,6 +235,9 @@ def build_pyramid(root, out_dir, reg, built):
     return {"bytes": os.path.getsize(page), "clinical": os.path.getsize(cl) if os.path.exists(cl) else 0}
 
 
+COMPARE_LINK = feature_link("compare/", "横向比较", "Compare companies",
+                            "所有已有数据的公司按报告期末对齐：增速、毛利率、研发费用率、营业利润率、净利率、资产负债率",
+                            "Growth, margins, R&D intensity and leverage, aligned by period end")
 PYRAMID_LINK = feature_link("pyramid/", "疾病金字塔", "Disease Pyramid",
                             "疾病在顶、技术在底的三维地图：一病多药（分型 × 治疗线）、一药多病（适应证扩张）、美国与中国的获批状态；临床竞争页看同一群病人里的试验",
                             "Diseases, drugs, indications and technologies in one 3D view, with clinical competition by patient group")
