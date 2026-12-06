@@ -15,7 +15,7 @@ for cid in ("iqv", "ilmn"):
     co = RG.get(reg, cid)
     res = Result(cid)
     rows = A.build(co, ctx, sec, res, write_state=False, force=True)
-    print("=====", cid, "errors:", res.errors()[:3])
+    print("=====", cid, "errors:", res.errors[:3])
     inc = (rows or {}).get("income", [])
     bad = []
     for r in inc:
