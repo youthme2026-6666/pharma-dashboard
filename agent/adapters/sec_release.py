@@ -27,7 +27,7 @@ from .base import Result  # noqa: F401  (保持和其他来源一样的导入)
 SOURCE_ZH = "SEC 6-K 业绩公告"
 STYLE = "ifrs"
 MARKET = "A"            # 季度公告：资产负债表按季度编号（和 A 股一样）
-ANALYSIS_VERSION = 1    # HTML → 报表文字 的规则；改了就重新分析（下载的原文不用重下）
+ANALYSIS_VERSION = 3    # HTML → 报表文字 的规则；改了就重新分析（下载的原文不用重下）
 RESULTS = re.compile(r"result|quarter|interim|half[- ]?year|\bcaq\d|q[1-4]\s*20\d\d|q[1-4]20\d\d|quarterlyre|earnings|"
                      r"financial report|annual report|\bq[1-4]\b", re.I)
 NOT_RESULTS = re.compile(r"phase|trial|agm|general meeting|date confirmed|block listing|holding|director|dealing|transaction in own|"
@@ -328,7 +328,13 @@ def statement_pages(analysed, currency):
             continue
         lines = [KIND_TITLE[a["kind"]], "%d %d" % (a["cols"][ci][0], a["cols"][pi][0]), unit]
         for label, nums in a["rows"]:
-            label = re.sub(r"\s+", " ", label).strip() or "[subtotal]"
+            label = re.sub(r"\s+", " ", label).strip()
+            while True:       # 行名末尾的脚注号（“(1)”“*”“¹”）：写成文字后会被当成数
+                t = re.sub(r"\s*(?:\((?:\d{1,2}|[a-z])\)|\*+|[\u00b9\u00b2\u00b3\u2070-\u2079]+)$", "", label)
+                if t == label:
+                    break
+                label = t
+            label = label or "[subtotal]"
             lines.append("%s %s %s" % (label, nums[ci], nums[pi]) if nums else label)
         pages.append("\n".join(lines))
         if len({p.split("\n", 1)[0] for p in pages}) == 3:
@@ -336,15 +342,43 @@ def statement_pages(analysed, currency):
     return pages, {"fiscal_year": fy, "months": months}
 
 
+def _continuation(tb, n):
+    """紧跟在报表后面、中间没有文字的表（报表跨页被拆开，例如只剩“TOTAL EQUITY”一行）：每行是“行名 + n 个数”或只有行名。"""
+    rows = []
+    for r in tb["rows"]:
+        label, toks = row_numbers(r)
+        nums = [v for v in (_value_token(t) for t in toks) if v is not None]
+        if len(nums) == n + 1 and _NOTE_TOKEN.match(toks[0]):
+            nums = nums[1:]
+        if (nums and len(nums) != n) or (not label and not nums) or (toks and not nums):
+            return None
+        rows.append((label, nums))
+    return rows or None
+
+
 def analyse_document(body, currency):
-    """一份 HTML → (文字页, 期间)。只取每种报表的第一张能读的表（摘要表通常带百分数，过不了表头核对）。"""
+    """一份 HTML → (文字页, 期间, 重述说明)。只取每种报表的第一张能读的表（摘要表通常带百分数，过不了表头核对）；
+    报表跨页拆成几张表时接起来。重述说明：全文里提到 restated / reclassified 等的句子（跨报告比对时用）。"""
     found, seen = [], set()
-    for tb in html_tables(body):
+    tables = html_tables(body)
+    for i, tb in enumerate(tables):
         a = analyse_table(tb)
         if a and a["kind"] not in seen:
+            j = i + 1
+            while j < len(tables) and tables[j]["before"] == tb["before"]:
+                more = _continuation(tables[j], len(a["cols"]))
+                if not more:
+                    break
+                a["rows"] += more
+                j += 1
             found.append(a)
             seen.add(a["kind"])
-    return statement_pages(found, currency)
+    pages, period = statement_pages(found, currency)
+    text = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", body if isinstance(body, str) else body.decode("utf-8", "replace"))))
+    notes = P.restatement_texts([text])
+    if pages and notes:
+        pages.append("\n".join(["Notes to the announcement"] + ["- " + x for x in notes]))     # “Notes to …”让上一张表在这里结束
+    return pages, period
 
 
 # ---------------------------------------------------------------- 找公告（cn_pdf 的来源接口）
