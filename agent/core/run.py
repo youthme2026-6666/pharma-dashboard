@@ -153,8 +153,18 @@ def main(argv=None, root=None):
             if unknown:
                 report.error("公司清单里没有：%s" % "、".join(sorted(unknown)))
             targets = [c for c in reg["companies"] if c["id"] in args.company]
+        promoted = []
         for co in targets:
-            report.add(co, run_company(co, args.mode, ctx))
+            res = run_company(co, args.mode, ctx)
+            report.add(co, res)
+            # 接入中的公司：这次更新全部核对通过、已经有统一格式数据，就改为已上线（同一次运行里生成它的页面）
+            if args.mode == "auto" and co.get("status") == "onboarding" and res.ok and not res.skipped \
+                    and os.path.exists(os.path.join(ctx.data_dir(co["id"]), "income.csv")):
+                co["status"] = "active"
+                promoted.append(co)
+        if promoted:
+            RG.set_status(root, {c["id"]: "active" for c in promoted})
+            report.section("接入完成", ["%s（%s）核对通过，状态改为已上线" % (c["name_zh"], c["id"]) for c in promoted])
         planned = RG.companies(reg, status="planned")
         if planned and args.mode == "auto" and not args.company:
             report.section("待接入", ["%d 家公司在清单里等待接入（适配器完成后自动开始）" % len(planned)])

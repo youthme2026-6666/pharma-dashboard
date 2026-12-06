@@ -130,6 +130,26 @@ class TestLoop(unittest.TestCase):
         home = read(self.tmp, "_site", "index.html")
         self.assertIn('href="c/good/"', home)
 
+    def test_onboarding_promotion(self):
+        """接入中的公司第一次更新核对通过就改为已上线、生成页面；没通过的保持接入中，首页不加链接。"""
+        reg = RG.load(self.tmp)
+        base = RG.get(reg, "good")
+        reg["companies"] += [dict(base, id="newco", status="onboarding"),
+                             dict(base, id="newbad", status="onboarding", source="hkex", listings=[{"exchange": "HKEX", "code": "01801"}])]
+        RG.save(self.tmp, reg)
+        CR.main(["auto", "--today", "2026-11-09"], root=self.tmp)
+        after = {c["id"]: c["status"] for c in RG.load(self.tmp)["companies"]}
+        self.assertEqual(after["newco"], "active")
+        self.assertEqual(after["newbad"], "onboarding")
+        self.assertEqual(after["good"], "active")
+        report = read(self.tmp, "agent", "output", "report.md")
+        self.assertIn("接入完成", report)
+        self.assertIn("（newco）核对通过", report)
+        home = read(self.tmp, "_site", "index.html")
+        self.assertIn('href="c/newco/"', home)
+        self.assertNotIn('href="c/newbad/"', home)
+        self.assertTrue(os.path.exists(os.path.join(self.tmp, "_site", "c", "newco", "index.html")))
+
 
 class TestSite(unittest.TestCase):
     def test_home_and_lilly_page(self):
