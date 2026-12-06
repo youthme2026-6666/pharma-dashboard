@@ -1,25 +1,39 @@
-"""临时诊断（不合并）：打印 7 家公司相关的 XBRL 事实。"""
-import json, re, sys
+"""临时诊断（不合并）：IQVIA、Illumina 哪些期间毛利对不上，对应期间申报里列了哪些营收/成本/毛利科目。"""
+import datetime as dt, json, os, re, sys
 sys.path.insert(0, ".")
-from agent.pipeline.sec import SEC
+from agent.adapters.base import Context, Result
+from agent.adapters import sec as A
+from agent.core import registry as RG
+from agent.core.run import load_cfg
 
-sec = SEC(cache_dir="agent/.cache/sec")
-tick = sec.json("https://www.sec.gov/files/company_tickers.json", ttl=0)
-cik = {v["ticker"]: "%010d" % v["cik_str"] for v in tick.values()}
-BAL = re.compile(r"(Equity|Liabilit|Temporary|Redeemable|Minority|Noncontrolling|^Assets$|Mezzanine|Preferred)", re.I)
-INC = re.compile(r"(Revenue|CostOf|GrossProfit|CostsAndExpenses|OperatingIncomeLoss$)", re.I)
-for t, ends, mode in [("GEHC", ["2022-12-31", "2025-12-31"], "bal"), ("CRL", ["2021-03-27", "2025-12-27"], "bal"),
-                      ("RARE", ["2024-09-30", "2025-12-31"], "bal"), ("RXRX", ["2021-03-31"], "bal"), ("TEM", ["2023-12-31"], "bal"),
-                      ("IQV", ["2025-09-30"], "inc"), ("ILMN", ["2025-09-28", "2025-09-30", "2024-09-29"], "inc")]:
-    facts = sec.json("https://data.sec.gov/api/xbrl/companyfacts/CIK%s.json" % cik[t])
-    print("=====", t, cik[t])
-    for tax, concepts in facts["facts"].items():
-        for name, c in concepts.items():
-            if not (BAL if mode == "bal" else INC).search(name):
+root = "."
+ctx = Context(root, load_cfg(root), today=dt.date.today(), gpt=None, mode="auto")
+sec = A.make_client(ctx)
+reg = RG.load(root)
+TAG = re.compile(r"^(Revenues?|RevenueFromContractWithCustomer\w*|CostOf\w*|GrossProfit|CostsAndExpenses|OperatingCostsAndExpenses)$")
+for cid in ("iqv", "ilmn"):
+    co = RG.get(reg, cid)
+    res = Result(cid)
+    rows = A.build(co, ctx, sec, res, write_state=False, force=True)
+    print("=====", cid, "errors:", res.errors()[:3])
+    inc = (rows or {}).get("income", [])
+    bad = []
+    for r in inc:
+        try:
+            rev, cos, gp = float(r["revenue"]), float(r["cost_of_sales"]), float(r["gross_profit"])
+        except (TypeError, ValueError):
+            continue
+        if abs(rev - cos - gp) > max(2, abs(rev) * 0.002):
+            bad.append(r)
+            print("BAD", r["fiscal_year"], r["fiscal_period"], r["period_start"], r["period_end"], "rev", rev, "cos", cos, "gp", gp, "diff", round(rev - cos - gp, 1), r.get("source"))
+    tick = sec.json("https://www.sec.gov/files/company_tickers.json")
+    cik = [("%010d" % v["cik_str"]) for v in tick.values() if v["ticker"] == A.us_ticker(co)][0]
+    facts = sec.json("https://data.sec.gov/api/xbrl/companyfacts/CIK%s.json" % cik)
+    want = {(r["period_start"], r["period_end"]) for r in bad}
+    for tax, cs in facts["facts"].items():
+        for name, c in cs.items():
+            if not TAG.match(name):
                 continue
-            for unit, fs in c.get("units", {}).items():
-                if unit != "USD":
-                    continue
-                for f in fs:
-                    if f["end"] in ends and (mode == "bal" and "start" not in f or mode == "inc" and "start" in f):
-                        print("  %s:%s end=%s start=%s val=%s form=%s accn=%s fp=%s" % (tax, name, f["end"], f.get("start"), f["val"], f["form"], f["accn"], f.get("fp")))
+            for f in c.get("units", {}).get("USD", []):
+                if (f.get("start"), f["end"]) in want:
+                    print("  FACT", f["start"], f["end"], name, f["val"] / 1e6, f["form"], f["accn"])
