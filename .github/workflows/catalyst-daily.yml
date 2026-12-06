@@ -1,0 +1,42 @@
+# 催化剂 · 每日登记号同步
+# 催化剂包在仓库的 catalyst/ 目录；和看板的 update.yml（13:23 UTC）错开时间。
+# 做两件事：1) 拉 ClinicalTrials.gov 的主要完成日（沙盒连不上，Actions 可以）；2) 重建页面数据。
+# 有变化才提交；变化清单在 catalyst/dist/ctgov_changes.json，维护会话读它。
+name: catalyst-daily
+on:
+  schedule:
+    - cron: "17 22 * * *"   # 每天北京时间 06:17
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: catalyst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 登记号同步（主要完成日 / 状态）
+        run: python3 cat.py sync ctgov
+      - name: 公司数据（同仓库的 agent 维护的 100 家）
+        run: python3 cat.py pull-dashboard .. || true
+      - name: 重建
+        run: python3 cat.py build && python3 -m unittest discover -s tests -t . 
+      - name: 有变化才提交
+        run: |
+          git config user.name "catalyst-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changed=0
+          for f in data/_ctgov_snapshot.json data/tickers.json; do
+            if [ -e "$f" ] && [ -n "$(git status --porcelain -- "$f")" ]; then changed=1; fi
+          done
+          if [ "$changed" != 1 ]; then echo "登记号和公司清单都没有变化，不提交"; exit 0; fi
+          git add data/_ctgov_snapshot.json data/tickers.json dist/site dist/catalysts.html dist/catalysts.ics
+          if [ -e dist/ctgov_changes.json ]; then git add dist/ctgov_changes.json; fi
+          git commit -m "催化剂：登记号每日同步 $(date -u +%F)"
+          git pull --rebase origin main
+          git push

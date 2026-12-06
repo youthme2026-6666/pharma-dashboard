@@ -1,0 +1,93 @@
+# 核对报告（2026-12-01）
+
+## 错误（必须修）：0
+
+## 提醒：2
+- `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 目标日已过，结果待核
+- `cms_ipay28_mfp` 第三轮谈判价格（MFP）法定公布截止 — 目标日已过，结果待核
+
+## 信息：84
+- `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
+- `t.maritime.readout` MARITIME 读出 — 时间未公布
+- `t.synchronize_1.readout` SYNCHRONIZE-1 读出 — 时间未公布
+- `t.amaze.readout` AMAZE 读出 — 时间未公布
+- `t.kandlelit_004.readout` KANDLELIT-004 读出 — 时间未公布
+- `t.panku_lung01.readout` PANKU-Lung01 读出 — 时间未公布
+- `t.rosetta_lung_02.readout` ROSETTA Lung-02 读出 — 时间未公布
+- `t.rosetta_lung_201.readout` ROSETTA Lung-201 读出 — 时间未公布
+- `t.symbiotic_lung_01.readout` Symbiotic-Lung-01 读出 — 时间未公布
+- `t.step_9.readout` STEP 9 读出 — 时间未公布
+- `t.stride.readout` STRIDE 读出 — 时间未公布
+- `t.optimum_1.readout` OPTIMUM-1 读出 — 时间未公布
+- `t.optimum_2.readout` OPTIMUM-2 读出 — 时间未公布
+- `t.gradual_osa_1.readout` GRADUAL-OSA-1 读出 — 时间未公布
+- `t.gradual_osa_2.readout` GRADUAL-OSA-2 读出 — 时间未公布
+- `t.transcend_t2d_1.readout` TRANSCEND-T2D-1 读出 — 时间未公布
+- `t.transcend_t2d_2.readout` TRANSCEND-T2D-2 读出 — 时间未公布
+- `t.triumph_4.readout` TRIUMPH-4 读出 — 时间未公布
+- `t.triumph_1_osa.readout` TRIUMPH-1-OSA 读出 — 时间未公布
+- `t.triumph_2_osa.readout` TRIUMPH-2-OSA 读出 — 时间未公布
+- `t.triumph_outcomes.readout` TRIUMPH-Outcomes 读出 — 时间未公布
+- `t.liverage.readout` LIVERAGE 读出 — 时间未公布
+- `t.liverage_cirrhosis.readout` LIVERAGE-Cirrhosis 读出 — 时间未公布
+- `t.maritime_cv.readout` MARITIME-CV 读出 — 时间未公布
+- `t.maritime_hf.readout` MARITIME-HF 读出 — 时间未公布
+- `t.maritime_osa_1.readout` MARITIME-OSA-1 读出 — 时间未公布
+- `t.maritime_osa_2.readout` MARITIME-OSA-2 读出 — 时间未公布
+- `t.reimagine_1.readout` REIMAGINE 1 读出 — 时间未公布
+- `t.reimagine_2.readout` REIMAGINE 2 读出 — 时间未公布
+- `t.reimagine_3.readout` REIMAGINE 3 读出 — 时间未公布
+- `t.redefine_3.readout` REDEFINE 3 读出 — 时间未公布
+- `t.vesper_4.readout` VESPER-4 读出 — 时间未公布
+- `t.vesper_5.readout` VESPER-5 读出 — 时间未公布
+- `t.glory_young.readout` GLORY-YOUNG 读出 — 时间未公布
+- `t.glory_osa.readout` GLORY-OSA 读出 — 时间未公布
+- `t.glory_3.readout` GLORY-3 读出 — 时间未公布
+- `t.surmount_adolescents.readout` SURMOUNT-ADOLESCENTS 读出 — 时间未公布
+- `t.surmount_adolescents_2.readout` SURMOUNT-ADOLESCENTS-2 读出 — 时间未公布
+- `t.surmount_mmo.readout` SURMOUNT-MMO 读出 — 时间未公布
+- `t.synergy_outcomes.readout` SYNERGY-Outcomes 读出 — 时间未公布
+- `t.synergy_outcomes.2.readout` SYNERGY-Outcomes 读出 — 时间未公布
+- `t.ascent_05_optimice_rd_aft_65.readout` ASCENT-05 / OptimICE-RD / AFT-65 读出 — 时间未公布
+- `t.ascent_gyn_01_gog_3104_engot_en26.readout` ASCENT-GYN-01 / GOG-3104 / ENGOT-en26 读出 — 时间未公布
+- `t.evoke_sclc_04.readout` EVOKE-SCLC-04 读出 — 时间未公布
+- `t.interpath_001_v940_001.readout` INTerpath-001 / V940-001 读出 — 时间未公布
+- `t.keynote_c93_gog_3064_engot_en15.readout` KEYNOTE-C93 / GOG-3064 / ENGOT-en15 读出 — 时间未公布
+- `t.tropion_breast03.readout` TROPION-Breast03 读出 — 时间未公布
+- `t.tropion_breast04.readout` TROPION-Breast04 读出 — 时间未公布
+- `t.tropion_breast05.readout` TROPION-Breast05 读出 — 时间未公布
+- `t.tropion_urothelial04.readout` TROPION-Urothelial04 读出 — 时间未公布
+- `t.destiny_btc01.readout` DESTINY-BTC01 读出 — 时间未公布
+- `t.destiny_gastric05_keynote_g03.readout` DESTINY-Gastric05 / KEYNOTE-G03 读出 — 时间未公布
+- `t.destiny_endometrial01_engot_en24.readout` DESTINY-Endometrial01 / ENGOT-en24 读出 — 时间未公布
+- `t.tropion_breast06.readout` TROPION-Breast06 读出 — 时间未公布
+- `t.keynote_676_a.readout` KEYNOTE-676（队列A） 读出 — 时间未公布
+- `t.keynote_676_b.readout` KEYNOTE-676（队列B） 读出 — 时间未公布
+- `t.keynote_992.readout` KEYNOTE-992 读出 — 时间未公布
+- `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出 — 时间未公布
+- `t.keynote_756.readout` KEYNOTE-756 读出 — 时间未公布
+- `t.rosetta_lung_202.readout` ROSETTA Lung-202 读出 — 时间未公布
+- `t.harmoni_7.readout` HARMONi-7 读出 — 时间未公布
+- `t.avanzar.readout` AVANZAR 顶线：Dato-DXd + 度伐利尤单抗 + 卡铂 对 K药 + 化疗 — 窗口只剩 30 天
+- `t.trofuse_007.readout` TroFuse-007 读出 — 时间未公布
+- `t.artemide_lung02.readout` ARTEMIDE-Lung02 读出 — 时间未公布
+- `t.artemide_lung03.readout` ARTEMIDE-Lung03 读出 — 时间未公布
+- `t.artemide_lung04.readout` ARTEMIDE-Lung04 读出 — 时间未公布
+- `t.tropion_lung14.readout` TROPION-Lung14 读出 — 时间未公布
+- `gotistobart_ia` gotistobart 关键试验首次期中分析（IDMC 评估） — 窗口只剩 30 天
+- `cagrisema_fda` CagriSema FDA 决定（肥胖） — 窗口只剩 30 天
+- `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `vanquish1` VANQUISH-1 顶线（VK2735 皮下每周，无糖尿病肥胖） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `tozorakimab_copd` tozorakimab FDA 决定（COPD） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `nrdl27_plan` 2027 年医保目录调整工作方案 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `nrdl27_nego` 2027 年医保目录现场谈判 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `nrdl27_pub` 2027 年版国家医保目录公布 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `lly_q4_26` 礼来 2026 年第四季度业绩与 2027 年指引 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `nvo_fy26` 诺和诺德 2026 年业绩与 2027 年指引 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `azn_fy26` 阿斯利康 2026 年全年业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `mrk_q4_26` 默沙东 2026 年第四季度业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `bntx_q4_26` BioNTech 2026 年第四季度业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `smmt_fy26` Summit 2026 年全年业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `earn.mdt.20272` 美敦力 2027 年二季报 — 窗口只剩 9 天
+- `earn.veev.20273` Veeva 2027 年三季报 — 窗口只剩 9 天

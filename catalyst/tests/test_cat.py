@@ -1,0 +1,252 @@
+import datetime as dt
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+import cat  # noqa: E402
+
+
+class Grammar(unittest.TestCase):
+    def test_windows(self):
+        D = dt.date
+        self.assertEqual(cat.parse_win("2027-H1"), (D(2027, 1, 1), D(2027, 6, 30), "H"))
+        self.assertEqual(cat.parse_win("2026-Q4"), (D(2026, 10, 1), D(2026, 12, 31), "Q"))
+        self.assertEqual(cat.parse_win("2027-02"), (D(2027, 2, 1), D(2027, 2, 28), "M"))
+        self.assertEqual(cat.parse_win("2026-12-23"), (D(2026, 12, 23), D(2026, 12, 23), "D"))
+        self.assertEqual(cat.parse_win("2027-02-01~2027-02-05"), (D(2027, 2, 1), D(2027, 2, 5), "W"))
+        self.assertEqual(cat.parse_win(">2027"), (D(2028, 1, 1), None, "O"))
+        self.assertEqual(cat.parse_win("未公布"), (None, None, "O"))
+        self.assertEqual(cat.parse_win("mid-2027")[2], "H")
+        with self.assertRaises(ValueError):
+            cat.parse_win("明年春天")
+
+    def test_months(self):
+        self.assertEqual(cat.add_months(dt.date(2027, 1, 31), 1), dt.date(2027, 2, 28))
+        self.assertEqual(cat.add_months(dt.date(2026, 11, 30), 14), dt.date(2028, 1, 30))
+
+
+class Build(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cx = cat.Ctx("2026-12-01")
+        cls.ev = cat.assemble(cls.cx)
+
+    def find(self, cid):
+        return cat.find(self.ev, cid)
+
+    def test_no_errors(self):
+        self.assertEqual([i for i in self.cx.issues if i["level"] == "error"], [])
+
+    def test_overlay_merges_into_pyramid_trial(self):
+        e = self.find("harmoni3_sq_tl")
+        self.assertEqual(e["id"], "t.harmoni_3_sq.readout")
+        self.assertTrue(e["past"])
+        self.assertEqual(len(e["hist"]), 2)
+        self.assertEqual(e["punct"]["r"], "ontime")
+
+    def test_punctuality_early_and_tolerance(self):
+        self.assertEqual(self.find("neladalkib_appr")["punct"]["r"], "early")   # 提前 10 天
+        self.assertEqual(self.find("harmoni_crl")["punct"]["r"], "ontime")      # 提前 1 天在容差内
+
+    def test_rule_derivation(self):
+        g = self.ev["reta_filing~decision"]
+        self.assertEqual((g["s"], g["e"]), (dt.date(2027, 3, 1), dt.date(2028, 3, 31)))
+        p = self.ev["t.harmoni_3_nsq.readout~present"]
+        self.assertEqual(p["s"], dt.date(2027, 6, 4))     # ASCO 2027
+        self.assertEqual(p["e"], dt.date(2027, 9, 14))    # WCLC 2027
+        self.assertTrue(self.ev["t.harmoni_3_nsq.readout~decision"]["cond"])
+
+    def test_exposure_signs(self):
+        ex = {x["t"]: x["k"] for x in self.ev["t.harmoni_3_nsq.readout"]["ex"]}
+        self.assertEqual(ex["9926.HK"], "own")
+        self.assertEqual(ex["SMMT"], "partner")
+        self.assertEqual(ex["MRK"], "control")
+        self.assertEqual(ex["BNTX"], "class")
+
+    def test_status(self):
+        self.assertEqual(self.find("avanzar_tl")["status"], "closing")
+        self.assertEqual(self.find("povetacicept_pdufa")["status"], "due")
+        self.assertEqual(self.find("anitocel_pdufa")["status"], "upcoming")
+
+    def test_covers_suppresses_auto_event(self):
+        self.assertNotIn("harmoni_2.OS", self.ev)
+
+    def test_page_has_no_hardcoded_content(self):
+        with open(os.path.join(ROOT, "web", "template.html"), encoding="utf-8") as f:
+            s = f.read()
+        for w in ("HARMONi", "ivonescimab", "AVANZAR", "康方", "Summit", "礼来"):
+            self.assertNotIn(w, s)
+
+
+class Precedents(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cx = cat.Ctx("2026-12-01")
+        cls.ev = cat.assemble(cls.cx)
+
+    def test_judged_links_are_past_and_recalled(self):
+        n = 0
+        for e in self.ev.values():
+            for l in (e.get("pre") or {}).get("links", []):
+                p = self.ev[l["p"]]
+                self.assertTrue(p.get("past"))
+                groups = {cat.gkey(self.ev[c["id"]]) for c in e["cand"]}
+                self.assertIn(cat.gkey(p), groups)
+                self.assertIn(e["id"], p["cited"])
+                n += 1
+        self.assertGreater(n, 10)
+
+    def test_candidates_never_future_or_self(self):
+        for e in self.ev.values():
+            for c in e.get("cand", []):
+                self.assertNotEqual(c["id"], e["id"])
+                self.assertTrue(self.ev[c["id"]].get("past"))
+
+    def test_import_rejects_invented_number(self):
+        path = os.path.join(ROOT, "data", "precedents.json")
+        with open(path, encoding="utf-8") as f:
+            before = f.read()
+        e = next(x for x in self.ev.values() if x.get("cand"))
+        tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+        json.dump({e["id"]: {"line": "能否过线", "bar": "HR 0.123 以下", "links": [{"p": e["cand"][0]["id"], "type": "bench", "why": "基准", "w": "中"}]}}, tmp, ensure_ascii=False)
+        tmp.close()
+        try:
+            class A: pass
+            a = A(); a.file = tmp.name; a.by = "测试"; a.version = None; a.today = "2026-12-01"
+            self.assertEqual(cat.cmd_import_precedents(a), 1)
+            with open(path, encoding="utf-8") as f:
+                self.assertEqual(f.read(), before)
+        finally:
+            os.unlink(tmp.name)
+
+
+class Digest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cx = cat.Ctx("2026-12-01")
+        cls.ev = cat.assemble(cls.cx)
+
+    def test_every_clinical_reveal_within_a_year_has_a_read(self):
+        T = self.cx.today
+        for e in self.ev.values():
+            if cat.is_upcoming_clinical(e) and e.get("w", 1) >= 2 and e.get("s") and (e["s"] - T).days <= 365:
+                self.assertIn("dg", e, e["id"])
+
+    def test_read_fields_within_limits(self):
+        lim = self.cx.cfg["digest"]["limits"]
+        for e in self.ev.values():
+            for f, n in lim.items():
+                self.assertLessEqual(len((e.get("dg") or {}).get(f) or ""), n, e["id"])
+            self.assertLessEqual(len((e.get("dg") or {}).get("tk") or []), 3)
+
+    def test_window_change_marks_read_stale(self):
+        cx = cat.Ctx("2026-12-01")
+        ev = cat.assemble(cx)
+        e = cat.find(ev, "harmoni3_nsq_tl")
+        self.assertNotIn("stale", e["dg"])
+        e["s"], e["e"] = dt.date(2027, 7, 1), dt.date(2027, 12, 31)
+        cat.attach_digest(cx, ev)
+        self.assertIn("stale", e["dg"])
+
+    def test_import_rejects_invented_number_and_foreign_ticker(self):
+        path = os.path.join(ROOT, "data", "digest.json")
+        with open(path, encoding="utf-8") as f:
+            before = f.read()
+        for bad in ({"h": "测试", "say": "HR 0.123", "tk": []}, {"h": "测试", "say": "无数字", "tk": ["AAPL"]}):
+            tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+            json.dump({"harmoni3_nsq_tl": bad}, tmp, ensure_ascii=False)
+            tmp.close()
+            try:
+                class A: pass
+                a = A(); a.file = tmp.name; a.by = "测试"; a.version = None; a.today = "2026-12-01"
+                self.assertEqual(cat.cmd_import_digest(a), 1)
+                with open(path, encoding="utf-8") as f:
+                    self.assertEqual(f.read(), before)
+            finally:
+                os.unlink(tmp.name)
+
+
+class Registry(unittest.TestCase):
+    def test_completion_date_becomes_readout_window(self):
+        cx = cat.Ctx("2026-12-03")
+        ev = cat.assemble(cx)
+        trials = cx.trials if isinstance(cx.trials, dict) else {t["id"]: t for t in cx.trials}
+        e = next(x for x in ev.values() if x["kind"] == "readout" and not x.get("past") and not x.get("s") and (trials.get(x.get("trial") or "") or {}).get("nct"))
+        nct = trials[e["trial"]]["nct"]
+        n = cat.apply_registry(cx, ev, snap={nct: {"pcd": "2027-03", "pcd_type": "ESTIMATED", "status": "ACTIVE_NOT_RECRUITING"}})
+        self.assertGreaterEqual(n, 1)
+        self.assertEqual(e["basis"], "registry")
+        self.assertEqual(e["s"], cat.dt.date(2027, 4, 1))
+        self.assertEqual(e["nct"], nct)
+
+
+class Results(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cx = cat.Ctx("2026-12-03")
+        cls.ev = cat.assemble(cls.cx)
+
+    def test_seed_records_pass(self):
+        self.assertEqual([i for i in self.cx.issues if str(i["id"]).startswith("res.")], [])
+        self.assertFalse(self.cx.results["keynote_189"]["auto"])
+
+    def test_every_readout_with_endpoints_has_a_page(self):
+        for e in self.ev.values():
+            if e.get("past") and e["kind"] in cat.RES_READ_KINDS and e.get("eps"):
+                self.assertIn(e.get("rk"), self.cx.results, e["id"])
+
+    def test_failed_primary_is_surfaced(self):
+        r = self.cx.results["keynote_d46_evoke_03"]
+        self.assertEqual(r["verdict"]["met"], "no")
+        self.assertEqual(r["flags"][0]["lvl"], "bad")
+        auto = self.cx.results["harmoni_tl"]
+        self.assertIn(False, [p.get("met") for p in auto["primary"]])
+        self.assertEqual(auto["flags"][0]["lvl"], "bad")
+
+    def _rec(self, **kw):
+        import copy
+        it = copy.deepcopy(cat.load("data/results.json")["items"]["keynote_189"])
+        it.update(kw)
+        return it
+
+    def test_rejects_invented_number(self):
+        it = self._rec(verdict={"met": "yes", "t": "OS HR 0.37，碾压"})
+        self.assertTrue(any("0.37" in m for m in cat.check_result(self.cx, self.ev, "x", it)))
+
+    def test_rejects_yes_when_primary_failed(self):
+        it = self._rec()
+        it["primary"][0]["met"] = False
+        errs = cat.check_result(self.cx, self.ev, "x", it)
+        self.assertTrue(any("结论却写" in m for m in errs))
+        self.assertTrue(any("bad" in m for m in errs))
+
+    def test_curve_must_fall(self):
+        it = self._rec()
+        it["curves"]["OS"]["arm"] = [[22.0, 50], [60, 69.2]]
+        self.assertTrue(any("比例不升" in m for m in cat.check_result(self.cx, self.ev, "x", it)))
+
+
+class CtGov(unittest.TestCase):
+    def test_change_detection(self):
+        from adapters import ctgov
+        tmp = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(tmp, "data"))
+            cx = cat.Ctx("2026-12-01")
+            ctgov.sync(cx, tmp, fixture=os.path.join(ROOT, "tests", "fixtures", "ctgov_old.json"))
+            _, changes, errors = ctgov.sync(cx, tmp, fixture=os.path.join(ROOT, "tests", "fixtures", "ctgov_new.json"))
+            ch = [c for c in changes if c["nct"] == "NCT05899608"]
+            self.assertEqual(len(ch), 1)
+            self.assertEqual(ch[0]["to"]["pcd"], "2027-05")
+            self.assertEqual(ch[0]["suggest"]["basis"], "registry")
+        finally:
+            shutil.rmtree(tmp)
+
+
+if __name__ == "__main__":
+    unittest.main()

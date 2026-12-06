@@ -1,0 +1,1303 @@
+{
+ "_note": "股票登记：一家公司一行。pyr = 疾病金字塔里的公司 id（可多个）；dash = 财务看板 companies/registry.json 的 id；watch = 默认进股票池。代码只写能在交易所官方清单查到的。",
+ "groups": [
+  {
+   "id": "us_pharma",
+   "name": "美股 · 大型药企"
+  },
+  {
+   "id": "eu_jp",
+   "name": "欧洲 · 日本"
+  },
+  {
+   "id": "us_bio",
+   "name": "美股 · 生物科技"
+  },
+  {
+   "id": "cn",
+   "name": "中国创新药（港股 · A 股）"
+  }
+ ],
+ "tickers": [
+  {
+   "id": "LLY",
+   "name": "礼来",
+   "en": "Eli Lilly",
+   "codes": "LLY",
+   "group": "us_pharma",
+   "pyr": [
+    "lilly"
+   ],
+   "dash": "lly",
+   "watch": true,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "MRK",
+   "name": "默沙东",
+   "en": "Merck & Co.",
+   "codes": "MRK",
+   "group": "us_pharma",
+   "pyr": [
+    "merck"
+   ],
+   "dash": "mrk",
+   "watch": true,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "PFE",
+   "name": "辉瑞",
+   "en": "Pfizer",
+   "codes": "PFE",
+   "group": "us_pharma",
+   "pyr": [
+    "pfizer"
+   ],
+   "dash": "pfe",
+   "watch": true,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "BMY",
+   "name": "百时美施贵宝",
+   "en": "Bristol Myers Squibb",
+   "codes": "BMY",
+   "group": "us_pharma",
+   "pyr": [
+    "bms"
+   ],
+   "dash": "bmy",
+   "watch": true,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "AMGN",
+   "name": "安进",
+   "en": "Amgen",
+   "codes": "AMGN",
+   "group": "us_pharma",
+   "pyr": [
+    "amgen"
+   ],
+   "dash": "amgn",
+   "watch": true,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "GILD",
+   "name": "吉利德",
+   "en": "Gilead",
+   "codes": "GILD",
+   "group": "us_pharma",
+   "pyr": [
+    "gilead"
+   ],
+   "dash": "gild",
+   "watch": true,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "JNJ",
+   "name": "强生",
+   "en": "Johnson & Johnson",
+   "codes": "JNJ",
+   "group": "us_pharma",
+   "pyr": [
+    "jnj"
+   ],
+   "dash": "jnj",
+   "watch": false,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "ABBV",
+   "name": "艾伯维",
+   "en": "AbbVie",
+   "codes": "ABBV",
+   "group": "us_pharma",
+   "pyr": [
+    "abbvie"
+   ],
+   "dash": "abbv",
+   "watch": false,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "REGN",
+   "name": "再生元",
+   "en": "Regeneron",
+   "codes": "REGN",
+   "group": "us_pharma",
+   "pyr": [
+    "regeneron"
+   ],
+   "dash": "regn",
+   "watch": false,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "VRTX",
+   "name": "福泰制药",
+   "en": "Vertex",
+   "codes": "VRTX",
+   "group": "us_pharma",
+   "pyr": [
+    "vertex"
+   ],
+   "dash": "vrtx",
+   "watch": false,
+   "cat": "big_pharma_us"
+  },
+  {
+   "id": "AZN",
+   "name": "阿斯利康",
+   "en": "AstraZeneca",
+   "codes": "AZN（纳斯达克 · 伦敦）",
+   "group": "eu_jp",
+   "pyr": [
+    "az"
+   ],
+   "dash": "azn",
+   "watch": true,
+   "cat": "big_pharma_eu"
+  },
+  {
+   "id": "NVO",
+   "name": "诺和诺德",
+   "en": "Novo Nordisk",
+   "codes": "NVO · NOVO-B（哥本哈根）",
+   "group": "eu_jp",
+   "pyr": [
+    "novo"
+   ],
+   "dash": "nvo",
+   "watch": true,
+   "cat": "big_pharma_eu"
+  },
+  {
+   "id": "GSK",
+   "name": "GSK",
+   "en": "GSK",
+   "codes": "GSK（纽约 · 伦敦）",
+   "group": "eu_jp",
+   "pyr": [
+    "gsk"
+   ],
+   "dash": "gsk",
+   "watch": false,
+   "cat": "big_pharma_eu"
+  },
+  {
+   "id": "SNY",
+   "name": "赛诺菲",
+   "en": "Sanofi",
+   "codes": "SNY · SAN（巴黎）",
+   "group": "eu_jp",
+   "pyr": [
+    "sanofi"
+   ],
+   "dash": "sny",
+   "watch": false,
+   "cat": "big_pharma_eu"
+  },
+  {
+   "id": "ROG",
+   "name": "罗氏",
+   "en": "Roche",
+   "codes": "ROG（瑞士）",
+   "group": "eu_jp",
+   "pyr": [
+    "roche"
+   ],
+   "dash": null,
+   "watch": false,
+   "cat": "big_pharma_eu"
+  },
+  {
+   "id": "NOVN",
+   "name": "诺华",
+   "en": "Novartis",
+   "codes": "NVS · NOVN（瑞士）",
+   "group": "eu_jp",
+   "pyr": [
+    "novartis"
+   ],
+   "dash": "nvs",
+   "watch": false,
+   "cat": "big_pharma_eu"
+  },
+  {
+   "id": "4568.T",
+   "name": "第一三共",
+   "en": "Daiichi Sankyo",
+   "codes": "4568（东京）",
+   "group": "eu_jp",
+   "pyr": [
+    "daiichi"
+   ],
+   "dash": null,
+   "watch": true,
+   "cat": "big_pharma_eu"
+  },
+  {
+   "id": "TAK",
+   "name": "武田",
+   "en": "Takeda",
+   "codes": "TAK · 4502（东京）",
+   "group": "eu_jp",
+   "pyr": [
+    "takeda"
+   ],
+   "dash": null,
+   "watch": false,
+   "cat": "big_pharma_eu"
+  },
+  {
+   "id": "BNTX",
+   "name": "BioNTech",
+   "en": "BioNTech",
+   "codes": "BNTX",
+   "group": "eu_jp",
+   "pyr": [
+    "biontech"
+   ],
+   "dash": "bntx",
+   "watch": true,
+   "cat": "rna"
+  },
+  {
+   "id": "4578.T",
+   "name": "大冢控股（大鹏药品母公司）",
+   "en": "Otsuka Holdings",
+   "codes": "4578（东京）",
+   "group": "eu_jp",
+   "pyr": [
+    "taiho"
+   ],
+   "dash": null,
+   "watch": false,
+   "cat": "big_pharma_eu"
+  },
+  {
+   "id": "SMMT",
+   "name": "Summit",
+   "en": "Summit Therapeutics",
+   "codes": "SMMT",
+   "group": "us_bio",
+   "pyr": [
+    "summit"
+   ],
+   "dash": null,
+   "watch": true,
+   "cat": "us_bio"
+  },
+  {
+   "id": "ACLX",
+   "name": "Arcellx",
+   "en": "Arcellx",
+   "codes": "ACLX",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": "aclx",
+   "watch": false,
+   "cat": "cell_therapy"
+  },
+  {
+   "id": "VKTX",
+   "name": "Viking",
+   "en": "Viking Therapeutics",
+   "codes": "VKTX",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": null,
+   "watch": true,
+   "cat": "us_bio"
+  },
+  {
+   "id": "EXEL",
+   "name": "Exelixis",
+   "en": "Exelixis",
+   "codes": "EXEL",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": null,
+   "watch": false,
+   "cat": "us_bio"
+  },
+  {
+   "id": "PRAX",
+   "name": "Praxis",
+   "en": "Praxis Precision Medicines",
+   "codes": "PRAX",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": null,
+   "watch": false,
+   "cat": "us_bio"
+  },
+  {
+   "id": "MLYS",
+   "name": "Mineralys",
+   "en": "Mineralys Therapeutics",
+   "codes": "MLYS",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": null,
+   "watch": false,
+   "cat": "us_bio"
+  },
+  {
+   "id": "CGEM",
+   "name": "Cullinan",
+   "en": "Cullinan Therapeutics",
+   "codes": "CGEM",
+   "group": "us_bio",
+   "pyr": [
+    "cullinan"
+   ],
+   "dash": null,
+   "watch": false,
+   "cat": "us_bio"
+  },
+  {
+   "id": "DYN",
+   "name": "Dyne",
+   "en": "Dyne Therapeutics",
+   "codes": "DYN",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": null,
+   "watch": false,
+   "cat": "us_bio"
+  },
+  {
+   "id": "SRPT",
+   "name": "Sarepta",
+   "en": "Sarepta Therapeutics",
+   "codes": "SRPT",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": "srpt",
+   "watch": false,
+   "cat": "gene_rare"
+  },
+  {
+   "id": "BBIO",
+   "name": "BridgeBio",
+   "en": "BridgeBio Pharma",
+   "codes": "BBIO",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": null,
+   "watch": false,
+   "cat": "us_bio"
+  },
+  {
+   "id": "BMRN",
+   "name": "BioMarin",
+   "en": "BioMarin",
+   "codes": "BMRN",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": "bmrn",
+   "watch": false,
+   "cat": "gene_rare"
+  },
+  {
+   "id": "LEGN",
+   "name": "传奇生物",
+   "en": "Legend Biotech",
+   "codes": "LEGN",
+   "group": "us_bio",
+   "pyr": [],
+   "dash": "legn",
+   "watch": false,
+   "cat": "cell_therapy"
+  },
+  {
+   "id": "9926.HK",
+   "name": "康方生物",
+   "en": "Akeso",
+   "codes": "9926（港股）",
+   "group": "cn",
+   "pyr": [
+    "akeso"
+   ],
+   "dash": "akeso",
+   "watch": true,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "6990.HK",
+   "name": "科伦博泰",
+   "en": "Kelun-Biotech",
+   "codes": "6990（港股）",
+   "group": "cn",
+   "pyr": [
+    "kelun"
+   ],
+   "dash": "kelunbio",
+   "watch": true,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "1801.HK",
+   "name": "信达生物",
+   "en": "Innovent",
+   "codes": "1801（港股）",
+   "group": "cn",
+   "pyr": [
+    "innovent"
+   ],
+   "dash": "innovent",
+   "watch": true,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "600276.SH",
+   "name": "恒瑞医药",
+   "en": "Hengrui",
+   "codes": "600276（沪）· 1276（港）",
+   "group": "cn",
+   "pyr": [
+    "hengrui"
+   ],
+   "dash": "hengrui",
+   "watch": true,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "6160.HK",
+   "name": "百济神州",
+   "en": "BeOne Medicines",
+   "codes": "ONC · 6160（港）· 688235（科创）",
+   "group": "cn",
+   "pyr": [
+    "beone"
+   ],
+   "dash": "beone",
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "1530.HK",
+   "name": "三生制药",
+   "en": "3SBio",
+   "codes": "1530（港股）",
+   "group": "cn",
+   "pyr": [
+    "3sbio"
+   ],
+   "dash": "3sbio",
+   "watch": true,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "688506.SH",
+   "name": "百利天恒",
+   "en": "Biokin",
+   "codes": "688506（科创）",
+   "group": "cn",
+   "pyr": [
+    "biokin"
+   ],
+   "dash": null,
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "0013.HK",
+   "name": "和黄医药",
+   "en": "HUTCHMED",
+   "codes": "HCM · 0013（港）",
+   "group": "cn",
+   "pyr": [
+    "hutchmed"
+   ],
+   "dash": "hutchmed",
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "ZLAB",
+   "name": "再鼎医药",
+   "en": "Zai Lab",
+   "codes": "ZLAB · 9688（港）",
+   "group": "cn",
+   "pyr": [
+    "zai"
+   ],
+   "dash": "zlab",
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "688578.SH",
+   "name": "艾力斯",
+   "en": "Allist",
+   "codes": "688578（科创）",
+   "group": "cn",
+   "pyr": [
+    "allist"
+   ],
+   "dash": null,
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "688192.SH",
+   "name": "迪哲医药",
+   "en": "Dizal",
+   "codes": "688192（科创）",
+   "group": "cn",
+   "pyr": [
+    "dizal"
+   ],
+   "dash": null,
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "688180.SH",
+   "name": "君实生物",
+   "en": "Junshi",
+   "codes": "688180（科创）· 1877（港）",
+   "group": "cn",
+   "pyr": [
+    "junshi"
+   ],
+   "dash": "junshi",
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "3692.HK",
+   "name": "翰森制药",
+   "en": "Hansoh",
+   "codes": "3692（港股）",
+   "group": "cn",
+   "pyr": [
+    "hansoh"
+   ],
+   "dash": "hansoh",
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "1093.HK",
+   "name": "石药集团",
+   "en": "CSPC",
+   "codes": "1093（港股）",
+   "group": "cn",
+   "pyr": [
+    "cspc"
+   ],
+   "dash": "cspc",
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "300558.SZ",
+   "name": "贝达药业",
+   "en": "Betta",
+   "codes": "300558（创业板）",
+   "group": "cn",
+   "pyr": [
+    "betta"
+   ],
+   "dash": null,
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "2696.HK",
+   "name": "复宏汉霖",
+   "en": "Henlius",
+   "codes": "2696（港股）",
+   "group": "cn",
+   "pyr": [
+    "henlius"
+   ],
+   "dash": null,
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "600196.SH",
+   "name": "复星医药",
+   "en": "Fosun Pharma",
+   "codes": "600196（沪）· 2196（港）",
+   "group": "cn",
+   "pyr": [
+    "fosun"
+   ],
+   "dash": "fosun",
+   "watch": false,
+   "cat": "china_innovative"
+  },
+  {
+   "id": "MRNA",
+   "name": "Moderna",
+   "en": "Moderna",
+   "codes": "MRNA（NASDAQ）",
+   "group": "rna",
+   "cat": "rna",
+   "pyr": [
+    "moderna"
+   ],
+   "dash": "mrna",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "ALNY",
+   "name": "Alnylam",
+   "en": "Alnylam Pharmaceuticals",
+   "codes": "ALNY（NASDAQ）",
+   "group": "rna",
+   "cat": "rna",
+   "pyr": [
+    "alnylam"
+   ],
+   "dash": "alny",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "IONS",
+   "name": "Ionis",
+   "en": "Ionis Pharmaceuticals",
+   "codes": "IONS（NASDAQ）",
+   "group": "rna",
+   "cat": "rna",
+   "pyr": [
+    "ionis"
+   ],
+   "dash": "ions",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "ARWR",
+   "name": "Arrowhead",
+   "en": "Arrowhead Pharmaceuticals",
+   "codes": "ARWR（NASDAQ）",
+   "group": "rna",
+   "cat": "rna",
+   "pyr": [
+    "arrowhead"
+   ],
+   "dash": "arwr",
+   "watch": false,
+   "fy_end": 9,
+   "region": "US"
+  },
+  {
+   "id": "CRSP",
+   "name": "CRISPR Therapeutics",
+   "en": "CRISPR Therapeutics",
+   "codes": "CRSP（NASDAQ）",
+   "group": "cell_therapy",
+   "cat": "cell_therapy",
+   "pyr": [],
+   "dash": "crsp",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "RARE",
+   "name": "Ultragenyx",
+   "en": "Ultragenyx Pharmaceutical",
+   "codes": "RARE（NASDAQ）",
+   "group": "gene_rare",
+   "cat": "gene_rare",
+   "pyr": [],
+   "dash": "rare",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "NTLA",
+   "name": "Intellia",
+   "en": "Intellia Therapeutics",
+   "codes": "NTLA（NASDAQ）",
+   "group": "gene_rare",
+   "cat": "gene_rare",
+   "pyr": [],
+   "dash": "ntla",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "BEAM",
+   "name": "Beam",
+   "en": "Beam Therapeutics",
+   "codes": "BEAM（NASDAQ）",
+   "group": "gene_rare",
+   "cat": "gene_rare",
+   "pyr": [],
+   "dash": "beam",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "KRYS",
+   "name": "Krystal",
+   "en": "Krystal Biotech",
+   "codes": "KRYS（NASDAQ）",
+   "group": "gene_rare",
+   "cat": "gene_rare",
+   "pyr": [],
+   "dash": "krys",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "INSM",
+   "name": "Insmed",
+   "en": "Insmed",
+   "codes": "INSM（NASDAQ）",
+   "group": "gene_rare",
+   "cat": "gene_rare",
+   "pyr": [],
+   "dash": "insm",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "1177.HK",
+   "name": "中国生物制药",
+   "en": "Sino Biopharmaceutical",
+   "codes": "01177（HKEX）",
+   "group": "china_innovative",
+   "cat": "china_innovative",
+   "pyr": [],
+   "dash": "sinobiopharm",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "9606.HK",
+   "name": "映恩生物",
+   "en": "Duality Biotherapeutics",
+   "codes": "09606（HKEX）",
+   "group": "china_innovative",
+   "cat": "china_innovative",
+   "pyr": [],
+   "dash": "duality",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "9995.HK",
+   "name": "荣昌生物",
+   "en": "RemeGen",
+   "codes": "09995（HKEX）",
+   "group": "china_innovative",
+   "cat": "china_innovative",
+   "pyr": [],
+   "dash": "remegen",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "000661.SZ",
+   "name": "长春高新",
+   "en": "Changchun High-Tech Industry",
+   "codes": "000661（SZSE）",
+   "group": "china_innovative",
+   "cat": "china_innovative",
+   "pyr": [],
+   "dash": "changchun",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "300122.SZ",
+   "name": "智飞生物",
+   "en": "Chongqing Zhifei Biological Products",
+   "codes": "300122（SZSE）",
+   "group": "china_innovative",
+   "cat": "china_innovative",
+   "pyr": [],
+   "dash": "zhifei",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "MDT",
+   "name": "美敦力",
+   "en": "Medtronic",
+   "codes": "MDT（NYSE）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "mdt",
+   "watch": false,
+   "fy_end": 4,
+   "region": "US"
+  },
+  {
+   "id": "ISRG",
+   "name": "直觉外科",
+   "en": "Intuitive Surgical",
+   "codes": "ISRG（NASDAQ）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "isrg",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "BSX",
+   "name": "波士顿科学",
+   "en": "Boston Scientific",
+   "codes": "BSX（NYSE）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "bsx",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "ABT",
+   "name": "雅培",
+   "en": "Abbott Laboratories",
+   "codes": "ABT（NYSE）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "abt",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "SYK",
+   "name": "史赛克",
+   "en": "Stryker",
+   "codes": "SYK（NYSE）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "syk",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "EW",
+   "name": "爱德华生命科学",
+   "en": "Edwards Lifesciences",
+   "codes": "EW（NYSE）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "ew",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "BDX",
+   "name": "碧迪",
+   "en": "Becton, Dickinson and Company",
+   "codes": "BDX（NYSE）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "bdx",
+   "watch": false,
+   "fy_end": 9,
+   "region": "US"
+  },
+  {
+   "id": "DXCM",
+   "name": "德康医疗",
+   "en": "DexCom",
+   "codes": "DXCM（NASDAQ）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "dxcm",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "GEHC",
+   "name": "GE 医疗",
+   "en": "GE HealthCare Technologies",
+   "codes": "GEHC（NASDAQ）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "gehc",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "300760.SZ",
+   "name": "迈瑞医疗",
+   "en": "Shenzhen Mindray Bio-Medical Electronics",
+   "codes": "300760（SZSE）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "mindray",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "688271.SH",
+   "name": "联影医疗",
+   "en": "Shanghai United Imaging Healthcare",
+   "codes": "688271（SSE）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "unitedimaging",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "853.HK",
+   "name": "微创医疗",
+   "en": "MicroPort Scientific",
+   "codes": "00853（HKEX）",
+   "group": "devices",
+   "cat": "devices",
+   "pyr": [],
+   "dash": "microport",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "TMO",
+   "name": "赛默飞世尔",
+   "en": "Thermo Fisher Scientific",
+   "codes": "TMO（NYSE）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [
+    "thermo"
+   ],
+   "dash": "tmo",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "DHR",
+   "name": "丹纳赫",
+   "en": "Danaher",
+   "codes": "DHR（NYSE）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [
+    "danaher"
+   ],
+   "dash": "dhr",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "IQV",
+   "name": "IQVIA",
+   "en": "IQVIA Holdings",
+   "codes": "IQV（NYSE）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [
+    "iqvia"
+   ],
+   "dash": "iqv",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "CRL",
+   "name": "查尔斯河实验室",
+   "en": "Charles River Laboratories",
+   "codes": "CRL（NYSE）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [
+    "charles_river"
+   ],
+   "dash": "crl",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "WST",
+   "name": "West 制药服务",
+   "en": "West Pharmaceutical Services",
+   "codes": "WST（NYSE）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [],
+   "dash": "wst",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "ILMN",
+   "name": "Illumina",
+   "en": "Illumina",
+   "codes": "ILMN（NASDAQ）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [],
+   "dash": "ilmn",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "603259.SH",
+   "name": "药明康德",
+   "en": "WuXi AppTec",
+   "codes": "603259（SSE） · 02359（HKEX）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [
+    "wuxi_apptec"
+   ],
+   "dash": "wuxiapptec",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "2269.HK",
+   "name": "药明生物",
+   "en": "WuXi Biologics",
+   "codes": "02269（HKEX）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [
+    "wuxi_bio"
+   ],
+   "dash": "wuxibio",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "300759.SZ",
+   "name": "康龙化成",
+   "en": "Pharmaron Beijing",
+   "codes": "300759（SZSE） · 03759（HKEX）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [],
+   "dash": "pharmaron",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "300347.SZ",
+   "name": "泰格医药",
+   "en": "Hangzhou Tigermed Consulting",
+   "codes": "300347（SZSE） · 03347（HKEX）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [],
+   "dash": "tigermed",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "002821.SZ",
+   "name": "凯莱英",
+   "en": "Asymchem Laboratories",
+   "codes": "002821（SZSE） · 06821（HKEX）",
+   "group": "supply_chain",
+   "cat": "supply_chain",
+   "pyr": [],
+   "dash": "asymchem",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "VEEV",
+   "name": "Veeva",
+   "en": "Veeva Systems",
+   "codes": "VEEV（NYSE）",
+   "group": "computing",
+   "cat": "computing",
+   "pyr": [],
+   "dash": "veev",
+   "watch": false,
+   "fy_end": 1,
+   "region": "US"
+  },
+  {
+   "id": "SDGR",
+   "name": "薛定谔",
+   "en": "Schrödinger",
+   "codes": "SDGR（NASDAQ）",
+   "group": "computing",
+   "cat": "computing",
+   "pyr": [
+    "schrodinger"
+   ],
+   "dash": "sdgr",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "RXRX",
+   "name": "Recursion",
+   "en": "Recursion Pharmaceuticals",
+   "codes": "RXRX（NASDAQ）",
+   "group": "computing",
+   "cat": "computing",
+   "pyr": [],
+   "dash": "rxrx",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "TEM",
+   "name": "Tempus AI",
+   "en": "Tempus AI",
+   "codes": "TEM（NASDAQ）",
+   "group": "computing",
+   "cat": "computing",
+   "pyr": [],
+   "dash": "tem",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "CERT",
+   "name": "Certara",
+   "en": "Certara",
+   "codes": "CERT（NASDAQ）",
+   "group": "computing",
+   "cat": "computing",
+   "pyr": [],
+   "dash": "cert",
+   "watch": false,
+   "fy_end": 12,
+   "region": "US"
+  },
+  {
+   "id": "2228.HK",
+   "name": "晶泰科技",
+   "en": "XtalPi Holdings",
+   "codes": "02228（HKEX）",
+   "group": "computing",
+   "cat": "computing",
+   "pyr": [],
+   "dash": "xtalpi",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  },
+  {
+   "id": "3696.HK",
+   "name": "英矽智能",
+   "en": "Insilico Medicine",
+   "codes": "03696（HKEX）",
+   "group": "computing",
+   "cat": "computing",
+   "pyr": [
+    "insilico"
+   ],
+   "dash": "insilico",
+   "watch": false,
+   "fy_end": 12,
+   "region": "CN"
+  }
+ ],
+ "unlisted": {
+  "bi": "勃林格殷格翰（非上市）",
+  "qilu": "齐鲁制药（非上市）",
+  "menarini": "美纳里尼（非上市）",
+  "partner_tx": "Partner Therapeutics（非上市）",
+  "avistone": "鞍石生物（非上市）",
+  "haihe": "海和药物（非上市）",
+  "sciwind": "先为达生物",
+  "tyk": "同源康医药",
+  "osaikang": "奥赛康",
+  "betapharma": "倍而达药业"
+ },
+ "categories": [
+  {
+   "id": "big_pharma_us",
+   "name": "头部药企·美国"
+  },
+  {
+   "id": "big_pharma_eu",
+   "name": "头部药企·欧洲 / 日本"
+  },
+  {
+   "id": "rna",
+   "name": "RNA 药物"
+  },
+  {
+   "id": "cell_therapy",
+   "name": "细胞疗法"
+  },
+  {
+   "id": "gene_rare",
+   "name": "罕见病与基因疗法"
+  },
+  {
+   "id": "us_bio",
+   "name": "美股生物科技"
+  },
+  {
+   "id": "china_innovative",
+   "name": "中国创新药"
+  },
+  {
+   "id": "devices",
+   "name": "医疗器械"
+  },
+  {
+   "id": "supply_chain",
+   "name": "供应链（CXO、工具、耗材）"
+  },
+  {
+   "id": "computing",
+   "name": "计算、AI 与医药软件"
+  }
+ ]
+}

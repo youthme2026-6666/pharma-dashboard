@@ -1,0 +1,414 @@
+{
+ "_note": "机制类：同一类里的药，一个的揭晓会映射到另一个的股票。默认由金字塔里药物的靶点组合与形态推出（rules），个别缺靶点或需要细分的写在 drugs 里覆盖。links 补上金字塔里缺的公司关系（授权、合作、原研）。",
+ "classes": [
+  {
+   "id": "pd1vegf",
+   "name": "PD-(L)1×VEGF 双抗",
+   "short": "PD-1×VEGF"
+  },
+  {
+   "id": "io_mab",
+   "name": "PD-(L)1 单抗（IO 基石）",
+   "short": "PD-(L)1"
+  },
+  {
+   "id": "io_bsab",
+   "name": "IO 双抗（TIGIT、CTLA-4 等）",
+   "short": "IO 双抗"
+  },
+  {
+   "id": "trop2_adc",
+   "name": "TROP2 ADC",
+   "short": "TROP2 ADC"
+  },
+  {
+   "id": "her_adc",
+   "name": "HER2 / HER3 / EGFR ADC",
+   "short": "HER 家族 ADC"
+  },
+  {
+   "id": "other_adc",
+   "name": "其他 ADC（B7-H3、B6A、c-Met 等）",
+   "short": "其他 ADC"
+  },
+  {
+   "id": "egfr_tki",
+   "name": "EGFR TKI",
+   "short": "EGFR TKI"
+  },
+  {
+   "id": "egfr_bsab",
+   "name": "EGFR×MET 双抗",
+   "short": "EGFR×MET"
+  },
+  {
+   "id": "alk_tki",
+   "name": "ALK / ROS1 TKI",
+   "short": "ALK/ROS1"
+  },
+  {
+   "id": "met_tki",
+   "name": "MET TKI",
+   "short": "MET"
+  },
+  {
+   "id": "kras",
+   "name": "KRAS 抑制剂",
+   "short": "KRAS"
+  },
+  {
+   "id": "incretin",
+   "name": "肠促胰素 / GLP-1 家族（含 GIP、胰高糖素、胰淀素组合）",
+   "short": "GLP-1 家族"
+  },
+  {
+   "id": "aldo",
+   "name": "醛固酮合酶抑制剂",
+   "short": "醛固酮合酶"
+  },
+  {
+   "id": "bcma_cell",
+   "name": "BCMA 细胞疗法",
+   "short": "BCMA CAR-T"
+  },
+  {
+   "id": "il33_copd",
+   "name": "COPD 生物制剂（IL-33 / IL-4R 等）",
+   "short": "COPD 生物制剂"
+  },
+  {
+   "id": "tyk2",
+   "name": "TYK2 / IL-23 口服",
+   "short": "TYK2"
+  },
+  {
+   "id": "ctla4",
+   "name": "CTLA-4 抗体",
+   "short": "CTLA-4"
+  },
+  {
+   "id": "other",
+   "name": "其他",
+   "short": "其他"
+  }
+ ],
+ "rules": [
+  {
+   "if_targets_all": [
+    "vegf"
+   ],
+   "and_any": [
+    "pd1",
+    "pdl1"
+   ],
+   "cls": "pd1vegf"
+  },
+  {
+   "if_mod": "adc",
+   "if_targets_any": [
+    "trop2"
+   ],
+   "cls": "trop2_adc"
+  },
+  {
+   "if_mod": "adc",
+   "if_targets_any": [
+    "her2",
+    "egfr"
+   ],
+   "cls": "her_adc"
+  },
+  {
+   "if_mod": "adc",
+   "cls": "other_adc"
+  },
+  {
+   "if_targets_all": [
+    "egfr",
+    "met"
+   ],
+   "cls": "egfr_bsab"
+  },
+  {
+   "if_targets_any": [
+    "egfr"
+   ],
+   "if_mod": "sm",
+   "cls": "egfr_tki"
+  },
+  {
+   "if_targets_any": [
+    "alk",
+    "ros1"
+   ],
+   "cls": "alk_tki"
+  },
+  {
+   "if_targets_any": [
+    "met"
+   ],
+   "if_mod": "sm",
+   "cls": "met_tki"
+  },
+  {
+   "if_targets_any": [
+    "kras"
+   ],
+   "cls": "kras"
+  },
+  {
+   "if_targets_any": [
+    "pd1",
+    "pdl1"
+   ],
+   "cls": "io_mab"
+  },
+  {
+   "if_targets_any": [
+    "ctla4"
+   ],
+   "cls": "ctla4"
+  },
+  {
+   "if_targets_any": [
+    "glp1r",
+    "gipr"
+   ],
+   "cls": "incretin"
+  }
+ ],
+ "drugs": {
+  "a_biontech_bnt327_bms986545": {
+   "cls": "pd1vegf",
+   "targets": [
+    "pdl1",
+    "vegf"
+   ]
+  },
+  "a_pfizer_ssgj_707": {
+   "cls": "pd1vegf"
+  },
+  "a_merck_mk_2870": {
+   "cls": "trop2_adc",
+   "targets": [
+    "trop2"
+   ]
+  },
+  "a_az_azd2936": {
+   "cls": "io_bsab",
+   "note": "PD-1×TIGIT"
+  },
+  "a_pfizer_sgn_b6a": {
+   "cls": "other_adc"
+  },
+  "a_daiichi_her3_dxd_u3_1402": {
+   "cls": "her_adc"
+  },
+  "a_lilly_ly3437943": {
+   "cls": "incretin",
+   "note": "GIP / GLP-1 / 胰高糖素三靶点"
+  },
+  "cagrisema": {
+   "cls": "incretin",
+   "note": "GLP-1 + 胰淀素组合"
+  },
+  "a_novo_amycretin": {
+   "cls": "incretin",
+   "note": "GLP-1 / 胰淀素单分子"
+  },
+  "a_amgen_maridebart_cafraglutide_amg_": {
+   "cls": "incretin",
+   "note": "GLP-1 激动 + GIPR 拮抗，每月一次"
+  },
+  "a_lilly_foundayo_orforglipron": {
+   "cls": "incretin",
+   "note": "口服小分子 GLP-1"
+  },
+  "telisotuzumab_vedotin": {
+   "cls": "other_adc"
+  },
+  "zenocutuzumab": {
+   "cls": "other"
+  },
+  "zidesamtinib": {
+   "cls": "alk_tki"
+  },
+  "a_akeso_penpulimab_ak105": {
+   "cls": "io_mab"
+  }
+ },
+ "named": {
+  "_note": "不在金字塔药物表里、但催化剂要用到的药：给出名字、机制类和公司",
+  "x_anitocel": {
+   "name": "anito-cel（anitocabtagene autoleucel）",
+   "cls": "bcma_cell",
+   "cos": [
+    "gilead",
+    "arcellx"
+   ]
+  },
+  "x_cilta_cel": {
+   "name": "西达基奥仑赛（Carvykti）",
+   "cls": "bcma_cell",
+   "cos": [
+    "jnj",
+    "legend"
+   ]
+  },
+  "x_lorundrostat": {
+   "name": "lorundrostat",
+   "cls": "aldo",
+   "cos": [
+    "mineralys"
+   ]
+  },
+  "x_baxdrostat": {
+   "name": "baxdrostat（Baxfendy）",
+   "cls": "aldo",
+   "cos": [
+    "az"
+   ]
+  },
+  "x_vk2735": {
+   "name": "VK2735（皮下，每周）",
+   "cls": "incretin",
+   "cos": [
+    "viking"
+   ]
+  },
+  "x_gotistobart": {
+   "name": "gotistobart（BNT316 / ONC-392）",
+   "cls": "ctla4",
+   "cos": [
+    "biontech"
+   ]
+  },
+  "x_tozorakimab": {
+   "name": "tozorakimab",
+   "cls": "il33_copd",
+   "cos": [
+    "az"
+   ]
+  },
+  "x_zasocitinib": {
+   "name": "zasocitinib（TAK-279）",
+   "cls": "tyk2",
+   "cos": [
+    "takeda"
+   ]
+  },
+  "x_zanzalintinib": {
+   "name": "zanzalintinib + 阿替利珠单抗",
+   "cls": "other",
+   "cos": [
+    "exelixis"
+   ]
+  },
+  "x_relutrigine": {
+   "name": "relutrigine",
+   "cls": "other",
+   "cos": [
+    "praxis"
+   ]
+  },
+  "x_ulixacaltamide": {
+   "name": "ulixacaltamide",
+   "cls": "other",
+   "cos": [
+    "praxis"
+   ]
+  },
+  "x_zrostudirsen": {
+   "name": "z-rostudirsen",
+   "cls": "other",
+   "cos": [
+    "dyne"
+   ]
+  },
+  "x_infigratinib": {
+   "name": "口服 infigratinib",
+   "cls": "other",
+   "cos": [
+    "bridgebio"
+   ]
+  }
+ },
+ "links": {
+  "_note": "补充金字塔缺的公司关系；role 写给人看，kind 决定股票方向（own 自有、partner 合作/分成、investor 股权投资）",
+  "ivonescimab": [
+   {
+    "c": "summit",
+    "kind": "partner",
+    "role": "美欧等地区授权方（Summit）"
+   }
+  ],
+  "a_merck_mk_2870": [
+   {
+    "c": "kelun",
+    "kind": "partner",
+    "role": "原研，大中华区权益（科伦博泰）"
+   }
+  ],
+  "a_pfizer_ssgj_707": [
+   {
+    "c": "3sbio",
+    "kind": "partner",
+    "role": "原研，中国权益（三生制药）"
+   }
+  ],
+  "a_bms_bl_b01d1": [
+   {
+    "c": "biokin",
+    "kind": "partner",
+    "role": "原研，中国权益（百利天恒）"
+   }
+  ],
+  "a_biontech_bnt327_bms986545": [
+   {
+    "c": "bms",
+    "kind": "partner",
+    "role": "共同开发与商业化（BMS）"
+   }
+  ],
+  "zipalertinib": [
+   {
+    "c": "zai",
+    "kind": "partner",
+    "role": "大中华区权益（再鼎）"
+   }
+  ]
+ },
+ "companies_extra": {
+  "_note": "金字塔公司表里没有、但要映射到股票的公司",
+  "summit": "Summit Therapeutics",
+  "kelun": "科伦博泰",
+  "3sbio": "三生制药",
+  "biokin": "百利天恒",
+  "arcellx": "Arcellx",
+  "legend": "传奇生物",
+  "mineralys": "Mineralys",
+  "viking": "Viking",
+  "exelixis": "Exelixis",
+  "praxis": "Praxis",
+  "dyne": "Dyne",
+  "sarepta": "Sarepta",
+  "bridgebio": "BridgeBio",
+  "biomarin": "BioMarin"
+ },
+ "company_ticker": {
+  "summit": "SMMT",
+  "kelun": "6990.HK",
+  "3sbio": "1530.HK",
+  "biokin": "688506.SH",
+  "arcellx": "ACLX",
+  "legend": "LEGN",
+  "mineralys": "MLYS",
+  "viking": "VKTX",
+  "exelixis": "EXEL",
+  "praxis": "PRAX",
+  "dyne": "DYN",
+  "sarepta": "SRPT",
+  "bridgebio": "BBIO",
+  "biomarin": "BMRN"
+ }
+}
