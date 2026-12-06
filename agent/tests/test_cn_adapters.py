@@ -559,6 +559,101 @@ class TestEndToEnd(unittest.TestCase):
         self.assertFalse(P.RESTATE.search("pipeline represented by IBI363"))
 
 
+def _st(rows, header=None):
+    """简化的报表：rows 为 (行名, 本期, 上期[, 小节])。"""
+    return {"header": header or [], "bad": [], "lines": [{"label": r[0], "cur": r[1], "prior": r[2], "section": r[3] if len(r) > 3 else ""}
+                                                         for r in rows]}
+
+
+class TestBatch2Layouts(unittest.TestCase):
+    """第二批中国公司的版式（2026-12-06，样本取自三生制药、翰森制药、科伦博泰、映恩生物、荣昌生物、中国生物制药、智飞生物、联影医疗的报告原文）。"""
+
+    def test_ligatures(self):
+        self.assertEqual(P.fix_ligatures("Consolidated Statement of Profi t or Loss"), "Consolidated Statement of Profit or Loss")
+        self.assertEqual(P.fix_ligatures("Gross Pro/f_it 589,400 568,205"), "Gross Profit 589,400 568,205")
+        self.assertEqual(P.fix_ligatures("the fi nancial statements"), "the financial statements")
+        self.assertEqual(P.fix_ligatures("Staff costs (1,234) (1,000)"), "Staff costs (1,234) (1,000)")
+
+    def test_split_and_sentence_case_titles(self):
+        for line, nxt, kind in (("Interim Condensed Consolidated Statement", "of Profit or Loss", "income"),
+                                ("Interim Condensed Consolidated", "Balance Sheet", "balance"),
+                                ("Consolidated statement of profit or loss", "for the six months ended June 30, 2025", "income"),
+                                ("Consolidated statement of financial position", "at June 30, 2025 – unaudited", "balance")):
+            self.assertEqual(P.title_kind(line, nxt)[0], kind, line)
+        self.assertEqual(P.title_kind("consolidated statement of profit or loss, which has been prepared", "x")[0], None)
+
+    def test_bare_notes_header_does_not_end_statement(self):
+        pages = [[], ["INTERIM CONDENSED CONSOLIDATED STATEMENT OF FINANCIAL POSITION", "30 June 2024", "Notes", "30 June", "2024",
+                      "31 December", "2023", "RMB'000 RMB'000", "NON-CURRENT ASSETS", "Property, plant and equipment 2,784,189 2,833,055",
+                      "Total non-current assets 3,260,658 3,299,310", "Inventories 740,650 741,560", "Total current assets 2,493,879 2,228,933"],
+                 ["INTERIM CONDENSED CONSOLIDATED STATEMENT OF FINANCIAL POSITION (continued)", "30 June 2024",
+                  "NET CURRENT ASSETS 845,451 1,091,392", "Total equity 2,664,610 3,437,269", "Notes to the financial statements"]]
+        blocks = P.find_blocks(pages)
+        self.assertEqual([(k, sorted({p for p, _ in ls})) for k, ls in blocks], [("balance", [2, 3])])
+
+    def test_total_assets_from_subtotals(self):
+        st = _st([("Total non-current assets", "3,260,658", "3,299,310"), ("Total current assets", "2,493,879", "2,228,933"),
+                  ("NET CURRENT ASSETS", "845,451", "1,091,392"), ("TOTAL ASSETS LESS CURRENT LIABILITIES", "4,106,109", "4,390,702"),
+                  ("Total equity", "2,664,610", "3,437,269")])
+        self.assertEqual(P._assets_from_subtotals(st), [0, 1])
+        m, unit, probs = P.verify_mapping({"balance": st}, {"balance": {"total_assets": ["B3"], "total_equity": ["B4"]}, "unit": "RMB'000"},
+                                          "RMB'000")
+        self.assertEqual(m["balance"]["total_assets"], [0, 1])
+        self.assertFalse([x for x in probs if "total_assets" in x], probs)
+
+    def test_no_nci_same_row_for_total_and_parent(self):
+        st = _st([("Total assets", "10", "9"), ("Share capital", "1", "1"), ("Total equity", "5", "4")])
+        m, unit, probs = P.verify_mapping({"balance": st}, {"balance": {"total_equity": ["B2"], "equity_parent": ["B2"]}, "unit": "RMB'000"},
+                                          "RMB'000")
+        self.assertEqual((m["balance"].get("total_equity"), m["balance"].get("equity_parent")), ([2], None))
+        self.assertFalse([x for x in probs if "同时对到" in x], probs)
+
+    def test_including_line_and_discontinued(self):
+        st = _st([("REVENUE", "17,574,778", "15,874,403"), ("Cost of sales", "(3,081,084)", "(2,844,780)"), ("Gross profit", "14,493,694", "13,029,623"),
+                  ("Other expenses", "(3,541,776)", "(2,711,923)"), ("Including: Research and development costs", "(3,187,558)", "(2,578,342)"),
+                  ("PROFIT BEFORE TAX", "10,951,918", "10,317,700"), ("Income tax expense", "(981,324)", "(614,093)"),
+                  ("Profit for the period from discontinued operations", "–", "1,606,765"), ("PROFIT FOR THE PERIOD", "9,970,594", "11,310,372")])
+        m = {"revenue": [0], "pretax_income": [5], "income_tax": [6], "net_income": [8]}
+        self.assertEqual(P.ifrs_income_checks(st, m, 0, 0.001, "本期"), [])
+        vals = {name: {"revenue": 17574.778 if col == 0 else 15874.403, "pretax_income": [10951.918, 10317.7][col],
+                       "net_income": [9970.594, 11310.372][col]} for col, name in ((0, "cur"), (1, "prior"))}
+        probs = P.check_income(st, m, vals, 0.001, "ifrs")
+        self.assertFalse([x for x in probs if "净利润" in x], probs)
+        self.assertIsNone(vals["prior"]["income_tax"])            # 上期有终止经营：所得税留空
+        self.assertAlmostEqual(vals["cur"]["income_tax"], 981.324)
+
+    def test_cas_unlabeled_add_line(self):
+        st = _st([("一、营业总收入", "2,374,498,616.11", "11,395,682,504.71"), ("二、营业总成本", "2,434,178,574.47", "9,323,352,619.26"),
+                  ("加:其他收益", "13,012,999.37", "6,155,388.63"), ("", "-1,928,650.82", ""),
+                  ("信用减值损失(损失以\"-\"号填列)", "-252,152,677.35", "-340,794,403.21"),
+                  ("资产减值损失(损失以\"-\"号填列)", "-38,336,112.34", "-1,028,496.41"),
+                  ("资产处置收益(损失以\"-\"号填列)", "6,354,306.43", "—"),
+                  ("三、营业利润(亏损以\"-\"号填列)", "-332,730,093.07", "1,736,662,374.46")])
+        self.assertEqual(P.cas_income_checks(st, {}, 0, 1e-6, "本期"), [])
+        st["lines"][3]["cur"] = "-1,000,000.00"                  # 补上也对不上：照样报错
+        self.assertTrue(P.cas_income_checks(st, {}, 0, 1e-6, "本期"))
+
+    def test_note_reference_without_separator(self):
+        self.assertEqual(P._clean_label("其中:营业成本 七(61)"), "其中:营业成本")
+        self.assertEqual(P._clean_label('"-"号填列) 七(70)'), '"-"号填列)')
+        self.assertEqual(P._clean_label("货币资金 七、1"), "货币资金")
+
+    def test_eps_restated_for_share_count_only(self):
+        base = {"income": {"net_income_parent": 100.0, "eps_diluted": 1.27}}
+        same = {"income": {"net_income_parent": 100.0, "eps_diluted": 0.85}}
+        diff = {"income": {"net_income_parent": 90.0, "eps_diluted": 0.85}}
+        def recs(later):
+            return {"a": {"doc": "a", "status": "ok", "published": "2023-04-20", "title": "2023年一季度报告", "fiscal_year": 2023, "months": 3,
+                          "period_end": "2023-03-31", "values": {"income": {"cur": base["income"], "prior": {}}}, "step": {"income": 1e-6}},
+                    "b": {"doc": "b", "status": "ok", "published": "2024-04-20", "title": "2024年一季度报告", "fiscal_year": 2024, "months": 3,
+                          "period_end": "2024-03-31", "values": {"income": {"cur": {}, "prior": later["income"]}}, "step": {"income": 1e-6}}}
+        probs, notes, _ = P.consistency(recs(same), 12)
+        self.assertEqual(probs, [])
+        self.assertTrue(any("送转股" in n for n in notes))
+        probs, _, _ = P.consistency(recs(diff), 12)
+        self.assertTrue(probs)
+
+
 class TestRegistry(unittest.TestCase):
     def test_batch1_cn(self):
         reg = RG.load(ROOT)

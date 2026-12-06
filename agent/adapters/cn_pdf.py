@@ -24,6 +24,7 @@
 """
 import datetime as dt
 import hashlib
+import http.client
 import io
 import json
 import logging
@@ -38,6 +39,7 @@ from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
+RETRY_VERSION = 1        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天）
 CHECK_VERSION = 3        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
 MAX_DOCS_PER_RUN = 16    # 每家公司每次最多新处理几份报告（首次补数据可能分几次完成；真正的限制是下面的时间上限）
@@ -179,7 +181,7 @@ class Http:
                     delay *= 2
                     continue
                 raise FetchError("HTTP %s：%s" % (e.code, url))
-            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, http.client.HTTPException) as e:
                 if attempt < self.retries:
                     time.sleep(delay)
                     delay *= 2
@@ -276,6 +278,10 @@ _PAGE_NO = re.compile(r"^(?:[-–—]\s*\d{1,3}\s*[-–—]|\d{1,3}\s*/\s*\d{1,3
 _EN_CAPS = re.compile(r"^(?:(?:UNAUDITED|AUDITED|INTERIM|CONDENSED|Unaudited|Audited|Interim|Condensed)\s+)*"
                       r"(?:CONSOLIDATED|Consolidated)\s+(?:STATEMENTS?|Statements?|INCOME|Income|BALANCE|Balance|CASH|Cash)\b")
 _EN_TITLE = re.compile(r"^(?:(?:unaudited|audited|interim|condensed)\s+)*consolidated\s+(.+)$")
+_EN_EXACT = re.compile(r"^(?:(?:unaudited|audited|interim|condensed)\s+)*consolidated\s+(?:statements?\s+of\s+(?:profit\s+or\s+loss"
+                       r"(?:\s+and\s+other\s+comprehensive\s+(?:income|loss))?|comprehensive\s+(?:income|loss)|financial\s+position|"
+                       r"cash\s+flows?|changes\s+in\s+equity)|balance\s+sheets?|income\s+statements?|cash\s+flow\s+statements?)"
+                       r"(?:\s*\((?:continued|unaudited)\))?$")
 _SENTENCE = re.compile(r"\b(?:has|have|is|are|was|were|which|should|presents?|prepared|refer)\b")
 _TITLE_TAIL = re.compile(r"^(?:and )?(?:other )?(?:comprehensive (?:income|loss|expense)|position|financial position|flows|cash flows|"
                          r"sheets?|profit or loss(?: and other comprehensive (?:income|loss))?)\b(?:\s+(?:for|as at|at)\b.*)?$")
@@ -283,9 +289,20 @@ _STOP = re.compile(r"^(?:公司负责人|企业负责人|法定代表人|主管�
                    r"(?:合并|母公司|公司)?(?:所有者|股东)权益变动表(?:\s*[\(（]续[\)）])?)$", re.I)
 
 
+_LIGATURE_NAME = re.compile(r"/f_(f_)?([il])")
+_LIGATURE_GAP = re.compile(r"(ffi|ffl|fi|fl) (?=[a-z])")
+
+
+def fix_ligatures(line):
+    """PDF 里的 fi / fl / ffi / ffl 连字：pypdf 有时在后面多出一个空格（“Profi t or Loss”“fi nancial”），有时写成字形名
+    （“Pro/f_it”）。英文里以 fi、fl 结尾、后面紧跟小写单词的写法几乎没有，所以去掉这个空格是安全的。"""
+    line = _LIGATURE_NAME.sub(lambda m: "f" + ("f" if m.group(1) else "") + m.group(2), line)
+    return _LIGATURE_GAP.sub(r"\1", line)
+
+
 def clean_pages(pages):
     """每页拆行，去掉页码行和每页重复的页眉页脚（例如“江苏恒瑞医药股份有限公司 2026 年第三季度报告”）。"""
-    split = [[l.strip() for l in norm(p).splitlines() if l.strip()] for p in pages]
+    split = [[fix_ligatures(l.strip()) for l in norm(p).splitlines() if l.strip()] for p in pages]
     edge = {}
     for ls in split:
         for l in set(ls[:2] + ls[-2:]):
@@ -314,7 +331,7 @@ def title_kind(line, nxt=""):
             if used == 1 and nxt and _title_kind(line + " " + nxt) == k and _TITLE_TAIL.match(norm(nxt).strip().lower()):
                 return k, 2              # 标题折成两行：...PROFIT OR LOSS AND OTHER / COMPREHENSIVE INCOME
             return k, used
-        if used == 1 and not re.match(r"^(?:(?:unaudited|audited|interim|condensed)\s+)*consolidated\s+statements?\s+of\b",
+        if used == 1 and not re.match(r"^(?:(?:unaudited|audited|interim|condensed)\s+)*consolidated(?:\s+statements?(?:\s+of\b.*)?)?$",
                                       re.sub(r"\s+", " ", norm(line).strip().lower())):
             return None, 0
     return None, 0
@@ -332,7 +349,7 @@ def _title_kind(text):
     l = orig.lower()
     if len(l) > 140 or re.search(r"\s\d{1,3}$", l) or _SENTENCE.search(l):
         return None                      # 目录行（末尾是页码）或正文句子
-    if not _EN_CAPS.match(orig):
+    if not _EN_CAPS.match(orig) and not _EN_EXACT.match(l):
         return None                      # 正文段落里折到行首的“consolidated statement of …”（小写）不是标题
     m = _EN_TITLE.match(l)
     if not m:
@@ -349,6 +366,15 @@ def _title_kind(text):
     if re.match(r"statements? of changes in (?:equity|shareholders)", rest):
         return "other"
     return None
+
+
+_NUMROW = re.compile(r"\d{1,3}(?:,\d{3})+|\d+\.\d+")
+
+
+def _header_notes(line, collected):
+    """表头里单独一行的“Notes / 附注”（附注编号那一列的列名），不是报表后面“财务报表附注”的开头：
+    这张表还没读到带数的行时才这样认。"""
+    return bool(re.match(r"^(?:notes?|附注)$", line.strip(), re.I)) and not any(_NUMROW.search(l) for _, l in collected)
 
 
 def find_blocks(pages):
@@ -369,7 +395,7 @@ def find_blocks(pages):
                 i += used
                 continue
             if cur:
-                if _STOP.match(line) or pno - cur[2] > 5:
+                if (_STOP.match(line) and not _header_notes(line, cur[1])) or pno - cur[2] > 5:
                     blocks.append(cur)
                     cur = None
                 else:
@@ -500,6 +526,7 @@ def _joinable(prev, nxt):
 
 
 _NOTE_REF = (r"(?:附注|注释)?(?:[一二三四五六七八九十]+[、.]\s*(?:\d{1,3}(?:\(\d{1,3}\))?|\(?[一二三四五六七八九十\d]+\))?"
+             r"|[一二三四五六七八九十]+\(\d{1,3}\)(?:\(\d{1,3}\))?"      # 七(61)：沪市科创板常见的附注写法
              r"|\d{1,3}(?:\.\d{1,2})?(?:\([0-9a-zA-Z]{1,4}\))*)")
 
 
@@ -942,6 +969,21 @@ def _line_id(x, kind):
     return int(m.group(2))
 
 
+_NC_ASSETS = re.compile(r"^(?:total non-?current assets|非流动资产合计)$", re.I)
+_C_ASSETS = re.compile(r"^(?:total current assets|流动资产合计)$", re.I)
+
+
+def _assets_from_subtotals(st):
+    """没有“资产总计”行的资产负债表（港股常见：非流动资产、流动资产、流动资产净值、总资产减流动负债……）：
+    恰好各有一行“非流动资产合计”和“流动资产合计”时返回这两行的行号（程序相加，之后照常核对 资产 = 负债 + 权益）。"""
+    labels = [re.sub(r"\s+", " ", l["label"]).strip() for l in st["lines"]]
+    if any(re.match(r"^(?:total assets|资产总计|资产合计)$", x, re.I) for x in labels):
+        return None
+    nc = [i for i, x in enumerate(labels) if _NC_ASSETS.match(x)]
+    c = [i for i, x in enumerate(labels) if _C_ASSETS.match(x)]
+    return [nc[0], c[0]] if len(nc) == 1 and len(c) == 1 else None
+
+
 def verify_mapping(stmts, ans, header_text):
     """核对 GPT 的对照；返回 (mapping, unit, problems)。mapping：{kind: {field: [行号]}}。"""
     probs, mapping = [], {}
@@ -963,6 +1005,8 @@ def verify_mapping(stmts, ans, header_text):
             if len(set(ids)) != len(ids) or any(i < 0 or i >= len(st["lines"]) for i in ids):
                 probs.append("%s 的行号不存在：%s" % (f, raw))
                 continue
+            if kind == "balance" and f == "total_assets" and (not ids or any(guard_problem(f, st["lines"][i]) for i in ids)):
+                ids = _assets_from_subtotals(st) or ids    # 港股常见版式没有“资产总计”：非流动资产合计 + 流动资产合计
             if f not in MULTI and len(ids) > 1:
                 probs.append("%s 只能对一行：%s" % (f, raw))
                 continue
@@ -973,6 +1017,9 @@ def verify_mapping(stmts, ans, header_text):
             if bad:
                 probs += bad
                 continue
+            if not has_nci(st) and any(i in used and {f, used[i]} in ({"total_equity", "equity_parent"}, {"net_income", "net_income_parent"})
+                                       for i in ids):
+                continue                 # 没有少数股东：合计行就是归属于母公司的（程序补），同一行对到两处不算错，只留合计
             for i in ids:
                 if i in used and not {f, used[i]} & {"total_assets", "total_liabilities", "total_current_assets", "total_current_liabilities"}:
                     probs.append("%s%d 行同时对到了 %s 和 %s" % (PREFIX[kind], i, used[i], f))
@@ -1063,6 +1110,8 @@ def check_income(st, m, vals, scale, style):
             elif abs(v["pretax_income"] + first - v["net_income"]) <= _tol(3, step) and abs(first) > _tol(3, step):
                 v["income_tax"] = -first
                 probs.append("所得税的正负号与报表格式不一致（%s）" % tag)
+            elif _discontinued_explains(lines, col, scale, v["pretax_income"] - first, v["net_income"], step):
+                v["income_tax"] = None   # 差额恰好是报表里列出的终止经营损益：所得税留空（统一格式没有放税后项目的列）
             else:
                 probs.append("净利润 ≠ 税前利润 − 所得税（%s：%.3f − %.3f ≠ %.3f）" % (tag, v["pretax_income"], first, v["net_income"]))
         elif m.get("income_tax") is None and None not in (v.get("pretax_income"), v.get("net_income")):
@@ -1072,6 +1121,15 @@ def check_income(st, m, vals, scale, style):
             v["gross_profit"] = v["revenue"] - v["cost_of_sales"]       # 报表没印毛利：营收 − 营业成本
         probs += (cas_income_checks if style == "cas" else ifrs_income_checks)(st, m, col, scale, tag)
     return probs
+
+
+def _discontinued_explains(lines, col, scale, continuing, net, step):
+    """净利润 − 持续经营的税后利润 = 报表里“终止经营”那一行（或几行之和）。"""
+    disc = [line_value(l, col) for l in lines if _DISCONTINUED.search(l["label"] + " " + l.get("section", ""))]
+    disc = [x * scale for x in disc if x is not None and x != 0]
+    if not disc:
+        return False
+    return any(abs(net - continuing - x) <= _tol(4, step) for x in disc + ([sum(disc)] if len(disc) > 1 else []))
 
 
 _CAS_COSTS = ["营业成本", "税金及附加", "销售费用", "管理费用", "研发费用", "财务费用", "利息支出", "手续费及佣金支出", "退保金",
@@ -1085,6 +1143,21 @@ def _vals_by_core(st, col):
         c = cas_core(l["label"])
         if c not in out:
             out[c] = parse_value(l["cur"] if col == 0 else l["prior"])
+    return out
+
+
+def _unlabeled_between(st, col, first, last):
+    """两行（按统一格式的标准行名）之间、没有行名的那些数。"""
+    cores = [cas_core(l["label"]) for l in st["lines"]]
+    if first not in cores or last not in cores:
+        return []
+    i, j = cores.index(first), cores.index(last)
+    out = []
+    for l in st["lines"][i + 1:j]:
+        if not re.search(r"[\u4e00-\u9fffA-Za-z]", l["label"] or ""):
+            x = parse_value(l["cur"] if col == 0 else l["prior"])
+            if x is not None:
+                out.append(x)
     return out
 
 
@@ -1104,7 +1177,11 @@ def cas_income_checks(st, m, col, scale, tag):
     if None not in (total_rev, v.get("营业利润")):
         tc = v.get("营业总成本", sum(costs))
         if not near(total_rev - tc + sum(adds), v["营业利润"], len(adds) + 2):
-            probs.append("营业利润 ≠ 营业总收入 − 营业总成本 + 其他收益、投资收益等（%s）" % tag)
+            # PDF 里行名折行、数落到没有行名的一行上（例如“投资收益（损失以“－”号填列）”）：营业总成本和营业利润之间
+            # 没有行名的数是某个加项，全部加上后恰好对上才算通过
+            loose = _unlabeled_between(st, col, "营业总成本", "营业利润")
+            if not loose or not near(total_rev - tc + sum(adds) + sum(loose), v["营业利润"], len(adds) + len(loose) + 2):
+                probs.append("营业利润 ≠ 营业总收入 − 营业总成本 + 其他收益、投资收益等（%s）" % tag)
     else:
         probs.append("利润表缺少营业总收入或营业利润，无法核对结构（%s）" % tag)
     if None not in (v.get("营业利润"), v.get("利润总额")):
@@ -1118,6 +1195,10 @@ def cas_income_checks(st, m, col, scale, tag):
         if not near(parent + v["少数股东损益"], v["净利润"], 2):
             probs.append("净利润 ≠ 归母净利润 + 少数股东损益（%s）" % tag)
     return probs
+
+
+_INCLUDING = re.compile(r"^\s*(?:including|of which|其中)\s*[:：]", re.I)
+_DISCONTINUED = re.compile(r"discontinued operation|终止经营", re.I)
 
 
 def ifrs_income_checks(st, m, col, scale, tag):
@@ -1134,6 +1215,8 @@ def ifrs_income_checks(st, m, col, scale, tag):
         return ["营收行没有数（%s）" % tag]
     seg, n = [], 1
     for i in range(start + 1, end):
+        if _INCLUDING.match(lines[i]["label"]):
+            continue                     # “Including: Research and development costs”：上一行（其他费用）的组成部分，已经算过
         x = line_value(lines[i], col)
         if x is None:
             return ["第 %d 行“%s”没有读到数（%s）" % (i, lines[i]["label"][:30], tag)]
@@ -1323,6 +1406,12 @@ def evaluate(doc, stmts, mapping, unit, style):
         if not st:
             continue
         m = mapping.get(kind) or {}
+        if not has_nci(st):
+            # 没有少数股东、报表只写了“归属于母公司的净利润 / 权益”一行：它就是合计数（和下面“归属 = 合计”是同一条规则）
+            m = dict(m)
+            for total, parent in (("net_income", "net_income_parent"), ("total_equity", "equity_parent")):
+                if not m.get(total) and m.get(parent):
+                    m[total] = m[parent]
         missing = [f for f in REQUIRED[kind] if not m.get(f)]
         if missing:
             probs.append("%s没有对到 %s" % (KIND_ZH[kind], "、".join(missing)))
@@ -1381,7 +1470,7 @@ def process_doc(doc, company, ctx, http, records, style, old=None):
     pe = doc_period_end(doc, fye)
     rec = {"doc": doc["id"], "title": doc["title"], "url": doc["url"], "published": doc["published"], "kind": doc["kind"],
            "fiscal_year": doc["fiscal_year"], "months": doc["months"], "period_end": pe.isoformat(),
-           "parse_version": PARSE_VERSION, "check_version": CHECK_VERSION, "processed": ctx.today.isoformat(),
+           "parse_version": PARSE_VERSION, "check_version": CHECK_VERSION, "retry_version": RETRY_VERSION, "processed": ctx.today.isoformat(),
            "style": style, "restatement_texts": restatement_texts(pages), "warnings": []}
     if not stmts.get("income") and not stmts.get("balance"):
         rec.update(status="no_statements", problems=["没有找到合并利润表和资产负债表（%d 页）" % len(pages)])
@@ -1566,6 +1655,8 @@ def consistency(records, fye, fresh=()):
                 where = "%s %s %s" % (KIND_ZH[kind], key if isinstance(key, str) else "%d 年 %d 个月" % key, f)
                 msg = "%s：%s 写的是 %s，%s 写的是 %s" % (where, base["title"], _fmt(a), r["title"], _fmt(b))
                 hint = restatement_hint(r)
+                if f == "eps_diluted" and not hint and _same_profit(bv, v, tol):
+                    hint = "归母净利润一致，每股收益按送转股、拆股等追溯调整了股数"
                 if f in CORE[kind] and not hint:
                     probs.append(msg + "（报告里没有重述说明）")
                     continue
@@ -1573,6 +1664,15 @@ def consistency(records, fye, fresh=()):
                 if r["doc"] in fresh:
                     warns.append(msg)
     return probs, notes, warns
+
+
+def _same_profit(a, b, tol):
+    """两份报告里同一期间的归母净利润（没有就看净利润）一致：每股收益不同只能是股数追溯调整（送转股、拆股，会计准则要求重算）。"""
+    for f in ("net_income_parent", "net_income"):
+        x, y = a.get(f), b.get(f)
+        if x is not None and y is not None:
+            return abs(x - y) <= tol * 3
+    return False
 
 
 def _fmt(x):
@@ -1725,7 +1825,9 @@ def run_update(company, ctx, source):
         for d in docs:
             old = records.get(d["id"])
             if old and old.get("url") == d["url"] and old.get("parse_version") == PARSE_VERSION:
-                if old.get("status") != "failed" or old.get("processed", "") >= (ctx.today - dt.timedelta(days=30)).isoformat():
+                retry = old.get("status") in ("failed", "no_statements") and old.get("retry_version", 0) < RETRY_VERSION
+                if not retry and (old.get("status") != "failed" or
+                                  old.get("processed", "") >= (ctx.today - dt.timedelta(days=30)).isoformat()):
                     continue
             todo.append(d)
         todo.sort(key=lambda d: (d["published"], d["id"]))
