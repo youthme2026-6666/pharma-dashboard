@@ -1,0 +1,745 @@
+{
+ "check_version": 3,
+ "doc": "2024-FY-ann",
+ "fiscal_year": 2024,
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    11
+   ],
+   "inventories": [
+    5
+   ],
+   "receivables": [
+    6
+   ],
+   "short_term_investments": [
+    8,
+    9
+   ],
+   "total_assets": [
+    4,
+    12
+   ],
+   "total_current_assets": [
+    12
+   ],
+   "total_current_liabilities": [
+    17
+   ],
+   "total_equity": [
+    27
+   ],
+   "total_liabilities": [
+    17,
+    23
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    1,
+    3
+   ],
+   "cfo": [
+    0
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    12
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    10
+   ],
+   "net_income": [
+    14
+   ],
+   "net_income_parent": [
+    11
+   ],
+   "pretax_income": [
+    9
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets measured at fair value through profit or loss (\" FVPL\")",
+    "Financial assets measured at amortized cost"
+   ],
+   "total_assets": [
+    "[小计] Non-current assets",
+    "[小计] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_equity": [
+    "TOTAL EQUITY"
+   ],
+   "total_liabilities": [
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    "Payment for the purchase of property, plant and equipment",
+    "Payment for intangible assets"
+   ],
+   "cfo": [
+    "Net cash (used in)/generated from operating activities"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Basic and diluted (RMB)"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax"
+   ],
+   "net_income": [
+    "Loss for the year"
+   ],
+   "net_income_parent": [
+    "Loss for the year attributable to equity shareholders of the Company"
+   ],
+   "pretax_income": [
+    "Loss before taxation"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Selling and distribution expenses",
+    "Administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "GPT 对照",
+ "months": 12,
+ "parse_version": 2,
+ "period_end": "2024-12-31",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2025-03-24",
+ "restatement_texts": [
+  "134) Other comprehensive income for the year (after tax) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of",
+  "ized for preferential rights issued to investors – (1,323,475) – – (1,323,475) Reclassification of financial liabilities recognized for preferential rights issued to"
+ ],
+ "signatures": {
+  "balance": "7a83df57c0aeff0d",
+  "cashflow": "f30cbbe158408804",
+  "income": "23d8ce7154aee3dc"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "(Expressed in RMB )",
+    "As at December 31,",
+    "2024 2023",
+    "Note RMB'000 RMB'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "594,822",
+     "607,783"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "163,283",
+     "84,950"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "2,579",
+     "1,336"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "14,512",
+     "8,199"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "775,196",
+     "702,268"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "110,506",
+     "63,032"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "303,728",
+     "214,761"
+    ],
+    [
+     "Amounts due from related parties",
+     "Current assets",
+     "2,921",
+     "1,352"
+    ],
+    [
+     "Financial assets measured at fair value through profit or loss (\" FVPL\")",
+     "Current assets",
+     "1,448,319",
+     "633,705"
+    ],
+    [
+     "Financial assets measured at amortized cost",
+     "Current assets",
+     "283,979",
+     "325,870"
+    ],
+    [
+     "Restricted deposits",
+     "Current assets",
+     "6,850",
+     "39,993"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "1,336,503",
+     "1,528,774"
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "3,492,806",
+     "2,807,487"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "446,832",
+     "523,477"
+    ],
+    [
+     "Amounts due to related parties",
+     "Current liabilities",
+     "8,792",
+     "21,429"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "312,375",
+     "510,692"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "41,842",
+     "54,406"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "809,841",
+     "1,110,004"
+    ],
+    [
+     "Net current assets",
+     "Current liabilities",
+     "2,682,965",
+     "1,697,483"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "3,458,161",
+     "2,399,751"
+    ],
+    [
+     "[小计 2，含上一行“Total assets less current liabilities”] Current liabilities",
+     "Current liabilities",
+     "15",
+     "–"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "84,905",
+     "5,513"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "64,595",
+     "64,741"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "149,500",
+     "70,254"
+    ],
+    [
+     "NET ASSETS",
+     "Non-current liabilities",
+     "3,308,661",
+     "2,329,497"
+    ],
+    [
+     "Share capital",
+     "CAPITAL AND RESERVES",
+     "227,268",
+     "219,196"
+    ],
+    [
+     "Reserves",
+     "CAPITAL AND RESERVES",
+     "3,081,393",
+     "2,110,301"
+    ],
+    [
+     "TOTAL EQUITY",
+     "CAPITAL AND RESERVES",
+     "3,308,661",
+     "2,329,497"
+    ],
+    [
+     "[小计] CAPITAL AND RESERVES",
+     "CAPITAL AND RESERVES",
+     "16",
+     "–"
+    ]
+   ],
+   "pages": [
+    14,
+    15,
+    16
+   ],
+   "unit_text": "(Expressed in RMB )\nAs at December 31,\n2024 2023\nNote RMB'000 RMB'000\nNon-current assets\n(Expressed in RMB )\nAs at December 31,\n2024 2023\nNote RMB'000 RMB'000\nNon-current assets\nProperty, plant and equipment 594,822 607,783\nRight-of-use assets 163,283 84,950\nIntangible assets 2,579 1,336\nOther non-current assets 14,512 8,199\n775,196 702,268\nCurrent assets\nInventories 8 110,506 63,032"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "for the year ended December 31, 2024",
+    "(Expressed in RMB)",
+    "2024 2023",
+    "Note RMB'000 RMB'000",
+    "Operating activities"
+   ],
+   "lines": [
+    [
+     "Net cash (used in)/generated from operating activities",
+     "Operating activities",
+     "(429,770)",
+     "59,559"
+    ],
+    [
+     "Payment for the purchase of property, plant and equipment",
+     "Investing activities",
+     "(77,460)",
+     "(80,982)"
+    ],
+    [
+     "Proceeds from disposal of property, plant and equipment",
+     "Investing activities",
+     "30",
+     "5"
+    ],
+    [
+     "Payment for intangible assets",
+     "Investing activities",
+     "(3,659)",
+     "(1,268)"
+    ],
+    [
+     "Payment for investment in financial assets measured at FVPL",
+     "Investing activities",
+     "(3,210,000)",
+     "(2,060,000)"
+    ],
+    [
+     "Proceeds from redemption of financial assets measured at FVPL",
+     "Investing activities",
+     "2,416,933",
+     "1,436,828"
+    ],
+    [
+     "Payment for investment in financial assets measured at amortized cost",
+     "Investing activities",
+     "(103,102)",
+     "(320,000)"
+    ],
+    [
+     "Proceeds from disposals of financial assets measured at amortized cost",
+     "Investing activities",
+     "155,253",
+     "–"
+    ],
+    [
+     "Net cash used in investing activities",
+     "Investing activities",
+     "(822,005)",
+     "(1,025,417)"
+    ],
+    [
+     "Repayment of bank loans",
+     "Financing activities",
+     "–",
+     "(100,000)"
+    ],
+    [
+     "Pharmaceutical Co.,Ltd.(\" Kelun Pharmaceutical \")",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "–",
+     "(294,040)"
+    ],
+    [
+     "Proceeds from issuance of new shares",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "1,094,108",
+     "158,681"
+    ],
+    [
+     "Proceeds from issuance of shares with preferential rights",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "–",
+     "1,323,475"
+    ],
+    [
+     "Issuance of ordinary shares by initial public offering and over-allotment, net of issuing costs",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "–",
+     "1,370,939"
+    ],
+    [
+     "Interest paid",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "–",
+     "(563)"
+    ],
+    [
+     "Capital element of lease rentals paid",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "(54,601)",
+     "(66,762)"
+    ],
+    [
+     "Interest element of lease rentals paid",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "(2,288)",
+     "(9,449)"
+    ],
+    [
+     "Net cash generated from financing activities",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "1,037,219",
+     "2,382,281"
+    ],
+    [
+     "Net (decrease)/increase in cash and cash equivalents",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "(214,556)",
+     "1,416,423"
+    ],
+    [
+     "Cash and cash equivalents at January",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "1,528,774",
+     "92,960"
+    ],
+    [
+     "Effect of foreign exchange rate changes",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "22,285",
+     "19,391"
+    ],
+    [
+     "Cash and cash equivalents at December",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "1,336,503",
+     "1,528,774"
+    ],
+    [
+     "[小计] Repayment of other borrowings from Sichuan Kelun",
+     "Repayment of other borrowings from Sichuan Kelun",
+     "18",
+     "–"
+    ]
+   ],
+   "pages": [
+    17,
+    18
+   ],
+   "unit_text": "for the year ended December 31, 2024\n(Expressed in RMB)\n2024 2023\nNote RMB'000 RMB'000\nOperating activities\nfor the year ended December 31, 2024\n(Expressed in RMB)\n2024 2023\nNote RMB'000 RMB'000\nOperating activities\nNet cash (used in)/generated from operating activities (429,770) 59,559\nInvesting activities\nPayment for the purchase of property, plant and equipment (77,460) (80,982)\nProceeds from disposal of property, plant and equipment 30 5\nPayment for intangible assets (3,659) (1,268)\nPayment for investment in financial assets measured at\nFVPL (3,210,000) (2,060,000)"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "for the year ended December 31, 2024",
+    "(Expressed in Renminbi (\" RMB\"))",
+    "2024 2023",
+    "Note RMB'000 RMB'000"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "",
+     "1,933,045",
+     "1,540,493"
+    ],
+    [
+     "Cost of sales",
+     "",
+     "(659,388)",
+     "(781,308)"
+    ],
+    [
+     "Gross profit",
+     "",
+     "1,273,657",
+     "759,185"
+    ],
+    [
+     "Other net income",
+     "",
+     "139,755",
+     "89,809"
+    ],
+    [
+     "Selling and distribution expenses",
+     "",
+     "(182,717)",
+     "(19,534)"
+    ],
+    [
+     "Administrative expenses",
+     "",
+     "(163,310)",
+     "(181,877)"
+    ],
+    [
+     "Research and development expenses",
+     "",
+     "(1,206,134)",
+     "(1,030,966)"
+    ],
+    [
+     "Loss from operations",
+     "",
+     "(138,749)",
+     "(383,383)"
+    ],
+    [
+     "Finance costs",
+     "",
+     "(3,796)",
+     "(84,309)"
+    ],
+    [
+     "Loss before taxation",
+     "",
+     "(142,545)",
+     "(467,692)"
+    ],
+    [
+     "Income tax",
+     "",
+     "(124,221)",
+     "(106,442)"
+    ],
+    [
+     "Loss for the year attributable to equity shareholders of the Company",
+     "",
+     "(266,766)",
+     "(574,134)"
+    ],
+    [
+     "Basic and diluted (RMB)",
+     "Loss per share",
+     "(1.20)",
+     "(2.84)"
+    ],
+    [
+     "[小计] Loss per share",
+     "Loss per share",
+     "13",
+     "–"
+    ],
+    [
+     "Loss for the year",
+     "INCOME",
+     "(266,766)",
+     "(574,134)"
+    ],
+    [
+     "Exchange differences on translation of financial statements of overseas subsidiaries",
+     "Other comprehensive income for the year (after tax) profit or loss:",
+     "3,537",
+     "4,793"
+    ],
+    [
+     "Other comprehensive income for the year",
+     "Other comprehensive income for the year (after tax) profit or loss:",
+     "3,537",
+     "4,793"
+    ],
+    [
+     "Total comprehensive income for the year attributable to equity shareholders of the Company",
+     "Other comprehensive income for the year (after tax) profit or loss:",
+     "(263,229)",
+     "(569,341)"
+    ],
+    [
+     "[小计] Other comprehensive income for the year (after tax) profit or loss:",
+     "Other comprehensive income for the year (after tax) profit or loss:",
+     "14",
+     "–"
+    ]
+   ],
+   "pages": [
+    12,
+    13,
+    14
+   ],
+   "unit_text": "for the year ended December 31, 2024\n(Expressed in Renminbi (\" RMB\"))\n2024 2023\nNote RMB'000 RMB'000\nfor the year ended December 31, 2024\n(Expressed in Renminbi (\" RMB\"))\n2024 2023\nNote RMB'000 RMB'000\nRevenue 4 1,933,045 1,540,493\nCost of sales (659,388) (781,308)\nGross profit 1,273,657 759,185\nOther net income 5 139,755 89,809\nSelling and distribution expenses (182,717) (19,534)\nAdministrative expenses (163,310) (181,877)\nResearch and development expenses (1,206,134) (1,030,966)\nLoss from operations (138,749) (383,383)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
+ "style": "ifrs",
+ "title": "ANNOUNCEMENT OF ANNUAL RESULTS FOR THE YEAR ENDED DECEMBER 31, 2024",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032400888.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 1336.503,
+    "equity_parent": 3308.661,
+    "inventories": 110.506,
+    "receivables": 303.728,
+    "short_term_investments": 1732.298,
+    "total_assets": 4268.002,
+    "total_current_assets": 3492.806,
+    "total_current_liabilities": 809.841,
+    "total_debt": null,
+    "total_equity": 3308.661,
+    "total_liabilities": 959.341
+   },
+   "prior": {
+    "cash": 1528.7740000000001,
+    "equity_parent": 2329.497,
+    "inventories": 63.032000000000004,
+    "receivables": 214.761,
+    "short_term_investments": 959.575,
+    "total_assets": 3509.755,
+    "total_current_assets": 2807.487,
+    "total_current_liabilities": 1110.0040000000001,
+    "total_debt": null,
+    "total_equity": 2329.497,
+    "total_liabilities": 1180.258
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 81.119,
+    "cfo": -429.77,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 82.25,
+    "cfo": 59.559000000000005,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 659.388,
+    "eps_diluted": -1.2,
+    "gross_profit": 1273.657,
+    "income_tax": 124.221,
+    "net_income": -266.766,
+    "net_income_parent": -266.766,
+    "operating_income": null,
+    "pretax_income": -142.54500000000002,
+    "revenue": 1933.045,
+    "rnd": 1206.134,
+    "sga": 346.027
+   },
+   "prior": {
+    "cost_of_sales": 781.308,
+    "eps_diluted": -2.84,
+    "gross_profit": 759.1850000000001,
+    "income_tax": 106.44200000000001,
+    "net_income": -574.134,
+    "net_income_parent": -574.134,
+    "operating_income": null,
+    "pretax_income": -467.692,
+    "revenue": 1540.493,
+    "rnd": 1030.9660000000001,
+    "sga": 201.411
+   }
+  }
+ },
+ "warnings": []
+}

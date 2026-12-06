@@ -1,0 +1,1185 @@
+{
+ "check_version": 3,
+ "doc": "2024-FY-rep",
+ "fiscal_year": 2024,
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    20
+   ],
+   "equity_parent": [
+    41
+   ],
+   "inventories": [
+    12
+   ],
+   "receivables": [
+    13
+   ],
+   "short_term_investments": [
+    19,
+    18
+   ],
+   "total_assets": [
+    11,
+    21
+   ],
+   "total_current_assets": [
+    21
+   ],
+   "total_current_liabilities": [
+    31
+   ],
+   "total_debt": [
+    30
+   ],
+   "total_equity": [
+    43
+   ],
+   "total_liabilities": [
+    31,
+    37
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    59
+   ],
+   "capex": [
+    37,
+    39
+   ],
+   "cfo": [
+    36
+   ],
+   "dividends_paid": [
+    57
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    20
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    14
+   ],
+   "net_income": [
+    15
+   ],
+   "net_income_parent": [
+    16
+   ],
+   "pretax_income": [
+    13
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    7
+   ],
+   "sga": [
+    5,
+    6
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Bank deposits, balances and cash"
+   ],
+   "equity_parent": [
+    "Equity attributable to owners of the Company"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade receivables"
+   ],
+   "short_term_investments": [
+    "Structured bank deposits",
+    "Other financial assets"
+   ],
+   "total_assets": [
+    "[小计] Non-current assets",
+    "[小计] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_debt": [
+    "Bank borrowings"
+   ],
+   "total_equity": [
+    "Total equity"
+   ],
+   "total_liabilities": [
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    "Repurchase and cancellation of shares"
+   ],
+   "capex": [
+    "Purchase of property, plant and equipment",
+    "Purchase of intangible assets"
+   ],
+   "cfo": [
+    "Net cash from operating activities"
+   ],
+   "dividends_paid": [
+    "Dividends paid"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "— Diluted"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income": [
+    "Profit for the year"
+   ],
+   "net_income_parent": [
+    "Owners of the Company"
+   ],
+   "pretax_income": [
+    "Profit before tax"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Selling and distribution expenses",
+    "Administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
+ "months": 12,
+ "parse_version": 2,
+ "period_end": "2024-12-31",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2025-04-28",
+ "restatement_texts": [
+  "year 4,338,825 6,072,693 Other comprehensive expense: Item that will not be reclassified to profit or loss: Fair value loss on financial assets measured at fair valu",
+  "ther comprehensive income, net of income tax (12,453) (6,003) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of forei",
+  "ised in other comprehensive income by that associate or joint venture would be reclassified to profit or loss on the disposal of the related assets or liabilities, the",
+  "profit or loss on the disposal of the related assets or liabilities, the Group reclassifies the gain or loss from equity to profit or loss (as a reclassification adjus",
+  "es, the Group reclassifies the gain or loss from equity to profit or loss (as a reclassification adjustment) upon disposal/partial disposal of the relevant associate or",
+  "or a joint venture but the Group continues to use the equity method, the Group reclassifies to profit or loss the proportion of the gain or loss that had previously bee",
+  "relating to that reduction in ownership interest if that gain or loss would be reclassified to profit or loss on the disposal of the related assets or liabilities. Reve",
+  "e not subject to impairment assessment. The cumulative gain or loss will not be reclassified to profit or loss on disposal of the equity investments, and will be transf",
+  "the cumulative gain or loss previously accumulated in the other reserve is not reclassified to profit or loss, but is transferred to accumulated profits. Financial lia"
+ ],
+ "signatures": {
+  "balance": "a972441a25c3c389",
+  "cashflow": "c923153f02b22182",
+  "income": "892c09c00399b0bc"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "At 31 December 2024",
+    "66 CSPC PHARMACEUTICAL GROUP LIMITED",
+    "2024 2023",
+    "Note RMB'000 RMB'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "11,374,442",
+     "10,416,599"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "1,128,458",
+     "1,226,293"
+    ],
+    [
+     "Investment property",
+     "Non-current assets",
+     "56,127",
+     "59,432"
+    ],
+    [
+     "Goodwill",
+     "Non-current assets",
+     "234,904",
+     "234,904"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "2,609,506",
+     "2,198,549"
+    ],
+    [
+     "Interests in associates",
+     "Non-current assets",
+     "815,094",
+     "786,085"
+    ],
+    [
+     "Interests in joint ventures",
+     "Non-current assets",
+     "711,799",
+     "682,351"
+    ],
+    [
+     "Other financial assets",
+     "Non-current assets",
+     "2,334,120",
+     "2,387,159"
+    ],
+    [
+     "Deferred tax assets",
+     "Non-current assets",
+     "250,297",
+     "186,776"
+    ],
+    [
+     "Deposits, prepayments and other receivables",
+     "Non-current assets",
+     "576,100",
+     "619,077"
+    ],
+    [
+     "Bank deposits",
+     "Non-current assets",
+     "2,410,000",
+     "740,000"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "22,500,847",
+     "19,537,225"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "3,130,014",
+     "3,138,664"
+    ],
+    [
+     "Trade receivables",
+     "Current assets",
+     "5,160,672",
+     "5,869,223"
+    ],
+    [
+     "Deposits, prepayments and other receivables",
+     "Current assets",
+     "887,059",
+     "672,655"
+    ],
+    [
+     "Bills receivables",
+     "Current assets",
+     "4,035,490",
+     "3,685,282"
+    ],
+    [
+     "Amounts due from related companies",
+     "Current assets",
+     "359,123",
+     "157,313"
+    ],
+    [
+     "Amounts due from joint ventures",
+     "Current assets",
+     "65,475",
+     "129,531"
+    ],
+    [
+     "Other financial assets",
+     "Current assets",
+     "166,105",
+     "–"
+    ],
+    [
+     "Structured bank deposits",
+     "Current assets",
+     "1,307,007",
+     "1,077,054"
+    ],
+    [
+     "Bank deposits, balances and cash",
+     "Current assets",
+     "6,777,199",
+     "12,015,223"
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "21,888,144",
+     "26,744,945"
+    ],
+    [
+     "Trade payables",
+     "Current liabilities",
+     "1,667,247",
+     "2,426,115"
+    ],
+    [
+     "Other payables",
+     "Current liabilities",
+     "5,741,793",
+     "5,978,313"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "283,901",
+     "326,205"
+    ],
+    [
+     "Bills payables",
+     "Current liabilities",
+     "945,753",
+     "415,624"
+    ],
+    [
+     "Amounts due to related companies",
+     "Current liabilities",
+     "272,659",
+     "21,436"
+    ],
+    [
+     "Amounts due to joint ventures",
+     "Current liabilities",
+     "133,965",
+     "35,587"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "58,991",
+     "149,627"
+    ],
+    [
+     "Tax liabilities",
+     "Current liabilities",
+     "137,514",
+     "379,450"
+    ],
+    [
+     "Bank borrowings",
+     "Current liabilities",
+     "392,204",
+     "450,216"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "9,634,027",
+     "10,182,573"
+    ],
+    [
+     "Net current assets",
+     "Current liabilities",
+     "12,254,117",
+     "16,562,372"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "34,754,964",
+     "36,099,597"
+    ],
+    [
+     "Other payables",
+     "Non-current liabilities",
+     "407,808",
+     "399,684"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "56,135",
+     "107,058"
+    ],
+    [
+     "Deferred tax liabilities",
+     "Non-current liabilities",
+     "424,731",
+     "574,843"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "888,674",
+     "1,081,585"
+    ],
+    [
+     "Net assets",
+     "Non-current liabilities",
+     "33,866,290",
+     "35,018,012"
+    ],
+    [
+     "Share capital",
+     "Capital and reserves",
+     "11,032,752",
+     "10,899,412"
+    ],
+    [
+     "Reserves",
+     "Capital and reserves",
+     "21,231,943",
+     "22,303,796"
+    ],
+    [
+     "Equity attributable to owners of the Company",
+     "Capital and reserves",
+     "32,264,695",
+     "33,203,208"
+    ],
+    [
+     "Non-controlling interests",
+     "Capital and reserves",
+     "1,601,595",
+     "1,814,804"
+    ],
+    [
+     "Total equity",
+     "Capital and reserves",
+     "33,866,290",
+     "35,018,012"
+    ]
+   ],
+   "pages": [
+    67,
+    68
+   ],
+   "unit_text": "At 31 December 2024\n66 CSPC PHARMACEUTICAL GROUP LIMITED\n2024 2023\nNote RMB'000 RMB'000\nNon-current assets\nAt 31 December 2024\n66 CSPC PHARMACEUTICAL GROUP LIMITED\n2024 2023\nNote RMB'000 RMB'000\nNon-current assets\nProperty, plant and equipment 13 11,374,442 10,416,599\nRight-of-use assets 14 1,128,458 1,226,293\nInvestment property 15 56,127 59,432\nGoodwill 16 234,904 234,904\nIntangible assets 17 2,609,506 2,198,549\nInterests in associates 18 815,094 786,085\nInterests in joint ventures 19 711,799 682,351"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "70 CSPC PHARMACEUTICAL GROUP LIMITED",
+    "2024 2023",
+    "RMB'000 RMB'000",
+    "Operating activities"
+   ],
+   "lines": [
+    [
+     "Profit before tax",
+     "Operating activities",
+     "5,578,726",
+     "7,389,372"
+    ],
+    [
+     "Depreciation of property, plant and equipment",
+     "Adjustments for:",
+     "1,023,305",
+     "867,252"
+    ],
+    [
+     "Depreciation of right-of-use assets",
+     "Adjustments for:",
+     "163,768",
+     "164,077"
+    ],
+    [
+     "Depreciation of investment property",
+     "Adjustments for:",
+     "3,305",
+     "3,305"
+    ],
+    [
+     "Amortisation of intangible assets",
+     "Adjustments for:",
+     "149,072",
+     "82,856"
+    ],
+    [
+     "Gain on lease termination",
+     "Adjustments for:",
+     "–",
+     "(188)"
+    ],
+    [
+     "Finance costs",
+     "Adjustments for:",
+     "43,673",
+     "25,896"
+    ],
+    [
+     "Government grant income",
+     "Adjustments for:",
+     "(128,772)",
+     "(215,702)"
+    ],
+    [
+     "Fair value loss on financial assets measured at fair value through profit or loss",
+     "Adjustments for:",
+     "151,936",
+     "210,712"
+    ],
+    [
+     "Fair value gain on structured bank deposits",
+     "Adjustments for:",
+     "(47,470)",
+     "(87,228)"
+    ],
+    [
+     "Interest income",
+     "Adjustments for:",
+     "(232,497)",
+     "(259,881)"
+    ],
+    [
+     "Loss on disposal of property, plant and equipment",
+     "Adjustments for:",
+     "23,398",
+     "22,226"
+    ],
+    [
+     "Loss on write-off of intangible assets",
+     "Adjustments for:",
+     "178",
+     "–"
+    ],
+    [
+     "Impairment loss recognised on intangible assets",
+     "Adjustments for:",
+     "–",
+     "42,315"
+    ],
+    [
+     "Impairment loss recognised under expected credit loss model",
+     "Adjustments for:",
+     "16,304",
+     "18,412"
+    ],
+    [
+     "Reversal of write-down of inventories",
+     "Adjustments for:",
+     "–",
+     "(57)"
+    ],
+    [
+     "Employee share-based compensation expenses",
+     "Adjustments for:",
+     "210,454",
+     "235,092"
+    ],
+    [
+     "Share of results of associates",
+     "Adjustments for:",
+     "45,922",
+     "41,065"
+    ],
+    [
+     "Share of results of joint ventures",
+     "Adjustments for:",
+     "43,552",
+     "13,131"
+    ],
+    [
+     "Gain on deemed disposal of partial interests in an associate",
+     "Adjustments for:",
+     "–",
+     "(32,861)"
+    ],
+    [
+     "Operating cash flows before movements in working capital",
+     "Adjustments for:",
+     "7,044,854",
+     "8,519,794"
+    ],
+    [
+     "Decrease/(increase) in inventories",
+     "Adjustments for:",
+     "8,650",
+     "(583,746)"
+    ],
+    [
+     "Decrease/(increase) in trade receivables",
+     "Adjustments for:",
+     "692,247",
+     "(1,973,267)"
+    ],
+    [
+     "(Increase)/decrease in deposits, prepayments and other receivables",
+     "Adjustments for:",
+     "(214,404)",
+     "20,569"
+    ],
+    [
+     "Increase in bills receivables",
+     "Adjustments for:",
+     "(1,000,925)",
+     "(1,327,959)"
+    ],
+    [
+     "(Increase)/decrease in amounts due from related companies",
+     "Adjustments for:",
+     "(201,810)",
+     "38,330"
+    ],
+    [
+     "Decrease/(increase) in amounts due from joint ventures",
+     "Adjustments for:",
+     "64,056",
+     "(29,483)"
+    ],
+    [
+     "(Decrease)/increase in trade payables",
+     "Adjustments for:",
+     "(758,868)",
+     "918,129"
+    ],
+    [
+     "Decrease in contract liabilities",
+     "Adjustments for:",
+     "(42,304)",
+     "(473,253)"
+    ],
+    [
+     "Increase/(decrease) in bills payables",
+     "Adjustments for:",
+     "530,129",
+     "(86,455)"
+    ],
+    [
+     "(Decrease)/increase in other payables",
+     "Adjustments for:",
+     "(421,061)",
+     "445,900"
+    ],
+    [
+     "Increase in deferred government grants",
+     "Adjustments for:",
+     "177,426",
+     "198,180"
+    ],
+    [
+     "Increase/(decrease) in amounts due to joint ventures",
+     "Adjustments for:",
+     "98,378",
+     "(95,273)"
+    ],
+    [
+     "Increase/(decrease) in amounts due to related companies",
+     "Adjustments for:",
+     "251,223",
+     "(83,502)"
+    ],
+    [
+     "Cash generated from operations",
+     "Adjustments for:",
+     "6,227,591",
+     "5,487,964"
+    ],
+    [
+     "Income tax paid",
+     "Adjustments for:",
+     "(1,692,927)",
+     "(1,309,149)"
+    ],
+    [
+     "Net cash from operating activities",
+     "Adjustments for:",
+     "4,534,664",
+     "4,178,815"
+    ],
+    [
+     "Purchase of property, plant and equipment",
+     "Investing activities",
+     "(2,015,216)",
+     "(1,623,688)"
+    ],
+    [
+     "Purchase of right-of-use assets",
+     "Investing activities",
+     "(103,580)",
+     "(3,947)"
+    ],
+    [
+     "Purchase of intangible assets",
+     "Investing activities",
+     "(560,080)",
+     "(265,432)"
+    ],
+    [
+     "Purchase of other financial assets",
+     "Investing activities",
+     "(411,950)",
+     "(532,818)"
+    ],
+    [
+     "Capital injection to an associate",
+     "Investing activities",
+     "(80,000)",
+     "(109,000)"
+    ],
+    [
+     "Capital injection to a joint venture",
+     "Investing activities",
+     "(93,000)",
+     "(6,000)"
+    ],
+    [
+     "Receipts of government grants",
+     "Investing activities",
+     "104,077",
+     "114,788"
+    ],
+    [
+     "Placement of structured bank deposits",
+     "Investing activities",
+     "(1,418,000)",
+     "(1,890,000)"
+    ],
+    [
+     "Withdrawal of structured bank deposits",
+     "Investing activities",
+     "1,235,517",
+     "4,475,033"
+    ],
+    [
+     "Placement of pledged and restricted bank balances",
+     "Investing activities",
+     "(82,029)",
+     "(79,489)"
+    ],
+    [
+     "Withdrawal of pledged and restricted bank balances",
+     "Investing activities",
+     "56,584",
+     "132,266"
+    ],
+    [
+     "Placement of bank deposits",
+     "Investing activities",
+     "(2,580,000)",
+     "(2,040,000)"
+    ],
+    [
+     "Withdrawal of bank deposits",
+     "Investing activities",
+     "1,600,000",
+     "2,220,000"
+    ],
+    [
+     "Interest received",
+     "Investing activities",
+     "232,497",
+     "259,881"
+    ],
+    [
+     "Dividend received from a joint venture",
+     "Investing activities",
+     "20,000",
+     "20,000"
+    ],
+    [
+     "Dividend received from an associate",
+     "Investing activities",
+     "5,069",
+     "–"
+    ],
+    [
+     "Proceeds from distribution of other financial assets",
+     "Investing activities",
+     "42,092",
+     "54,277"
+    ],
+    [
+     "Proceed from disposal of other financial assets",
+     "Investing activities",
+     "89,897",
+     "–"
+    ],
+    [
+     "Proceeds from disposal of property, plant and equipment",
+     "Investing activities",
+     "99,922",
+     "139,992"
+    ],
+    [
+     "Net cash (used in)/from investing activities",
+     "Investing activities",
+     "(3,858,200)",
+     "865,863"
+    ],
+    [
+     "Dividends paid",
+     "Financing activities",
+     "(3,233,815)",
+     "(2,726,253)"
+    ],
+    [
+     "Dividends paid to non-controlling interests",
+     "Financing activities",
+     "(98,496)",
+     "(26,003)"
+    ],
+    [
+     "Repurchase and cancellation of shares",
+     "Financing activities",
+     "(1,579,098)",
+     "(200,358)"
+    ],
+    [
+     "Interest on lease liabilities",
+     "Financing activities",
+     "(7,636)",
+     "(13,635)"
+    ],
+    [
+     "Interest on bank borrowings",
+     "Financing activities",
+     "(9)",
+     "(2,356)"
+    ],
+    [
+     "Repayment of lease liabilities",
+     "Financing activities",
+     "(143,410)",
+     "(138,590)"
+    ],
+    [
+     "Repayment of bank borrowings",
+     "Financing activities",
+     "(8,950)",
+     "(27,840)"
+    ],
+    [
+     "Advances drawn on bills discounted with recourse",
+     "Financing activities",
+     "537,627",
+     "530,945"
+    ],
+    [
+     "New bank borrowings raised",
+     "Financing activities",
+     "28,000",
+     "–"
+    ],
+    [
+     "Capital contribution from non-controlling interests",
+     "Financing activities",
+     "2,115",
+     "523,992"
+    ],
+    [
+     "Acquisition of additional interests in subsidiaries",
+     "Financing activities",
+     "(239,599)",
+     "(220,883)"
+    ],
+    [
+     "Purchase of shares under share award scheme",
+     "Financing activities",
+     "(616,491)",
+     "(258,596)"
+    ],
+    [
+     "Proceeds from issue of shares upon exercise of options",
+     "Financing activities",
+     "106,430",
+     "–"
+    ],
+    [
+     "Net cash used in financing activities",
+     "Financing activities",
+     "(5,253,332)",
+     "(2,559,577)"
+    ],
+    [
+     "Net (decrease)/increase in cash and cash equivalents",
+     "Financing activities",
+     "(4,576,868)",
+     "2,485,101"
+    ],
+    [
+     "Cash and cash equivalents at 1 January",
+     "Financing activities",
+     "10,490,845",
+     "8,000,852"
+    ],
+    [
+     "Effect of foreign exchange rate changes",
+     "Financing activities",
+     "3,399",
+     "4,892"
+    ],
+    [
+     "represented by bank balances and cash",
+     "Financing activities",
+     "5,917,376",
+     "10,490,845"
+    ]
+   ],
+   "pages": [
+    71,
+    72
+   ],
+   "unit_text": "70 CSPC PHARMACEUTICAL GROUP LIMITED\n2024 2023\nRMB'000 RMB'000\nOperating activities\n70 CSPC PHARMACEUTICAL GROUP LIMITED\n2024 2023\nRMB'000 RMB'000\nOperating activities\nProfit before tax 5,578,726 7,389,372\nAdjustments for:\nDepreciation of property, plant and equipment 1,023,305 867,252\nDepreciation of right-of-use assets 163,768 164,077\nDepreciation of investment property 3,305 3,305\nAmortisation of intangible assets 149,072 82,856\nGain on lease termination – (188)\nFinance costs 43,673 25,896"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": true,
+   "header": [
+    "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+    "2024 2023",
+    "Note RMB'000 RMB'000"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "29,009,254",
+     "31,450,109"
+    ],
+    [
+     "Cost of sales",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(8,710,543)",
+     "(9,273,423)"
+    ],
+    [
+     "Gross profit",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "20,298,711",
+     "22,176,686"
+    ],
+    [
+     "Other income",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "561,089",
+     "626,271"
+    ],
+    [
+     "Other gains or losses, net",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(118,149)",
+     "(104,936)"
+    ],
+    [
+     "Selling and distribution expenses",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(8,662,306)",
+     "(9,140,652)"
+    ],
+    [
+     "Administrative expenses",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(1,079,603)",
+     "(1,189,648)"
+    ],
+    [
+     "Research and development expenses",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(5,190,656)",
+     "(4,830,375)"
+    ],
+    [
+     "Other expenses",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(97,213)",
+     "(100,743)"
+    ],
+    [
+     "Share of results of associates",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(45,922)",
+     "(41,065)"
+    ],
+    [
+     "Share of results of joint ventures",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(43,552)",
+     "(13,131)"
+    ],
+    [
+     "Gain on deemed disposal of partial interests in an associate",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "–",
+     "32,861"
+    ],
+    [
+     "Finance costs",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(43,673)",
+     "(25,896)"
+    ],
+    [
+     "Profit before tax",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "5,578,726",
+     "7,389,372"
+    ],
+    [
+     "Income tax expense",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "(1,239,901)",
+     "(1,316,679)"
+    ],
+    [
+     "Profit for the year",
+     "64 CSPC PHARMACEUTICAL GROUP LIMITED",
+     "4,338,825",
+     "6,072,693"
+    ],
+    [
+     "Owners of the Company",
+     "Profit for the year attributable to:",
+     "4,328,035",
+     "5,873,325"
+    ],
+    [
+     "Non-controlling interests",
+     "Profit for the year attributable to:",
+     "10,790",
+     "199,368"
+    ],
+    [
+     "[小计] Profit for the year attributable to:",
+     "Profit for the year attributable to:",
+     "4,338,825",
+     "6,072,693"
+    ],
+    [
+     "Earnings per share — Basic",
+     "Earnings per share",
+     "36.87",
+     "49.47"
+    ],
+    [
+     "— Diluted",
+     "Earnings per share",
+     "36.87",
+     "49.47"
+    ]
+   ],
+   "pages": [
+    65
+   ],
+   "unit_text": "64 CSPC PHARMACEUTICAL GROUP LIMITED\n2024 2023\nNote RMB'000 RMB'000\n64 CSPC PHARMACEUTICAL GROUP LIMITED\n2024 2023\nNote RMB'000 RMB'000\nRevenue 5 29,009,254 31,450,109\nCost of sales (8,710,543) (9,273,423)\nGross profit 20,298,711 22,176,686\nOther income 561,089 626,271\nOther gains or losses, net (118,149) (104,936)\nSelling and distribution expenses (8,662,306) (9,140,652)\nAdministrative expenses (1,079,603) (1,189,648)\nResearch and development expenses (5,190,656) (4,830,375)\nOther expenses (97,213) (100,743)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
+ "style": "ifrs",
+ "title": "2024 ANNUAL REPORT",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "cents",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042803182.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 6777.1990000000005,
+    "equity_parent": 32264.695,
+    "inventories": 3130.014,
+    "receivables": 5160.6720000000005,
+    "short_term_investments": 1473.112,
+    "total_assets": 44388.991,
+    "total_current_assets": 21888.144,
+    "total_current_liabilities": 9634.027,
+    "total_debt": 392.204,
+    "total_equity": 33866.29,
+    "total_liabilities": 10522.701000000001
+   },
+   "prior": {
+    "cash": 12015.223,
+    "equity_parent": 33203.208,
+    "inventories": 3138.664,
+    "receivables": 5869.223,
+    "short_term_investments": 1077.054,
+    "total_assets": 46282.17,
+    "total_current_assets": 26744.945,
+    "total_current_liabilities": 10182.573,
+    "total_debt": 450.216,
+    "total_equity": 35018.012,
+    "total_liabilities": 11264.158
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 1579.098,
+    "capex": 2575.2960000000003,
+    "cfo": 4534.664,
+    "dividends_paid": 3233.815
+   },
+   "prior": {
+    "buybacks": 200.358,
+    "capex": 1889.1200000000001,
+    "cfo": 4178.8150000000005,
+    "dividends_paid": 2726.253
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 8710.543,
+    "eps_diluted": 0.3687,
+    "gross_profit": 20298.711,
+    "income_tax": 1239.901,
+    "net_income": 4338.825,
+    "net_income_parent": 4328.035,
+    "operating_income": null,
+    "pretax_income": 5578.726000000001,
+    "revenue": 29009.254,
+    "rnd": 5190.656,
+    "sga": 9741.909
+   },
+   "prior": {
+    "cost_of_sales": 9273.423,
+    "eps_diluted": 0.4947,
+    "gross_profit": 22176.686,
+    "income_tax": 1316.679,
+    "net_income": 6072.693,
+    "net_income_parent": 5873.325,
+    "operating_income": null,
+    "pretax_income": 7389.372,
+    "revenue": 31450.109,
+    "rnd": 4830.375,
+    "sga": 10330.300000000001
+   }
+  }
+ },
+ "warnings": []
+}
