@@ -1,0 +1,26 @@
+<div class="app" id="app">
+  <header class="top">
+    <nav class="xnav" aria-label="项目"><a id="homeLink" href="#" target="_top" hidden>← 财务看板</a><a id="hubLink" href="#" target="_top" hidden>全景</a></nav>
+    <div class="brand">
+      <b>药城</b><span class="eyebrow">PHARMAPOLIS</span>
+      <h1>统一空间 <small>技术 · 物料 · 公司</small></h1>
+    </div>
+    <nav class="modes" id="modes" aria-label="读法"></nav>
+    <div class="search"><input id="q" type="search" placeholder="搜索技术、物料、公司、人、政策  /" autocomplete="off" aria-label="搜索"><div class="sres" id="sres" hidden></div></div>
+  </header>
+  <main class="stage">
+    <section class="viewport" id="vp" aria-label="三维空间">
+      <canvas id="gl"></canvas>
+      <div class="labels" id="labels"></div>
+      <div class="tools" id="tools"></div>
+      <div class="hint" id="hint"></div>
+      <div class="legend" id="legend"></div>
+      <div class="bbar" id="bbar"><div class="chain" id="chain"></div><div class="ctl" id="ctl"></div></div>
+      <div class="tip" id="tip" hidden></div>
+      <div class="bigyear" id="bigyear" hidden></div>
+      <div class="plane" id="plane" hidden></div>
+      <div class="nogl" id="nogl" hidden><div><b>这台设备上无法显示三维空间</b><br>WebGL 不可用或三维库没有加载。右侧的二维页面仍然可以浏览全部内容。</div></div>
+    </section>
+    <aside class="ledger" id="ledger" aria-live="polite"></aside>
+  </main>
+</div>
