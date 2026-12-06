@@ -62,6 +62,9 @@
    "income_tax": [
     "Taxation"
    ],
+   "net_income": [
+    "PROFIT AFTER TAXATION FOR THE PERIOD"
+   ],
    "operating_income": [
     "OPERATING PROFIT"
    ],
@@ -85,15 +88,21 @@
  "parse_version": 2,
  "period_end": "2023-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：buybacks 对到的行“Shares acquired by ESOP trust”行名不符合（buybacks 应是：回购本公司股份支付的现金 / Repurchase of shares（含为股份奖励计划购买本公司股份）；报表没有这样的行就给空数组）"
+  "GPT 的对照没通过核对（问了 2 次）：GPT 说每股收益以分计，但原文没有写 cents"
  ],
  "processed": "2026-12-06",
  "published": "2023-07-26",
- "restatement_texts": [],
- "retry_version": 1,
+ "restatement_texts": [
+  "H1 2022 £m Total profit for the period 1,745 975 3,376 3,142 Items that may be reclassified subsequently to continuing operations income statement: Exchange movements o",
+  "e movements on overseas net assets and net investment hedges (80) (179) 7 (198) Reclassification of exchange movements on liquidation or disposal of overseas subsidiarie",
+  "es 1 - 1 2 Deferred tax on fair value movements on cash flow hedges (1) - (1) - Reclassification of cash flow hedges to income statement 2 14 3 13 (88) (156) (3) (174) I",
+  "edges to income statement 2 14 3 13 (88) (156) (3) (174) Items that will not be reclassified to continuing operations income statement: Exchange movements on overseas ne",
+  "re presented separately in the statement of profit or loss and comparatives are restated on a consistent basis. IAS 12 'Income Taxes' On 20 June 2023, the UK Governme"
+ ],
+ "retry_version": 2,
  "signatures": {
   "balance": "634a96596a772e66",
-  "cashflow": "c7bb32805c5ec7f2",
+  "cashflow": "fcf216f28baed21b",
   "income": "609daaeef382d637"
  },
  "statements": {
@@ -594,13 +603,13 @@
      "(3)"
     ],
     [
-     "Repayment of short-term loans(1)",
+     "Repayment of short-term loans",
      "Cash flow from financing activities",
      "(653)",
      "(2,645)"
     ],
     [
-     "Net increase/(repayment) of short-term loans(1)",
+     "Net increase/(repayment) of short-term loans",
      "Cash flow from financing activities",
      "2,247",
      "(417)"

@@ -62,6 +62,9 @@
    "income_tax": [
     "Taxation"
    ],
+   "net_income": [
+    "PROFIT AFTER TAXATION"
+   ],
    "operating_income": [
     "OPERATING PROFIT"
    ],
@@ -85,12 +88,22 @@
  "parse_version": 2,
  "period_end": "2024-12-31",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 net_income；资产负债表：资产 ≠ 负债 + 权益（期末：59463.000 ≠ -46377.000 + 13086.000）；资产负债表：total_current_liabilities 大于 total_liabilities（期末）；资产负债表：total_debt 为负（期末）；资产负债表：资产 ≠ 负债 + 权益（上期末：59005.000 ≠ -46210.000 + 12795.000）；资产负债表：total_current_liabilities 大于 total_liabilities（上期末）；资产负债表：total_debt 为负（上期末）"
+  "GPT 的对照没通过核对（问了 2 次）：GPT 说每股收益以分计，但原文没有写 cents"
  ],
  "processed": "2026-12-06",
  "published": "2025-02-05",
- "restatement_texts": [],
- "retry_version": 1,
+ "restatement_texts": [
+  "reater than £25 million from the foreign currency translation reserve which are reclassified to the income statement upon the liquidation of a subsidiary. There is no ch",
+  "r operating income other than royalty income, and other items including amounts reclassified from the foreign currency translation reserve to the income statement upon t",
+  "income from milestones and dividends related to investments, as well as amounts reclassified from the foreign currency translation reserve to the income statement upon t",
+  "included other net income, including milestones and royalty income, and amounts reclassified from the foreign currency translation reserve to the income statement upon t",
+  "£m Q4 2023 £m Total profit for the period 2,951 5,308 501 398 Items that may be reclassified subsequently to income statement: Exchange movements on overseas net assets",
+  "movements on overseas net assets and net investment hedges (392) (22) (345) 65 Reclassification of exchange movements on liquidation or disposal of overseas subsidiarie",
+  "ging (4) – 1 – Deferred tax on fair value movements on cash flow hedges 1 1 2 2 Reclassification of cash flow hedges to income statement 4 4 – - (478) (52) (372) 51 Item",
+  "w hedges to income statement 4 4 – - (478) (52) (372) 51 Items that will not be reclassified to income statement: Exchange movements on overseas net assets of non-contro",
+  "r operating income other than royalty income, and other items including amounts reclassified from the foreign currency translation reserve to the income statement upon t"
+ ],
+ "retry_version": 2,
  "signatures": {
   "balance": "79def1fe2cb0a119",
   "cashflow": "99ac93add2643398",

@@ -53,14 +53,14 @@
    "cost_of_sales": [
     "Cost of sales"
    ],
-   "eps_diluted": [
-    "Total diluted earnings per share"
-   ],
    "gross_profit": [
     "Gross profit"
    ],
    "income_tax": [
     "Taxation"
+   ],
+   "net_income": [
+    "PROFIT AFTER TAXATION FOR THE PERIOD"
    ],
    "operating_income": [
     "OPERATING PROFIT"
@@ -85,12 +85,29 @@
  "parse_version": 2,
  "period_end": "2023-03-31",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 net_income；资产负债表：资产 ≠ 负债 + 权益（期末：58596.000 ≠ -47284.000 + 11312.000）；资产负债表：total_current_liabilities 大于 total_liabilities（期末）；资产负债表：total_debt 为负（期末）；资产负债表：资产 ≠ 负债 + 权益（上期末：60146.000 ≠ -50050.000 + 10096.000）；资产负债表：total_current_liabilities 大于 total_liabilities（上期末）；资产负债表：total_debt 为负（上期末）"
+  "GPT 的对照没通过核对（问了 2 次）：eps_diluted 只能对一行：['I29', 'I30', 'I31']"
  ],
  "processed": "2026-12-06",
  "published": "2023-04-26",
- "restatement_texts": [],
- "retry_version": 1,
+ "restatement_texts": [
+  "cautionary statements' on pages 45 and 46. The Q1 2022 comparative results are restated from those previously published to reflect the demerger of Consumer Healthcar",
+  "al Results are on a continuing basis. The Q1 2022 comparative results have been restated on a consistent basis from those previously published to reflect the demerger",
+  "of shares (millions) 4,016 4,016 (a) The Q1 2022 comparative results have been restated on a consistent basis from those previously published to reflect the demerger",
+  "ed earnings per share 36.5p 44.4p (a) The Q1 2022 comparative results have been restated on a consistent basis from those previously published to reflect the demerger",
+  "023 £m Q1 2022 (a) £m Total profit for the period 1,631 2,167 Items that may be reclassified subsequently to continuing operations income statement: Exchange movements o",
+  "nt: Exchange movements on overseas net assets and net investment hedges 87 (19) Reclassification of exchange movements on liquidation or disposal of overseas subsidiarie",
+  "subsidiaries and associates (3) - Fair value movements on cash flow hedges - 2 Reclassification of cash flow hedges to income statement 1 (1) 85 (18) Items that will no",
+  "on of cash flow hedges to income statement 1 (1) 85 (18) Items that will not be reclassified to continuing operations income statement: Exchange movements on overseas ne",
+  "ing interests 127 369 1,819 2,331 (a) The Q1 2022 comparative results have been restated on a consistent basis from those previously published to reflect the demerger",
+  "rdrafts (169 ) (216) 2,721 10,751 (a) The Q1 2022 comparative results have been restated on a consistent basis from those previously published to reflect the demerger",
+  "g operations 1,907 2,094 (9) (15) (a) The Q1 2022 comparative results have been restated on a consistent basis from those previously published to reflect the demerger",
+  "re presented separately in the statement of profit or loss and comparatives are restated on a consistent basis. The Q1 2022 comparative figures have been restated on",
+  "s are restated on a consistent basis. The Q1 2022 comparative figures have been restated on - s are restated on a consistent basis. The Q1 2022 comparative figures ha",
+  "consistent basis. The Q1 2022 comparative figures have been restated on - s are restated on a consistent basis. The Q1 2022 comparative figures have been restated on",
+  "s are restated on a consistent basis. The Q1 2022 comparative figures have been restated on a consistent basis in the first quarter 2023 from those previously publish",
+  "31 March 2022 is set out below. In Q1 2023, the Q1 2022 comparative figures are restated on a consistent basis from the previously published figures. The Group Income"
+ ],
+ "retry_version": 2,
  "signatures": {
   "balance": "634a96596a772e66",
   "cashflow": "ee7e3fcbe67ce290",

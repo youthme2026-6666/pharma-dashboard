@@ -54,13 +54,16 @@
     "Cost of sales"
    ],
    "eps_diluted": [
-    "Total diluted earnings per share(2)"
+    "Total diluted earnings per share"
    ],
    "gross_profit": [
     "Gross profit"
    ],
    "income_tax": [
     "Taxation"
+   ],
+   "net_income": [
+    "PROFIT AFTER TAXATION FOR THE PERIOD"
    ],
    "operating_income": [
     "OPERATING PROFIT"
@@ -85,16 +88,30 @@
  "parse_version": 2,
  "period_end": "2023-09-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 net_income；资产负债表：资产 ≠ 负债 + 权益（期末：60862.000 ≠ -48243.000 + 12619.000）；资产负债表：total_current_liabilities 大于 total_liabilities（期末）；资产负债表：total_debt 为负（期末）；资产负债表：资产 ≠ 负债 + 权益（上期末：60146.000 ≠ -50050.000 + 10096.000）；资产负债表：total_current_liabilities 大于 total_liabilities（上期末）；资产负债表：total_debt 为负（上期末）"
+  "GPT 的对照没通过核对（问了 2 次）：GPT 说每股收益以分计，但原文没有写 cents"
  ],
  "processed": "2026-12-06",
  "published": "2023-11-01",
- "restatement_texts": [],
- "retry_version": 1,
+ "restatement_texts": [
+  "erage number of shares (millions) 4,030 4,030 (2) The Q3 2022 results have been restated to reflect the increase in the gain on the demerger of Consumer Healthcare fr",
+  "erage number of shares (millions) 4,024 4,024 (2) The Q3 2022 results have been restated to reflect the increase in the gain on the demerger of Consumer Healthcare fr",
+  "ings per share (2) 35.6p 264.7p 111.4p 329.7p (2) The Q3 2022 results have been restated to reflect the increase in the gain on the demerger of Consumer Healthcare fr",
+  "£m Total profit for the period (2) 1,534 10,859 4,910 14,001 Items that may be reclassified subsequently to continuing operations income statement: Exchange movements o",
+  "e movements on overseas net assets and net investment hedges (94) 93 (87) (105) Reclassification of exchange movements on liquidation or disposal of overseas subsidiarie",
+  "- 11 1 13 Deferred tax on fair value movements on cash flow hedges - 17 (1) 17 Reclassification of cash flow hedges to income statement 1 (1) 4 12 (100) 121 (103) (53)",
+  "dges to income statement 1 (1) 4 12 (100) 121 (103) (53) Items that will not be reclassified to continuing operations income statement: Exchange movements on overseas ne",
+  "erests 75 58 315 535 1,012 9,468 4,271 13,184 (2) The Q3 2022 results have been restated to reflect the increase in the gain on the demerger of Consumer Healthcare fr",
+  "(2) 1,347 3,440 3,098 1,773 9,658 (436) 9,222 (2) The Q3 2022 results have been restated to reflect the increase in the gain on the demerger of Consumer Healthcare fr",
+  "re presented separately in the statement of profit or loss and comparatives are restated on a consistent basis. IAS 12 'Income Taxes' On 20 June 2023, the UK Governme",
+  "t contain a statement under section 498 of the Companies Act 2006. Divestments: restatement of the gain on the demerger of Consumer Healthcare Following finalisation",
+  "items) in the full-year 2022 results. The comparator Q3 2022 results have been restated to reflect the increase in the gain on demerger of Consumer Healthcare as des",
+  "sented in profit from discontinued operations (adjusting items) in Q3 2022. The restatement of Q3 2022 impacts the gain on the demerger, earnings per share from disco"
+ ],
+ "retry_version": 2,
  "signatures": {
   "balance": "983fff0ac75ff083",
-  "cashflow": "aba53069e12db0cc",
-  "income": "959ffca20ab4c020"
+  "cashflow": "c6bae48facd88977",
+  "income": "49c71227bda76664"
  },
  "statements": {
   "balance": {
@@ -612,13 +629,13 @@
      "–"
     ],
     [
-     "Repayment of short-term loans(3)",
+     "Repayment of short-term loans",
      "Cash flow from financing activities",
      "(1,088)",
      "(5,020)"
     ],
     [
-     "Net increase/(repayment) of other short-term loans(3)",
+     "Net increase/(repayment) of other short-term loans",
      "Cash flow from financing activities",
      "1,394",
      "813"
@@ -782,25 +799,25 @@
      "3,296"
     ],
     [
-     "Profit after taxation from discontinued operations and other gains from the demerger(2)",
+     "Profit after taxation from discontinued operations and other gains from the demerger",
      "Tax rate %",
      "–",
      "3,054"
     ],
     [
-     "Remeasurement of discontinued operations distributed to shareholders on demerger(2)",
+     "Remeasurement of discontinued operations distributed to shareholders on demerger",
      "Tax rate %",
      "–",
      "7,651"
     ],
     [
-     "PROFIT AFTER TAXATION FROM DISCONTINUED OPERATIONS(2)",
+     "PROFIT AFTER TAXATION FROM DISCONTINUED OPERATIONS",
      "Tax rate %",
      "–",
      "10,705"
     ],
     [
-     "PROFIT AFTER TAXATION FOR THE PERIOD(2)",
+     "PROFIT AFTER TAXATION FOR THE PERIOD",
      "Tax rate %",
      "4,910",
      "14,001"
@@ -824,7 +841,7 @@
      "205"
     ],
     [
-     "Profit attributable to shareholders from discontinued operations(2)",
+     "Profit attributable to shareholders from discontinued operations",
      "Tax rate %",
      "–",
      "10,500"
@@ -842,7 +859,7 @@
      "540"
     ],
     [
-     "Profit attributable to shareholders(2)",
+     "Profit attributable to shareholders",
      "Tax rate %",
      "4,578",
      "13,461"
@@ -860,13 +877,13 @@
      "0.736"
     ],
     [
-     "EARNINGS PER SHARE FROM DISCONTINUED OPERATIONS(2)",
+     "EARNINGS PER SHARE FROM DISCONTINUED OPERATIONS",
      "Tax rate %",
      "–",
      "2.609"
     ],
     [
-     "TOTAL EARNINGS PER SHARE(2)",
+     "TOTAL EARNINGS PER SHARE",
      "Tax rate %",
      "1.13",
      "3.345"
@@ -878,13 +895,13 @@
      "0.725"
     ],
     [
-     "Diluted earnings per share from discontinued operations(2)",
+     "Diluted earnings per share from discontinued operations",
      "Tax rate %",
      "–",
      "2.572"
     ],
     [
-     "Total diluted earnings per share(2)",
+     "Total diluted earnings per share",
      "Tax rate %",
      "1.114",
      "3.297"

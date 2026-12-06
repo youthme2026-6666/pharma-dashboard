@@ -2,7 +2,88 @@
  "check_version": 3,
  "doc": "2024-Q1",
  "fiscal_year": 2024,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    15
+   ],
+   "inventories": [
+    9
+   ],
+   "receivables": [
+    11
+   ],
+   "short_term_investments": [
+    13,
+    14
+   ],
+   "total_assets": [
+    18
+   ],
+   "total_current_assets": [
+    17
+   ],
+   "total_current_liabilities": [
+    25
+   ],
+   "total_debt": [
+    19,
+    26
+   ],
+   "total_equity": [
+    42
+   ],
+   "total_liabilities": [
+    34
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    12,
+    14
+   ],
+   "cfo": [
+    11
+   ],
+   "dividends_paid": [
+    32
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    19
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    13
+   ],
+   "net_income": [
+    14
+   ],
+   "operating_income": [
+    7
+   ],
+   "pretax_income": [
+    12
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    4
+   ],
+   "sga": [
+    3
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -62,6 +143,9 @@
    "income_tax": [
     "Taxation"
    ],
+   "net_income": [
+    "PROFIT AFTER TAXATION"
+   ],
    "operating_income": [
     "OPERATING PROFIT"
    ],
@@ -79,18 +163,20 @@
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "沿用 2023-FY 的对照（版式相同）；GPT 对照（第 2 次才通过核对）",
  "months": 3,
  "parse_version": 2,
  "period_end": "2024-03-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 net_income；资产负债表：资产 ≠ 负债 + 权益（期末：58511.000 ≠ -45282.000 + 13229.000）；资产负债表：total_current_liabilities 大于 total_liabilities（期末）；资产负债表：total_debt 为负（期末）；资产负债表：资产 ≠ 负债 + 权益（上期末：59005.000 ≠ -46210.000 + 12795.000）；资产负债表：total_current_liabilities 大于 total_liabilities（上期末）；资产负债表：total_debt 为负（上期末）"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2024-05-01",
- "restatement_texts": [],
- "retry_version": 1,
+ "restatement_texts": [
+  "Q1 2024 £m Q1 2023 £m Total profit for the period 1,081 1,631 Items that may be reclassified subsequently to income statement: Exchange movements on overseas net assets",
+  "t: Exchange movements on overseas net assets and net investment hedges (190) 87 Reclassification of exchange movements on liquidation or disposal of overseas subsidiarie",
+  "ements on liquidation or disposal of overseas subsidiaries and associates – (3) Reclassification of cash flow hedges to income statement 2 1 (188) 85 Items that will not",
+  "ion of cash flow hedges to income statement 2 1 (188) 85 Items that will not be reclassified to income statement: Exchange movements on overseas net assets of non-contro"
+ ],
+ "retry_version": 2,
  "signatures": {
   "balance": "634a96596a772e66",
   "cashflow": "e49e8dc8bdaac78b",
@@ -794,9 +880,92 @@
    "unit_text": "2024 2023\nGBP million\n2024 2023\nGBP million\nTURNOVER 7,363 6,951\nCost of sales (1,970) (1,943)\nGross profit 5,393 5,008\nSelling, general and administration (2,087) (2,143)\nResearch and development (1,434) (1,260)\nRoyalty income 151 180\nOther operating income/(expense) (533) 297\nOPERATING PROFIT 1,490 2,082\nFinance income 32 29\nFinance expense (166) (203)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 1.0,
+  "cashflow": 1.0,
+  "income": 0.001
+ },
  "style": "ifrs",
  "title": "1ST QUARTER RESULTS a6992m.htm",
+ "unit": {
+  "currency": "GBP",
+  "eps_unit": "yuan",
+  "scale": 1.0,
+  "text": "GBP million"
+ },
  "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495424005385/a6992m.htm",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2790.0,
+    "equity_parent": null,
+    "inventories": 5702.0,
+    "receivables": 6831.0,
+    "short_term_investments": 1305.0,
+    "total_assets": 58511.0,
+    "total_current_assets": 17205.0,
+    "total_current_liabilities": 19846.0,
+    "total_debt": 17772.0,
+    "total_equity": 13229.0,
+    "total_liabilities": 45282.0
+   },
+   "prior": {
+    "cash": 2936.0,
+    "equity_parent": null,
+    "inventories": 5498.0,
+    "receivables": 7385.0,
+    "short_term_investments": 2246.0,
+    "total_assets": 59005.0,
+    "total_current_assets": 18644.0,
+    "total_current_liabilities": 21068.0,
+    "total_debt": 18018.0,
+    "total_equity": 12795.0,
+    "total_liabilities": 46210.0
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 563.0,
+    "cfo": 958.0,
+    "dividends_paid": 568.0
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 529.0,
+    "cfo": 53.0,
+    "dividends_paid": 555.0
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 1970.0,
+    "eps_diluted": 0.254,
+    "gross_profit": 5393.0,
+    "income_tax": 274.0,
+    "net_income": 1081.0,
+    "net_income_parent": null,
+    "operating_income": 1490.0,
+    "pretax_income": 1355.0,
+    "revenue": 7363.0,
+    "rnd": 1434.0,
+    "sga": 2087.0
+   },
+   "prior": {
+    "cost_of_sales": 1943.0,
+    "eps_diluted": 0.365,
+    "gross_profit": 5008.0,
+    "income_tax": 276.0,
+    "net_income": 1631.0,
+    "net_income_parent": null,
+    "operating_income": 2082.0,
+    "pretax_income": 1907.0,
+    "revenue": 6951.0,
+    "rnd": 1260.0,
+    "sga": 2143.0
+   }
+  }
+ },
  "warnings": []
 }

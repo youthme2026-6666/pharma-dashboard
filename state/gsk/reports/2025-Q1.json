@@ -64,6 +64,9 @@
    "income_tax": [
     "Taxation"
    ],
+   "net_income": [
+    "PROFIT AFTER TAXATION"
+   ],
    "operating_income": [
     "OPERATING PROFIT"
    ],
@@ -87,12 +90,19 @@
  "parse_version": 2,
  "period_end": "2025-03-31",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 net_income；资产负债表：资产 ≠ 负债 + 权益（期末：60705.000 ≠ -47051.000 + 13654.000）；资产负债表：total_current_liabilities 大于 total_liabilities（期末）；资产负债表：total_debt 为负（期末）；资产负债表：资产 ≠ 负债 + 权益（上期末：59463.000 ≠ -46377.000 + 13086.000）；资产负债表：total_current_liabilities 大于 total_liabilities（上期末）；资产负债表：total_debt 为负（上期末）"
+  "GPT 的对照没通过核对（问了 2 次）：GPT 说每股收益以分计，但原文没有写 cents"
  ],
  "processed": "2026-12-06",
  "published": "2025-04-30",
- "restatement_texts": [],
- "retry_version": 1,
+ "restatement_texts": [
+  "r operating income other than royalty income, and other items including amounts reclassified from the foreign currency translation reserve to the income statement upon t",
+  "Q1 2025 £m Q1 2024 £m Total profit for the period 1,772 1,081 Items that may be reclassified subsequently to income statement: Exchange movements on overseas net assets",
+  ": Exchange movements on overseas net assets and net investment hedges 138 (190) Reclassification of exchange movements on liquidation or disposal of overseas subsidiarie",
+  "ciates (1) – Fair value movements on cash flow hedges (4) – Cost of hedging 4 – Reclassification of cash flow hedges to income statement (5) 2 132 (188) Items that will",
+  "of cash flow hedges to income statement (5) 2 132 (188) Items that will not be reclassified to income statement: Exchange movements on overseas net assets of non-contro",
+  "r operating income other than royalty income, and other items including amounts reclassified from the foreign currency translation reserve to the income statement upon t"
+ ],
+ "retry_version": 2,
  "signatures": {
   "balance": "3b783bf90b619995",
   "cashflow": "ea019295beebf139",

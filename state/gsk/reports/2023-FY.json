@@ -2,7 +2,88 @@
  "check_version": 3,
  "doc": "2023-FY",
  "fiscal_year": 2023,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    15
+   ],
+   "inventories": [
+    9
+   ],
+   "receivables": [
+    11
+   ],
+   "short_term_investments": [
+    13,
+    14
+   ],
+   "total_assets": [
+    18
+   ],
+   "total_current_assets": [
+    17
+   ],
+   "total_current_liabilities": [
+    25
+   ],
+   "total_debt": [
+    19,
+    26
+   ],
+   "total_equity": [
+    42
+   ],
+   "total_liabilities": [
+    34
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    16,
+    18
+   ],
+   "cfo": [
+    11
+   ],
+   "dividends_paid": [
+    41
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    30
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    13
+   ],
+   "net_income": [
+    18
+   ],
+   "operating_income": [
+    7
+   ],
+   "pretax_income": [
+    12
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    4
+   ],
+   "sga": [
+    3
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -54,13 +135,16 @@
     "Cost of sales"
    ],
    "eps_diluted": [
-    "Diluted earnings per share from continuing operations"
+    "Total diluted earnings per share"
    ],
    "gross_profit": [
     "Gross profit"
    ],
    "income_tax": [
     "Taxation"
+   ],
+   "net_income": [
+    "PROFIT AFTER TAXATION FOR THE PERIOD"
    ],
    "operating_income": [
     "OPERATING PROFIT"
@@ -79,21 +163,24 @@
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
  "months": 12,
  "parse_version": 2,
  "period_end": "2023-12-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 net_income；资产负债表：资产 ≠ 负债 + 权益（期末：59005.000 ≠ -46210.000 + 12795.000）；资产负债表：total_current_liabilities 大于 total_liabilities（期末）；资产负债表：total_debt 为负（期末）；资产负债表：资产 ≠ 负债 + 权益（上期末：60146.000 ≠ -50050.000 + 10096.000）；资产负债表：total_current_liabilities 大于 total_liabilities（上期末）；资产负债表：total_debt 为负（上期末）"
- ],
+ "problems": [],
  "processed": "2026-12-06",
  "published": "2024-01-31",
- "restatement_texts": [],
- "retry_version": 1,
+ "restatement_texts": [
+  "Q4 2022 £m Total profit for the period 5,308 15,621 398 1,620 Items that may be reclassified subsequently to continuing operations income statement: Exchange movements o",
+  "ange movements on overseas net assets and net investment hedges (22) 113 65 218 Reclassification of exchange movements on liquidation or disposal of overseas subsidiarie",
+  "18) (2) (31) Deferred tax on fair value movements on cash flow hedges 1 9 2 (8) Reclassification of cash flow hedges to income statement 4 14 – 2 (52) 120 51 173 Items t",
+  "flow hedges to income statement 4 14 – 2 (52) 120 51 173 Items that will not be reclassified to continuing operations income statement: Exchange movements on overseas ne",
+  "re presented separately in the statement of profit or loss and comparatives are restated on a consistent basis. IAS 12 'Income Taxes' On 20 June 2023, the UK Governme"
+ ],
+ "retry_version": 2,
  "signatures": {
   "balance": "634a96596a772e66",
-  "cashflow": "7de7d7d773ab1b88",
+  "cashflow": "fbad6a682307f8c4",
   "income": "0f27afa7e6d00ea0"
  },
  "statements": {
@@ -588,25 +675,25 @@
      "25"
     ],
     [
-     "Repayment of long-term loans(2)",
+     "Repayment of long-term loans",
      "Cash flow from financing activities",
      "(144)",
      "(1,594)"
     ],
     [
-     "Issue of long-term notes(2)",
+     "Issue of long-term notes",
      "Cash flow from financing activities",
      "223",
      "1,025"
     ],
     [
-     "Repayment of short-term loans(2)",
+     "Repayment of short-term loans",
      "Cash flow from financing activities",
      "(2,116)",
      "(5,074)"
     ],
     [
-     "Net increase/(repayment) of other short-term loans(2)",
+     "Net increase/(repayment) of other short-term loans",
      "Cash flow from financing activities",
      "(333)",
      "1,021"
@@ -872,9 +959,92 @@
    "unit_text": "2023 2022\nGBP million\n2023 2022\nGBP million\nTURNOVER 30,328 29,324\nCost of sales (8,565) (9,554)\nGross profit 21,763 19,770\nSelling, general and administration (9,385) (8,372)\nResearch and development (6,223) (5,488)\nRoyalty income 953 758\nOther operating income/(expense) (363) (235)\nOPERATING PROFIT 6,745 6,433\nFinance income 115 76\nFinance expense (792) (879)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 1.0,
+  "cashflow": 1.0,
+  "income": 0.001
+ },
  "style": "ifrs",
  "title": "FINAL RESULTS a4323b-edgar.htm",
+ "unit": {
+  "currency": "GBP",
+  "eps_unit": "yuan",
+  "scale": 1.0,
+  "text": "GBP million"
+ },
  "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495424001113/a4323b-edgar.htm",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2936.0,
+    "equity_parent": null,
+    "inventories": 5498.0,
+    "receivables": 7385.0,
+    "short_term_investments": 2246.0,
+    "total_assets": 59005.0,
+    "total_current_assets": 18644.0,
+    "total_current_liabilities": 21068.0,
+    "total_debt": 18018.0,
+    "total_equity": 12795.0,
+    "total_liabilities": 46210.0
+   },
+   "prior": {
+    "cash": 3723.0,
+    "equity_parent": null,
+    "inventories": 5146.0,
+    "receivables": 7053.0,
+    "short_term_investments": 4154.0,
+    "total_assets": 60146.0,
+    "total_current_assets": 20769.0,
+    "total_current_liabilities": 22810.0,
+    "total_debt": 20987.0,
+    "total_equity": 10096.0,
+    "total_liabilities": 50050.0
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 2344.0,
+    "cfo": 6768.0,
+    "dividends_paid": 2247.0
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 2258.0,
+    "cfo": 6634.0,
+    "dividends_paid": 3467.0
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 8565.0,
+    "eps_diluted": 1.199,
+    "gross_profit": 21763.0,
+    "income_tax": 756.0,
+    "net_income": 5308.0,
+    "net_income_parent": null,
+    "operating_income": 6745.0,
+    "pretax_income": 6064.0,
+    "revenue": 30328.0,
+    "rnd": 6223.0,
+    "sga": 9385.0
+   },
+   "prior": {
+    "cost_of_sales": 9554.0,
+    "eps_diluted": 3.662,
+    "gross_profit": 19770.0,
+    "income_tax": null,
+    "net_income": 15621.0,
+    "net_income_parent": null,
+    "operating_income": 6433.0,
+    "pretax_income": 5628.0,
+    "revenue": 29324.0,
+    "rnd": 5488.0,
+    "sga": 8372.0
+   }
+  }
+ },
  "warnings": []
 }
