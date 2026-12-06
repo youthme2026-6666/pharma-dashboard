@@ -1,0 +1,834 @@
+{
+ "check_version": 3,
+ "doc": "2025-FY",
+ "fiscal_year": 2025,
+ "gpt_answer": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Liquid investments"
+   ],
+   "total_assets": [
+    "TOTAL ASSETS"
+   ],
+   "total_current_assets": [
+    "Total current assets"
+   ],
+   "total_current_liabilities": [
+    "Total current liabilities"
+   ],
+   "total_debt": [
+    "Short-term borrowings",
+    "Long-term borrowings"
+   ],
+   "total_equity": [
+    "TOTAL EQUITY"
+   ],
+   "total_liabilities": [
+    "TOTAL LIABILITIES"
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    "Purchase of treasury shares"
+   ],
+   "capex": [
+    "Purchase of property, plant and equipment",
+    "Purchase of intangible assets"
+   ],
+   "cfo": [
+    "Total net cash inflow/(outflow) from operating activities"
+   ],
+   "dividends_paid": [
+    "Dividends paid to shareholders"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Diluted earnings per share"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Taxation"
+   ],
+   "operating_income": [
+    "OPERATING PROFIT"
+   ],
+   "pretax_income": [
+    "PROFIT BEFORE TAXATION"
+   ],
+   "revenue": [
+    "TURNOVER"
+   ],
+   "rnd": [
+    "Research and development"
+   ],
+   "sga": [
+    "Selling, general and administration"
+   ]
+  }
+ },
+ "kind": "report",
+ "mapping_source": "GPT 对照",
+ "months": 12,
+ "parse_version": 2,
+ "period_end": "2025-12-31",
+ "problems": [
+  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 net_income；资产负债表：资产 ≠ 负债 + 权益（期末：61118.000 ≠ -45162.000 + 15956.000）；资产负债表：total_current_liabilities 大于 total_liabilities（期末）；资产负债表：total_debt 为负（期末）；资产负债表：资产 ≠ 负债 + 权益（上期末：59463.000 ≠ -46377.000 + 13086.000）；资产负债表：total_current_liabilities 大于 total_liabilities（上期末）；资产负债表：total_debt 为负（上期末）"
+ ],
+ "processed": "2026-12-06",
+ "published": "2026-02-04",
+ "restatement_texts": [],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "a096002af476e726",
+  "cashflow": "f3e62065e834b33c",
+  "income": "eca2844d209b1b7a"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "2025 2024",
+    "GBP million"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "GBP million",
+     "9,322",
+     "9,227"
+    ],
+    [
+     "Right of use assets",
+     "GBP million",
+     "726",
+     "846"
+    ],
+    [
+     "Goodwill",
+     "GBP million",
+     "7,018",
+     "6,982"
+    ],
+    [
+     "Other intangible assets",
+     "GBP million",
+     "16,748",
+     "15,515"
+    ],
+    [
+     "Investments in associates and joint ventures",
+     "GBP million",
+     "89",
+     "96"
+    ],
+    [
+     "Other investments",
+     "GBP million",
+     "1,037",
+     "1,100"
+    ],
+    [
+     "Deferred tax assets",
+     "GBP million",
+     "6,520",
+     "6,757"
+    ],
+    [
+     "Derivative financial instruments",
+     "GBP million",
+     "–",
+     "1"
+    ],
+    [
+     "Other non-current assets",
+     "GBP million",
+     "2,148",
+     "1,942"
+    ],
+    [
+     "Total non-current assets",
+     "GBP million",
+     "43,608",
+     "42,466"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "5,924",
+     "5,669"
+    ],
+    [
+     "Current tax recoverable",
+     "Current assets",
+     "288",
+     "489"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "7,471",
+     "6,836"
+    ],
+    [
+     "Derivative financial instruments",
+     "Current assets",
+     "121",
+     "109"
+    ],
+    [
+     "Liquid investments",
+     "Current assets",
+     "9",
+     "21"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "3,397",
+     "3,870"
+    ],
+    [
+     "Assets held for sale",
+     "Current assets",
+     "300",
+     "3"
+    ],
+    [
+     "Total current assets",
+     "Current assets",
+     "17,510",
+     "16,997"
+    ],
+    [
+     "TOTAL ASSETS",
+     "Current assets",
+     "61,118",
+     "59,463"
+    ],
+    [
+     "Short-term borrowings",
+     "Current liabilities",
+     "(3,012)",
+     "(2,349)"
+    ],
+    [
+     "Contingent consideration liabilities",
+     "Current liabilities",
+     "(1,348)",
+     "(1,172)"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "(15,381)",
+     "(15,335)"
+    ],
+    [
+     "Derivative financial instruments",
+     "Current liabilities",
+     "(75)",
+     "(192)"
+    ],
+    [
+     "Current tax payable",
+     "Current liabilities",
+     "(498)",
+     "(703)"
+    ],
+    [
+     "Short-term provisions",
+     "Current liabilities",
+     "(938)",
+     "(1,946)"
+    ],
+    [
+     "Liabilities relating to assets held for sale",
+     "Current liabilities",
+     "(139)",
+     "–"
+    ],
+    [
+     "Total current liabilities",
+     "Current liabilities",
+     "(21,391)",
+     "(21,697)"
+    ],
+    [
+     "Long-term borrowings",
+     "Non-current liabilities",
+     "(14,708)",
+     "(14,637)"
+    ],
+    [
+     "Deferred tax liabilities",
+     "Non-current liabilities",
+     "(291)",
+     "(382)"
+    ],
+    [
+     "Pensions and other post-employment benefits",
+     "Non-current liabilities",
+     "(1,687)",
+     "(1,864)"
+    ],
+    [
+     "Derivative financial instruments",
+     "Non-current liabilities",
+     "(67)",
+     "–"
+    ],
+    [
+     "Other provisions",
+     "Non-current liabilities",
+     "(610)",
+     "(589)"
+    ],
+    [
+     "Contingent consideration liabilities",
+     "Non-current liabilities",
+     "(5,385)",
+     "(6,108)"
+    ],
+    [
+     "Other non-current liabilities",
+     "Non-current liabilities",
+     "(1,023)",
+     "(1,100)"
+    ],
+    [
+     "Total non-current liabilities",
+     "Non-current liabilities",
+     "(23,771)",
+     "(24,680)"
+    ],
+    [
+     "TOTAL LIABILITIES",
+     "Non-current liabilities",
+     "(45,162)",
+     "(46,377)"
+    ],
+    [
+     "NET ASSETS",
+     "Non-current liabilities",
+     "15,956",
+     "13,086"
+    ],
+    [
+     "Share capital",
+     "EQUITY",
+     "1,349",
+     "1,348"
+    ],
+    [
+     "Share premium account",
+     "EQUITY",
+     "3,498",
+     "3,473"
+    ],
+    [
+     "Retained earnings",
+     "EQUITY",
+     "10,209",
+     "7,796"
+    ],
+    [
+     "Other reserves",
+     "EQUITY",
+     "1,321",
+     "1,054"
+    ],
+    [
+     "Shareholders' equity",
+     "EQUITY",
+     "16,377",
+     "13,671"
+    ],
+    [
+     "Non-controlling interests",
+     "EQUITY",
+     "(421)",
+     "(585)"
+    ],
+    [
+     "TOTAL EQUITY",
+     "EQUITY",
+     "15,956",
+     "13,086"
+    ]
+   ],
+   "pages": [
+    2
+   ],
+   "unit_text": "2025 2024\nGBP million\n2025 2024\nGBP million\nProperty, plant and equipment 9,322 9,227\nRight of use assets 726 846\nGoodwill 7,018 6,982\nOther intangible assets 16,748 15,515\nInvestments in associates and joint ventures 89 96\nOther investments 1,037 1,100\nDeferred tax assets 6,520 6,757\nDerivative financial instruments – 1\nOther non-current assets 2,148 1,942\nTotal non-current assets 43,608 42,466"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "2025 2024",
+    "GBP million"
+   ],
+   "lines": [
+    [
+     "Profit after tax",
+     "GBP million",
+     "6,289",
+     "2,951"
+    ],
+    [
+     "Tax on profits",
+     "GBP million",
+     "1,112",
+     "526"
+    ],
+    [
+     "Share of after tax loss/(profit) of associates and joint ventures",
+     "GBP million",
+     "(1)",
+     "3"
+    ],
+    [
+     "(Profit)/loss on disposal of interest in associates and joint ventures",
+     "GBP million",
+     "–",
+     "(6)"
+    ],
+    [
+     "Net finance expense",
+     "GBP million",
+     "532",
+     "547"
+    ],
+    [
+     "Depreciation, amortisation and other adjusting items",
+     "GBP million",
+     "3,778",
+     "2,985"
+    ],
+    [
+     "(Increase)/decrease in working capital",
+     "GBP million",
+     "(622)",
+     "(175)"
+    ],
+    [
+     "Contingent consideration paid",
+     "GBP million",
+     "(1,330)",
+     "(1,235)"
+    ],
+    [
+     "Increase/(decrease) in other net liabilities (excluding contingent consideration paid)",
+     "GBP million",
+     "(815)",
+     "2,265"
+    ],
+    [
+     "Cash generated from operations",
+     "GBP million",
+     "8,943",
+     "7,861"
+    ],
+    [
+     "Taxation paid",
+     "GBP million",
+     "(1,202)",
+     "(1,307)"
+    ],
+    [
+     "Total net cash inflow/(outflow) from operating activities",
+     "GBP million",
+     "7,741",
+     "6,554"
+    ],
+    [
+     "Purchase of property, plant and equipment",
+     "Cash flow from investing activities",
+     "(1,348)",
+     "(1,399)"
+    ],
+    [
+     "Proceeds from sale of property, plant and equipment",
+     "Cash flow from investing activities",
+     "24",
+     "65"
+    ],
+    [
+     "Purchase of intangible assets",
+     "Cash flow from investing activities",
+     "(1,637)",
+     "(1,583)"
+    ],
+    [
+     "Proceeds from sale of intangible assets",
+     "Cash flow from investing activities",
+     "115",
+     "131"
+    ],
+    [
+     "Purchase of equity investments",
+     "Cash flow from investing activities",
+     "(92)",
+     "(103)"
+    ],
+    [
+     "Proceeds from sale of equity investments",
+     "Cash flow from investing activities",
+     "189",
+     "2,356"
+    ],
+    [
+     "Share transactions with non-controlling interests",
+     "Cash flow from investing activities",
+     "–",
+     "(1)"
+    ],
+    [
+     "Purchase of businesses, net of cash acquired",
+     "Cash flow from investing activities",
+     "(1,692)",
+     "(805)"
+    ],
+    [
+     "Investment in joint ventures and associates",
+     "Cash flow from investing activities",
+     "–",
+     "(43)"
+    ],
+    [
+     "Contingent consideration paid",
+     "Cash flow from investing activities",
+     "(17)",
+     "(19)"
+    ],
+    [
+     "Disposal of businesses",
+     "Cash flow from investing activities",
+     "(27)",
+     "(18)"
+    ],
+    [
+     "Interest received",
+     "Cash flow from investing activities",
+     "154",
+     "138"
+    ],
+    [
+     "(Increase)/decrease in liquid investments",
+     "Cash flow from investing activities",
+     "11",
+     "21"
+    ],
+    [
+     "Dividends from joint ventures and associates",
+     "Cash flow from investing activities",
+     "67",
+     "15"
+    ],
+    [
+     "Dividend and distributions from investments",
+     "Cash flow from investing activities",
+     "20",
+     "16"
+    ],
+    [
+     "Total net cash inflow/(outflow) from investing activities",
+     "Cash flow from investing activities",
+     "(4,233)",
+     "(1,229)"
+    ],
+    [
+     "Issue of share capital",
+     "Cash flow from financing activities",
+     "15",
+     "20"
+    ],
+    [
+     "Repayment of long-term loans",
+     "Cash flow from financing activities",
+     "(1,400)",
+     "(1,615)"
+    ],
+    [
+     "Issue of long-term notes",
+     "Cash flow from financing activities",
+     "1,979",
+     "1,075"
+    ],
+    [
+     "Net increase/(decrease) in short-term loans",
+     "Cash flow from financing activities",
+     "1,085",
+     "(811)"
+    ],
+    [
+     "Increase in other short-term loans",
+     "Cash flow from financing activities",
+     "130",
+     "266"
+    ],
+    [
+     "Repayment of other short-term loans",
+     "Cash flow from financing activities",
+     "(288)",
+     "(81)"
+    ],
+    [
+     "Repayment of lease liabilities",
+     "Cash flow from financing activities",
+     "(241)",
+     "(226)"
+    ],
+    [
+     "Interest paid",
+     "Cash flow from financing activities",
+     "(679)",
+     "(632)"
+    ],
+    [
+     "Dividends paid to shareholders",
+     "Cash flow from financing activities",
+     "(2,564)",
+     "(2,444)"
+    ],
+    [
+     "Purchase of treasury shares",
+     "Cash flow from financing activities",
+     "(1,377)",
+     "–"
+    ],
+    [
+     "Distribution to non-controlling interests",
+     "Cash flow from financing activities",
+     "(391)",
+     "(416)"
+    ],
+    [
+     "Contributions from non-controlling interests",
+     "Cash flow from financing activities",
+     "–",
+     "9"
+    ],
+    [
+     "Other financing items",
+     "Cash flow from financing activities",
+     "46",
+     "129"
+    ],
+    [
+     "Total net cash inflow/(outflow) from financing activities",
+     "Cash flow from financing activities",
+     "(3,685)",
+     "(4,726)"
+    ],
+    [
+     "Increase/(decrease) in cash and bank overdrafts in the year",
+     "Cash flow from financing activities",
+     "(177)",
+     "599"
+    ],
+    [
+     "Cash and bank overdrafts at beginning of the year",
+     "Cash flow from financing activities",
+     "3,403",
+     "2,858"
+    ],
+    [
+     "Exchange adjustments",
+     "Cash flow from financing activities",
+     "(19)",
+     "(54)"
+    ],
+    [
+     "Increase/(decrease) in cash and bank overdrafts in the year",
+     "Cash flow from financing activities",
+     "(177)",
+     "599"
+    ],
+    [
+     "Cash and bank overdrafts at end of the year",
+     "Cash flow from financing activities",
+     "3,207",
+     "3,403"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Cash and bank overdrafts at end of year comprise:",
+     "3,397",
+     "3,870"
+    ],
+    [
+     "Overdrafts",
+     "Cash and bank overdrafts at end of year comprise:",
+     "(190)",
+     "(467)"
+    ],
+    [
+     "[subtotal]",
+     "Cash and bank overdrafts at end of year comprise:",
+     "3,207",
+     "3,403"
+    ]
+   ],
+   "pages": [
+    3
+   ],
+   "unit_text": "2025 2024\nGBP million\n2025 2024\nGBP million\nProfit after tax 6,289 2,951\nTax on profits 1,112 526\nShare of after tax loss/(profit) of associates and joint ventures (1) 3\n(Profit)/loss on disposal of interest in associates and joint ventures – (6)\nNet finance expense 532 547\nDepreciation, amortisation and other adjusting items 3,778 2,985\n(Increase)/decrease in working capital (622) (175)\nContingent consideration paid (1,330) (1,235)\nIncrease/(decrease) in other net liabilities (excluding contingent consideration paid) (815) 2,265\nCash generated from operations 8,943 7,861"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "2025 2024",
+    "GBP million"
+   ],
+   "lines": [
+    [
+     "TURNOVER",
+     "GBP million",
+     "32,667",
+     "31,376"
+    ],
+    [
+     "Cost of sales",
+     "GBP million",
+     "(9,017)",
+     "(9,048)"
+    ],
+    [
+     "Gross profit",
+     "GBP million",
+     "23,650",
+     "22,328"
+    ],
+    [
+     "Selling, general and administration",
+     "GBP million",
+     "(9,088)",
+     "(11,015)"
+    ],
+    [
+     "Research and development",
+     "GBP million",
+     "(7,525)",
+     "(6,401)"
+    ],
+    [
+     "Royalty income",
+     "GBP million",
+     "879",
+     "639"
+    ],
+    [
+     "Other operating income/(expense)",
+     "GBP million",
+     "16",
+     "(1,530)"
+    ],
+    [
+     "OPERATING PROFIT",
+     "GBP million",
+     "7,932",
+     "4,021"
+    ],
+    [
+     "Finance income",
+     "GBP million",
+     "169",
+     "122"
+    ],
+    [
+     "Finance expense",
+     "GBP million",
+     "(701)",
+     "(669)"
+    ],
+    [
+     "Share of after tax profit/(loss) of associates and joint ventures",
+     "GBP million",
+     "1",
+     "(3)"
+    ],
+    [
+     "Profit/(loss) on disposal of interests in associates and joint ventures",
+     "GBP million",
+     "–",
+     "6"
+    ],
+    [
+     "PROFIT BEFORE TAXATION",
+     "GBP million",
+     "7,401",
+     "3,477"
+    ],
+    [
+     "Taxation",
+     "GBP million",
+     "(1,112)",
+     "(526)"
+    ],
+    [
+     "PROFIT AFTER TAXATION",
+     "Tax rate %",
+     "6,289",
+     "2,951"
+    ],
+    [
+     "Profit attributable to non-controlling interests",
+     "Tax rate %",
+     "573",
+     "376"
+    ],
+    [
+     "Profit attributable to shareholders",
+     "Tax rate %",
+     "5,716",
+     "2,575"
+    ],
+    [
+     "[subtotal]",
+     "Tax rate %",
+     "6,289",
+     "2,951"
+    ],
+    [
+     "EARNINGS PER SHARE",
+     "Tax rate %",
+     "1.411",
+     "0.632"
+    ],
+    [
+     "Diluted earnings per share",
+     "Tax rate %",
+     "1.388",
+     "0.622"
+    ]
+   ],
+   "pages": [
+    1
+   ],
+   "unit_text": "2025 2024\nGBP million\n2025 2024\nGBP million\nTURNOVER 32,667 31,376\nCost of sales (9,017) (9,048)\nGross profit 23,650 22,328\nSelling, general and administration (9,088) (11,015)\nResearch and development (7,525) (6,401)\nRoyalty income 879 639\nOther operating income/(expense) 16 (1,530)\nOPERATING PROFIT 7,932 4,021\nFinance income 169 122\nFinance expense (701) (669)"
+  }
+ },
+ "status": "failed",
+ "style": "ifrs",
+ "title": "FINAL RESULTS a5979rv2.htm",
+ "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426000892/a5979rv2.htm",
+ "warnings": []
+}

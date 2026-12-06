@@ -1,0 +1,855 @@
+{
+ "check_version": 3,
+ "doc": "2024-H1",
+ "fiscal_year": 2024,
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    13
+   ],
+   "inventories": [
+    7
+   ],
+   "receivables": [
+    8
+   ],
+   "total_assets": [
+    15
+   ],
+   "total_current_assets": [
+    14
+   ],
+   "total_current_liabilities": [
+    33
+   ],
+   "total_debt": [
+    21,
+    27
+   ],
+   "total_equity": [
+    20
+   ],
+   "total_liabilities": [
+    34
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    17
+   ],
+   "capex": [
+    9,
+    10
+   ],
+   "cfo": [
+    8
+   ],
+   "dividends_paid": [
+    18
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    12
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    10
+   ],
+   "net_income": [
+    18
+   ],
+   "pretax_income": [
+    9
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    4
+   ],
+   "sga": [
+    3,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash at bank"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade receivables"
+   ],
+   "total_assets": [
+    "TOTAL ASSETS"
+   ],
+   "total_current_assets": [
+    "TOTAL CURRENT ASSETS"
+   ],
+   "total_current_liabilities": [
+    "Total current liabilities"
+   ],
+   "total_debt": [
+    "Borrowings",
+    "Borrowings"
+   ],
+   "total_equity": [
+    "TOTAL EQUITY"
+   ],
+   "total_liabilities": [
+    "TOTAL LIABILITIES"
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    "Purchase of treasury shares"
+   ],
+   "capex": [
+    "Purchase of intangible assets",
+    "Purchase of property, plant and equipment"
+   ],
+   "cfo": [
+    "Net cash generated from operating activities"
+   ],
+   "dividends_paid": [
+    "Dividends paid"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of goods sold"
+   ],
+   "eps_diluted": [
+    "Diluted earnings per share (DKK)"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income taxes"
+   ],
+   "net_income": [
+    "Net profit"
+   ],
+   "pretax_income": [
+    "Profit before income taxes"
+   ],
+   "revenue": [
+    "Net sales"
+   ],
+   "rnd": [
+    "Research and development costs1"
+   ],
+   "sga": [
+    "Sales and distribution costs",
+    "Administrative costs"
+   ]
+  }
+ },
+ "mapping_source": "沿用 2024-Q1 的对照（版式相同）；GPT 对照",
+ "months": 6,
+ "parse_version": 2,
+ "period_end": "2024-06-30",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2024-08-07",
+ "restatement_texts": [
+  "me Remeasurements of defined benefit obligations (34) 30 Items that will not be reclassified subsequently to the income statement (34) 30 Exchange rate adjustments of in",
+  "Other items – 4 Income tax related to these items 626 (359) Items that will be reclassified subsequently to the Income statement (1,349) (542) Other comprehensive incom"
+ ],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "89248f3034125a01",
+  "cashflow": "90f738186d8a2d8e",
+  "income": "40e52cf9f8ac289f"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "2024 2023",
+    "DKK million"
+   ],
+   "lines": [
+    [
+     "Intangible assets",
+     "DKK million",
+     "55,501",
+     "60,406"
+    ],
+    [
+     "Property, plant and equipment",
+     "DKK million",
+     "109,980",
+     "90,961"
+    ],
+    [
+     "Investments in associated companies",
+     "DKK million",
+     "412",
+     "410"
+    ],
+    [
+     "Deferred income tax assets",
+     "DKK million",
+     "22,565",
+     "20,380"
+    ],
+    [
+     "Other receivables and prepayments",
+     "DKK million",
+     "2,178",
+     "1,430"
+    ],
+    [
+     "Other financial assets",
+     "DKK million",
+     "1,247",
+     "1,253"
+    ],
+    [
+     "TOTAL NON-CURRENT ASSETS",
+     "DKK million",
+     "191,883",
+     "174,840"
+    ],
+    [
+     "Inventories",
+     "DKK million",
+     "36,356",
+     "31,811"
+    ],
+    [
+     "Trade receivables",
+     "DKK million",
+     "63,565",
+     "64,770"
+    ],
+    [
+     "Tax receivables",
+     "DKK million",
+     "2,898",
+     "2,423"
+    ],
+    [
+     "Other receivables and prepayments",
+     "DKK million",
+     "9,667",
+     "8,068"
+    ],
+    [
+     "Marketable securities",
+     "DKK million",
+     "9,833",
+     "15,838"
+    ],
+    [
+     "Derivative financial instruments",
+     "DKK million",
+     "2,360",
+     "2,344"
+    ],
+    [
+     "Cash at bank",
+     "DKK million",
+     "52,821",
+     "14,392"
+    ],
+    [
+     "TOTAL CURRENT ASSETS",
+     "DKK million",
+     "177,500",
+     "139,646"
+    ],
+    [
+     "TOTAL ASSETS",
+     "DKK million",
+     "369,383",
+     "314,486"
+    ],
+    [
+     "Share capital",
+     "EQUITY AND LIABILITIES",
+     "446",
+     "451"
+    ],
+    [
+     "Treasury shares",
+     "EQUITY AND LIABILITIES",
+     "(1)",
+     "(5)"
+    ],
+    [
+     "Retained earnings",
+     "EQUITY AND LIABILITIES",
+     "112,150",
+     "104,839"
+    ],
+    [
+     "Other reserves",
+     "EQUITY AND LIABILITIES",
+     "(73)",
+     "1,276"
+    ],
+    [
+     "TOTAL EQUITY",
+     "EQUITY AND LIABILITIES",
+     "112,522",
+     "106,561"
+    ],
+    [
+     "Borrowings",
+     "EQUITY AND LIABILITIES",
+     "51,608",
+     "20,528"
+    ],
+    [
+     "Deferred income tax liabilities",
+     "EQUITY AND LIABILITIES",
+     "9,037",
+     "10,162"
+    ],
+    [
+     "Retirement benefit obligations",
+     "EQUITY AND LIABILITIES",
+     "763",
+     "742"
+    ],
+    [
+     "Other liabilities",
+     "EQUITY AND LIABILITIES",
+     "16",
+     "189"
+    ],
+    [
+     "Provisions",
+     "EQUITY AND LIABILITIES",
+     "7,528",
+     "6,649"
+    ],
+    [
+     "Total non-current liabilities",
+     "EQUITY AND LIABILITIES",
+     "68,952",
+     "38,270"
+    ],
+    [
+     "Borrowings",
+     "EQUITY AND LIABILITIES",
+     "5,452",
+     "6,478"
+    ],
+    [
+     "Trade payables",
+     "EQUITY AND LIABILITIES",
+     "29,759",
+     "25,606"
+    ],
+    [
+     "Tax payables",
+     "EQUITY AND LIABILITIES",
+     "5,906",
+     "7,116"
+    ],
+    [
+     "Other liabilities",
+     "EQUITY AND LIABILITIES",
+     "29,937",
+     "28,705"
+    ],
+    [
+     "Derivative financial instruments",
+     "EQUITY AND LIABILITIES",
+     "2,363",
+     "1,272"
+    ],
+    [
+     "Provisions",
+     "EQUITY AND LIABILITIES",
+     "114,492",
+     "100,478"
+    ],
+    [
+     "Total current liabilities",
+     "EQUITY AND LIABILITIES",
+     "187,909",
+     "169,655"
+    ],
+    [
+     "TOTAL LIABILITIES",
+     "EQUITY AND LIABILITIES",
+     "256,861",
+     "207,925"
+    ],
+    [
+     "TOTAL EQUITY AND LIABILITIES",
+     "EQUITY AND LIABILITIES",
+     "369,383",
+     "314,486"
+    ]
+   ],
+   "pages": [
+    3
+   ],
+   "unit_text": "2024 2023\nDKK million\n2024 2023\nDKK million\nIntangible assets 55,501 60,406\nProperty, plant and equipment 109,980 90,961\nInvestments in associated companies 412 410\nDeferred income tax assets 22,565 20,380\nOther receivables and prepayments 2,178 1,430\nOther financial assets 1,247 1,253\nTOTAL NON-CURRENT ASSETS 191,883 174,840\nInventories 36,356 31,811\nTrade receivables 63,565 64,770\nTax receivables 2,898 2,423"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "2024 2023",
+    "DKK million"
+   ],
+   "lines": [
+    [
+     "Net profit",
+     "DKK million",
+     "45,457",
+     "39,242"
+    ],
+    [
+     "Income taxes in the Income Statement",
+     "Adjustment for non-cash items:",
+     "11,793",
+     "9,749"
+    ],
+    [
+     "Depreciation, amortisation and impairment losses",
+     "Adjustment for non-cash items:",
+     "11,759",
+     "3,896"
+    ],
+    [
+     "Other non-cash items",
+     "Adjustment for non-cash items:",
+     "11,297",
+     "30,935"
+    ],
+    [
+     "Change in working capital",
+     "Adjustment for non-cash items:",
+     "249",
+     "(14,231)"
+    ],
+    [
+     "Interest received",
+     "Adjustment for non-cash items:",
+     "547",
+     "409"
+    ],
+    [
+     "Interest paid",
+     "Adjustment for non-cash items:",
+     "(217)",
+     "(262)"
+    ],
+    [
+     "Income taxes paid",
+     "Adjustment for non-cash items:",
+     "(16,068)",
+     "(11,347)"
+    ],
+    [
+     "Net cash generated from operating activities",
+     "Adjustment for non-cash items:",
+     "64,817",
+     "58,391"
+    ],
+    [
+     "Purchase of intangible assets",
+     "Adjustment for non-cash items:",
+     "(3,303)",
+     "(1,265)"
+    ],
+    [
+     "Purchase of property, plant and equipment",
+     "Adjustment for non-cash items:",
+     "(18,944)",
+     "(10,571)"
+    ],
+    [
+     "Acquisition of businesses",
+     "Adjustment for non-cash items:",
+     "(668)",
+     "–"
+    ],
+    [
+     "Proceeds from other financial assets",
+     "Adjustment for non-cash items:",
+     "–",
+     "33"
+    ],
+    [
+     "Purchase of other financial assets",
+     "Adjustment for non-cash items:",
+     "(32)",
+     "(251)"
+    ],
+    [
+     "Purchase of marketable securities",
+     "Adjustment for non-cash items:",
+     "(10,993)",
+     "(7,259)"
+    ],
+    [
+     "Sale of marketable securities",
+     "Adjustment for non-cash items:",
+     "17,165",
+     "3,381"
+    ],
+    [
+     "Net cash used in investing activities",
+     "Adjustment for non-cash items:",
+     "(16,775)",
+     "(15,932)"
+    ],
+    [
+     "Purchase of treasury shares",
+     "Adjustment for non-cash items:",
+     "(10,285)",
+     "(14,022)"
+    ],
+    [
+     "Dividends paid",
+     "Adjustment for non-cash items:",
+     "(28,557)",
+     "(18,337)"
+    ],
+    [
+     "Proceeds from issue of bonds",
+     "Adjustment for non-cash items:",
+     "34,513",
+     "–"
+    ],
+    [
+     "Repayment of borrowings",
+     "Adjustment for non-cash items:",
+     "(5,370)",
+     "(851)"
+    ],
+    [
+     "Net cash used in financing activities",
+     "Adjustment for non-cash items:",
+     "(9,699)",
+     "(33,210)"
+    ],
+    [
+     "Net cash generated from activities",
+     "Adjustment for non-cash items:",
+     "38,343",
+     "9,249"
+    ],
+    [
+     "Cash and cash equivalents at the beginning of the year",
+     "Adjustment for non-cash items:",
+     "14,392",
+     "12,653"
+    ],
+    [
+     "Exchange gain/(loss) on cash and cash equivalents",
+     "Adjustment for non-cash items:",
+     "86",
+     "(328)"
+    ],
+    [
+     "Cash and cash equivalents at the end of the period",
+     "Adjustment for non-cash items:",
+     "52,821",
+     "21,574"
+    ]
+   ],
+   "pages": [
+    2
+   ],
+   "unit_text": "2024 2023\nDKK million\n2024 2023\nDKK million\nNet profit 45,457 39,242\nAdjustment for non-cash items:\nIncome taxes in the Income Statement 11,793 9,749\nDepreciation, amortisation and impairment losses 11,759 3,896\nOther non-cash items 11,297 30,935\nChange in working capital 249 (14,231)\nInterest received 547 409\nInterest paid (217) (262)\nIncome taxes paid (16,068) (11,347)\nNet cash generated from operating activities 64,817 58,391"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "2024 2023",
+    "DKK million"
+   ],
+   "lines": [
+    [
+     "Net sales",
+     "DKK million",
+     "133,409",
+     "107,667"
+    ],
+    [
+     "Cost of goods sold",
+     "DKK million",
+     "(20,190)",
+     "(16,038)"
+    ],
+    [
+     "Gross profit",
+     "DKK million",
+     "113,219",
+     "91,629"
+    ],
+    [
+     "Sales and distribution costs",
+     "DKK million",
+     "(28,190)",
+     "(26,754)"
+    ],
+    [
+     "Research and development costs1",
+     "DKK million",
+     "(24,772)",
+     "(13,855)"
+    ],
+    [
+     "Administrative costs",
+     "DKK million",
+     "(2,314)",
+     "(2,143)"
+    ],
+    [
+     "Other operating income and expenses",
+     "DKK million",
+     "(163)",
+     "18"
+    ],
+    [
+     "Financial income",
+     "DKK million",
+     "3,106",
+     "571"
+    ],
+    [
+     "Financial expenses",
+     "DKK million",
+     "(3,636)",
+     "(475)"
+    ],
+    [
+     "Profit before income taxes",
+     "DKK million",
+     "57,250",
+     "48,991"
+    ],
+    [
+     "Income taxes",
+     "DKK million",
+     "(11,793)",
+     "(9,749)"
+    ],
+    [
+     "Basic earnings per share (DKK)",
+     "DKK million",
+     "10.20",
+     "8.73"
+    ],
+    [
+     "Diluted earnings per share (DKK)",
+     "DKK million",
+     "10.17",
+     "8.71"
+    ],
+    [
+     "Diabetes and Obesity care",
+     "Segment sales:",
+     "125,049",
+     "98,977"
+    ],
+    [
+     "Rare disease",
+     "Segment sales:",
+     "8,360",
+     "8,690"
+    ],
+    [
+     "Diabetes and Obesity care",
+     "Segment operating profit:",
+     "58,202",
+     "46,870"
+    ],
+    [
+     "Rare disease",
+     "Operating margin",
+     "(422)",
+     "2,025"
+    ],
+    [
+     "Total segment operating profit",
+     "Operating margin",
+     "57,780",
+     "48,895"
+    ],
+    [
+     "Net profit",
+     "Statement of comprehensive income",
+     "45,457",
+     "39,242"
+    ],
+    [
+     "Remeasurements of defined benefit obligations",
+     "Other comprehensive income",
+     "(34)",
+     "30"
+    ],
+    [
+     "Items that will not be reclassified subsequently to the income statement",
+     "Other comprehensive income",
+     "(34)",
+     "30"
+    ],
+    [
+     "Exchange rate adjustments of investments in subsidiaries",
+     "Other comprehensive income",
+     "1,194",
+     "(957)"
+    ],
+    [
+     "Realisation of previously deferred (gains)/losses",
+     "Cash flow hedges:",
+     "(679)",
+     "281"
+    ],
+    [
+     "Deferred gains/(losses) incurred during the period",
+     "Cash flow hedges:",
+     "(2,490)",
+     "489"
+    ],
+    [
+     "Other items",
+     "Cash flow hedges:",
+     "–",
+     "4"
+    ],
+    [
+     "Income tax related to these items",
+     "Cash flow hedges:",
+     "626",
+     "(359)"
+    ],
+    [
+     "Items that will be reclassified subsequently to the Income statement",
+     "Cash flow hedges:",
+     "(1,349)",
+     "(542)"
+    ],
+    [
+     "Other comprehensive income",
+     "Cash flow hedges:",
+     "(1,383)",
+     "(512)"
+    ],
+    [
+     "TOTAL COMPREHENSIVE INCOME",
+     "Cash flow hedges:",
+     "44,074",
+     "38,730"
+    ]
+   ],
+   "pages": [
+    1
+   ],
+   "unit_text": "2024 2023\nDKK million\n2024 2023\nDKK million\nNet sales 133,409 107,667\nCost of goods sold (20,190) (16,038)\nGross profit 113,219 91,629\nSales and distribution costs (28,190) (26,754)\nResearch and development costs1 (24,772) (13,855)\nAdministrative costs (2,314) (2,143)\nOther operating income and expenses (163) 18\nFinancial income 3,106 571\nFinancial expenses (3,636) (475)\nProfit before income taxes 57,250 48,991"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 1.0,
+  "cashflow": 1.0,
+  "income": 0.01
+ },
+ "style": "ifrs",
+ "title": "6-K caq22024.htm",
+ "unit": {
+  "currency": "DKK",
+  "eps_unit": "yuan",
+  "scale": 1.0,
+  "text": "DKK million"
+ },
+ "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828024035364/caq22024.htm",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 52821.0,
+    "equity_parent": 112522.0,
+    "inventories": 36356.0,
+    "receivables": 63565.0,
+    "short_term_investments": null,
+    "total_assets": 369383.0,
+    "total_current_assets": 177500.0,
+    "total_current_liabilities": 187909.0,
+    "total_debt": 57060.0,
+    "total_equity": 112522.0,
+    "total_liabilities": 256861.0
+   },
+   "prior": {
+    "cash": 14392.0,
+    "equity_parent": 106561.0,
+    "inventories": 31811.0,
+    "receivables": 64770.0,
+    "short_term_investments": null,
+    "total_assets": 314486.0,
+    "total_current_assets": 139646.0,
+    "total_current_liabilities": 169655.0,
+    "total_debt": 27006.0,
+    "total_equity": 106561.0,
+    "total_liabilities": 207925.0
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 10285.0,
+    "capex": 22247.0,
+    "cfo": 64817.0,
+    "dividends_paid": 28557.0
+   },
+   "prior": {
+    "buybacks": 14022.0,
+    "capex": 11836.0,
+    "cfo": 58391.0,
+    "dividends_paid": 18337.0
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 20190.0,
+    "eps_diluted": 10.17,
+    "gross_profit": 113219.0,
+    "income_tax": 11793.0,
+    "net_income": 45457.0,
+    "net_income_parent": 45457.0,
+    "operating_income": null,
+    "pretax_income": 57250.0,
+    "revenue": 133409.0,
+    "rnd": 24772.0,
+    "sga": 30504.0
+   },
+   "prior": {
+    "cost_of_sales": 16038.0,
+    "eps_diluted": 8.71,
+    "gross_profit": 91629.0,
+    "income_tax": 9749.0,
+    "net_income": 39242.0,
+    "net_income_parent": 39242.0,
+    "operating_income": null,
+    "pretax_income": 48991.0,
+    "revenue": 107667.0,
+    "rnd": 13855.0,
+    "sga": 28897.0
+   }
+  }
+ },
+ "warnings": []
+}

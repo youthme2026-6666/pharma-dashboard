@@ -1,0 +1,838 @@
+{
+ "check_version": 3,
+ "doc": "2026-H1",
+ "fiscal_year": 2026,
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    15
+   ],
+   "inventories": [
+    9
+   ],
+   "receivables": [
+    10
+   ],
+   "short_term_investments": [
+    12
+   ],
+   "total_assets": [
+    17
+   ],
+   "total_current_assets": [
+    16
+   ],
+   "total_current_liabilities": [
+    38
+   ],
+   "total_equity": [
+    23
+   ],
+   "total_liabilities": [
+    39
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    29
+   ],
+   "capex": [
+    19,
+    21
+   ],
+   "cfo": [
+    18
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "income_tax": [
+    11
+   ],
+   "net_income": [
+    12
+   ],
+   "operating_income": [
+    7
+   ],
+   "pretax_income": [
+    10
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    2
+   ],
+   "sga": [
+    3,
+    4
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Other financial assets"
+   ],
+   "total_assets": [
+    "Total assets"
+   ],
+   "total_current_assets": [
+    "Total current assets"
+   ],
+   "total_current_liabilities": [
+    "Total current liabilities"
+   ],
+   "total_equity": [
+    "Total equity"
+   ],
+   "total_liabilities": [
+    "Total liabilities"
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    "Share repurchase program"
+   ],
+   "capex": [
+    "Purchase of property, plant and equipment",
+    "Purchase of intangible assets"
+   ],
+   "cfo": [
+    "Net cash flows from / (used in) operating activities"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "income_tax": [
+    "Income taxes"
+   ],
+   "net_income": [
+    "Net loss"
+   ],
+   "operating_income": [
+    "Operating loss"
+   ],
+   "pretax_income": [
+    "Loss before tax"
+   ],
+   "revenue": [
+    "Revenues"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Sales and marketing expenses",
+    "General and administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "沿用 2026-Q1 的对照（版式相同）；GPT 对照",
+ "months": 6,
+ "parse_version": 2,
+ "period_end": "2026-06-30",
+ "problems": [],
+ "processed": "2026-12-06",
+ "published": "2026-08-04",
+ "restatement_texts": [],
+ "retry_version": 1,
+ "signatures": {
+  "balance": "1dfb72b97b59aaad",
+  "cashflow": "913a62bb218a491c",
+  "income": "c5be60f44b6b9fbe"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "2026 2025",
+    "EUR million"
+   ],
+   "lines": [
+    [
+     "Goodwill",
+     "EUR million",
+     "373.3",
+     "367.9"
+    ],
+    [
+     "Other intangible assets",
+     "EUR million",
+     "1,421.6",
+     "1,606.0"
+    ],
+    [
+     "Property, plant and equipment",
+     "EUR million",
+     "1,036.1",
+     "1,080.9"
+    ],
+    [
+     "Right-of-use assets",
+     "EUR million",
+     "182.2",
+     "210.2"
+    ],
+    [
+     "Contract assets",
+     "EUR million",
+     "–",
+     "2.0"
+    ],
+    [
+     "Other financial assets",
+     "EUR million",
+     "2,006.1",
+     "2,554.2"
+    ],
+    [
+     "Other non-financial assets",
+     "EUR million",
+     "10.3",
+     "7.3"
+    ],
+    [
+     "Deferred tax assets",
+     "EUR million",
+     "15.7",
+     "13.5"
+    ],
+    [
+     "Total non-current assets",
+     "EUR million",
+     "5,045.3",
+     "5,842.0"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "100.6",
+     "110.7"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "163.9",
+     "924.2"
+    ],
+    [
+     "Contract assets",
+     "Current assets",
+     "10.4",
+     "8.1"
+    ],
+    [
+     "Other financial assets",
+     "Current assets",
+     "5,037.8",
+     "7,201.8"
+    ],
+    [
+     "Other non-financial assets",
+     "Current assets",
+     "172.7",
+     "173.8"
+    ],
+    [
+     "Income tax assets",
+     "Current assets",
+     "70.9",
+     "52.6"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "9,741.0",
+     "7,675.4"
+    ],
+    [
+     "Total current assets",
+     "Current assets",
+     "15,297.3",
+     "16,146.6"
+    ],
+    [
+     "Total assets",
+     "Current assets",
+     "20,342.6",
+     "21,988.6"
+    ],
+    [
+     "Share capital",
+     "Equity",
+     "259.0",
+     "259.0"
+    ],
+    [
+     "Capital reserve",
+     "Equity",
+     "2,339.1",
+     "2,473.3"
+    ],
+    [
+     "Treasury shares",
+     "Equity",
+     "(7.8)",
+     "(7.7)"
+    ],
+    [
+     "Retained earnings",
+     "Equity",
+     "16,609.2",
+     "17,961.9"
+    ],
+    [
+     "Other reserves",
+     "Equity",
+     "(1,442.0)",
+     "(1,462.3)"
+    ],
+    [
+     "Total equity",
+     "Equity",
+     "17,757.5",
+     "19,224.2"
+    ],
+    [
+     "Lease liabilities, loans and borrowings",
+     "Non-current liabilities",
+     "258.9",
+     "215.2"
+    ],
+    [
+     "Other financial liabilities",
+     "Non-current liabilities",
+     "90.0",
+     "94.9"
+    ],
+    [
+     "Provisions",
+     "Non-current liabilities",
+     "58.6",
+     "35.5"
+    ],
+    [
+     "Contract liabilities",
+     "Non-current liabilities",
+     "87.6",
+     "88.0"
+    ],
+    [
+     "Other non-financial liabilities",
+     "Non-current liabilities",
+     "107.5",
+     "104.2"
+    ],
+    [
+     "Deferred tax liabilities",
+     "Non-current liabilities",
+     "33.3",
+     "84.3"
+    ],
+    [
+     "Total non-current liabilities",
+     "Non-current liabilities",
+     "635.9",
+     "622.1"
+    ],
+    [
+     "Lease liabilities, loans and borrowings",
+     "Current liabilities",
+     "57.2",
+     "52.2"
+    ],
+    [
+     "Trade payables and other payables",
+     "Current liabilities",
+     "646.7",
+     "534.9"
+    ],
+    [
+     "Other financial liabilities",
+     "Current liabilities",
+     "78.3",
+     "351.7"
+    ],
+    [
+     "Income tax liabilities",
+     "Current liabilities",
+     "21.2",
+     "65.6"
+    ],
+    [
+     "Provisions",
+     "Current liabilities",
+     "234.9",
+     "145.3"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "742.5",
+     "754.9"
+    ],
+    [
+     "Other non-financial liabilities",
+     "Current liabilities",
+     "168.4",
+     "237.7"
+    ],
+    [
+     "Total current liabilities",
+     "Current liabilities",
+     "1,949.2",
+     "2,142.3"
+    ],
+    [
+     "Total liabilities",
+     "Current liabilities",
+     "2,585.1",
+     "2,764.4"
+    ],
+    [
+     "Total equity and liabilities",
+     "Current liabilities",
+     "20,342.6",
+     "21,988.6"
+    ]
+   ],
+   "pages": [
+    2
+   ],
+   "unit_text": "2026 2025\nEUR million\n2026 2025\nEUR million\nGoodwill 373.3 367.9\nOther intangible assets 1,421.6 1,606.0\nProperty, plant and equipment 1,036.1 1,080.9\nRight-of-use assets 182.2 210.2\nContract assets – 2.0\nOther financial assets 2,006.1 2,554.2\nOther non-financial assets 10.3 7.3\nDeferred tax assets 15.7 13.5\nTotal non-current assets 5,045.3 5,842.0\nCurrent assets"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "2026 2025",
+    "EUR million"
+   ],
+   "lines": [
+    [
+     "Net loss",
+     "EUR million",
+     "(1,352.7)",
+     "(802.4)"
+    ],
+    [
+     "Income taxes",
+     "EUR million",
+     "(74.1)",
+     "(45.7)"
+    ],
+    [
+     "Loss before tax",
+     "EUR million",
+     "(1,426.8)",
+     "(848.1)"
+    ],
+    [
+     "Share-based payment expenses",
+     "Adjustments to reconcile loss before tax to net cash flows:",
+     "43.7",
+     "54.2"
+    ],
+    [
+     "Net foreign exchange differences",
+     "Adjustments to reconcile loss before tax to net cash flows:",
+     "17.7",
+     "60.5"
+    ],
+    [
+     "Gain on disposal of property, plant and equipment",
+     "Adjustments to reconcile loss before tax to net cash flows:",
+     "(1.0)",
+     "(0.4)"
+    ],
+    [
+     "Finance income excluding foreign exchange differences",
+     "Adjustments to reconcile loss before tax to net cash flows:",
+     "(205.6)",
+     "(228.0)"
+    ],
+    [
+     "Finance expense excluding foreign exchange differences",
+     "Adjustments to reconcile loss before tax to net cash flows:",
+     "19.1",
+     "14.5"
+    ],
+    [
+     "Government and similar grants",
+     "Adjustments to reconcile loss before tax to net cash flows:",
+     "(32.1)",
+     "(33.0)"
+    ],
+    [
+     "Other non-cash income",
+     "Adjustments to reconcile loss before tax to net cash flows:",
+     "–",
+     "(15.0)"
+    ],
+    [
+     "Decrease / (Increase) in trade and other receivables, contract assets and other assets",
+     "Working capital adjustments:",
+     "797.1",
+     "108.4"
+    ],
+    [
+     "Decrease in inventories",
+     "Working capital adjustments:",
+     "10.2",
+     "56.6"
+    ],
+    [
+     "(Decrease) / Increase in trade payables, other financial liabilities, other liabilities, contract liabilities, refund liabilities and provisions",
+     "Working capital adjustments:",
+     "(147.2)",
+     "(72.4)"
+    ],
+    [
+     "Interest received and realized gains from cash and cash equivalents",
+     "Working capital adjustments:",
+     "157.4",
+     "191.7"
+    ],
+    [
+     "Interest paid and realized losses from cash and cash equivalents",
+     "Working capital adjustments:",
+     "(5.6)",
+     "(5.8)"
+    ],
+    [
+     "Income tax paid, net",
+     "Working capital adjustments:",
+     "(57.7)",
+     "(27.1)"
+    ],
+    [
+     "Share-based payments",
+     "Working capital adjustments:",
+     "(15.1)",
+     "(15.1)"
+    ],
+    [
+     "Government and similar grants received",
+     "Working capital adjustments:",
+     "48.0",
+     "31.0"
+    ],
+    [
+     "Net cash flows from / (used in) operating activities",
+     "Working capital adjustments:",
+     "(410.5)",
+     "(634.2)"
+    ],
+    [
+     "Purchase of property, plant and equipment",
+     "Investing activities",
+     "(111.4)",
+     "(76.0)"
+    ],
+    [
+     "Proceeds from sale of property, plant and equipment",
+     "Investing activities",
+     "5.0",
+     "1.0"
+    ],
+    [
+     "Purchase of intangible assets",
+     "Investing activities",
+     "(22.9)",
+     "(572.3)"
+    ],
+    [
+     "Acquisition of subsidiaries and businesses, net of cash acquired",
+     "Investing activities",
+     "–",
+     "(78.5)"
+    ],
+    [
+     "Investment in other financial assets",
+     "Investing activities",
+     "(3,606.1)",
+     "(4,177.7)"
+    ],
+    [
+     "Proceeds from maturity of other financial assets",
+     "Investing activities",
+     "6,285.9",
+     "6,085.9"
+    ],
+    [
+     "Net cash flows from / (used in) investing activities",
+     "Investing activities",
+     "2,550.5",
+     "1,182.4"
+    ],
+    [
+     "Proceeds from loans and borrowings",
+     "Financing activities",
+     "76.2",
+     "–"
+    ],
+    [
+     "Repayment of loans and borrowings",
+     "Financing activities",
+     "(5.9)",
+     "(8.2)"
+    ],
+    [
+     "Payments related to lease liabilities",
+     "Financing activities",
+     "(23.2)",
+     "(18.9)"
+    ],
+    [
+     "Share repurchase program",
+     "Financing activities",
+     "(129.2)",
+     "–"
+    ],
+    [
+     "Net cash flows used in financing activities",
+     "Financing activities",
+     "(82.1)",
+     "(27.1)"
+    ],
+    [
+     "Net increase / (decrease) in cash and cash equivalents",
+     "Financing activities",
+     "2,057.9",
+     "521.1"
+    ],
+    [
+     "Change in cash and cash equivalents resulting from exchange rate differences",
+     "Financing activities",
+     "(6.7)",
+     "(6.9)"
+    ],
+    [
+     "Change in cash and cash equivalents resulting from other valuation effects",
+     "Financing activities",
+     "14.4",
+     "(6.6)"
+    ],
+    [
+     "Cash and cash equivalents at the beginning of the period",
+     "Financing activities",
+     "7,675.4",
+     "9,761.9"
+    ],
+    [
+     "Cash and cash equivalents as of June",
+     "Financing activities",
+     "9,741.0",
+     "10,269.5"
+    ]
+   ],
+   "pages": [
+    3
+   ],
+   "unit_text": "2026 2025\nEUR million\n2026 2025\nEUR million\nNet loss (1,352.7) (802.4)\nIncome taxes (74.1) (45.7)\nLoss before tax (1,426.8) (848.1)\nAdjustments to reconcile loss before tax to net cash flows:\nShare-based payment expenses 43.7 54.2\nNet foreign exchange differences 17.7 60.5\nGain on disposal of property, plant and equipment (1.0) (0.4)\nFinance income excluding foreign exchange differences (205.6) (228.0)\nFinance expense excluding foreign exchange differences 19.1 14.5\nGovernment and similar grants (32.1) (33.0)"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "2026 2025",
+    "EUR million"
+   ],
+   "lines": [
+    [
+     "Revenues",
+     "EUR million",
+     "223.7",
+     "443.6"
+    ],
+    [
+     "Cost of sales",
+     "EUR million",
+     "(168.4)",
+     "(160.2)"
+    ],
+    [
+     "Research and development expenses",
+     "EUR million",
+     "(1,108.0)",
+     "(1,034.7)"
+    ],
+    [
+     "Sales and marketing expenses",
+     "EUR million",
+     "(68.0)",
+     "(33.4)"
+    ],
+    [
+     "General and administrative expenses",
+     "EUR million",
+     "(280.6)",
+     "(224.6)"
+    ],
+    [
+     "Other operating expenses",
+     "EUR million",
+     "(281.3)",
+     "(165.7)"
+    ],
+    [
+     "Other operating income",
+     "EUR million",
+     "57.0",
+     "139.8"
+    ],
+    [
+     "Operating loss",
+     "EUR million",
+     "(1,625.6)",
+     "(1,035.2)"
+    ],
+    [
+     "Finance income",
+     "EUR million",
+     "217.9",
+     "228.0"
+    ],
+    [
+     "Finance expenses",
+     "EUR million",
+     "(19.1)",
+     "(40.9)"
+    ],
+    [
+     "Loss before tax",
+     "EUR million",
+     "(1,426.8)",
+     "(848.1)"
+    ],
+    [
+     "Income taxes",
+     "EUR million",
+     "74.1",
+     "45.7"
+    ],
+    [
+     "Net loss",
+     "EUR million",
+     "(1,352.7)",
+     "(802.4)"
+    ],
+    [
+     "Basic and diluted loss per share",
+     "Loss per share",
+     "(5.34)",
+     "(3.33)"
+    ]
+   ],
+   "pages": [
+    1
+   ],
+   "unit_text": "2026 2025\nEUR million\n2026 2025\nEUR million\nRevenues 223.7 443.6\nCost of sales (168.4) (160.2)\nResearch and development expenses (1,108.0) (1,034.7)\nSales and marketing expenses (68.0) (33.4)\nGeneral and administrative expenses (280.6) (224.6)\nOther operating expenses (281.3) (165.7)\nOther operating income 57.0 139.8\nOperating loss (1,625.6) (1,035.2)\nFinance income 217.9 228.0\nFinance expenses (19.1) (40.9)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.1,
+  "cashflow": 0.1,
+  "income": 0.01
+ },
+ "style": "ifrs",
+ "title": "6-K form6-kq22026quarterlyrepo.htm",
+ "unit": {
+  "currency": "EUR",
+  "eps_unit": "yuan",
+  "scale": 1.0,
+  "text": "EUR million"
+ },
+ "url": "https://www.sec.gov/Archives/edgar/data/1776985/000177698526000055/bntxq22026ex991quarterlyre.htm",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 9741.0,
+    "equity_parent": 17757.5,
+    "inventories": 100.6,
+    "receivables": 163.9,
+    "short_term_investments": 5037.8,
+    "total_assets": 20342.6,
+    "total_current_assets": 15297.3,
+    "total_current_liabilities": 1949.2,
+    "total_debt": null,
+    "total_equity": 17757.5,
+    "total_liabilities": 2585.1
+   },
+   "prior": {
+    "cash": 7675.4,
+    "equity_parent": 19224.2,
+    "inventories": 110.7,
+    "receivables": 924.2,
+    "short_term_investments": 7201.8,
+    "total_assets": 21988.6,
+    "total_current_assets": 16146.6,
+    "total_current_liabilities": 2142.3,
+    "total_debt": null,
+    "total_equity": 19224.2,
+    "total_liabilities": 2764.4
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 129.2,
+    "capex": 134.3,
+    "cfo": -410.5,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": -0.0,
+    "capex": 648.3,
+    "cfo": -634.2,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 168.4,
+    "eps_diluted": null,
+    "gross_profit": 55.29999999999998,
+    "income_tax": -74.1,
+    "net_income": -1352.7,
+    "net_income_parent": -1352.7,
+    "operating_income": -1625.6,
+    "pretax_income": -1426.8,
+    "revenue": 223.7,
+    "rnd": 1108.0,
+    "sga": 348.6
+   },
+   "prior": {
+    "cost_of_sales": 160.2,
+    "eps_diluted": null,
+    "gross_profit": 283.40000000000003,
+    "income_tax": -45.7,
+    "net_income": -802.4,
+    "net_income_parent": -802.4,
+    "operating_income": -1035.2,
+    "pretax_income": -848.1,
+    "revenue": 443.6,
+    "rnd": 1034.7,
+    "sga": 258.0
+   }
+  }
+ },
+ "warnings": []
+}
