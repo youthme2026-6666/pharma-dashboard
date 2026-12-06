@@ -14,13 +14,21 @@
     "product|AIApplications": "AI应用",
     "product|DataAndApplications": "数据与应用",
     "product|Diagnostics": "诊断业务",
+    "product|Genomic": "基因组学服务",
     "product|InsightsProduct": "洞察产品",
     "product|NextProduct": "Next产品",
     "product|TrialsProduct": "临床试验产品"
   },
   "periods": 18,
   "product_groups": {},
-  "segment_exclude": {},
+  "segment_exclude": {
+    "product": [
+      "tem:DataAndOtherMember",
+      "tem:GenomicsProductMember",
+      "tem:InsightsProductMember",
+      "tem:TrialsProductMember"
+    ]
+  },
   "sic": "Services-Computer Programming, Data Processing, Etc.",
   "ticker": "TEM"
 }
