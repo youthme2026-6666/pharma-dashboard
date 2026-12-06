@@ -13,6 +13,7 @@
 - basis：reported（报告原文直接给出）或 derived（推算，例如第四季度 = 全年 − 前三季度，下半年 = 全年 − 上半年，单季现金流 = 年初至今相减）。
 - source：数据出处（文件网址或申报编号），方便追溯。
 - 某项公司没有披露就留空，不填 0。
+- balance 的 temporary_equity 是夹层权益（可赎回少数股东权益、上市前的可转换优先股等），恒等式为 资产 = 负债 + 夹层权益 + 权益。
 - 行的唯一键：income/cashflow 为 (fiscal_year, fiscal_period)；balance 为 period_end；segments 为 (fiscal_year, fiscal_period, axis, member)。
 """
 
@@ -21,7 +22,7 @@ INCOME = ["revenue", "cost_of_sales", "gross_profit", "rnd", "sga", "acquired_ip
           "income_tax", "net_income", "net_income_parent", "eps_diluted", "shares_diluted"]
 BALANCE_PERIOD = ["fiscal_year", "fiscal_period", "period_end", "currency", "unit", "source"]
 BALANCE = ["cash", "short_term_investments", "cash_and_sti", "receivables", "inventories", "total_current_assets", "total_assets",
-           "total_current_liabilities", "total_debt", "total_liabilities", "total_equity", "equity_parent"]
+           "total_current_liabilities", "total_debt", "total_liabilities", "temporary_equity", "total_equity", "equity_parent"]
 CASHFLOW = ["cfo", "capex", "fcf", "dividends_paid", "buybacks"]
 SEGMENT = ["fiscal_year", "fiscal_period", "period_end", "months", "axis", "member", "name_en", "name_zh", "group", "value",
            "currency", "unit", "basis", "source"]
@@ -92,7 +93,8 @@ def problems(name, rows):
                 out.append("%s：净利润 ≠ 税前利润 − 所得税" % where)
         if name == "balance":
             ta, tl, te = n.get("total_assets"), n.get("total_liabilities"), n.get("total_equity")
-            if None not in (ta, tl, te) and abs(ta - tl - te) > max(2, abs(ta) * 0.001):
+            mz = n.get("temporary_equity") or 0       # 夹层权益（可赎回少数股东权益、上市前的可转换优先股等）列在负债和权益之间
+            if None not in (ta, tl, te) and abs(ta - tl - mz - te) > max(2, abs(ta) * 0.001):
                 out.append("%s：资产 ≠ 负债 + 权益" % where)
     if name == "income":
         out += _quarters_vs_year(rows)

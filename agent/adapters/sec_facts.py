@@ -18,6 +18,8 @@ us-gaap 标准科目，每个数带期间、申报编号（accn）和申报日�
   （利息收支、其他（收益）费用净额等；每期核对组成项之和 = 税前利润，出处列注明“营业利润为推算”）；没单列总负债时，总负债 = 负债和权益合计 − 权益合计；销售费用和管理费用分列时 SG&A 为两者之和；
   没单列合并净利润时，净利润 = 归母净利润 + 少数股东损益；列了毛利、没单列营业成本时，营业成本 = 营收 − 毛利；
   没有少数股东权益时，归母权益 = 权益合计。
+- 原文列了毛利、但第一个候选的营业成本让 营收 − 营业成本 ≠ 毛利 时，在同一份申报里换用能让等式成立的候选科目（营业成本有含/不含摊销两种科目的公司）。
+- 夹层权益：负债和权益合计 − 负债 − 权益 的差额恰好等于申报里列出的夹层权益科目（一项或几项之和）时填入 temporary_equity；否则留空，资产负债表不平照样报错。
 - 公司自定义科目（不在 companyfacts 里）：从每份申报的 XBRL 实例补进来（键 “ext:前缀:本地名”），经核对的覆盖映射才会用到。
 - 净利润 ≠ 税前利润 − 所得税、差额恰好是原文列出的税后项目（终止经营损益、税后列示的权益法投资损益）时：净利润照原文，
   所得税留空（统一格式没有放税后项目的列，留空表示这一期不能用“税前 − 所得税”核对），并在报告里列出；差额解释不了就判为错误。
@@ -93,6 +95,13 @@ INCOME_FIELDS = [f for f, _ in INCOME_MAP]
 ADDITIVE_INCOME = ["revenue", "cost_of_sales", "gross_profit", "rnd", "sga", "acquired_iprd", "operating_income", "pretax_income",
                    "income_tax", "net_income", "net_income_parent"]
 BALANCE_FIELDS = [f for f, _ in BALANCE_MAP]
+# 夹层权益（temporary equity）：在资产负债表上列在负债和权益之间。不同公司用不同科目，有的同时列好几项，
+# 所以不按候选顺序取一个，而是：负债和权益合计 − 负债 − 权益 的差额，恰好等于这份申报里列出的某一项、或几项之和时才采用。
+TEMP_EQUITY_TAGS = ["TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests",
+                    "TemporaryEquityCarryingAmountAttributableToParent", "RedeemableNoncontrollingInterestEquityCarryingAmount",
+                    "RedeemableNoncontrollingInterestEquityPreferredCarryingAmount",
+                    "RedeemableNoncontrollingInterestEquityCommonCarryingAmount",
+                    "RedeemableNoncontrollingInterestEquityOtherCarryingAmount", "TemporaryEquityCarryingAmount"]
 CASHFLOW_FIELDS = ["cfo", "capex", "dividends_paid", "buybacks"]
 ALL_MAPS = INCOME_MAP + AUX_MAP + BALANCE_MAP + CASHFLOW_MAP
 
@@ -334,6 +343,20 @@ def income_values(m, key, vintage, accn=None):
                                                      "equity_method")}
     if out["sga"] is None and aux["ga"] is not None:
         out["sga"] = aux["ga"] + aux["selling"] if aux["selling"] is not None else aux["ga"]
+    rev, cos, gp = out["revenue"], out["cost_of_sales"], out["gross_profit"]
+    if None not in (rev, cos, gp) and abs(rev.v - cos.v - gp.v) > total_tol(rev, cos, gp):
+        # 原文列了毛利、但第一个候选的营业成本对不上（例如 Illumina 的 CostOfGoodsAndServicesSold 不含无形资产摊销，
+        # 利润表上的“营业成本”CostOfRevenue 含摊销）：在同一份申报里换一个能让 营收 − 营业成本 = 毛利 成立的候选科目
+        for tag in m.all["cost_of_sales"]:
+            r = m.f.pick([tag], key, vintage, accn)
+            if r is None or r[2] != accn:
+                continue
+            alt = Value(r[0] / 1e6, [r[2]], [rounding_unit(r[0])])
+            if abs(rev.v - alt.v - gp.v) <= total_tol(rev, alt, gp):
+                out["cost_of_sales"] = alt
+                u = m.used.setdefault("cost_of_sales", {})
+                u[r[1]] = u.get(r[1], 0) + 1
+                break
     if out["gross_profit"] is None and out["revenue"] is not None and out["cost_of_sales"] is not None:
         out["gross_profit"] = out["revenue"] - out["cost_of_sales"]
     if out["cost_of_sales"] is None and out["revenue"] is not None and out["gross_profit"] is not None:
@@ -374,6 +397,18 @@ def balance_values(m, end, vintage):
         out["cash_and_sti"] = out["cash"] + out["short_term_investments"] if out["short_term_investments"] is not None else out["cash"]
     if out["total_liabilities"] is None and le is not None and out["total_equity"] is not None:
         out["total_liabilities"] = le - out["total_equity"]
+    out["temporary_equity"] = None
+    tl, te = out["total_liabilities"], out["total_equity"]
+    if None not in (le, tl, te) and abs(le.v - tl.v - te.v) > total_tol(le, tl, te):
+        found = []
+        for tag in TEMP_EQUITY_TAGS:
+            r = m.f.pick([tag], key, vintage, accn)
+            if r is not None and r[2] == accn and round(r[0]) not in [round(x.v * 1e6) for x in found]:   # 同一个数用两个科目列出时只算一次
+                found.append(Value(r[0] / 1e6, [r[2]], [rounding_unit(r[0])]))
+        for cand in found + ([_sum(found)] if len(found) > 1 else []):
+            if abs(le.v - tl.v - te.v - cand.v) <= total_tol(le, tl, te, cand):
+                out["temporary_equity"] = cand
+                break
     if out["total_debt"] is None:
         cur = m.get("debt_current", key, vintage, accn)
         if cur is None:   # 一年内到期的长期债务和短期借款分列时相加（商业票据通常已含在短期借款里，不另加）
@@ -690,8 +725,8 @@ def build_balance(m, cal, cur, warns, errors):
         for vintage in ("original", "latest"):
             vals = both[vintage]
             last = last or vals
-            ta, tl, te = vals["total_assets"], vals["total_liabilities"], vals["total_equity"]
-            if None in (ta, tl, te) or abs(ta.v - tl.v - te.v) <= total_tol(ta, tl, te):
+            ta, tl, te, mz = vals["total_assets"], vals["total_liabilities"], vals["total_equity"], vals.get("temporary_equity")
+            if None in (ta, tl, te) or abs(ta.v - tl.v - te.v - (mz.v if mz else 0)) <= total_tol(ta, tl, te, mz):
                 chosen = vals
                 break
         if chosen is None:
@@ -703,7 +738,7 @@ def build_balance(m, cal, cur, warns, errors):
         row = {"fiscal_year": str(fy[0]), "fiscal_period": "Q%d" % _quarter_no(fy[1], end), "period_end": end, "currency": cur,
                "unit": "millions", "source": _src(m.f, [chosen["_accn"]], [chosen.get("_filled")])}
         row["_tol"] = {}
-        for field in BALANCE_FIELDS:
+        for field in BALANCE_FIELDS + ["temporary_equity"]:
             v = chosen.get(field)
             row[field] = _num(v)
             if v is not None:

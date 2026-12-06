@@ -134,6 +134,43 @@ class TestStatements(unittest.TestCase):
         self.assertEqual(cash["basis"], "derived")     # 现金流单季 = 年初至今相减
         self.assertAlmostEqual(cash["fcf"], cash["cfo"] - cash["capex"], places=6)
 
+    def test_temporary_equity(self):
+        """夹层权益：负债和权益合计 − 负债 − 权益 的差额恰好是申报里列出的可赎回少数股东权益时，记为 temporary_equity，资产负债表配平；
+        差额对不上任何列出的项目时仍然报错（不放宽核对）。真实案例：GE 医疗、查尔斯河、Ultragenyx、Recursion、Tempus AI。"""
+        cf = json.loads(json.dumps(fixture("lly_companyfacts.json")))
+        g = cf["facts"]["us-gaap"]
+        end = "2026-09-30"
+        le = {f["accn"]: f for f in g["LiabilitiesAndStockholdersEquity"]["units"]["USD"] if f["end"] == end}
+        eq = {f["accn"]: f for f in g["StockholdersEquity"]["units"]["USD"] if f["end"] == end}
+        g["Liabilities"] = {"label": "Liabilities", "units": {"USD": [dict(le[a], val=le[a]["val"] - eq[a]["val"] - 100000000) for a in le]}}
+        g["RedeemableNoncontrollingInterestEquityCarryingAmount"] = {"label": "Redeemable NCI", "units": {"USD": [dict(le[a], val=100000000) for a in le]}}
+        built = F.build_statements(F.Facts(cf), 2021)
+        rows, _ = F.split_tol(built.rows)
+        b = [r for r in rows["balance"] if r["period_end"] == end][0]
+        self.assertEqual(b["temporary_equity"], 100.0)
+        self.assertAlmostEqual(b["total_assets"], b["total_liabilities"] + b["temporary_equity"] + b["total_equity"], places=6)
+        self.assertEqual(S.problems("balance", rows["balance"]), [])
+        self.assertEqual([e for e in built.errors if end in e], [])
+        self.assertTrue(all(r.get("temporary_equity") is None for r in rows["balance"] if r["period_end"] != end))
+        # 差额解释不了：报错
+        g["RedeemableNoncontrollingInterestEquityCarryingAmount"]["units"]["USD"] = [dict(le[a], val=70000000) for a in le]
+        built = F.build_statements(F.Facts(cf), 2021)
+        self.assertTrue(any(end in e and "资产 " in e for e in built.errors))
+
+    def test_cost_of_sales_consistent_with_reported_gross(self):
+        """原文列了毛利、第一个候选的营业成本对不上时，换用同一份申报里能让 营收 − 营业成本 = 毛利 的科目（Illumina：CostOfRevenue 含摊销）。"""
+        cf = json.loads(json.dumps(fixture("lly_companyfacts.json")))
+        g = cf["facts"]["us-gaap"]
+        q = lambda tag: [f for f in g[tag]["units"]["USD"] if f.get("start") == "2026-07-01" and f["end"] == "2026-09-30"]  # noqa: E731
+        rev, cogs = q("Revenues")[0], q("CostOfGoodsAndServicesSold")[0]
+        g["CostOfRevenue"] = {"label": "Cost of revenue", "units": {"USD": [dict(cogs, val=cogs["val"] + 50000000)]}}
+        g["GrossProfit"] = {"label": "Gross profit", "units": {"USD": [dict(rev, val=rev["val"] - cogs["val"] - 50000000)]}}
+        rows, _ = F.split_tol(F.build_statements(F.Facts(cf), 2021).rows)
+        r = row(rows["income"], "2026", "Q3")
+        self.assertAlmostEqual(r["cost_of_sales"], (cogs["val"] + 50000000) / 1e6, places=6)
+        self.assertAlmostEqual(r["revenue"] - r["cost_of_sales"], r["gross_profit"], places=6)
+        self.assertEqual(S.problems("income", [r]), [])
+
     def test_fiscal_calendars(self):
         """财年：美敦力截至 4 月、Veeva 截至 1 月、强生 52/53 周（2022 财年截至 2023-01-01）。"""
         for cid, fy, end in (("mdt", "2026", "2026-04-24"), ("veev", "2026", "2026-01-31"), ("jnj", "2022", "2023-01-01")):
