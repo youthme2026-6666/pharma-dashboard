@@ -8,9 +8,9 @@ name: 医药行业财务看板自动更新
 on:
   schedule:
     - cron: "23 13 * * *"   # 每天 13:23 UTC（北京时间 21:23；美股公司多在美东早上发布业绩）
-  push:                     # 合并改动到 main（页面、程序、公司清单）后马上跑一次，不用等第二天；机器人自己的数据提交不会触发
+  push:                     # 合并改动到 main（页面、程序、公司清单、金字塔与药城模块）后马上跑一次，不用等第二天；机器人自己的数据提交不会触发
     branches: [main]
-    paths: ["page/**", "agent/**", "companies/**", ".github/workflows/update.yml"]
+    paths: ["page/**", "agent/**", "companies/**", "disease_pyramid/**", "yaocheng/**", ".github/workflows/update.yml"]
   workflow_dispatch:
     inputs:
       mode:
@@ -57,6 +57,11 @@ jobs:
         run: python -m unittest discover -s agent/tests -t .
         env:
           DASH_QUIET: "1"
+
+      - name: 疾病金字塔自测（数据规则、构建、全景页导出）
+        run: python -m unittest discover -s tests
+        working-directory: disease_pyramid
+        continue-on-error: true   # 金字塔是独立模块：自测不过只在运行页面上标出来，不挡财务数据的更新
 
       - name: 安装 pypdf（只有港股、A 股适配器用它读定期报告 PDF 的文字）
         run: pip install pypdf==6.21.4

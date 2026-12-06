@@ -16,6 +16,7 @@ import tempfile
 
 from ..pipeline.site import build_site as build_deep_page
 from . import registry as RG
+from . import hub as HB
 from . import pages as PG
 from .pagedata import company_page
 from .store import UnifiedStore
@@ -125,6 +126,14 @@ def build(root, out_dir, reg, updated, data_root=None):
     os.makedirs(out_dir)
     glossary = load_glossary(root)
     pages, total, problems, linked = [], 0, [], set()
+    # 全景页的键要在公司页面之前算好（公司页顶部有“在整个项目里看”）；全景页出错不影响其他页面
+    feed = HB.pyramid_feed(root)
+    v7, v6 = HB.yaocheng_data(root)
+    try:
+        hub_keys = HB.company_keys(root, reg, None if feed.get("error") else feed, v7, v6)
+    except Exception as ex:  # noqa: BLE001
+        problems.append("全景页的公司对照没有生成：%s" % ex)
+        hub_keys = {}
     for co in reg["companies"]:
         if co.get("status") != "active":
             continue
@@ -134,11 +143,12 @@ def build(root, out_dir, reg, updated, data_root=None):
             problems.append("%s 还没有数据，没有生成页面" % co["id"])
             continue
         try:
+            hub = ("../../hub/#" + hub_keys[co["id"]]) if co["id"] in hub_keys else None
             if co["source"] == "lilly_deep":
-                info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary)
+                info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary, hub=hub)
             else:
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
-                                       company=company_page(src, co, glossary))
+                                       company=company_page(src, co, glossary), hub=hub)
         except Exception as ex:  # noqa: BLE001 — 一家公司的页面出错不影响其他公司
             if os.path.isdir(page_dir):
                 shutil.rmtree(page_dir)
@@ -164,7 +174,15 @@ def build(root, out_dir, reg, updated, data_root=None):
         pages.append("compare/index.html")
         total += len(doc.encode("utf-8"))
         features.append(COMPARE_LINK)
-    pyr = build_pyramid(root, out_dir, reg, linked)
+    try:
+        idx = HB.build_index(root, reg, linked, feed, v7, v6, lambda c: summary(data_root, c), problems)
+    except Exception as ex:  # noqa: BLE001
+        problems.append("全景页没有生成：%s" % ex)
+        idx = None
+    have = {"hub_m_dash"}
+    if "compare/index.html" in pages:
+        have.add("hub_m_compare")
+    pyr = build_pyramid(root, out_dir, reg, linked, hub=HB.module_maps_for_pyramid(idx["maps"]) if idx else None)
     if pyr.get("error"):
         problems.append("疾病金字塔没有生成：%s" % pyr["error"])
     else:
@@ -174,6 +192,30 @@ def build(root, out_dir, reg, updated, data_root=None):
             pages.append("pyramid/clinical.html")
             total += pyr["clinical"]
         features.append(PYRAMID_LINK)
+        have.add("hub_m_pyr")
+        if pyr.get("clinical"):
+            have.add("hub_m_clin")
+    yc = build_yaocheng(root, out_dir, idx["maps"] if idx else None)
+    if yc.get("error"):
+        problems.append("药城统一空间、空间盒子没有生成：%s" % yc["error"])
+    else:
+        for k, n in sorted(yc["sizes"].items()):
+            pages.append("%s/index.html" % k)
+            total += n
+        features += [SPACE_LINK, BOX_LINK]
+        have |= {"hub_m_space", "hub_m_box", "hub_m_tree"}
+    if idx:
+        try:
+            doc = HB.render_hub(root, idx, glossary, updated, CURRENCY_YI, STATUS, have)
+        except Exception as ex:  # noqa: BLE001
+            problems.append("全景页没有生成：%s" % ex)
+        else:
+            os.makedirs(os.path.join(out_dir, "hub"), exist_ok=True)
+            with open(os.path.join(out_dir, "hub", "index.html"), "w", encoding="utf-8") as f:
+                f.write(doc)
+            pages.append("hub/index.html")
+            total += len(doc.encode("utf-8"))
+            features.insert(0, HUB_LINK)
     doc = render_home(root, reg, updated, data_root, linked=linked, features=features)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(doc)
@@ -212,9 +254,10 @@ def pyramid_companies(root):
     return out
 
 
-def build_pyramid(root, out_dir, reg, built):
+def build_pyramid(root, out_dir, reg, built, hub=None):
     """用金字塔自己的工具生成 _site/pyramid/index.html。它是独立的子项目（只用标准库），在子进程里运行，
-    出错只记提醒、不影响财务看板本身。返回 {bytes} 或 {error}。"""
+    出错只记提醒、不影响财务看板本身。hub：全景页跳转表（{base, 类型字母: {id: 键}}），有了它每个实体面板能跳到全景页。
+    返回 {bytes} 或 {error}。"""
     d = os.path.join(root, PYRAMID_DIR)
     if not os.path.exists(os.path.join(d, "pyr.py")):
         return {"error": "仓库里没有 %s/" % PYRAMID_DIR}
@@ -222,7 +265,8 @@ def build_pyramid(root, out_dir, reg, built):
     with tempfile.TemporaryDirectory() as tmp:
         lp = os.path.join(tmp, "links.json")
         with open(lp, "w", encoding="utf-8") as f:
-            json.dump(pyramid_links(root, reg, built), f, ensure_ascii=False)
+            links = pyramid_links(root, reg, built)
+            json.dump({"c": links, "hub": hub} if hub else links, f, ensure_ascii=False)
         try:
             r = subprocess.run([sys.executable, os.path.join(d, "pyr.py"), "build", "--variant", "site", "--out", out, "--home", "../",
                                 "--links", lp], cwd=d, capture_output=True, text=True, timeout=300)
@@ -235,6 +279,46 @@ def build_pyramid(root, out_dir, reg, built):
     return {"bytes": os.path.getsize(page), "clinical": os.path.getsize(cl) if os.path.exists(cl) else 0}
 
 
+# ---------------- 药城：统一空间（v7）、空间盒子与技术树（v6） ----------------
+YAOCHENG_DIR = "yaocheng"
+
+
+def build_yaocheng(root, out_dir, maps):
+    """用 yaocheng/site.py 生成 _site/space/、_site/box/（子进程，标准库）。maps：全景页跳转表，有了它页面里的公司、药物、
+    技术、物料可以跳到全景页。返回 {sizes} 或 {error}。"""
+    d = os.path.join(root, YAOCHENG_DIR)
+    if not os.path.exists(os.path.join(d, "site.py")):
+        return {"error": "仓库里没有 %s/" % YAOCHENG_DIR}
+    with tempfile.TemporaryDirectory() as tmp:
+        cmd = [sys.executable, os.path.join(d, "site.py"), "--out", out_dir, "--home", "../"]
+        if maps:
+            xp = os.path.join(tmp, "xlinks.json")
+            with open(xp, "w", encoding="utf-8") as f:
+                json.dump({"space": maps["space"], "box": maps["box"]}, f, ensure_ascii=False)
+            cmd += ["--hub", "../hub/", "--xlinks", xp]
+        try:
+            r = subprocess.run(cmd, cwd=d, capture_output=True, text=True, timeout=300)
+        except (OSError, subprocess.SubprocessError) as e:
+            return {"error": str(e)}
+    sizes = {}
+    for line in (r.stdout or "").splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[2] == "bytes" and parts[1].isdigit():
+            sizes[parts[0]] = int(parts[1])
+    if r.returncode != 0 or not all(os.path.exists(os.path.join(out_dir, k, "index.html")) for k in ("space", "box")):
+        return {"error": (r.stderr or r.stdout or "").strip()[-400:] or "site.py 返回 %d" % r.returncode}
+    return {"sizes": sizes}
+
+
+HUB_LINK = feature_link("hub/", "全景", "Project hub",
+                        "同一家公司、药物、技术、疾病在整个项目里的样子：财务、管线与获批、临床试验、技术方向、物料与关系，一处查到、一键跳转",
+                        "One entity across every module, with links into each")
+SPACE_LINK = feature_link("space/", "统一空间", "Unified space",
+                          "技术、关键物料、公司三层同一空间：角度是技术方向，半径是研发链条位置；八种读法看产品、资本、人才、政策",
+                          "Technologies, key materials and companies in one 3D space")
+BOX_LINK = feature_link("box/", "空间盒子与技术树", "Space box & tech tree",
+                        "公司六个面（财务、市场、管线、组织、交易、政策）和技术的来龙去脉、公司的技术路径",
+                        "Six faces of each company; how technologies grew and which ones each company uses")
 COMPARE_LINK = feature_link("compare/", "横向比较", "Compare companies",
                             "所有已有数据的公司按报告期末对齐：增速、毛利率、研发费用率、营业利润率、净利率、资产负债率",
                             "Growth, margins, R&D intensity and leverage, aligned by period end")

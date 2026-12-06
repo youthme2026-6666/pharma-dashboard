@@ -47,8 +47,9 @@ def _wrap(code, name):
     return "(function () {\n" + code + "\n}).call(this);\n//# sourceURL=" + name + "\n"
 
 
-def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None, company=None):
-    """home：首页的相对地址（多公司网站里显示“返回全部公司”）；glossary：中英术语表（agent/glossary.json），页面据此显示英文；
+def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None, company=None, hub=None):
+    """home：首页的相对地址（多公司网站里显示“返回全部公司”）；hub：这家公司在全景页的地址（显示“在整个项目里看”）；
+    glossary：中英术语表（agent/glossary.json），页面据此显示英文；
     company：其他公司的页面内容（见 agent/core/pagedata.py），不传时生成礼来页面。"""
     page_dir, web_dir = os.path.join(root, "page"), os.path.join(root, "agent", "web")
     data_dir = data_dir or os.path.join(root, "data", "lly")
@@ -89,7 +90,8 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
         data_js += "\nwindow.__COMPANY__ = " + json.dumps(company["profile"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
     if glossary:
         data_js += "\nwindow.__GLOSSARY__ = " + json.dumps(glossary, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
-    nav = ('<nav class="site-nav"><a href="%s">← 医药行业财务看板 <span class="site-en">All companies</span></a></nav>' % html.escape(home)) if home else ""
+    hub_a = ('<a class="site-hub" href="%s">在整个项目里看 <span class="site-en">Project hub</span></a>' % html.escape(hub)) if hub else ""
+    nav = ('<nav class="site-nav"><a href="%s">← 医药行业财务看板 <span class="site-en">All companies</span></a>%s</nav>' % (html.escape(home), hub_a)) if home else ""
     parts = {
         "css": read(os.path.join(web_dir, "theme.css")),
         "body": body,
