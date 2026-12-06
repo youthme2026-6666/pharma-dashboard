@@ -59,7 +59,7 @@
 | 目标 | 产物 | 拦下级别 | 欠账不许变多 | 新增按新标准 | 下游契约 | 删除需确认 | 其它 |
 |---|---|---|---|---|---|---|---|
 | `local` | 本地离线页面（dist/disease_pyramid.html，双击即开） | error |  |  | — |  |  |
-| `artifact` | 发布为在线页面（dist/disease_pyramid_artifact.html → index.html，dist/clinical_artifact.html → clinical.html） | error | ✓ | ✓ | v5_space_box, v7_unified_space | ✓ | ≤15 MB |
+| `artifact` | 发布为在线页面（dist/disease_pyramid_artifact.html → index.html） | error | ✓ | ✓ | v5_space_box, v7_unified_space | ✓ | ≤15 MB |
 | `v7-feed` | 导出给药城统一空间（dist/pharma_feed.json） | error | ✓ | ✓ | v7_unified_space | ✓ | 新节点必须有 pillar |
 | `v5-embed` | 嵌回药城·空间盒子 v5（替换内嵌金字塔） | error | ✓ | ✓ | v5_space_box | ✓ |  |
 

@@ -1,17 +1,16 @@
-"""全景页（/hub/）：把整个仓库里同一家公司、同一个药物、同一项技术、同一种疾病连到一起。
+"""全景页（/hub/）：把财务看板和疾病金字塔里同一家公司、同一个药物、同一项技术、同一种疾病连到一起。
 
-五个模块各有自己的数据：
+两个模块各有自己的数据：
 - 财务看板（companies/registry.json + data/<公司>/，看板 id，例如 lly）；
-- 疾病金字塔与临床竞争页（disease_pyramid/，通过 `pyr.py export-hub` 导出，不直接读它的 data/）；
-- 药城统一空间 v7、空间盒子与技术树 v6（yaocheng/v7、v6 的 data.json）。
-金字塔、统一空间、空间盒子共用一套 id（来自同一个数据包，例如 az、gefitinib、sbdd）；看板的公司 id 不同，
-对照表只登记确认是同一家公司的：disease_pyramid/config/dashboard_links.json + yaocheng/config/dashboard_links.json。
+- 疾病金字塔（disease_pyramid/，通过 `pyr.py export-hub` 导出，不直接读它的 data/）。
+看板的公司 id 和金字塔不同，对照表只登记确认是同一家公司的：disease_pyramid/config/dashboard_links.json。
+（临床竞争页、药城统一空间、空间盒子 2026-12 起从网站和仓库下线，代码在分支 archive/space-box-clinical。）
 
-全景页的键是“类型/id”：co/az、drug/gefitinib、tech/sbdd、dis/nsclc、mat/resin、tgt/egfr。共用 id 的实体直接用那个 id；
-只在看板里的公司用看板 id（和共用 id 撞名时加前缀 d-）。
+全景页的键是“类型/id”：co/az、drug/gefitinib、tech/sbdd、dis/nsclc、tgt/egfr。金字塔里的实体直接用金字塔的 id；
+只在看板里的公司用看板 id（和金字塔的 id 撞名时加前缀 d-）。
 
-build_index() 生成两样东西：页面数据（每个实体的名字、各模块里的概况和跳转、相关实体）和给各模块的跳转表
-（金字塔、统一空间、空间盒子据此显示“在整个项目里看”）。财务数字只从统一格式数据算出，不写死。
+build_index() 生成两样东西：页面数据（每个实体的名字、各模块里的概况和跳转、相关实体）和给金字塔的跳转表
+（金字塔据此显示“在整个项目里看”）。财务数字只从统一格式数据算出，不写死。
 """
 import json
 import os
@@ -20,9 +19,8 @@ import sys
 import tempfile
 
 PYRAMID_DIR = "disease_pyramid"
-YAOCHENG_DIR = "yaocheng"
-KINDS = ("co", "drug", "tech", "dis", "mat", "tgt")
-MODULES = ("hub_m_dash", "hub_m_pyr", "hub_m_clin", "hub_m_space", "hub_m_box", "hub_m_tree")
+KINDS = ("co", "drug", "tech", "dis", "tgt")
+MODULES = ("hub_m_dash", "hub_m_pyr")
 
 
 # ---------------- 读各模块的数据 ----------------
@@ -48,20 +46,10 @@ def pyramid_feed(root):
         return _load(out)
 
 
-def yaocheng_data(root):
-    """(v7, v6)；缺哪个就是 None。"""
-    out = []
-    for v in ("v7", "v6"):
-        p = os.path.join(root, YAOCHENG_DIR, v, "data.json")
-        out.append(_load(p) if os.path.exists(p) else None)
-    return tuple(out)
-
-
 def link_table(root):
-    """共用公司 id → 看板公司 id（两张对照表合并）。返回 (表, 问题)。"""
+    """金字塔公司 id → 看板公司 id。返回 (表, 问题)。"""
     table, problems = {}, []
-    for p in (os.path.join(root, PYRAMID_DIR, "config", "dashboard_links.json"),
-              os.path.join(root, YAOCHENG_DIR, "config", "dashboard_links.json")):
+    for p in (os.path.join(root, PYRAMID_DIR, "config", "dashboard_links.json"),):
         if not os.path.exists(p):
             continue
         for pid, rid in sorted(_load(p).get("companies", {}).items()):
@@ -78,16 +66,12 @@ def link_table(root):
     return table, problems
 
 
-def company_keys(root, reg, feed, v7, v6):
+def company_keys(root, reg, feed):
     """看板公司 id → 全景页键。公司页面生成前就要知道（公司页顶部有“在整个项目里看”）。"""
     table, _ = link_table(root)
     shared = set()
     if feed and not feed.get("error"):
         shared |= {c["id"] for c in feed.get("companies", [])}
-    if v7:
-        shared |= {c["id"] for c in v7["cos"]}
-    if v6:
-        shared |= set(v6["cos"])
     by_rid = {}
     for pid, rid in sorted(table.items()):
         if pid in shared:
@@ -106,7 +90,6 @@ def company_keys(root, reg, feed, v7, v6):
 class Index:
     def __init__(self):
         self.ent = {}
-        self.trials = {}
 
     def get(self, kind, id_, name=None, en=None):
         key = "%s/%s" % (kind, id_)
@@ -156,7 +139,7 @@ def _phase_rank(feed):
     return {p: i for i, p in enumerate(order)}
 
 
-def build_index(root, reg, built, feed, v7, v6, fin, problems):
+def build_index(root, reg, built, feed, fin, problems):
     """返回 {"entities": {键: 实体}, "maps": 给各模块的跳转表, "meta": {...}}。
 
     built：已生成页面的看板公司 id；fin(公司) → 首页卡片同样的最新一期数字（site.summary）；problems 收集提醒。"""
@@ -169,14 +152,9 @@ def build_index(root, reg, built, feed, v7, v6, fin, problems):
     F = feed if ok_feed else {}
     names = F.get("names", {})
     nm = lambda group, k: (names.get(group) or {}).get(k) or k  # noqa: E731
-    maps = {"pyramid": {k: {} for k in ("c", "r", "d", "x", "t", "g")},
-            "space": {k: {} for k in ("co", "drug", "tech", "mat")},
-            "box": {k: {} for k in ("co", "tech")}, "dash": {}}
-    al = F.get("aliases") or {}
-    canon = {"drug": al.get("drug", {}), "node": al.get("node", {}), "disease": al.get("disease", {}), "company": al.get("company", {})}
-    cid = lambda kind, i: canon[kind].get(i, i)  # noqa: E731
+    maps = {"pyramid": {k: {} for k in ("c", "r", "d", "x", "t", "g")}, "dash": {}}
 
-    # ---- 金字塔：公司、药物、疾病、靶点、技术、试验 ----
+    # ---- 金字塔：公司、药物、疾病、靶点、技术 ----
     deep = {d["id"] for d in F.get("diseases", []) if d.get("deep")}
     dis_href = lambda i: "../pyramid/#%s-%s" % ("d" if i in deep else "x", i)  # noqa: E731
     for d in F.get("diseases", []):
@@ -207,19 +185,6 @@ def build_index(root, reg, built, feed, v7, v6, fin, problems):
         pyr_cos[c["id"]] = {"e": e, "c": c, "drugs": [], "dis": set()}
     prank = _phase_rank(F)
     approved_like = {"approved", "accel"}
-    drug_trials = {}
-    for t in F.get("trials", []):
-        for dr in [t.get("drug")] + t.get("partners", []):
-            if dr:
-                drug_trials.setdefault(dr, []).append(t)
-    arena = {a["id"]: a for a in F.get("arenas", [])}
-
-    def trial_row(t):
-        a = t.get("arena")
-        return {"n": t.get("name"), "drug": "drug/" + t["drug"] if t.get("drug") else None, "dis": "dis/" + t["dis"] if t.get("dis") else None,
-                "ph": nm("trialphase", t.get("phase")), "st": t.get("status"), "stn": nm("trialstatus", t.get("status")),
-                "set": nm("settings", t.get("setting")), "d": t.get("readout"),
-                "a": ("../pyramid/clinical.html#niche-%s" % a) if a else None}
 
     for d in F.get("drugs", []):
         e = ix.get("drug", d["id"], d.get("name"), d.get("en"))
@@ -241,9 +206,6 @@ def build_index(root, reg, built, feed, v7, v6, fin, problems):
             ix.rel(e, "tgt", g)
         for x in d.get("dis", []):
             ix.rel(e, "dis", x)
-        ts = drug_trials.get(d["id"], [])
-        if ts:
-            _clinical(ix, e, ts, arena, trial_row)
     # 反向连线：疾病 ← 药物、靶点 ← 药物、技术 ← 药物 / 疾病
     for d in F.get("drugs", []):
         for x in d.get("dis", []):
@@ -259,9 +221,6 @@ def build_index(root, reg, built, feed, v7, v6, fin, problems):
         for t in dd.get("techs", []):
             if ix.has("tech", t):
                 ix.rel(ix.get("tech", t), "dis", dd["id"])
-        ts = [t for t in F.get("trials", []) if t.get("dis") == dd["id"]]
-        if ts:
-            _clinical(ix, ix.get("dis", dd["id"]), ts, arena, trial_row)
     for pid, x in pyr_cos.items():
         e, c, drugs = x["e"], x["c"], x["drugs"]
         appr = sum(1 for d in drugs if d.get("phase") == "approved")
@@ -273,121 +232,9 @@ def build_index(root, reg, built, feed, v7, v6, fin, problems):
             ix.rel(e, "drug", d["id"])
         for dd in sorted(x["dis"]):
             ix.rel(e, "dis", dd)
-        ts = [t for d in drugs for t in drug_trials.get(d["id"], [])]
-        if ts:
-            _clinical(ix, e, list({t["id"]: t for t in ts}.values()), arena, trial_row)
-
-    # ---- 统一空间 v7 ----
-    if v7:
-        lanes = {l["id"]: l["n"] for l in v7["lanes"]}
-        bands = v7["bands"]
-        band_of = lambda u: next((b["n"] for b in bands if b["u0"] <= u < b["u1"]), None)  # noqa: E731
-        stage = v7.get("stageName", {})
-        deals = {}
-        for x in v7.get("deals", []):
-            for k in ("a", "b"):
-                if x.get(k):
-                    deals.setdefault(x[k], []).append(x)
-        people = {}
-        for p in v7.get("people", []):
-            people[p["co"]] = people.get(p["co"], 0) + 1
-        rels = {}
-        for r in v7.get("rels", []):
-            for k in ("a", "b"):
-                rels.setdefault(r[k], []).append(r)
-        fam = {f["id"]: f for f in v7.get("fam", [])}
-        mat_ids = {m["id"] for m in v7["mats"]}
-        for c in v7["cos"]:
-            e = ix.get("co", c["id"], c["n"], c.get("en"))
-            maps["space"]["co"][c["id"]] = "co/" + c["id"]
-            det = v7["detail"].get(c["id"]) or {}
-            where = (lanes.get(c["ln"], "") + " · 产品方") if c["u"] > 1 else band_of(c["u"])
-            ix.mod(e, "hub_m_space", "../space/#co.%s" % c["id"],
-                   [["hub_one", det.get("one") or c.get("one"), "text"], ["hub_lane", lanes.get(c["ln"]), "text"], ["hub_band", where, "text"],
-                    ["hub_city", c.get("city") or c.get("hq"), "text"], ["hub_listing", c.get("listing") or det.get("listing"), "text"],
-                    ["hub_n_drugs", len(c.get("dr", [])), "int"], ["hub_n_mats", len(c.get("mt", [])), "int"],
-                    ["hub_n_deals", len(deals.get(c["id"], [])), "int"], ["hub_n_people", people.get(c["id"], 0), "int"],
-                    ["hub_n_rels", len(rels.get(c["id"], [])), "int"]],
-                   note="公开映射据研究僧（未外核）" if rels.get(c["id"]) else None)
-            for d in c.get("dr", []):
-                ix.rel(e, "drug", cid("drug", d))
-            for t in c.get("tx", []):
-                ix.rel(e, "tech", cid("node", t))
-            for m in c.get("mt", []):
-                ix.rel(e, "mat", m)
-            f = fam.get(c.get("fam"))
-            for o in (f or {}).get("m", []):
-                ix.rel(e, "co", o)
-            for o in (det.get("comp") or [])[:8]:
-                ix.rel(e, "co", o.get("id") if isinstance(o, dict) else o)
-            for r in rels.get(c["id"], []):
-                o = r["b"] if r["a"] == c["id"] else r["a"]
-                ix.rel(e, "mat" if o in mat_ids else "co", o)
-            for x in deals.get(c["id"], []):
-                o = x["b"] if x["a"] == c["id"] else x["a"]
-                if o:
-                    ix.rel(e, "co", o)
-        for t in v7["techs"]:
-            tid = cid("node", t["id"])
-            e = ix.get("tech", tid, t["n"], t.get("en"))
-            maps["space"]["tech"][t["id"]] = "tech/" + tid
-            dos = (v7.get("dossiers") or {}).get(t.get("dos")) if t.get("dos") else None
-            ix.mod(e, "hub_m_space", "../space/#tech.%s" % t["id"],
-                   [["hub_lane", lanes.get(t["ln"]), "text"], ["hub_stage", stage.get(t.get("st")), "text"],
-                    ["hub_dossier", (dos or {}).get("one"), "text"], ["hub_n_mats", len(t.get("mt", [])), "int"]])
-            for m in t.get("mt", []):
-                ix.rel(e, "mat", m)
-            for d in t.get("dr", []):
-                ix.rel(e, "drug", cid("drug", d))
-            for p in t.get("pre", []):
-                ix.rel(e, "tech", cid("node", p))
-            for p in t.get("nx", []):
-                ix.rel(e, "tech", cid("node", p))
-        for m in v7["mats"]:
-            e = ix.get("mat", m["id"], m["n"])
-            maps["space"]["mat"][m["id"]] = "mat/" + m["id"]
-            ov = [s[0] for s in m.get("sup", []) if s[1] == "ov"]
-            cn = [s[0] for s in m.get("sup", []) if s[1] == "cn"]
-            ix.mod(e, "hub_m_space", "../space/#mat.%s" % m["id"],
-                   [["hub_one", m.get("one"), "text"], ["hub_cat", m.get("cat"), "text"], ["hub_supply", m.get("stt"), "text"],
-                    ["hub_lane", lanes.get(m.get("lane")), "text"], ["hub_stage", stage.get(m.get("stg")), "text"],
-                    ["hub_sup_ov", len(ov), "int"], ["hub_sup_cn", len(cn), "int"]],
-                   note="物料状态与供应关系主要据研究僧（未外核）与药物金字塔数据包")
-            for s in ov + cn:
-                ix.rel(e, "co", s)
-                if ix.has("co", s):
-                    ix.rel(ix.get("co", s), "mat", m["id"])
-            for t in m.get("tx", []):
-                ix.rel(e, "tech", cid("node", t))
-        for d in v7["drugs"]:
-            did = cid("drug", d["id"])
-            e = ix.get("drug", did, d["n"], d.get("en"))
-            maps["space"]["drug"][d["id"]] = "drug/" + did
-            ix.mod(e, "hub_m_space", "../space/#drug.%s" % d["id"], [["hub_n_techs", len(d.get("techs", [])), "int"]])
-            for t in d.get("techs", []):
-                ix.rel(e, "tech", cid("node", t))
-            for c in d.get("cos", []):
-                ix.rel(e, "co", c)
-
-    # ---- 空间盒子与技术树 v6 ----
-    if v6:
-        pillars = {p["id"]: p["n"] for p in v6["tree"]["pillars"]}
-        for co, c in v6["cos"].items():
-            e = ix.get("co", co, c.get("zh"), c.get("en"))
-            maps["box"]["co"][co] = "co/" + co
-            ix.mod(e, "hub_m_box", "../box/#box.%s" % co,
-                   [["hub_city", c.get("hq") or c.get("city"), "text"], ["hub_listing", c.get("listing"), "text"],
-                    ["hub_structure", c.get("structure"), "text"]],
-                   links=[["hub_m_tree", "../box/#tree.co.%s" % co]])
-        for n in v6["tree"]["nodes"]:
-            tid = cid("node", n["id"])
-            e = ix.get("tech", tid, n["n"], n.get("en"))
-            maps["box"]["tech"][n["id"]] = "tech/" + tid
-            ix.mod(e, "hub_m_tree", "../box/#tree.%s" % n["id"],
-                   [["hub_pillar", pillars.get(n.get("pl")), "text"], ["hub_solved", n.get("solved"), "text"]])
 
     # ---- 财务看板 ----
-    keys = company_keys(root, reg, feed if ok_feed else None, v7, v6)
+    keys = company_keys(root, reg, feed if ok_feed else None)
     for co in reg["companies"]:
         if co.get("status") == "removed":
             continue
@@ -419,29 +266,8 @@ def build_index(root, reg, built, feed, v7, v6, fin, problems):
             del e["rel"]
         if not e.get("al"):
             e.pop("al", None)
-    meta = {"pyramid": F.get("version"), "space_asof": (v7 or {}).get("asOf"), "box_asof": (v6 or {}).get("asOf"),
-            "counts": {k: sum(1 for e in ix.ent.values() if e["k"] == k) for k in KINDS}}
-    return {"entities": ix.ent, "trials": ix.trials, "maps": maps, "meta": meta}
-
-
-def _clinical(ix, e, trials, arena, trial_row):
-    """临床竞争：试验计数、所在战场、试验清单（按读出日期倒序）。"""
-    pos = sum(1 for t in trials if t.get("status") == "positive")
-    ongo = sum(1 for t in trials if t.get("status") == "ongoing")
-    links = []
-    for a in sorted({t["arena"] for t in trials if t.get("arena")}):
-        if a in arena:
-            links.append([arena[a].get("name") or a, "../pyramid/clinical.html#niche-%s" % a])
-    rows = [["hub_n_trials", len(trials), "int"], ["hub_n_positive", pos, "int"], ["hub_n_ongoing", ongo, "int"]]
-    x = {"m": "hub_m_clin", "rows": [r for r in rows if r[1]], "arenas": links,
-         "trials": []}
-    for t in sorted(trials, key=lambda t: (t.get("readout") or "", t["id"]), reverse=True):
-        if t["id"] not in ix.trials:
-            ix.trials[t["id"]] = trial_row(t)
-        x["trials"].append(t["id"])
-    if links:
-        x["href"] = links[0][1]
-    e["mods"].append(x)
+    meta = {"pyramid": F.get("version"), "counts": {k: sum(1 for e in ix.ent.values() if e["k"] == k) for k in KINDS}}
+    return {"entities": ix.ent, "maps": maps, "meta": meta}
 
 
 # ---------------- 页面 ----------------
@@ -508,14 +334,6 @@ HUB_CSS = """
 .hb-clinks a { color: var(--cds-text-secondary); }
 .hb-sec { margin-top: var(--cds-gap-xl); }
 .hb-sec h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
-.hb-tbl { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
-.hb-tbl th { text-align: left; font-weight: 400; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); border-bottom: 1px solid var(--color-border-line); padding: 4px 8px 4px 0; }
-.hb-tbl th .hb-en { display: block; margin-left: 0; }
-.hb-tbl td { border-bottom: 1px solid var(--color-border-line); padding: 5px 8px 5px 0; vertical-align: top; }
-.hb-tbl a { color: inherit; }
-.hb-scroll { overflow-x: auto; }
-.hb-st { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-.hb-st i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); display: inline-block; }
 .hb-chips { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
 .hb-chips a, .hb-chips button { font: inherit; font-size: var(--cds-font-size-body); padding: 2px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg); background: var(--color-panel); text-decoration: none; cursor: pointer; }
 .hb-chips a:hover { border-color: var(--color-fg-muted); }
@@ -533,24 +351,23 @@ HUB_BODY = """<main class="site-main"><div class="hb-wrap">
 <nav class="hb-nav"><a href="../">← 医药行业财务看板 <span class="hb-en">Pharma Financial Dashboard</span></a><span class="hb-sep"></span>{modlinks}</nav>
 <header class="hb-head">
 <h1>全景 <span class="hb-en">Project hub</span></h1>
-<p>同一家公司、同一个药物、同一项技术、同一种疾病，在整个项目里的样子：财务看板的最新数字、疾病金字塔里的管线与获批、临床竞争页里的试验和战场、统一空间里的技术方向与供应关系、空间盒子里的公司六面。搜索或点名字，再从这里跳到任何一个模块。</p>
+<p>同一家公司、同一个药物、同一项技术、同一种疾病，在财务看板和疾病金字塔里的样子：看板里的最新财务数字，金字塔里的管线与获批。搜索或点名字，再从这里跳过去。</p>
 </header>
 <section class="hb-search" aria-label="搜索">
-<input type="search" data-hb="q" placeholder="搜索公司、药物、技术、疾病、物料、靶点（中文或英文）" autocomplete="off" aria-label="搜索">
+<input type="search" data-hb="q" placeholder="搜索公司、药物、技术、疾病、靶点（中文或英文）" autocomplete="off" aria-label="搜索">
 <div class="hb-kinds" role="group" aria-label="类型">{kinds}</div>
 </section>
 <div class="hb-grid">
 <nav class="hb-list" data-draw="hb-list" aria-label="结果"></nav>
 <article class="hb-ent" data-draw="hb-ent" aria-live="polite"></article>
 </div>
-<p class="hb-note">同一个实体在不同模块里的 id 通过对照表连起来，只登记确认是同一家公司、同一个药物的。财务数字来自统一格式数据（各公司向 SEC、港交所、上交所 / 深交所提交的文件），与首页卡片同一口径；疾病金字塔 {pyr} 版；统一空间、空间盒子的数据截至 {asof}，其中物料状态、供应关系和公开映射主要据研究僧（未外核）。临床试验只并排列出，不做排名。</p>
+<p class="hb-note">同一个实体在不同模块里的 id 通过对照表连起来，只登记确认是同一家公司、同一个药物的。财务数字来自统一格式数据（各公司向 SEC、港交所、上交所 / 深交所提交的文件），与首页卡片同一口径；疾病金字塔 {pyr} 版。</p>
 </div></main>
 <footer class="site-foot">
 <p>非官方看板，仅供参考，不构成投资建议。最近更新 {updated}。</p>
 </footer>"""
 
-MOD_HREF = (("hub_m_dash", "../"), ("hub_m_compare", "../compare/"), ("hub_m_pyr", "../pyramid/"), ("hub_m_clin", "../pyramid/clinical.html"),
-            ("hub_m_space", "../space/"), ("hub_m_box", "../box/"))
+MOD_HREF = (("hub_m_dash", "../"), ("hub_m_compare", "../compare/"), ("hub_m_pyr", "../pyramid/"))
 
 
 def _only_built(idx, have):
@@ -560,13 +377,12 @@ def _only_built(idx, have):
         mods = []
         for x in e["mods"]:
             if x["m"] not in have:
-                x = {a: b for a, b in x.items() if a not in ("href", "links", "arenas")}
+                x = {a: b for a, b in x.items() if a not in ("href", "links")}
             elif x.get("links"):
                 x = dict(x, links=[l for l in x["links"] if l[0] in have])
             mods.append(x)
         ents[k] = dict(e, mods=mods)
-    trials = idx["trials"] if "hub_m_clin" in have else {k: dict(t, a=None) for k, t in idx["trials"].items()}
-    return ents, trials
+    return ents
 
 
 def render_hub(root, idx, glossary, updated, currency_yi, status, have):
@@ -581,11 +397,10 @@ def render_hub(root, idx, glossary, updated, currency_yi, status, have):
     kinds = '<button type="button" data-kind="" class="on">全部<span class="hb-en">All</span></button>' + "".join(
         '<button type="button" data-kind="%s">%s</button>' % (k, T("hub_" + k)) for k in KINDS if idx["meta"]["counts"].get(k))
     meta = idx["meta"]
-    body = HUB_BODY.format(modlinks=modlinks, kinds=kinds, pyr=H.escape(str(meta.get("pyramid") or "—")),
-                           asof=H.escape(str(meta.get("space_asof") or "—")), updated=H.escape(updated))
+    body = HUB_BODY.format(modlinks=modlinks, kinds=kinds, pyr=H.escape(str(meta.get("pyramid") or "—")), updated=H.escape(updated))
     terms = {k: v for k, v in glossary["terms"].items() if k.startswith("hub") or k in ("revenue", "yoy", "gross_margin_pct", "op_margin", "fiscal_period")}
-    ents, trials = _only_built(idx, have)
-    data = {"e": ents, "t": trials, "meta": meta, "terms": terms,
+    ents = _only_built(idx, have)
+    data = {"e": ents, "meta": meta, "terms": terms,
             "status": {k: {"zh": v[0], "en": v[1]} for k, v in status.items()}, "cur": currency_yi}
     css = _read(root, "agent/web/theme.css") + HUB_CSS
     return PAGE.format(title="全景 · 医药行业财务看板", css=css, body=body, data=_json_script("hb-data", data), js=_read(root, "agent/web/hub.js"))

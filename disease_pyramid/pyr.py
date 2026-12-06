@@ -976,7 +976,7 @@ def cmd_release(db, a):
         print(f'  产物：{os.path.relpath(p, db.root)}  {mb:.2f} MB')
     print(f'  基线 config/baseline.json：{why}')
     if a.target == 'artifact':
-        print('  下一步：把 dist/disease_pyramid_artifact.html（作为 index.html）和 dist/clinical_artifact.html（作为 clinical.html）一起发布到同一个在线链接（见 docs/RELEASE.md）')
+        print('  下一步：把 dist/disease_pyramid_artifact.html（作为 index.html）发布到在线链接（见 docs/RELEASE.md）')
     if a.target == 'v7-feed':
         print('  下一步：把 dist/pharma_feed.json 交给药城统一空间的 build_data.py（见 docs/RELEASE.md）')
     if a.target == 'v5-embed':
