@@ -1,0 +1,898 @@
+{
+ "check_version": 3,
+ "doc": "2026-H1-rep",
+ "fiscal_year": 2026,
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    15
+   ],
+   "equity_parent": [
+    21
+   ],
+   "inventories": [
+    8
+   ],
+   "receivables": [
+    9
+   ],
+   "short_term_investments": [
+    4,
+    12,
+    14
+   ],
+   "total_assets": [
+    17
+   ],
+   "total_current_liabilities": [
+    36
+   ],
+   "total_debt": [
+    24,
+    31
+   ],
+   "total_equity": [
+    23
+   ],
+   "total_liabilities": [
+    37
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    2,
+    4
+   ],
+   "cfo": [
+    0
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    21
+   ],
+   "income_tax": [
+    15
+   ],
+   "net_income": [
+    16
+   ],
+   "net_income_parent": [
+    17
+   ],
+   "operating_income": [
+    8
+   ],
+   "pretax_income": [
+    14
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    3
+   ],
+   "sga": [
+    2,
+    4
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents 現金及現金等價物"
+   ],
+   "equity_parent": [
+    "[小计] Equity attributable to equity holders of the Company 本公司權益持有人應佔權益"
+   ],
+   "inventories": [
+    "Inventories 存貨"
+   ],
+   "receivables": [
+    "Trade and note receivables 貿易應收款項及應收票據"
+   ],
+   "short_term_investments": [
+    "Financial assets at fair value through profit or loss 按公允價值計入損益的 金融資產",
+    "Financial assets at fair value through profit or loss 按公允價值計入損益的 金融資產",
+    "Bank deposits 銀行存款"
+   ],
+   "total_assets": [
+    "Total assets 資產總值"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities 流動負債"
+   ],
+   "total_debt": [
+    "Long-term bank borrowings 長期銀行借款",
+    "Short-term borrowings 短期借款"
+   ],
+   "total_equity": [
+    "Total equity 權益總額"
+   ],
+   "total_liabilities": [
+    "Total liabilities 負債總額"
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    "Payments for purchase of property, plant and equipment 購買物業、廠房及設備 的付款",
+    "Payments for purchase of intangible assets 購買無形資產的付款"
+   ],
+   "cfo": [
+    "Net cash used in operating activities 經營活動所用現金淨額"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of revenues 營業成本"
+   ],
+   "eps_diluted": [
+    "Diluted (loss)/earnings per share 每股攤薄 (虧損) ╱盈利"
+   ],
+   "income_tax": [
+    "Income tax expense 所得稅開支"
+   ],
+   "net_income": [
+    "(Loss)/profit for the period 期內 (虧損) ╱利潤"
+   ],
+   "net_income_parent": [
+    "Equity holders of the Company 本公司權益持有人"
+   ],
+   "operating_income": [
+    "Operating (loss)/profit 經營 (虧損) ╱利潤"
+   ],
+   "pretax_income": [
+    "(Loss)/profit before income tax 除所得稅前 (虧損) ╱利潤"
+   ],
+   "revenue": [
+    "Revenues 收入"
+   ],
+   "rnd": [
+    "Research and development expenses 研發開支"
+   ],
+   "sga": [
+    "General and administrative expenses 一般及行政開支",
+    "Selling and marketing expenses 銷售及營銷開支"
+   ]
+  }
+ },
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
+ "months": 6,
+ "parse_version": 2,
+ "period_end": "2026-06-30",
+ "problems": [],
+ "processed": "2026-11-23",
+ "published": "2026-09-09",
+ "restatement_texts": [
+  "609 Other comprehensive (loss)/income 其他全面 (虧損) ╱收益 Items that will not be reclassified to profit or loss 將不會重新分類到損益的 項目 – Currency translation differences -貨幣換算差",
+  "nslation differences -貨幣換算差額 (414,690) (69,110) Items that may be subsequently reclassified to profit or loss 其後可能重新分類到損益的 項目 – Currency translation differences -貨幣換算差額",
+  "conciliation for each line item in the statement of profit or loss between the restated amounts presented by applying IFRS 18 and the amounts previously presented",
+  "ains, net\". During the period ended 30 June 2026, certain investments has been reclassified from \"A series of Unlisted entities\" to \"Unlisted entities\" based on the di",
+  "折舊及減值 (276,827) (14,350) Net book amount 賬面淨值 292,558 230,862 Note: The reclassification of property, plant and equipment mainly arose from amendment of the ori"
+ ],
+ "signatures": {
+  "balance": "507ebcc056387491",
+  "cashflow": "b479171baa0d5f9d",
+  "income": "96204f4130183110"
+ },
+ "statements": {
+  "balance": {
+   "bad": [
+    "The condensed consolidated financial statements on pages 84 to 135"
+   ],
+   "eps_cents": false,
+   "header": [
+    "As at",
+    "30 June",
+    "2026",
+    "As at",
+    "31 December",
+    "2025",
+    "於2026年",
+    "6月30日",
+    "於2025年",
+    "12月31日",
+    "Note RMB'000 RMB'000",
+    "附註 人民幣千元 人民幣千元",
+    "(Unaudited) (Audited)",
+    "(未經審計) (經審計)"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment 物業、廠房及設備",
+     "Non-current assets 非流動資產",
+     "263,886",
+     "269,452"
+    ],
+    [
+     "Right-of-use assets 使用權資產",
+     "Non-current assets 非流動資產",
+     "128,721",
+     "95,170"
+    ],
+    [
+     "Intangible assets 無形資產",
+     "Non-current assets 非流動資產",
+     "232,265",
+     "233,390"
+    ],
+    [
+     "Investments accounted for using the equity method 按權益法列賬的投資",
+     "Non-current assets 非流動資產",
+     "158,826",
+     "42,855"
+    ],
+    [
+     "Financial assets at fair value through profit or loss 按公允價值計入損益的 金融資產",
+     "Non-current assets 非流動資產",
+     "2,521,587",
+     "2,096,127"
+    ],
+    [
+     "Prepayments 預付款項",
+     "Non-current assets 非流動資產",
+     "25,331",
+     "6,922"
+    ],
+    [
+     "Trade receivables 貿易應收款項",
+     "Non-current assets 非流動資產",
+     "6,933",
+     "6,793"
+    ],
+    [
+     "[小计] Non-current assets 非流動資產",
+     "Non-current assets 非流動資產",
+     "3,337,549",
+     "2,750,709"
+    ],
+    [
+     "Inventories 存貨",
+     "Current assets 流動資產",
+     "275,161",
+     "127,424"
+    ],
+    [
+     "Trade and note receivables 貿易應收款項及應收票據",
+     "Current assets 流動資產",
+     "209,513",
+     "151,149"
+    ],
+    [
+     "Contract assets 合約資產",
+     "Current assets 流動資產",
+     "3,586",
+     "3,586"
+    ],
+    [
+     "應收款項",
+     "Prepayments, deposits and other receivables 預付款項、按金及其他",
+     "126,434",
+     "116,004"
+    ],
+    [
+     "Financial assets at fair value through profit or loss 按公允價值計入損益的 金融資產",
+     "Prepayments, deposits and other receivables 預付款項、按金及其他",
+     "2,197,960",
+     "2,566,406"
+    ],
+    [
+     "Restricted cash 受限制現金",
+     "Prepayments, deposits and other receivables 預付款項、按金及其他",
+     "5,022",
+     "17,990"
+    ],
+    [
+     "Bank deposits 銀行存款",
+     "Prepayments, deposits and other receivables 預付款項、按金及其他",
+     "3,845,317",
+     "1,911,128"
+    ],
+    [
+     "Cash and cash equivalents 現金及現金等價物",
+     "Prepayments, deposits and other receivables 預付款項、按金及其他",
+     "2,622,881",
+     "2,573,066"
+    ],
+    [
+     "[小计] Prepayments, deposits and other receivables 預付款項、按金及其他",
+     "Prepayments, deposits and other receivables 預付款項、按金及其他",
+     "9,285,874",
+     "7,466,753"
+    ],
+    [
+     "Total assets 資產總值",
+     "Prepayments, deposits and other receivables 預付款項、按金及其他",
+     "12,623,423",
+     "10,217,462"
+    ],
+    [
+     "Share capital 股本",
+     "Equity attributable to equity holders of the Company 本公司權益持有人應佔權益",
+     "301",
+     "301"
+    ],
+    [
+     "Other reserves 其他儲備",
+     "Equity attributable to equity holders of the Company 本公司權益持有人應佔權益",
+     "17,700,016",
+     "17,831,800"
+    ],
+    [
+     "Accumulated losses 累計虧損",
+     "Equity attributable to equity holders of the Company 本公司權益持有人應佔權益",
+     "(8,700,315)",
+     "(8,448,414)"
+    ],
+    [
+     "[小计] Equity attributable to equity holders of the Company 本公司權益持有人應佔權益",
+     "Equity attributable to equity holders of the Company 本公司權益持有人應佔權益",
+     "9,000,002",
+     "9,383,687"
+    ],
+    [
+     "Non-controlling interests 非控股權益",
+     "Equity attributable to equity holders of the Company 本公司權益持有人應佔權益",
+     "72,256",
+     "47,165"
+    ],
+    [
+     "Total equity 權益總額",
+     "Equity attributable to equity holders of the Company 本公司權益持有人應佔權益",
+     "9,072,258",
+     "9,430,852"
+    ],
+    [
+     "Long-term bank borrowings 長期銀行借款",
+     "Non-current liabilities 非流動負債",
+     "270,500",
+     "175,000"
+    ],
+    [
+     "Lease liabilities 租賃負債",
+     "Non-current liabilities 非流動負債",
+     "90,436",
+     "70,596"
+    ],
+    [
+     "Deferred government grants 遞延政府補助",
+     "Non-current liabilities 非流動負債",
+     "24,162",
+     "28,004"
+    ],
+    [
+     "Deferred tax liabilities 遞延稅項負債",
+     "Non-current liabilities 非流動負債",
+     "7,242",
+     "7,448"
+    ],
+    [
+     "[小计] Non-current liabilities 非流動負債",
+     "Non-current liabilities 非流動負債",
+     "392,340",
+     "281,048"
+    ],
+    [
+     "Trade and note payables 貿易應付款項及應付票據",
+     "Current liabilities 流動負債",
+     "129,989",
+     "62,282"
+    ],
+    [
+     "Other payables and accruals 其他應付款項及應計費用",
+     "Current liabilities 流動負債",
+     "183,416",
+     "185,509"
+    ],
+    [
+     "Short-term borrowings 短期借款",
+     "Current liabilities 流動負債",
+     "2,719,930",
+     "170,800"
+    ],
+    [
+     "Derivative financial instruments 衍生金融工具",
+     "Current liabilities 流動負債",
+     "–",
+     "4,137"
+    ],
+    [
+     "Deferred government grants 遞延政府補助",
+     "Current liabilities 流動負債",
+     "3,299",
+     "2,733"
+    ],
+    [
+     "Contract liabilities 合約負債",
+     "Current liabilities 流動負債",
+     "84,571",
+     "54,639"
+    ],
+    [
+     "Lease liabilities 租賃負債",
+     "Current liabilities 流動負債",
+     "37,620",
+     "25,462"
+    ],
+    [
+     "[小计] Current liabilities 流動負債",
+     "Current liabilities 流動負債",
+     "3,158,825",
+     "505,562"
+    ],
+    [
+     "Total liabilities 負債總額",
+     "Current liabilities 流動負債",
+     "3,551,165",
+     "786,610"
+    ],
+    [
+     "Total equity and liabilities 權益及負債總額",
+     "Current liabilities 流動負債",
+     "12,623,423",
+     "10,217,462"
+    ],
+    [
+     "The condensed consolidated financial statements on pages 84 to",
+     "Current liabilities 流動負債",
+     "135",
+     ""
+    ]
+   ],
+   "pages": [
+    87,
+    88,
+    89
+   ],
+   "unit_text": "As at\n30 June\n2026\nAs at\n31 December\n2025\n於2026年\n6月30日\n於2025年\n12月31日\nNote RMB'000 RMB'000\n附註 人民幣千元 人民幣千元\n(Unaudited) (Audited)\n(未經審計) (經審計)\nAs at\n30 June\n2026\nAs at\n31 December\n2025\n於2026年\n6月30日\n於2025年\n12月31日\nNote RMB'000 RMB'000\n附註 人民幣千元 人民幣千元"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "For the six months ended 30 June",
+    "截至6月30日止六個月",
+    "2026 2025",
+    "2026年 2025年",
+    "RMB'000 RMB'000",
+    "人民幣千元 人民幣千元",
+    "(Unaudited) (Unaudited)",
+    "(未經審計) (未經審計)",
+    "Cash flows from operating activities 經營活動所得現金流量"
+   ],
+   "lines": [
+    [
+     "Net cash used in operating activities 經營活動所用現金淨額",
+     "Cash flows from operating activities 經營活動所得現金流量",
+     "(399,238)",
+     "(238,479)"
+    ],
+    [
+     "Interest received from bank deposits 自銀行存款收取的利息",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "29,418",
+     "1,150"
+    ],
+    [
+     "Payments for purchase of property, plant and equipment 購買物業、廠房及設備 的付款",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "(49,787)",
+     "(31,686)"
+    ],
+    [
+     "Proceeds from disposal of property, plant and equipment 出售物業、廠房及設備的 所得款項",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "77",
+     "25"
+    ],
+    [
+     "Payments for purchase of intangible assets 購買無形資產的付款",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "(18,659)",
+     "(5,162)"
+    ],
+    [
+     "Payments for additions of investments accounted for using equity method 添置按權益法列賬的投資 的付款",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "(91,200)",
+     "(22,064)"
+    ],
+    [
+     "Payments for acquisition of investments in financial assets at fair value through profit or loss 取得按公允價值計入損益的 金融資產的投資的付款",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "(1,372,644)",
+     "(1,514,344)"
+    ],
+    [
+     "Proceeds from disposal of financial assets 出售按公允價值計入損益的 金融資產的所得款項",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "1,320,602",
+     "933,600"
+    ],
+    [
+     "Settlement of derivative financial instruments 衍生金融工具結算",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "(8,794)",
+     "3,823"
+    ],
+    [
+     "Payments for acquisition of assets 收購資產的付款",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "–",
+     "(3,760)"
+    ],
+    [
+     "Payment for acquisition of a subsidiary, net of cash acquired 收購附屬公司的付款, 扣除已購得的現金",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "–",
+     "(98,816)"
+    ],
+    [
+     "Placement of bank deposits 存置銀行存款",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "(3,425,082)",
+     "(1,073,683)"
+    ],
+    [
+     "Prepayment for an equity interest investment 股權投資預付款項",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "–",
+     "(6,085)"
+    ],
+    [
+     "Proceeds from maturity of bank deposits 銀行存款到期所得款項",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "1,421,320",
+     "105,588"
+    ],
+    [
+     "Changes in restricted cash balances 受限制現金結餘變動",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "12,968",
+     "(1,768)"
+    ],
+    [
+     "Proceeds from government grants 政府補助所得款項",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "894",
+     "1,080"
+    ],
+    [
+     "Net cash used in investing activities 投資活動所用現金淨額",
+     "Cash flows from investing activities 投資活動所得現金流量",
+     "(2,180,887)",
+     "(1,712,102)"
+    ],
+    [
+     "Interest paid for bank borrowings 已付銀行借款的利息",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "(5,071)",
+     "(1,980)"
+    ],
+    [
+     "Payments of lease liabilities 租賃負債付款",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "(17,086)",
+     "(14,259)"
+    ],
+    [
+     "Proceeds from issuance of ordinary shares, net of underwriting commissions 發行普通股所得款項 (扣除包銷佣金)",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "–",
+     "2,901,350"
+    ],
+    [
+     "Proceeds from issuance of convertible bonds, net of transaction cost 發行可轉換債券所得款項 (扣除交易成本)",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "2,512,330",
+     "–"
+    ],
+    [
+     "Proceeds from exercise of share options 行使購股權所得款項",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "2,338",
+     "3,757"
+    ],
+    [
+     "Proceeds from bank borrowings 銀行借款所得款項",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "338,900",
+     "258,930"
+    ],
+    [
+     "Repayments of bank borrowings 償還銀行借款",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "(154,600)",
+     "(29,900)"
+    ],
+    [
+     "Net cash generated from financing activities 融資活動所得現金淨額",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "2,676,811",
+     "3,117,898"
+    ],
+    [
+     "Net increase in cash and cash equivalents 現金及現金等價物增加淨額",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "96,686",
+     "1,167,317"
+    ],
+    [
+     "Cash and cash equivalents at beginning of the period 期初現金及現金等價物",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "2,573,066",
+     "1,166,148"
+    ],
+    [
+     "Effects of exchange rate changes on cash and cash equivalents 匯率變動對現金及現金等價物 的影響",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "(46,871)",
+     "(21,777)"
+    ],
+    [
+     "Cash and cash equivalents at end of the period 期末現金及現金等價物",
+     "Cash flows from financing activities 融資活動所得現金流量",
+     "2,622,881",
+     "2,311,688"
+    ]
+   ],
+   "pages": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+   ],
+   "unit_text": "For the six months ended 30 June\n截至6月30日止六個月\n2026 2025\n2026年 2025年\nRMB'000 RMB'000\n人民幣千元 人民幣千元\n(Unaudited) (Unaudited)\n(未經審計) (未經審計)\nCash flows from operating activities 經營活動所得現金流量\nFor the six months ended 30 June\n截至6月30日止六個月\n2026 2025\n2026年 2025年\nRMB'000 RMB'000\n人民幣千元 人民幣千元\n(Unaudited) (Unaudited)\n(未經審計) (未經審計)\nCash flows from operating activities 經營活動所得現金流量\nNet cash used in operating activities 經營活動所用現金淨額 (399,238) (238,479)\nCash flows from investing activities 投資活動所得現金流量\nInterest received from bank deposits 自銀行存款收取的利息 29,418 1,150"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": true,
+   "header": [
+    "For the six months ended 30 June",
+    "截至6月30日止六個月",
+    "2026 2025",
+    "2026年 2025年",
+    "Note RMB'000 RMB'000",
+    "附註 人民幣千元 人民幣千元",
+    "(Unaudited) (Unaudited)",
+    "(未經審計) (未經審計)"
+   ],
+   "lines": [
+    [
+     "Revenues 收入",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "393,627",
+     "517,076"
+    ],
+    [
+     "Cost of revenues 營業成本",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(167,834)",
+     "(81,959)"
+    ],
+    [
+     "General and administrative expenses 一般及行政開支",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(212,142)",
+     "(200,333)"
+    ],
+    [
+     "Research and development expenses 研發開支",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(367,838)",
+     "(221,527)"
+    ],
+    [
+     "Selling and marketing expenses 銷售及營銷開支",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(48,000)",
+     "(40,354)"
+    ],
+    [
+     "Impairment losses on financial assets 金融資產減值虧損",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(1,061)",
+     "(8,523)"
+    ],
+    [
+     "Other income 其他收入",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "13,335",
+     "30,646"
+    ],
+    [
+     "Other gains, net 其他收益淨額",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "135,673",
+     "37,702"
+    ],
+    [
+     "Operating (loss)/profit 經營 (虧損) ╱利潤",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(254,240)",
+     "32,728"
+    ],
+    [
+     "Finance income 財務收入",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "91,230",
+     "51,874"
+    ],
+    [
+     "Finance expenses 財務開支",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(60,125)",
+     "(3,654)"
+    ],
+    [
+     "Finance income, net 財務收入淨額",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "31,105",
+     "48,220"
+    ],
+    [
+     "Impairment loss on investments accounted for using equity method 就按權益法列賬的 投資確認的減值虧損",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "–",
+     "(2,348)"
+    ],
+    [
+     "Share of net losses of investments accounted for using equity method 應佔按權益法列賬的 投資虧損淨額",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(1,179)",
+     "(2,991)"
+    ],
+    [
+     "(Loss)/profit before income tax 除所得稅前 (虧損) ╱利潤",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(224,314)",
+     "75,609"
+    ],
+    [
+     "Income tax expense 所得稅開支",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(630)",
+     "–"
+    ],
+    [
+     "(Loss)/profit for the period 期內 (虧損) ╱利潤",
+     "附註 人民幣千元 人民幣千元 (未經審計) (未經審計)",
+     "(224,944)",
+     "75,609"
+    ],
+    [
+     "Equity holders of the Company 本公司權益持有人",
+     "應佔期內 (虧損) ╱利潤:",
+     "(251,901)",
+     "82,795"
+    ],
+    [
+     "Non-controlling interests 非控股權益",
+     "應佔期內 (虧損) ╱利潤:",
+     "26,957",
+     "(7,186)"
+    ],
+    [
+     "[小计] 應佔期內 (虧損) ╱利潤:",
+     "應佔期內 (虧損) ╱利潤:",
+     "(224,944)",
+     "75,609"
+    ],
+    [
+     "Basic (loss)/earnings per share 每股基本 (虧損) ╱盈利",
+     "應佔 (虧損) ╱利潤的 每股 (虧損) ╱盈利",
+     "(6)",
+     "2"
+    ],
+    [
+     "Diluted (loss)/earnings per share 每股攤薄 (虧損) ╱盈利",
+     "應佔 (虧損) ╱利潤的 每股 (虧損) ╱盈利",
+     "(6)",
+     "2"
+    ]
+   ],
+   "pages": [
+    85,
+    86
+   ],
+   "unit_text": "For the six months ended 30 June\n截至6月30日止六個月\n2026 2025\n2026年 2025年\nNote RMB'000 RMB'000\n附註 人民幣千元 人民幣千元\n(Unaudited) (Unaudited)\n(未經審計) (未經審計)\nFor the six months ended 30 June\n截至6月30日止六個月\n2026 2025\n2026年 2025年\nNote RMB'000 RMB'000\n附註 人民幣千元 人民幣千元\n(Unaudited) (Unaudited)\n(未經審計) (未經審計)\nRevenues 收入 4 393,627 517,076\nCost of revenues 營業成本 5 (167,834) (81,959)\nGeneral and administrative expenses 一般及行政開支 5 (212,142) (200,333)\nResearch and development expenses 研發開支 5 (367,838) (221,527)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 0.001
+ },
+ "style": "ifrs",
+ "title": "2026 INTERIM REPORT",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "cents",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0909/2026090901145.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2622.881,
+    "equity_parent": 9000.002,
+    "inventories": 275.161,
+    "receivables": 209.513,
+    "short_term_investments": 8564.864,
+    "total_assets": 12623.423,
+    "total_current_assets": null,
+    "total_current_liabilities": 3158.8250000000003,
+    "total_debt": 2990.43,
+    "total_equity": 9072.258,
+    "total_liabilities": 3551.165
+   },
+   "prior": {
+    "cash": 2573.0660000000003,
+    "equity_parent": 9383.687,
+    "inventories": 127.424,
+    "receivables": 151.149,
+    "short_term_investments": 6573.661,
+    "total_assets": 10217.462,
+    "total_current_assets": null,
+    "total_current_liabilities": 505.562,
+    "total_debt": 345.8,
+    "total_equity": 9430.852,
+    "total_liabilities": 786.61
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 68.446,
+    "cfo": -399.238,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 36.848,
+    "cfo": -238.479,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 167.834,
+    "eps_diluted": -0.06,
+    "gross_profit": 225.793,
+    "income_tax": 0.63,
+    "net_income": -224.94400000000002,
+    "net_income_parent": -251.901,
+    "operating_income": -254.24,
+    "pretax_income": -224.314,
+    "revenue": 393.627,
+    "rnd": 367.838,
+    "sga": 260.142
+   },
+   "prior": {
+    "cost_of_sales": 81.959,
+    "eps_diluted": 0.02,
+    "gross_profit": 435.117,
+    "income_tax": -0.0,
+    "net_income": 75.609,
+    "net_income_parent": 82.795,
+    "operating_income": 32.728,
+    "pretax_income": 75.609,
+    "revenue": 517.076,
+    "rnd": 221.52700000000002,
+    "sga": 240.687
+   }
+  }
+ },
+ "warnings": [
+  "资产负债表有 1 行读不出两列数（例如“The condensed consolidated financial sta”）"
+ ]
+}
