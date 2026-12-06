@@ -1,0 +1,22 @@
+name: 临时诊断（不合并）
+on:
+  push:
+    branches: [diag-cn]
+    paths: ["tools/*.py", ".github/workflows/diag.yml"]
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pypdf==6.21.4
+      - run: python tools/diag_cn.py
+      - run: |
+          git config user.name "pharma-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/cn && git commit -qm "临时：报告文字（不合并）" && git push
