@@ -44,6 +44,27 @@ def save(root, reg):
         f.write("\n".join(lines) + "\n")
 
 
+def set_status(root, changes):
+    """只改公司清单里这几家公司的状态，其他内容（包括分组之间的空行）原样保留。changes：{公司 id: 新状态}。"""
+    for st in changes.values():
+        if st not in STATUSES:
+            raise ValueError("不认识的状态：%s" % st)
+    with open(path(root), encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    left = dict(changes)
+    for i, line in enumerate(lines):
+        m = re.match(r'\s*\{"id": "([^"]+)"', line)
+        if m and m.group(1) in left:
+            new, n = re.subn(r'"status": "[a-z]+"', '"status": "%s"' % left.pop(m.group(1)), line)
+            if n != 1:
+                raise ValueError("公司清单第 %d 行没有唯一的 status" % (i + 1))
+            lines[i] = new
+    if left:
+        raise KeyError("公司清单里没有：%s" % "、".join(sorted(left)))
+    with open(path(root), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
 def problems(reg):
     """返回格式问题列表（空表示通过）。"""
     out, ids = [], set()
