@@ -1,5 +1,5 @@
 {
-  "_说明": "每家公司（键是疾病金字塔里的公司 id）的管线来源。type：sec = 最新一份年报（10-K / 20-F）里的管线表，整期导入；加 snapshot=false 的（10-Q 季报）只是本季更新，合并不移出；sec-events = 最新一份季度业绩公告里的研发事件；url = 固定地址的公司管线文件；page-link = 先打开公司页面，按 link 正则找到这一期的文件。format：html / pdf / xlsx。拒绝自动访问（403）的公司网站一律不用，改走 SEC。",
+  "_说明": "每家公司（键是疾病金字塔里的公司 id）的管线来源。type：sec = 最新一份年报（10-K / 20-F）里的管线表，整期导入；加 snapshot=false 的（10-Q 季报）只是本季更新，合并不移出；sec-events = 最新一份季度业绩公告里的研发事件；url = 固定地址的公司管线文件；page-link = 先打开公司页面，按 link 正则找到这一期的文件；hkex = 港交所披露易上最近一份年报或中报（PDF）。format：html / pdf / xlsx。拒绝自动访问（403）的公司网站一律不用，改走 SEC。",
   "lilly":     [{"series": "lilly:10k", "type": "sec", "cik": 59478, "forms": ["10-K"]},
                 {"series": "lilly:10q", "type": "sec", "cik": 59478, "forms": ["10-Q"], "snapshot": false},
                 {"series": "lilly:8k", "type": "sec-events", "cik": 59478}],
@@ -42,5 +42,8 @@
                 {"series": "gsk:6k", "type": "sec-events", "cik": 1131399}],
   "beone":     [{"series": "beone:pipeline-pdf", "type": "page-link", "page": "https://beonemedicines.com/science/pipeline/",
                  "link": "BeOne-pipeline[^/]*\\.pdf$", "format": "pdf"}],
-  "hengrui":   [{"series": "hengrui:web", "type": "url", "format": "html", "url": "https://www.hengrui.com/RD/pipeline.html"}]
+  "hengrui":   [{"series": "hengrui:web", "type": "url", "format": "html", "url": "https://www.hengrui.com/RD/pipeline.html"}],
+  "cspc":      [{"series": "cspc:hkex", "type": "hkex", "code": "01093"}],
+  "sinobiopharm": [{"series": "sinobiopharm:hkex", "type": "hkex", "code": "01177"}],
+  "hansoh":    [{"series": "hansoh:hkex", "type": "hkex", "code": "03692"}]
 }

@@ -8,6 +8,9 @@
 任何一条不满足就丢弃这一行，并记下原因。
 """
 import re
+from concurrent.futures import ThreadPoolExecutor
+
+RULES_VERSION = 2          # 挑段落、提示词、核对规则改了就加一：之前整理过的文件下次会重新整理
 
 PHASE_HINT = re.compile(
     r"\bphase\s*(?:[0-4]|i{1,3}v?|iv)\b|\bph\s?[1-3]\b|\bP[1-3]\b|registration|pre-?registration|submitted|submission|"
@@ -267,12 +270,17 @@ def verify(row, chunk_n, kind="rows"):
     return True, ""
 
 
-def run_gpt(gpt, chunks, company, title, kind="rows", log=None):
-    """逐段调用 GPT；返回 (通过核对的行, 丢弃统计)。"""
+def run_gpt(gpt, chunks, company, title, kind="rows", log=None, workers=1):
+    """各段并行调用 GPT（结果按段的顺序处理，输出是确定的）；返回 (通过核对的行, 丢弃统计)。"""
     prompt, schema, key = (ROWS_PROMPT, ROWS_SCHEMA, "rows") if kind == "rows" else (EVENTS_PROMPT, EVENTS_SCHEMA, "events")
     out, dropped, seen, samples = [], {}, set(), []
-    for i, ch in enumerate(chunks):
-        r = gpt.respond(prompt.format(company=company, title=title), ch, schema=schema, max_tokens=16000)
+    ask = lambda ch: gpt.respond(prompt.format(company=company, title=title), ch, schema=schema, max_tokens=16000)
+    if workers > 1 and len(chunks) > 1:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            answers = list(pool.map(ask, chunks))
+    else:
+        answers = [ask(ch) for ch in chunks]
+    for i, (ch, r) in enumerate(zip(chunks, answers)):
         items = ((r.get("data") or {}).get(key)) or []
         if log is not None:
             log.append("第 %d/%d 段：GPT 给出 %d 行%s" % (i + 1, len(chunks), len(items), "（回答不完整）" if r.get("status") == "incomplete" else ""))

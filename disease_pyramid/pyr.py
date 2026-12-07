@@ -10,6 +10,7 @@
   3) 加 --dry-run 只看结果、不写文件。
 """
 import argparse, copy, json, os, sys, datetime, hashlib
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -1105,29 +1106,120 @@ def cmd_import_trials(db, a):
     return _import_generic(db, a, DT.import_trials, '临床试验', force=a.force)
 
 
-def cmd_import_pipeline(db, a):
-    from pyramid import pipeline as PL
-    return _import_generic(db, a, PL.import_pipeline, '公司管线', as_of=a.as_of or '', snapshot=a.snapshot, force=a.force,
-                           scope=a.scope or '')
+def _pipeline_rebuild(db, a, quiet=False):
+    """按原始记录、规则、裁定整体重算资产、管线条目、变化，并写出核对清单。"""
+    from pyramid import pipebuild as PB
+    rules = PB.load_rules(db.root)
+    res = PB.build(db, db.root, rules)
+    issues = PB.review(res, rules)
+    before = {k: len(db.recs.get(k, [])) for k in ('asset', 'pipe', 'pipechange')}
+    for k in ('asset', 'pipe', 'pipechange'):
+        db.recs[k] = res[k]
+    db.reindex()
+    errs = [i for i in C.run(db)[0] if i.level == 'error']
+    if errs:
+        for i in errs[:20]:
+            print('  ' + str(i))
+        die('✗ 重算后会出 error，没有写入')
+    st = Counter(p.get('status') for p in res['pipe'])
+    ch = Counter(c['kind'] for c in res['pipechange'])
+    ty = Counter(i['type'] for i in issues)
+    if not quiet:
+        print(f'原始记录 {len(res["meta"]["docs"])} 份 → 资产 {len(res["asset"])}（原 {before["asset"]}）· 条目 {len(res["pipe"])}（原 {before["pipe"]}）· 变化 {len(res["pipechange"])}（原 {before["pipechange"]}）')
+        print('  条目状态：' + ' · '.join(f'{PB.STATUS_ZH.get(k, k)} {v}' for k, v in st.most_common()))
+        print('  变化：' + (' · '.join(f'{k} {v}' for k, v in ch.most_common()) or '无'))
+        print('  待确认：' + (' · '.join(f'{PB.TYPE_ZH[k]} {v}' for k, v in ty.items()) or '无'))
+    if not a.dry_run:
+        db.save(['asset', 'pipe', 'pipechange'])
+        out = os.path.join(db.root, PB.RESEARCH)
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, '_review.json'), 'w', encoding='utf-8') as f:
+            json.dump(issues, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        with open(os.path.join(out, '_review.md'), 'w', encoding='utf-8') as f:
+            f.write(PB.review_md(issues, res))
+    print('（试运行，没有写文件）' if a.dry_run else '已写入（核对清单：research/pipeline/_review.md）')
+    return 0
+
+
+def cmd_pipeline_build(db, a):
+    return _pipeline_rebuild(db, a)
+
+
+def cmd_pipeline_record(db, a):
+    """对话里告知的管线（小公司）：整理成表 → 写成一份原始记录 → 重算。"""
+    from pyramid import indications as IX
+    from pyramid import pipebuild as PB
+    from pyramid.pipeline import phase_of, EVENTS
+    rows = IX.read_rows(a.file)
+    co = a.co
+    if not db.get('company', co):
+        die(f'找不到公司 {co}（先 add company）')
+    kind = a.kind
+    bad, out = [], []
+    for n, r in enumerate(rows, start=1):
+        r = {k: (v or '').strip() if isinstance(v, str) else v for k, v in r.items()}
+        if r.get('company') and r['company'] != co:
+            bad.append(f'第 {n} 行 公司是 {r["company"]}，不是 {co}')
+            continue
+        if not (r.get('asset') or r.get('inn') or r.get('code')):
+            bad.append(f'第 {n} 行 没有药名')
+            continue
+        if kind == 'events':
+            if (r.get('event') or '').lower() not in EVENTS:
+                bad.append(f'第 {n} 行 event 不认识：{r.get("event")}')
+                continue
+        else:
+            if not r.get('indication'):
+                bad.append(f'第 {n} 行 没有适应证')
+                continue
+            if not phase_of(r.get('phase')) and (r.get('status') or '').lower() not in ('removed', 'discontinued', 'stopped', 'terminated'):
+                bad.append(f'第 {n} 行 阶段不认识：{r.get("phase")}')
+                continue
+        r.setdefault('quote', r.get('note') or '')
+        out.append({k: v for k, v in r.items() if k != 'company' and v not in (None, '')})
+    for x in bad:
+        print('  拒绝：' + x)
+    if not out:
+        die('没有可写入的行')
+    series = a.series or f'{co}:manual'
+    src = {'url': a.source or '', 'title': a.title or '对话告知', 'date': a.date, 'kind': 'manual' if not a.source else 'company'}
+    path = os.path.join(db.root, PB.RESEARCH, co, '%s_%s.json' % (series.split(':', 1)[1], a.date))
+    rec = {'v': 2, 'series': series, 'kind': kind, 'source': src, 'by': a.by or '', 'rows': out}
+    print(f'原始记录：{len(out)} 行（拒绝 {len(bad)}）→ {os.path.relpath(path, db.root)}')
+    if a.dry_run:
+        print('（试运行，没有写文件）')
+        return 0
+    if os.path.exists(path) and not a.replace:
+        die('这份原始记录已存在（同一系列同一天）；确实要替换加 --replace')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(rec, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    return _pipeline_rebuild(db, a)
 
 
 def cmd_pipeline(db, a):
-    from pyramid import pipeline as PL
-    names = {p['id']: p for p in db.recs['pipe']}
+    from pyramid import pipebuild as PB
+    pn = {x['id']: x['name'] for x in db.taxonomy['phases']}
     cos = a.companies or sorted({p['co'] for p in db.recs['pipe']})
     for co in cos:
         c = db.get('company', co)
         if not c:
             die(f'找不到公司 {co}（ls company --grep …）')
-        s = PL.summary(db, co)
-        pn = {x['id']: x['name'] for x in db.taxonomy['phases']}
-        ph = ' · '.join(f'{pn.get(k, k)} {v}' for k, v in s['by_phase'].items() if v)
-        print(f'{c["name"]}（{co}）：{s["items"]} 条，{s["assets"]} 个资产，截至 {s["as_of"] or "—"}　{ph}')
-        if s['changes']:
-            print(f'  {s["changes_as_of"]} 的变化：')
-            for ch in s['changes'][:40]:
-                print(f'    {PL.KIND_ZH.get(ch["kind"], ch["kind"])}：{ch.get("asset")} · {ch.get("ind")}'
-                      + (f'（{ch.get("from") or "—"} → {ch.get("to") or "—"}）' if ch['kind'] in ('up', 'down') else ''))
+        its = [p for p in db.recs['pipe'] if p['co'] == co]
+        live = [p for p in its if p.get('status') in ('active', 'approved')]
+        ph = ' · '.join(f'{pn.get(k, k)} {v}' for k, v in Counter(p['phase'] for p in live).items())
+        st = ' · '.join(f'{PB.STATUS_ZH.get(k, k)} {v}' for k, v in Counter(p.get('status') for p in its).most_common())
+        last = max((p.get('last') or '' for p in its), default='')
+        print(f'{c["name"]}（{co}）：资产 {len({p["aid"] for p in its})} · 条目 {len(its)}（{st}），最近 {last or "—"}　{ph}')
+        chs = sorted((x for x in db.recs['pipechange'] if x['co'] == co), key=lambda x: x['as_of'], reverse=True)
+        for d in sorted({x['as_of'] for x in chs}, reverse=True)[:2]:
+            day = [x for x in chs if x['as_of'] == d]
+            print(f'  {d}（{len(day)} 条变化）')
+            for x in day[:25]:
+                mv = f'（{pn.get(x.get("from"), x.get("from") or "—")} → {pn.get(x.get("to"), x.get("to") or "—")}）' if x['kind'] in ('up', 'down') else ''
+                print(f'    {x["kind"]}{"·" + x["event"] if x.get("event") else ""}：{x.get("asset")} · {x.get("ind") or ""}{mv}')
     return 0
 
 
@@ -1365,17 +1457,22 @@ def main(argv=None):
         p.add_argument('--strict', action='store_true')
         p.add_argument('--dry-run', action='store_true')
 
-    p = sub('import-pipeline', '导入公司管线（CSV / JSON，一行一个“资产 × 适应证”）：逐行校验后合并，并记下和上一期相比的变化', cmd_import_pipeline)
-    p.add_argument('file')
-    p.add_argument('--by')
-    p.add_argument('--as-of', help='这一期的期间或日期，如 2026-Q3（默认今天）')
-    p.add_argument('--snapshot', action='store_true', help='文件是这家公司这一期的完整管线：上一期有、这一期没有的条目记为移出')
-    p.add_argument('--force', action='store_true', help='用非官方来源覆盖已有官方来源（A）的条目')
-    p.add_argument('--scope', help='来源系列，如 lilly:10q；配合 --snapshot，只移出同一系列里消失的条目')
-    p.add_argument('--strict', action='store_true')
+    p = sub('pipeline-build', '按 research/pipeline 的原始记录、规则（config/pipeline_rules.json）和裁定（ruling）整体重算资产、管线条目、变化，并写出核对清单', cmd_pipeline_build)
     p.add_argument('--dry-run', action='store_true')
 
-    p = sub('pipeline', '公司管线概况和最近一期的变化：pipeline lilly merck', cmd_pipeline)
+    p = sub('pipeline-record', '把对话里告知的管线（CSV / JSON：asset, indication, phase, region, mechanism, partner, trial, status, event, note, quote）写成一份原始记录，然后重算', cmd_pipeline_record)
+    p.add_argument('file')
+    p.add_argument('--co', required=True, help='公司 id')
+    p.add_argument('--date', required=True, help='信息的日期（公司公布的日期），YYYY-MM-DD')
+    p.add_argument('--kind', choices=['snapshot', 'update', 'events'], default='update', help='snapshot 完整清单 / update 零星更新（默认）/ events 研发事件')
+    p.add_argument('--series', help='来源系列（默认 <公司>:manual）')
+    p.add_argument('--source', help='来源链接（有链接的记 B，没有的记 C）')
+    p.add_argument('--title')
+    p.add_argument('--by')
+    p.add_argument('--replace', action='store_true')
+    p.add_argument('--dry-run', action='store_true')
+
+    p = sub('pipeline', '公司管线概况和最近两期的变化：pipeline lilly merck', cmd_pipeline)
     p.add_argument('companies', nargs='*')
 
     p = sub('tag-trials', '给已有试验标上战场字段（一行一项：trial, cells, arm_rx, ctrl_rx, region, extra, expect, sources）', cmd_tag_trials)

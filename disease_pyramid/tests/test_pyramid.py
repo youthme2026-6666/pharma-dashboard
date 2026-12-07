@@ -328,121 +328,86 @@ class DealsTrials(unittest.TestCase):
             self.assertEqual(len([x for x in DB(root).recs['deal'] if x.get('by') == 'test']), 1)
             self.assertEqual(issues_of(DB(root), 'error'), [])
 
-    def test_import_pipeline_snapshots_and_changes(self):
-        """一家公司每期的完整管线（--snapshot）：第一次导入不记“新进入”；第二期记下推进、新进入、移出；对话里的零星更新只改不删。"""
+    def test_pipeline_build_from_records(self):
+        """管线 v2：原始记录 → 资产（别名归并）→ 条目（阶段时间线、未再列出）→ 变化 → 核对清单；裁定优先于自动规则。"""
         with Copy() as root:
             empty_pipeline(root)
-            q1 = os.path.join(root, 'research', 'p1.csv')
-            with open(q1, 'w', encoding='utf-8') as f:
-                f.write('company,asset,inn,code,indication,phase,mechanism,area,source\n'
-                        'lilly,retatrutide (LY3437943),retatrutide,LY3437943,Obesity,Phase 3,GIP/GLP-1/glucagon receptor agonist,Cardiometabolic Health,https://example.com/q1\n'
-                        'lilly,LY0000001,,LY0000001,Non-small cell lung cancer,Phase 1,KRAS inhibitor,Oncology,https://example.com/q1\n'
-                        'lilly,tirzepatide,tirzepatide,,Heart failure with preserved ejection fraction,Phase 2/3,,Cardiometabolic Health,https://example.com/q1\n'
-                        'lilly,LY0000002,,,Psoriasis,Phase 9,,Immunology,https://example.com/q1\n'
-                        'no_such_co,X,,,Asthma,Phase 1,,,https://example.com/q1\n')
-            code, out = run(root, 'import-pipeline', q1, '--by', 'test', '--as-of', '2026-Q2', '--snapshot')
-            self.assertEqual(code, 0, out)
-            self.assertIn('新增 3', out)
-            self.assertIn('拒绝 2', out)
-            self.assertIn('第一次导入', out)
-            db = DB(root)
-            P = {p['id']: p for p in db.recs['pipe'] if p['co'] == 'lilly'}
-            reta = next(p for p in P.values() if p.get('inn') == 'retatrutide')
-            self.assertEqual((reta['drug'], reta['dis'], reta['phase'], reta['areaId'], reta['conf']), ('a_lilly_ly3437943', 'obesity', 'p3', 'meta', 'A'))
-            tirz = next(p for p in P.values() if p.get('inn') == 'tirzepatide')
-            self.assertEqual((tirz['drug'], tirz['phase'], tirz['areaId']), ('tirzepatide', 'p2', 'cv'))      # 2/3 期取较低的，原文进 note
-            self.assertIn('Phase 2/3', tirz['note'])
-            self.assertEqual([c for c in db.recs['pipechange'] if c['co'] == 'lilly'], [])
-            q2 = os.path.join(root, 'research', 'p2.csv')
-            with open(q2, 'w', encoding='utf-8') as f:
-                f.write('company,asset,inn,code,indication,phase,area,source\n'
-                        'lilly,retatrutide (LY3437943),retatrutide,LY3437943,Obesity,Submitted,Cardiometabolic Health,https://example.com/q2\n'
-                        'lilly,tirzepatide,tirzepatide,,Heart failure with preserved ejection fraction,Phase 2/3,Cardiometabolic Health,https://example.com/q2\n'
-                        'lilly,LY0000003,,LY0000003,Alzheimer disease,Phase 1,Neuroscience,https://example.com/q2\n')
-            code, out = run(root, 'import-pipeline', q2, '--by', 'test', '--as-of', '2026-Q3', '--snapshot')
+            base = os.path.join(root, 'research', 'pipeline', 'lilly')
+            shutil.rmtree(os.path.join(root, 'research', 'pipeline'), ignore_errors=True)
+            os.makedirs(base)
+
+            def rec(name, series, kind, date, rows):
+                with open(os.path.join(base, name), 'w', encoding='utf-8') as f:
+                    json.dump({'v': 2, 'series': series, 'kind': kind, 'source': {'url': 'https://www.sec.gov/' + name, 'title': name, 'date': date, 'kind': 'sec'},
+                               'rows': rows}, f)
+            R = lambda a, i, p, q='q', **k: dict(asset=a, indication=i, phase=p, quote=q, **k)
+            rec('10k_2025-02-12.json', 'lilly:10k', 'snapshot', '2025-02-12', [
+                R('Retatrutide (LY3437943)', 'Obesity(1)', 'Phase 3'), R('Tirzepatide (Mounjaro, Zepbound)', 'Heart failure with preserved ejection fraction', 'Submitted'),
+                R('LY0000001', 'Psoriasis', 'Phase 2'), R('LY0000002', 'Gout', 'Phase 2')])
+            rec('10q_2025-08-01.json', 'lilly:10q', 'update', '2025-08-01', [
+                R('LY3437943', 'obesity', 'Submitted'), R('Newmab', 'Asthma', 'Phase 1')])
+            rec('10k_2026-02-12.json', 'lilly:10k', 'snapshot', '2026-02-12', [
+                R('Zepbound', 'HFpEF', 'Approved'), R('Retatrutide', 'Obesity', 'Submitted'), R('LY0000002', 'Gout', 'Phase 2'),
+                R('Retatrutide', 'obesity (chronic weight management)', 'Phase 3', q='narrative')])
+            rec('8k_2026-04-30.json', 'lilly:8k', 'events', '2026-04-30', [
+                dict(asset='Mounjaro', indication='heart failure with preserved ejection fraction', event='approval', region='EU', note='欧盟获批', quote='q')])
+            code, out = run(root, 'pipeline-build')
             self.assertEqual(code, 0, out)
             db = DB(root)
-            ch = {(c['kind'], c.get('asset')) for c in db.recs['pipechange'] if c['co'] == 'lilly' and c['as_of'] == '2026-Q3'}
-            self.assertEqual(ch, {('up', 'retatrutide (LY3437943)'), ('new', 'LY0000003'), ('removed', 'LY0000001')})
-            gone = next(p for p in db.recs['pipe'] if p.get('code') == 'LY0000001')
-            self.assertEqual((gone['status'], gone['removed']), ('removed', '2026-Q3'))
-            reta = next(p for p in db.recs['pipe'] if p.get('inn') == 'retatrutide')
-            self.assertEqual((reta['phase'], reta['first'], reta['last']), ('filed', '2026-Q2', '2026-Q3'))
-            # 对话里告知的零星更新：不加 --snapshot，只改不删；移出要明写 status=removed
-            m = os.path.join(root, 'research', 'm.csv')
-            with open(m, 'w', encoding='utf-8') as f:
-                f.write('company,asset,indication,phase,status,source_kind,source\n'
-                        'lilly,LY0000003,Alzheimer disease,Phase 2,,manual,https://example.com/news\n'
-                        'lilly,tirzepatide,Heart failure with preserved ejection fraction,Phase 3,removed,manual,https://example.com/news\n'
-                        'lilly,retatrutide (LY3437943),Obesity,Approved,,manual,\n')
-            code, out = run(root, 'import-pipeline', m, '--by', 'user', '--as-of', '2026-11-20')
-            self.assertIn('已有官方来源（A），这一行没有来源（C）', out)
+            A = {a['id']: a for a in db.recs['asset'] if a['co'] == 'lilly'}
+            tirz = next(a for a in A.values() if 'Mounjaro' in [n for n, _ in a['names']])
+            self.assertEqual({n for n, _ in tirz['names']}, {'Tirzepatide', 'Mounjaro', 'Zepbound'})
+            reta = next(a for a in A.values() if 'LY3437943' in [n for n, _ in a['names']])
+            self.assertEqual(reta['name'], 'Retatrutide')
+            P = {(p['asset'], p['ikey']): p for p in db.recs['pipe'] if p['co'] == 'lilly'}
+            hf = next(p for p in P.values() if p['aid'] == tirz['id'])
+            self.assertEqual((hf['phase'], hf['status'], len(hf['hist'])), ('approved', 'approved', 2))      # “HFpEF”缩写和全称归成一条
+            ob = next(p for p in P.values() if p['aid'] == reta['id'] and p['ind'].lower() == 'obesity')
+            self.assertEqual((ob['phase'], ob['first'], ob['since']), ('filed', '2025-02-12', '2025-08-01'))
+            ps = next(p for p in P.values() if p['asset'] == 'LY0000001')
+            self.assertEqual((ps['status'], ps['since']), ('unlisted', '2026-02-12'))                       # 后一份清单覆盖二期，但没再列出
+            kinds = sorted((c['kind'], c.get('asset')) for c in db.recs['pipechange'] if c['co'] == 'lilly')
+            self.assertIn(('up', 'Retatrutide'), kinds)
+            self.assertIn(('new', 'Newmab'), kinds)                                                         # 季报里新出现的
+            self.assertIn(('unlisted', 'LY0000001'), kinds)
+            self.assertIn(('up', 'Tirzepatide'), kinds)
+            news = [c.get('ind') for c in db.recs['pipechange'] if c['kind'] == 'new' and c.get('asset') == 'Retatrutide']
+            self.assertEqual(news, ['obesity (chronic weight management)'])                                 # 第一份清单是基线，只有后来新写法的那条记“新进入”
+            ev = next(c for c in db.recs['pipechange'] if c['kind'] == 'event')
+            self.assertEqual((ev['event'], ev['region'], ev['pipe']), ('approval', 'EU', hf['id']))          # 事件对上了已有条目
+            review = json.load(open(os.path.join(root, 'research', 'pipeline', '_review.json'), encoding='utf-8'))
+            dup = [i for i in review if i['type'] == 'dup-indication?']
+            self.assertEqual(len(dup), 0)                                                                   # 同一份文件里分开列的两条不算重复
+            # 裁定：LY0000001 后来改名 fakeumab；改名后的出现在新的清单里 → 合并后不再是“未再列出”
+            rec('10k_2026-02-12.json', 'lilly:10k', 'snapshot', '2026-02-12', [
+                R('Zepbound', 'HFpEF', 'Approved'), R('Retatrutide', 'Obesity', 'Submitted'), R('LY0000002', 'Gout', 'Phase 2'),
+                R('Fakeumab', 'Psoriasis', 'Phase 3')])
+            code, out = run(root, 'add', 'ruling', '--json', json.dumps({'id': 'lilly.1', 'co': 'lilly', 'type': 'same-asset', 'a': 'LY0000001', 'b': 'Fakeumab', 'by': 'test'}))
+            self.assertEqual(code, 0, out)
+            code, out = run(root, 'pipeline-build')
             db = DB(root)
-            self.assertEqual(sum(1 for p in db.recs['pipe'] if p['co'] == 'lilly' and p.get('status') != 'removed'), 2)
-            self.assertIn('LY0000003', {c.get('asset') for c in db.recs['pipechange'] if c['as_of'] == '2026-11-20' and c['kind'] == 'up'})
-            ly3 = next(p for p in db.recs['pipe'] if p.get('code') == 'LY0000003')
-            self.assertEqual((ly3['phase'], ly3['conf'], ly3['src']['kind']), ('p2', 'B', 'manual'))     # 有来源的新消息可以更新
-            reta = next(p for p in db.recs['pipe'] if p.get('inn') == 'retatrutide')
-            self.assertEqual((reta['conf'], reta['phase']), ('A', 'filed'))                         # 没来源的不能覆盖官方条目
+            fk = [p for p in db.recs['pipe'] if p['co'] == 'lilly' and p['ind'] == 'Psoriasis']
+            self.assertEqual([(p['asset'], p['phase'], p['status']) for p in fk], [('Fakeumab', 'p3', 'active')])
+            self.assertIn(('up', 'Fakeumab'), [(c['kind'], c.get('asset')) for c in db.recs['pipechange']])
             self.assertEqual(issues_of(DB(root), 'error'), [])
 
-    def test_import_pipeline_scopes_and_events(self):
-        """两个来源系列（年报后期表、公司完整清单）各管各的移出；已获批的从表里消失不算移出；研发事件只记事不改条目。"""
+    def test_pipeline_record_from_conversation(self):
+        """对话里告知的小公司管线：表格 → 原始记录 → 重算；没有链接的记 C。"""
         with Copy() as root:
             empty_pipeline(root)
-            def write(name, text):
-                path = os.path.join(root, 'research', name)
-                with open(path, 'w', encoding='utf-8') as f:
-                    f.write(text)
-                return path
-            head = 'company,asset,indication,phase,source\n'
-            full = write('full.csv', head + 'lilly,LY0000001,Psoriasis,Phase 1,https://example.com/web\n'
-                                            'lilly,orforglipron,Obesity,Phase 3,https://example.com/web\n')
-            late = write('late.csv', head + 'lilly,orforglipron,Obesity,Submitted,https://example.com/10k\n'
-                                            'lilly,tirzepatide,Heart failure with preserved ejection fraction,Approved,https://example.com/10k\n'
-                                            'lilly,lepodisiran,Atherosclerotic cardiovascular disease,Phase 3,https://example.com/10k\n')
-            run(root, 'import-pipeline', full, '--as-of', '2026-07-01', '--snapshot', '--scope', 'lilly:web')
-            run(root, 'import-pipeline', late, '--as-of', '2026-08-01', '--snapshot', '--scope', 'lilly:10q')
-            later = write('later.csv', head + 'lilly,orforglipron,Obesity,Submitted,https://example.com/10q\n')
-            code, out = run(root, 'import-pipeline', later, '--as-of', '2026-11-01', '--snapshot', '--scope', 'lilly:10q')
+            shutil.rmtree(os.path.join(root, 'research', 'pipeline'), ignore_errors=True)
+            path = os.path.join(root, 'research', 'small.csv')
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write('asset,indication,phase\nABC-123,Psoriasis,Phase 2\nABC-123,Atopic dermatitis,Phase 1\nXYZ,,Phase 1\n')
+            code, out = run(root, 'pipeline-record', path, '--co', 'lilly', '--date', '2026-11-01', '--by', 'user')
             self.assertEqual(code, 0, out)
+            self.assertIn('拒绝：第 3 行 没有适应证', out)
             db = DB(root)
-            live = {p['asset']: p for p in db.recs['pipe'] if p['co'] == 'lilly' and p.get('status') != 'removed'}
-            self.assertIn('LY0000001', live)                       # 另一个系列的条目不受影响
-            self.assertIn('tirzepatide', live)                     # 已获批的从后期表消失：仍在，不记移出
-            self.assertNotIn('lepodisiran', live)                  # 同一系列里消失的：移出
-            self.assertEqual(live['orforglipron']['scope'], 'lilly:10q')
-            kinds = {(c['kind'], c.get('asset')) for c in db.recs['pipechange'] if c['as_of'] == '2026-11-01'}
-            self.assertEqual(kinds, {('removed', 'lepodisiran')})
-            # 季报里换了写法的同一适应证（对到同一疾病）：更新原条目，不新增；同一份文件里重复出现取较高阶段，不算变化
-            q = write('q.csv', head + 'lilly,orforglipron,肥胖症,Approved,https://example.com/10q\n'
-                                     'lilly,LY0000009,Gout,Phase 1,https://example.com/10q\n'
-                                     'lilly,LY0000009,Gout,Phase 2,https://example.com/10q\n')
-            db0 = DB(root)
-            orf = next(p for p in db0.recs['pipe'] if p['asset'] == 'orforglipron')
-            if orf.get('dis'):
-                code, out = run(root, 'import-pipeline', q, '--as-of', '2026-11-02')
-                db = DB(root)
-                orf2 = [p for p in db.recs['pipe'] if p['asset'] == 'orforglipron']
-                self.assertEqual(len(orf2), 1)
-                self.assertEqual((orf2[0]['phase'], orf2[0]['ind']), ('approved', 'Obesity'))
-                kinds = sorted((c['kind'], c.get('asset'), c.get('to')) for c in db.recs['pipechange'] if c['as_of'] == '2026-11-02')
-                self.assertEqual(kinds, [('new', 'LY0000009', 'p2'), ('up', 'orforglipron', 'approved')])
-            ev = write('ev.csv', 'company,asset,indication,phase,region,event,note,source\n'
-                                 'lilly,orforglipron,Obesity,Approved,US,approval,FDA approved,https://example.com/8k\n'
-                                 'lilly,retatrutide,Knee osteoarthritis pain,Phase 3,,readout+,TRIUMPH-4 met primary endpoint,https://example.com/8k\n'
-                                 'lilly,X,Y,,,launch,,https://example.com/8k\n')
-            code, out = run(root, 'import-pipeline', ev, '--as-of', '2026-11-05')
-            self.assertIn('研发事件 2', out)
-            self.assertIn('拒绝 1', out)
-            db = DB(root)
-            evs = [c for c in db.recs['pipechange'] if c['kind'] == 'event']
-            orf = next(c for c in evs if c['asset'] == 'orforglipron')
-            self.assertEqual((orf['event'], orf['to'], orf['region']), ('approval', 'approved', 'US'))
-            self.assertTrue(orf['pipe'].startswith('lilly.'))      # 对上了已有条目
-            self.assertNotIn('pipe', next(c for c in evs if c['asset'] == 'retatrutide'))
-            self.assertIn(next(p for p in db.recs['pipe'] if p['asset'] == 'orforglipron')['phase'], ('filed', 'approved'))   # 事件不改条目
-            self.assertEqual(issues_of(DB(root), 'error'), [])
+            its = [p for p in db.recs['pipe'] if p['co'] == 'lilly']
+            self.assertEqual(sorted((p['asset'], p['phase'], p['conf']) for p in its), [('ABC-123', 'p1', 'C'), ('ABC-123', 'p2', 'C')])
+            self.assertTrue(os.path.exists(os.path.join(root, 'research', 'pipeline', 'lilly', 'manual_2026-11-01.json')))
+            code, out = run(root, 'pipeline-record', path, '--co', 'lilly', '--date', '2026-11-01')
+            self.assertNotEqual(code, 0)                                                                    # 同一天同一系列不覆盖
 
     def test_import_trials_merges_endpoints(self):
         with Copy() as root:

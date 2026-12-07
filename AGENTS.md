@@ -12,7 +12,7 @@ python -m agent.core.run check                        # 核对公司清单和每
 python -m agent.core.run site                         # 生成网站 _site/
 python -m agent.core.run backtest --company lly       # 回测解析器（需要 SEC_USER_AGENT 和网络）
 python -m agent.core.run selftest                     # 检查 OpenAI、SEC、港交所、巨潮能否访问
-python -m agent.pipelines.run --company lilly         # 公司管线采集，导入疾病金字塔（需要 SEC_USER_AGENT、OPENAI_API_KEY）
+python -m agent.pipelines.run --company lilly         # 公司管线：写原始记录（需要 SEC_USER_AGENT、OPENAI_API_KEY）；然后 (cd disease_pyramid && python3 pyr.py pipeline-build)
 python -m agent.core.run auto --company <id>          # 只更新一家公司
 (cd disease_pyramid && python3 -m unittest discover -s tests)   # 疾病金字塔自测
 ```

@@ -105,58 +105,65 @@ class Extract(unittest.TestCase):
         self.assertFalse(X.verify(dict(ev, quote="Datroway approved in the US for 1L TNBC"), cn, "events")[0])
 
 
-class Import(unittest.TestCase):
-    """抽取 → 写 research 文件 → pyr.py 整期导入；第二期行数骤减时只合并不移出。"""
+class Record(unittest.TestCase):
+    """整理 → 写成原始记录（只增不改）；内容没变就跳过；没有导入这一步（归并由金字塔的 pipeline-build 做）。"""
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="plc_")
-        self.pyr = os.path.join(self.tmp, "disease_pyramid")
-        shutil.copytree(R.PYR, self.pyr, ignore=shutil.ignore_patterns("dist", "releases", "__pycache__", "*.zip", "shots", "reports"))
-        self.old = (R.PYR, R.OUT, R.discover, R.MIN_ROWS)
-        R.PYR, R.OUT = self.pyr, os.path.join(self.pyr, "research", "pipeline")
-        R.MIN_ROWS = 2                     # 测试文件小：2 行就算够
-        for f in ("pipeline.json", "pipechanges.json"):   # 只测导入逻辑：副本里先清空已有的管线数据
-            with open(os.path.join(self.pyr, "data", f), "w", encoding="utf-8") as fh:
-                fh.write("[]\n")
+        self.old = (R.OUT, R.STATE)
+        R.OUT, R.STATE = os.path.join(self.tmp, "out"), os.path.join(self.tmp, "state")
 
     def tearDown(self):
-        R.PYR, R.OUT, R.discover, R.MIN_ROWS = self.old
+        R.OUT, R.STATE = self.old
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def _ctx(self, answers, state):
-        return {"sec": None, "web": None, "gpt": FakeGPT(answers), "state": state, "today": "2026-12-07", "force": False, "dry": False, "warn": []}
-
-    def test_process_snapshot_then_shrink_guard(self):
-        doc = {"url": "https://www.sec.gov/x/lly-10k.htm", "date": "2026-02-12", "title": "10-K", "format": "html", "kind": "sec", "raw": LILLY_10K.encode()}
-        R.discover = lambda src, sec, web, today: dict(doc)
-        rows = [row("Tirzepatide (Mounjaro, Zepbound)", "Heart failure with preserved ejection fraction", "Approved",
-                    "Tirzepatide (Mounjaro, Zepbound) | | Heart failure with preserved ejection fraction | Approved"),
-                row("Tirzepatide", "Type 1 diabetes", "Phase 3", "Type 1 diabetes | Phase 3 | Phase 3 trials were initiated."),
-                row("Orforglipron", "Obesity", "Submitted", "Orforglipron | | Obesity(1) | Submitted"),
+    def test_process_doc_writes_record_and_skips_unchanged(self):
+        doc = {"url": "https://www.sec.gov/x/lly-10k.htm", "date": "2026-02-12", "title": "10-K", "format": "html", "kind": "sec",
+               "fetch": lambda: LILLY_10K.encode()}
+        rows = [row("Orforglipron", "Obesity(1)", "Submitted", "Orforglipron | | Obesity(1) | Submitted", region="U.S."),
                 row("Lepodisiran", "Atherosclerotic cardiovascular disease", "Phase 3", "Lepodisiran | | Atherosclerotic cardiovascular disease | Phase 3")]
-        state = {}
-        src = {"series": "lilly:sec", "type": "sec", "cik": 59478, "forms": ["10-K"]}
-        out = R.process("lilly", src, self._ctx([{"rows": rows}], state))
-        self.assertIn("通过核对 4 行", out)
-        self.assertIn("新增 4", out)
-        self.assertEqual(state["lilly:sec"]["rows"], 4)
-        saved = json.load(open(os.path.join(R.OUT, "lilly", "sec_2026-02-12.json"), encoding="utf-8"))
-        self.assertEqual(saved["rows"][2]["quote"], "Orforglipron | | Obesity(1) | Submitted")
-        # 同样的内容再跑：跳过
-        self.assertIn("没变", R.process("lilly", src, self._ctx([], state)))
-        # 下一期只读出 1 行：不按整期导入，什么也不移出
-        doc.update(date="2026-05-01", raw=LILLY_10K.replace("Revenue", "Revenue (Q1)").encode())
-        ctx = self._ctx([{"rows": rows[2:3]}], state)
-        out = R.process("lilly", src, ctx)
-        self.assertIn("行数太少", out)
-        ctx = self._ctx([{"rows": rows[1:3]}], state)
-        doc.update(date="2026-08-01", raw=LILLY_10K.replace("Revenue", "Revenue (Q2)").encode())
-        out = R.process("lilly", src, ctx)
-        self.assertTrue(any("只合并，不移出" in w for w in ctx["warn"]), out)
-        pipe = json.load(open(os.path.join(self.pyr, "data", "pipeline.json"), encoding="utf-8"))
-        mine = [p for p in pipe if p["co"] == "lilly" and p["src"]["url"] == doc["url"]]
-        self.assertEqual(sum(1 for p in mine if p.get("status") != "removed"), 4)
-        self.assertTrue(all(p["conf"] == "A" and p["src"]["kind"] == "sec" and p["scope"] == "lilly:sec" for p in mine))
+        src = {"series": "lilly:10k", "type": "sec", "cik": 59478, "forms": ["10-K"]}
+        ctx = {"gpt": FakeGPT([{"rows": rows}]), "force": False, "now": "2026-12-07T00:00:00Z", "workers": 1}
+        st = {}
+        msg = R.process_doc("lilly", src, doc, ctx, st)
+        self.assertIn("通过核对 2 行", msg)
+        rec = json.load(open(os.path.join(R.OUT, "lilly", "10k_2026-02-12.json"), encoding="utf-8"))
+        self.assertEqual((rec["v"], rec["kind"], rec["series"]), (2, "snapshot", "lilly:10k"))
+        r0 = rec["rows"][0]
+        self.assertEqual((r0["indication"], r0["phase"], r0["phase_raw"], r0["region"]), ("Obesity", "Filed", "Submitted", "U.S."))
+        self.assertEqual(st["2026-02-12"]["rows"], 2)
+        self.assertIsNone(R.process_doc("lilly", src, doc, dict(ctx, gpt=FakeGPT([])), st))      # 没变：跳过，不调 GPT
+        self.assertEqual(st["2026-02-12"]["v"], X.RULES_VERSION)
 
+    def test_update_and_events_kinds(self):
+        doc = {"url": "u", "date": "2026-10-29", "title": "8-K", "format": "html", "kind": "sec",
+               "fetch": lambda: b"<p>Revenue rose.</p><p>Jaypirca approved in the U.S. for previously untreated CLL.</p><p>Olumiant submitted in Japan.</p>"}
+        ev = {"asset": "Jaypirca", "indication": "previously untreated CLL", "event": "approval", "region": "US", "phase": "", "trial": "",
+              "note": "美国获批一线 CLL", "quote": "Jaypirca approved in the U.S. for previously untreated CLL"}
+        ctx = {"gpt": FakeGPT([{"events": [ev]}]), "force": False, "now": "n", "workers": 1}
+        R.process_doc("lilly", {"series": "lilly:8k", "type": "sec-events", "cik": 1}, doc, ctx, {})
+        rec = json.load(open(os.path.join(R.OUT, "lilly", "8k_2026-10-29.json"), encoding="utf-8"))
+        self.assertEqual(rec["kind"], "events")
+        self.assertEqual((rec["rows"][0]["event"], rec["rows"][0]["note"]), ("approval", "美国获批一线 CLL"))
+        rows = R.obs_rows([row("x", "y", "LCM", "q"), row("camizestrant SERENA-6", "breast cancer", "Projects in Phase III unless otherwise noted.", "q")], "rows")
+        self.assertEqual([(r["asset"], r["phase"], r.get("trial")) for r in rows], [("camizestrant", "Phase III", "SERENA-6")])
+
+
+class Replies(unittest.TestCase):
+    """核对清单 issue 里的回复 → 裁定。"""
+    def test_decide(self):
+        from agent.pipelines import review_issue as RI
+        dup = {"type": "dup-indication?", "pair": {"asset": "Tirzepatide", "a": "CV outcomes in T2D", "b": "reduce CV risk in T2D"}}
+        self.assertEqual(RI.decide(dup, "合并"), ("ruling", {"type": "same-indication", "asset": "Tirzepatide", "a": "CV outcomes in T2D", "b": "reduce CV risk in T2D"}))
+        self.assertEqual(RI.decide(dup, "不是，人群不同")[1]["type"], "different-indication")
+        ren = {"type": "same-asset?", "pair": {"a": "LY3437943", "b": "retatrutide"}}
+        self.assertEqual(RI.decide(ren, "是同一个")[1]["type"], "same-asset")
+        self.assertEqual(RI.decide({"type": "alias-conflict", "pair": {"a": "x", "b": "y"}}, "分开")[1]["type"], "different-asset")
+        self.assertEqual(RI.decide({"type": "unlisted", "pair": {"asset": "LY1", "a": "Gout"}}, "终止")[0], "stop")
+        self.assertIsNone(RI.decide({"type": "regression"}, "看一下")[0])
+        self.assertEqual(RI.LINE.search("a1b2c3d4 合并").groups(), ("a1b2c3d4", "合并"))
+
+
+class Clean(unittest.TestCase):
     def test_canon_phase(self):
         self.assertEqual(X.canon_phase("(PP) Phase II LCM"), "Phase II")
         self.assertEqual(X.canon_phase("Projects in Phase III unless otherwise noted."), "Phase III")
@@ -191,25 +198,6 @@ class Import(unittest.TestCase):
         self.assertEqual(st("Imfinzi + CTx"), ("Imfinzi + CTx", ""))
         self.assertEqual(st("Datroway TROPION-Lung10", "TROPION-Lung10"), ("Datroway", "TROPION-Lung10"))
         self.assertEqual(st("Enhertu"), ("Enhertu", ""))
-
-    def test_collapse_regions(self):
-        rows = [dict(asset="Orforglipron", indication="Obesity", phase="Filed", region="U.S.", note=""),
-                dict(asset="Orforglipron", indication="obesity", phase="Approved", region="Japan", note=""),
-                dict(asset="Orforglipron", indication="Type 2 diabetes", phase="Phase 3", region="", note="试验：ACHIEVE-1")]
-        out = R.collapse(rows)
-        self.assertEqual([(r["indication"], r["phase"]) for r in out], [("Obesity", "Approved"), ("Type 2 diabetes", "Phase 3")])
-        self.assertEqual(out[0]["note"], "地区：Japan；地区：U.S.")
-        self.assertNotIn("region", out[0])
-        self.assertEqual(R._ph_rank("Ⅲ期"), 3)
-        self.assertEqual(R._ph_rank("Phase 1b/2"), 1)
-
-    def test_rows_keep_original_phase_and_trial(self):
-        doc = {"url": "u", "title": "t", "kind": "sec"}
-        rows = R.pyr_rows("az", [row("camizestrant", "1L HR+ HER2- ESR1m advanced breast cancer", "Projects in Phase III unless otherwise noted.",
-                                     "q", trial="SERENA-6"), row("x", "y", "LCM", "q")], doc, "rows")
-        self.assertEqual(len(rows), 1)                    # 取不出阶段的行不导入
-        self.assertEqual(rows[0]["phase"], "Phase III")
-        self.assertEqual(rows[0]["note"], "试验：SERENA-6；原文阶段：Projects in Phase III unless otherwise noted.")
 
 
 if __name__ == "__main__":

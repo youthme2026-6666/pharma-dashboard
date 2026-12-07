@@ -1,0 +1,324 @@
+{
+ "note": "管线归并的规则（名录与规则层）。pyr.py pipeline-build 按这里的规则把 research/pipeline 下的原始记录归并成资产、条目和变化；改了规则就整体重算。人工确认过的判断写成 ruling 实体，优先于这里的自动规则。",
+ "series_kind": {
+  "note": "来源系列的性质：snapshot = 完整清单（年报管线表、公司管线文件），没再列出的条目要记下；update = 本期更新（季报），只合并；events = 研发事件（业绩公告），只记事。没写的按系列名的后缀判断。",
+  "suffix": {
+   "10k": "snapshot",
+   "20f": "snapshot",
+   "hkex": "snapshot",
+   "web": "snapshot",
+   "pipeline-pdf": "snapshot",
+   "pipeline-xlsx": "snapshot",
+   "10q": "update",
+   "manual": "update",
+   "8k": "events",
+   "6k": "events"
+  },
+  "series": {}
+ },
+ "priority": {
+  "note": "同一天几个来源说法不同时，以数字小的为准。",
+  "snapshot": 1,
+  "update": 2,
+  "events": 3
+ },
+ "scope": {
+  "note": "一份完整清单的披露范围默认取它自己读出的最低阶段到申报；已获批的条目从清单里消失不算“未再列出”（公司表格通常只列近期获批）。需要固定范围的系列写在 series 里。",
+  "series": {}
+ },
+ "name_stop": [
+  "combination",
+  "combinations",
+  "combo",
+  "ctx",
+  "chemotherapy",
+  "chemo",
+  "soc",
+  "standard of care",
+  "placebo",
+  "platform",
+  "china",
+  "us",
+  "u.s.",
+  "eu",
+  "japan",
+  "global",
+  "next-generation",
+  "other",
+  "others",
+  "investigational",
+  "monotherapy",
+  "mono",
+  "regimen"
+ ],
+ "inn_stems": [
+  "mab",
+  "cept",
+  "tinib",
+  "ciclib",
+  "parib",
+  "rafenib",
+  "tide",
+  "glipron",
+  "gliflozin",
+  "sertib",
+  "lisib",
+  "tecan",
+  "vedotin",
+  "rasib",
+  "siran",
+  "rsen",
+  "rsen",
+  "platin",
+  "taxel",
+  "degib",
+  "metinib",
+  "zomib",
+  "lidomide",
+  "gliptin",
+  "sartan",
+  "xaban",
+  "gatran",
+  "vir",
+  "cel",
+  "leucel",
+  "gene",
+  "kinra",
+  "stat",
+  "mod",
+  "plimab",
+  "trant",
+  "strant",
+  "lutamide",
+  "tamab",
+  "ximab",
+  "zumab",
+  "umab",
+  "bart",
+  "fotase",
+  "lisib",
+  "nercept",
+  "tug",
+  "mig",
+  "rozumab",
+  "relin",
+  "sirsen"
+ ],
+ "ind_filler": [
+  "for the treatment of",
+  "treatment of",
+  "patients with",
+  "adult patients with",
+  "adults with",
+  "in adults",
+  "in patients",
+  "indicated for",
+  "to reduce the risk of",
+  "reduce the risk of",
+  "to reduce",
+  "in combination with [^,;]*",
+  "as add-on to [^,;]*",
+  "people with",
+  "subjects with",
+  "治疗",
+  "用于",
+  "患者"
+ ],
+ "abbrev": {
+  "nsclc": "non-small cell lung cancer",
+  "sclc": "small cell lung cancer",
+  "es-sclc": "small cell lung cancer",
+  "ls-sclc": "small cell lung cancer",
+  "t2d": "type 2 diabetes",
+  "t2dm": "type 2 diabetes",
+  "t1d": "type 1 diabetes",
+  "osa": "obstructive sleep apnea",
+  "mash": "metabolic dysfunction-associated steatohepatitis",
+  "nash": "metabolic dysfunction-associated steatohepatitis",
+  "hfpef": "heart failure with preserved ejection fraction",
+  "hfref": "heart failure with reduced ejection fraction",
+  "ckd": "chronic kidney disease",
+  "copd": "chronic obstructive pulmonary disease",
+  "uc": "ulcerative colitis",
+  "ra": "rheumatoid arthritis",
+  "sle": "systemic lupus erythematosus",
+  "mm": "multiple myeloma",
+  "cll": "chronic lymphocytic leukemia",
+  "sll": "small lymphocytic lymphoma",
+  "aml": "acute myeloid leukemia",
+  "all": "acute lymphoblastic leukemia",
+  "dlbcl": "diffuse large b-cell lymphoma",
+  "fl": "follicular lymphoma",
+  "mcl": "mantle cell lymphoma",
+  "hcc": "hepatocellular carcinoma",
+  "rcc": "renal cell carcinoma",
+  "crc": "colorectal cancer",
+  "mcrc": "colorectal cancer",
+  "mbc": "breast cancer",
+  "ebc": "breast cancer",
+  "tnbc": "triple-negative breast cancer",
+  "bc": "breast cancer",
+  "mcrpc": "prostate cancer",
+  "mhspc": "prostate cancer",
+  "nmcrpc": "prostate cancer",
+  "pc": "prostate cancer",
+  "gc": "gastric cancer",
+  "gej": "gastroesophageal junction cancer",
+  "escc": "esophageal squamous cell carcinoma",
+  "btc": "biliary tract cancer",
+  "pdac": "pancreatic cancer",
+  "hnscc": "head and neck squamous cell carcinoma",
+  "scchn": "head and neck squamous cell carcinoma",
+  "mibc": "muscle-invasive bladder cancer",
+  "nmibc": "non-muscle-invasive bladder cancer",
+  "uc (bladder)": "urothelial carcinoma",
+  "attr-cm": "transthyretin amyloid cardiomyopathy",
+  "attr-pn": "transthyretin amyloid polyneuropathy",
+  "igan": "iga nephropathy",
+  "pnh": "paroxysmal nocturnal hemoglobinuria",
+  "gmg": "generalized myasthenia gravis",
+  "hs": "hidradenitis suppurativa",
+  "csu": "chronic spontaneous urticaria",
+  "eoe": "eosinophilic esophagitis",
+  "crswnp": "chronic rhinosinusitis with nasal polyps",
+  "pso": "psoriasis",
+  "psa": "psoriatic arthritis",
+  "axspa": "axial spondyloarthritis",
+  "ms": "multiple sclerosis",
+  "als": "amyotrophic lateral sclerosis",
+  "mdd": "major depressive disorder",
+  "trd": "treatment-resistant depression",
+  "hpp": "hypophosphatasia",
+  "ascvd": "atherosclerotic cardiovascular disease",
+  "cvd": "cardiovascular disease",
+  "hiv": "hiv infection",
+  "rsv": "respiratory syncytial virus infection",
+  "oa": "osteoarthritis",
+  "aud": "alcohol use disorder",
+  "lp(a)": "elevated lipoprotein(a)",
+  "pah": "pulmonary arterial hypertension"
+ },
+ "facets": {
+  "note": "适应证里的限定词：治疗线、场景、标志物、人群。规范键 = 疾病 + 这些限定词；相同的算同一条。",
+  "line": [
+   [
+    "1L",
+    "\\b1l\\b|first[- ]line|front[- ]?line|previously untreated|treatment[- ]na[iï]ve|一线"
+   ],
+   [
+    "2L+",
+    "\\b[2-9]l\\+?|second[- ]line|third[- ]line|later[- ]line|previously treated|relapsed|refractory|\\br/r\\b|pretreated|二线|三线|后线"
+   ]
+  ],
+  "setting": [
+   [
+    "adjuvant",
+    "(?<!neo)adjuvant|术后辅助"
+   ],
+   [
+    "neoadjuvant",
+    "neoadjuvant|新辅助"
+   ],
+   [
+    "perioperative",
+    "perioperative|围手术期"
+   ],
+   [
+    "maintenance",
+    "maintenance|维持"
+   ],
+   [
+    "early",
+    "\\bearly(?:[- ]stage)?\\b|\\bebc\\b|resectable(?! or)|早期"
+   ],
+   [
+    "advanced",
+    "metastatic|advanced|unresectable|\\bmbc\\b|\\bmcrpc\\b|\\bmcrc\\b|\\bes-sclc\\b|晚期|转移"
+   ]
+  ],
+  "marker": [
+   [
+    "her2+",
+    "her2[- ]?(?:positive|\\+)(?!\\s*-)"
+   ],
+   [
+    "her2-low",
+    "her2[- ]?low"
+   ],
+   [
+    "her2-",
+    "her2[- ]?(?:negative|-)"
+   ],
+   [
+    "hr+",
+    "\\bhr[- ]?(?:positive|\\+)|\\ber\\+"
+   ],
+   [
+    "tnbc",
+    "triple[- ]negative|\\btnbc\\b"
+   ],
+   [
+    "egfrm",
+    "egfr[- ]?(?:m\\b|mut\\w*|ex20\\w*|exon\\s*\\d+)"
+   ],
+   [
+    "alk+",
+    "\\balk[- ]?(?:positive|\\+)"
+   ],
+   [
+    "kras-g12c",
+    "kras\\s*g12c[\\w-]*"
+   ],
+   [
+    "kras-g12d",
+    "kras\\s*g12d[\\w-]*"
+   ],
+   [
+    "brca",
+    "\\bbrca[12]?[\\w-]*"
+   ],
+   [
+    "esr1m",
+    "esr1[- ]?(?:m\\b|mut\\w*)"
+   ],
+   [
+    "pik3ca",
+    "pik3ca[\\w+-]*"
+   ],
+   [
+    "pd-l1",
+    "pd-l1\\s*(?:high|≥|>=|positive|tps|<|negative)"
+   ],
+   [
+    "msi-h",
+    "msi-h|dmmr"
+   ],
+   [
+    "cldn18.2",
+    "cldn\\s*18\\.?2|claudin\\s*18"
+   ],
+   [
+    "met",
+    "\\bmet[- ](?:amp|overexp|mutat|ex14)|met-overexpressed"
+   ],
+   [
+    "ret",
+    "\\bret[- ](?:fusion|positive|\\+)"
+   ],
+   [
+    "fgfr",
+    "fgfr[1-4]?"
+   ]
+  ],
+  "population": [
+   [
+    "pediatric",
+    "pediatric|paediatric|adolescent|children|儿童|青少年"
+   ]
+  ]
+ },
+ "dup": {
+  "note": "同一资产下两条适应证的规范键不同、但看起来像同一件事，而且从没在同一份文件里同时出现过（同一份文件里分开列的，公司自己就当成两条）：同一疾病且限定词一个包含另一个，或去掉限定词后词语重合度不低于 jaccard、或一条的词完全包含在另一条里，就列为“疑似重复”请人确认，不自动合并。",
+  "jaccard": 0.5
+ }
+}

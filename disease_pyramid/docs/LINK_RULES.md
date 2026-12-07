@@ -54,11 +54,16 @@
 | L41 | 治疗方案（试验组 / 对照组归类） | `drugs[]` | drug | 可选 |  | 自动从这里移除 |  | `link regimen:<id> drugs <drugid>` | 方案里的药物 |
 | L42 | 临床试验结果 | `arm_rx` | regimen | 可选 |  | 拦下（先处理引用再删） |  | `link trial:<id> arm_rx <regimenid>` | 试验组方案；证据网络里的一条边从这里出发 |
 | L43 | 临床试验结果 | `ctrl_rx` | regimen | 可选 |  | 拦下（先处理引用再删） |  | `link trial:<id> ctrl_rx <regimenid>` | 对照组方案；同一对照的试验可以并排 |
-| L44 | 公司管线条目（公司 × 资产 × 适应证 × 地区） | `co` | company | 必需 | 1 | 拦下（先处理引用再删） |  | `link pipe:<id> co <companyid>` | 管线属于公布它的公司；公司删除前先处理它的管线 |
-| L45 | 公司管线条目（公司 × 资产 × 适应证 × 地区） | `drug` | drug | 可选 |  | 自动从这里移除 |  | `link pipe:<id> drug <drugid>` | 对到的金字塔药物：公司视图里由此接到靶点、疾病、技术 |
-| L46 | 公司管线条目（公司 × 资产 × 适应证 × 地区） | `dis` | disease|catalog | 可选 |  | 自动从这里移除 |  | `link pipe:<id> dis <diseaseid>` | 对到的疾病 |
-| L47 | 管线变化（按期间） | `co` | company | 必需 | 1 | 拦下（先处理引用再删） |  | `link pipechange:<id> co <companyid>` |  |
-| L48 | 管线变化（按期间） | `pipe` | pipe | 可选 |  | 自动从这里移除 |  | `link pipechange:<id> pipe <pipeid>` | 变化对应的管线条目 |
+| L44 | 公司管线条目（资产 × 适应证，带阶段时间线） | `co` | company | 必需 | 1 | 拦下（先处理引用再删） |  | `link pipe:<id> co <companyid>` | 管线属于公布它的公司；公司删除前先处理它的管线 |
+| L45 | 公司管线条目（资产 × 适应证，带阶段时间线） | `drug` | drug | 可选 |  | 自动从这里移除 |  | `link pipe:<id> drug <drugid>` | 对到的金字塔药物：公司视图里由此接到靶点、疾病、技术 |
+| L49 | 公司管线条目（资产 × 适应证，带阶段时间线） | `aid` | asset | 必需 | 1 | 拦下（先处理引用再删） |  | `link pipe:<id> aid <assetid>` | 条目属于一个资产（名录） |
+| L50 | 管线资产（名录：一个药一个 id，带全部别名） | `co` | company | 必需 | 1 | 拦下（先处理引用再删） |  | `link asset:<id> co <companyid>` |  |
+| L51 | 管线资产（名录：一个药一个 id，带全部别名） | `drug` | drug | 可选 |  | 自动从这里移除 |  | `link asset:<id> drug <drugid>` | 资产对到的金字塔药物 |
+| L52 | 管线裁定（人工确认过的判断，优先于自动规则） | `co` | company | 必需 | 1 | 拦下（先处理引用再删） |  | `link ruling:<id> co <companyid>` |  |
+| L53 | 管线变化（按文件日期） | `aid` | asset | 可选 |  | 自动从这里移除 |  | `link pipechange:<id> aid <assetid>` | 变化对应的资产 |
+| L46 | 公司管线条目（资产 × 适应证，带阶段时间线） | `dis` | disease|catalog | 可选 |  | 自动从这里移除 |  | `link pipe:<id> dis <diseaseid>` | 对到的疾病 |
+| L47 | 管线变化（按文件日期） | `co` | company | 必需 | 1 | 拦下（先处理引用再删） |  | `link pipechange:<id> co <companyid>` |  |
+| L48 | 管线变化（按文件日期） | `pipe` | pipe | 可选 |  | 自动从这里移除 |  | `link pipechange:<id> pipe <pipeid>` | 变化对应的管线条目 |
 | L23 | 技术耦合 | `a` | node | 必需 | 1 | 连本条记录一起删 | E7 | `add synergy` |  |
 | L24 | 技术耦合 | `b` | node | 必需 | 1 | 连本条记录一起删 | E7 | `add synergy` |  |
 
@@ -133,7 +138,7 @@
 
 它要指出去的线：L04 `inds[].dis`→disease|catalog（建议，≥1）；L05 `inds[].sub`→subtype（可选）；L06 `targets[]`→target（建议，≥1）；L07 `techs[]`→node（建议，≥1）；L08 `cos[].c`→company（可选）；L09 `research.studyIds[]`→study（可选）；L10 `research.journeyId`→journey（可选）；L11 `research.nodeIds[]`→node（可选）；L12 `research.targets[]`→target（可选）
 
-别人指向它的线：L25 indication.`drug`；L28 indication.`partners[]`；L30 deal.`drug`；L34 trial.`drug`；L35 trial.`partners[]`；L41 regimen.`drugs[]`；L45 pipe.`drug`
+别人指向它的线：L25 indication.`drug`；L28 indication.`partners[]`；L30 deal.`drug`；L34 trial.`drug`；L35 trial.`partners[]`；L41 regimen.`drugs[]`；L45 pipe.`drug`；L51 asset.`drug`
 
 清单：
 - [ ] inds ≥ 1（否则停在药物层后排“待补”带）
@@ -192,23 +197,39 @@
 - [ ] drugs 指向已有药物；化疗等非药物部分写在 backbone
 - [ ] 被试验的 arm_rx 或 ctrl_rx 引用
 
-### 公司管线条目（公司 × 资产 × 适应证 × 地区）（`pipe`）
+### 管线资产（名录：一个药一个 id，带全部别名）（`asset`）
 
-它要指出去的线：L44 `co`→company（必需，≥1）；L45 `drug`→drug（可选）；L46 `dis`→disease|catalog（可选）
+它要指出去的线：L50 `co`→company（必需，≥1）；L51 `drug`→drug（可选）
+
+别人指向它的线：L49 pipe.`aid`；L53 pipechange.`aid`
+
+清单：
+- [ ] 由 pipeline-build 自动生成，不要手写；别名判断不对就加 ruling
+
+### 管线裁定（人工确认过的判断，优先于自动规则）（`ruling`）
+
+它要指出去的线：L52 `co`→company（必需，≥1）
+
+清单：
+- [ ] 用 add ruling 写；type 见字段说明；写明依据（note）和确认人（by）
+- [ ] 加完跑 pipeline-build 生效
+
+### 公司管线条目（资产 × 适应证，带阶段时间线）（`pipe`）
+
+它要指出去的线：L44 `co`→company（必需，≥1）；L45 `drug`→drug（可选）；L49 `aid`→asset（必需，≥1）；L46 `dis`→disease|catalog（可选）
 
 别人指向它的线：L48 pipechange.`pipe`
 
 清单：
-- [ ] 用 import-pipeline 导入，不要手写；大公司每期的完整管线加 --snapshot（没出现的条目记为移出）
-- [ ] 公司必须已有（没有先 add company）
-- [ ] 每条至少一个来源链接（公司官方管线文件记 A）
+- [ ] 由 pipeline-build 从 research/pipeline 的原始记录整体重算，不要手写
+- [ ] 新的原始记录：采集程序自动写，或对话里告知的用 pipeline-record 写
 
-### 管线变化（按期间）（`pipechange`）
+### 管线变化（按文件日期）（`pipechange`）
 
-它要指出去的线：L47 `co`→company（必需，≥1）；L48 `pipe`→pipe（可选）
+它要指出去的线：L53 `aid`→asset（可选）；L47 `co`→company（必需，≥1）；L48 `pipe`→pipe（可选）
 
 清单：
-- [ ] 由 import-pipeline 自动生成，不要手写
+- [ ] 由 pipeline-build 自动生成，不要手写
 
 ### 技术 · 方法 · 证据节点（`node`）
 
@@ -243,7 +264,7 @@
 
 ### 公司（药物的属性）（`company`）
 
-别人指向它的线：L08 drug.`cos[].c`；L31 deal.`licensor`；L32 deal.`licensee`；L44 pipe.`co`；L47 pipechange.`co`
+别人指向它的线：L08 drug.`cos[].c`；L31 deal.`licensor`；L32 deal.`licensee`；L44 pipe.`co`；L50 asset.`co`；L52 ruling.`co`；L47 pipechange.`co`
 
 清单：
 - [ ] 被某个药物的 cos 引用

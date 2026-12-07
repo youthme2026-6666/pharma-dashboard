@@ -99,22 +99,23 @@ const TGRP = {}; TRL.forEach((t, n) => { (TGRP[t.grp] = TGRP[t.grp] || []).push(
 CO.forEach(c => { c.tr = uniq(c.dr.flatMap(q => DR[q].tr)); });
 /* 公司管线（PYR.pp 条目、PYR.pc 每期变化）：公司 × 资产 × 适应证 × 阶段，来自公司自己的披露；规则见 docs/LINK_RULES.md L44–L48。
    对到金字塔药物的条目（drug 字段）让三维里多亮出这家公司的这些药物；对不上的只在面板和公司管线页里显示。 */
-const PP = PYR.pp || [], PCH = PYR.pc || [];
+const PP = PYR.pp || [], PCH = PYR.pc || [], PA = new Map((PYR.pa || []).map(a => [a.id, a]));
 const PP_PH = ['preclin', 'p1', 'p2', 'p3', 'filed', 'approved'];
 const EVN = { approval: '获批', filing: '递交上市申请', 'readout+': '读出达标', 'readout-': '读出未达标', start: '启动试验', stop: '终止', other: '其他进展' };
 const EVC = { approval: PHC.approved, filing: PHC.filed, 'readout+': '#6fe0a8', 'readout-': '#ff6b8a', start: PHC.p2, stop: '#ff6b8a', other: '#9fb3c8' };
-const CHN = { new: '新进入管线', up: '阶段推进', down: '阶段退回', removed: '移出管线', back: '重新出现', event: '研发事件' };
-const CHC = { new: '#6fe0a8', up: '#7fc8ff', down: '#ffb347', removed: '#ff6b8a', back: '#c3a6ff' };
+const CHN = { new: '新进入管线', up: '阶段推进', down: '阶段退回', unlisted: '未再列出', stopped: '终止', removed: '移出管线', back: '重新出现', event: '研发事件' };
+const CHC = { new: '#6fe0a8', up: '#7fc8ff', down: '#ffb347', unlisted: '#9fb3c8', stopped: '#ff6b8a', removed: '#ff6b8a', back: '#c3a6ff' };
+const STN = { unlisted: '未再列出', stopped: '已终止' };
 CO.forEach(c => { c.pp = []; c.pc = []; c.pdr = []; });
 PP.forEach((p, n) => {
-  p.c = IDX.c.get(p.co); p.q = IDX.r.has(p.drug) ? IDX.r.get(p.drug) : -1; p.on = p.status !== 'removed'; p.ak = String(p.id).split('.')[1] || p.asset;
+  p.c = IDX.c.get(p.co); p.q = IDX.r.has(p.drug) ? IDX.r.get(p.drug) : -1; p.on = !p.status || p.status === 'active' || p.status === 'approved'; p.ak = p.aid || String(p.id).split('.')[1] || p.asset;
   p.pi = PP_PH.indexOf(p.phase);
   if (p.c == null) return;
   CO[p.c].pp.push(n); if (p.q >= 0 && p.on && !CO[p.c].pdr.includes(p.q)) CO[p.c].pdr.push(p.q);
 });
 PCH.forEach((x, n) => { const c = IDX.c.get(x.co); if (c != null) CO[c].pc.push(n); });
 /* 同一资产各期写法不同（“Tirzepatide”“Tirzepatide (Mounjaro, Zepbound)”）：显示时统一用最短的写法 */
-const PPN = new Map(); PP.forEach(p => { const k = p.co + '|' + p.ak, v = PPN.get(k); if (!v || p.asset.length < v.length) PPN.set(k, p.asset); });
+const PPN = new Map(); PP.forEach(p => { const k = p.co + '|' + p.ak, v = PPN.get(k), a = PA.get(p.aid); if (a) PPN.set(k, a.name); else if (!v || p.asset.length < v.length) PPN.set(k, p.asset); });
 const coDrugs = c => uniq([...CO[c].dr, ...CO[c].pdr]);
 /* 药物归到哪个治疗领域：按它的适应证所在疾病的领域，取出现最多的那个 */
 const areaOfDis = (d, xi, b) => (b >= 0 && SB[b].di != null ? D[SB[b].di].area : d >= 0 ? D[d].area : xi >= 0 ? X[xi].area : null);
@@ -885,9 +886,12 @@ function ppAssets(list) {
   m.forEach(a => { a.best = Math.max(...a.items.map(n => PP[n].pi)); const ac = {}; a.items.forEach(n => { const x = PP[n].areaId || '_'; ac[x] = (ac[x] || 0) + 1; }); a.area = Object.keys(ac).sort((x, y) => ac[y] - ac[x])[0]; });
   return [...m.values()].sort((x, y) => y.best - x.best || x.name.localeCompare(y.name));
 }
-const ppItem = n => { const p = PP[n];
-  return `<li class="ppi${p.on ? '' : ' off'}"><span class="ph" style="--c:${PHC[p.phase] || '#9fb3c8'}">${esc(phName(p.phase))}</span><span class="ind">${esc(p.ind)}${p.region ? ` <em>${esc(p.region)}</em>` : ''}</span>${p.note ? `<small>${esc(p.note)}</small>` : ''}${p.on ? '' : `<small>已于 ${esc(p.removed || '')} 移出</small>`}</li>`; };
-const ppAssetCard = (a, open) => `<details class="ppa"${open ? ' open' : ''} style="--c:${PHC[PP_PH[a.best]] || '#9fb3c8'}"><summary><b>${esc(a.name)}</b>${a.q >= 0 ? `<button class="chip mini" data-k="r" data-i="${a.q}" title="在金字塔里看这个药物" style="--c:${(MOD[DR[a.q].mod] || {}).color}"><i></i>金字塔</button>` : ''}<span class="r">${esc(phName(PP_PH[a.best]))}${a.items.length > 1 ? ` · ${a.items.length} 个适应证` : ''}</span></summary><ul>${a.items.slice().sort((x, y) => PP[y].pi - PP[x].pi).map(ppItem).join('')}</ul></details>`;
+const ppHist = p => (p.hist || []).length > 1 ? p.hist.filter((h, i, a) => !i || h[1] !== a[i - 1][1]).map(h => `${esc(String(h[0]).slice(0, 7))} ${esc(phName(h[1]))}`).join(' → ') : '';
+const ppItem = n => { const p = PP[n], hs = ppHist(p), extra = [...(p.regions || []), ...(p.trials || []).map(t => '试验 ' + t), ...(p.combos || []).map(c => '联用 ' + c)];
+  return `<li class="ppi${p.on ? '' : ' off'}"><span class="ph" style="--c:${PHC[p.phase] || '#9fb3c8'}">${esc(phName(p.phase))}</span><span class="ind">${esc(p.ind)}${extra.length ? ` <em>${esc(extra.slice(0, 4).join(' · '))}</em>` : ''}</span>${hs && hs.includes('→') ? `<small>${hs}</small>` : ''}${p.on ? '' : `<small>${esc(STN[p.status] || p.status)}（${esc(p.since || '')}）</small>`}</li>`; };
+const ppAlias = a => ((PA.get(a.k) || {}).names || []).map(x => x[0]).filter(x => x !== a.name);
+const ppAssetCard = (a, open) => { const al = ppAlias(a);
+  return `<details class="ppa"${open ? ' open' : ''} style="--c:${PHC[PP_PH[a.best]] || '#9fb3c8'}"><summary><b>${esc(a.name)}</b>${al.length ? `<i class="al">${esc(al.slice(0, 4).join(' / '))}</i>` : ''}${a.q >= 0 ? `<button class="chip mini" data-k="r" data-i="${a.q}" title="在金字塔里看这个药物" style="--c:${(MOD[DR[a.q].mod] || {}).color}"><i></i>金字塔</button>` : ''}<span class="r">${esc(phName(PP_PH[a.best]))}${a.items.length > 1 ? ` · ${a.items.length} 个适应证` : ''}</span></summary><ul>${a.items.slice().sort((x, y) => PP[y].pi - PP[x].pi).map(ppItem).join('')}</ul></details>`; };
 function ppBoard(c, big) {
   const live = ppLive(c), areas = ppAreas(live), cols = PP_PH.filter(ph => live.some(n => PP[n].phase === ph));
   if (big && innerWidth < 720) {          /* 窄屏：按阶段分组列资产，不用横向滚动的大表 */
@@ -966,7 +970,7 @@ function renderCPage() {
   </div><aside class="cp-side">
     ${sec('每期变化', ppChanges(c, 4))}
     ${sec('来源', ppSources(c))}
-    ${(() => { const gone = o.pp.filter(n => !PP[n].on); return gone.length ? sec('已移出', `<ul class="pchs">${gone.map(n => `<li class="pch"><b>${esc(PP[n].asset)}</b> · ${esc(short(PP[n].ind, 60))} <small>${esc(PP[n].removed || '')} 移出 · 原 ${esc(phName(PP[n].phase))}</small></li>`).join('')}</ul>`, `${gone.length} 条`) : ''; })()}
+    ${(() => { const gone = o.pp.filter(n => !PP[n].on); return gone.length ? sec('未再列出 / 已终止', `<ul class="pchs">${gone.map(n => `<li class="pch"><span class="k" style="--c:${CHC[PP[n].status] || '#9fb3c8'}">${esc(STN[PP[n].status] || PP[n].status)}</span><b>${esc(PPN.get(PP[n].co + '|' + PP[n].ak) || PP[n].asset)}</b> · ${esc(short(PP[n].ind, 60))} <small>${esc(PP[n].since || '')} · 原 ${esc(phName(PP[n].phase))}</small></li>`).join('')}</ul>`, `${gone.length} 条`) : ''; })()}
   </aside></div>`;
   el.hidden = false; document.body.classList.add('cp-on');
 }
