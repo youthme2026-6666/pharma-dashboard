@@ -10,7 +10,7 @@
 import re
 from concurrent.futures import ThreadPoolExecutor
 
-RULES_VERSION = 2          # 挑段落、提示词、核对规则改了就加一：之前整理过的文件下次会重新整理
+RULES_VERSION = 3          # 挑段落、提示词、核对规则改了就加一：之前整理过的文件下次会重新整理
 
 PHASE_HINT = re.compile(
     r"\bphase\s*(?:[0-4]|i{1,3}v?|iv)\b|\bph\s?[1-3]\b|\bP[1-3]\b|registration|pre-?registration|submitted|submission|"
@@ -129,6 +129,33 @@ def sections(text, hint=PIPE_HINT, before=6, after=3, min_hits=2, budget=160000,
     return chunks
 
 
+def whole(text):
+    """整份文件切成若干段（PDF 按页、其余按行，每段不超过 MAX_CHUNK）；每段开头补上前面最近的阶段小标题。"""
+    pages = [p for p in re.split(r"(?m)^(?==== page \d+)", text) if p.strip()] if "=== page " in text else [text]
+    pieces = []
+    for p in pages:
+        while len(p) > MAX_CHUNK:
+            cut = p.rfind("\n", 0, MAX_CHUNK)
+            cut = cut if cut > 0 else MAX_CHUNK
+            pieces.append(p[:cut])
+            p = p[cut:]
+        pieces.append(p)
+    chunks, cur, last_head = [], "", ""
+    for p in pieces:
+        if cur and len(cur) + len(p) > MAX_CHUNK:
+            chunks.append(cur)
+            cur = ""
+        if not cur and last_head and not HEAD_RE.match(p.strip().split("\n", 1)[0]):
+            cur = "（上文标题）" + last_head + "\n"
+        cur += p + "\n"
+        heads = [ln for ln in p.split("\n") if not _is_table(ln) and len(ln) <= 120 and HEAD_RE.match(ln)]
+        if heads:
+            last_head = heads[-1]
+    if cur.strip():
+        chunks.append(cur)
+    return chunks
+
+
 # ---------------------------------------------------------------- GPT
 ROW_FIELDS = ["asset", "code", "inn", "brand", "indication", "phase", "region", "mechanism", "partner", "trial", "status", "quote"]
 ROWS_SCHEMA = {
@@ -145,6 +172,8 @@ Rules:
   that restate a table row in other words (e.g. "submitted in the U.S., the EU and Japan for the treatment of obesity" when the table already has the row).
 - One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. "U.S., EU, Japan").
 - Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.
+- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;
+  the phase is in the page or column header (e.g. "Phase 2 Phase 2 Phase 2"). Make one row per listed indication; the quote can span those lines.
 - asset: the compound or regimen name only, as written (e.g. "Retatrutide", "MK-1022", "Imfinzi + Imjudo", "BPL-003"): no trial name,
   no description such as "an oral GLP-1 agonist" (put descriptions of the mechanism in mechanism).
   code / inn / brand: fill only if written; otherwise "". trial: the trial or study name if written in the row (e.g. "SERENA-6"); else "".

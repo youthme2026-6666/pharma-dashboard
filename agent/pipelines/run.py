@@ -84,9 +84,20 @@ def _since(today, years, days=0):
     return (d - datetime.timedelta(days=int(365.25 * years) + days)).isoformat()
 
 
+def ticker_cik(sec, ticker):
+    """美股代码 → CIK（SEC 的代码清单）。"""
+    data = sec.json("https://www.sec.gov/files/company_tickers.json", ttl=86400)
+    for row in data.values():
+        if str(row.get("ticker", "")).upper() == ticker.upper():
+            return int(row["cik_str"])
+    raise RuntimeError("SEC 代码清单里查不到 %s" % ticker)
+
+
 def discover(src, ctx, years=0):
     """返回这个来源要处理的文件：[{url, date, title, format, kind, fetch()}]，从旧到新。years=0 只要最新一份。"""
     t, today, sec, web = src["type"], ctx["today"], ctx["sec"], ctx["web"]
+    if t in ("sec", "sec-events") and not src.get("cik"):
+        src = dict(src, cik=ticker_cik(sec, src["ticker"]))
     if t == "sec":
         subs = sec.submissions(src["cik"], include_older=years > 1)
         fs = [x for x in subs if x["form"] in src["forms"]]
@@ -231,7 +242,10 @@ def process_doc(co, src, doc, ctx, st):
     sha = hashlib.sha1(text.encode("utf-8")).hexdigest()
     if prev.get("sha") == sha and prev.get("v") == X.RULES_VERSION and os.path.exists(path) and not ctx["force"]:
         return None
-    chunks = X.sections(text, hint=X.EVENT_HINT if mode == "events" else X.PIPE_HINT)
+    if doc["kind"] == "company":
+        chunks = X.whole(text)              # 公司自己的管线文件通篇都是管线（图表式 PDF 里阶段只写在页眉），整份都读
+    else:
+        chunks = X.sections(text, hint=X.EVENT_HINT if mode == "events" else X.PIPE_HINT)
     log = []
     items, dropped = X.run_gpt(ctx["gpt"], chunks, co, doc["title"], kind=mode, log=log, workers=ctx["workers"])
     samples = log.pop() if log and isinstance(log[-1], list) else []
