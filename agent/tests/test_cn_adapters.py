@@ -568,6 +568,12 @@ def _st(rows, header=None):
 class TestBatch2Layouts(unittest.TestCase):
     """第二批中国公司的版式（2026-12-06，样本取自三生制药、翰森制药、科伦博泰、映恩生物、荣昌生物、中国生物制药、智飞生物、联影医疗的报告原文）。"""
 
+    def test_paren_numbers_with_spaces(self):
+        self.assertEqual(P.fix_paren_numbers("信用减值损失 (512,345.67 ) ( 1,234.00 )"), "信用减值损失 (512,345.67) (1,234.00)")
+        self.assertEqual(P.fix_paren_numbers("其中:营业成本 七(61) (1)"), "其中:营业成本 七(61) (1)")
+        label, vals = P.split_line(P.fix_paren_numbers("信用减值损失 (512,345.67 ) (1,234.00 )"))
+        self.assertEqual((label, vals), ("信用减值损失", [(-512345.67, "(512,345.67)"), (-1234.0, "(1,234.00)")]))
+
     def test_ligatures(self):
         self.assertEqual(P.fix_ligatures("Consolidated Statement of Profi t or Loss"), "Consolidated Statement of Profit or Loss")
         self.assertEqual(P.fix_ligatures("Gross Pro/f_it 589,400 568,205"), "Gross Profit 589,400 568,205")
@@ -590,6 +596,11 @@ class TestBatch2Layouts(unittest.TestCase):
                   "NET CURRENT ASSETS 845,451 1,091,392", "Total equity 2,664,610 3,437,269", "Notes to the financial statements"]]
         blocks = P.find_blocks(pages)
         self.assertEqual([(k, sorted({p for p, _ in ls})) for k, ls in blocks], [("balance", [2, 3])])
+        # 续页的表头里也有单独一行的 Notes（翰森制药、微创医疗）
+        pages[2] = pages[2][:2] + ["Notes", "30 June", "2024"] + pages[2][2:]
+        blocks = P.find_blocks(pages)
+        self.assertEqual([(k, sorted({p for p, _ in ls})) for k, ls in blocks], [("balance", [2, 3])])
+        self.assertIn("Total equity 2,664,610 3,437,269", [l for _, l in blocks[0][1]])
 
     def test_total_assets_from_subtotals(self):
         st = _st([("Total non-current assets", "3,260,658", "3,299,310"), ("Total current assets", "2,493,879", "2,228,933"),

@@ -39,7 +39,7 @@ from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
-RETRY_VERSION = 3        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
+RETRY_VERSION = 4        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
                          # 外国发行人的 HTML 业绩公告不用下载 PDF，通过的也重做，好补上新读法带来的信息，例如重述说明）
 CHECK_VERSION = 3        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
@@ -294,6 +294,14 @@ _LIGATURE_NAME = re.compile(r"/f_(f_)?([il])")
 _LIGATURE_GAP = re.compile(r"(ffi|ffl|fi|fl) (?=[a-z])")
 
 
+_PAREN_NUM = re.compile(r"\(\s+([\d,]+(?:\.\d+)?)\s*\)|\(([\d,]+(?:\.\d+)?)\s+\)")
+
+
+def fix_paren_numbers(line):
+    """括号里的负数前后多了空格（复星医药：“(675,759,872.93 )”）：去掉空格，才能当成数。"""
+    return _PAREN_NUM.sub(lambda m: "(%s)" % (m.group(1) or m.group(2)), line)
+
+
 def fix_ligatures(line):
     """PDF 里的 fi / fl / ffi / ffl 连字：pypdf 有时在后面多出一个空格（“Profi t or Loss”“fi nancial”），有时写成字形名
     （“Pro/f_it”）。英文里以 fi、fl 结尾、后面紧跟小写单词的写法几乎没有，所以去掉这个空格是安全的。"""
@@ -303,7 +311,7 @@ def fix_ligatures(line):
 
 def clean_pages(pages):
     """每页拆行，去掉页码行和每页重复的页眉页脚（例如“江苏恒瑞医药股份有限公司 2026 年第三季度报告”）。"""
-    split = [[fix_ligatures(l.strip()) for l in norm(p).splitlines() if l.strip()] for p in pages]
+    split = [[fix_paren_numbers(fix_ligatures(l.strip())) for l in norm(p).splitlines() if l.strip()] for p in pages]
     edge = {}
     for ls in split:
         for l in set(ls[:2] + ls[-2:]):
@@ -372,10 +380,11 @@ def _title_kind(text):
 _NUMROW = re.compile(r"\d{1,3}(?:,\d{3})+|\d+\.\d+")
 
 
-def _header_notes(line, collected):
+def _header_notes(line, collected, pno):
     """表头里单独一行的“Notes / 附注”（附注编号那一列的列名），不是报表后面“财务报表附注”的开头：
-    这张表还没读到带数的行时才这样认。"""
-    return bool(re.match(r"^(?:notes?|附注)$", line.strip(), re.I)) and not any(_NUMROW.search(l) for _, l in collected)
+    这张表在这一页还没读到带数的行时才这样认（跨页的报表，续页的表头里也有这一列）。"""
+    return bool(re.match(r"^(?:notes?|附注)$", line.strip(), re.I)) and \
+        not any(_NUMROW.search(l) for p, l in collected if p == pno)
 
 
 def find_blocks(pages):
@@ -396,7 +405,7 @@ def find_blocks(pages):
                 i += used
                 continue
             if cur:
-                if (_STOP.match(line) and not _header_notes(line, cur[1])) or pno - cur[2] > 5:
+                if (_STOP.match(line) and not _header_notes(line, cur[1], pno)) or pno - cur[2] > 5:
                     blocks.append(cur)
                     cur = None
                 else:
