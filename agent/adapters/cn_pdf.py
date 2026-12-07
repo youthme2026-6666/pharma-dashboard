@@ -39,9 +39,9 @@ from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
-RETRY_VERSION = 8        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
+RETRY_VERSION = 9        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
                          # 外国发行人的 HTML 业绩公告不用下载 PDF，通过的也重做，好补上新读法带来的信息，例如重述说明）
-CHECK_VERSION = 3        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
+CHECK_VERSION = 5        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
 MAX_DOCS_PER_RUN = 16    # 每家公司每次最多新处理几份报告（首次补数据可能分几次完成；真正的限制是下面的时间上限）
 TIME_BUDGET = 300        # 每家公司每次处理新报告的时间上限（秒）
@@ -992,7 +992,7 @@ GUARD = {
     "total_current_liabilities": (r"流动负债合计|current liabilit(?:y|ies)", r"non-current|非流动|net current|less current"),
     "total_debt": (r"借款|债券|borrowing|loan|bond|notes|debenture|convertible", r"lease|租赁|应付票据|bills payable|interest payable|应付利息|receivable|应收"),
     "total_liabilities": (r"负债合计|total liabilit(?:y|ies)|current liabilit(?:y|ies)", r"assets?\b|权益|equity|net current"),
-    "total_equity": (r"权益合计|total equity|net assets|权益总计", r"归属|attributable|owners of|holders of|liabilities and|负债和"),
+    "total_equity": (r"权益合计|total equity|net assets|权益总计|total deficit", r"归属|attributable|owners of|holders of|liabilities and|负债和"),
     "equity_parent": (r"归属于母公司|owners of|equity holders of|attributable to (?:owners|equity holders|shareholders)", r"少数|non-controlling"),
     "cfo": (r"经营活动|operating activities", r"before|working capital"),
     "capex": (r"购建|固定资产|无形资产|长期资产|property|plant|equipment|intangible|capital expenditure|construction in progress|long-term assets",
@@ -1544,6 +1544,37 @@ def header_years(st, fy):
     return a < b
 
 
+_NONCURRENT_SEC = re.compile(r"non[- ]?current|非流动|非流動", re.I)
+_CURRENT_SEC = re.compile(r"current assets|流动资产|流動資產", re.I)
+CURRENT_ONLY = ("cash", "short_term_investments", "receivables", "inventories")
+
+
+def current_only(st, m):
+    """现金、短期投资、应收、存货只取流动资产里的行：GPT 常把非流动资产里的定期存款、以公允价值计量的金融资产也算进短期投资
+    （信达、中生、晶泰等：现金 + 短期投资 + 应收 + 存货 比流动资产合计还大）。只在认得出流动资产这一节时用；
+    这几项对到的行在“非流动资产”那一节的去掉。"""
+    lines = st["lines"]
+    if not any(_CURRENT_SEC.search(l.get("section") or "") and not _NONCURRENT_SEC.search(l.get("section") or "") for l in lines):
+        return m
+    out = dict(m)
+    for f in CURRENT_ONLY:
+        ids = m.get(f)
+        if isinstance(ids, list):
+            keep = [i for i in ids if not _NONCURRENT_SEC.search(lines[i].get("section") or "")]
+            if len(keep) != len(ids):
+                out[f] = keep
+    return out
+
+
+_READABLE = re.compile(r"[A-Za-z\u3400-\u4dbf\u4e00-\u9fff]")
+
+
+def unreadable_lines(st):
+    """有两列数、行名却没有一个拉丁字母或汉字的行（字体编码乱码，例如晶泰科技 2025 年报的“˹ಛ”）。"""
+    return [l["label"] for l in st["lines"] if l["label"] and not l["label"].startswith("[小计") and l.get("cur") and l.get("prior")
+            and not _READABLE.search(l["label"])]
+
+
 def evaluate(doc, stmts, mapping, unit, style):
     """按对照算数并核对；返回 (values, problems, warnings)。"""
     probs, warns, values = [], [], {}
@@ -1552,7 +1583,14 @@ def evaluate(doc, stmts, mapping, unit, style):
         st = stmts.get(kind)
         if not st:
             continue
+        garbled = unreadable_lines(st)
+        if garbled:
+            # 行名是乱码：看不出这些行是什么，GPT 少对一行也核对不出来（晶泰 2025 年报现金流量表漏了购置物业厂房设备那一行）
+            probs.append("%s有 %d 行行名是乱码（例如“%s”），无法核对对照" % (KIND_ZH[kind], len(garbled), garbled[0][:12]))
+            continue
         m = mapping.get(kind) or {}
+        if kind == "balance":
+            m = current_only(st, m)
         if not has_nci(st):
             # 没有少数股东、报表只写了“归属于母公司的净利润 / 权益”一行：它就是合计数（和下面“归属 = 合计”是同一条规则）
             m = dict(m)
@@ -2069,14 +2107,22 @@ def run_update(company, ctx, source):
 def finish(company, ctx, records, res, done, source):
     """核对每份报告的结果和跨报告一致性，生成统一格式的行。"""
     fye = company.get("fiscal_year_end_month", 12)
-    covered = {(r.get("fiscal_year"), r.get("months")) for r in records.values() if r.get("status") == "ok" and r.get("kind") == "report"}
-    ann_ok = {(r.get("fiscal_year"), r.get("months")) for r in records.values() if r.get("status") == "ok" and r.get("kind") == "announcement"}
+    # 同一期间通过核对的报告 / 业绩公告各有哪几张表（科伦博泰的中报以前没读出资产负债表，资产负债表只在业绩公告里）
+    rep_kinds, ann_kinds = {}, {}
+    for r in records.values():
+        if r.get("status") == "ok":
+            (rep_kinds if r.get("kind") == "report" else ann_kinds)[(r.get("fiscal_year"), r.get("months"))] = set(r.get("values") or {})
+
+    def covered_by(kinds, r):
+        """另一份通过的文件有这份（没通过的）文件里找到的每一张表。"""
+        got = kinds.get((r.get("fiscal_year"), r.get("months")))
+        return got is not None and set(r.get("statements") or {}) <= got
     for r in sorted(records.values(), key=lambda r: r["published"]):
-        if r.get("status") == "failed" and r.get("kind") == "announcement" and (r.get("fiscal_year"), r.get("months")) in covered:
+        if r.get("status") == "failed" and r.get("kind") == "announcement" and covered_by(rep_kinds, r):
             # 业绩公告是同一期间完整报告的摘要：报告已经通过核对时，公告读不出来不影响数据（不用公告的数），只提醒
             res.warnings.append("%s：没读出来，同一期间的报告已通过核对，用报告的数（%s）" % (
                 r["title"], "；".join(r.get("problems", [])[:2])))
-        elif r.get("status") == "failed" and r.get("kind") == "report" and (r.get("fiscal_year"), r.get("months")) in ann_ok:
+        elif r.get("status") == "failed" and r.get("kind") == "report" and covered_by(ann_kinds, r):
             # 反过来：完整报告读不出来（晶泰科技 2025 年报的中英双语现金流量表，中文是乱码、英文行名被拆到别的行），
             # 同一期间的业绩公告已通过全部核对（港股业绩公告的数与报告相同，年度的经核数师同意）：用公告的数，只提醒
             res.warnings.append("%s：没读出来，同一期间的业绩公告已通过核对，用公告的数（%s）" % (
@@ -2090,10 +2136,18 @@ def finish(company, ctx, records, res, done, source):
             res.check("%s 核对" % r["title"], True, r.get("mapping_source", ""))
         for w in r.get("warnings", []):
             res.warnings.append("%s：%s" % (r["title"], w))
-    # 同一期间有通过核对的完整报告时，业绩公告是它的摘要：不参与跨报告比对和取数（荣昌生物 2023 年中期公告有排印错误，
-    # 归母净利润少了括号；报告是对的）
-    superseded = {k for k, r in records.items() if r.get("kind") == "announcement" and (r.get("fiscal_year"), r.get("months")) in covered}
-    records = {k: r for k, r in records.items() if k not in superseded}
+    # 同一期间有通过核对的完整报告时，业绩公告是它的摘要：报告里也有的表不参与跨报告比对和取数（荣昌生物 2023 年中期公告
+    # 有排印错误，归母净利润少了括号；报告是对的）。报告里没有的表（例如报告的资产负债表没读出来）仍然用公告的。
+    trimmed = {}
+    for k, r in records.items():
+        has = rep_kinds.get((r.get("fiscal_year"), r.get("months")))
+        if r.get("kind") == "announcement" and has is not None:
+            keep = {kd: v for kd, v in (r.get("values") or {}).items() if kd not in has}
+            if not keep:
+                continue
+            r = dict(r, values=keep)
+        trimmed[k] = r
+    records = trimmed
     probs, notes, warns = consistency(records, fye, {r["doc"] for r in done})
     res.check("同一期间在不同报告里的数一致", not probs, "；".join(probs[:6]))
     res.warnings += ["与以前的报告不同：" + w for w in warns[:6]]

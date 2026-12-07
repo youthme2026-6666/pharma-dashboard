@@ -1,5 +1,5 @@
 {
- "check_version": 3,
+ "check_version": 4,
  "doc": "2026-H1-ann",
  "fiscal_year": 2026,
  "gpt_answer": {
@@ -25,14 +25,10 @@
    "total_current_assets": [
     "[小计] Current assets"
    ],
-   "total_current_liabilities": [
-    "869,5"
-   ],
    "total_equity": [
     "TOTAL EQUITY"
    ],
    "total_liabilities": [
-    "869,5",
     "[小计] Non-current liabilities"
    ]
   },
@@ -40,14 +36,14 @@
    "cost_of_sales": [
     "Cost of sales"
    ],
-   "eps_diluted": [
-    "Profit/(loss) for the period"
-   ],
    "gross_profit": [
     "Gross profit"
    ],
    "income_tax": [
     "Income tax"
+   ],
+   "net_income": [
+    "Profit/(loss) for the period"
    ],
    "net_income_parent": [
     "Profit/(loss) for the period attributable to equity shareholders of the Company"
@@ -73,7 +69,7 @@
  "parse_version": 2,
  "period_end": "2026-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：net_income 对到的行“Profit/(loss) for the period attributabl”行名不符合（net_income 应是：净利润 / Profit (loss) for the period/year（含少数股东）；报表没有这样的行就给空数组）"
+  "GPT 的对照没通过核对（问了 2 次）：资产负债表有 1 行行名是乱码（例如“869,5”），无法核对对照"
  ],
  "processed": "2026-12-07",
  "published": "2026-08-17",
@@ -81,7 +77,7 @@
   "75) Other comprehensive income for the period (after tax) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of fin",
   "etrospectively. As permitted by the transition requirements, the Group has not restated prior periods. The application of the exception does not have a material impa"
  ],
- "retry_version": 8,
+ "retry_version": 9,
  "signatures": {
   "balance": "045c3259a8570b31",
   "cashflow": "f6188f6d5078ebc2",

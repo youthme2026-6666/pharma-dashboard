@@ -1,9 +1,41 @@
 {
- "check_version": 3,
+ "check_version": 5,
  "doc": "2025-H1-rep",
  "fiscal_year": 2025,
  "kind": "report",
  "mapping": {
+  "balance": {
+   "cash": [
+    12
+   ],
+   "inventories": [
+    5
+   ],
+   "receivables": [
+    6
+   ],
+   "short_term_investments": [
+    8,
+    10
+   ],
+   "total_assets": [
+    4,
+    13
+   ],
+   "total_current_assets": [
+    13
+   ],
+   "total_current_liabilities": [
+    18
+   ],
+   "total_equity": [
+    27
+   ],
+   "total_liabilities": [
+    18,
+    23
+   ]
+  },
   "cashflow": {
    "capex": [
     1,
@@ -51,6 +83,38 @@
   }
  },
  "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets measured at fair value through profit or loss (\"FVPL\")",
+    "Financial assets measured at amortized cost"
+   ],
+   "total_assets": [
+    "[小计] Non-current assets",
+    "[小计] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_equity": [
+    "TOTAL EQUITY"
+   ],
+   "total_liabilities": [
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
+   ]
+  },
   "cashflow": {
    "capex": [
     "Payment for the purchase of property, plant and equipment",
@@ -97,21 +161,216 @@
    ]
   }
  },
- "mapping_source": "GPT 对照",
+ "mapping_source": "沿用本报告原有的对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2025-06-30",
  "problems": [],
- "processed": "2026-12-06",
+ "processed": "2026-12-07",
  "published": "2025-09-18",
  "restatement_texts": [
   ",226 Other comprehensive income for the period (after tax) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of finan"
  ],
+ "retry_version": 9,
  "signatures": {
+  "balance": "6fc893d2e07c920c",
   "cashflow": "40094c70512368c0",
   "income": "bd46abb94b61e3ca"
  },
  "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "at June 30, 2025 – unaudited",
+    "(Expressed in RMB)",
+    "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.62",
+    "Note",
+    "As at",
+    "June 30,",
+    "2025",
+    "As at",
+    "December 31,",
+    "2024",
+    "RMB'000 RMB'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "596,456",
+     "594,822"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "144,898",
+     "163,283"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "1,703",
+     "2,579"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "17,169",
+     "14,512"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "760,226",
+     "775,196"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "200,196",
+     "110,506"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "459,592",
+     "303,728"
+    ],
+    [
+     "Amounts due from related parties",
+     "Current assets",
+     "5,058",
+     "2,921"
+    ],
+    [
+     "Financial assets measured at fair value through profit or loss (\"FVPL\")",
+     "Current assets",
+     "852,337",
+     "1,448,319"
+    ],
+    [
+     "Financial assets measured at fair value through other comprehensive income (\"FVOCI\")",
+     "Current assets",
+     "70,757",
+     "–"
+    ],
+    [
+     "Financial assets measured at amortized cost",
+     "Current assets",
+     "488,294",
+     "283,979"
+    ],
+    [
+     "Restricted deposits",
+     "Current assets",
+     "13,634",
+     "6,850"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "3,102,792",
+     "1,336,503"
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "5,192,660",
+     "3,492,806"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "457,148",
+     "446,832"
+    ],
+    [
+     "Amounts due to related parties",
+     "Current liabilities",
+     "27,436",
+     "8,792"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "261,808",
+     "312,375"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "43,960",
+     "41,842"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "790,352",
+     "809,841"
+    ],
+    [
+     "Net current assets",
+     "Current liabilities",
+     "4,402,308",
+     "2,682,965"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "5,162,534",
+     "3,458,161"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "87,122",
+     "84,905"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "61,122",
+     "64,595"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "148,244",
+     "149,500"
+    ],
+    [
+     "NET ASSETS",
+     "Non-current liabilities",
+     "5,014,290",
+     "3,308,661"
+    ],
+    [
+     "Share capital",
+     "CAPITAL AND RESERVES",
+     "233,186",
+     "227,268"
+    ],
+    [
+     "Reserves",
+     "CAPITAL AND RESERVES",
+     "4,781,104",
+     "3,081,393"
+    ],
+    [
+     "TOTAL EQUITY",
+     "CAPITAL AND RESERVES",
+     "5,014,290",
+     "3,308,661"
+    ]
+   ],
+   "pages": [
+    63,
+    64
+   ],
+   "unit_text": "at June 30, 2025 – unaudited\n(Expressed in RMB)\nSICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.62\nNote\nAs at\nJune 30,\n2025\nAs at\nDecember 31,\n2024\nRMB'000 RMB'000\nNon-current assets\nat June 30, 2025 – unaudited\n(Expressed in RMB)\nSICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.62\nNote\nAs at\nJune 30,\n2025\nAs at\nDecember 31,\n2024\nRMB'000 RMB'000\nNon-current assets"
+  },
   "cashflow": {
    "bad": [],
    "eps_cents": false,
@@ -357,6 +616,7 @@
  },
  "status": "ok",
  "step": {
+  "balance": 0.001,
   "cashflow": 0.001,
   "income": 1e-05
  },
@@ -370,6 +630,34 @@
  },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0918/2025091800416.pdf",
  "values": {
+  "balance": {
+   "cur": {
+    "cash": 3102.792,
+    "equity_parent": 5014.29,
+    "inventories": 200.196,
+    "receivables": 459.592,
+    "short_term_investments": 1340.631,
+    "total_assets": 5952.886,
+    "total_current_assets": 5192.66,
+    "total_current_liabilities": 790.352,
+    "total_debt": null,
+    "total_equity": 5014.29,
+    "total_liabilities": 938.596
+   },
+   "prior": {
+    "cash": 1336.503,
+    "equity_parent": 3308.661,
+    "inventories": 110.506,
+    "receivables": 303.728,
+    "short_term_investments": 1732.298,
+    "total_assets": 4268.002,
+    "total_current_assets": 3492.806,
+    "total_current_liabilities": 809.841,
+    "total_debt": null,
+    "total_equity": 3308.661,
+    "total_liabilities": 959.341
+   }
+  },
   "cashflow": {
    "cur": {
     "buybacks": null,

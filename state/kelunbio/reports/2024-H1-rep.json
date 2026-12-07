@@ -1,9 +1,41 @@
 {
- "check_version": 3,
+ "check_version": 5,
  "doc": "2024-H1-rep",
  "fiscal_year": 2024,
  "kind": "report",
  "mapping": {
+  "balance": {
+   "cash": [
+    11
+   ],
+   "inventories": [
+    5
+   ],
+   "receivables": [
+    6
+   ],
+   "short_term_investments": [
+    8,
+    9
+   ],
+   "total_assets": [
+    4,
+    12
+   ],
+   "total_current_assets": [
+    12
+   ],
+   "total_current_liabilities": [
+    17
+   ],
+   "total_equity": [
+    26
+   ],
+   "total_liabilities": [
+    17,
+    22
+   ]
+  },
   "cashflow": {
    "capex": [
     1,
@@ -51,6 +83,38 @@
   }
  },
  "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets measured at fair value through profit or loss ( \"FVPL\")",
+    "Financial assets measured at amortized cost"
+   ],
+   "total_assets": [
+    "[小计] Non-current assets",
+    "[小计] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_equity": [
+    "TOTAL EQUITY"
+   ],
+   "total_liabilities": [
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
+   ]
+  },
   "cashflow": {
    "capex": [
     "Payment for the purchase of property, plant and equipment",
@@ -97,23 +161,211 @@
    ]
   }
  },
- "mapping_source": "GPT 对照",
+ "mapping_source": "沿用本报告原有的对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2024-06-30",
  "problems": [],
- "processed": "2026-12-06",
+ "processed": "2026-12-07",
  "published": "2024-09-19",
  "restatement_texts": [
   "1,130) Other comprehensive income for the period (after tax) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of finan",
   "ering and over-allotment, net of issuing costs 25,813 1,336,861 – – 1,362,674 Reclassification of financial liabilities recognized for preferential rights issued t",
   "of its liabilities as current or non-current and did not identify any material reclassification to be made. Amendments to IFRS 16, Leases: Lease liability in a sale and"
  ],
+ "retry_version": 9,
  "signatures": {
+  "balance": "098bdd78e475ec2b",
   "cashflow": "1366b75a80f89da5",
   "income": "4ad7dded2d902491"
  },
  "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "At June 30, 2024 – unaudited",
+    "(Expressed in RMB)",
+    "Note",
+    "As at",
+    "June 30,",
+    "2024",
+    "As at",
+    "December 31,",
+    "2023",
+    "RMB'000 RMB'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "600,385",
+     "607,783"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "63,435",
+     "84,950"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "2,453",
+     "1,336"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "10,491",
+     "8,199"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "676,764",
+     "702,268"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "60,912",
+     "63,032"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "197,676",
+     "214,761"
+    ],
+    [
+     "Amounts due from related parties",
+     "Current assets",
+     "1,866",
+     "1,352"
+    ],
+    [
+     "Financial assets measured at fair value through profit or loss ( \"FVPL\")",
+     "Current assets",
+     "371,543",
+     "633,705"
+    ],
+    [
+     "Financial assets measured at amortized cost",
+     "Current assets",
+     "383,327",
+     "325,870"
+    ],
+    [
+     "Restricted deposits",
+     "Current assets",
+     "12,306",
+     "39,993"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "2,130,296",
+     "1,528,774"
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "3,157,926",
+     "2,807,487"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "490,103",
+     "523,477"
+    ],
+    [
+     "Amounts due to related parties",
+     "Current liabilities",
+     "26,629",
+     "21,429"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "2,686",
+     "510,692"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "34,353",
+     "54,406"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "553,771",
+     "1,110,004"
+    ],
+    [
+     "Net current assets",
+     "Current liabilities",
+     "2,604,155",
+     "1,697,483"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "3,280,919",
+     "2,399,751"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "3,886",
+     "5,513"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "67,848",
+     "64,741"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "71,734",
+     "70,254"
+    ],
+    [
+     "NET ASSETS",
+     "Non-current liabilities",
+     "3,209,185",
+     "2,329,497"
+    ],
+    [
+     "Share capital",
+     "CAPITAL AND RESERVES",
+     "222,845",
+     "219,196"
+    ],
+    [
+     "Reserves",
+     "CAPITAL AND RESERVES",
+     "2,986,340",
+     "2,110,301"
+    ],
+    [
+     "TOTAL EQUITY",
+     "CAPITAL AND RESERVES",
+     "3,209,185",
+     "2,329,497"
+    ]
+   ],
+   "pages": [
+    61,
+    62
+   ],
+   "unit_text": "At June 30, 2024 – unaudited\n(Expressed in RMB)\nNote\nAs at\nJune 30,\n2024\nAs at\nDecember 31,\n2023\nRMB'000 RMB'000\nNon-current assets\nAt June 30, 2024 – unaudited\n(Expressed in RMB)\nNote\nAs at\nJune 30,\n2024\nAs at\nDecember 31,\n2023\nRMB'000 RMB'000\nNon-current assets\nProperty, plant and equipment 8 600,385 607,783"
+  },
   "cashflow": {
    "bad": [],
    "eps_cents": false,
@@ -381,6 +633,7 @@
  },
  "status": "ok",
  "step": {
+  "balance": 0.001,
   "cashflow": 0.001,
   "income": 1e-05
  },
@@ -394,6 +647,34 @@
  },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0919/2024091900529.pdf",
  "values": {
+  "balance": {
+   "cur": {
+    "cash": 2130.296,
+    "equity_parent": 3209.185,
+    "inventories": 60.912,
+    "receivables": 197.67600000000002,
+    "short_term_investments": 754.87,
+    "total_assets": 3834.69,
+    "total_current_assets": 3157.926,
+    "total_current_liabilities": 553.771,
+    "total_debt": null,
+    "total_equity": 3209.185,
+    "total_liabilities": 625.505
+   },
+   "prior": {
+    "cash": 1528.7740000000001,
+    "equity_parent": 2329.497,
+    "inventories": 63.032000000000004,
+    "receivables": 214.761,
+    "short_term_investments": 959.575,
+    "total_assets": 3509.755,
+    "total_current_assets": 2807.487,
+    "total_current_liabilities": 1110.0040000000001,
+    "total_debt": null,
+    "total_equity": 2329.497,
+    "total_liabilities": 1180.258
+   }
+  },
   "cashflow": {
    "cur": {
     "buybacks": null,

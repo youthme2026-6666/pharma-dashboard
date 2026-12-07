@@ -1,8 +1,87 @@
 {
- "check_version": 3,
+ "check_version": 5,
  "doc": "2023-H1-ann",
  "fiscal_year": 2023,
- "gpt_answer": {
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    11
+   ],
+   "inventories": [
+    5
+   ],
+   "receivables": [
+    6
+   ],
+   "short_term_investments": [
+    8,
+    9
+   ],
+   "total_assets": [
+    4,
+    12
+   ],
+   "total_current_assets": [
+    12
+   ],
+   "total_current_liabilities": [
+    19
+   ],
+   "total_debt": [
+    17
+   ],
+   "total_equity": [
+    28
+   ],
+   "total_liabilities": [
+    19,
+    24
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    1,
+    3
+   ],
+   "cfo": [
+    0
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    11
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    9
+   ],
+   "net_income": [
+    12
+   ],
+   "net_income_parent": [
+    10
+   ],
+   "pretax_income": [
+    8
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    5
+   ],
+   "sga": [
+    4
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -29,6 +108,9 @@
    ],
    "total_debt": [
     "Bank loans and other borrowings"
+   ],
+   "total_equity": [
+    "TOTAL DEFICIT"
    ],
    "total_liabilities": [
     "[小计] Current liabilities",
@@ -77,14 +159,11 @@
    ]
   }
  },
- "kind": "announcement",
- "mapping_source": "GPT 对照",
+ "mapping_source": "沿用本报告原有的对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2023-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：total_equity 对到的行“TOTAL DEFICIT”行名不符合（total_equity 应是：所有者权益合计 / Total equity（含少数股东权益）；报表没有这样的行就给空数组）"
- ],
+ "problems": [],
  "processed": "2026-12-07",
  "published": "2023-08-28",
  "restatement_texts": [
@@ -568,9 +647,92 @@
    "unit_text": "for the six months ended June 30, 2023 – unaudited\n(Expressed in Renminbi ( \"RMB\"))\nSix months ended June 30,\nNote 2023 2022\nRMB'000 RMB'000\nfor the six months ended June 30, 2023 – unaudited\n(Expressed in Renminbi ( \"RMB\"))\nSix months ended June 30,\nNote 2023 2022\nRMB'000 RMB'000\nRevenue 3 1,046,226 344,988\nCost of sales (370,566) (119,099)\nGross profit 675,660 225,889\nOther net income/(expenses) 24,120 (13,261)\nAdministrative expenses (89,424) (42,608)\nResearch and development expenses (490,347) (343,787)\nProfit/(loss) from operations 120,009 (173,767)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED JUNE 30, 2023",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0828/2023082801483.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 587.261,
+    "equity_parent": -525.211,
+    "inventories": 90.69200000000001,
+    "receivables": 205.696,
+    "short_term_investments": 1001.87,
+    "total_assets": 2561.625,
+    "total_current_assets": 1907.509,
+    "total_current_liabilities": 3031.638,
+    "total_debt": 0.0,
+    "total_equity": -525.211,
+    "total_liabilities": 3086.8360000000002
+   },
+   "prior": {
+    "cash": 92.96000000000001,
+    "equity_parent": -3226.186,
+    "inventories": 52.636,
+    "receivables": 98.659,
+    "short_term_investments": 0.0,
+    "total_assets": 993.145,
+    "total_current_assets": 332.31600000000003,
+    "total_current_liabilities": 4167.361,
+    "total_debt": 2890.7870000000003,
+    "total_equity": -3226.186,
+    "total_liabilities": 4219.331
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 33.267,
+    "cfo": 471.08,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 9.043000000000001,
+    "cfo": -155.038,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 370.56600000000003,
+    "eps_diluted": -0.17,
+    "gross_profit": 675.66,
+    "income_tax": 72.407,
+    "net_income": -31.13,
+    "net_income_parent": -31.13,
+    "operating_income": null,
+    "pretax_income": 41.277,
+    "revenue": 1046.226,
+    "rnd": 490.34700000000004,
+    "sga": 89.424
+   },
+   "prior": {
+    "cost_of_sales": 119.099,
+    "eps_diluted": -2.52,
+    "gross_profit": 225.889,
+    "income_tax": 24.618000000000002,
+    "net_income": -270.86400000000003,
+    "net_income_parent": -270.86400000000003,
+    "operating_income": null,
+    "pretax_income": -246.246,
+    "revenue": 344.988,
+    "rnd": 343.78700000000003,
+    "sga": 42.608000000000004
+   }
+  }
+ },
  "warnings": []
 }
