@@ -1,0 +1,737 @@
+{
+ "check_version": 4,
+ "doc": "2023-H1-rep",
+ "fiscal_year": 2023,
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    11
+   ],
+   "inventories": [
+    5
+   ],
+   "receivables": [
+    6
+   ],
+   "short_term_investments": [
+    8,
+    9
+   ],
+   "total_assets": [
+    4,
+    12
+   ],
+   "total_current_assets": [
+    12
+   ],
+   "total_current_liabilities": [
+    19
+   ],
+   "total_debt": [
+    17
+   ],
+   "total_equity": [
+    28
+   ],
+   "total_liabilities": [
+    19,
+    24
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    1,
+    3
+   ],
+   "cfo": [
+    0
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    11
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    9
+   ],
+   "net_income": [
+    12
+   ],
+   "net_income_parent": [
+    10
+   ],
+   "pretax_income": [
+    8
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    5
+   ],
+   "sga": [
+    4
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets measured at fair value through profit or loss ( \"FVPL\")",
+    "Financial assets measured at amortized cost"
+   ],
+   "total_assets": [
+    "[小计] Non-current assets",
+    "[小计] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_debt": [
+    "Bank loans and other borrowings"
+   ],
+   "total_equity": [
+    "TOTAL DEFICIT"
+   ],
+   "total_liabilities": [
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    "Payment for the purchase of property, plant and equipment",
+    "Payment for intangible assets"
+   ],
+   "cfo": [
+    "Net cash generated from/(used in) operating activities"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Basic and diluted"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax"
+   ],
+   "net_income": [
+    "Loss for the period"
+   ],
+   "net_income_parent": [
+    "Loss for the period attributable to equity shareholders of the Company"
+   ],
+   "pretax_income": [
+    "Profit/(loss) before taxation"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Administrative expenses"
+   ]
+  }
+ },
+ "mapping_source": "沿用 2023-H1-ann 的对照（版式相同）；GPT 对照（第 2 次才通过核对）",
+ "months": 6,
+ "parse_version": 2,
+ "period_end": "2023-06-30",
+ "problems": [],
+ "processed": "2026-12-07",
+ "published": "2023-09-19",
+ "restatement_texts": [
+  "0,864) Other comprehensive income for the period (after tax) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of finan",
+  "ot control all the triggering events of its redemption obligation, the Company reclassified RMB1,323,475,000 from capital reserves to financial liabilities as \"financi"
+ ],
+ "retry_version": 9,
+ "signatures": {
+  "balance": "903a7058648100d1",
+  "cashflow": "786e151ebabbcbd3",
+  "income": "26a8b52b54c60416"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "At June 30, 2023 – unaudited",
+    "(Expressed in RMB)",
+    "Note",
+    "As at",
+    "June 30,",
+    "2023",
+    "As at",
+    "December 31,",
+    "2022",
+    "RMB'000 RMB'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "543,398",
+     "530,349"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "100,631",
+     "117,475"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "3,052",
+     "3,179"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "7,035",
+     "9,826"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "654,116",
+     "660,829"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "90,692",
+     "52,636"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "205,696",
+     "98,659"
+    ],
+    [
+     "Amounts due from related parties",
+     "Current assets",
+     "2,390",
+     "61,800"
+    ],
+    [
+     "Financial assets measured at fair value through profit or loss ( \"FVPL\")",
+     "Current assets",
+     "731,870",
+     "–"
+    ],
+    [
+     "Financial assets measured at amortized cost",
+     "Current assets",
+     "270,000",
+     "–"
+    ],
+    [
+     "Restricted deposits",
+     "Current assets",
+     "19,600",
+     "26,261"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "587,261",
+     "92,960"
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "1,907,509",
+     "332,316"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "353,618",
+     "243,405"
+    ],
+    [
+     "Amounts due to related parties",
+     "Current liabilities",
+     "36,963",
+     "206,908"
+    ],
+    [
+     "Financial instruments issued to investors",
+     "Current liabilities",
+     "1,976,773",
+     "580,021"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "623,078",
+     "163,976"
+    ],
+    [
+     "Bank loans and other borrowings",
+     "Current liabilities",
+     "–",
+     "2,890,787"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "41,206",
+     "82,264"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "3,031,638",
+     "4,167,361"
+    ],
+    [
+     "Net current liabilities",
+     "Current liabilities",
+     "(1,124,129)",
+     "(3,835,045)"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "(470,013)",
+     "(3,174,216)"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "44,520",
+     "41,292"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "10,678",
+     "10,678"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "55,198",
+     "51,970"
+    ],
+    [
+     "NET LIABILITIES",
+     "Non-current liabilities",
+     "(525,211)",
+     "(3,226,186)"
+    ],
+    [
+     "Share capital",
+     "CAPITAL AND RESERVES",
+     "193,383",
+     "107,370"
+    ],
+    [
+     "Reserves",
+     "CAPITAL AND RESERVES",
+     "(718,594)",
+     "(3,333,556)"
+    ],
+    [
+     "TOTAL DEFICIT",
+     "CAPITAL AND RESERVES",
+     "(525,211)",
+     "(3,226,186)"
+    ]
+   ],
+   "pages": [
+    52,
+    53
+   ],
+   "unit_text": "At June 30, 2023 – unaudited\n(Expressed in RMB)\nNote\nAs at\nJune 30,\n2023\nAs at\nDecember 31,\n2022\nRMB'000 RMB'000\nNon-current assets\nAt June 30, 2023 – unaudited\n(Expressed in RMB)\nNote\nAs at\nJune 30,\n2023\nAs at\nDecember 31,\n2022\nRMB'000 RMB'000\nNon-current assets\nProperty, plant and equipment 8 543,398 530,349"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "For the six months ended June 30, 2023 – unaudited",
+    "(Expressed in RMB)",
+    "Six months ended June 30,",
+    "Note 2023 2022",
+    "RMB'000 RMB'000",
+    "Operating activities"
+   ],
+   "lines": [
+    [
+     "Net cash generated from/(used in) operating activities",
+     "Operating activities",
+     "471,080",
+     "(155,038)"
+    ],
+    [
+     "Payment for the purchase of property, plant and equipment",
+     "Investing activities",
+     "(32,130)",
+     "(7,206)"
+    ],
+    [
+     "Proceeds from disposal of property, plant and equipment",
+     "Investing activities",
+     "3",
+     "6,329"
+    ],
+    [
+     "Payment for intangible assets",
+     "Investing activities",
+     "(1,137)",
+     "(1,837)"
+    ],
+    [
+     "Payment for investment in financial assets measured at FVPL",
+     "Investing activities",
+     "(1,380,000)",
+     "–"
+    ],
+    [
+     "Proceeds from redemption of financial assets measured at FVPL",
+     "Investing activities",
+     "651,635",
+     "–"
+    ],
+    [
+     "Payment for investment in financial assets measured at amortized cost",
+     "Investing activities",
+     "(270,000)",
+     "–"
+    ],
+    [
+     "Net cash used in investing activities",
+     "Investing activities",
+     "(1,031,629)",
+     "(2,714)"
+    ],
+    [
+     "Proceeds from new bank loans",
+     "Financing activities",
+     "–",
+     "115,000"
+    ],
+    [
+     "Repayment of bank loans",
+     "Financing activities",
+     "(100,000)",
+     "(30,000)"
+    ],
+    [
+     "Co., Ltd. ( \"Kelun Pharmaceutical \")",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "–",
+     "248,000"
+    ],
+    [
+     "Repayment of other borrowings from Kelun Pharmaceutical",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "(294,040)",
+     "–"
+    ],
+    [
+     "Proceeds from issuance of new shares",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "158,681",
+     "–"
+    ],
+    [
+     "Proceeds from issuance of shares with preferential rights",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "1,323,475",
+     "–"
+    ],
+    [
+     "Interest paid",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "(563)",
+     "(620)"
+    ],
+    [
+     "Capital element of lease rentals paid",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "(37,663)",
+     "(498)"
+    ],
+    [
+     "Interest element of lease rentals paid",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "(5,590)",
+     "(5)"
+    ],
+    [
+     "Net cash generated from financing activities",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "1,044,300",
+     "331,877"
+    ],
+    [
+     "Net increase in cash and cash equivalents",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "483,751",
+     "174,125"
+    ],
+    [
+     "Cash and cash equivalents at January",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "92,960",
+     "81,793"
+    ],
+    [
+     "Effect of foreign exchange rate changes",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "10,550",
+     "2,688"
+    ],
+    [
+     "Cash and cash equivalents at June",
+     "Proceeds from other borrowings from Sichuan Kelun Pharmaceutical",
+     "587,261",
+     "258,606"
+    ],
+    [
+     "Settlement of other borrowings by issuing equity to Kelun Pharmaceutical",
+     "Significant financing activities not requiring the use of cash or cash equivalents:",
+     "2,500,000",
+     "–"
+    ]
+   ],
+   "pages": [
+    56
+   ],
+   "unit_text": "For the six months ended June 30, 2023 – unaudited\n(Expressed in RMB)\nSix months ended June 30,\nNote 2023 2022\nRMB'000 RMB'000\nOperating activities\nFor the six months ended June 30, 2023 – unaudited\n(Expressed in RMB)\nSix months ended June 30,\nNote 2023 2022\nRMB'000 RMB'000\nOperating activities\nNet cash generated from/(used in) operating activities 471,080 (155,038)\nInvesting activities\nPayment for the purchase of property, plant and equipment (32,130) (7,206)\nProceeds from disposal of property, plant and equipment 3 6,329\nPayment for intangible assets (1,137) (1,837)\nPayment for investment in financial assets measured at FVPL (1,380,000) –"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "For the six months ended June 30, 2023 – unaudited",
+    "(Expressed in Renminbi (\"RMB\"))",
+    "Six months ended June 30,",
+    "Note 2023 2022",
+    "RMB'000 RMB'000"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "",
+     "1,046,226",
+     "344,988"
+    ],
+    [
+     "Cost of sales",
+     "",
+     "(370,566)",
+     "(119,099)"
+    ],
+    [
+     "Gross profit",
+     "",
+     "675,660",
+     "225,889"
+    ],
+    [
+     "Other net income/(expenses)",
+     "",
+     "24,120",
+     "(13,261)"
+    ],
+    [
+     "Administrative expenses",
+     "",
+     "(89,424)",
+     "(42,608)"
+    ],
+    [
+     "Research and development expenses",
+     "",
+     "(490,347)",
+     "(343,787)"
+    ],
+    [
+     "Profit/(loss) from operations",
+     "",
+     "120,009",
+     "(173,767)"
+    ],
+    [
+     "Finance costs",
+     "",
+     "(78,732)",
+     "(72,479)"
+    ],
+    [
+     "Profit/(loss) before taxation",
+     "",
+     "41,277",
+     "(246,246)"
+    ],
+    [
+     "Income tax",
+     "",
+     "(72,407)",
+     "(24,618)"
+    ],
+    [
+     "Loss for the period attributable to equity shareholders of the Company",
+     "",
+     "(31,130)",
+     "(270,864)"
+    ],
+    [
+     "Basic and diluted",
+     "Loss per share",
+     "(0.17)",
+     "(2.52)"
+    ],
+    [
+     "Loss for the period",
+     "The notes on pages 56 to 70 form part of the interim financial report.",
+     "(31,130)",
+     "(270,864)"
+    ],
+    [
+     "Exchange differences on translation of financial statements of an overseas subsidiary",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "9,277",
+     "8,421"
+    ],
+    [
+     "Other comprehensive income for the period",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "9,277",
+     "8,421"
+    ],
+    [
+     "Total comprehensive income for the period attributable to equity shareholders of the Company",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "(21,853)",
+     "(262,443)"
+    ]
+   ],
+   "pages": [
+    50,
+    51
+   ],
+   "unit_text": "For the six months ended June 30, 2023 – unaudited\n(Expressed in Renminbi (\"RMB\"))\nSix months ended June 30,\nNote 2023 2022\nRMB'000 RMB'000\nFor the six months ended June 30, 2023 – unaudited\n(Expressed in Renminbi (\"RMB\"))\nSix months ended June 30,\nNote 2023 2022\nRMB'000 RMB'000\nRevenue 3 1,046,226 344,988\nCost of sales  (370,566) (119,099)\nGross profit  675,660 225,889\nOther net income/(expenses) 4 24,120 (13,261)\nAdministrative expenses  (89,424) (42,608)\nResearch and development expenses  (490,347) (343,787)\nProfit/(loss) from operations  120,009 (173,767)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
+ "style": "ifrs",
+ "title": "2023 INTERIM REPORT",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0919/2023091900283.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 587.261,
+    "equity_parent": -525.211,
+    "inventories": 90.69200000000001,
+    "receivables": 205.696,
+    "short_term_investments": 1001.87,
+    "total_assets": 2561.625,
+    "total_current_assets": 1907.509,
+    "total_current_liabilities": 3031.638,
+    "total_debt": 0.0,
+    "total_equity": -525.211,
+    "total_liabilities": 3086.8360000000002
+   },
+   "prior": {
+    "cash": 92.96000000000001,
+    "equity_parent": -3226.186,
+    "inventories": 52.636,
+    "receivables": 98.659,
+    "short_term_investments": 0.0,
+    "total_assets": 993.145,
+    "total_current_assets": 332.31600000000003,
+    "total_current_liabilities": 4167.361,
+    "total_debt": 2890.7870000000003,
+    "total_equity": -3226.186,
+    "total_liabilities": 4219.331
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 33.267,
+    "cfo": 471.08,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 9.043000000000001,
+    "cfo": -155.038,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 370.56600000000003,
+    "eps_diluted": -0.17,
+    "gross_profit": 675.66,
+    "income_tax": 72.407,
+    "net_income": -31.13,
+    "net_income_parent": -31.13,
+    "operating_income": null,
+    "pretax_income": 41.277,
+    "revenue": 1046.226,
+    "rnd": 490.34700000000004,
+    "sga": 89.424
+   },
+   "prior": {
+    "cost_of_sales": 119.099,
+    "eps_diluted": -2.52,
+    "gross_profit": 225.889,
+    "income_tax": 24.618000000000002,
+    "net_income": -270.86400000000003,
+    "net_income_parent": -270.86400000000003,
+    "operating_income": null,
+    "pretax_income": -246.246,
+    "revenue": 344.988,
+    "rnd": 343.78700000000003,
+    "sga": 42.608000000000004
+   }
+  }
+ },
+ "warnings": []
+}

@@ -1,0 +1,715 @@
+{
+ "check_version": 4,
+ "doc": "2026-H1-rep",
+ "fiscal_year": 2026,
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    13
+   ],
+   "inventories": [
+    6
+   ],
+   "receivables": [
+    7
+   ],
+   "short_term_investments": [
+    9,
+    10,
+    11
+   ],
+   "total_assets": [
+    5,
+    14
+   ],
+   "total_current_assets": [
+    14
+   ],
+   "total_current_liabilities": [
+    19
+   ],
+   "total_equity": [
+    28
+   ],
+   "total_liabilities": [
+    19,
+    24
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    1,
+    2
+   ],
+   "cfo": [
+    0
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    13
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    10
+   ],
+   "net_income": [
+    14
+   ],
+   "net_income_parent": [
+    11
+   ],
+   "pretax_income": [
+    9
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
+  "balance": {
+   "cash": [
+    "Cash and cash equivalents"
+   ],
+   "inventories": [
+    "Inventories"
+   ],
+   "receivables": [
+    "Trade and other receivables"
+   ],
+   "short_term_investments": [
+    "Financial assets measured at fair value through profit or loss (\"FVPL\")",
+    "Financial assets measured at FVOCI",
+    "Financial assets measured at amortized cost"
+   ],
+   "total_assets": [
+    "[小计] Non-current assets",
+    "[小计] Current assets"
+   ],
+   "total_current_assets": [
+    "[小计] Current assets"
+   ],
+   "total_current_liabilities": [
+    "[小计] Current liabilities"
+   ],
+   "total_equity": [
+    "TOTAL EQUITY"
+   ],
+   "total_liabilities": [
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    "Payment for the purchase of property, plant and equipment",
+    "Payment for intangible assets"
+   ],
+   "cfo": [
+    "Net cash generated from/(used in) operating activities"
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Diluted (RMB Yuan per share)"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax"
+   ],
+   "net_income": [
+    "Profit/(loss) for the period"
+   ],
+   "net_income_parent": [
+    "Profit/(loss) for the period attributable to equity shareholders of the Company"
+   ],
+   "pretax_income": [
+    "Profit/(loss) before taxation"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development expenses"
+   ],
+   "sga": [
+    "Administrative expenses",
+    "Selling and distribution expenses"
+   ]
+  }
+ },
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
+ "months": 6,
+ "parse_version": 2,
+ "period_end": "2026-06-30",
+ "problems": [],
+ "processed": "2026-12-07",
+ "published": "2026-09-17",
+ "restatement_texts": [
+  "175) Other comprehensive income for the period (after tax) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of finan",
+  "etrospectively. As permitted by the transition requirements, the Group has not restated prior periods. The application of the exception does not have a material impa",
+  "ust deed entered or to be entered into between the Company and the Trustee (as restated, supplemented and amended from time to time) in respect of the 2025 Share In"
+ ],
+ "retry_version": 9,
+ "signatures": {
+  "balance": "bb00500bd3cdedc2",
+  "cashflow": "f6188f6d5078ebc2",
+  "income": "8d768abcdf800fae"
+ },
+ "statements": {
+  "balance": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "at June 30, 2026 – unaudited",
+    "(Expressed in RMB)",
+    "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+    "Note",
+    "As at",
+    "June 30,",
+    "2026",
+    "As at",
+    "December 31,",
+    "2025",
+    "RMB'000 RMB'000",
+    "Non-current assets"
+   ],
+   "lines": [
+    [
+     "Property, plant and equipment",
+     "Non-current assets",
+     "633,137",
+     "635,905"
+    ],
+    [
+     "Right-of-use assets",
+     "Non-current assets",
+     "104,408",
+     "122,591"
+    ],
+    [
+     "Intangible assets",
+     "Non-current assets",
+     "159",
+     "1,100"
+    ],
+    [
+     "Financial assets measured at fair value through other comprehensive income (\"FVOCI\")",
+     "Non-current assets",
+     "68,120",
+     "70,080"
+    ],
+    [
+     "Other non-current assets",
+     "Non-current assets",
+     "3,814",
+     "10,234"
+    ],
+    [
+     "[小计] Non-current assets",
+     "Non-current assets",
+     "809,638",
+     "839,910"
+    ],
+    [
+     "Inventories",
+     "Current assets",
+     "272,311",
+     "240,944"
+    ],
+    [
+     "Trade and other receivables",
+     "Current assets",
+     "452,179",
+     "345,538"
+    ],
+    [
+     "Amounts due from related parties",
+     "Current assets",
+     "4,494",
+     "2,795"
+    ],
+    [
+     "Financial assets measured at fair value through profit or loss (\"FVPL\")",
+     "Current assets",
+     "1,879,044",
+     "935,310"
+    ],
+    [
+     "Financial assets measured at FVOCI",
+     "Current assets",
+     "122,877",
+     "–"
+    ],
+    [
+     "Financial assets measured at amortized cost",
+     "Current assets",
+     "–",
+     "292,574"
+    ],
+    [
+     "Restricted deposits",
+     "Current assets",
+     "5,508",
+     "87,677"
+    ],
+    [
+     "Cash and cash equivalents",
+     "Current assets",
+     "2,775,673",
+     "3,243,797"
+    ],
+    [
+     "[小计] Current assets",
+     "Current assets",
+     "5,512,086",
+     "5,148,635"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "594,670",
+     "684,518"
+    ],
+    [
+     "Amounts due to related parties",
+     "Current liabilities",
+     "72,008",
+     "17,542"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "168,789",
+     "258,033"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "34,053",
+     "44,401"
+    ],
+    [
+     "[小计] Current liabilities",
+     "Current liabilities",
+     "869,520",
+     "1,004,494"
+    ],
+    [
+     "Net current assets",
+     "Current liabilities",
+     "4,642,566",
+     "4,144,141"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "5,452,204",
+     "4,984,051"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "47,301",
+     "44,043"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "68,052",
+     "72,938"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "115,353",
+     "116,981"
+    ],
+    [
+     "NET ASSETS",
+     "Non-current liabilities",
+     "5,336,851",
+     "4,867,070"
+    ],
+    [
+     "Share capital",
+     "CAPITAL AND RESERVES",
+     "233,186",
+     "233,186"
+    ],
+    [
+     "Reserves",
+     "CAPITAL AND RESERVES",
+     "5,103,665",
+     "4,633,884"
+    ],
+    [
+     "TOTAL EQUITY",
+     "CAPITAL AND RESERVES",
+     "5,336,851",
+     "4,867,070"
+    ]
+   ],
+   "pages": [
+    85,
+    86
+   ],
+   "unit_text": "at June 30, 2026 – unaudited\n(Expressed in RMB)\nSICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.\nNote\nAs at\nJune 30,\n2026\nAs at\nDecember 31,\n2025\nRMB'000 RMB'000\nNon-current assets\nat June 30, 2026 – unaudited\n(Expressed in RMB)\nSICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.\n84\nNote\nAs at\nJune 30,\n2026\nAs at\nDecember 31,\n2025\nRMB'000 RMB'000"
+  },
+  "cashflow": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "for the six months ended June 30, 2026 – unaudited",
+    "(Expressed in RMB)",
+    "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+    "Six months ended June 30,",
+    "2026 2025",
+    "RMB'000 RMB'000",
+    "Operating activities"
+   ],
+   "lines": [
+    [
+     "Net cash generated from/(used in) operating activities",
+     "Operating activities",
+     "338,797",
+     "(373,194)"
+    ],
+    [
+     "Payment for the purchase of property, plant and equipment",
+     "Investing activities",
+     "(26,511)",
+     "(41,302)"
+    ],
+    [
+     "Payment for intangible assets",
+     "Investing activities",
+     "(109)",
+     "(54)"
+    ],
+    [
+     "Payment for investment in financial assets measured at FVPL",
+     "Investing activities",
+     "(2,730,000)",
+     "(2,240,000)"
+    ],
+    [
+     "Proceeds from redemption of financial assets measured at FVPL",
+     "Investing activities",
+     "1,801,583",
+     "2,849,010"
+    ],
+    [
+     "Payment for investment in financial assets measured at FVOCI",
+     "Investing activities",
+     "(122,835)",
+     "–"
+    ],
+    [
+     "Payment for investment in financial assets measured at amortized cost",
+     "Investing activities",
+     "–",
+     "(1,873,856)"
+    ],
+    [
+     "Proceeds from maturity of financial assets measured at amortized cost",
+     "Investing activities",
+     "295,790",
+     "1,674,005"
+    ],
+    [
+     "Net cash (used in)/generated from investing activities",
+     "Investing activities",
+     "(782,082)",
+     "367,803"
+    ],
+    [
+     "Net proceeds from issuance of new shares",
+     "Financing activities",
+     "–",
+     "1,777,434"
+    ],
+    [
+     "Capital element of lease rentals paid",
+     "Financing activities",
+     "(11,736)",
+     "(2,811)"
+    ],
+    [
+     "Interest element of lease rentals paid",
+     "Financing activities",
+     "(2,077)",
+     "(243)"
+    ],
+    [
+     "Net cash (used in)/generated from financing activities",
+     "Financing activities",
+     "(13,813)",
+     "1,774,380"
+    ],
+    [
+     "Net (decrease)/increase in cash and cash equivalents",
+     "Financing activities",
+     "(457,098)",
+     "1,768,989"
+    ],
+    [
+     "Cash and cash equivalents at January",
+     "Financing activities",
+     "3,243,797",
+     "1,336,503"
+    ],
+    [
+     "Effect of foreign exchange rate changes",
+     "Financing activities",
+     "(11,026)",
+     "(2,700)"
+    ],
+    [
+     "Cash and cash equivalents at June",
+     "Financing activities",
+     "2,775,673",
+     "3,102,792"
+    ]
+   ],
+   "pages": [
+    89
+   ],
+   "unit_text": "for the six months ended June 30, 2026 – unaudited\n(Expressed in RMB)\nSICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.\nSix months ended June 30,\n2026 2025\nRMB'000 RMB'000\nOperating activities\nfor the six months ended June 30, 2026 – unaudited\n(Expressed in RMB)\nSICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.\n88\nSix months ended June 30,\n2026 2025\nRMB'000 RMB'000\nOperating activities\nNet cash generated from/(used in) operating activities 338,797 (373,194)\nInvesting activities\nPayment for the purchase of property, plant and equipment (26,511) (41,302)\nPayment for intangible assets (109) (54)"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": false,
+   "header": [
+    "for the six months ended June 30, 2026 – unaudited",
+    "(Expressed in Renminbi (\"RMB\"))",
+    "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+    "Six months ended June 30,",
+    "Note 2026 2025",
+    "RMB'000 RMB'000"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "978,340",
+     "950,445"
+    ],
+    [
+     "Cost of sales",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "(241,437)",
+     "(290,457)"
+    ],
+    [
+     "Gross profit",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "736,903",
+     "659,988"
+    ],
+    [
+     "Other net income",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "752,059",
+     "31,787"
+    ],
+    [
+     "Administrative expenses",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "(79,898)",
+     "(73,844)"
+    ],
+    [
+     "Selling and distribution expenses",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "(390,598)",
+     "(178,925)"
+    ],
+    [
+     "Research and development expenses",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "(768,434)",
+     "(611,539)"
+    ],
+    [
+     "Profit/(loss) from operations",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "250,032",
+     "(172,533)"
+    ],
+    [
+     "Finance costs",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "(2,077)",
+     "(3,022)"
+    ],
+    [
+     "Profit/(loss) before taxation",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "247,955",
+     "(175,555)"
+    ],
+    [
+     "Income tax",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "140,052",
+     "30,380"
+    ],
+    [
+     "Profit/(loss) for the period attributable to equity shareholders of the Company",
+     "SICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.",
+     "388,007",
+     "(145,175)"
+    ],
+    [
+     "Basic (RMB Yuan per share)",
+     "Earnings/(loss) per share",
+     "1.6639",
+     "(0.6371)"
+    ],
+    [
+     "Diluted (RMB Yuan per share)",
+     "Earnings/(loss) per share",
+     "1.6633",
+     "(0.6371)"
+    ],
+    [
+     "Profit/(loss) for the period",
+     "2026 INTERIM REPORT",
+     "388,007",
+     "(145,175)"
+    ],
+    [
+     "Exchange differences on translation of financial statements of overseas subsidiaries",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "(9,590)",
+     "(2,407)"
+    ],
+    [
+     "Other comprehensive income for the period",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "(9,590)",
+     "(2,407)"
+    ],
+    [
+     "Total comprehensive income for the period attributable to equity shareholders of the Company",
+     "Item that may be reclassified subsequently to profit or loss:",
+     "378,417",
+     "(147,582)"
+    ]
+   ],
+   "pages": [
+    83,
+    84
+   ],
+   "unit_text": "for the six months ended June 30, 2026 – unaudited\n(Expressed in Renminbi (\"RMB\"))\nSICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.\nSix months ended June 30,\nNote 2026 2025\nRMB'000 RMB'000\nfor the six months ended June 30, 2026 – unaudited\n(Expressed in Renminbi (\"RMB\"))\nSICHUAN KELUN-BIOTECH BIOPHARMACEUTICAL CO., LTD.\n82\nSix months ended June 30,\nNote 2026 2025\nRMB'000 RMB'000\nRevenue 3 978,340 950,445\nCost of sales (241,437) (290,457)\nGross profit 736,903 659,988\nOther net income 4 752,059 31,787\nAdministrative expenses (79,898) (73,844)"
+  }
+ },
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1.0000000000000001e-07
+ },
+ "style": "ifrs",
+ "title": "2026 INTERIM REPORT",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
+ "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091701713.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2775.6730000000002,
+    "equity_parent": 5336.851,
+    "inventories": 272.311,
+    "receivables": 452.17900000000003,
+    "short_term_investments": 2001.921,
+    "total_assets": 6321.724,
+    "total_current_assets": 5512.086,
+    "total_current_liabilities": 869.52,
+    "total_debt": null,
+    "total_equity": 5336.851,
+    "total_liabilities": 984.873
+   },
+   "prior": {
+    "cash": 3243.797,
+    "equity_parent": 4867.07,
+    "inventories": 240.94400000000002,
+    "receivables": 345.538,
+    "short_term_investments": 1227.884,
+    "total_assets": 5988.545,
+    "total_current_assets": 5148.635,
+    "total_current_liabilities": 1004.494,
+    "total_debt": null,
+    "total_equity": 4867.07,
+    "total_liabilities": 1121.4750000000001
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 26.62,
+    "cfo": 338.797,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 41.356,
+    "cfo": -373.194,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 241.437,
+    "eps_diluted": 1.6633,
+    "gross_profit": 736.903,
+    "income_tax": -140.052,
+    "net_income": 388.007,
+    "net_income_parent": 388.007,
+    "operating_income": null,
+    "pretax_income": 247.955,
+    "revenue": 978.34,
+    "rnd": 768.434,
+    "sga": 470.49600000000004
+   },
+   "prior": {
+    "cost_of_sales": 290.457,
+    "eps_diluted": -0.6371,
+    "gross_profit": 659.988,
+    "income_tax": -30.38,
+    "net_income": -145.175,
+    "net_income_parent": -145.175,
+    "operating_income": null,
+    "pretax_income": -175.555,
+    "revenue": 950.445,
+    "rnd": 611.539,
+    "sga": 252.769
+   }
+  }
+ },
+ "warnings": []
+}
