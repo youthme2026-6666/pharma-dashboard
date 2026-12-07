@@ -686,6 +686,24 @@ class TestQ1NotRecast(unittest.TestCase):
         self.assertIsNone(built.used[("2026", "Q1")]["revenue"])               # 不和一季报的收入构成对齐
         self.assertTrue(any("用新口径的上半年 − 第二季度推算" in n for n in built.notes))
 
+    def test_full_year_still_old_basis(self):
+        """Certara 2025 财年：上半年、9 个月在下一年的季报里重述了，但全年还是旧 10-K 的口径：不推算 Q1，用首次申报的一套数。"""
+        facts = self.facts()
+        for tag in facts.by_tag.values():
+            for key, recs in tag.items():
+                tag[key] = [r for r in recs if r[1] != "k-26"]          # 还没有新的 10-K
+        built = F.build_statements(facts, 2025)
+        inc = F.split_tol(built.rows)[0]["income"]
+        self.assertEqual(row(inc, "2025", "Q1")["revenue"], 5168.0)
+        self.assertEqual(row(inc, "2025", "FY")["revenue"], 21840.0)
+        self.assertEqual(row(inc, "2025", "Q4")["revenue"], 21840.0 - 15949.0)
+
+    def test_small_revision_keeps_loose_match(self):
+        """季度之和与年初至今只差一点（后续申报的小修订，宽松容差内）：照旧，不推算 Q1。"""
+        vals = {"Q1": {"revenue": F.Value(100.0, ["a"], [1e-3]), "_accn": "a"}, "Q2": {"revenue": F.Value(100.0, ["b"], [1e-3]), "_accn": "b"},
+                "H1": {"revenue": F.Value(201.0, ["b"], [1e-3]), "_accn": "b"}}
+        self.assertFalse(F._year_problems(vals, True))
+
 
 class TestRoundedCashTotal(unittest.TestCase):
     """Beam：10-Q 正文里“约 12 亿美元”被标成现金及短期投资（按 1 亿取整、含长期有价证券）；用报表的现金 + 短期投资。"""

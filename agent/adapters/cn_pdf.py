@@ -41,7 +41,7 @@ TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cac
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
 RETRY_VERSION = 9        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
                          # 外国发行人的 HTML 业绩公告不用下载 PDF，通过的也重做，好补上新读法带来的信息，例如重述说明）
-CHECK_VERSION = 4        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
+CHECK_VERSION = 5        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
 MAX_DOCS_PER_RUN = 16    # 每家公司每次最多新处理几份报告（首次补数据可能分几次完成；真正的限制是下面的时间上限）
 TIME_BUDGET = 300        # 每家公司每次处理新报告的时间上限（秒）
@@ -1566,6 +1566,15 @@ def current_only(st, m):
     return out
 
 
+_READABLE = re.compile(r"[A-Za-z\u3400-\u4dbf\u4e00-\u9fff]")
+
+
+def unreadable_lines(st):
+    """有两列数、行名却没有一个拉丁字母或汉字的行（字体编码乱码，例如晶泰科技 2025 年报的“˹ಛ”）。"""
+    return [l["label"] for l in st["lines"] if l["label"] and not l["label"].startswith("[小计") and l.get("cur") and l.get("prior")
+            and not _READABLE.search(l["label"])]
+
+
 def evaluate(doc, stmts, mapping, unit, style):
     """按对照算数并核对；返回 (values, problems, warnings)。"""
     probs, warns, values = [], [], {}
@@ -1573,6 +1582,11 @@ def evaluate(doc, stmts, mapping, unit, style):
     for kind in KINDS:
         st = stmts.get(kind)
         if not st:
+            continue
+        garbled = unreadable_lines(st)
+        if garbled:
+            # 行名是乱码：看不出这些行是什么，GPT 少对一行也核对不出来（晶泰 2025 年报现金流量表漏了购置物业厂房设备那一行）
+            probs.append("%s有 %d 行行名是乱码（例如“%s”），无法核对对照" % (KIND_ZH[kind], len(garbled), garbled[0][:12]))
             continue
         m = mapping.get(kind) or {}
         if kind == "balance":

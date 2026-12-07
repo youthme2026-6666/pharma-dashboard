@@ -638,6 +638,11 @@ class TestBatch2Layouts(unittest.TestCase):
         self.assertEqual([(k, sorted({p for p, _ in ls})) for k, ls in blocks], [("balance", [2, 3])])
         self.assertIn("Total equity 2,664,610 3,437,269", [l for _, l in blocks[0][1]])
 
+    def test_garbled_labels(self):
+        st = _st([("Payments for purchase of intangible assets", "(10,091)", "(3,759)"), ("˹ಛ", "(67,648)", "(58,108)"),
+                  ("", "2,700,000,000", ""), ("[小计] Investing activities", "(77,739)", "(61,867)"), ("購買無形資產", "(1)", "(2)")])
+        self.assertEqual(P.unreadable_lines(st), ["˹ಛ"])
+
     def test_current_only_items(self):
         """短期投资等只取流动资产里的行：非流动资产里的定期存款、金融资产去掉；认不出流动资产这一节时不动。"""
         st = _st([("Term deposits", "1,108,000", "806,252", "Non-current assets"),

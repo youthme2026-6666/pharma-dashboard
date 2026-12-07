@@ -528,6 +528,8 @@ def _q1_from_half(vals, orig, filings):
         return filings.get(v["_accn"], {}).get("filed", "")
     if filed(q1) >= filed(h1) or not _same({"Q1": q1}, {"Q1": orig["Q1"]}):
         return None
+    if "FY" in vals and "9M" in vals and filed(vals["FY"]) < filed(vals["9M"]):
+        return None                          # 全年还是重述前那份 10-K 的旧口径（Certara 2025 财年）：等新的 10-K
     new = {f: (h1[f] - q2[f] if h1.get(f) is not None and q2.get(f) is not None else None) for f in ADDITIVE_INCOME}
     for f in ("_discontinued", "_equity_method"):
         a, b = h1.get(f), q2.get(f)
@@ -590,10 +592,6 @@ def build_statements(facts, first_year=2021, overrides=None):
         if not restated:
             tried["original"] = _merge(tried["original"], tried["latest"])
             order = ("original", "latest")
-        fix = _q1_from_half(tried["latest"], tried["original"], facts.filings)
-        if fix:                              # 重述过：新口径优先；没重述过（出售发生在本财年内）：前两套都对不上时才用
-            tried["latest_q1"] = fix
-            order = ("latest", "latest_q1", "original") if restated else order + ("latest_q1",)
         chosen = None
         for loose in (False, True):          # 先要求在四舍五入范围内一致，都不行再用统一格式“四个季度之和 ≈ 全年”的容差
             for vintage in order:
@@ -602,6 +600,13 @@ def build_statements(facts, first_year=2021, overrides=None):
                     break
             if chosen:
                 break
+        # 第一季度还没按新口径重述（_q1_from_half）：只在最新一套数连宽松容差都对不上时用——
+        # 两套都对不上（出售发生在本财年内），或重述过而只能退回首次申报的旧口径（碧迪 2025 财年）
+        fix = _q1_from_half(tried["latest"], tried["original"], facts.filings)
+        if fix and _year_problems(tried["latest"], True) and not _year_problems(fix, False) and (
+                chosen is None or (restated and chosen[0] == "original")):
+            tried["latest_q1"] = fix
+            chosen = ("latest_q1", fix)
         if chosen is None:
             vals = tried["original"]
             warns.append("%s 财年：季度与年初至今对不上（%s），不推算第四季度" % (lab, "；".join(_year_problems(vals, True)[:3])))
