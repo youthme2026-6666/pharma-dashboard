@@ -587,6 +587,8 @@ class TestBatch2Layouts(unittest.TestCase):
     def test_ligatures(self):
         self.assertEqual(P.fix_ligatures("Consolidated Statement of Profi t or Loss"), "Consolidated Statement of Profit or Loss")
         self.assertEqual(P.fix_ligatures("Gross Pro/f_it 589,400 568,205"), "Gross Profit 589,400 568,205")
+        self.assertEqual(P.fix_ligatures("Interim Condensed Consolidated Statement of Profi  t or Loss"),
+                         "Interim Condensed Consolidated Statement of Profit or Loss")
         self.assertEqual(P.fix_ligatures("the fi nancial statements"), "the financial statements")
         self.assertEqual(P.fix_ligatures("Staff costs (1,234) (1,000)"), "Staff costs (1,234) (1,000)")
 
@@ -611,6 +613,15 @@ class TestBatch2Layouts(unittest.TestCase):
         blocks = P.find_blocks(pages)
         self.assertEqual([(k, sorted({p for p, _ in ls})) for k, ls in blocks], [("balance", [2, 3])])
         self.assertIn("Total equity 2,664,610 3,437,269", [l for _, l in blocks[0][1]])
+
+    def test_last_subtotal_in_section(self):
+        st = _st([("Cash and cash equivalents", "682,508", "712,995", "Current assets"), ("[小计] Current assets", "1,869,501", "1,734,173", "Current assets"),
+                  ("Assets classified as held-for-sale", "3,290", "3,100", "Current assets"),
+                  ("[小计 2，含上一行“Assets classified as held-for-sale”] Current assets", "1,872,791", "1,737,273", "Current assets"),
+                  ("Trade and other payables", "434,260", "638,997", "Current liabilities"), ("[小计] Current liabilities", "1,322,597", "1,179,013", "Current liabilities")])
+        self.assertEqual(P._last_subtotal(st, 1), 3)
+        self.assertEqual(P._last_subtotal(st, 5), 5)
+        self.assertEqual(P._last_subtotal(st, 0), 0)
 
     def test_total_assets_from_subtotals(self):
         st = _st([("Total non-current assets", "3,260,658", "3,299,310"), ("Total current assets", "2,493,879", "2,228,933"),

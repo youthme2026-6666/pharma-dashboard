@@ -39,7 +39,7 @@ from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
-RETRY_VERSION = 6        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
+RETRY_VERSION = 8        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
                          # 外国发行人的 HTML 业绩公告不用下载 PDF，通过的也重做，好补上新读法带来的信息，例如重述说明）
 CHECK_VERSION = 3        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
@@ -291,7 +291,7 @@ _STOP = re.compile(r"^(?:公司负责人|企业负责人|法定代表人|主管�
 
 
 _LIGATURE_NAME = re.compile(r"/f_(f_)?([il])")
-_LIGATURE_GAP = re.compile(r"(ffi|ffl|fi|fl) (?=[a-z])")
+_LIGATURE_GAP = re.compile(r"(ffi|ffl|fi|fl) +(?=[a-z])")          # 空格可能不止一个（三生制药中报：“Profi  t”）
 
 
 _PAREN_NUM = re.compile(r"\(\s+([\d,]+(?:\.\d+)?)\s*\)|\(([\d,]+(?:\.\d+)?)\s+\)")
@@ -1013,6 +1013,25 @@ def _total_of(st, ids):
     return tot
 
 
+_SECTION_TOTALS = ("total_assets", "total_current_assets", "total_current_liabilities", "total_liabilities")
+
+
+def _last_subtotal(st, i):
+    """第 i 行是没有行名的小计（“[小计] Current assets”）、同一节后面还有一个小计（“[小计 2，含上一行…]”，
+    例如把持有待售资产加进去）时，返回后面那个；否则返回 i。之后照常核对 资产 = 负债 + 权益 等。"""
+    lines = st["lines"]
+    if not lines[i]["label"].startswith("[小计"):
+        return i
+    sec = lines[i].get("section")
+    last = i
+    for j in range(i + 1, len(lines)):
+        if lines[j].get("section") != sec:
+            break
+        if lines[j]["label"].startswith("[小计"):
+            last = j
+    return last
+
+
 _NC_ASSETS = re.compile(r"^(?:total non-?current assets|非流动资产合计)$", re.I)
 _C_ASSETS = re.compile(r"^(?:total current assets|流动资产合计)$", re.I)
 
@@ -1049,6 +1068,8 @@ def verify_mapping(stmts, ans, header_text):
             if len(set(ids)) != len(ids) or any(i < 0 or i >= len(st["lines"]) for i in ids):
                 probs.append("%s 的行号不存在：%s" % (f, raw))
                 continue
+            if kind == "balance" and f in _SECTION_TOTALS:
+                ids = [_last_subtotal(st, i) for i in ids]   # 一节有两个没有行名的小计时，取最后一个（含持有待售资产等）
             if kind == "balance" and f == "total_assets" and (not ids or any(guard_problem(f, st["lines"][i]) for i in ids)):
                 ids = _assets_from_subtotals(st) or ids    # 港股常见版式没有“资产总计”：非流动资产合计 + 流动资产合计
             if f not in MULTI and len(ids) > 1:
@@ -1330,23 +1351,40 @@ def check_balance(st, m, vals, scale, style):
     return probs
 
 
+def _steps_by_core(st, col):
+    """每个标准行名的数在原文里的最小单位（按它自己的小数位：少印一位小数的数只精确到 0.1）。"""
+    out = {}
+    for l in st["lines"]:
+        c = cas_core(l["label"])
+        t = l["cur"] if col == 0 else l["prior"]
+        if c not in out and t and parse_value(t) not in (None, 0):
+            out[c] = 10 ** (-decimals(t))
+    return out
+
+
 def cas_balance_checks(st, col, tag, v, scale):
     b = _vals_by_core(st, col)
     unit = _step(st)
+    steps = _steps_by_core(st, col)
     probs = []
+
+    def tol(keys):
+        """每一项半个它自己的最小单位（联影医疗 2023 年三季报“17,993,261,369.1”只印到一位小数）。"""
+        return 0.5 * sum(max(steps.get(k, unit), unit) for k in keys) + 0.5 * unit + 1e-9
 
     def chk(a, parts, what):
         if b.get(a) is not None and all(b.get(p) is not None for p in parts):
-            if abs(b[a] - sum(b[p] for p in parts)) > _tol(len(parts) + 1, unit):
+            if abs(b[a] - sum(b[p] for p in parts)) > tol([a] + parts):
                 probs.append("%s（%s）" % (what, tag))
     chk("资产总计", ["流动资产合计", "非流动资产合计"], "资产总计 ≠ 流动资产 + 非流动资产")
     chk("负债合计", ["流动负债合计", "非流动负债合计"], "负债合计 ≠ 流动负债 + 非流动负债")
     total_le = next((x for k, x in b.items() if re.match(r"^负债和(?:所有者|股东)权益总计$", k)), None)
     if total_le is not None and b.get("资产总计") is not None and abs(total_le - b["资产总计"]) > _tol(2, unit):
         probs.append("负债和所有者权益总计 ≠ 资产总计（%s）" % tag)
-    te = next((x for k, x in b.items() if re.match(r"^(?:所有者|股东)权益合计$", k)), None)
-    ep = next((x for k, x in b.items() if re.match(r"^归属于母公司(?:所有者|股东)权益合计$", k)), None)
-    if None not in (te, ep, b.get("少数股东权益")) and abs(te - ep - b["少数股东权益"]) > _tol(3, unit):
+    te_k = next((k for k in b if re.match(r"^(?:所有者|股东)权益合计$", k)), None)
+    ep_k = next((k for k in b if re.match(r"^归属于母公司(?:所有者|股东)权益合计$", k)), None)
+    te, ep = b.get(te_k) if te_k else None, b.get(ep_k) if ep_k else None
+    if None not in (te, ep, b.get("少数股东权益")) and abs(te - ep - b["少数股东权益"]) > tol([te_k, ep_k, "少数股东权益"]):
         probs.append("所有者权益合计 ≠ 归属于母公司 + 少数股东权益（%s）" % tag)
     return probs
 
