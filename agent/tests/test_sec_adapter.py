@@ -632,6 +632,99 @@ class TestAdapter(unittest.TestCase):
         self.assertEqual(gpt.usage["calls"], calls)
 
 
+class TestQ1NotRecast(unittest.TestCase):
+    """碧迪 2026 财年：年中出售业务后，上半年、9 个月、全年改按持续经营列示，第一季度要等下一年的一季报才重述。
+    新口径的 Q1 = 上半年 − 第二季度，第四季度照常推算；上一财年也用 10-K 里重述后的新口径。"""
+
+    def facts(self):
+        rev, ni = [], []
+
+        def f(lst, start, end, val, accn, form, filed):
+            lst.append({"start": start, "end": end, "val": val * 1e6, "accn": accn, "fy": 2026, "fp": "Q1", "form": form, "filed": filed})
+        for lst, vals in ((rev, {"q1": 5168, "q2": 5272, "h1": 10440, "q3": 5509, "9m": 15949, "fy": 21840,
+                                 "q2r": 4480, "h1r": 8813, "q3r": 4726, "9mr": 13539, "fyr": 18544,
+                                 "Q1": 5252, "Q2": 4714, "H1": 9200, "Q3": 4983, "9M": 14183, "FY": 19457}),
+                          (ni, {"q1": 303, "q2": 308, "h1": 611, "q3": 574, "9m": 1185, "fy": 1678,
+                                "q2r": 308, "h1r": 611, "q3r": 574, "9mr": 1185, "fyr": 1678,
+                                "Q1": 382, "Q2": -311, "H1": 71, "Q3": 377, "9M": 448, "FY": 1145})):
+            # 2025 财年首次申报（含后来出售的业务）
+            f(lst, "2024-10-01", "2024-12-31", vals["q1"], "q1-25", "10-Q", "2025-02-05")
+            f(lst, "2025-01-01", "2025-03-31", vals["q2"], "q2-25", "10-Q", "2025-05-01")
+            f(lst, "2024-10-01", "2025-03-31", vals["h1"], "q2-25", "10-Q", "2025-05-01")
+            f(lst, "2025-04-01", "2025-06-30", vals["q3"], "q3-25", "10-Q", "2025-08-07")
+            f(lst, "2024-10-01", "2025-06-30", vals["9m"], "q3-25", "10-Q", "2025-08-07")
+            f(lst, "2024-10-01", "2025-09-30", vals["fy"], "k-25", "10-K", "2025-11-25")
+            # 2026 财年：一季报在出售之前（上年同期没重述），之后的申报按持续经营重述上年同期
+            f(lst, "2025-10-01", "2025-12-31", vals["Q1"], "q1-26", "10-Q", "2026-02-05")
+            f(lst, "2024-10-01", "2024-12-31", vals["q1"], "q1-26", "10-Q", "2026-02-05")
+            f(lst, "2026-01-01", "2026-03-31", vals["Q2"], "q2-26", "10-Q", "2026-05-07")
+            f(lst, "2025-10-01", "2026-03-31", vals["H1"], "q2-26", "10-Q", "2026-05-07")
+            f(lst, "2025-01-01", "2025-03-31", vals["q2r"], "q2-26", "10-Q", "2026-05-07")
+            f(lst, "2024-10-01", "2025-03-31", vals["h1r"], "q2-26", "10-Q", "2026-05-07")
+            f(lst, "2026-04-01", "2026-06-30", vals["Q3"], "q3-26", "10-Q", "2026-08-06")
+            f(lst, "2025-10-01", "2026-06-30", vals["9M"], "q3-26", "10-Q", "2026-08-06")
+            f(lst, "2025-04-01", "2025-06-30", vals["q3r"], "q3-26", "10-Q", "2026-08-06")
+            f(lst, "2024-10-01", "2025-06-30", vals["9mr"], "q3-26", "10-Q", "2026-08-06")
+            f(lst, "2025-10-01", "2026-09-30", vals["FY"], "k-26", "10-K", "2026-11-24")
+            f(lst, "2024-10-01", "2025-09-30", vals["fyr"], "k-26", "10-K", "2026-11-24")
+        cf = {"cik": 1, "entityName": "X", "facts": {"us-gaap": {
+            "Revenues": {"label": "", "units": {"USD": rev}}, "NetIncomeLoss": {"label": "", "units": {"USD": ni}}}}}
+        return F.Facts(cf)
+
+    def test_q1_from_half_year(self):
+        built = F.build_statements(self.facts(), 2025)
+        rows, _ = F.split_tol(built.rows)
+        inc = rows["income"]
+        q1, q4 = row(inc, "2026", "Q1"), row(inc, "2026", "Q4")
+        self.assertEqual((q1["revenue"], q1["basis"]), (4486.0, "derived"))
+        self.assertEqual((q4["revenue"], q4["basis"]), (19457.0 - 14183.0, "derived"))
+        self.assertEqual(q1["net_income_parent"], 71.0 + 311.0)
+        self.assertEqual(row(inc, "2025", "FY")["revenue"], 18544.0)            # 上一财年也用重述后的新口径
+        self.assertEqual(row(inc, "2025", "Q1")["revenue"], 8813.0 - 4480.0)
+        self.assertEqual(row(inc, "2025", "Q4")["revenue"], 18544.0 - 13539.0)
+        self.assertFalse([w for w in built.warns if "不推算第四季度" in w])
+        self.assertIsNone(built.used[("2026", "Q1")]["revenue"])               # 不和一季报的收入构成对齐
+        self.assertTrue(any("用新口径的上半年 − 第二季度推算" in n for n in built.notes))
+
+    def test_full_year_still_old_basis(self):
+        """Certara 2025 财年：上半年、9 个月在下一年的季报里重述了，但全年还是旧 10-K 的口径：不推算 Q1，用首次申报的一套数。"""
+        facts = self.facts()
+        for tag in facts.by_tag.values():
+            for key, recs in tag.items():
+                tag[key] = [r for r in recs if r[1] != "k-26"]          # 还没有新的 10-K
+        built = F.build_statements(facts, 2025)
+        inc = F.split_tol(built.rows)[0]["income"]
+        self.assertEqual(row(inc, "2025", "Q1")["revenue"], 5168.0)
+        self.assertEqual(row(inc, "2025", "FY")["revenue"], 21840.0)
+        self.assertEqual(row(inc, "2025", "Q4")["revenue"], 21840.0 - 15949.0)
+
+    def test_small_revision_keeps_loose_match(self):
+        """季度之和与年初至今只差一点（后续申报的小修订，宽松容差内）：照旧，不推算 Q1。"""
+        vals = {"Q1": {"revenue": F.Value(100.0, ["a"], [1e-3]), "_accn": "a"}, "Q2": {"revenue": F.Value(100.0, ["b"], [1e-3]), "_accn": "b"},
+                "H1": {"revenue": F.Value(201.0, ["b"], [1e-3]), "_accn": "b"}}
+        self.assertFalse(F._year_problems(vals, True))
+
+
+class TestRoundedCashTotal(unittest.TestCase):
+    """Beam：10-Q 正文里“约 12 亿美元”被标成现金及短期投资（按 1 亿取整、含长期有价证券）；用报表的现金 + 短期投资。"""
+
+    def facts(self, total):
+        def fact(val):
+            return {"end": "2025-06-30", "val": val, "accn": "a-1", "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2025-08-05"}
+        tags = {"Assets": 1500e6, "CashAndCashEquivalentsAtCarryingValue": 282.132e6, "MarketableSecuritiesCurrent": 868.205e6,
+                "CashCashEquivalentsAndShortTermInvestments": total, "AssetsCurrent": 1175.464e6}
+        cf = {"cik": 1, "entityName": "X", "facts": {"us-gaap": {t: {"label": "", "units": {"USD": [fact(v)]}} for t, v in tags.items()}}}
+        return F.Facts(cf)
+
+    def test_rounded_total_replaced(self):
+        m = F.Mapper(self.facts(1200e6), None)
+        self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1150.337)
+        m = F.Mapper(self.facts(1150.337e6), None)          # 报表上的合计数照用
+        self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1150.337)
+        m = F.Mapper(self.facts(1300.5e6), None)            # 不是整亿：可能含别的项目，以公司标的为准
+        self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1300.5)
+
+
 class TestCompanySpecificLines(unittest.TestCase):
     """公司自定义科目：经核对的映射才用；推算的恒等关系。"""
 

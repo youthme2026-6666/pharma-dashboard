@@ -21,4 +21,4 @@ jobs:
       - run: |
           git config user.name "pharma-dashboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/cn && git commit -qm "临时：报告文字（不合并）" && git push
+          git add tools/cn tools/pl && git commit -qm "临时：报告文字（不合并）" && git push

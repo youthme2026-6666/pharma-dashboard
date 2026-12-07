@@ -1,7 +1,8 @@
 """礼来：沿用已验证的细数据流程（agent/pipeline，见 agent/SPEC.md），再换算成统一格式供首页和横向比较。
 
 细数据（7 份文件：利润表、年度利润表、资产负债表、分产品、价格/汇率/销量、重大事件）照旧放在 data/lly/，
-礼来自己的页面继续用它们；统一格式的 income/balance/segments 由这里换算得到（礼来细数据里没有现金流量表，cashflow 先留空）。
+礼来自己的页面继续用它们；统一格式的 income/balance/segments 由这里换算得到。礼来细数据里没有现金流量表：
+统一格式的 cashflow 用 SEC companyfacts 组装（与其他美股公司同一套程序 sec_facts.py；每次运行的礼来回测也用它）。
 """
 import argparse
 
@@ -37,7 +38,29 @@ def update(company, ctx):
     _absorb(res, rep)
     if res.ok:
         res.rows, res.replace = to_unified(R.DATA, company.get("currency", "USD")), True
+        cash = sec_cashflow(ctx, res)
+        if cash is None:
+            res.rows.pop("cashflow")          # 这次没取到：保留以前的现金流量表
+        else:
+            res.rows["cashflow"] = cash
     return res
+
+
+def sec_cashflow(ctx, res):
+    """礼来的统一格式现金流量表（SEC companyfacts → sec_facts.py）。取不到或核对不过时记提醒、返回 None。"""
+    from ..core import schema as S
+    from . import sec as SA, sec_facts as F
+    try:
+        cf = SA.make_client(ctx).json("https://data.sec.gov/api/xbrl/companyfacts/CIK%s.json" % SA.LLY["cik"], ttl=0)
+    except SecError as e:
+        res.warnings.append("现金流量表：无法访问 SEC（%s），沿用以前的" % e)
+        return None
+    rows, _ = F.split_tol(F.build_statements(F.Facts(cf), SA.FIRST_YEAR).rows)
+    probs = S.problems("cashflow", rows["cashflow"])
+    if probs:
+        res.warnings.append("现金流量表（SEC）核对没通过，沿用以前的：%s" % "；".join(probs[:4]))
+        return None
+    return rows["cashflow"]
 
 
 def backtest(company, ctx):
@@ -77,7 +100,7 @@ def _income_row(r, fy, fp, start, end, months, currency):
 
 
 def to_unified(data_dir, currency="USD"):
-    """礼来细数据 → 统一格式（income、balance、segments；cashflow 暂无）。"""
+    """礼来细数据 → 统一格式（income、balance、segments；cashflow 由 update 用 SEC 数据补上）。"""
     st = Store(data_dir)
     income = []
     for r in st.rows["income_statement"]:

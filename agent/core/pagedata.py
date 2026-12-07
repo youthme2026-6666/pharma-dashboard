@@ -462,11 +462,18 @@ def company_page(data_dir, co, glossary):
     if mode == "h":
         subs.update({
             "tg-q": "半年",
+            "bg-q": "半年",
+            "heat-note": '每行一个产品（最近 <span data-draw="heatwin">—</span> 期收入合计不少于 <span data-draw="heatmin">—</span> 亿美元），每格半年，年度视图每格一年（标 * 的年份只有上半年，同比只与上年上半年比较）。“收入”模式下，颜色深浅按该产品自己最高的一格换算；“同比增速”模式下绿色为增长、红色为下降。点击格子查看该产品和期间。',
+            "bst-note": "每根柱子是一个半年末的资产（或负债与股东权益）构成，单位亿美元；折线是资产负债率。年度视图每根柱子是年末（标 * 的年份只有上半年，取上半年末）。点击柱子把整页切换到该期间。",
             "latest-btn": "回到最新一期",
             "range-note": '数据范围 <span data-draw="qtext" data-k="range" data-source="kpi">—</span>。' + src.get("half_why", "这家公司只发布中期报告和年报，一年两期（上半年、下半年）") + '；可以按年份看全年（当年为年初至今），也可以看单个半年；点击图表里的期间或年份，整页都会切换过去。',
             "trend-note": "每根柱子是半年（或一年）的收入，下半年为全年减去上半年。“同比变化”显示比去年同期多了或少了多少，横线是合计变化。悬停查看明细，点击柱子把整页切换到该期间（年度柱子切换到该年）。",
             "bs-note": "半年视图取半年末，年度视图取年末（当年只有上半年时取上半年末）。同比是与去年同一时点相比；有息负债取公司披露的借款合计，净负债再减去现金及短期投资。",
         })
+        if has_products:                     # 热力图卡片只在有分产品收入时保留（否则整张卡片已删掉，里面的文字不用换）
+            subs["hg-q"] = "半年"
+        else:
+            subs.pop("heat-note")
     replace = [] if cur == "USD" else [("美元", cz)]
     downloads = [(fn, label) for fn, label in (("income.csv", "利润表"), ("balance.csv", "资产负债表"), ("cashflow.csv", "现金流量表"),
                                                 ("segments.csv", "收入构成"), ("events.json", "重大事件"))
