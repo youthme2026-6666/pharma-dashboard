@@ -2,7 +2,93 @@
  "check_version": 3,
  "doc": "2025-H1-rep",
  "fiscal_year": 2025,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    14
+   ],
+   "inventories": [
+    11
+   ],
+   "receivables": [
+    12
+   ],
+   "short_term_investments": [
+    6,
+    10,
+    13
+   ],
+   "total_assets": [
+    9,
+    17
+   ],
+   "total_current_assets": [
+    17
+   ],
+   "total_current_liabilities": [
+    25
+   ],
+   "total_debt": [
+    20,
+    28,
+    21,
+    32
+   ],
+   "total_equity": [
+    42
+   ],
+   "total_liabilities": [
+    25,
+    36
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    24
+   ],
+   "capex": [
+    4
+   ],
+   "cfo": [
+    3
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    21
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    15
+   ],
+   "net_income": [
+    16
+   ],
+   "net_income_parent": [
+    17
+   ],
+   "pretax_income": [
+    14
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    3
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -20,10 +106,10 @@
    ],
    "total_assets": [
     "[小计 2，含上一行“Other non-current assets”] Non-current assets",
-    "[小计] Current assets"
+    "[小计 2，含上一行“Assets classified as held-for-sale”] Current assets"
    ],
    "total_current_assets": [
-    "[小计] Current assets"
+    "[小计 2，含上一行“Assets classified as held-for-sale”] Current assets"
    ],
    "total_current_liabilities": [
     "[小计] Current liabilities"
@@ -87,14 +173,11 @@
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
  "months": 6,
  "parse_version": 2,
  "period_end": "2025-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：资产负债表：资产 ≠ 负债 + 权益（期末：3771.642 ≠ 2593.568 + 1181.364）；资产负债表：流动资产净值 ≠ 流动资产 − 流动负债（期末）；资产负债表：总资产减流动负债 ≠ 资产 − 流动负债（期末）；资产负债表：资产 ≠ 负债 + 权益（上期末：3630.322 ≠ 2488.578 + 1144.844）；资产负债表：流动资产净值 ≠ 流动资产 − 流动负债（上期末）；资产负债表：总资产减流动负债 ≠ 资产 − 流动负债（上期末）"
- ],
+ "problems": [],
  "processed": "2026-12-07",
  "published": "2025-09-25",
  "restatement_texts": [
@@ -112,7 +195,7 @@
   "7,281 Note: The comparative information of segment reporting has been re-presented to reflect the changes in allocation of resources and assessment of performa",
   "ginal purchase price plus per annum interest of 8%. Pursuant to the amended and restated memorandum and articles of association of CRM Cayman, no preferred shares ma"
  ],
- "retry_version": 6,
+ "retry_version": 8,
  "signatures": {
   "balance": "3b87ed6833ead64c",
   "cashflow": "d320598fb308c318",
@@ -820,9 +903,92 @@
    "unit_text": "Six months ended 30 June\nNote 2025 2024\nUS$'000 US$'000\nSix months ended 30 June\nNote 2025 2024\nUS$'000 US$'000\nRevenue 3 547,532 558,702\nCost of sales (238,956) (228,122)\nGross profit 308,576 330,580\nResearch and development costs (72,078) (115,033)\nDistribution costs (148,551) (156,150)\nAdministrative expenses (82,785) (83,785)\nOther net income 4 54,785 12,390\nOther operating costs 5(b) (3,949) (5,787)\nFinance costs 5(a) (58,958) (48,416)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "2025 INTERIM REPORT",
+ "unit": {
+  "currency": "USD",
+  "eps_unit": "cents",
+  "scale": 0.001,
+  "text": "US$'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0925/2025092502068.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 764.498,
+    "equity_parent": null,
+    "inventories": 352.02,
+    "receivables": 481.493,
+    "short_term_investments": 281.454,
+    "total_assets": 3774.9320000000002,
+    "total_current_assets": 1872.791,
+    "total_current_liabilities": 1322.597,
+    "total_debt": 1682.855,
+    "total_equity": 1181.364,
+    "total_liabilities": 2593.568
+   },
+   "prior": {
+    "cash": 712.995,
+    "equity_parent": null,
+    "inventories": 379.288,
+    "receivables": 376.564,
+    "short_term_investments": 275.209,
+    "total_assets": 3633.422,
+    "total_current_assets": 1737.2730000000001,
+    "total_current_liabilities": 1179.013,
+    "total_debt": 1597.134,
+    "total_equity": 1144.844,
+    "total_liabilities": 2488.578
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 15.341000000000001,
+    "capex": 38.013,
+    "cfo": -11.541,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": 10.713000000000001,
+    "capex": 70.158,
+    "cfo": -33.444,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 238.95600000000002,
+    "eps_diluted": -0.0282,
+    "gross_profit": 308.576,
+    "income_tax": 16.911,
+    "net_income": -36.361000000000004,
+    "net_income_parent": -46.602000000000004,
+    "operating_income": null,
+    "pretax_income": -19.45,
+    "revenue": 547.532,
+    "rnd": 72.078,
+    "sga": 231.336
+   },
+   "prior": {
+    "cost_of_sales": 228.122,
+    "eps_diluted": -0.0563,
+    "gross_profit": 330.58,
+    "income_tax": 20.23,
+    "net_income": -106.674,
+    "net_income_parent": -96.83,
+    "operating_income": null,
+    "pretax_income": -86.444,
+    "revenue": 558.702,
+    "rnd": 115.033,
+    "sga": 239.935
+   }
+  }
+ },
  "warnings": []
 }
