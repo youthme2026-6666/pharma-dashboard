@@ -2,7 +2,84 @@
  "check_version": 3,
  "doc": "2025-FY-rep",
  "fiscal_year": 2025,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    5
+   ],
+   "equity_parent": [
+    18
+   ],
+   "receivables": [
+    10
+   ],
+   "short_term_investments": [
+    7,
+    8
+   ],
+   "total_assets": [
+    14
+   ],
+   "total_current_assets": [
+    13
+   ],
+   "total_current_liabilities": [
+    31
+   ],
+   "total_debt": [
+    29
+   ],
+   "total_equity": [
+    19
+   ],
+   "total_liabilities": [
+    32
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    5,
+    6
+   ],
+   "cfo": [
+    4
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    18
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    12
+   ],
+   "net_income_parent": [
+    13
+   ],
+   "operating_income": [
+    7
+   ],
+   "pretax_income": [
+    11
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    3
+   ],
+   "sga": [
+    4
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -78,14 +155,11 @@
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
  "months": 12,
  "parse_version": 2,
  "period_end": "2025-12-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：GPT 说每股收益以分计，但原文没有写 cents"
- ],
+ "problems": [],
  "processed": "2026-12-07",
  "published": "2026-04-26",
  "restatement_texts": [
@@ -99,7 +173,7 @@
   "ear – – (2,222,936) (2,222,936) Other comprehensive loss Items that will not be reclassified to profit or loss Exchange differences on translation – (102,893) – (102,89",
   "t is derecognised, the cumulative gain or loss previously recognised in OCI is reclassified from equity to profit or loss and recognised in other (losses)/gains. Inter"
  ],
- "retry_version": 4,
+ "retry_version": 5,
  "signatures": {
   "balance": "06e33e61647ec1c7",
   "cashflow": "1efa99a76f8eb9aa",
@@ -631,9 +705,92 @@
    "unit_text": "Year ended 31 December\n2025 2024\nNotes RMB'000 RMB'000\nYear ended 31 December\n2025 2024\nNotes RMB'000 RMB'000\nRevenue 5 1,851,735 1,941,257\nCost of revenue 6 (1,262,642) (1,156,590)\nGross Profit 589,093 784,667\nResearch and development expenses 6 (837,770) (836,726)\nAdministrative expenses 6 (214,606) (158,692)\nOther income 8 8,282 7,338\nOther (losses)/gains, net 9 (31,867) 14,421\nOperating loss (486,868) (188,992)\nFinance income 10 99,309 48,112"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 0.0001
+ },
  "style": "ifrs",
  "title": "2025 Annual Report",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "cents",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0426/2026042600131.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 1276.3990000000001,
+    "equity_parent": 2426.664,
+    "inventories": null,
+    "receivables": 277.916,
+    "short_term_investments": 2097.561,
+    "total_assets": 3892.8740000000003,
+    "total_current_assets": 3834.148,
+    "total_current_liabilities": 1051.8600000000001,
+    "total_debt": 141.056,
+    "total_equity": 2426.664,
+    "total_liabilities": 1466.21
+   },
+   "prior": {
+    "cash": 1208.906,
+    "equity_parent": -2021.8990000000001,
+    "inventories": null,
+    "receivables": 379.021,
+    "short_term_investments": 181.766,
+    "total_assets": 2090.222,
+    "total_current_assets": 1909.835,
+    "total_current_liabilities": 3871.568,
+    "total_debt": 0.0,
+    "total_equity": -2021.8990000000001,
+    "total_liabilities": 4112.121
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 13.725,
+    "cfo": 194.583,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 31.179000000000002,
+    "cfo": 285.781,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 1262.642,
+    "eps_diluted": -39.8,
+    "gross_profit": 589.093,
+    "income_tax": -0.0,
+    "net_income": -2594.827,
+    "net_income_parent": -2594.827,
+    "operating_income": -486.868,
+    "pretax_income": -2594.827,
+    "revenue": 1851.7350000000001,
+    "rnd": 837.77,
+    "sga": 214.606
+   },
+   "prior": {
+    "cost_of_sales": 1156.59,
+    "eps_diluted": -131.3,
+    "gross_profit": 784.667,
+    "income_tax": 35.888,
+    "net_income": -1050.434,
+    "net_income_parent": -1050.434,
+    "operating_income": -188.992,
+    "pretax_income": -1014.546,
+    "revenue": 1941.257,
+    "rnd": 836.726,
+    "sga": 158.692
+   }
+  }
+ },
  "warnings": []
 }
