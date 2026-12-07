@@ -1,0 +1,47 @@
+{
+ "v": 2,
+ "series": "az:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495426009155/a6054a.htm",
+  "title": "6-K 业绩公告（2026-10-27）",
+  "date": "2026-10-27",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:21Z"
+ },
+ "chars": 20055,
+ "chunks": 2,
+ "dropped": {
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "HER2-positive breast cancer with residual invasive disease following neoadjuvant therapy",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "DESTINY-Breast05",
+   "quote": "In DESTINY-Breast05, Enhertu significantly reduced the risk of invasive disease recurrence or death (invasive disease-free survival [IDFS]) by 53% (based on a hazard ratio [HR] of 0.47; 95% confidence interval [CI] 0.34-0.66; p<0.0001) compared to trastuzumab emtansine (T-DM1) in patients with HER2-positive breast cancer with residual invasive disease following neoadjuvant therapy.",
+   "event": "readout+",
+   "note": "DESTINY-Breast05达到了主要终点，显著降低复发或死亡风险。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Enhertu (trastuzumab deruxtecan)",
+   "indication": "HER2-positive early breast cancer",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "DESTINY-Breast05",
+   "note": "欧盟批准Enhertu用于HER2阳性早期乳腺癌术后辅助治疗。",
+   "quote": "AstraZeneca and Daiichi Sankyo’s Enhertu (trastuzumab deruxtecan) has been approved in the European Union (EU) as a monotherapy for the adjuvant treatment of adult patients with resected HER2-positive breast cancer who have residual invasive disease after neoadjuvant taxane-based and HER2-targeted treatment.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

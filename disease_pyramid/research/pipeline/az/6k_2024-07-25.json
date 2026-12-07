@@ -1,0 +1,391 @@
+{
+ "v": 2,
+ "series": "az:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924082531/azn-20240630x6k.htm",
+  "title": "6-K 业绩公告（2024-07-25）",
+  "date": "2024-07-25",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:21Z"
+ },
+ "chars": 211245,
+ "chunks": 15,
+ "dropped": {
+  "药名不在引用和前文里": 3,
+  "适应证不在引用里": 1,
+  "阶段原文不在引用和前面的表头里": 1
+ },
+ "rows": [
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "Primary advanced or recurrent endometrial cancer with mismatch repair deficiency",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "trial": "DUO-E",
+   "quote": "Imfinzi | Primary advanced or recurrent endometrial cancer with mismatch repair deficiency (DUO-E) | Regulatory approval (US), CHMP positive opinion (EU)",
+   "event": "approval",
+   "note": "美国批准Imfinzi用于该类子宫内膜癌。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "Primary advanced or recurrent endometrial cancer with mismatch repair deficiency",
+   "region": "EU",
+   "trial": "DUO-E",
+   "quote": "Imfinzi | Primary advanced or recurrent endometrial cancer with mismatch repair deficiency (DUO-E) | Regulatory approval (US), CHMP positive opinion (EU)",
+   "event": "other",
+   "note": "欧盟CHMP对Imfinzi给出正面意见。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "EGFRm NSCLC (1st-line)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "trial": "FLAURA2",
+   "quote": "Tagrisso | EGFRm NSCLC (1st-line) (FLAURA2) | Regulatory approval (EU, JP, CN)",
+   "event": "approval",
+   "note": "欧盟批准Tagrisso一线EGFRm NSCLC适应证。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "EGFRm NSCLC (1st-line)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "JP",
+   "trial": "FLAURA2",
+   "quote": "Tagrisso | EGFRm NSCLC (1st-line) (FLAURA2) | Regulatory approval (EU, JP, CN)",
+   "event": "approval",
+   "note": "日本批准Tagrisso一线EGFRm NSCLC适应证。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "EGFRm NSCLC (1st-line)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "trial": "FLAURA2",
+   "quote": "Tagrisso | EGFRm NSCLC (1st-line) (FLAURA2) | Regulatory approval (EU, JP, CN)",
+   "event": "approval",
+   "note": "中国批准Tagrisso一线EGFRm NSCLC适应证。"
+  },
+  {
+   "asset": "Truqap",
+   "asset_raw": "Truqap",
+   "indication": "Biomarker-positive ER-positive HER2-negative locally advanced or metastatic breast cancer",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "trial": "CAPItello-291",
+   "quote": "Truqap | Biomarker-positive ER-positive HER2-negative locally advanced or metastatic breast cancer (CAPItello-291) | Regulatory approval (EU)",
+   "event": "approval",
+   "note": "欧盟批准Truqap用于该类晚期乳腺癌。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "EGFRm NSCLC (Stage III unresectable)",
+   "region": "US",
+   "trial": "LAURA",
+   "quote": "Tagrisso | EGFRm NSCLC (Stage III unresectable) (LAURA) | sNDA acceptance and Priority Review (US)",
+   "event": "filing",
+   "note": "美国接受并优先审评Tagrisso补充NDA。"
+  },
+  {
+   "asset": "Dato-DXd",
+   "asset_raw": "Dato-DXd",
+   "indication": "Non-squamous NSCLC (2nd- and 3rd-line)",
+   "region": "EU",
+   "trial": "TROPION-Lung01",
+   "quote": "Dato-DXd | Non-squamous NSCLC (2nd- and 3rd-line) (TROPION-Lung01) | Regulatory submission (EU)",
+   "event": "filing",
+   "note": "欧盟提交Dato-DXd用于非鳞NSCLC申请。"
+  },
+  {
+   "asset": "sipavibart",
+   "asset_raw": "sipavibart",
+   "indication": "Prevention of COVID-19",
+   "region": "EU",
+   "trial": "SUPERNOVA",
+   "quote": "sipavibart | Prevention of COVID-19 (SUPERNOVA) | Regulatory submission (EU)",
+   "event": "filing",
+   "note": "欧盟提交sipavibart用于新冠预防申请。"
+  },
+  {
+   "asset": "Calquence",
+   "asset_raw": "Calquence",
+   "indication": "Mantle cell lymphoma (1st-line)",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "ECHO",
+   "quote": "Calquence | Mantle cell lymphoma (1st-line) (ECHO) | Primary endpoint met",
+   "event": "readout+",
+   "note": "Calquence在ECHO试验达到主要终点。"
+  },
+  {
+   "asset": "Dato-DXd",
+   "asset_raw": "Dato-DXd",
+   "indication": "Locally advanced or metastatic NSCLC",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "TROPION-Lung01",
+   "quote": "Dato-DXd | Locally advanced or metastatic NSCLC (TROPION-Lung01) | Dual primary endpoint OS not met in the intention to treat population",
+   "event": "readout-",
+   "note": "Dato-DXd在TROPION-Lung01中OS主要终点未达标。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "HER2-low breast cancer (2nd-line)",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "DESTINY-Breast-06",
+   "quote": "Enhertu | HER2-low breast cancer (2nd-line) (DESTINY-Breast-06) | Primary endpoint met",
+   "event": "readout+",
+   "note": "Enhertu在DESTINY-Breast-06试验达到主要终点。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "Muscle-invasive bladder cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "NIAGARA",
+   "quote": "Imfinzi | Muscle-invasive bladder cancer (NIAGARA) | Primary endpoint met",
+   "event": "readout+",
+   "note": "Imfinzi在NIAGARA肌层浸润膀胱癌试验达主要终点。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "Adjuvant use in early-stage PD-L1 ≥25% NSCLC",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "Adjuvant BR.31",
+   "quote": "Imfinzi | Adjuvant use in early-stage PD-L1 ≥25% NSCLC (Adjuvant BR.31) | Primary endpoint not met",
+   "event": "readout-",
+   "note": "Imfinzi在Adjuvant BR.31试验主要终点未达标。"
+  },
+  {
+   "asset": "Truqap",
+   "asset_raw": "Truqap",
+   "indication": "Locally advanced or metastatic TNBC",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "CAPItello-290",
+   "quote": "Truqap | Locally advanced or metastatic TNBC (CAPItello-290) | Primary endpoint not met",
+   "event": "readout-",
+   "note": "Truqap在CAPItello-290三阴乳腺癌试验未达主要终点。"
+  },
+  {
+   "asset": "sipavibart",
+   "asset_raw": "sipavibart",
+   "indication": "Prevention of COVID-19",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "SUPERNOVA",
+   "quote": "sipavibart | Prevention of COVID-19 (SUPERNOVA) | Primary endpoint met",
+   "event": "readout+",
+   "note": "sipavibart在SUPERNOVA试验达到主要终点。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "HR-positive, HER2-low metastatic breast cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "DESTINY-Breast06",
+   "quote": "Positive read-outs for Imfinzi in combination with chemotherapy in muscle-invasive bladder cancer (NIAGARA), Calquence in untreated mantle cell lymphoma (ECHO), Enhertu in HR-positive, HER2-low metastatic breast cancer (DESTINY-Breast06)",
+   "event": "readout+",
+   "note": "Enhertu在HR阳性HER2低转移乳腺癌试验阳性。"
+  },
+  {
+   "asset": "Tagrisso with the addition of pemetrexed and platinum-based chemotherapy",
+   "asset_raw": "Tagrisso with the addition of pemetrexed and platinum-based chemotherapy",
+   "indication": "1st-line treatment of adult patients with locally advanced or metastatic EGFRm NSCLC whose tumours have exon 19 deletions or exon 21 (L858R) mutations",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "Japan",
+   "trial": "FLAURA2",
+   "quote": "Approvals | | Japan, China | | Tagrisso with the addition of pemetrexed and platinum-based chemotherapy for the 1st-line treatment of adult patients with locally advanced or metastatic EGFRm NSCLC whose tumours have exon 19 deletions or exon 21 (L858R) mutations. (FLAURA2, June 2024)",
+   "event": "approval",
+   "note": "日本批准Tagrisso联合培美曲塞及含铂化疗一线治疗EGFRm NSCLC。"
+  },
+  {
+   "asset": "Tagrisso with the addition of pemetrexed and platinum-based chemotherapy",
+   "asset_raw": "Tagrisso with the addition of pemetrexed and platinum-based chemotherapy",
+   "indication": "1st-line treatment of adult patients with locally advanced or metastatic EGFRm NSCLC whose tumours have exon 19 deletions or exon 21 (L858R) mutations",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "China",
+   "trial": "FLAURA2",
+   "quote": "Approvals | | Japan, China | | Tagrisso with the addition of pemetrexed and platinum-based chemotherapy for the 1st-line treatment of adult patients with locally advanced or metastatic EGFRm NSCLC whose tumours have exon 19 deletions or exon 21 (L858R) mutations. (FLAURA2, June 2024)",
+   "event": "approval",
+   "note": "中国批准Tagrisso联合培美曲塞及含铂化疗一线治疗EGFRm NSCLC。"
+  },
+  {
+   "asset": "Tagrisso with the addition of pemetrexed and platinum-based chemotherapy",
+   "asset_raw": "Tagrisso with the addition of pemetrexed and platinum-based chemotherapy",
+   "indication": "1st-line treatment of adult patients with advanced EGFRm NSCLC whose tumours have exon 19 deletions or exon 21 (L858R) mutations",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "Europe",
+   "trial": "FLAURA2",
+   "quote": "Approval | | Europe | | Tagrisso with the addition of pemetrexed and platinum-based chemotherapy for the 1st-line treatment of adult patients with advanced EGFRm NSCLC whose tumours have exon 19 deletions or exon 21 (L858R) mutations. (FLAURA2, July 2024)",
+   "event": "approval",
+   "note": "欧洲批准Tagrisso联合培美曲塞及含铂化疗一线治疗EGFRm NSCLC。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "early-stage (IB-IIIA) NSCLC after complete tumour resection in patients whose tumours express PD-L1 on 25% or more tumour cells",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "BR.31",
+   "quote": "Trial update | | BR.31 | | BR.31 Phase III trial for Imfinzi in early-stage (IB-IIIA) NSCLC after complete tumour resection in patients whose tumours express PD-L1 on 25% or more tumour cells did not achieve statistical significance for the primary endpoint of disease-free survival versus placebo. (June 2024)",
+   "event": "readout-",
+   "note": "BR.31三期试验未在PD-L1≥25%早期NSCLC中达到DFS主要终点。"
+  },
+  {
+   "asset": "Imfinzi plus chemotherapy followed by Imfinzi alone",
+   "asset_raw": "Imfinzi plus chemotherapy followed by Imfinzi alone",
+   "indication": "patients with mismatch repair deficient disease",
+   "region": "Europe",
+   "trial": "DUO-E",
+   "quote": "CHMP positive opinion | | Europe | | Imfinzi plus chemotherapy as 1st-line treatment followed by Lynparza and Imfinzi for patients with mismatch repair proficient disease. Imfinzi plus chemotherapy followed by Imfinzi alone for patients with mismatch repair deficient disease. (DUO-E, July 2024)",
+   "event": "filing",
+   "note": "欧洲CHMP对Imfinzi联合化疗后序贯Imfinzi用于dMMR患者给出积极意见。"
+  },
+  {
+   "asset": "Datopotamab deruxtecan (Dato-DXd)",
+   "asset_raw": "Datopotamab deruxtecan (Dato-DXd)",
+   "indication": "locally advanced or metastatic NSCLC",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "TROPION-Lung01",
+   "quote": "Dual primary endpoint of improvement in overall survival for Dato-DXd versus docetaxel not met. Numerical improvement in overall survival compared to docetaxel in the overall trial population of patients with locally advanced or metastatic NSCLC. In the prespecified subgroup of patients with non-squamous NSCLC, Dato-DXd showed a clinically meaningful improvement in OS compared to docetaxel. (May 2024)",
+   "event": "readout-",
+   "note": "TROPION-Lung01中整体人群OS主要终点未达成。"
+  },
+  {
+   "asset": "AZD0780 (oral PCSK9)",
+   "asset_raw": "AZD0780 (oral PCSK9)",
+   "indication": "hypercholesterolaemia",
+   "phase": "Phase I",
+   "phase_raw": "Phase I",
+   "quote": "Positive Phase I data demonstrating a statistically significant reduction of 52% in LDL-C levels on top of rosuvastatin treatment, with 78% total reduction from baseline, in treatment-naive participants with hypercholesterolaemia. (May 2024)",
+   "event": "readout+",
+   "note": "AZD0780一期试验显示LDL-C显著下降。"
+  },
+  {
+   "asset": "Tezspire",
+   "asset_raw": "Tezspire",
+   "indication": "COPD",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "trial": "COURSE",
+   "quote": "Results from the COURSE Phase II trial demonstrated that treatment with Tezspire led to a 17% numerical reduction in the annual rate of moderate or severe COPD exacerbations compared to placebo at week 52. In patients with blood eosinophil counts of 150 cell/µl or more, treatment with Tezspire led to a nominally significant reduction of 37% in the rate of moderate or severe exacerbations compared to placebo. (May 2024)",
+   "event": "readout+",
+   "note": "COURSE期II试验结果显示COPD急性加重率数值降低。"
+  },
+  {
+   "asset": "Tezspire",
+   "asset_raw": "Tezspire",
+   "indication": "asthma",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "region": "CN",
+   "trial": "DIRECTION",
+   "quote": "Phase III readout | | DIRECTION | | Met the primary endpoint, demonstrating a statistically significant reduction in annual asthma exacerbation rate (AAER) over 52 weeks compared to placebo in patients in China with a history of uncontrolled asthma. (July 2024)",
+   "event": "readout+",
+   "note": "中国DIRECTION期III试验达到主要终点。"
+  },
+  {
+   "asset": "ALXN2220",
+   "asset_raw": "ALXN2220",
+   "indication": "ATTR",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "quote": "Clinical data was presented on ALXN2220 and anselamimab, which are being evaluated in Phase III clinical trials for ATTR and light chain (AL) amyloidosis, respectively.",
+   "event": "other",
+   "note": "ALXN2220正在ATTR的III期试验中评估。"
+  },
+  {
+   "asset": "anselamimab",
+   "asset_raw": "anselamimab",
+   "indication": "light chain (AL) amyloidosis",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "quote": "Clinical data was presented on ALXN2220 and anselamimab, which are being evaluated in Phase III clinical trials for ATTR and light chain (AL) amyloidosis, respectively.",
+   "event": "other",
+   "note": "anselamimab正在AL淀粉样变性的III期试验中评估。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Imfinzi plus chemotherapy followed by Lynparza and Imfinzi",
+   "indication": "patients with mismatch repair proficient disease",
+   "event": "filing",
+   "region": "Europe",
+   "phase": "",
+   "trial": "DUO-E",
+   "note": "欧洲CHMP对Imfinzi联合化疗后序贯Lynparza+Imfinzi用于pMMR患者给出积极意见。",
+   "quote": "CHMP positive opinion | | Europe | | Imfinzi plus chemotherapy as 1st-line treatment followed by Lynparza and Imfinzi for patients with mismatch repair proficient disease. Imfinzi plus chemotherapy followed by Imfinzi alone for patients with mismatch repair deficient disease. (DUO-E, July 2024)",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Lynparza with Imfinzi plus chemotherapy followed by Lynparza and Imfinzi",
+   "indication": "patients with mismatch repair proficient disease",
+   "event": "filing",
+   "region": "Europe",
+   "phase": "",
+   "trial": "DUO-E",
+   "note": "欧洲CHMP对含Lynparza的一线方案用于pMMR患者给出积极意见。",
+   "quote": "CHMP positive opinion | | Europe | | Imfinzi plus chemotherapy as 1st-line treatment followed by Lynparza and Imfinzi for patients with mismatch repair proficient disease. (DUO-E, July 2024)",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Calquence",
+   "indication": "1st-line mantle cell lymphoma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "ECHO",
+   "note": "ECHO期III中Calquence联合方案达到主要终点。",
+   "quote": "Interim analysis of the Phase III ECHO trial, presented at EHA, demonstrated Calquence in combination with standard-of-care chemoimmunotherapy, bendamustine and rituximab, resulted in a statistically significant and clinically meaningful 27% reduction in risk of progression or death versus standard of care in previously untreated adult patients with mantle cell lymphoma (HR 0.73, 95% CI 0.57-0.94, p=0.016).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Truqap in combination with Faslodex",
+   "indication": "estrogen receptor-positive, HER2-negative locally advanced or metastatic breast cancer with one or more PIK3CA, AKT1, or PTEN-alterations",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "CAPItello-291",
+   "note": "欧盟批准Truqap联合Faslodex用于特定乳腺癌。",
+   "quote": "Approval | | Europe | | In combination with Faslodex for the treatment of adult patients with estrogen receptor-positive, HER2-negative locally advanced or metastatic breast cancer with one or more PIK3CA, AKT1, or PTEN-alterations following recurrence or progression on or after an endocrine-based regimen. (CAPItello-291, June 2024)",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Farxiga",
+   "indication": "Improvement of glycaemic control in paediatric patients with type-2 diabetes aged 10 years and older",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "T2NOW",
+   "note": "美国批准Farxiga用于10岁及以上2型糖尿病患儿。",
+   "quote": "Approval | | US | | Improvement of glycaemic control in paediatric patients with type-2 diabetes aged 10 years and older (T2NOW, June 2024)",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

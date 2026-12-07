@@ -1,0 +1,941 @@
+{
+ "v": 2,
+ "series": "az:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495423013969/a8671s.htm",
+  "title": "6-K 业绩公告（2023-11-09）",
+  "date": "2023-11-09",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:21Z"
+ },
+ "chars": 152668,
+ "chunks": 8,
+ "dropped": {
+  "引用不在原文里": 1,
+  "药名不在引用和前文里": 2,
+  "阶段原文不在引用和前面的表头里": 10,
+  "适应证不在引用里": 8,
+  "阶段原文看不出阶段": 1
+ },
+ "rows": [
+  {
+   "asset": "volrustomig",
+   "asset_raw": "volrustomig",
+   "indication": "High-risk locally advanced cervical cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "eVOLVE-Cervical",
+   "quote": "volrustomig | eVOLVE-Cervical | High-risk locally advanced cervical cancer",
+   "event": "start",
+   "note": "启动针对高危局部晚期宫颈癌的Ⅲ期试验。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "HER2m[24] NSCLC (2nd-line+)",
+   "region": "EU",
+   "trial": "DESTINY-Lung02",
+   "quote": "Enhertu | HER2m[24] NSCLC (2nd-line+) (DESTINY-Lung02) | Positive CHMP Opinion (EU), Regulatory approval (EU, JP)",
+   "event": "other",
+   "note": "获得欧盟CHMP正面意见支持该适应症。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "EGFRm NSCLC (1st-line)",
+   "region": "US",
+   "trial": "FLAURA2",
+   "quote": "Tagrisso | EGFRm NSCLC (1st-line) (FLAURA2) | Regulatory submission (US, EU, CN), Priority Review (US)",
+   "event": "filing",
+   "note": "在美国提交一线EGFRm NSCLC适应症申请。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "EGFRm NSCLC (1st-line)",
+   "region": "EU",
+   "trial": "FLAURA2",
+   "quote": "Tagrisso | EGFRm NSCLC (1st-line) (FLAURA2) | Regulatory submission (US, EU, CN), Priority Review (US)",
+   "event": "filing",
+   "note": "在欧盟提交一线EGFRm NSCLC适应症申请。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "EGFRm NSCLC (1st-line)",
+   "region": "CN",
+   "trial": "FLAURA2",
+   "quote": "Tagrisso | EGFRm NSCLC (1st-line) (FLAURA2) | Regulatory submission (US, EU, CN), Priority Review (US)",
+   "event": "filing",
+   "note": "在中国提交一线EGFRm NSCLC适应症申请。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "locally advanced or metastatic EGFRm[17] NSCLC[18]",
+   "region": "US",
+   "trial": "FLAURA2",
+   "quote": "Tagrisso granted US Breakthrough Therapy Designation and US Priority Review in combination with chemotherapy for treatment of patients with locally advanced or metastatic EGFRm[17] NSCLC[18] (FLAURA2)",
+   "event": "other",
+   "note": "获美国突破性疗法认定和优先审评。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "NSCLC (neoadjuvant)",
+   "region": "US",
+   "trial": "AEGEAN",
+   "quote": "Imfinzi | NSCLC (neoadjuvant) (AEGEAN) | Regulatory submission (US)",
+   "event": "filing",
+   "note": "在美国提交NSCLC新辅助治疗适应症申请。"
+  },
+  {
+   "asset": "capivasertib",
+   "asset_raw": "capivasertib",
+   "indication": "HR+/HER2-negative breast cancer (2nd-line)",
+   "region": "CN",
+   "trial": "CAPItello-291",
+   "quote": "capivasertib | HR+/HER2-negative breast cancer (2nd-line) (CAPItello-291) | Regulatory submission (CN)",
+   "event": "filing",
+   "note": "在中国提交二线HR+/HER2阴性乳腺癌申请。"
+  },
+  {
+   "asset": "roxadustat",
+   "asset_raw": "roxadustat",
+   "indication": "Chemotherapy-induced anaemia",
+   "region": "CN",
+   "quote": "roxadustat | Chemotherapy-induced anaemia | Regulatory submission (CN)",
+   "event": "filing",
+   "note": "在中国提交化疗诱导贫血适应症申请。"
+  },
+  {
+   "asset": "FluMist",
+   "asset_raw": "FluMist",
+   "indication": "Self-administered influenza vaccine",
+   "region": "US",
+   "quote": "FluMist | Self-administered influenza vaccine | Regulatory submission (US)",
+   "event": "filing",
+   "note": "在美国提交自我给药流感疫苗申请。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "Liver cancer (locoregional)",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "EMERALD-1",
+   "quote": "Imfinzi | Liver cancer (locoregional) (EMERALD-1) | Primary endpoint met",
+   "event": "readout+",
+   "note": "EMERALD-1试验达到肝癌主要终点。"
+  },
+  {
+   "asset": "datopotamab deruxtecan",
+   "asset_raw": "datopotamab deruxtecan",
+   "indication": "HR+/HER2-breast cancer (inoperable and/or metastatic)",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "TROPION-Breast01",
+   "quote": "datopotamab deruxtecan | HR+/HER2-breast cancer (inoperable and/or metastatic) (TROPION-Breast01) | Primary endpoint met",
+   "event": "readout+",
+   "note": "TROPION-Breast01试验达到主要终点。"
+  },
+  {
+   "asset": "Fasenra",
+   "asset_raw": "Fasenra",
+   "indication": "EGPA",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "MANDARA",
+   "quote": "Fasenra | EGPA (MANDARA) | Primary endpoint met",
+   "event": "readout+",
+   "note": "MANDARA试验在EGPA中达到主要终点。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "HER2-positive colorectal cancer",
+   "region": "US",
+   "trial": "DESTINY-CRC01",
+   "quote": "Enhertu granted US Breakthrough Therapy Designations in HER2-positive colorectal cancer (DESTINY-CRC01, DESTINY-CRC02) and multiple types of HER2-expressing tumours (DESTINY-PanTumor02)",
+   "event": "other",
+   "note": "在HER2阳性结直肠癌中获美国突破性疗法认定。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "HER2-positive colorectal cancer",
+   "region": "US",
+   "trial": "DESTINY-CRC02",
+   "quote": "Enhertu granted US Breakthrough Therapy Designations in HER2-positive colorectal cancer (DESTINY-CRC01, DESTINY-CRC02) and multiple types of HER2-expressing tumours (DESTINY-PanTumor02)",
+   "event": "other",
+   "note": "在HER2阳性结直肠癌（第二试验）中获BTD。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "multiple types of HER2-expressing tumours",
+   "region": "US",
+   "trial": "DESTINY-PanTumor02",
+   "quote": "Enhertu granted US Breakthrough Therapy Designations in HER2-positive colorectal cancer (DESTINY-CRC01, DESTINY-CRC02) and multiple types of HER2-expressing tumours (DESTINY-PanTumor02)",
+   "event": "other",
+   "note": "在多种HER2表达肿瘤中获美国突破性疗法认定。"
+  },
+  {
+   "asset": "datopotamab deruxtecan",
+   "asset_raw": "datopotamab deruxtecan",
+   "indication": "NSCLC (1st-line)",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "AVANZAR",
+   "quote": "datopotamab deruxtecan | AVANZAR | NSCLC (1st-line)",
+   "event": "start",
+   "note": "启动AVANZAR一线NSCLCⅢ期试验。"
+  },
+  {
+   "asset": "datopotamab deruxtecan",
+   "asset_raw": "datopotamab deruxtecan",
+   "indication": "Non-squamous NSCLC (1st-line)",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "TROPION-Lung07",
+   "quote": "TROPION-Lung07 | Non-squamous NSCLC (1st-line)",
+   "event": "start",
+   "note": "启动TROPION-Lung07非鳞NSCLC一线Ⅲ期试验。"
+  },
+  {
+   "asset": "camizestrant",
+   "asset_raw": "camizestrant",
+   "indication": "HR-positive/HER2-negative adjuvant breast cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "CAMBRIA-1",
+   "quote": "camizestrant | CAMBRIA-1 | HR-positive/HER2-negative adjuvant breast cancer",
+   "event": "start",
+   "note": "启动CAMBRIA-1辅助HR+/HER2-乳腺癌Ⅲ期试验。"
+  },
+  {
+   "asset": "camizestrant",
+   "asset_raw": "camizestrant",
+   "indication": "HR-positive/HER2-negative adjuvant breast cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "CAMBRIA-2",
+   "quote": "CAMBRIA-2 | HR-positive/HER2-negative adjuvant breast cancer",
+   "event": "start",
+   "note": "启动CAMBRIA-2辅助HR+/HER2-乳腺癌Ⅲ期试验。"
+  },
+  {
+   "asset": "capivasertib",
+   "asset_raw": "capivasertib",
+   "indication": "HR-positive/HER2-negative advanced breast cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "CAPItello-292",
+   "quote": "capivasertib | CAPItello-292 | HR-positive/HER2-negative advanced breast cancer",
+   "event": "start",
+   "note": "启动CAPItello-292晚期HR+/HER2-乳腺癌Ⅲ期试验。"
+  },
+  {
+   "asset": "Saphnelo",
+   "asset_raw": "Saphnelo",
+   "indication": "Systemic sclerosis",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "DAISY",
+   "quote": "Saphnelo | DAISY | Systemic sclerosis",
+   "event": "start",
+   "note": "启动DAISY系统性硬化症Ⅲ期试验。"
+  },
+  {
+   "asset": "Tezspire",
+   "asset_raw": "Tezspire",
+   "indication": "Eosinophilic oesophagitis",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "CROSSING",
+   "quote": "Tezspire | CROSSING | Eosinophilic oesophagitis",
+   "event": "start",
+   "note": "启动CROSSING嗜酸性食管炎Ⅲ期试验。"
+  },
+  {
+   "asset": "Breztri",
+   "asset_raw": "Breztri",
+   "indication": "Mild to moderate asthma",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "LITHOS",
+   "quote": "Breztri | LITHOS | Mild to moderate asthma",
+   "event": "start",
+   "note": "启动LITHOS轻中度哮喘Ⅲ期试验。"
+  },
+  {
+   "asset": "Breztri",
+   "asset_raw": "Breztri",
+   "indication": "COPD[31]",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "ATHLOS",
+   "quote": "Breztri | ATHLOS | COPD[31]",
+   "event": "start",
+   "note": "启动ATHLOS COPDⅢ期试验。"
+  },
+  {
+   "asset": "pMDI[32] portfolio",
+   "asset_raw": "pMDI[32] portfolio",
+   "indication": "Mucociliary clearance in healthy volunteers",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "HFO1234ze",
+   "quote": "pMDI[32] portfolio | HFO1234ze | Mucociliary clearance in healthy volunteers",
+   "event": "start",
+   "note": "启动HFO1234ze健康志愿者黏液纤毛清除试验。"
+  },
+  {
+   "asset": "tozorakimab",
+   "asset_raw": "tozorakimab",
+   "indication": "Symptomatic COPD",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "MIRANDA",
+   "quote": "tozorakimab | MIRANDA | Symptomatic COPD",
+   "event": "start",
+   "note": "启动MIRANDA有症状COPDⅢ期试验。"
+  },
+  {
+   "asset": "AZD3152",
+   "asset_raw": "AZD3152",
+   "indication": "COVID-19 prophylaxis",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "SUPERNOVA",
+   "quote": "AZD3152 | SUPERNOVA | COVID-19 prophylaxis",
+   "event": "start",
+   "note": "启动SUPERNOVA新冠预防Ⅲ期试验。"
+  },
+  {
+   "asset": "Ultomiris",
+   "asset_raw": "Ultomiris",
+   "indication": "Cardiac surgery-associated acute kidney injury",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "ARTEMIS",
+   "quote": "Ultomiris | ARTEMIS | Cardiac surgery-associated acute kidney injury",
+   "event": "start",
+   "note": "启动ARTEMIS心外科相关急性肾损伤Ⅲ期试验。"
+  },
+  {
+   "asset": "Ultomiris",
+   "asset_raw": "Ultomiris",
+   "indication": "aHUS[27] or PNH[28]",
+   "quote": "Ultomiris discontinued plans to deliver subcutaneous administration for adults with aHUS[27] or PNH[28].",
+   "event": "stop",
+   "note": "停止aHUS或PNH成人皮下给药开发计划。"
+  },
+  {
+   "asset": "brazikumab",
+   "asset_raw": "brazikumab",
+   "quote": "‒ Discontinuation of brazikumab development",
+   "event": "stop",
+   "note": "终止brazikumab的开发项目。"
+  },
+  {
+   "asset": "Lynparza",
+   "asset_raw": "Lynparza",
+   "indication": "four tumour types (ovarian, breast, prostate, pancreatic)",
+   "quote": "Worldwide | | ∗ Lynparza remains the leading medicine in the PARP[39] inhibitor class globally across four tumour types (ovarian, breast, prostate, pancreatic), as measured by total prescription volume ∗ No regulatory milestones received in the period",
+   "event": "other",
+   "note": "期内未获得任何新的监管里程碑。"
+  },
+  {
+   "asset": "Tezspire",
+   "asset_raw": "Tezspire",
+   "indication": "severe asthma",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "Worldwide | | ∗ Tezspire is approved in the US, EU and Japan (as well as other countries) for the treatment of severe asthma without biomarker or phenotypic limitation",
+   "event": "approval",
+   "note": "美国批准Tezspire治疗重度哮喘。"
+  },
+  {
+   "asset": "Tezspire",
+   "asset_raw": "Tezspire",
+   "indication": "severe asthma",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "Worldwide | | ∗ Tezspire is approved in the US, EU and Japan (as well as other countries) for the treatment of severe asthma without biomarker or phenotypic limitation",
+   "event": "approval",
+   "note": "欧盟批准Tezspire治疗重度哮喘。"
+  },
+  {
+   "asset": "Tezspire",
+   "asset_raw": "Tezspire",
+   "indication": "severe asthma",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "JP",
+   "quote": "Worldwide | | ∗ Tezspire is approved in the US, EU and Japan (as well as other countries) for the treatment of severe asthma without biomarker or phenotypic limitation",
+   "event": "approval",
+   "note": "日本批准Tezspire治疗重度哮喘。"
+  },
+  {
+   "asset": "Beyfortus",
+   "asset_raw": "Beyfortus",
+   "quote": "Beyfortus | | 139 | n/m | n/m | ∗ In Q3 2023 AstraZeneca reported $50m of Product Sales, $17m of Alliance Revenue, and also $71m of Collaboration Revenue relating to a regulatory milestone",
+   "event": "other",
+   "note": "达成与监管里程碑相关的合作收入。"
+  },
+  {
+   "asset": "FluMist",
+   "asset_raw": "FluMist",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "JP",
+   "quote": "FluMist | | 88 | 49% | 45% | ∗ $10m milestone received from Daiichi Sankyo in the second quarter following FluMist approval in Japan",
+   "event": "approval",
+   "note": "日本批准FluMist，触发里程碑付款。"
+  },
+  {
+   "asset": "Tagrisso plus chemotherapy",
+   "asset_raw": "Tagrisso plus chemotherapy",
+   "indication": "EGFRm advanced lung cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "FLAURA2",
+   "quote": "Interim analysis of the Phase III FLAURA2 trial, presented at WCLC, demonstrated Tagrisso plus chemotherapy extended median PFS[65] by nearly nine months and reduced the risk of disease progression by 38% in EGFRm advanced lung cancer vs. Tagrisso monotherapy. (September 2023)",
+   "event": "readout+",
+   "note": "III期FLAURA2试验中位PFS显著延长。"
+  },
+  {
+   "asset": "Tagrisso plus chemotherapy",
+   "asset_raw": "Tagrisso plus chemotherapy",
+   "indication": "EGFRm advanced lung cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "FLAURA2 CNS analysis",
+   "quote": "Prespecified exploratory analysis of the Phase III FLAURA2 trial, presented at ESMO, showed Tagrisso plus chemotherapy demonstrated a 42% improvement in CNS[66] PFS vs. Tagrisso monotherapy in patients with EGFRm advanced lung cancer and brain metastases at baseline, representing 40% of patients in the trial, as assessed by blinded independent central review. (October 2023)",
+   "event": "other",
+   "note": "FLAURA2脑转移亚组CNS PFS改善42%。"
+  },
+  {
+   "asset": "Lynparza in combination with abiraterone and prednisolone",
+   "asset_raw": "Lynparza in combination with abiraterone and prednisolone",
+   "indication": "BRCAm mCRPC",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "Japan",
+   "quote": "Approval | Japan | | Lynparza in combination with abiraterone and prednisolone for the treatment of adult patients with BRCAm mCRPC. (August 2023)",
+   "event": "approval",
+   "note": "日本批准Lynparza联合方案治疗BRCAm mCRPC。"
+  },
+  {
+   "asset": "Lynparza",
+   "asset_raw": "Lynparza",
+   "indication": "maintenance treatment of adult patients with recurrent epithelial ovarian, fallopian tube, or primary peritoneal cancer",
+   "region": "US",
+   "quote": "Label restriction | US | | Restriction of the Lynparza indication for the maintenance treatment of adult patients with recurrent epithelial ovarian, fallopian tube, or primary peritoneal cancer who are in a complete or partial response to platinum-based chemotherapy to the BRCAm (germline or somatic) patient population only. (September 2023)",
+   "event": "other",
+   "note": "美国限制上述复发卵巢癌维持治疗至BRCAm人群。"
+  },
+  {
+   "asset": "Imfinzi plus chemotherapy followed by either Imfinzi monotherapy or Imfinzi plus Lynparza",
+   "asset_raw": "Imfinzi plus chemotherapy followed by either Imfinzi monotherapy or Imfinzi plus Lynparza",
+   "indication": "advanced or recurrent endometrial cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "DUO-E",
+   "quote": "Primary analysis of the Phase III DUO-E Phase III trial, presented at ESMO, showed that treatment with Imfinzi plus chemotherapy followed by either Imfinzi monotherapy or Imfinzi plus Lynparza demonstrated a reduction in the risk of disease progression or death, by 45% and 29%, respectively, vs. chemotherapy alone in patients with advanced or recurrent endometrial cancer. (October 2023)",
+   "event": "readout+",
+   "note": "DUO-E显示两种Imfinzi序贯方案均显著降低进展或死亡风险。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "unresectable advanced or recurrent NSCLC with HER2 (ERBB2) mutations that has progressed after chemotherapy",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "Japan",
+   "trial": "DESTINY-Lung02",
+   "quote": "Approval | Japan | | For the treatment of adult patients with unresectable advanced or recurrent NSCLC with HER2 (ERBB2) mutations that has progressed after chemotherapy. (DESTINY-Lung02, August 2023)",
+   "event": "approval",
+   "note": "日本批准Enhertu用于既往化疗后HER2突变NSCLC。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "HER2-positive (IHC 3+) metastatic colorectal cancer",
+   "region": "US",
+   "trial": "DESTINY-CRC01, DESTINY-CRC02",
+   "quote": "| | | For the treatment of patients with HER2-positive (IHC 3+) metastatic colorectal cancer who have received two or more prior regimens. (DESTINY-CRC01, DESTINY-CRC02, August 2023)",
+   "event": "other",
+   "note": "美国授予Enhertu治疗HER2阳性转移性结直肠癌突破性资格。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "multiple HER2-expressing advanced solid tumours",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "trial": "DESTINY-PanTumor02",
+   "quote": "Primary analysis of the Phase II DESTINY-PanTumor02 trial, presented at ESMO, showed that treatment with Enhertu resulted in confirmed ORR[74] of 37.1%, a median PFS of 6.9 months and median OS of 13.4 months in previously treated patients across multiple HER2-expressing advanced solid tumours. (October 2023)",
+   "event": "other",
+   "note": "DESTINY-PanTumor02主要分析显示多种HER2实体瘤ORR为37.1%。"
+  },
+  {
+   "asset": "Calquence",
+   "asset_raw": "Calquence",
+   "indication": "CLL or SLL",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "China",
+   "trial": "ASCEND",
+   "quote": "Approval | China | | For the treatment of adult patients with CLL or SLL[75] who have received at least one prior therapy. (ASCEND, September 2023)",
+   "event": "approval",
+   "note": "中国批准Calquence治疗既往治疗过的CLL或SLL。"
+  },
+  {
+   "asset": "Dato-DXd in combination with Imfinzi, with or without carboplatin",
+   "asset_raw": "Dato-DXd in combination with Imfinzi, with or without carboplatin",
+   "indication": "previously untreated advanced or metastatic NSCLC without actionable genomic alterations",
+   "phase": "Phase Ib",
+   "phase_raw": "Phase Ib",
+   "trial": "TROPION-Lung04",
+   "quote": "Results from a planned interim analysis of the Phase Ib TROPION-Lung04 trial, presented at WCLC, showed that Dato-DXd in combination with Imfinzi, with or without carboplatin demonstrated objective response rates of 77% and 50% and disease control rates of 92% and 93% respectively, with no new safety signals in patients with previously untreated advanced or metastatic NSCLC without actionable genomic alterations. (September 2023)",
+   "event": "other",
+   "note": "TROPION-Lung04中NSCLC联合方案显示较高缓解率和可控安全性。"
+  },
+  {
+   "asset": "Dato-DXd plus Imfinzi",
+   "asset_raw": "Dato-DXd plus Imfinzi",
+   "indication": "previously untreated advanced or metastatic triple-negative breast cancer",
+   "phase": "Phase Ib/II",
+   "phase_raw": "Phase Ib/II",
+   "trial": "BEGONIA",
+   "quote": "Updated results from the Phase Ib/II BEGONIA trial, presented at ESMO, showed Dato-DXd plus Imfinzi demonstrated a confirmed objective response rate of 79% and a median PFS of 13.8 months in patients with previously untreated advanced or metastatic triple-negative breast cancer. (October 2023)",
+   "event": "other",
+   "note": "BEGONIA更新结果显示TNBC中ORR 79%，中位PFS 13.8月。"
+  },
+  {
+   "asset": "Dato-DXd",
+   "asset_raw": "Dato-DXd",
+   "indication": "previously treated NSCLC",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "TROPION-Lung01",
+   "quote": "Primary analysis for the Phase III TROPION-Lung01 trial, presented at ESMO, showed that Dato-DXd reduced the risk of disease progression or death by 25% in the overall population and by 37% in non-squamous tumours vs. docetaxel in patients with previously treated NSCLC. (October 2023)",
+   "event": "readout+",
+   "note": "TROPION-Lung01显示Dato-DXd显著降低疾病进展或死亡风险。"
+  },
+  {
+   "asset": "Dato-DXd",
+   "asset_raw": "Dato-DXd",
+   "indication": "inoperable or metastatic HR-positive, HER2-low or HER2-negative breast cancer previously treated with endocrine-based therapy and at least one systemic therapy",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "TROPION-Breast01",
+   "quote": "Primary analysis for the Phase III TROPION-Breast01 trial, presented at ESMO, showed that Dato-DXd reduced the risk of disease progression or death by 37%, providing a two-month median PFS benefit, and was well tolerated in the post-endocrine therapy setting vs. investigator's choice of chemotherapy in patients with inoperable or metastatic HR-positive, HER2-low or HER2-negative breast cancer previously treated with endocrine-based therapy and at least one systemic therapy. (October 2023)",
+   "event": "readout+",
+   "note": "TROPION-Breast01达主要终点，PFS延长约2个月。"
+  },
+  {
+   "asset": "ceralasertib + Imfinzi",
+   "asset_raw": "ceralasertib + Imfinzi",
+   "indication": "unresectable or advanced melanoma and resistance to PD-(L)1 inhibition",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "trial": "MONETTE",
+   "quote": "Trial update | MONETTE | | Phase II trial of ceralasertib + Imfinzi in unresectable or advanced melanoma and resistance to PD-(L)1 inhibition stopped enrolment following a pre-specified futility (efficacy) assessment. There were no concerning safety signals identified at this interim analysis or during the two prior data review meetings.",
+   "event": "stop",
+   "note": "MONETTE试验因预设无效性分析结果停止入组。"
+  },
+  {
+   "asset": "CMG901",
+   "asset_raw": "CMG901",
+   "indication": "CLDN18.2-positive gastric/GEJ cancer",
+   "phase": "Phase I",
+   "phase_raw": "Phase I",
+   "trial": "NCT04805307",
+   "quote": "Interim analysis for the Phase I trial (NCT04805307) of CMG901 (Claudin 18.2 ADC[76]) demonstrated promising clinical efficacy in patients with heavily pre-treated CLDN18.2-positive gastric/GEJ cancer, with a manageable safety profile. (November 2023)",
+   "event": "other",
+   "note": "NCT04805307期I中CMG901在晚期胃/GEJ癌显示有希望的疗效。"
+  },
+  {
+   "asset": "Farxiga",
+   "asset_raw": "Farxiga",
+   "indication": "symptomatic chronic HF",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "quote": "Approved in China to reduce the risk of cardiovascular death, hospitalisation for HF[77] or urgent HF visits in adults with symptomatic chronic HF. (June 2023)",
+   "event": "approval",
+   "note": "Farxiga在中国获批用于降低症状性慢性心衰相关风险。"
+  },
+  {
+   "asset": "Farxiga",
+   "asset_raw": "Farxiga",
+   "indication": "patients aged 10-17 years",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "T2NOW",
+   "quote": "Positive data from the Phase III T2NOW trial, demonstrating a significant reduction in A1C in patients aged 10-17 years compared to patients receiving placebo. (October 2023)",
+   "event": "readout+",
+   "note": "Farxiga在T2NOW三期试验中显著降低10-17岁患者A1C。"
+  },
+  {
+   "asset": "Farxiga",
+   "asset_raw": "Farxiga",
+   "trial": "DAPA-MI",
+   "quote": "Data | DAPA-MI | | Primary endpoint met, non-registrational trial. (August 2023)",
+   "event": "readout+",
+   "note": "DAPA-MI试验达到主要终点，为非注册性研究。"
+  },
+  {
+   "asset": "Eplontersen",
+   "asset_raw": "Eplontersen",
+   "indication": "ATTR",
+   "region": "EU",
+   "quote": "Orphan drug designation | EU | | Orphan drug designation received for the treatment of ATTR[78]. (October 2023)",
+   "event": "other",
+   "note": "Eplontersen在欧盟获ATTR治疗孤儿药资格。"
+  },
+  {
+   "asset": "Fasenra",
+   "asset_raw": "Fasenra",
+   "indication": "SEA",
+   "trial": "SHAMAL",
+   "quote": "SHAMAL assessed the ability of Fasenra to permit a progressive reduction from high-dose ICS/LABA down to anti-inflammatory reliever whilst maintaining control in SEA[79] pts who were well-controlled on Fasenra. Fasenra enabled the majority of SEA patients to maintain disease control and remain exacerbation-free despite a reduction in background therapy to anti-inflammatory reliever only.",
+   "event": "other",
+   "note": "SHAMAL研究显示Fasenra允许降阶治疗同时维持SEA控制。"
+  },
+  {
+   "asset": "Fasenra",
+   "asset_raw": "Fasenra",
+   "indication": "uncontrolled SEA",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "region": "CN",
+   "trial": "MIRACLE",
+   "quote": "The positive MIRACLE Phase III trial demonstrated a reduction in annual asthma exacerbation rate of 74% among patients in China with uncontrolled SEA vs. placebo. A filing for regulatory approval in China has been submitted, with a decision expected in H2 2024.",
+   "event": "readout+",
+   "note": "MIRACLE III期在中国显示Fasenra显著降低未控SEA急性发作率。"
+  },
+  {
+   "asset": "Tezspire",
+   "asset_raw": "Tezspire",
+   "indication": "severe, uncontrolled asthma",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "DESTINATION",
+   "quote": "In a post-hoc exploratory analysis of the DESTINATION Phase III trial of patients with severe, uncontrolled asthma, a numerically greater proportion of patients who received tezepelumab than placebo achieved remission during the time periods assessed.",
+   "event": "other",
+   "note": "DESTINATION III期探索性分析显示Tezspire缓解率数值上更高。"
+  },
+  {
+   "asset": "AZD3152",
+   "asset_raw": "AZD3152",
+   "indication": "a broad range of historical and contemporary SARS-CoV-2 variants",
+   "quote": "In vitro neutralisation data presented at ID Week showed that AZD3152 potently neutralises across a broad range of historical and contemporary SARS-CoV-2 variants, including the newly emerging BA.2.86 variant. AZD3152 loses activity against XBB variants with the F456L mutation.",
+   "event": "other",
+   "note": "ID Week展示体外数据表明AZD3152对多种新冠变异株具有中和活性。"
+  },
+  {
+   "asset": "Ultomiris",
+   "asset_raw": "Ultomiris",
+   "indication": "NMOSD",
+   "region": "US",
+   "trial": "CHAMPION-NMOSD",
+   "quote": "The US FDA issued a CRL[81] regarding the sBLA[82] for Ultomiris for the treatment of adults with NMOSD. The sBLA included data from the CHAMPION-NMOSD Phase III trial, which met the primary endpoint with a safety profile consistent with the known profile of the medicine.",
+   "event": "other",
+   "note": "FDA就Ultomiris NMOSD适应症发出CRL。"
+  },
+  {
+   "asset": "Ultomiris",
+   "asset_raw": "Ultomiris",
+   "indication": "IgAN",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "trial": "SANCTUARY",
+   "quote": "Presentation: ASN | SANCTUARY Phase II | | Ultomiris demonstrated clinically meaningful efficacy and proof-of-concept as a potential treatment for IgAN, based on rapid and sustained proteinuria reduction. (November 2023)",
+   "event": "readout+",
+   "note": "SANCTUARY II期研究显示IgAN概念验证疗效。"
+  },
+  {
+   "asset": "vemircopan",
+   "asset_raw": "vemircopan",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "trial": "ACH228-110",
+   "quote": "Termination | ACH228-110 Phase II | | Trial discontinued due to lack of efficacy. Following an interim analysis, vemircopan's ability to appropriately control intravascular haemolysis was not adequately shown, due to significantly increased rates of breakthrough haemolysis and high levels of LDH[83].",
+   "event": "stop",
+   "note": "由于无效性，ACH228-110 II期试验终止。"
+  },
+  {
+   "asset": "gefurulimab",
+   "asset_raw": "gefurulimab",
+   "indication": "gMG",
+   "region": "US",
+   "quote": "Orphan Drug Designation | US | | gefurulimab was granted orphan drug designation by the FDA for the treatment of patients with gMG. (September 2023)",
+   "event": "other",
+   "note": "FDA授予gefurulimab治疗gMG罕见病资格。"
+  },
+  {
+   "asset": "ALXN2220",
+   "asset_raw": "ALXN2220",
+   "indication": "ATTR-CM",
+   "region": "US",
+   "quote": "Orphan Drug Designation | US | | ALXN2220 was granted orphan drug designation by the FDA for the treatment of patients with ATTR-CM[84]. (September 2023)",
+   "event": "other",
+   "note": "FDA授予ALXN2220治疗ATTR-CM罕见病资格。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "volrustomig",
+   "indication": "mNSCLC (1st-line) with PD-L1[29] <50%",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "eVOLVE-Lung02",
+   "note": "启动用于PD-L1<50%一线mNSCLC的Ⅲ期试验。",
+   "quote": "volrustomig | eVOLVE-Lung02 | mNSCLC (1st-line) with PD-L1[29] <50%",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "zibotentan with Farxiga",
+   "indication": "CKD[30] and high proteinuria",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "ZENITH High Proteinuria",
+   "note": "启动zibotentan+Farxiga治疗CKD高蛋白尿的Ⅲ期试验。",
+   "quote": "zibo/dapa | ZENITH High Proteinuria | CKD[30] and high proteinuria",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Enhertu",
+   "indication": "HER2m[24] NSCLC (2nd-line+)",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "DESTINY-Lung02",
+   "note": "在欧盟获HER2突变NSCLC适应症批准。",
+   "quote": "Enhertu | HER2m[24] NSCLC (2nd-line+) (DESTINY-Lung02) | Positive CHMP Opinion (EU), Regulatory approval (EU, JP)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Enhertu",
+   "indication": "HER2m[24] NSCLC (2nd-line+)",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "DESTINY-Lung02",
+   "note": "在日本获HER2突变NSCLC适应症批准。",
+   "quote": "Enhertu | HER2m[24] NSCLC (2nd-line+) (DESTINY-Lung02) | Positive CHMP Opinion (EU), Regulatory approval (EU, JP)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Lynparza",
+   "indication": "mCRPC[23] (1st-line)",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "PROpel",
+   "note": "在日本获一线mCRPC适应症批准。",
+   "quote": "Lynparza | mCRPC[23] (1st-line) (PROpel) | Regulatory approval (JP)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Calquence",
+   "indication": "CLL[25]",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "ASCEND",
+   "note": "在中国获CLL适应症批准。",
+   "quote": "Calquence | CLL[25] (ASCEND) | Regulatory approval (CN)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Forxiga",
+   "indication": "HFpEF[26]",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "DELIVER",
+   "note": "在中国获HFpEF心衰适应症批准。",
+   "quote": "Forxiga | HFpEF[26] (DELIVER) | Regulatory approval (CN)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Soliris",
+   "indication": "NMOSD",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "",
+   "note": "在中国获NMOSD适应症批准。",
+   "quote": "Soliris | NMOSD | Regulatory approval (CN)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Lynparza",
+   "indication": "prostate cancer",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "PROpel",
+   "note": "在日本获前列腺癌适应症批准。",
+   "quote": "Japan approvals for Lynparza in prostate cancer (PROpel); Enhertu in HER2-mutant lung cancer (DESTINY-Lung02)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Enhertu",
+   "indication": "HER2-mutant lung cancer",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "DESTINY-Lung02",
+   "note": "在日本获HER2突变肺癌适应症批准。",
+   "quote": "Japan approvals for Lynparza in prostate cancer (PROpel); Enhertu in HER2-mutant lung cancer (DESTINY-Lung02)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Tezspire",
+   "indication": "severe asthma",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "美国批准Tezspire预充式笔用法。",
+   "quote": "US | | ∗ Increased new-to-brand market share with majority of patients new to biologics ∗ Pre-filled pen approved in February 2023",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Tezspire",
+   "indication": "severe asthma",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准Tezspire预充式笔用法。",
+   "quote": "Europe | | ∗ Achieved and maintained new-to-brand leadership in key markets ∗ Pre-filled pen approved in January 2023",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Imfinzi",
+   "indication": "advanced or unresectable HCC",
+   "event": "other",
+   "region": "EU",
+   "phase": "Positive Opinion",
+   "trial": "HIIMALAYA",
+   "note": "CHMP对Imfinzi单药一线治疗晚期HCC给出正面意见。",
+   "quote": "The Committee for Medicinal Products for Human Use (CHMP) issued a positive opinion for Type II Extension of Indication Variation for Imfinzi as monotherapy for the first line treatment of adults with advanced or unresectable HCC. (HIIMALAYA, July 2023)",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "Imfinzi in combination with standard-of-care FLOT neoadjuvant chemotherapy",
+   "indication": "resectable, early-stage and locally gastric and GEJ cancers",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "MATTERHORN III",
+   "note": "MATTERHORN显示病理完全缓解率提高12%。",
+   "quote": "Interim analysis of the Phase III MATTERHORN III trial, presented at ESMO, showed that Imfinzi in combination with standard-of-care FLOT[67] neoadjuvant chemotherapy demonstrated a statistically significant and clinically meaningful 12% improvement in the key secondary endpoint of pCR[68] vs. neoadjuvant chemotherapy alone for patients with resectable, early-stage and locally gastric and GEJ[69] cancers. (October 2023)",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Imfinzi in combination with TACE and bevacizumab",
+   "indication": "HCC eligible for embolisation",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "EMERALD-1",
+   "note": "EMERALD-1试验主要终点PFS达到统计学意义。",
+   "quote": "Positive high-level results from the EMERALD-1 Phase III trial showed Imfinzi in combination with TACE[70] and bevacizumab demonstrated a statistically significant and clinically meaningful improvement in the primary endpoint of PFS versus TACE alone in patients with HCC eligible for embolisation. The trial continues to follow the secondary endpoint of OS[71]. (November 2023)",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Enhertu",
+   "indication": "unresectable or metastatic HER2-positive (IHC 3+) solid tumours that have progressed following prior treatment and who have no alternative treatment options",
+   "event": "other",
+   "region": "US",
+   "phase": "",
+   "trial": "DESTINY-PanTumor02",
+   "note": "美国授予Enhertu针对HER2阳性实体瘤突破性疗法认定。",
+   "quote": "Breakthrough Designation | US | | For the treatment of adult patients with unresectable or metastatic HER2-positive (IHC[72] 3+) solid tumours that have progressed following prior treatment and who have no alternative treatment options. (DESTINY-PanTumor02, August 2023)",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Enhertu",
+   "indication": "unresectable advanced or recurrent NSCLC with HER2 (ERBB2) mutations",
+   "event": "other",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "DESTINY-Lung02",
+   "note": "DESTINY-Lung02主要分析确认5.4mg/kg为NSCLC最佳剂量。",
+   "quote": "Results from the primary analysis of the DESTINY-Lung02 Phase II trial, presented at WCLC, showed Enhertu provided a median PFS of 9.9 months at a dose of 5.4mg/kg, and 15.4 months at a dose of 6.4mg/kg, with a favourable safety profile that confirm 5.4mg/kg is the optimal dose in this tumour type. (September 2023)",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Enhertu",
+   "indication": "advanced NSCLC whose tumours have an activating HER2 (ERBB2) mutation",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "DESTINY-Lung02",
+   "note": "欧盟批准Enhertu单药用于HER2突变晚期NSCLC。",
+   "quote": "Approval | EU | | As monotherapy for the treatment of adult patients with advanced NSCLC whose tumours have an activating HER2 (ERBB2[73]) mutation and who require systemic therapy following platinum-based chemotherapy with or without immunotherapy. (DESTINY-Lung02, October 2023)",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "zibotentan/dapagliflozin",
+   "indication": "ZENITH-CKD",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase IIb",
+   "trial": "ZENITH-CKD",
+   "note": "ZENITH-CKD IIb期显示组合疗法显著降低UACR。",
+   "quote": "Phase IIb data showed statistically significant and clinically meaningful reductions in urinary albumin-to-creatinine ratio (UACR), used to assess albuminuria, at 12 weeks compared with the standard of care of dapagliflozin alone.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "FluMist",
+   "indication": "Self administration",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "FDA已受理FluMist自我或照护者给药方式的sBLA。",
+   "quote": "The FDA has accepted for review a sBLA for the approval of a self- or caregiver-administered option for FluMist. If approved, FluMist will be the first flu vaccine available to be self-administered by eligible patients or administered by caregivers.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Soliris",
+   "indication": "gMG",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "日本批准Soliris用于儿科gMG患者。",
+   "quote": "Approval | Japan | | Paediatric patients with gMG. (August 2023)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Soliris",
+   "indication": "anti- aquaporin-4 antibody-positive NMOSD",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "",
+   "note": "中国批准Soliris用于成人AQP4抗体阳性NMOSD。",
+   "quote": "Approval | China | | Adults with anti- aquaporin-4 antibody-positive NMOSD. (October 2023)",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

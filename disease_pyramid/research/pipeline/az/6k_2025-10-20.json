@@ -1,0 +1,35 @@
+{
+ "v": 2,
+ "series": "az:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495425011951/a9315d.htm",
+  "title": "6-K 业绩公告（2025-10-20）",
+  "date": "2025-10-20",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:21Z"
+ },
+ "chars": 16102,
+ "chunks": 1,
+ "dropped": {
+  "引用不在原文里": 1
+ },
+ "rows": [],
+ "dropped_samples": [
+  {
+   "asset": "Tezspire (tezepelumab)",
+   "indication": "chronic rhinosinusitis with nasal polyps",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "WAYPOINT",
+   "note": "美国FDA批准Tezspire用于CRSwNP患者维持治疗。",
+   "quote": "AstraZeneca and Amgen's Tezspire (tezepelumab) has been approved in the US for the add-on maintenance treatment of adult and paediatric patients aged 12 years and older with inadequately controlled chronic rhinosinusitis with nasal polyps (CRSwNP)... The approval by the US Food and Drug Administration (FDA) was based on efficacy and safety data from the WAYPOINT Phase III trial.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "v": 2,
+ "series": "az:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495425013970/a6719l.htm",
+  "title": "6-K 业绩公告（2025-12-16）",
+  "date": "2025-12-16",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:21Z"
+ },
+ "chars": 19288,
+ "chunks": 2,
+ "dropped": {
+  "适应证不在引用里": 1
+ },
+ "rows": [],
+ "dropped_samples": [
+  {
+   "asset": "Enhertu plus pertuzumab",
+   "indication": "HER2-positive metastatic breast cancer",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "DESTINY-Breast09",
+   "note": "FDA批准Enhertu联合perjeta用于HER2阳性转移性乳腺癌一线治疗。",
+   "quote": "AstraZeneca and Daiichi Sankyo's Enhertu (trastuzumab deruxtecan) in combination with\npertuzumab has been approved in the US for the 1st-line\ntreatment of adult patients with unresectable or metastatic\nHER2-positive breast cancer, as determined by a Food and Drug\nAdministration (FDA)-approved test.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

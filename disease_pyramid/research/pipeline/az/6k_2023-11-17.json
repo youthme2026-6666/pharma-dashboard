@@ -1,0 +1,35 @@
+{
+ "v": 2,
+ "series": "az:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495423014510/a8163t.htm",
+  "title": "6-K 业绩公告（2023-11-17）",
+  "date": "2023-11-17",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:21Z"
+ },
+ "chars": 16237,
+ "chunks": 1,
+ "dropped": {
+  "药名不在引用和前文里": 1
+ },
+ "rows": [],
+ "dropped_samples": [
+  {
+   "asset": "Truqap (capivasertib) plus Faslodex (fulvestrant)",
+   "indication": "hormone receptor (HR)-positive, HER2-negative locally advanced or metastatic breast cancer with one or more biomarker alterations (PIK3CA, AKT1 or PTEN)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "CAPItello-291",
+   "note": "FDA批准该联合方案治疗特定HR阳性晚期乳腺癌。",
+   "quote": "AstraZeneca's Truqap (capivasertib)\nin combination with Faslodex (fulvestrant) has\nbeen approved in the US for the treatment of adult patients\nwith hormone receptor (HR)-positive, HER2-negative locally advanced\nor metastatic breast cancer with one or more biomarker alterations\n(PIK3CA, AKT1 or PTEN).",
+   "why": "药名不在引用和前文里"
+  }
+ ]
+}
