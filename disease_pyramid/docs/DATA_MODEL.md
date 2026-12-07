@@ -248,6 +248,7 @@
 | `first` | str |  | 首次出现的期间 |
 | `last` | str |  | 最近一次出现的期间 |
 | `removed` | str |  | 移出的期间 |
+| `scope` | str |  | 最近一次列出这条的来源系列（如 lilly:10q、gsk:pipeline-xlsx）；整期导入只会移出同一系列里消失的条目 |
 | `src` | obj |  | {url, title, date, kind}；kind：company 公司管线文件 / sec 美国证监会申报 / ctgov 试验登记 / report 定期报告 / manual 对话里告知 |
 | `conf` | enum:conf | ✓ | A 公司官方管线文件 / B 其他有来源 / C 未核实 |
 | `by` | str |  |  |
@@ -266,9 +267,11 @@
 | `pipe` | ref:pipe |  | 对应的管线条目 |
 | `asset` | str |  |  |
 | `ind` | str |  |  |
-| `kind` | str | ✓ | new 新进入 / up 阶段推进 / down 阶段退回 / removed 移出 / back 重新出现 |
+| `kind` | str | ✓ | new 新进入 / up 阶段推进 / down 阶段退回 / removed 移出 / back 重新出现 / event 研发事件（只记事，不改条目） |
 | `from` | str |  | 原阶段 |
 | `to` | str |  | 新阶段 |
+| `event` | str |  | kind=event 时的事件类型：approval 获批 / filing 递交上市申请 / readout+ 读出达标 / readout- 读出未达标 / start 启动试验 / stop 终止 / other |
+| `region` | str |  | 事件涉及的地区，如 US、EU、JP、CN |
 | `src` | str |  | 来源链接 |
 | `note` | str |  |  |
 
