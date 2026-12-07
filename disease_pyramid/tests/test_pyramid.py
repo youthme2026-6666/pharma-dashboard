@@ -348,6 +348,7 @@ class DealsTrials(unittest.TestCase):
                 R('LY3437943', 'obesity', 'Submitted'), R('Newmab', 'Asthma', 'Phase 1')])
             rec('10k_2026-02-12.json', 'lilly:10k', 'snapshot', '2026-02-12', [
                 R('Zepbound', 'HFpEF', 'Approved'), R('Retatrutide', 'Obesity', 'Submitted'), R('LY0000002', 'Gout', 'Phase 2'),
+                R('LY0000003', 'Lupus', 'Phase 2'), R('LY0000004', 'Asthma', 'Phase 2'),
                 R('Retatrutide', 'obesity (chronic weight management)', 'Phase 3', q='narrative')])
             rec('8k_2026-04-30.json', 'lilly:8k', 'events', '2026-04-30', [
                 dict(asset='Mounjaro', indication='heart failure with preserved ejection fraction', event='approval', region='EU', note='欧盟获批', quote='q')])
@@ -381,6 +382,7 @@ class DealsTrials(unittest.TestCase):
             # 裁定：LY0000001 后来改名 fakeumab；改名后的出现在新的清单里 → 合并后不再是“未再列出”
             rec('10k_2026-02-12.json', 'lilly:10k', 'snapshot', '2026-02-12', [
                 R('Zepbound', 'HFpEF', 'Approved'), R('Retatrutide', 'Obesity', 'Submitted'), R('LY0000002', 'Gout', 'Phase 2'),
+                R('LY0000003', 'Lupus', 'Phase 2'), R('LY0000004', 'Asthma', 'Phase 2'),
                 R('Fakeumab', 'Psoriasis', 'Phase 3')])
             code, out = run(root, 'add', 'ruling', '--json', json.dumps({'id': 'lilly.1', 'co': 'lilly', 'type': 'same-asset', 'a': 'LY0000001', 'b': 'Fakeumab', 'by': 'test'}))
             self.assertEqual(code, 0, out)

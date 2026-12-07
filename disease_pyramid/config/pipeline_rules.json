@@ -23,8 +23,10 @@
   "events": 3
  },
  "scope": {
-  "note": "一份完整清单的披露范围默认取它自己读出的最低阶段到申报；已获批的条目从清单里消失不算“未再列出”（公司表格通常只列近期获批）。需要固定范围的系列写在 series 里。",
-  "series": {}
+  "note": "一份完整清单的披露范围：这份清单里列了足够多条（至少 min_rows 条、且不少于全部的 min_share）的最低阶段，到申报为止；年报叙述里零星提到的早期项目不算进范围。已获批的条目从清单里消失不算“未再列出”（公司表格通常只列近期获批）。需要固定范围的系列写在 series 里。",
+  "series": {},
+  "min_rows": 3,
+  "min_share": 0.1
  },
  "name_stop": [
   "combination",
@@ -203,11 +205,11 @@
   "line": [
    [
     "1L",
-    "\\b1l\\b|first[- ]line|front[- ]?line|previously untreated|treatment[- ]na[iï]ve|一线"
+    "\\b1l\\b|\\b1st[- ]line|first[- ]line|front[- ]?line|previously untreated|treatment[- ]na[iï]ve|一线"
    ],
    [
     "2L+",
-    "\\b[2-9]l\\+?|second[- ]line|third[- ]line|later[- ]line|previously treated|relapsed|refractory|\\br/r\\b|pretreated|二线|三线|后线"
+    "\\b[2-9]l\\+?|\\b(?:2nd|3rd|[4-9]th)[- ]?(?:line|l)|second[- ]line|third[- ]line|later[- ]line|previously treated|relapsed|refractory|\\br/r\\b|pretreated|二线|三线|后线"
    ]
   ],
   "setting": [
@@ -247,11 +249,11 @@
    ],
    [
     "her2-",
-    "her2[- ]?(?:negative|-)"
+    "her2[- ]?(?:negative|-)(?!low)"
    ],
    [
     "hr+",
-    "\\bhr[- ]?(?:positive|\\+)|\\ber\\+"
+    "\\bhr[- ]?(?:positive|\\+)|\\ber[- ]?(?:positive|\\+)"
    ],
    [
     "tnbc",
@@ -320,5 +322,105 @@
  "dup": {
   "note": "同一资产下两条适应证的规范键不同、但看起来像同一件事，而且从没在同一份文件里同时出现过（同一份文件里分开列的，公司自己就当成两条）：同一疾病且限定词一个包含另一个，或去掉限定词后词语重合度不低于 jaccard、或一条的词完全包含在另一条里，就列为“疑似重复”请人确认，不自动合并。",
   "jaccard": 0.5
+ },
+ "asset_generic": {
+  "note": "不是具体资产的“名字”（年报叙述里的研究方向、权利、平台）：整行不进条目。",
+  "patterns": [
+   "\\b(?:pre-?clinical|potential|novel|several|undisclosed|various|multiple|additional)\\b",
+   "\\b(?:targets?|programs?|modalities|medicines|therapies|molecules?|candidates|platforms?|opt-in|rights?|collaborations?)\\b"
+  ]
+ },
+ "ind_junk": {
+  "note": "不是适应证的写法：整行不进条目。",
+  "patterns": [
+   "^(?:initial registration|higher doses?|new formulations?|potential new medicines?|various|undisclosed|n/?a|-)$",
+   "\\bgeograph",
+   "^(?:oral|injectable|subcutaneous|intravenous)$"
+  ]
+ },
+ "spelling": {
+  "note": "英式拼写统一成美式，再算规范键（haemoglobinuria = hemoglobinuria）。",
+  "map": [
+   [
+    "haem",
+    "hem"
+   ],
+   [
+    "leukaem",
+    "leukem"
+   ],
+   [
+    "oesophag",
+    "esophag"
+   ],
+   [
+    "tumour",
+    "tumor"
+   ],
+   [
+    "anaem",
+    "anem"
+   ],
+   [
+    "paediatr",
+    "pediatr"
+   ],
+   [
+    "oedema",
+    "edema"
+   ],
+   [
+    "foetal",
+    "fetal"
+   ],
+   [
+    "ischaem",
+    "ischem"
+   ],
+   [
+    "glycaem",
+    "glycem"
+   ],
+   [
+    "lipidaem",
+    "lipidem"
+   ],
+   [
+    "aemia",
+    "emia"
+   ],
+   [
+    "oestrogen",
+    "estrogen"
+   ],
+   [
+    "randomis",
+    "randomiz"
+   ]
+  ]
+ },
+ "ind_modifiers": {
+  "note": "只在对疾病时去掉的前置修饰词（“severe uncontrolled asthma”对到哮喘）；不改变核心词，也不当限定词。",
+  "words": [
+   "severe",
+   "uncontrolled",
+   "moderate",
+   "moderate-to-severe",
+   "mild",
+   "mild-to-moderate",
+   "locally",
+   "recurrent",
+   "inoperable",
+   "persistent",
+   "symptomatic",
+   "progressive",
+   "high-risk",
+   "certain",
+   "chronic-phase"
+  ]
+ },
+ "rename": {
+  "note": "“代码改名成通用名”的提示里，不能当依据的宽泛适应证（核心词）。",
+  "broad": "^(?:advanced |metastatic )?(?:solid tumou?rs?|ha?ematologic(?:al)? (?:malignancies|cancers?)|b-cell malignancies|cancers?|tumou?rs?|oncology|various|multiple indications)$"
  }
 }

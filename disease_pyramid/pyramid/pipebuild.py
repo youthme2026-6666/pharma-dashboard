@@ -130,6 +130,7 @@ def _short_of(x, y):
 
 
 def _strip_trial(s):
+    s = re.sub(r'\s+[A-Z]{4,}(?:-[A-Za-z]+)?\s+\d{1,2}$', '', s)            # “tozorakimab FRONTIER 3”
     toks = s.split(' ')
     while len(toks) > 1 and toks[-2] not in ('+', '/', 'and', 'with') and _TRIAL.match(toks[-1]) and not _CODE_RAW.match(toks[-1]):
         toks.pop()
@@ -142,7 +143,7 @@ def split_asset(raw, rules):
     “Breztri/Trixeo”→ 两个商品名；“baxdrostat/dapagliflozin”（两个通用名）→ 复方，一个名字。"""
     stop = set(rules['name_stop'])
     s = clean_name(raw)
-    parts = [p for p in re.split(r'\s*(?:\+/-|\+|±|\bplus\b|\bin combination with\b|\bcombined with\b|\bwith\b)\s*', s, flags=re.I) if p.strip()]
+    parts = [p for p in re.split(r'\s*(?:\+/-|\+|±|\bplus\b|\bin combination with\b|\bcombined with\b|\bwith\b|\band\b)\s*', s, flags=re.I) if p.strip()]
     if not parts:
         return [], []
     lead, combos = parts[0].strip(), [clean_name(p) for p in parts[1:]]
@@ -201,9 +202,14 @@ def _compile(rules):
     if '_c' in rules:
         return rules['_c']
     fac = rules['facets']
-    c = {'facets': [(g, lab, re.compile(rx, re.I)) for g in ('line', 'setting', 'marker', 'population') for lab, rx in fac[g]],
+    c = {'generic': [re.compile(x, re.I) for x in rules.get('asset_generic', {}).get('patterns', [])],
+         'junk': [re.compile(x, re.I) for x in rules.get('ind_junk', {}).get('patterns', [])],
+         'facets': [(g, lab, re.compile(rx, re.I)) for g in ('line', 'setting', 'marker', 'population') for lab, rx in fac[g]],
          'filler': [re.compile(r'\b' + f + r'\b' if re.match(r'\w', f) else f, re.I) for f in rules['ind_filler']],
-         'abbrev': [(re.compile(r'(?<![\w-])' + re.escape(k) + r'(?![\w-])', re.I), v) for k, v in sorted(rules['abbrev'].items(), key=lambda kv: -len(kv[0]))]}
+         'abbrev': [(re.compile(r'(?<![\w-])' + re.escape(k) + r'(?![\w-])', re.I), v) for k, v in sorted(rules['abbrev'].items(), key=lambda kv: -len(kv[0]))],
+         # 全称 → 缩写（金字塔里有的病只登记了缩写，比如 copd）
+         'rev': {re.sub(r'\s+disease$', '', low(v)).strip(): k for k, v in rules['abbrev'].items()},
+         'mods': set(rules.get('ind_modifiers', {}).get('words', []))}
     rules['_c'] = c
     return c
 
@@ -213,6 +219,8 @@ def split_ind(raw):
     parts = [p.strip() for p in re.split(r'\s*[;；]\s*|\s*,\s*(?![^()]*\))', raw or '') if p.strip()]
     if len(parts) < 2:
         return [raw]
+    if any(re.search(r'\b(?:oral|injectable|inhibitor|agonist|antagonist|antibody|therapy|vaccine|designed|targeting|formulation|subcutaneous|intravenous)\b', p, re.I) for p in parts):
+        return [raw]                          # 逗号分开的是药物描述（“oral, Type II JAK2 inhibitor for …”），不是几个适应证
     for p in parts:
         core = re.sub(r'\b(?:hr|her2|er|pr|pd-l1|egfr|alk|kras|brca)\s*[+-]?(?:positive|negative|low)?', '', p, flags=re.I)
         if len(re.sub(r'[^a-zA-Z一-鿿]', '', core)) < 3:
@@ -225,6 +233,8 @@ def ind_key(text, R, rules):
     c = _compile(rules)
     t = ' ' + low(_TM.sub('', text or '')) + ' '
     t = _FOOT.sub('', t.strip()) + ' '
+    for a, b in rules.get('spelling', {}).get('map', []):
+        t = t.replace(a, b)                                                 # 英式拼写 → 美式（haemoglobinuria）
     t = re.sub(r"[\u2018\u2019']s\b", 's', t)                          # alzheimer's → alzheimers
     t = re.sub(r'[\u2010-\u2015]', '-', t)
     t = re.sub(r'\(\s*["“”]?([^()]{1,12}?)["“”]?\s*\)', lambda m: ' ' if m.group(1).strip() in rules['abbrev'] or re.match(r'^[a-z]{2,6}$', m.group(1).strip()) and m.group(1).strip() not in ('maintenance', 'adjuvant') else ' ' + m.group(1) + ' ', t)   # “Obstructive Sleep Apnea (OSA)”“Venous thromboembolism ("VTE")”
@@ -242,9 +252,15 @@ def ind_key(text, R, rules):
     core = re.sub(r'\b(?:or|and|the|of|in|with|who|are|is|not|candidates|for|a|an|to|adult|adults|patients?|people|disease|mutant|mutated|mutation|'
                   r'positive|negative|expressing|overexpressing|amplified|positive)\b', ' ', core)
     core = re.sub(r'\b(?:hr|her2|er|pr)\s*[+-]', ' ', core)
+    core = re.sub(r'(?<![\w.])\d{1,2}(?:st|nd|rd|th)\b-?|(?<![\w.])\d{1,2}-(?=\s|$)|(?<=\s)-(?=\s)', ' ', core)   # 线数拆剩下的“2nd-”“2-”（“type 2 diabetes”不动）
     core = re.sub(r'\s+', ' ', core).strip(' -')
+    words = core.split()
+    while len(words) > 1 and words[0] in c['mods']:
+        words.pop(0)
+    bare = ' '.join(words)
     dis = None
-    for cand in (core, core + ' disease', re.sub(r's$', '', core), re.sub(r's\b', '', core) + ' disease', low(text)):
+    for cand in (core, core + ' disease', re.sub(r's$', '', core), re.sub(r's\b', '', core) + ' disease', c['rev'].get(core),
+                 bare, bare + ' disease', c['rev'].get(bare), low(text)):
         if cand:
             dis = R.disease(cand)[0]
             if dis:
@@ -258,6 +274,50 @@ def _tokens(s):
 
 
 # ---------------------------------------------------------------- 归并
+def _continue_rewordings(d, items, seen, changes, same_ind, rules):
+    """同一系列的新一份清单里，一条老适应证不见了、同一资产下又冒出一条写法相近的新适应证（同一疾病、限定词只差“晚期”，
+    或核心词很像）：当成换了写法，接着老条目往下记，不算“新增 + 未再列出”。一对一，取最像的。"""
+    loose = set(rules.get('reword', {}).get('loose_facets', ['advanced']))
+    gone = [it for it in items.values() if it['co'] == d['co'] and d['series'] in it['_ser'] and it['id'] not in seen
+            and it['status'] in ('active', 'approved') and it['last'] < d['date']]
+    fresh = [it for it in items.values() if it['co'] == d['co'] and it['id'] in seen and len(it['hist']) == 1
+             and it['hist'][0][0] == d['date'] and it['hist'][0][2] == d['series']]
+    pairs = []
+    for o in gone:
+        for n in fresh:
+            if o['aid'] != n['aid']:
+                continue
+            diff = set(o['_facets']) ^ set(n['_facets'])
+            if not diff <= loose:
+                continue
+            j = _jac(_tokens(o['_core']), _tokens(n['_core']))
+            same_dis = bool(o.get('dis') and o['dis'] == n.get('dis'))
+            if same_dis or j >= 0.6:
+                pairs.append((j + same_dis - 0.2 * len(diff), o['id'], n['id']))
+    used = set()
+    for _, oid, nid in sorted(pairs, reverse=True):
+        if oid in used or nid in used:
+            continue
+        used.update((oid, nid))
+        o, n = items[oid], items.pop(nid)
+        changes[:] = [c for c in changes if c.get('pipe') != nid]
+        same_ind[o['aid']][n['ikey']] = o['ikey']
+        if n['phase'] != o['phase'] and not (o.get('_ev') and _rank(n['phase']) < _rank(o['phase'])):
+            kind = 'up' if _rank(n['phase']) > _rank(o['phase']) else 'down'
+            changes.append(dict(id='%s.%s.r%d' % (d['co'], d['date'], len(changes)), co=d['co'], as_of=d['date'], kind=kind, series=d['series'],
+                                src=d['src'].get('url', ''), pipe=oid, aid=o['aid'], asset=o['asset'], ind=n['ind'], to=n['phase'],
+                                note='写法变了：' + o['ind'], **{'from': o['phase']}))
+            o.update(phase=n['phase'], since=d['date'], status='approved' if n['phase'] == 'approved' else 'active')
+        o['hist'].append([d['date'], o['phase'], d['series']])
+        o.update(ind=n['ind'], last=d['date'], src=n.get('src', o.get('src')), series=n.get('series', o.get('series')))
+        for k in ('regions', 'combos', 'trials'):
+            o[k] += [x for x in n[k] if x not in o[k]]
+        o['_ser'] |= n['_ser']
+        o['_docs'] |= n['_docs']
+        o['_quotes'] = (o['_quotes'] + n['_quotes'])[-6:]
+        seen.add(oid)
+
+
 def build(db, root, rules=None):
     """返回 dict(asset=[...], pipe=[...], pipechange=[...], meta=...)；不写数据，由 pyr.py 写。"""
     rules = rules or load_rules(root)
@@ -293,10 +353,15 @@ def build(db, root, rules=None):
     name_drug = defaultdict(set)
     first_last = {}
     row_meta = []                              # (doc, row, 名字键列表, 组合)
+    cc = _compile(rules)
     for d in docs:
         for row in d['rows']:
             if any(co == d['co'] and a in low(row['quote'] + ' ' + row['asset']) for co, a in ignore):
                 continue
+            if any(rx.search(row['asset']) for rx in cc['generic']) and not re.search(r'[A-Z]{1,6}-?\d{2,}', row['asset']):
+                continue                       # “Pre-clinical targets that …”“Opt-in right for programs …”：不是具体资产
+            if row['ind'] and (any(rx.search(row['ind'].strip()) for rx in cc['junk']) or name_key(row['ind']) == name_key(row['asset'])):
+                row = dict(row, ind='')
             names, combos = row_names(row, rules)
             keys = []
             for n in names:
@@ -366,6 +431,7 @@ def build(db, root, rules=None):
                 same_ind[ak][ka] = kb
     items, changes, per_series, quality = {}, [], {}, []
     seq = Counter()
+    approvals = defaultdict(list)          # 资产 → 业绩公告里的获批（日期、适应证核心词、疾病）
 
     def change(d, kind, it=None, **kw):
         seq[(d['co'], d['date'])] += 1
@@ -395,8 +461,15 @@ def build(db, root, rules=None):
                     if sc and sc[0][0] >= 0.5 and (len(sc) == 1 or sc[0][0] - sc[1][0] >= 0.15):
                         it = items[sc[0][1]]
                 ev = row['event'] if row['event'] in EVENTS else 'other'
+                if ev == 'approval' and row['ind']:
+                    approvals[aid].append((d['date'], ik[3], ik[1], d['series']))
                 change(d, 'event', it, aid=aid, asset=assets[aid]['name'], ind=row['ind'] or None, event=ev, to=row['ph'], region=row['region'],
                        note=row['note'], quote=row['quote'][:400])
+                # 公司业绩公告里的获批 / 递交是两份年报之间最新的信息：只往上推条目阶段（不往下），并记一笔
+                new_ph = 'approved' if ev == 'approval' else 'filed' if ev == 'filing' else None
+                if it and it['status'] != 'stopped' and new_ph and _rank(new_ph) > _rank(it['phase']):
+                    it.update(phase=new_ph, status='approved' if new_ph == 'approved' else 'active', since=d['date'], _ev=d['date'])
+                    it['hist'].append([d['date'], new_ph, d['series']])
             continue
         seen = set()
         snapshot = d['kind'] == 'snapshot'
@@ -439,7 +512,9 @@ def build(db, root, rules=None):
                         change(d, 'back', it, to=ph, **{'from': was})
                         it.update(status='approved' if ph == 'approved' else 'active', since=d['date'])
                     elif ph != was:
-                        if not (it['last'] == d['date'] and _rank(ph) < _rank(was)):
+                        if _rank(ph) < _rank(was) and it.get('_ev'):
+                            ph = was                           # 阶段是业绩公告推上去的，清单还写着旧阶段：不算倒退
+                        elif not (it['last'] == d['date'] and _rank(ph) < _rank(was)):
                             change(d, 'up' if _rank(ph) > _rank(was) else 'down', it, to=ph, **{'from': was}, quote=row['quote'][:400])
                             it.update(phase=ph, since=d['date'], status='approved' if ph == 'approved' else 'active')
                     it['ind'] = ind
@@ -461,14 +536,28 @@ def build(db, root, rules=None):
                 if len(it['_quotes']) < 6:
                     it['_quotes'].append([d['date'], d['series'], row['quote'][:300], d['src'].get('url', '')])
         if snapshot:
-            phs = [r['ph'] for r, _, _ in rows if r['ph']]
-            lo = min((_rank(p) for p in phs), default=0)
-            scope = set(d['scope']) if d.get('scope') else {p for p in PHASE_ORDER if lo <= _rank(p) <= _rank('filed')}
+            cnt = Counter(r['ph'] for r, _, _ in rows if r['ph'])
+            # 披露范围：列了至少 min_rows 条的最低阶段，到申报为止（年报叙述里零星提到的早期项目不算）
+            need = max(rules['scope'].get('min_rows', 3), rules['scope'].get('min_share', 0.1) * sum(cnt.values()))
+            full = [p for p in ('preclin', 'p1', 'p2', 'p3') if cnt[p] >= need]
+            lo = _rank(full[0]) if full else _rank('p3')
+            scope = {p for p in PHASE_ORDER if lo <= _rank(p) <= _rank('filed')}
+            scope = set(d['scope']) if d.get('scope') else scope
             scope = set(rules['scope']['series'].get(d['series'], scope))
             if prev is not None:
-                for it in items.values():
+                _continue_rewordings(d, items, seen, changes, same_ind, rules)
+                for it in list(items.values()):
                     if (it['co'] == d['co'] and d['series'] in it['_ser'] and it['id'] not in seen and it['status'] == 'active'
                             and it['phase'] in scope and it['last'] < d['date']):
+                        # 清单里不见了，但两份清单之间业绩公告说它获批了 → 是“上市”不是“未再列出”
+                        ok = [e for e in approvals.get(it['aid'], []) if it['first'] <= e[0] <= d['date'] and (
+                              (it.get('dis') and e[2] == it['dis']) or _jac(_tokens(e[1]), _tokens(it['_core'])) >= 0.4)]
+                        if ok:
+                            e = max(ok)
+                            change(d, 'up', it, to='approved', **{'from': it['phase']}, note='据 %s %s 的获批公告' % (e[3], e[0]))
+                            it.update(phase='approved', status='approved', since=e[0])
+                            it['hist'].append([e[0], 'approved', e[3]])
+                            continue
                         change(d, 'unlisted', it, **{'from': it['phase']})
                         it.update(status='unlisted', since=d['date'])
             n_prev = prev['n'] if prev else 0
@@ -550,6 +639,8 @@ def review(res, rules):
                 x, y = its[i], its[j]
                 if x['_docs'] & y['_docs']:
                     continue                          # 同一份文件里分开列的两条：公司自己就当成两条
+                if x['status'] in ('unlisted', 'stopped') and y['status'] in ('unlisted', 'stopped'):
+                    continue                          # 两条都已经不在清单上了：合不合并不影响现在的样子，不打扰
                 fx, fy = set(x['_facets']), set(y['_facets'])
                 tx, ty_ = _tokens(x['_core']), _tokens(y['_core'])
                 same_dis = x.get('dis') and x.get('dis') == y.get('dis') and (fx <= fy or fy <= fx)
@@ -573,30 +664,57 @@ def review(res, rules):
                             'title': '%s · %s：%s 的 %s 写 %s，%s 写 %s' % (it['asset'], it['ind'], s1, d1, p1, d2, p2),
                             'evidence': ev(it), 'suggest': '多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）', 'cmd': ''})
                 break
-    # 未再列出（后期的优先）
+    import datetime as _dt
+    newest = max((d['date'] for d in meta['docs'] if d['date']), default='')
+    recent = (_dt.date.fromisoformat(newest) - _dt.timedelta(days=450)).isoformat() if newest else ''
+    # 未再列出：只列近 15 个月里、III 期或申报中的（更早的、早期的只在页面上显示，不逐条请人确认）
     for it in sorted(items.values(), key=lambda x: -_rank(x['phase'])):
-        if it['status'] == 'unlisted' and _rank(it['phase']) >= _rank('p2'):
+        if it['status'] == 'unlisted' and _rank(it['phase']) >= _rank('p3') and it['since'] >= recent:
             out.append({'id': _iid('unl', it['id'], it['since']), 'type': 'unlisted', 'co': it['co'], 'aid': it['aid'],
                         'title': '%s · %s（%s）在 %s 的清单里不见了，没看到终止的说法' % (it['asset'], it['ind'], it['phase'], it['since']),
                         'evidence': ev(it)[-1:], 'suggest': '知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法', 'cmd': '',
                         'pair': {'asset': it['asset'], 'a': it['ind']}})
-    # 疑似同一资产：只有代码的资产停止出现后，同公司出现了同适应证、阶段不低的新资产
+    # 疑似同一资产（代码改成了通用名，但没有哪份文件把两个名字写在一起）：只有代码的资产全部“未再列出”后 15 个月内，
+    # 同公司首次出现一个只有通用名 / 商品名（没有自己代码）的资产，而且有一条适应证几乎一样、阶段不低于原来的
+    # 宽泛的适应证（“solid tumours”）不能当改名的依据；新资产一出现就是已上市的也不算；一个代码只配一个新名字（双方互为最佳）
+    broad = re.compile(rules.get('rename', {}).get('broad', r'^$'), re.I)
+    cands = []
     for a in assets.values():
         if a['name'] and name_type(a['name'], rules) == 'code' and a['n']:
             mine = [it for it in items.values() if it['aid'] == a['id']]
-            if all(it['status'] in ('unlisted',) for it in mine):
+            if mine and all(it['status'] == 'unlisted' for it in mine):
                 gone = max(it['last'] for it in mine)
+                until = (_dt.date.fromisoformat(gone) + _dt.timedelta(days=450)).isoformat()
                 for b in assets.values():
-                    if b['co'] != a['co'] or b['id'] == a['id'] or not b['first'] or b['first'] <= gone:
+                    if b['co'] != a['co'] or b['id'] == a['id'] or not b['first'] or not (gone < b['first'] <= until):
+                        continue
+                    if any(t == 'code' for _, t in b['names']):
                         continue
                     theirs = [it for it in items.values() if it['aid'] == b['id']]
-                    hit = [(x, y) for x in mine for y in theirs if (x.get('dis') and x.get('dis') == y.get('dis')) or _jac(_tokens(x['_core']), _tokens(y['_core'])) >= 0.6]
+                    if not theirs or all(it['hist'] and it['hist'][0][1] == 'approved' for it in theirs):
+                        continue
+                    hit = [(x, y) for x in mine for y in theirs if _rank(y['phase']) >= _rank(x['phase']) and not broad.search(y['_core'] or '') and (
+                        x['ikey'] == y['ikey'] or (x.get('dis') and x.get('dis') == y.get('dis') and x['_facets'] == y['_facets'])
+                        or _jac(_tokens(x['_core']), _tokens(y['_core'])) >= 0.8)]
                     if hit:
-                        x, y = hit[0]
-                        out.append({'id': _iid('rename', a['id'], b['id']), 'type': 'same-asset?', 'co': a['co'], 'aid': a['id'],
-                                    'title': '%s（最后出现 %s）可能改名成了 %s（首次出现 %s）：都有“%s”' % (a['name'], gone, b['name'], b['first'], y['ind']),
-                                    'evidence': ev(x)[-1:] + ev(y)[:1], 'suggest': '是同一个就回复“合并”，不是就回复“不是”', 'pair': {'a': a['name'], 'b': b['name']},
-                                    'cmd': 'add ruling --json \'{"co":"%s","type":"same-asset","a":"%s","b":"%s","by":"<确认人>","note":"<依据>"}\'' % (a['co'], a['name'], b['name'])})
+                        score = len(hit) + sum(2 for x, y in hit if x['ikey'] == y['ikey']) - abs(len(mine) - len(theirs)) * 0.1
+                        cands.append((score, a, b, gone, hit))
+    best_a, best_b = {}, {}
+    for c in cands:
+        if c[0] > best_a.get(c[1]['id'], (-1,))[0]:
+            best_a[c[1]['id']] = c
+        if c[0] > best_b.get(c[2]['id'], (-1,))[0]:
+            best_b[c[2]['id']] = c
+    for c in cands:
+        score, a, b, gone, hit = c
+        if best_a[a['id']] is not c or best_b[b['id']] is not c:
+            continue
+        x, y = hit[0]
+        out.append({'id': _iid('rename', a['id'], b['id']), 'type': 'same-asset?', 'co': a['co'], 'aid': a['id'],
+                    'title': '%s（最后出现 %s）可能改名成了 %s（首次出现 %s）：都有“%s”%s' % (
+                        a['name'], gone, b['name'], b['first'], y['ind'], '等 %d 条适应证' % len(hit) if len(hit) > 1 else ''),
+                    'evidence': ev(x)[-1:] + ev(y)[:1], 'suggest': '是同一个就回复“合并”，不是就回复“不是”', 'pair': {'a': a['name'], 'b': b['name']},
+                    'cmd': 'add ruling --json \'{"co":"%s","type":"same-asset","a":"%s","b":"%s","by":"<确认人>","note":"<依据>"}\'' % (a['co'], a['name'], b['name'])})
     # 来源说法不一：同一天不同来源阶段不同
     for it in items.values():
         by_day = defaultdict(set)
@@ -616,7 +734,11 @@ def review(res, rules):
     return out
 
 
-def review_md(issues, res, max_items=60):
+def _latest(i):
+    return max((e.get('date') or '' for e in i.get('evidence', [])), default='')
+
+
+def review_md(issues, res, per_type=15):
     """评估结果写成 markdown（GitHub issue 正文）：先汇总，再按类型列具体条目和建议。"""
     meta = res['meta']
     items = meta['items_full']
@@ -630,13 +752,11 @@ def review_md(issues, res, max_items=60):
               '“合并 / 是同一个”“不是 / 分开 / 保持”会自动转成裁定并重算；其他意见我看到后处理。', '']
     shown = 0
     for t in TYPE_ZH:
-        sub = [i for i in issues if i['type'] == t]
+        sub = sorted((i for i in issues if i['type'] == t), key=_latest, reverse=True)   # 每类最多列 per_type 条，最近的在前
         if not sub:
             continue
-        lines += ['## %s（%d）' % (TYPE_ZH[t], len(sub)), '']
-        for i in sub:
-            if shown >= max_items:
-                break
+        lines += ['## %s（%d%s）' % (TYPE_ZH[t], len(sub), '，先列最近的 %d 条' % per_type if len(sub) > per_type else ''), '']
+        for i in sub[:per_type]:
             shown += 1
             lines.append('- [ ] `%s` **%s**' % (i['id'], i['title']))
             for e in i.get('evidence', [])[:2]:
