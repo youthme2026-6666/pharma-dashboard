@@ -139,7 +139,8 @@ ROWS_PROMPT = """You read excerpts of a pharmaceutical company's own disclosure 
 Return one row per compound x indication (x region, only when the text gives a different status per region) whose CURRENT development status the text states.
 Rules:
 - Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.
-- asset: the compound or regimen name only, as written (e.g. "Retatrutide", "MK-1022", "Imfinzi + Imjudo"), without the trial name.
+- asset: the compound or regimen name only, as written (e.g. "Retatrutide", "MK-1022", "Imfinzi + Imjudo", "BPL-003"): no trial name,
+  no description such as "an oral GLP-1 agonist" (put descriptions of the mechanism in mechanism).
   code / inn / brand: fill only if written; otherwise "". trial: the trial or study name if written in the row (e.g. "SERENA-6"); else "".
 - indication: as written (abbreviations allowed, e.g. "1L HER2+ mBC").
 - phase: the status text exactly as written for this row: e.g. "Phase 3", "Phase II", "Submitted", "Registration", "Approved", "Ⅲ期".
@@ -196,6 +197,41 @@ def canon_phase(text):
     return re.sub(r"(?i)^ph\s?", "Phase ", t) if re.match(r"(?i)ph\s?\d", t) else t
 
 
+FOOTNOTE = re.compile(r"(?:\s*\((?:\d{1,2}|[a-z])\)|[*†‡§]+)+$")     # 不去掉不带括号的数字（COVID-19、Bax24）
+
+
+def clean_indication(s):
+    """去掉适应证末尾的脚注记号：“Obesity(1)”→“Obesity”，“CRSwNP*”→“CRSwNP”。"""
+    s = (s or "").strip()
+    t = FOOTNOTE.sub("", s).strip()
+    return t if len(t) >= 2 else s
+
+
+_CODE = re.compile(r"^[A-Z]{1,6}-?\d{2,}[A-Z]?$")                      # 化合物代码（AZD5004、MK-1022）不是试验名
+_TRIAL = re.compile(r"^(?:[A-Z]{5,}|e?[A-Z][A-Za-z]*-[A-Za-z0-9-]+|[A-Z]{3,}[a-z]+|[A-Z][a-z]+[A-Z0-9][A-Za-z0-9-]*)$")
+
+
+def strip_trial(asset, trial=""):
+    """把混在药名里的试验名拿出来：“camizestrant CAMBRIA-1”→（“camizestrant”，“CAMBRIA-1”），
+    “baxdrostat BaxHTN Bax24”→（“baxdrostat”，“BaxHTN Bax24”）。组合用药（“+ NHA”“+ IPH5201”）不动。"""
+    a = (asset or "").strip()
+    if trial and trial in a and a.replace(trial, "").strip():
+        return re.sub(r"\s+", " ", a.replace(trial, "")).strip(), trial
+    toks, got = a.split(" "), []
+    while len(toks) > 1 and toks[-2] not in ("+", "/", "and", "with") and _TRIAL.match(toks[-1]) and not _CODE.match(toks[-1]):
+        got.insert(0, toks.pop())
+    return " ".join(toks), " ".join(got) or trial
+
+
+def clean_asset(asset, mechanism):
+    """“AJ1-11095, oral, Type II JAK2 inhibitor”→ 资产“AJ1-11095”，逗号后的描述进机制（机制原来空着时）。"""
+    asset = clean_indication(asset)                                     # “Lebrikizumab(2)”→“Lebrikizumab”
+    m = re.match(r"^([^,]{2,60}?),\s+(.{6,})$", asset or "")
+    if m and m.group(1).count("(") == m.group(1).count(")") and re.search(r"[a-z]{4,}", m.group(2)) and len(m.group(1).split()) <= 4:
+        return m.group(1).strip(), mechanism or m.group(2).strip()
+    return asset, mechanism
+
+
 def _find(hay, needle):
     return hay.find(needle) if needle else -1
 
@@ -223,7 +259,7 @@ def verify(row, chunk_n, kind="rows"):
     if kind == "rows" or ph:
         if not ph or not PHASE_WORD.search(ph):
             return False, "阶段原文看不出阶段"
-        if ph not in q and ph not in chunk_n[max(0, pos - 4000):pos]:
+        if ph not in q and ph not in chunk_n[:pos]:      # 表头、页眉、段首补的阶段小标题都在引用前面
             return False, "阶段原文不在引用和前面的表头里"
     return True, ""
 

@@ -138,6 +138,7 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False, scop
     had = {p['co'] for p in db.recs['pipe']}     # 导入前已有管线的公司；没有的是第一次导入
     known = {}                                  # 公司 -> {资产的各个名字: 键}
     events = []
+    this_run, orig = {}, {}                     # 这次导入已经处理过的条目；它们导入前的阶段
     for n, row in enumerate(rows, start=2):
         row = {k: norm(v) for k, v in row.items()}
         if row.get('event'):
@@ -191,6 +192,13 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False, scop
             dis = R.disease(row['disease'])[0]
         if not dis:
             dis = R.disease(ind)[0]
+        if not snapshot and iid not in by_id and dis:
+            # 零星更新（季报、对话）常换个写法说同一个适应证（“obesity”与“Obesity(1)”）：同一资产、同一疾病、同一地区的已有条目就算同一条。
+            # 整期导入不这样合并：同一张表里“一线乳腺癌”“辅助乳腺癌”是两条。
+            same = [p['id'] for p in db.recs['pipe'] if p['co'] == co and p['id'].split('.')[1] == akey and p.get('dis') == dis
+                    and (p.get('region') or '') == region]
+            if len(same) == 1:
+                iid = same[0]
         rec = {'id': iid, 'co': co, 'asset': row.get('asset') or row.get('inn') or row.get('code'), 'code': row.get('code') or '', 'inn': row.get('inn') or '',
                'brand': row.get('brand') or '', 'drug': drug, 'ind': ind, 'dis': dis, 'phase': ph, 'region': region, 'mech': row.get('mechanism') or '',
                'mod': mod_of(row.get('modality')) or mod_of(row.get('mechanism')), 'area': row.get('area') or '',
@@ -200,6 +208,20 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False, scop
         if re.search(r'/', row.get('phase') or ''):
             rec['note'] = ('；'.join(x for x in (rec['note'], f'原文阶段：{row.get("phase")}') if x))
         rec = {k: v for k, v in rec.items() if v not in (None, '')}
+        if iid in this_run:
+            # 同一份文件里同一条出现两次（例如既在 II 期表又在 III 期表）：取较高的阶段，不算变化
+            cur = this_run[iid]
+            if _rank(ph) > _rank(cur.get('phase')):
+                cur['phase'] = ph
+                was, back = orig[iid]
+                changes[:] = [c for c in changes if c[1] != iid]
+                if was is None:
+                    changes.append((co, iid, cur, 'new', None, ph))
+                elif back:
+                    changes.append((co, iid, cur, 'back', None, ph))
+                elif was != ph:
+                    changes.append((co, iid, cur, 'up' if _rank(ph) > _rank(was) else 'down', was, ph))
+            continue
         old = by_id.get(iid)
         if old and old.get('conf') == 'A' and conf == 'C' and not force:     # 有来源的新消息可以更新官方条目，没来源的不行
             rep.append(f'第 {n} 行 跳过：{iid} 已有官方来源（A），这一行没有来源（C）；确实要覆盖加 --force')
@@ -212,13 +234,16 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False, scop
             continue
         seen.setdefault(co, set()).add(iid)
         if old:
+            rec['ind'] = old.get('ind', rec['ind']) if iid != item_id(co, akey, ind, region) else rec['ind']   # 按疾病合并的：保留原来的写法
             was, back = old.get('phase'), old.get('status') == 'removed'
+            orig[iid] = (was, back)
             rec['first'] = old.get('first') or as_of
             rec['last'] = as_of
             merged = {k: v for k, v in old.items() if k != 'removed'}     # 这一行没写的字段（代码、机制、合作方…）沿用原来的
             merged.update(rec)
             old.clear()
             old.update(merged)
+            this_run[iid] = old
             if back:
                 changes.append((co, iid, old, 'back', None, ph))
             elif was != ph:
@@ -226,8 +251,10 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False, scop
             upd.append(iid)
         else:
             rec['first'] = rec['last'] = as_of
+            orig[iid] = (None, False)
             db.add('pipe', rec)
             by_id[iid] = rec
+            this_run[iid] = rec
             changes.append((co, iid, rec, 'new', None, ph))
             new.append(iid)
     if snapshot:

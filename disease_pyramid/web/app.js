@@ -113,6 +113,8 @@ PP.forEach((p, n) => {
   CO[p.c].pp.push(n); if (p.q >= 0 && p.on && !CO[p.c].pdr.includes(p.q)) CO[p.c].pdr.push(p.q);
 });
 PCH.forEach((x, n) => { const c = IDX.c.get(x.co); if (c != null) CO[c].pc.push(n); });
+/* 同一资产各期写法不同（“Tirzepatide”“Tirzepatide (Mounjaro, Zepbound)”）：显示时统一用最短的写法 */
+const PPN = new Map(); PP.forEach(p => { const k = p.co + '|' + p.ak, v = PPN.get(k); if (!v || p.asset.length < v.length) PPN.set(k, p.asset); });
 const coDrugs = c => uniq([...CO[c].dr, ...CO[c].pdr]);
 /* 药物归到哪个治疗领域：按它的适应证所在疾病的领域，取出现最多的那个 */
 const areaOfDis = (d, xi, b) => (b >= 0 && SB[b].di != null ? D[SB[b].di].area : d >= 0 ? D[d].area : xi >= 0 ? X[xi].area : null);
@@ -879,7 +881,7 @@ const ppLive = c => CO[c].pp.filter(n => PP[n].on);
 const ppAreas = list => uniq(list.map(n => PP[n].areaId || '_')).sort((a, b) => (a === '_' ? 99 : AREAI.get(a) ?? 98) - (b === '_' ? 99 : AREAI.get(b) ?? 98));
 function ppAssets(list) {
   const m = new Map();
-  list.forEach(n => { const p = PP[n]; if (!m.has(p.ak)) m.set(p.ak, { k: p.ak, name: p.asset, q: -1, items: [] }); const a = m.get(p.ak); a.items.push(n); if (p.q >= 0) a.q = p.q; if (p.asset.length < a.name.length) a.name = p.asset; });
+  list.forEach(n => { const p = PP[n]; if (!m.has(p.ak)) m.set(p.ak, { k: p.ak, name: PPN.get(p.co + '|' + p.ak) || p.asset, q: -1, items: [] }); const a = m.get(p.ak); a.items.push(n); if (p.q >= 0) a.q = p.q; });
   m.forEach(a => { a.best = Math.max(...a.items.map(n => PP[n].pi)); const ac = {}; a.items.forEach(n => { const x = PP[n].areaId || '_'; ac[x] = (ac[x] || 0) + 1; }); a.area = Object.keys(ac).sort((x, y) => ac[y] - ac[x])[0]; });
   return [...m.values()].sort((x, y) => y.best - x.best || x.name.localeCompare(y.name));
 }
@@ -888,6 +890,10 @@ const ppItem = n => { const p = PP[n];
 const ppAssetCard = (a, open) => `<details class="ppa"${open ? ' open' : ''} style="--c:${PHC[PP_PH[a.best]] || '#9fb3c8'}"><summary><b>${esc(a.name)}</b>${a.q >= 0 ? `<button class="chip mini" data-k="r" data-i="${a.q}" title="在金字塔里看这个药物" style="--c:${(MOD[DR[a.q].mod] || {}).color}"><i></i>金字塔</button>` : ''}<span class="r">${esc(phName(PP_PH[a.best]))}${a.items.length > 1 ? ` · ${a.items.length} 个适应证` : ''}</span></summary><ul>${a.items.slice().sort((x, y) => PP[y].pi - PP[x].pi).map(ppItem).join('')}</ul></details>`;
 function ppBoard(c, big) {
   const live = ppLive(c), areas = ppAreas(live), cols = PP_PH.filter(ph => live.some(n => PP[n].phase === ph));
+  if (big && innerWidth < 720) {          /* 窄屏：按阶段分组列资产，不用横向滚动的大表 */
+    return cols.slice().reverse().map(ph => { const as = ppAssets(live.filter(n => PP[n].phase === ph));
+      return `<div class="sub" style="color:${PHC[ph]}">${esc(phName(ph))}<span class="r">${as.length} 个资产</span></div><div class="ppwrap">${as.map(x => `<button class="ppchip${S.cpa === x.k ? ' on' : ''}" data-cpa="${esc(x.k)}" style="--c:${areaCol(x.area)}">${esc(short(x.name, 30))}${x.items.length > 1 ? `<small>${x.items.length}</small>` : ''}</button>`).join('')}</div>`; }).join('');
+  }
   const sel = S.ppc && S.ppc.c === c ? S.ppc : null;
   const head = `<tr><th></th>${cols.map(ph => `<th style="color:${PHC[ph]}">${esc(phName(ph))}</th>`).join('')}</tr>`;
   const body = areas.map(a => `<tr><th class="rh" style="--c:${areaCol(a)}">${esc(areaName(a))}</th>${cols.map(ph => {
@@ -935,7 +941,8 @@ function panePipe(c) {
   const o = CO[c], live = ppLive(c);
   const sel = S.ppc && S.ppc.c === c ? S.ppc : null;
   const upd = uniq(live.map(n => PP[n].last).filter(Boolean)).sort().pop();
-  return `${ppKpis(c)}<div class="btnrow"><a class="btn pri" href="#pl-${esc(o.id)}">打开公司管线页 ↗</a></div>`
+  const nAs = ppAssets(live).length, late = live.filter(n => PP[n].pi >= 3).length;
+  return `<p class="note">公司披露的管线：${nAs} 个资产、${live.length} 条（资产 × 适应证），III 期及以后 ${late} 条。</p><div class="btnrow"><a class="btn pri" href="#pl-${esc(o.id)}">打开公司管线页 ↗</a></div>`
     + sec('本期变化', ppChanges(c, 1), '公司披露')
     + sec('管线：领域 × 阶段', ppBoard(c, false) + `<div class="cpl-d" id="ppd-${c}">${sel ? ppCellDetail(c, sel.a, sel.ph) : '<p class="note">点格子看具体资产和适应证。</p>'}</div>`, upd ? `截至 ${upd}` : '')
     + sec('来源', ppSources(c))
@@ -963,6 +970,8 @@ function renderCPage() {
   </aside></div>`;
   el.hidden = false; document.body.classList.add('cp-on');
 }
+let cpW = innerWidth;
+addEventListener('resize', () => { if (S.cp != null && (cpW < 720) !== (innerWidth < 720)) renderCPage(); cpW = innerWidth; });
 function openCPage(c) { S.cp = c; S.cpa = null; S.cpq = ''; renderCPage(); try { history.replaceState(null, '', '#pl-' + CO[c].id); } catch (e) { } const el = $('#cpage'); if (el) el.scrollTop = 0; }
 function closeCPage() { const c = S.cp; S.cp = null; renderCPage(); if (c != null) select('c', c); }
 

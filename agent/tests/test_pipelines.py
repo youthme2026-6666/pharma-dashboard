@@ -114,6 +114,9 @@ class Import(unittest.TestCase):
         self.old = (R.PYR, R.OUT, R.discover, R.MIN_ROWS)
         R.PYR, R.OUT = self.pyr, os.path.join(self.pyr, "research", "pipeline")
         R.MIN_ROWS = 2                     # 测试文件小：2 行就算够
+        for f in ("pipeline.json", "pipechanges.json"):   # 只测导入逻辑：副本里先清空已有的管线数据
+            with open(os.path.join(self.pyr, "data", f), "w", encoding="utf-8") as fh:
+                fh.write("[]\n")
 
     def tearDown(self):
         R.PYR, R.OUT, R.discover, R.MIN_ROWS = self.old
@@ -164,6 +167,30 @@ class Import(unittest.TestCase):
         self.assertEqual(X.canon_phase("Ⅲ期"), "Ⅲ期")
         self.assertEqual(X.canon_phase("Ph2"), "Phase 2")
         self.assertEqual(X.canon_phase("LCM"), "")
+
+    def test_clean_names(self):
+        self.assertEqual(X.clean_indication("Obesity(1)"), "Obesity")
+        self.assertEqual(X.clean_indication("CRSwNP*"), "CRSwNP")
+        self.assertEqual(X.clean_indication("Type 2 diabetes"), "Type 2 diabetes")
+        self.assertEqual(X.clean_indication("COVID-19"), "COVID-19")
+        self.assertEqual(X.clean_asset("Lebrikizumab(2)", ""), ("Lebrikizumab", ""))
+        self.assertEqual(X.clean_asset("AJ1-11095, oral, Type II JAK2 inhibitor", ""), ("AJ1-11095", "oral, Type II JAK2 inhibitor"))
+        self.assertEqual(X.clean_asset("Imfinzi + Imjudo", ""), ("Imfinzi + Imjudo", ""))
+        self.assertEqual(X.clean_asset("Tirzepatide (Mounjaro, Zepbound)", ""), ("Tirzepatide (Mounjaro, Zepbound)", ""))
+
+    def test_strip_trial(self):
+        st = X.strip_trial
+        self.assertEqual(st("camizestrant CAMBRIA-1"), ("camizestrant", "CAMBRIA-1"))
+        self.assertEqual(st("volrustomig eVOLVE-RCC02"), ("volrustomig", "eVOLVE-RCC02"))
+        self.assertEqual(st("ALXN1920 AUTUMN"), ("ALXN1920", "AUTUMN"))
+        self.assertEqual(st("ALXN2350 DCMRestore"), ("ALXN2350", "DCMRestore"))
+        self.assertEqual(st("baxdrostat BaxHTN Bax24"), ("baxdrostat", "BaxHTN Bax24"))
+        self.assertEqual(st("saruparib + NHA"), ("saruparib + NHA", ""))
+        self.assertEqual(st("Imfinzi + IPH5201"), ("Imfinzi + IPH5201", ""))
+        self.assertEqual(st("ifinatamab deruxtecan MK-2400"), ("ifinatamab deruxtecan MK-2400", ""))
+        self.assertEqual(st("Imfinzi + CTx"), ("Imfinzi + CTx", ""))
+        self.assertEqual(st("Datroway TROPION-Lung10", "TROPION-Lung10"), ("Datroway", "TROPION-Lung10"))
+        self.assertEqual(st("Enhertu"), ("Enhertu", ""))
 
     def test_rows_keep_original_phase_and_trial(self):
         doc = {"url": "u", "title": "t", "kind": "sec"}

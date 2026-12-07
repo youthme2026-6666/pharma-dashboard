@@ -149,7 +149,11 @@ def pyr_rows(co, items, doc, mode):
             notes.append("试验：" + it["trial"])
         if raw and ph and X._n(ph) != X._n(raw):
             notes.append("原文阶段：" + raw)
-        base = {"company": co, "asset": it.get("asset", ""), "indication": it.get("indication", ""), "phase": ph,
+        asset, mech = X.clean_asset(it.get("asset", ""), it.get("mechanism", ""))
+        asset, trial = X.strip_trial(asset, it.get("trial", ""))
+        if trial and trial != it.get("trial"):
+            notes = ["试验：" + trial] + [x for x in notes if not x.startswith("试验：")]
+        base = {"company": co, "asset": asset, "indication": X.clean_indication(it.get("indication", "")), "phase": ph,
                 "region": it.get("region", ""), "source": doc["url"], "source_title": doc["title"], "source_kind": doc["kind"],
                 "quote": it.get("quote", "")}
         if mode == "events":
@@ -157,7 +161,7 @@ def pyr_rows(co, items, doc, mode):
         else:
             if not ph:
                 continue
-            base.update(code=it.get("code", ""), inn=it.get("inn", ""), brand=it.get("brand", ""), mechanism=it.get("mechanism", ""),
+            base.update(code=it.get("code", ""), inn=it.get("inn", ""), brand=it.get("brand", ""), mechanism=mech,
                         partner=it.get("partner", ""), status="removed" if it.get("status") == "discontinued" else "", conf="A",
                         note="；".join(notes))
         out.append(base)

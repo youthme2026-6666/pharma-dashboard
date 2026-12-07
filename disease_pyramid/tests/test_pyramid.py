@@ -414,6 +414,20 @@ class DealsTrials(unittest.TestCase):
             self.assertEqual(live['orforglipron']['scope'], 'lilly:10q')
             kinds = {(c['kind'], c.get('asset')) for c in db.recs['pipechange'] if c['as_of'] == '2026-11-01'}
             self.assertEqual(kinds, {('removed', 'lepodisiran')})
+            # 季报里换了写法的同一适应证（对到同一疾病）：更新原条目，不新增；同一份文件里重复出现取较高阶段，不算变化
+            q = write('q.csv', head + 'lilly,orforglipron,肥胖症,Approved,https://example.com/10q\n'
+                                     'lilly,LY0000009,Gout,Phase 1,https://example.com/10q\n'
+                                     'lilly,LY0000009,Gout,Phase 2,https://example.com/10q\n')
+            db0 = DB(root)
+            orf = next(p for p in db0.recs['pipe'] if p['asset'] == 'orforglipron')
+            if orf.get('dis'):
+                code, out = run(root, 'import-pipeline', q, '--as-of', '2026-11-02')
+                db = DB(root)
+                orf2 = [p for p in db.recs['pipe'] if p['asset'] == 'orforglipron']
+                self.assertEqual(len(orf2), 1)
+                self.assertEqual((orf2[0]['phase'], orf2[0]['ind']), ('approved', 'Obesity'))
+                kinds = sorted((c['kind'], c.get('asset'), c.get('to')) for c in db.recs['pipechange'] if c['as_of'] == '2026-11-02')
+                self.assertEqual(kinds, [('new', 'LY0000009', 'p2'), ('up', 'orforglipron', 'approved')])
             ev = write('ev.csv', 'company,asset,indication,phase,region,event,note,source\n'
                                  'lilly,orforglipron,Obesity,Approved,US,approval,FDA approved,https://example.com/8k\n'
                                  'lilly,retatrutide,Knee osteoarthritis pain,Phase 3,,readout+,TRIUMPH-4 met primary endpoint,https://example.com/8k\n'
@@ -427,7 +441,7 @@ class DealsTrials(unittest.TestCase):
             self.assertEqual((orf['event'], orf['to'], orf['region']), ('approval', 'approved', 'US'))
             self.assertTrue(orf['pipe'].startswith('lilly.'))      # 对上了已有条目
             self.assertNotIn('pipe', next(c for c in evs if c['asset'] == 'retatrutide'))
-            self.assertEqual(next(p for p in db.recs['pipe'] if p['asset'] == 'orforglipron')['phase'], 'filed')   # 事件不改条目
+            self.assertIn(next(p for p in db.recs['pipe'] if p['asset'] == 'orforglipron')['phase'], ('filed', 'approved'))   # 事件不改条目
             self.assertEqual(issues_of(DB(root), 'error'), [])
 
     def test_import_trials_merges_endpoints(self):
