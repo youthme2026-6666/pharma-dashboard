@@ -97,6 +97,23 @@ TRL.forEach((t, n) => {
 });
 const TGRP = {}; TRL.forEach((t, n) => { (TGRP[t.grp] = TGRP[t.grp] || []).push(n); });
 CO.forEach(c => { c.tr = uniq(c.dr.flatMap(q => DR[q].tr)); });
+/* 公司管线（PYR.pp 条目、PYR.pc 每期变化）：公司 × 资产 × 适应证 × 阶段，来自公司自己的披露；规则见 docs/LINK_RULES.md L44–L48。
+   对到金字塔药物的条目（drug 字段）让三维里多亮出这家公司的这些药物；对不上的只在面板和公司管线页里显示。 */
+const PP = PYR.pp || [], PCH = PYR.pc || [];
+const PP_PH = ['preclin', 'p1', 'p2', 'p3', 'filed', 'approved'];
+const EVN = { approval: '获批', filing: '递交上市申请', 'readout+': '读出达标', 'readout-': '读出未达标', start: '启动试验', stop: '终止', other: '其他进展' };
+const EVC = { approval: PHC.approved, filing: PHC.filed, 'readout+': '#6fe0a8', 'readout-': '#ff6b8a', start: PHC.p2, stop: '#ff6b8a', other: '#9fb3c8' };
+const CHN = { new: '新进入管线', up: '阶段推进', down: '阶段退回', removed: '移出管线', back: '重新出现', event: '研发事件' };
+const CHC = { new: '#6fe0a8', up: '#7fc8ff', down: '#ffb347', removed: '#ff6b8a', back: '#c3a6ff' };
+CO.forEach(c => { c.pp = []; c.pc = []; c.pdr = []; });
+PP.forEach((p, n) => {
+  p.c = IDX.c.get(p.co); p.q = IDX.r.has(p.drug) ? IDX.r.get(p.drug) : -1; p.on = p.status !== 'removed'; p.ak = String(p.id).split('.')[1] || p.asset;
+  p.pi = PP_PH.indexOf(p.phase);
+  if (p.c == null) return;
+  CO[p.c].pp.push(n); if (p.q >= 0 && p.on && !CO[p.c].pdr.includes(p.q)) CO[p.c].pdr.push(p.q);
+});
+PCH.forEach((x, n) => { const c = IDX.c.get(x.co); if (c != null) CO[c].pc.push(n); });
+const coDrugs = c => uniq([...CO[c].dr, ...CO[c].pdr]);
 /* 药物归到哪个治疗领域：按它的适应证所在疾病的领域，取出现最多的那个 */
 const areaOfDis = (d, xi, b) => (b >= 0 && SB[b].di != null ? D[SB[b].di].area : d >= 0 ? D[d].area : xi >= 0 ? X[xi].area : null);
 DR.forEach(r => { const n = {}; [...r.ind.map(x => areaOfDis(x.d, x.x, x.s)), ...r.ixs.map(k => areaOfDis(IXS[k].d, IXS[k].xi, IXS[k].b))].filter(Boolean).forEach(a => { n[a] = (n[a] || 0) + 1; }); r.area = Object.keys(n).sort((a, b) => n[b] - n[a])[0] || null; });
@@ -106,7 +123,7 @@ const STUDY = id => (IDX.u.has(id) ? ST[IDX.u.get(id)] : null);
 const POS = { d: D.map(o => VP(o.p)), x: X.map(o => VP(o.p)), s: SB.map(o => VP(o.p)), g: TG.map(o => VP(o.p)), r: DR.map(o => VP(o.p)), t: ND.map(o => VP(o.p || [0, 0, 0])) };
 
 /* ---------- 状态 ---------- */
-const S = { sel: null, year: 2026, lens: 'mod', allLabels: false, journey: null, hist: [], legendUser: null, tab: {}, ixReg: 'all', mx: {}, bg: 'lite', railTab: 'gap' };
+const S = { sel: null, solo: true, cp: null, year: 2026, lens: 'mod', allLabels: false, journey: null, hist: [], legendUser: null, tab: {}, ixReg: 'all', mx: {}, bg: 'lite', railTab: 'gap' };
 try { const v = JSON.parse(localStorage.getItem('pyr.view') || '{}'); ['tab', 'ixReg', 'bg', 'railTab'].forEach(k => { if (v[k] != null) S[k] = v[k]; }); } catch (e) { }
 const saveView = () => { try { localStorage.setItem('pyr.view', JSON.stringify({ tab: S.tab, ixReg: S.ixReg, bg: S.bg, railTab: S.railTab })); } catch (e) { } };
 const techOn = i => (ND[i].year || 0) <= S.year;
@@ -273,7 +290,7 @@ function trace(sel) {
     chainTechs(T, POS.r[i], r.ti, modc(i), 1);
   } else if (k === 'c') {
     /* 公司：亮出它的全部药物，药物 → 靶点 → 疾病 / 分型，代表药物再往下追到技术 */
-    CO[i].dr.forEach(q => {
+    coDrugs(i).forEach(q => {
       const r = DR[q]; add('r', q);
       r.tg.forEach(g => { add('g', g); line(POS.g[g], POS.r[q], modc(q), 0.75); });
       const to = r.tg.length ? r.tg.map(g => POS.g[g]) : [POS.r[q]];
@@ -283,7 +300,7 @@ function trace(sel) {
         else if (x.x >= 0) { add('x', x.x); to.forEach(p => line(POS.x[x.x], p, modc(q), 0.45)); }
       });
     });
-    repDrugs(CO[i].dr).forEach(q => chainTechs(T, POS.r[q], DR[q].ti, modc(q), 0.6));
+    repDrugs(coDrugs(i)).forEach(q => chainTechs(T, POS.r[q], DR[q].ti, modc(q), 0.6));
   } else if (k === 't') {
     const n = ND[i];
     n.pi.filter(techOn).forEach(p => { add('t', p); line(POS.t[p], POS.t[i], '#47e3ec', 1); });
@@ -304,18 +321,18 @@ function baseAlpha(k, o, i) {
   return 1;
 }
 function applyHighlight(T) {
-  const sel = S.sel, J = S.journey;
+  const sel = S.sel, J = S.journey, solo = !!(T && S.solo && sel && sel.k === 'c');
   KINDS.forEach(k => {
     L[k].setAlpha((it, i) => {
       if (k === 't' && !techOn(i)) return 0;
       if (!T) return baseAlpha(k, it.o, i);
       if (sel && sel.k === k && sel.i === i) return 1.6;
       if (J && J.cur && J.cur.k === k && J.cur.i === i) return 1.6;
-      return T.rel[k].has(i) ? 1 : 0.07;
+      return T.rel[k].has(i) ? 1 : solo ? 0 : 0.07;
     });
     L[k].setColor(it => baseColor(k, it.o));
   });
-  L.edges.material.opacity = T ? 0.25 : 1;
+  L.edges.material.opacity = T ? (solo ? 0 : 0.25) : 1;
   // labels
   KINDS.forEach(k => L.lbl[k].forEach((lb, i) => {
     let on = false, pri = k === 'd' ? 6 : 3;
@@ -350,6 +367,7 @@ function drawTrace(T) {
 
 /* ---------- 交互 ---------- */
 function select(k, i, opt = {}) {
+  if (S.cp != null) { S.cp = null; renderCPage(); }          /* 从公司管线页点进任何实体：回到三维 */
   if (S.journey && !opt.keepJourney) stopJourney(false);
   if (S.sel && !opt.noHist) S.hist.push(S.sel);
   S.sel = k ? { k, i } : null;
@@ -853,6 +871,101 @@ function cplDetail(c, a, k) {
   const o = CO[c], l = byPhase(o.dr.filter(q => (DR[q].area || '_') === a && pcolOf(DR[q]) === k));
   return `<div class="sub">${esc(a === '_' ? '未归领域' : (AREA[a] || {}).name || a)} · ${esc((PCOL.find(x => x[0] === k) || [])[1] || '')}</div>${chips(l.map(q => chipR(q) ))}${l.map(q => { const r = DR[q], role = o.role[q]; return role && role !== '原研' ? `<p class="note">${esc(r.name)}：${esc(role)}</p>` : ''; }).join('')}`;
 }
+/* ---------- 公司管线（来自公司自己的披露）：领域 × 阶段的格子、按资产的清单、每期变化、来源 ---------- */
+const phName = ph => (PHASE[ph] || {}).name || ph;
+const areaName = a => (a === '_' ? '未归领域' : (AREA[a] || {}).name || a);
+const areaCol = a => (a === '_' ? '#9fb3c8' : AREAC[AREAI.get(a) || 0]);
+const ppLive = c => CO[c].pp.filter(n => PP[n].on);
+const ppAreas = list => uniq(list.map(n => PP[n].areaId || '_')).sort((a, b) => (a === '_' ? 99 : AREAI.get(a) ?? 98) - (b === '_' ? 99 : AREAI.get(b) ?? 98));
+function ppAssets(list) {
+  const m = new Map();
+  list.forEach(n => { const p = PP[n]; if (!m.has(p.ak)) m.set(p.ak, { k: p.ak, name: p.asset, q: -1, items: [] }); const a = m.get(p.ak); a.items.push(n); if (p.q >= 0) a.q = p.q; if (p.asset.length < a.name.length) a.name = p.asset; });
+  m.forEach(a => { a.best = Math.max(...a.items.map(n => PP[n].pi)); const ac = {}; a.items.forEach(n => { const x = PP[n].areaId || '_'; ac[x] = (ac[x] || 0) + 1; }); a.area = Object.keys(ac).sort((x, y) => ac[y] - ac[x])[0]; });
+  return [...m.values()].sort((x, y) => y.best - x.best || x.name.localeCompare(y.name));
+}
+const ppItem = n => { const p = PP[n];
+  return `<li class="ppi${p.on ? '' : ' off'}"><span class="ph" style="--c:${PHC[p.phase] || '#9fb3c8'}">${esc(phName(p.phase))}</span><span class="ind">${esc(p.ind)}${p.region ? ` <em>${esc(p.region)}</em>` : ''}</span>${p.note ? `<small>${esc(p.note)}</small>` : ''}${p.on ? '' : `<small>已于 ${esc(p.removed || '')} 移出</small>`}</li>`; };
+const ppAssetCard = (a, open) => `<details class="ppa"${open ? ' open' : ''} style="--c:${PHC[PP_PH[a.best]] || '#9fb3c8'}"><summary><b>${esc(a.name)}</b>${a.q >= 0 ? `<button class="chip mini" data-k="r" data-i="${a.q}" title="在金字塔里看这个药物" style="--c:${(MOD[DR[a.q].mod] || {}).color}"><i></i>金字塔</button>` : ''}<span class="r">${esc(phName(PP_PH[a.best]))}${a.items.length > 1 ? ` · ${a.items.length} 个适应证` : ''}</span></summary><ul>${a.items.slice().sort((x, y) => PP[y].pi - PP[x].pi).map(ppItem).join('')}</ul></details>`;
+function ppBoard(c, big) {
+  const live = ppLive(c), areas = ppAreas(live), cols = PP_PH.filter(ph => live.some(n => PP[n].phase === ph));
+  const sel = S.ppc && S.ppc.c === c ? S.ppc : null;
+  const head = `<tr><th></th>${cols.map(ph => `<th style="color:${PHC[ph]}">${esc(phName(ph))}</th>`).join('')}</tr>`;
+  const body = areas.map(a => `<tr><th class="rh" style="--c:${areaCol(a)}">${esc(areaName(a))}</th>${cols.map(ph => {
+    const l = live.filter(n => (PP[n].areaId || '_') === a && PP[n].phase === ph);
+    if (!l.length) return '<td><span class="cell empty"></span></td>';
+    if (big) { const as = ppAssets(l); return `<td class="ppcell"><div>${as.map(x => `<button class="ppchip${S.cpa === x.k ? ' on' : ''}" data-cpa="${esc(x.k)}" style="--c:${PHC[ph]}">${esc(short(x.name, 26))}${x.items.length > 1 ? `<small>${x.items.length}</small>` : ''}</button>`).join('')}</div></td>`; }
+    const on = sel && sel.a === a && sel.ph === ph;
+    return `<td><button class="cell${on ? ' on' : ''}" data-ppc="${c}|${a}|${ph}" style="--h:${Math.min(0.55, 0.12 + l.length * 0.05)}"><b>${l.length}</b></button></td>`; }).join('')}</tr>`).join('');
+  return `<div class="tbl-w"><table class="mx cpl${big ? ' ppbig' : ''}">${head}${body}</table></div>`;
+}
+function ppCellDetail(c, a, ph) {
+  const l = ppLive(c).filter(n => (PP[n].areaId || '_') === a && PP[n].phase === ph);
+  return `<div class="sub">${esc(areaName(a))} · ${esc(phName(ph))}</div>${ppAssets(l).map(x => ppAssetCard(x, true)).join('')}`;
+}
+function ppPeriods(c) {
+  const by = {}; CO[c].pc.forEach(n => { const x = PCH[n]; (by[x.as_of] = by[x.as_of] || []).push(n); });
+  return Object.keys(by).sort().reverse().map(d => ({ d, l: by[d] }));
+}
+const ppSrc = u => (u ? `<a class="src" href="${esc(u)}" target="_blank" rel="noopener">原文 ↗</a>` : '');
+function ppChangeRow(n) {
+  const x = PCH[n];
+  if (x.kind === 'event') return `<li class="pch"><span class="k" style="--c:${EVC[x.event] || '#9fb3c8'}">${esc(EVN[x.event] || x.event)}</span><b>${esc(x.asset)}</b>${x.ind ? ` · ${esc(short(x.ind, 70))}` : ''}${x.region ? ` <em>${esc(x.region)}</em>` : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}${ppSrc(x.src)}</li>`;
+  const mv = x.from || x.to ? ` <span class="mv">${x.from ? esc(phName(x.from)) : ''}${x.from && x.to ? ' → ' : ''}${x.to ? esc(phName(x.to)) : ''}</span>` : '';
+  return `<li class="pch"><span class="k" style="--c:${CHC[x.kind] || '#9fb3c8'}">${esc(CHN[x.kind] || x.kind)}</span><b>${esc(x.asset || '')}</b>${x.ind ? ` · ${esc(short(x.ind, 70))}` : ''}${mv}${ppSrc(x.src)}</li>`;
+}
+function ppChanges(c, nPeriods) {
+  const ps = ppPeriods(c).slice(0, nPeriods);
+  if (!ps.length) return '<p class="note">还没有记录到变化：第一次导入的那一期只建清单，之后每一期和上一期比。</p>';
+  const ord = { approval: 0, filing: 1, 'readout+': 2, 'readout-': 3, stop: 4, start: 5, other: 6 };
+  return ps.map(({ d, l }) => { const ev = l.filter(n => PCH[n].kind === 'event').sort((a, b) => (ord[PCH[a].event] ?? 9) - (ord[PCH[b].event] ?? 9)), ch = l.filter(n => PCH[n].kind !== 'event');
+    return `<div class="sub">${esc(d)}<span class="r">${ch.length ? `清单变化 ${ch.length}` : ''}${ch.length && ev.length ? ' · ' : ''}${ev.length ? `研发事件 ${ev.length}` : ''}</span></div><ul class="pchs">${[...ch, ...ev].map(ppChangeRow).join('')}</ul>`; }).join('');
+}
+function ppSources(c) {
+  const m = new Map();
+  CO[c].pp.forEach(n => { const s = PP[n].src || {}; if (s.url && !m.has(s.url)) m.set(s.url, s); });
+  CO[c].pc.forEach(n => { const x = PCH[n]; if (x.src && !m.has(x.src)) m.set(x.src, { url: x.src, date: x.as_of, title: '业绩公告' }); });
+  const kind = { sec: '美国证监会申报', company: '公司管线文件', report: '定期报告', ctgov: '试验登记', manual: '对话告知' };
+  return `<ul class="pts">${[...m.values()].sort((a, b) => String(b.date).localeCompare(String(a.date))).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a> <span class="num">${esc(s.date || '')}</span>${s.kind ? ` <small>${esc(kind[s.kind] || s.kind)}</small>` : ''}</li>`).join('')}</ul>`;
+}
+function ppKpis(c) {
+  const live = ppLive(c), as = ppAssets(live), late = live.filter(n => PP[n].pi >= 3).length, last = ppPeriods(c)[0];
+  return kpis([[as.length, '在研与上市资产'], [live.length, '资产 × 适应证', '#f0b45a'], [late, 'III 期及以后', PHC.p3], [last ? last.l.length : 0, last ? `最近一期变化（${last.d}）` : '最近一期变化', '#6fe0a8']]);
+}
+function panePipe(c) {
+  const o = CO[c], live = ppLive(c);
+  const sel = S.ppc && S.ppc.c === c ? S.ppc : null;
+  const upd = uniq(live.map(n => PP[n].last).filter(Boolean)).sort().pop();
+  return `${ppKpis(c)}<div class="btnrow"><a class="btn pri" href="#pl-${esc(o.id)}">打开公司管线页 ↗</a></div>`
+    + sec('本期变化', ppChanges(c, 1), '公司披露')
+    + sec('管线：领域 × 阶段', ppBoard(c, false) + `<div class="cpl-d" id="ppd-${c}">${sel ? ppCellDetail(c, sel.a, sel.ph) : '<p class="note">点格子看具体资产和适应证。</p>'}</div>`, upd ? `截至 ${upd}` : '')
+    + sec('来源', ppSources(c))
+    + `<p class="note">管线条目来自公司自己的披露（年报、季报、公司管线文件），每期整份导入，自动比出新进入、推进、移出；业绩公告里的获批、递交、读出、终止记为研发事件。标“金字塔”的资产在三维里有对应的药物。</p>`;
+}
+
+/* ---------- 公司管线页：#pl-<公司 id>，整页显示一家公司的管线，可单独分享 ---------- */
+function renderCPage() {
+  const el = $('#cpage'); if (!el) return;
+  const c = S.cp; if (c == null) { el.hidden = true; document.body.classList.remove('cp-on'); return; }
+  const o = CO[c], live = ppLive(c), q = (S.cpq || '').trim().toLowerCase();
+  const as = ppAssets(live), pick = S.cpa ? as.find(a => a.k === S.cpa) : null;
+  const hits = q ? as.filter(a => (a.name + ' ' + a.items.map(n => PP[n].ind + ' ' + (PP[n].mech || '') + ' ' + (PP[n].code || '')).join(' ')).toLowerCase().includes(q)) : null;
+  const reg = (CREG[o.region] || {}).name;
+  el.innerHTML = `<div class="cp-top"><button class="btn" data-act="cpage-close">← 回到金字塔</button><div class="cp-h"><h1>${esc(o.name)}</h1>${o.en && o.en !== o.name ? `<span class="en">${esc(o.en)}</span>` : ''}${reg ? tag(reg, '#9fb3c8', 'ghost') : ''}${tag('公司管线', '#6fe0a8', 'ghost')}</div>${dashLink(c)}</div>
+  ${live.length ? ppKpis(c) : ''}
+  <div class="cp-grid"><div class="cp-main">
+    ${live.length ? sec('管线：领域 × 阶段', `<div class="cp-q"><input id="cpq" type="search" placeholder="在这家公司的管线里找药物、适应证、机制" value="${esc(S.cpq || '')}" autocomplete="off"></div>${hits ? (hits.length ? hits.map(a => ppAssetCard(a, true)).join('') : '<p class="note">没有找到。</p>') : ppBoard(c, true)}`, '点药物看适应证') : '<p class="note">这家公司还没有导入管线。</p>'}
+    ${pick ? `<div class="cp-pick">${ppAssetCard(pick, true)}</div>` : ''}
+    ${live.length && !hits ? sec('全部资产', `<div class="cp-list">${as.map(a => ppAssetCard(a, false)).join('')}</div>`, `${as.length} 个`) : ''}
+  </div><aside class="cp-side">
+    ${sec('每期变化', ppChanges(c, 4))}
+    ${sec('来源', ppSources(c))}
+    ${(() => { const gone = o.pp.filter(n => !PP[n].on); return gone.length ? sec('已移出', `<ul class="pchs">${gone.map(n => `<li class="pch"><b>${esc(PP[n].asset)}</b> · ${esc(short(PP[n].ind, 60))} <small>${esc(PP[n].removed || '')} 移出 · 原 ${esc(phName(PP[n].phase))}</small></li>`).join('')}</ul>`, `${gone.length} 条`) : ''; })()}
+  </aside></div>`;
+  el.hidden = false; document.body.classList.add('cp-on');
+}
+function openCPage(c) { S.cp = c; S.cpa = null; S.cpq = ''; renderCPage(); try { history.replaceState(null, '', '#pl-' + CO[c].id); } catch (e) { } const el = $('#cpage'); if (el) el.scrollTop = 0; }
+function closeCPage() { const c = S.cp; S.cp = null; renderCPage(); if (c != null) select('c', c); }
+
 function panelCompany(c) {
   const o = CO[c], drs = byPhase(o.dr), pc = k => drs.filter(q => pcolOf(DR[q]) === k).length;
   const roles = {}; drs.forEach(q => { const r = o.role[q] || '—'; roles[r] = (roles[r] || 0) + 1; });
@@ -868,7 +981,8 @@ function panelCompany(c) {
   const topDis = Object.keys(dc).sort((a, b) => dc[b] - dc[a]).slice(0, 16).map(k => (k[0] === 'd' ? chip('d', +k.slice(1), D[+k.slice(1)].name, (GAP[D[+k.slice(1)].gap] || {}).color, `<span class="c">${dc[k]}</span>`) : chip('x', +k.slice(1), X[+k.slice(1)].name, AREAC[AREAI.get(X[+k.slice(1)].area) || 0], `<span class="c">${dc[k]}</span>`)));
   const paneOv = sec('研发阶段', pbar, `${drs.length} 个药物`) + sec('治疗领域', areaRows) + sec('涉及最多的疾病', chips(topDis), '数字 = 这家公司在该病上的药物数')
     + sec('药物角色', `<div class="plg">${Object.entries(roles).map(([r, n]) => `<span>${esc(r)} <b class="num">${n}</b></span>`).join('')}</div>`);
-  const panePl = sec('管线：领域 × 阶段', coPipeline(c)) + sec('全部药物', chips(drs.map(q => chipR(q))));
+  const paneDr = sec('金字塔里的药物：领域 × 阶段', coPipeline(c)) + sec('全部药物', chips(drs.map(q => chipR(q))));
+  const panePl = o.pp.length ? panePipe(c) : paneDr;
   const pend = pendingPairs(c);
   const paneRt = (o.dl.length ? `<div class="plg rt-sum"><span><i style="background:#9cc4ff"></i>引进 <b class="num">${dIn.length}</b></span><span><i style="background:var(--gold-2)"></i>授出 <b class="num">${dOut.length}</b></span><span>有效 <b class="num">${o.dl.filter(n => DL[n].status === 'active').length}</b></span><span>已终止 <b class="num">${o.dl.filter(n => DL[n].status === 'terminated').length}</b></span></div>` : '')
     + sec('权益交易', o.dl.length ? dealsByDrug(o.dl, c) : '<p class="note">还没有这家公司的交易记录。</p>', o.dl.length ? `${o.dl.length} 笔` : '')
@@ -880,7 +994,8 @@ function panelCompany(c) {
   <h2>${esc(o.name)}</h2>${o.en && o.en !== o.name ? `<p class="en">${esc(o.en)}</p>` : ''}
   ${kpis([[drs.length, `药物 · 已上市 ${pc('approved')}`, '#f0b45a'], [pc('late') + pc('p2') + pc('early'), '在研', PHC.p3], [o.dl.length, '权益交易', '#c3a6ff'], [trRes.length, '有结果的试验', '#6fa8ff']])}
   ${dashLink(c) ? `<div class="btnrow">${dashLink(c)}</div>` : ''}
-  ${tabs('c', [{ id: 'ov', name: '概览', html: paneOv }, { id: 'pl', name: '管线', n: String(drs.length), html: panePl }, { id: 'rt', name: '权益', n: o.dl.length ? String(o.dl.length) : '', html: paneRt }, { id: 'cl', name: '临床', n: o.tr.length ? String(o.tr.length) : '', html: paneCl || '<p class="note">还没有这家公司药物的试验记录。</p>' }])}
+  <div class="btnrow solo"><button class="btn${S.solo ? ' on' : ''}" data-act="solo" aria-pressed="${S.solo}">${S.solo ? '✓ 只看这家公司' : '只看这家公司'}</button><span class="note">${S.solo ? '三维里其他点和背景线已隐去' : '其他点淡显'}</span></div>
+  ${tabs('c', [{ id: 'ov', name: '概览', html: paneOv }, { id: 'pl', name: '管线', n: o.pp.length ? String(ppLive(c).length) : String(drs.length), html: panePl }, ...(o.pp.length ? [{ id: 'dr', name: '金字塔药物', n: String(drs.length), html: paneDr }] : []), { id: 'rt', name: '权益', n: o.dl.length ? String(o.dl.length) : '', html: paneRt }, { id: 'cl', name: '临床', n: o.tr.length ? String(o.tr.length) : '', html: paneCl || '<p class="note">还没有这家公司药物的试验记录。</p>' }])}
   <p class="note">点上方任何一个药物或疾病继续追踪；三维里亮着的是这家公司的全部药物，以及它们连到的靶点、疾病和技术。</p>`;
 }
 function panelHome() {
@@ -976,6 +1091,9 @@ function bindSearch() {
 const keyOf = (k, i) => ({ d: D, x: X, s: SB, g: TG, r: DR, t: ND, j: JR, c: CO }[k][i][k === 's' ? 'key' : 'id']);
 function writeHash() { const s = S.sel; try { history.replaceState(null, '', s ? '#' + s.k + '-' + String(keyOf(s.k, s.i)).replace(/:/g, '~') : location.pathname + location.search); } catch (e) { } }
 function readHash() {
+  const pl = /^#pl-(.+)$/.exec(location.hash || '');
+  if (pl) { const i = IDX.c.get(decodeURIComponent(pl[1])); if (i != null) { if (S.sel == null || S.sel.k !== 'c' || S.sel.i !== i) select('c', i, { noHist: true }); openCPage(i); } return; }
+  if (S.cp != null) { S.cp = null; renderCPage(); }
   /* 兼容旧金字塔的 #v-pyramid--d-nsclc 写法 */
   const m = /^#(?:v-pyramid--)?([dxsgrtjc])-(.+)$/.exec(location.hash || ''); if (!m) return;
   const k = m[1]; let id = decodeURIComponent(m[2]).replace(/~/g, ':'), i = IDX[k] && IDX[k].get(id);
@@ -989,6 +1107,8 @@ function readHash() {
 function bindUI() {
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-act]');
+    if (a && a.dataset.act === 'solo') { S.solo = !S.solo; applyHighlight(TR); drawTrace(TR); const st = $('#ledger').scrollTop; renderPanel(); $('#ledger').scrollTop = st; return; }
+    if (a && a.dataset.act === 'cpage-close') { closeCPage(); return; }
     if (a) { if (a.dataset.act === 'back') { const p = S.hist.pop(); if (S.journey) stopJourney(); else if (p) select(p.k, p.i, { noHist: true }); else select(null, null, { reset: true }); } else if (a.dataset.act === 'home') { S.hist = []; stopJourney(false); select(null, null, { reset: true }); } return; }
     const js = e.target.closest('[data-j-start]'); if (js) { startJourney(+js.dataset.jStart); return; }
     const jst = e.target.closest('[data-j-step]'); if (jst) { if (!S.journey) startJourney(+jst.dataset.jOf); S.journey.playing = false; goStep(+jst.dataset.jStep); return; }
@@ -1005,6 +1125,10 @@ function bindUI() {
     const cp = e.target.closest('[data-cpl]');
     if (cp) { const [c, a, k] = cp.dataset.cpl.split('|'); S.cpl = { c: +c, a, k }; const box = $('#cpl-' + c); if (box) box.innerHTML = cplDetail(+c, a, k);
       cp.closest('table').querySelectorAll('.cell.on').forEach(x => x.classList.remove('on')); cp.classList.add('on'); return; }
+    const pc = e.target.closest('[data-ppc]');
+    if (pc) { const [c, a, ph] = pc.dataset.ppc.split('|'); S.ppc = { c: +c, a, ph }; const box = $('#ppd-' + c); if (box) box.innerHTML = ppCellDetail(+c, a, ph);
+      pc.closest('table').querySelectorAll('.cell.on').forEach(x => x.classList.remove('on')); pc.classList.add('on'); return; }
+    const pa = e.target.closest('[data-cpa]'); if (pa) { S.cpa = S.cpa === pa.dataset.cpa ? null : pa.dataset.cpa; renderCPage(); const pk = $('.cp-pick'); if (pk) pk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
     const rt = e.target.closest('[data-rtab]'); if (rt) { S.railTab = rt.dataset.rtab; saveView(); renderRail(); return; }
     const bgb = e.target.closest('[data-bg]'); if (bgb) { S.bg = bgb.dataset.bg; saveView(); buildEdges(); applyHighlight(TR); renderRail(); return; }
     if (e.target.closest('[data-legend]')) { S.legendUser = $('#legend').classList.contains('mini'); syncLegend(); return; }
@@ -1012,6 +1136,7 @@ function bindUI() {
     const c = e.target.closest('[data-k][data-i]'); if (c && !e.target.closest('a')) { select(c.dataset.k, +c.dataset.i); return; }
     const era = e.target.closest('[data-era]'); if (era) { setYear(+era.dataset.era); return; }
   });
+  document.addEventListener('input', e => { if (e.target.id === 'cpq') { S.cpq = e.target.value; const pos = e.target.selectionStart; renderCPage(); const i = $('#cpq'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (x) { } } } });
   document.addEventListener('change', e => { if (e.target.id === 'allLabels') { S.allLabels = e.target.checked; applyHighlight(TR); } });
   document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('area-g') && d.open) { if (d.dataset.coreg != null) S.railCo = d.dataset.coreg; else S.railArea = d.dataset.area; } }, true);
   $('#yr').addEventListener('input', e => setYear(+e.target.value));
@@ -1022,7 +1147,7 @@ function bindUI() {
   $('#rail').addEventListener('mouseleave', () => echo(null));
   window.addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('input')) return;
-    if (e.key === 'Escape') { if (S.journey) stopJourney(); else select(null, null, { reset: true }); }
+    if (e.key === 'Escape') { if (S.cp != null) closeCPage(); else if (S.journey) stopJourney(); else select(null, null, { reset: true }); }
     if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
   });
   window.addEventListener('hashchange', readHash);
