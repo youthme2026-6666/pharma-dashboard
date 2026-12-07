@@ -29,7 +29,7 @@ STYLE = "ifrs"
 MARKET = "A"            # 季度公告：资产负债表按季度编号（和 A 股一样）
 ANALYSIS_VERSION = 4    # HTML → 报表文字 的规则；改了就重新分析（下载的原文不用重下）
 RESULTS = re.compile(r"result|quarter|interim|half[- ]?year|\bcaq\d|q[1-4]\s*20\d\d|q[1-4]20\d\d|quarterlyre|earnings|"
-                     r"financial report|annual report|\bq[1-4]\b", re.I)
+                     r"financial report|annual report|\bq[1-4]\b|q4fy|fy\s*20\d\d|full[- ]?year", re.I)     # q4fy：BioNTech 的全年业绩
 NOT_RESULTS = re.compile(r"phase|trial|agm|general meeting|date confirmed|block listing|holding|director|dealing|transaction in own|"
                          r"voting rights|topline|top-line|data|pdmr|notification", re.I)
 CUR_WORD = {"GBP": ("£", "gbp", "pence", "sterling"), "DKK": ("dkk",), "EUR": ("€", "eur", "euro"), "USD": ("$", "usd", "us dollar"),
