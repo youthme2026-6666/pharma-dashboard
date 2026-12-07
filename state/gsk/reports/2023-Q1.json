@@ -2,7 +2,88 @@
  "check_version": 3,
  "doc": "2023-Q1",
  "fiscal_year": 2023,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    15
+   ],
+   "inventories": [
+    9
+   ],
+   "receivables": [
+    11
+   ],
+   "short_term_investments": [
+    13,
+    14
+   ],
+   "total_assets": [
+    18
+   ],
+   "total_current_assets": [
+    17
+   ],
+   "total_current_liabilities": [
+    25
+   ],
+   "total_debt": [
+    19,
+    26
+   ],
+   "total_equity": [
+    42
+   ],
+   "total_liabilities": [
+    34
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    16,
+    18
+   ],
+   "cfo": [
+    15
+   ],
+   "dividends_paid": [
+    36
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    31
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    13
+   ],
+   "net_income": [
+    17
+   ],
+   "operating_income": [
+    7
+   ],
+   "pretax_income": [
+    12
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    4
+   ],
+   "sga": [
+    3
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -53,6 +134,9 @@
    "cost_of_sales": [
     "Cost of sales"
    ],
+   "eps_diluted": [
+    "Total diluted earnings per share (GBP, converted from pence)"
+   ],
    "gross_profit": [
     "Gross profit"
    ],
@@ -79,15 +163,12 @@
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "沿用 2024-H1 的对照（版式相同）；GPT 对照（第 2 次才通过核对）",
  "months": 3,
  "parse_version": 2,
  "period_end": "2023-03-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：eps_diluted 只能对一行：['I29', 'I30', 'I31']"
- ],
- "processed": "2026-12-06",
+ "problems": [],
+ "processed": "2026-12-07",
  "published": "2023-04-26",
  "restatement_texts": [
   "cautionary statements' on pages 45 and 46. The Q1 2022 comparative results are restated from those previously published to reflect the demerger of Consumer Healthcar",
@@ -107,11 +188,11 @@
   "s are restated on a consistent basis. The Q1 2022 comparative figures have been restated on a consistent basis in the first quarter 2023 from those previously publish",
   "31 March 2022 is set out below. In Q1 2023, the Q1 2022 comparative figures are restated on a consistent basis from the previously published figures. The Group Income"
  ],
- "retry_version": 2,
+ "retry_version": 3,
  "signatures": {
   "balance": "634a96596a772e66",
   "cashflow": "ee7e3fcbe67ce290",
-  "income": "609daaeef382d637"
+  "income": "84a8f0bb48da0da2"
  },
  "statements": {
   "balance": {
@@ -877,37 +958,37 @@
      "2,167"
     ],
     [
-     "EARNINGS PER SHARE FROM CONTINUING OPERATIONS",
+     "EARNINGS PER SHARE FROM CONTINUING OPERATIONS (GBP, converted from pence)",
      "Tax rate %",
      "0.368",
      "0.373"
     ],
     [
-     "EARNINGS PER SHARE FROM DISCONTINUED OPERATIONS",
+     "EARNINGS PER SHARE FROM DISCONTINUED OPERATIONS (GBP, converted from pence)",
      "Tax rate %",
      "–",
      "0.076"
     ],
     [
-     "TOTAL EARNINGS PER SHARE",
+     "TOTAL EARNINGS PER SHARE (GBP, converted from pence)",
      "Tax rate %",
      "0.368",
      "0.449"
     ],
     [
-     "Diluted earnings per share from continuing operations",
+     "Diluted earnings per share from continuing operations (GBP, converted from pence)",
      "Tax rate %",
      "0.365",
      "0.369"
     ],
     [
-     "Diluted earnings per share from discontinued operations",
+     "Diluted earnings per share from discontinued operations (GBP, converted from pence)",
      "Tax rate %",
      "–",
      "0.075"
     ],
     [
-     "Total diluted earnings per share",
+     "Total diluted earnings per share (GBP, converted from pence)",
      "Tax rate %",
      "0.365",
      "0.444"
@@ -919,9 +1000,92 @@
    "unit_text": "2023 2022\nGBP million\n2023 2022\nGBP million\nTURNOVER 6,951 7,190\nCost of sales (1,943) (2,717)\nGross profit 5,008 4,473\nSelling, general and administration (2,143) (1,812)\nResearch and development (1,260) (1,103)\nRoyalty income 180 138\nOther operating income/(expense) 297 597\nOPERATING PROFIT 2,082 2,293\nFinance income 29 7\nFinance expense (203) (205)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 1.0,
+  "cashflow": 1.0,
+  "income": 0.001
+ },
  "style": "ifrs",
  "title": "1ST QUARTER RESULTS a4488x.htm",
+ "unit": {
+  "currency": "GBP",
+  "eps_unit": "yuan",
+  "scale": 1.0,
+  "text": "GBP million"
+ },
  "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495423005173/a4488x.htm",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2890.0,
+    "equity_parent": null,
+    "inventories": 5355.0,
+    "receivables": 6833.0,
+    "short_term_investments": 4085.0,
+    "total_assets": 58596.0,
+    "total_current_assets": 19719.0,
+    "total_current_liabilities": 20696.0,
+    "total_debt": 20905.0,
+    "total_equity": 11312.0,
+    "total_liabilities": 47284.0
+   },
+   "prior": {
+    "cash": 3723.0,
+    "equity_parent": null,
+    "inventories": 5146.0,
+    "receivables": 7053.0,
+    "short_term_investments": 4154.0,
+    "total_assets": 60146.0,
+    "total_current_assets": 20769.0,
+    "total_current_liabilities": 22810.0,
+    "total_debt": 20987.0,
+    "total_equity": 10096.0,
+    "total_liabilities": 50050.0
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 529.0,
+    "cfo": 53.0,
+    "dividends_paid": 555.0
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 570.0,
+    "cfo": 2542.0,
+    "dividends_paid": 952.0
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 1943.0,
+    "eps_diluted": 0.365,
+    "gross_profit": 5008.0,
+    "income_tax": 276.0,
+    "net_income": 1631.0,
+    "net_income_parent": null,
+    "operating_income": 2082.0,
+    "pretax_income": 1907.0,
+    "revenue": 6951.0,
+    "rnd": 1260.0,
+    "sga": 2143.0
+   },
+   "prior": {
+    "cost_of_sales": 2717.0,
+    "eps_diluted": 0.444,
+    "gross_profit": 4473.0,
+    "income_tax": null,
+    "net_income": 2167.0,
+    "net_income_parent": null,
+    "operating_income": 2293.0,
+    "pretax_income": 2094.0,
+    "revenue": 7190.0,
+    "rnd": 1103.0,
+    "sga": 1812.0
+   }
+  }
+ },
  "warnings": []
 }

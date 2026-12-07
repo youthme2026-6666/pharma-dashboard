@@ -2,7 +2,88 @@
  "check_version": 3,
  "doc": "2023-9M",
  "fiscal_year": 2023,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    15
+   ],
+   "inventories": [
+    9
+   ],
+   "receivables": [
+    11
+   ],
+   "short_term_investments": [
+    13,
+    14
+   ],
+   "total_assets": [
+    18
+   ],
+   "total_current_assets": [
+    17
+   ],
+   "total_current_liabilities": [
+    25
+   ],
+   "total_debt": [
+    19,
+    26
+   ],
+   "total_equity": [
+    43
+   ],
+   "total_liabilities": [
+    35
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    16,
+    18
+   ],
+   "cfo": [
+    15
+   ],
+   "dividends_paid": [
+    42
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    32
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    13
+   ],
+   "net_income": [
+    18
+   ],
+   "operating_income": [
+    7
+   ],
+   "pretax_income": [
+    12
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    4
+   ],
+   "sga": [
+    3
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -82,15 +163,12 @@
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
  "months": 9,
  "parse_version": 2,
  "period_end": "2023-09-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：GPT 说每股收益以分计，但原文没有写 cents"
- ],
- "processed": "2026-12-06",
+ "problems": [],
+ "processed": "2026-12-07",
  "published": "2023-11-01",
  "restatement_texts": [
   "erage number of shares (millions) 4,030 4,030 (2) The Q3 2022 results have been restated to reflect the increase in the gain on the demerger of Consumer Healthcare fr",
@@ -107,11 +185,11 @@
   "items) in the full-year 2022 results. The comparator Q3 2022 results have been restated to reflect the increase in the gain on demerger of Consumer Healthcare as des",
   "sented in profit from discontinued operations (adjusting items) in Q3 2022. The restatement of Q3 2022 impacts the gain on the demerger, earnings per share from disco"
  ],
- "retry_version": 2,
+ "retry_version": 3,
  "signatures": {
   "balance": "983fff0ac75ff083",
   "cashflow": "c6bae48facd88977",
-  "income": "49c71227bda76664"
+  "income": "e92b06e83941db53"
  },
  "statements": {
   "balance": {
@@ -871,7 +949,7 @@
      "14,001"
     ],
     [
-     "EARNINGS PER SHARE FROM CONTINUING OPERATIONS",
+     "EARNINGS PER SHARE FROM CONTINUING OPERATIONS (GBP, converted from pence)",
      "Tax rate %",
      "1.13",
      "0.736"
@@ -889,7 +967,7 @@
      "3.345"
     ],
     [
-     "Diluted earnings per share from continuing operations",
+     "Diluted earnings per share from continuing operations (GBP, converted from pence)",
      "Tax rate %",
      "1.114",
      "0.725"
@@ -913,9 +991,92 @@
    "unit_text": "2023 2022\nGBP million\n2023 2022\nGBP million\nTURNOVER 22,276 21,948\nCost of sales (6,147) (7,316)\nGross profit 16,129 14,632\nSelling, general and administration (6,707) (5,934)\nResearch and development (4,176) (3,691)\nRoyalty income 718 552\nOther operating income/(expense) 208 (994)\nOPERATING PROFIT 6,172 4,565\nFinance income 86 50\nFinance expense (570) (609)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 1.0,
+  "cashflow": 1.0,
+  "income": 0.001
+ },
  "style": "ifrs",
  "title": "3RD QUARTER RESULTS a9554r.htm",
+ "unit": {
+  "currency": "GBP",
+  "eps_unit": "yuan",
+  "scale": 1.0,
+  "text": "GBP million"
+ },
  "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495423013668/a9554r.htm",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 3177.0,
+    "equity_parent": null,
+    "inventories": 5480.0,
+    "receivables": 8544.0,
+    "short_term_investments": 3506.0,
+    "total_assets": 60862.0,
+    "total_current_assets": 21240.0,
+    "total_current_liabilities": 22390.0,
+    "total_debt": 20836.0,
+    "total_equity": 12619.0,
+    "total_liabilities": 48243.0
+   },
+   "prior": {
+    "cash": 3723.0,
+    "equity_parent": null,
+    "inventories": 5146.0,
+    "receivables": 7053.0,
+    "short_term_investments": 4154.0,
+    "total_assets": 60146.0,
+    "total_current_assets": 20769.0,
+    "total_current_liabilities": 22810.0,
+    "total_debt": 20987.0,
+    "total_equity": 10096.0,
+    "total_liabilities": 50050.0
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 1561.0,
+    "cfo": 3572.0,
+    "dividends_paid": 1679.0
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 1507.0,
+    "cfo": 5498.0,
+    "dividends_paid": 2813.0
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 6147.0,
+    "eps_diluted": 1.114,
+    "gross_profit": 16129.0,
+    "income_tax": 775.0,
+    "net_income": 4910.0,
+    "net_income_parent": null,
+    "operating_income": 6172.0,
+    "pretax_income": 5685.0,
+    "revenue": 22276.0,
+    "rnd": 4176.0,
+    "sga": 6707.0
+   },
+   "prior": {
+    "cost_of_sales": 7316.0,
+    "eps_diluted": 3.297,
+    "gross_profit": 14632.0,
+    "income_tax": null,
+    "net_income": 14001.0,
+    "net_income_parent": null,
+    "operating_income": 4565.0,
+    "pretax_income": 4002.0,
+    "revenue": 21948.0,
+    "rnd": 3691.0,
+    "sga": 5934.0
+   }
+  }
+ },
  "warnings": []
 }
