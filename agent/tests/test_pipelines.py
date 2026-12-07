@@ -192,6 +192,17 @@ class Import(unittest.TestCase):
         self.assertEqual(st("Datroway TROPION-Lung10", "TROPION-Lung10"), ("Datroway", "TROPION-Lung10"))
         self.assertEqual(st("Enhertu"), ("Enhertu", ""))
 
+    def test_collapse_regions(self):
+        rows = [dict(asset="Orforglipron", indication="Obesity", phase="Filed", region="U.S.", note=""),
+                dict(asset="Orforglipron", indication="obesity", phase="Approved", region="Japan", note=""),
+                dict(asset="Orforglipron", indication="Type 2 diabetes", phase="Phase 3", region="", note="试验：ACHIEVE-1")]
+        out = R.collapse(rows)
+        self.assertEqual([(r["indication"], r["phase"]) for r in out], [("Obesity", "Approved"), ("Type 2 diabetes", "Phase 3")])
+        self.assertEqual(out[0]["note"], "地区：Japan；地区：U.S.")
+        self.assertNotIn("region", out[0])
+        self.assertEqual(R._ph_rank("Ⅲ期"), 3)
+        self.assertEqual(R._ph_rank("Phase 1b/2"), 1)
+
     def test_rows_keep_original_phase_and_trial(self):
         doc = {"url": "u", "title": "t", "kind": "sec"}
         rows = R.pyr_rows("az", [row("camizestrant", "1L HR+ HER2- ESR1m advanced breast cancer", "Projects in Phase III unless otherwise noted.",

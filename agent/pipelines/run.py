@@ -168,6 +168,47 @@ def pyr_rows(co, items, doc, mode):
     return out
 
 
+PH_ORDER = ["preclinical", "phase 1", "phase 2", "phase 3", "filed", "approved"]
+
+
+def _ph_rank(ph):
+    t = (ph or "").translate(str.maketrans({"Ⅰ": "1", "Ⅱ": "2", "Ⅲ": "3", "Ⅳ": "4"})).lower()     # 先换罗马数字：Ⅲ 小写后是另一个字符
+    if t in ("filed", "approved", "preclinical"):
+        return PH_ORDER.index(t)
+    m = re.search(r"phase\s*(iv|iii|ii|i|[1-4])|([1-4]|i{1,3}|iv)\s*期", t)
+    if not m:
+        return -1
+    v = m.group(1) or m.group(2)
+    n = {"i": 1, "ii": 2, "iii": 3, "iv": 4}.get(v, None) or int(v)
+    return 5 if n == 4 else n
+
+
+def collapse(rows):
+    """同一资产、同一适应证只留一行（阶段取最高）；地区不进条目身份，写进备注：
+    “美国已获批、欧日在审”这类分地区的说法统一成一条，免得同一件事在清单里出现几次。"""
+    out, at = [], {}
+    for r in rows:
+        k = (X._n(r["asset"]), X._n(r["indication"]))
+        reg = r.pop("region", "")
+        if reg:
+            r["note"] = "；".join(x for x in ("地区：" + reg, r.get("note", "")) if x)
+        if k not in at:
+            at[k] = len(out)
+            out.append(r)
+            continue
+        cur = out[at[k]]
+        if _ph_rank(r["phase"]) > _ph_rank(cur["phase"]):
+            r["note"] = "；".join(x for x in (r.get("note", ""), cur.get("note", "")) if x)
+            r["asset"], r["indication"] = cur["asset"], cur["indication"]        # 写法沿用第一次出现的，条目身份稳定
+            out[at[k]] = r
+        elif r.get("note") and r["note"] not in cur.get("note", ""):
+            cur["note"] = "；".join(x for x in (cur.get("note", ""), r["note"]) if x)
+    for r in out:
+        if len(r.get("note", "")) > 240:
+            r["note"] = r["note"][:239] + "…"
+    return out
+
+
 def pyr_import(path, as_of, snapshot, scope):
     cmd = [sys.executable, "pyr.py", "import-pipeline", path, "--by", "pipeline-bot", "--as-of", as_of]
     if snapshot:
@@ -190,6 +231,8 @@ def process(co, src, ctx):
     items, dropped = X.run_gpt(ctx["gpt"], chunks, co, doc["title"], kind=mode, log=log)
     samples = log.pop() if log and isinstance(log[-1], list) else []
     rows = pyr_rows(co, items, doc, mode)
+    if mode == "rows":
+        rows = collapse(rows)
     as_of = doc["date"]
     path = os.path.join(OUT, co, "%s_%s.json" % (series.split(":", 1)[1], as_of))
     save_json(path, {"series": series, "source": {k: doc[k] for k in ("url", "title", "date", "kind", "format")},

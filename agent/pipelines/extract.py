@@ -136,8 +136,11 @@ ROWS_SCHEMA = {
                        for k in ROW_FIELDS}}}}}
 
 ROWS_PROMPT = """You read excerpts of a pharmaceutical company's own disclosure ({company}; document: {title}) and list its development pipeline.
-Return one row per compound x indication (x region, only when the text gives a different status per region) whose CURRENT development status the text states.
+Return one row per compound x indication whose CURRENT development status the text states.
 Rules:
+- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences
+  that restate a table row in other words (e.g. "submitted in the U.S., the EU and Japan for the treatment of obesity" when the table already has the row).
+- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. "U.S., EU, Japan").
 - Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.
 - asset: the compound or regimen name only, as written (e.g. "Retatrutide", "MK-1022", "Imfinzi + Imjudo", "BPL-003"): no trial name,
   no description such as "an oral GLP-1 agonist" (put descriptions of the mechanism in mechanism).
@@ -145,7 +148,7 @@ Rules:
 - indication: as written (abbreviations allowed, e.g. "1L HER2+ mBC").
 - phase: the status text exactly as written for this row: e.g. "Phase 3", "Phase II", "Submitted", "Registration", "Approved", "Ⅲ期".
   If the table puts the phase in a column header or page header instead of the row, copy that header text.
-- region / mechanism / partner: only if written for this row; else "".
+- mechanism / partner: only if written for this row; else "".
 - status: "discontinued" only if the text says this compound x indication was discontinued, terminated or removed; else "active".
 - quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.
 - Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.
