@@ -59,7 +59,7 @@ def load_filing(folder):
 
 class FakeSEC:
     """把 SEC 的网址对应到固定样本。没有样本的申报目录当作空目录（没有 XBRL 实例）。"""
-    CF = {59478: "lly_companyfacts.json", 318154: "amgn_companyfacts.json"}
+    CF = {59478: "lly_companyfacts.json", 318154: "amgn_companyfacts.json", 353278: "nvo_companyfacts.json"}
     SUB = {318154: "amgn_submissions.json", 353278: "nvo_submissions.json"}
 
     def __init__(self):
@@ -567,11 +567,22 @@ class TestAdapter(unittest.TestCase):
         self.assertEqual((res2.ok, res2.rows), (True, {}))
         self.assertIn("没有新的 10-K/10-Q", " ".join(l for t, ls in res2.notes for l in ls))
 
-    def test_foreign_issuer_is_skipped(self):
-        res = A.update(RG.get(self.reg, "nvo"), self.ctx())
-        self.assertTrue(res.ok)
-        self.assertIn("第 5 阶段", res.skipped)
-        self.assertEqual(self.ctx().load_state("nvo")["form_type"], "20-F")
+    def test_foreign_issuer_annual_only_reads_releases(self):
+        """20-F 公司走 sec_foreign：诺和诺德的 6-K 没有 XBRL，只有全年数，季度数要从业绩公告读（sec_release）；
+        这里没有公告样本（discover 换成空的），数据不写、不算失败。"""
+        from agent.adapters import sec_release
+        old = sec_release.discover
+        sec_release.discover = lambda *a, **k: []
+        try:
+            res = A.update(RG.get(self.reg, "nvo"), self.ctx())
+        finally:
+            sec_release.discover = old
+        self.assertTrue(res.ok, res.errors)
+        self.assertIn("业绩公告", res.skipped)
+        self.assertFalse(res.rows)
+        st = self.ctx().load_state("nvo")
+        self.assertEqual((st["form_type"], st["taxonomy"], st["cadence"]), ("20-F", "ifrs-full", "y"))
+        self.assertIn("报告币种 DKK", " ".join(l for t, ls in res.notes for l in ls))
 
     def test_unknown_ticker_and_network_errors_only_warn(self):
         co = dict(RG.get(self.reg, "amgn"), id="zzzz", listings=[{"exchange": "NASDAQ", "code": "ZZZZ"}])

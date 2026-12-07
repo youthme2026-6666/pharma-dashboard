@@ -4,7 +4,7 @@ sys.path.insert(0, ".")
 from agent.adapters import cn_pdf as P
 
 DOCS = [l.split() for l in """
-3sbio 2024-H1-rep https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0930/2024093000548.pdf
+microport 2025-FY-ann https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033103887.pdf
 """.strip().splitlines()]
 KEY = re.compile(r"profit or loss|financial position|comprehensive income|balance sheet|利润表|资产负债表", re.I)
 http = P.Http(os.path.join("agent", ".cache", "diag"), min_interval=1.0)
@@ -35,7 +35,7 @@ for cid, doc, url in DOCS:
             if any(re.search(r"\d{1,3}(,\d{3})+", l) for l in ls):
                 picked.append(i)
     out.append("## candidate pages: %s" % [i + 1 for i in picked])
-    picked = sorted(set(picked) | {40, 41, 42})
+    picked = sorted(set(picked) | {2, 3, 4, 5, 6})
     for i in picked[:8]:
         out.append("\n======== page %d RAW first 14 lines ========" % (i + 1))
         out += [repr(l) for l in pages[i].splitlines()[:14]]

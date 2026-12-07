@@ -359,6 +359,21 @@ def _join_zh(a, b):
     return a + (" " if a and a[-1].isascii() and a[-1].isalnum() else "") + b
 
 
+def _source_key(co, data_dir, income):
+    """说明文字用哪一套：SEC 的外国发行人（数据出处是 20-F/6-K）单独一套，科目体系看 state/<公司>/state.json 的 taxonomy。"""
+    key = co.get("source") or "sec"
+    if key == "sec" and any("sec.gov/Archives/edgar" in (r.get("source") or "") for r in income):
+        return "sec_release"
+    if key == "sec" and any(" 20-F " in (r.get("source") or "") or " 6-K " in (r.get("source") or "") for r in income):
+        st = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(data_dir))), "state", co["id"], "state.json")
+        tax = None
+        if os.path.exists(st):
+            with open(st, encoding="utf-8") as f:
+                tax = json.load(f).get("taxonomy")
+        return "sec_foreign_us" if tax == "us-gaap" else "sec_foreign"
+    return key
+
+
 def company_page(data_dir, co, glossary):
     """返回 {rows, profile, subs, title, description, footer, downloads}。"""
     e = html.escape
@@ -394,7 +409,7 @@ def company_page(data_dir, co, glossary):
             meta = json.load(f)
     cur = (meta.get("currency") or co.get("currency") or "USD").upper()
     cz, cname = CUR_ZH.get(cur, cur), CUR_NAME.get(cur, cur)
-    src = SOURCES.get(co.get("source"), SOURCES["sec"])
+    src = SOURCES.get(_source_key(co, data_dir, income), SOURCES["sec"])
     profile = {
         "id": co["id"], "name_zh": zh, "name_en": en, "fiscal": fiscal, "fiscal_year_end_month": int(co.get("fiscal_year_end_month") or 12),
         "currency": cur, "currency_zh": cz, "half": mode == "h",
@@ -448,7 +463,7 @@ def company_page(data_dir, co, glossary):
         subs.update({
             "tg-q": "半年",
             "latest-btn": "回到最新一期",
-            "range-note": '数据范围 <span data-draw="qtext" data-k="range" data-source="kpi">—</span>。这家公司只发布中期报告和年报，一年两期（上半年、下半年）；可以按年份看全年（当年为年初至今），也可以看单个半年；点击图表里的期间或年份，整页都会切换过去。',
+            "range-note": '数据范围 <span data-draw="qtext" data-k="range" data-source="kpi">—</span>。' + src.get("half_why", "这家公司只发布中期报告和年报，一年两期（上半年、下半年）") + '；可以按年份看全年（当年为年初至今），也可以看单个半年；点击图表里的期间或年份，整页都会切换过去。',
             "trend-note": "每根柱子是半年（或一年）的收入，下半年为全年减去上半年。“同比变化”显示比去年同期多了或少了多少，横线是合计变化。悬停查看明细，点击柱子把整页切换到该期间（年度柱子切换到该年）。",
             "bs-note": "半年视图取半年末，年度视图取年末（当年只有上半年时取上半年末）。同比是与去年同一时点相比；有息负债取公司披露的借款合计，净负债再减去现金及短期投资。",
         })
@@ -474,6 +489,28 @@ SOURCES = {
         "footer": "数据来自{zh}向美国证监会（SEC）提交的 10-Q、10-K（XBRL 财务数据）。",
         "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，四个季度之和 = 全年，各产品之和 = 营收）才写入。",
         "missing": ["价格、汇率与销量拆分", "分产品的美国与国际拆分", "公司自己公布的非 GAAP 数字"],
+    },
+    "sec_foreign": {
+        "half_why": "这家公司向 SEC 提交的结构化财务数据（XBRL）只有中期报告和年报，一年两期（上半年、下半年）；季度业绩只在新闻稿里，暂未读取",
+        "notes": "{zh}向美国证监会（SEC）提交的 20-F 年报和随 6-K 提交的中期报告：利润表、资产负债表和现金流量表取自申报里的 XBRL 标准科目（国际财务报告准则）。下半年为全年减去上半年；按季度申报的公司，第四季度为全年减去前三季度。",
+        "basis": "国际财务报告准则口径",
+        "footer": "数据来自{zh}向美国证监会（SEC）提交的 20-F 和 6-K（XBRL 财务数据）。",
+        "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，各期之和 = 全年）才写入。",
+        "missing": ["分产品、分业务和分地区的收入", "价格、汇率与销量拆分", "公司自己公布的核心（非国际财务报告准则）数字"],
+    },
+    "sec_release": {
+        "notes": "{zh}随 6-K 向美国证监会（SEC）提交的季度业绩公告：程序读出公告里的利润表、资产负债表和现金流量表（年初至今本期与上年同期两列），第二、三、四季度由年初至今相减得出（例如第四季度 = 全年 − 前三季度）。每个全年都和 20-F 年报里的 XBRL 数核对过。",
+        "basis": "国际财务报告准则口径",
+        "footer": "数据来自{zh}随 6-K 向美国证监会（SEC）提交的季度业绩公告，全年数与 20-F 年报核对。",
+        "update": "每天检查 SEC 的新公告，核对通过（毛利 = 营收 − 营业成本，从营收逐行加到税前利润，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，同一期间在不同公告里一致，全年 = 20-F）才写入。",
+        "missing": ["分产品、分业务和分地区的收入", "价格、汇率与销量拆分", "公司自己公布的核心（非国际财务报告准则）数字"],
+    },
+    "sec_foreign_us": {
+        "notes": "{zh}向美国证监会（SEC）提交的 20-F 年报和随 6-K 提交的中期报告：利润表、资产负债表和现金流量表取自申报里的 XBRL 标准科目（美国公认会计准则）。下半年为全年减去上半年。",
+        "basis": "GAAP 口径",
+        "footer": "数据来自{zh}向美国证监会（SEC）提交的 20-F 和 6-K（XBRL 财务数据）。",
+        "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，上半年 + 下半年 = 全年）才写入。",
+        "missing": ["分产品、分业务和分地区的收入", "价格、汇率与销量拆分", "公司自己公布的非 GAAP 数字"],
     },
     "cninfo": {
         "notes": "{zh}在巨潮资讯发布的一季报、半年报、三季报和年报（PDF）：程序读出合并利润表和合并资产负债表，按财政部统一格式的行名对照。第二、第四季度由累计数相减得出（例如第四季度 = 全年 − 前三季度）。",

@@ -2,7 +2,7 @@
 
 每天（update）
 1. 身份：用 SEC 的代码清单（company_tickers.json）由美股代码查 CIK；看申报清单是 10-K/10-Q 还是 20-F
-   （20-F 外国发行人第 5 阶段接入，本阶段跳过、不算失败）。CIK、公司名、财年截止日记在 state/<公司>/state.json。
+   （20-F 外国发行人走 sec_foreign.py：IFRS 科目、20-F 全年 + 6-K 中期 XBRL）。CIK、公司名、财年截止日记在 state/<公司>/state.json。
 2. 有没有新的 10-K/10-Q：没有、而且程序没改过，就不动数据。
 3. 有：三张表取自 companyfacts（sec_facts.py）；每份 10-K/10-Q 的 XBRL 实例拆出收入构成（sec_xbrl.py），结果存在
    state/<公司>/sec_segments.json（以后不用重新下载）；companyfacts 漏掉的申报，用实例里的数补上。
@@ -42,7 +42,7 @@ def code_hash():
     """解析程序的指纹：sec*.py 有改动就变，用来决定要不要重新回测、重新生成数据。"""
     h = hashlib.sha1()
     d = os.path.dirname(os.path.abspath(__file__))
-    for name in ("sec.py", "sec_facts.py", "sec_xbrl.py"):
+    for name in ("sec.py", "sec_facts.py", "sec_xbrl.py", "sec_foreign.py", "sec_release.py"):
         with open(os.path.join(d, name), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:12]
@@ -838,10 +838,8 @@ def build(company, ctx, sec, res, write_state=True, force=False):
     run = Run(company, ctx, sec, res)
     info = run.load()
     if info["kind"] == "20-F":
-        res.skipped = "20-F 外国发行人：第 5 阶段接入"
-        if write_state:
-            run.save()
-        return None
+        from . import sec_foreign as G
+        return G.build(run, FIRST_YEAR, res, write_state, force, code_hash())
     if info["kind"] is None:
         res.error("近三年没有 10-K/10-Q 或 20-F 申报，无法确定数据来源")
         return None
