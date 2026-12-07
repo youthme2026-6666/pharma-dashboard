@@ -647,6 +647,24 @@ class TestBatch2Layouts(unittest.TestCase):
         st["lines"][3]["prior"] = "0.500"                           # 合计不等于其余之和：不替 GPT 选
         self.assertIsNone(P._total_of(st, [1, 2, 3]))
 
+    def test_failed_announcement_superseded_by_report(self):
+        """同一期间的完整报告已通过：公告没读出来只提醒；没有报告覆盖的公告没读出来照样算需要处理。"""
+        from agent.adapters.base import Result
+        rec = lambda doc, kind, status, fy, months: {"doc": doc, "title": doc, "url": "u/" + doc, "published": "2024-08-%02d" % (len(doc)),  # noqa: E731
+                                                     "kind": kind, "status": status, "fiscal_year": fy, "months": months,
+                                                     "problems": ["资产负债表没有对到 total_equity"]}
+        records = {"a": rec("2024-H1-ann", "announcement", "failed", 2024, 6), "r": rec("2024-H1-rep", "report", "ok", 2024, 6),
+                   "b": rec("2023-H1-ann", "announcement", "failed", 2023, 6)}
+        saved = (P.consistency, P.build_rows)
+        P.consistency = lambda *a, **k: ([], [], [])
+        P.build_rows = lambda *a, **k: {"income": [], "balance": [], "cashflow": [], "segments": []}
+        try:
+            res = P.finish({"id": "x"}, None, records, Result("x"), [], FakeSource([], "ifrs", "HK"))
+        finally:
+            P.consistency, P.build_rows = saved
+        self.assertEqual([e["name"] for e in res.errors], ["2023-H1-ann 核对"])
+        self.assertTrue(any(w.startswith("2024-H1-ann：没读出来") for w in res.warnings))
+
     def test_minor_fields_can_be_dropped(self):
         buy = "buybacks 对到的行“Shares acquired by ESOP trust”行名不符合（…）"
         rnd = "rnd 对到的行“Selling and marketing expenses”行名不符合（…）"
