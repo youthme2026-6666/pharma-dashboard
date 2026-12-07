@@ -12,13 +12,14 @@ python -m agent.core.run check                        # 核对公司清单和每
 python -m agent.core.run site                         # 生成网站 _site/
 python -m agent.core.run backtest --company lly       # 回测解析器（需要 SEC_USER_AGENT 和网络）
 python -m agent.core.run selftest                     # 检查 OpenAI、SEC、港交所、巨潮能否访问
+python -m agent.pipelines.run --company lilly         # 公司管线采集，导入疾病金字塔（需要 SEC_USER_AGENT、OPENAI_API_KEY）
 python -m agent.core.run auto --company <id>          # 只更新一家公司
 (cd disease_pyramid && python3 -m unittest discover -s tests)   # 疾病金字塔自测
 ```
 
 ## 规则
 
-1. 代码兼容 Python 3.9，只用标准库；唯一例外是港股、A 股适配器可以用 `pypdf` 读 PDF 文字（工作流里安装，导入放在函数里，别的模块不依赖它）。
+1. 代码兼容 Python 3.9，只用标准库；唯一例外是港股、A 股适配器和公司管线采集（`agent/pipelines/`，读公司管线 PDF）可以用 `pypdf` 读 PDF 文字（工作流里安装，导入放在函数里，别的模块不依赖它）。
 2. 不要手工修改 `data/` 里已核对的数据（礼来 2026Q3 及以前是回测的标准答案）。新数据只能由流程写入。
 3. 适配器遵守 `agent/adapters/base.py` 的接口和 `agent/core/schema.py` 的统一格式：只返回行和核对结果，不直接写统一格式文件；金额单位百万、注明币种和出处、推算的数标 `derived`；没披露的留空。
 4. 解析规则改动后，测试和回测都必须通过。不要为了让核对通过而放宽容差；核对不过说明数据或规则有问题。容差只能按可解释的原因设定（例如按参与计算的四舍五入项数），并写明理由。

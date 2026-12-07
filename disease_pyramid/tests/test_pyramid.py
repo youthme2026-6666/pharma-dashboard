@@ -378,6 +378,49 @@ class DealsTrials(unittest.TestCase):
             self.assertEqual((reta['conf'], reta['phase']), ('A', 'filed'))                         # 没来源的不能覆盖官方条目
             self.assertEqual(issues_of(DB(root), 'error'), [])
 
+    def test_import_pipeline_scopes_and_events(self):
+        """两个来源系列（年报后期表、公司完整清单）各管各的移出；已获批的从表里消失不算移出；研发事件只记事不改条目。"""
+        with Copy() as root:
+            def write(name, text):
+                path = os.path.join(root, 'research', name)
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(text)
+                return path
+            head = 'company,asset,indication,phase,source\n'
+            full = write('full.csv', head + 'lilly,LY0000001,Psoriasis,Phase 1,https://example.com/web\n'
+                                            'lilly,orforglipron,Obesity,Phase 3,https://example.com/web\n')
+            late = write('late.csv', head + 'lilly,orforglipron,Obesity,Submitted,https://example.com/10k\n'
+                                            'lilly,tirzepatide,Heart failure with preserved ejection fraction,Approved,https://example.com/10k\n'
+                                            'lilly,lepodisiran,Atherosclerotic cardiovascular disease,Phase 3,https://example.com/10k\n')
+            run(root, 'import-pipeline', full, '--as-of', '2026-07-01', '--snapshot', '--scope', 'lilly:web')
+            run(root, 'import-pipeline', late, '--as-of', '2026-08-01', '--snapshot', '--scope', 'lilly:10q')
+            later = write('later.csv', head + 'lilly,orforglipron,Obesity,Submitted,https://example.com/10q\n')
+            code, out = run(root, 'import-pipeline', later, '--as-of', '2026-11-01', '--snapshot', '--scope', 'lilly:10q')
+            self.assertEqual(code, 0, out)
+            db = DB(root)
+            live = {p['asset']: p for p in db.recs['pipe'] if p['co'] == 'lilly' and p.get('status') != 'removed'}
+            self.assertIn('LY0000001', live)                       # 另一个系列的条目不受影响
+            self.assertIn('tirzepatide', live)                     # 已获批的从后期表消失：仍在，不记移出
+            self.assertNotIn('lepodisiran', live)                  # 同一系列里消失的：移出
+            self.assertEqual(live['orforglipron']['scope'], 'lilly:10q')
+            kinds = {(c['kind'], c.get('asset')) for c in db.recs['pipechange'] if c['as_of'] == '2026-11-01'}
+            self.assertEqual(kinds, {('removed', 'lepodisiran')})
+            ev = write('ev.csv', 'company,asset,indication,phase,region,event,note,source\n'
+                                 'lilly,orforglipron,Obesity,Approved,US,approval,FDA approved,https://example.com/8k\n'
+                                 'lilly,retatrutide,Knee osteoarthritis pain,Phase 3,,readout+,TRIUMPH-4 met primary endpoint,https://example.com/8k\n'
+                                 'lilly,X,Y,,,launch,,https://example.com/8k\n')
+            code, out = run(root, 'import-pipeline', ev, '--as-of', '2026-11-05')
+            self.assertIn('研发事件 2', out)
+            self.assertIn('拒绝 1', out)
+            db = DB(root)
+            evs = [c for c in db.recs['pipechange'] if c['kind'] == 'event']
+            orf = next(c for c in evs if c['asset'] == 'orforglipron')
+            self.assertEqual((orf['event'], orf['to'], orf['region']), ('approval', 'approved', 'US'))
+            self.assertTrue(orf['pipe'].startswith('lilly.'))      # 对上了已有条目
+            self.assertNotIn('pipe', next(c for c in evs if c['asset'] == 'retatrutide'))
+            self.assertEqual(next(p for p in db.recs['pipe'] if p['asset'] == 'orforglipron')['phase'], 'filed')   # 事件不改条目
+            self.assertEqual(issues_of(DB(root), 'error'), [])
+
     def test_import_trials_merges_endpoints(self):
         with Copy() as root:
             csvp = os.path.join(root, 'research', 't.csv')

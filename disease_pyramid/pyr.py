@@ -1107,7 +1107,8 @@ def cmd_import_trials(db, a):
 
 def cmd_import_pipeline(db, a):
     from pyramid import pipeline as PL
-    return _import_generic(db, a, PL.import_pipeline, '公司管线', as_of=a.as_of or '', snapshot=a.snapshot, force=a.force)
+    return _import_generic(db, a, PL.import_pipeline, '公司管线', as_of=a.as_of or '', snapshot=a.snapshot, force=a.force,
+                           scope=a.scope or '')
 
 
 def cmd_pipeline(db, a):
@@ -1370,6 +1371,7 @@ def main(argv=None):
     p.add_argument('--as-of', help='这一期的期间或日期，如 2026-Q3（默认今天）')
     p.add_argument('--snapshot', action='store_true', help='文件是这家公司这一期的完整管线：上一期有、这一期没有的条目记为移出')
     p.add_argument('--force', action='store_true', help='用非官方来源覆盖已有官方来源（A）的条目')
+    p.add_argument('--scope', help='来源系列，如 lilly:10q；配合 --snapshot，只移出同一系列里消失的条目')
     p.add_argument('--strict', action='store_true')
     p.add_argument('--dry-run', action='store_true')
 

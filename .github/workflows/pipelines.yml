@@ -1,0 +1,71 @@
+# 公司管线采集：从年报 / 季报 / 公司管线文件 / 季度业绩公告里读出管线，导入疾病金字塔（见 agent/pipelines/）。
+#   Secrets：SEC_USER_AGENT、OPENAI_API_KEY；Variables（可选）：OPENAI_MODEL
+name: 公司管线采集
+on:
+  schedule:
+    - cron: "41 2 * * 1"     # 每周一 02:41 UTC；内容没变的来源直接跳过，不调 GPT
+  workflow_dispatch:
+    inputs:
+      company:
+        description: "只跑这些公司（金字塔 id，空格隔开；空 = 全部）"
+        required: false
+        default: ""
+      series:
+        description: "只跑这些来源系列（如 lilly:sec az:6k）"
+        required: false
+        default: ""
+      force:
+        description: "内容没变也重新处理"
+        type: boolean
+        default: false
+  push:
+    branches: [pipeline-collect]          # 开发分支试运行（合并前删掉这一段）
+    paths: ["agent/pipelines/**", ".github/workflows/pipelines.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: pipelines
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 缓存 SEC 归档文件（不会变）
+        uses: actions/cache@v6
+        with:
+          path: agent/.cache/pipelines
+          key: pipelines-v1-${{ github.run_id }}
+          restore-keys: pipelines-v1-
+      - run: pip install pypdf==6.21.4
+      - name: 单元测试
+        run: python -m unittest agent.tests.test_pipelines
+      - name: 采集并导入
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          COMPANIES: ${{ github.event_name == 'push' && 'lilly az' || inputs.company }}
+          SERIES: ${{ inputs.series }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=""
+          if [ -n "$COMPANIES" ]; then args="$args --company $COMPANIES"; fi
+          if [ -n "$SERIES" ]; then args="$args --series $SERIES"; fi
+          if [ "$FORCE" = "true" ]; then args="$args --force"; fi
+          python -m agent.pipelines.run $args
+      - name: 金字塔检查
+        working-directory: disease_pyramid
+        run: python pyr.py check | head -3 && python pyr.py pipeline ${{ github.event_name == 'push' && 'lilly az' || inputs.company }} | head -80
+      - name: 提交
+        run: |
+          git config user.name "pharma-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add disease_pyramid/data disease_pyramid/research/pipeline state/pipelines.json
+          if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
+          git commit -m "公司管线自动更新 $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

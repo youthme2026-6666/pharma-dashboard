@@ -15,7 +15,7 @@ from .indications import Resolver, low, norm, slug
 from .deals_trials import companies, find_company, sources_of
 
 PIPE_COLS = ['company', 'asset', 'code', 'inn', 'brand', 'drug', 'indication', 'disease', 'phase', 'region', 'mechanism', 'modality',
-             'area', 'partner', 'since', 'status', 'source', 'source_title', 'source_kind', 'conf', 'note']
+             'area', 'partner', 'since', 'status', 'source', 'source_title', 'source_kind', 'conf', 'note', 'event']
 PHASE_ORDER = ['preclin', 'p1', 'p2', 'p3', 'filed', 'approved']
 PIPE_PHASE = [
     ('approved', r'^(?:approved|launched|marketed|上市|已上市|获批|已获批)$|^(?:p4|phase\s*(?:4|iv)(?![0-9iv])|(?:iv|4|四)\s*期)'),
@@ -40,7 +40,9 @@ AREA_RULES = [  # (领域, 适应证或公司写的领域里出现的词)；先�
     ('rare', r'rare|hemat|haemat|hemophil|haemophil|sickle|thalass|anemia|anaemia|pnh|duchenne|fabry|gaucher|罕见|血友病|贫血|血液'),
 ]
 STATUS_SYN = {'active': ['', 'active', 'ongoing', '在研', '进行中'], 'removed': ['removed', 'discontinued', 'stopped', 'terminated', '移出', '终止', '停止', '撤出']}
-KIND_ZH = {'new': '新进入管线', 'up': '阶段推进', 'down': '阶段退回', 'removed': '移出管线', 'back': '重新出现'}
+KIND_ZH = {'new': '新进入管线', 'up': '阶段推进', 'down': '阶段退回', 'removed': '移出管线', 'back': '重新出现', 'event': '研发事件'}
+EVENTS = {'approval': '获批', 'filing': '递交上市申请', 'readout+': '读出达标', 'readout-': '读出未达标', 'start': '启动试验',
+          'stop': '终止', 'other': '其他'}
 SRC_KINDS = ('company', 'sec', 'ctgov', 'report', 'manual')
 
 
@@ -120,8 +122,12 @@ def _rank(p):
     return PHASE_ORDER.index(p) if p in PHASE_ORDER else -1
 
 
-def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False):
-    """返回 (报告行, 新增 ids, 更新 ids, 拒绝数)。只改内存，由调用方保存。"""
+def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False, scope=''):
+    """返回 (报告行, 新增 ids, 更新 ids, 拒绝数)。只改内存，由调用方保存。
+    snapshot：这份文件是这家公司这一期的完整管线（scope 给出时只对同一来源系列的条目算移出）；
+    已获批的条目从清单里消失不算移出（公司表格通常只列“近期获批”）。
+    带 event 列的行是研发事件（获批、递交、读出、终止…）：只记进变化，不新建、不改条目。"""
+    scope = norm(scope)
     R, cm = Resolver(db), companies(db)
     today = datetime.date.today().isoformat()
     as_of = norm(as_of) or today
@@ -131,8 +137,17 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False):
     by_id = {p['id']: p for p in db.recs['pipe']}
     had = {p['co'] for p in db.recs['pipe']}     # 导入前已有管线的公司；没有的是第一次导入
     known = {}                                  # 公司 -> {资产的各个名字: 键}
+    events = []
     for n, row in enumerate(rows, start=2):
         row = {k: norm(v) for k, v in row.items()}
+        if row.get('event'):
+            ev = _event(db, cm, row, n, as_of, by, R, known)
+            if isinstance(ev, str):
+                rejected += 1
+                rep.append(ev)
+            else:
+                events.append(ev)
+            continue
         errs = []
         co, e = find_company(db, cm, row.get('company'), False)
         if e:
@@ -181,7 +196,7 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False):
                'mod': mod_of(row.get('modality')) or mod_of(row.get('mechanism')), 'area': row.get('area') or '',
                'areaId': area_of(ind, row.get('area'), row.get('mechanism')), 'partner': row.get('partner') or '', 'since': row.get('since') or '',
                'status': st, 'src': {'url': urls[0] if urls else '', 'title': row.get('source_title') or '', 'date': as_of, 'kind': kind},
-               'conf': conf, 'by': by, 'checked': today, 'note': row.get('note') or ''}
+               'conf': conf, 'by': by, 'checked': today, 'note': row.get('note') or '', 'scope': scope}
         if re.search(r'/', row.get('phase') or ''):
             rec['note'] = ('；'.join(x for x in (rec['note'], f'原文阶段：{row.get("phase")}') if x))
         rec = {k: v for k, v in rec.items() if v not in (None, '')}
@@ -218,12 +233,17 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False):
     if snapshot:
         for co, ids in seen.items():
             for p in db.recs['pipe']:
-                if p['co'] == co and p['id'] not in ids and p.get('status') != 'removed':
+                if p['co'] == co and p['id'] not in ids and p.get('status') != 'removed' and p.get('phase') != 'approved' \
+                        and (not scope or p.get('scope', '') == scope):
                     p.update(status='removed', removed=as_of, checked=today)
                     changes.append((co, p['id'], p, 'removed', p.get('phase'), None))
                     upd.append(p['id'])
     first_import = {co for co in seen if co not in had}
     counts = {}
+    for ev in events:
+        ev['id'] = f'{ev["co"]}.{as_of}.{len([c for c in db.recs["pipechange"] if c["co"] == ev["co"] and c["as_of"] == as_of]) + 1}'
+        db.add('pipechange', ev)
+        counts['event'] = counts.get('event', 0) + 1
     for co, iid, p, kind, a, b in changes:
         if kind == 'new' and co in first_import:
             continue                            # 第一次导入这家公司：不把整张管线记成“新进入”
@@ -239,6 +259,38 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False):
     if new or upd:
         rep.append(f'对到已有药物 {matched} / {len(set(new + upd))} 条')
     return rep, new, sorted(set(upd)), rejected
+
+
+def _event(db, cm, row, n, as_of, by, R, known):
+    """一行研发事件 -> pipechange 记录（或拒绝原因）。对得上已有条目（同一资产、同一适应证）就连上。"""
+    errs = []
+    co, e = find_company(db, cm, row.get('company'), False)
+    if e:
+        errs.append(e)
+    if not (row.get('asset') or row.get('inn') or row.get('code')):
+        errs.append('asset / inn / code 至少填一个')
+    ev = low(row.get('event'))
+    if ev not in EVENTS:
+        errs.append(f'event“{row.get("event")}”不认识（可用：{" / ".join(EVENTS)}）')
+    ph = phase_of(row.get('phase')) if row.get('phase') else None
+    if row.get('phase') and not ph:
+        errs.append(f'阶段“{row.get("phase")}”不认识')
+    if errs:
+        return f'第 {n} 行 拒绝：' + '；'.join(errs)
+    drug = R.drug(*asset_names(row))[0]
+    if co not in known:
+        known[co] = known_names(db, co)
+    akey = asset_key(row, drug, known[co])
+    ind = row.get('indication') or ''
+    iid = item_id(co, akey, ind, row.get('region') or '') if ind else None
+    pipe = iid if iid and db.get('pipe', iid) else None
+    if not pipe and ind:
+        pipe = item_id(co, akey, ind, '') if db.get('pipe', item_id(co, akey, ind, '')) else None
+    urls = sources_of({'sources': row.get('source')})
+    rec = {'co': co, 'as_of': as_of, 'pipe': pipe, 'asset': row.get('asset') or row.get('inn') or row.get('code'), 'ind': ind,
+           'kind': 'event', 'event': ev, 'to': ph, 'region': row.get('region') or '', 'src': urls[0] if urls else '',
+           'note': row.get('note') or ''}
+    return {k: v for k, v in rec.items() if v}
 
 
 def summary(db, co):
