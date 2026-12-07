@@ -2,7 +2,89 @@
  "check_version": 3,
  "doc": "2026-H1-rep",
  "fiscal_year": 2026,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    10
+   ],
+   "inventories": [
+    6
+   ],
+   "receivables": [
+    7
+   ],
+   "short_term_investments": [
+    9
+   ],
+   "total_assets": [
+    5,
+    11
+   ],
+   "total_current_assets": [
+    11
+   ],
+   "total_current_liabilities": [
+    19
+   ],
+   "total_debt": [
+    15
+   ],
+   "total_equity": [
+    30
+   ],
+   "total_liabilities": [
+    19,
+    25
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    39
+   ],
+   "capex": [
+    26,
+    27
+   ],
+   "cfo": [
+    24
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    13
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    9
+   ],
+   "net_income": [
+    10
+   ],
+   "net_income_parent": [
+    11
+   ],
+   "pretax_income": [
+    8
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and bank balances"
@@ -14,7 +96,6 @@
     "Trade and bills receivables"
    ],
    "short_term_investments": [
-    "Financial assets at fair value through profit or loss",
     "Financial assets at fair value through profit or loss"
    ],
    "total_assets": [
@@ -30,8 +111,12 @@
    "total_debt": [
     "Convertible bonds"
    ],
+   "total_equity": [
+    "Total equity"
+   ],
    "total_liabilities": [
-    "Total current liabilities"
+    "Total current liabilities",
+    "Total non-current liabilities"
    ]
   },
   "cashflow": {
@@ -45,25 +130,55 @@
    "cfo": [
     "Net cash flows from operating activities"
    ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Diluted (RMB)"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax expense"
+   ],
+   "net_income": [
+    "PROFIT FOR THE PERIOD"
+   ],
+   "net_income_parent": [
+    "Attributable to owners of the parent"
+   ],
+   "pretax_income": [
+    "PROFIT BEFORE TAX"
+   ],
+   "revenue": [
+    "REVENUE"
+   ],
+   "rnd": [
+    "Research and development costs"
+   ],
+   "sga": [
+    "Selling and distribution expenses",
+    "Administrative expenses"
+   ]
   }
  },
- "kind": "report",
  "mapping_source": "沿用 2026-H1-ann 的对照（版式相同）；GPT 对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2026-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：资产负债表没有对到 total_equity"
- ],
+ "problems": [],
  "processed": "2026-12-07",
  "published": "2026-09-23",
  "restatement_texts": [
   "257,941 3,134,929 OTHER COMPREHENSIVE LOSS Other comprehensive loss that may be reclassified to profit or loss in subsequent periods: Exchange differences on translatio",
   "foreign operations (871,912) (86,108) Net other comprehensive loss that may be reclassified to profit or loss in subsequent periods (871,912) (86,108) OTHER COMPREHENSI"
  ],
- "retry_version": 3,
+ "retry_version": 4,
  "signatures": {
-  "balance": "8df7850dbc07ac93",
+  "balance": "965be0140e97317b",
   "cashflow": "6c62644b72f9d725",
   "income": "292168f00e614239"
  },
@@ -214,6 +329,60 @@
      "CURRENT LIABILITIES",
      "38,115,463",
      "35,505,417"
+    ],
+    [
+     "Lease liabilities",
+     "NON-CURRENT LIABILITIES",
+     "134,366",
+     "47,624"
+    ],
+    [
+     "Deferred tax liabilities",
+     "NON-CURRENT LIABILITIES",
+     "192,221",
+     "72,299"
+    ],
+    [
+     "Other non-current liabilities",
+     "NON-CURRENT LIABILITIES",
+     "20,807",
+     "21,043"
+    ],
+    [
+     "Total non-current liabilities",
+     "NON-CURRENT LIABILITIES",
+     "347,394",
+     "140,966"
+    ],
+    [
+     "NET ASSETS",
+     "NON-CURRENT LIABILITIES",
+     "37,768,069",
+     "35,364,451"
+    ],
+    [
+     "Share capital",
+     "Equity attributable to owners of the parent",
+     "53",
+     "53"
+    ],
+    [
+     "Treasury shares",
+     "Equity attributable to owners of the parent",
+     "(5,188)",
+     "(2,885)"
+    ],
+    [
+     "Reserves",
+     "Equity attributable to owners of the parent",
+     "37,773,204",
+     "35,367,283"
+    ],
+    [
+     "Total equity",
+     "Equity attributable to owners of the parent",
+     "37,768,069",
+     "35,364,451"
     ]
    ],
    "pages": [
@@ -641,9 +810,92 @@
    "unit_text": "For the six months ended 30 June 2026\nNotes 2026 2025\n(Unaudited) (Unaudited)\nRMB '000 RMB '000\nFor the six months ended 30 June 2026\nNotes 2026 2025\n(Unaudited) (Unaudited)\nRMB '000 RMB '000\nREVENUE 4 8,304,007 7,433,559\nCost of sales (671,083) (660,786)\nGross profit 7,632,924 6,772,773\nOther income 4 1,318,260 578,413\nSelling and distribution expenses (1,860,652) (1,817,936)\nAdministrative expenses (326,441) (342,770)\nResearch and development costs (1,739,380) (1,440,841)\nOther expenses 4 (15,369) (61,487)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "INTERIM REPORT 2026",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB '000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300685.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 37382.899,
+    "equity_parent": 37768.069,
+    "inventories": 686.022,
+    "receivables": 3156.378,
+    "short_term_investments": 0.0,
+    "total_assets": 46605.456,
+    "total_current_assets": 41458.191,
+    "total_current_liabilities": 8489.993,
+    "total_debt": 4084.806,
+    "total_equity": 37768.069,
+    "total_liabilities": 8837.387
+   },
+   "prior": {
+    "cash": 31548.668,
+    "equity_parent": 35364.451,
+    "inventories": 608.922,
+    "receivables": 3060.5170000000003,
+    "short_term_investments": 17.612000000000002,
+    "total_assets": 39900.351,
+    "total_current_assets": 35555.342000000004,
+    "total_current_liabilities": 4394.934,
+    "total_debt": 40.501,
+    "total_equity": 35364.451,
+    "total_liabilities": 4535.900000000001
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 12.712,
+    "capex": 387.42,
+    "cfo": 2337.103,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": -0.0,
+    "capex": 226.435,
+    "cfo": 3605.48,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 671.083,
+    "eps_diluted": 0.7,
+    "gross_profit": 7632.924,
+    "income_tax": 751.4010000000001,
+    "net_income": 4257.941,
+    "net_income_parent": 4257.941,
+    "operating_income": null,
+    "pretax_income": 5009.342000000001,
+    "revenue": 8304.007,
+    "rnd": 1739.38,
+    "sga": 2187.093
+   },
+   "prior": {
+    "cost_of_sales": 660.7860000000001,
+    "eps_diluted": 0.53,
+    "gross_profit": 6772.773,
+    "income_tax": 553.223,
+    "net_income": 3134.929,
+    "net_income_parent": 3134.929,
+    "operating_income": null,
+    "pretax_income": 3688.152,
+    "revenue": 7433.559,
+    "rnd": 1440.8410000000001,
+    "sga": 2160.706
+   }
+  }
+ },
  "warnings": []
 }

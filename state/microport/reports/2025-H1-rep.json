@@ -20,7 +20,7 @@
    ],
    "total_assets": [
     "[小计 2，含上一行“Other non-current assets”] Non-current assets",
-    "[小计 2，含上一行“Assets classified as held-for-sale”] Current assets"
+    "[小计] Current assets"
    ],
    "total_current_assets": [
     "[小计] Current assets"
@@ -93,7 +93,7 @@
  "parse_version": 2,
  "period_end": "2025-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：资产负债表：流动资产净值 ≠ 流动资产 − 流动负债（期末）；资产负债表：流动资产净值 ≠ 流动资产 − 流动负债（上期末）"
+  "GPT 的对照没通过核对（问了 2 次）：dividends_paid 对到的行“Payment of dividends to non-controlling ”行名不符合（dividends_paid 应是：单独列出的支付股利 / Dividends paid（A 股“分配股利、利润或偿付利息支付的现金”混有利息，不要用）；报表没有这样的行就给空数组）"
  ],
  "processed": "2026-12-07",
  "published": "2025-09-25",
@@ -112,7 +112,7 @@
   "7,281 Note: The comparative information of segment reporting has been re-presented to reflect the changes in allocation of resources and assessment of performa",
   "ginal purchase price plus per annum interest of 8%. Pursuant to the amended and restated memorandum and articles of association of CRM Cayman, no preferred shares ma"
  ],
- "retry_version": 3,
+ "retry_version": 4,
  "signatures": {
   "balance": "3b87ed6833ead64c",
   "cashflow": "d320598fb308c318",
