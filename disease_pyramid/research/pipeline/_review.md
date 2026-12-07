@@ -1,13 +1,17 @@
 # 管线核对清单
 
-共 103 份原始文件、618 个资产、1106 条资产 × 适应证（在研 725、已上市 171、未再列出 209、已终止 1）。
+共 111 份原始文件、755 个资产、1394 条资产 × 适应证（在研 992、已上市 192、未再列出 209、已终止 1）。
 
-待确认：别名冲突 1；疑似同一资产 6；疑似重复适应证 42；阶段倒退 6；未再列出 38；来源说法不一 2；读取质量 7
+待确认：别名冲突 2；疑似同一资产 6；疑似重复适应证 44；阶段倒退 6；未再列出 38；来源说法不一 2；读取质量 12
 
 回复方式：在这个 issue 下评论，一行一条，写编号加处理意见，例如“a1b2c3d4 合并”“e5f6a7b8 不是”“0c1d2e3f 终止”。“合并 / 是同一个”“不是 / 分开 / 保持”会自动转成裁定并重算；其他意见我看到后处理。
 
-## 别名冲突（1）
+## 别名冲突（2）
 
+- [ ] `28d2ff11` **Anbentiamab injection 的名字被归成一个资产，但出现了多个通用名：anbenitamab injection、anbentiamab injection**
+  - 2026-04-28 cspc:hkex：“In February 2026, the first site was initiated in the phase III clinical trial conducted in China of anbentiamab injection in combination with docetaxel (albumin-bound) and chemotherapy for the neoadj” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf)
+  - 2026-04-28 cspc:hkex：“In April 2025, the last subject was enrolled in the phase III clinical trial conducted in China of anbentiamab injection in combination with docetaxel (albumin-bound) compared with trastuzumab and per” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf)
+  - 建议：如果其实是两个药，回复“不是”，我把它们分开
 - [ ] `25e205c7` **datopotamab deruxtecan 的名字被归成一个资产，但对到多个金字塔药物：a_daiichi_datopotamab_deruxtecan_ds_10、datopotamab_deruxtecan**
   - 2022-02-22 az:20f：“datopotamab deruxtecan TROPION-Lung01 | | TROP2 targeting antibody drug conjugate | | 2L+ NSCLC without actionable genomic mutations” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm)
   - 2023-02-21 az:20f：“datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1st-line NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) | | >2024” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm)
@@ -40,8 +44,16 @@
   - 2023-02-21 az:20f：“volrustomig + lenvatinib | | PD-1/CTLA-4 bispecific mAb + VEGF | | | | advanced renal cell carcinoma” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm)
   - 建议：是同一个就回复“合并”，不是就回复“不是”
 
-## 疑似重复适应证（42，先列最近的 15 条）
+## 疑似重复适应证（44，先列最近的 15 条）
 
+- [ ] `a129d401` **Sonrotoclax：“TN CLL/SLL”（在研）和“301 TN CLL”（在研）可能是同一个适应证**
+  - 2026-02-26 beone:10k：“Initial results from an ongoing Phase 1/1b study (NCT04277637) were presented at ASH 2025. Sonrotoclax plus obinutuzumab was generally well-tolerated in patients with TN CLL/SLL” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
+  - 2026-12-07 beone:pipeline-pdf：“Sonrotoclax BCL2i  301 TN CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
+- [ ] `b247f4ea` **Xaluritamig：“Prostate cancer”（在研）和“20180146 mCRPC”（在研）可能是同一个适应证**
+  - 2026-02-26 beone:10k：“Xaluritamig | | | Prostate cancer | | | Phase 1 | | | Mainland China” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
+  - 2026-12-07 beone:pipeline-pdf：“Xaluritamig2 STEAP1xCD3 BiTE®  20180146 mCRPC” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
 - [ ] `cbbdfa89` **enfortumab vedotin：“Cisplatin-eligible muscle-invasive bladder cancer”（在研）和“MIBC bladder sparing”（在研）可能是同一个适应证**
   - 2026-02-26 pfizer:10k：“Padcev (enfortumab vedotin-ejfv)(a) | | | Cisplatin-eligible muscle-invasive bladder cancer” [原文](https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm)
   - 2026-11-03 pfizer:10q：“LATE-STAGE CLINICAL PROGRAMS FOR ADDITIONAL USES AND DOSAGE FORMS FOR IN-LINE AND IN-REGISTRATION PRODUCTS | | | Padcev (enfortumab vedotin)(a) | | | MIBC bladder sparing” [原文](https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm)
@@ -93,14 +105,6 @@
 - [ ] `4c44d536` **Tirzepatide：“Type 2 diabetes”（已上市）和“reduce cardiovascular risk in type 2 diabetes”（已上市）可能是同一个适应证**
   - 2022-02-23 lilly:10k：“Tirzepatide | | | Type 2 diabetes | | | Submitted | | | Submitted in the U.S. using a priority review voucher and in Europe and Japan in 2021.” [原文](https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm)
   - 2026-10-29 lilly:10q：“Tirzepatide (Mounjaro) | | | The FDA approved tirzepatide to reduce cardiovascular risk in type 2 diabetes.” [原文](https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm)
-  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `7338aa45` **STX-478：“treatment of breast cancer and other advanced solid tumors”（在研）和“PI3Kα inhibitor for the treatment of breast cancer and other advanced solid tumors”（在研）可能是同一个适应证**
-  - 2025-10-30 lilly:10q：“Scorpion Therapeutics, Inc. (Scorpion) | | | STX-478, PI3Kα inhibitor for the treatment of breast cancer and other advanced solid tumors | | | March 2025 | | | | | | Phase 1 | | | | | | 1,412.0” [原文](https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm)
-  - 2026-08-05 lilly:10q：“Scorpion Therapeutics, Inc. (Scorpion) | | | STX-478, PI3Kα inhibitor for the treatment of breast cancer and other advanced solid tumors | | | March 2025 | | | | | | Phase 1” [原文](https://www.sec.gov/Archives/edgar/data/59478/000005947826000081/lly-20260630.htm)
-  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `6966aeb6` **Sofetabart mipitecan：“Platinum-resistant ovarian cancer”（在研）和“platinum-sensitive ovarian cancer”（在研）可能是同一个适应证**
-  - 2026-02-12 lilly:10k：“Sofetabart mipitecan (FRα ADC)(3) | | | Platinum-resistant ovarian cancer | | | Phase 3 | | | Phase 3 trial was initiated.” [原文](https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm)
-  - 2026-04-30 lilly:10q：“A Phase 3 trial was initiated for sofetabart mipitecan for platinum-sensitive ovarian cancer.” [原文](https://www.sec.gov/Archives/edgar/data/59478/000005947826000045/lly-20260331.htm)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
 
 ## 阶段倒退（6）
@@ -188,10 +192,22 @@
   - 2024-02-20 az:20f：“Breztri/Trixeo (PT010) KALOS LOGOS | | LABA/LAMA/ICS | | asthma | | | | 2025 |” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm)
   - 建议：以完整清单为准；需要的话忽略错的那一行
 
-## 读取质量（7）
+## 读取质量（12）
 
+- [ ] `57504ef6` **amgen:pipeline-pdf 2026-12-07：原文核对丢弃了 41 / 43 行**
+  - [amgen:pipeline-pdf 2026-12-07](https://www.amgenpipeline.com/-/media/Themes/Amgen/amgenpipeline-com/amgenpipeline-com/PDF/amgen-pipeline-chart.pdf)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
+- [ ] `92aba9a6` **beone:pipeline-pdf 2026-12-07：原文核对丢弃了 24 / 72 行**
+  - [beone:pipeline-pdf 2026-12-07](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
 - [ ] `1cb827a1` **regeneron:10q 2026-10-30：原文核对丢弃了 23 / 76 行**
   - [regeneron:10q 2026-10-30](https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
+- [ ] `ef18d517` **sinobiopharm:hkex 2026-04-29：原文核对丢弃了 12 / 23 行**
+  - [sinobiopharm:hkex 2026-04-29](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042901036.pdf)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
+- [ ] `cfcd79cc` **beone:10k 2026-02-26：原文核对丢弃了 27 / 73 行**
+  - [beone:10k 2026-02-26](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 建议：检查这份文件的抽取（换了格式、表格没读全）
 - [ ] `a8cba971` **pfizer:10k 2026-02-26：原文核对丢弃了 25 / 53 行**
   - [pfizer:10k 2026-02-26](https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm)
@@ -208,8 +224,11 @@
 - [ ] `55732a03` **bms:10k 2026-02-11：原文核对丢弃了 64 / 164 行**
   - [bms:10k 2026-02-11](https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm)
   - 建议：检查这份文件的抽取（换了格式、表格没读全）
+- [ ] `956f9b71` **novartis:20f 2026-02-04：原文核对丢弃了 45 / 50 行**
+  - [novartis:20f 2026-02-04](https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
 - [ ] `abb678e8` **az:20f 2022-02-22：原文核对丢弃了 72 / 171 行**
   - [az:20f 2022-02-22](https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm)
   - 建议：检查这份文件的抽取（换了格式、表格没读全）
 
-还有 50 条没列出，见仓库里的 disease_pyramid/research/pipeline/_review.json。
+还有 52 条没列出，见仓库里的 disease_pyramid/research/pipeline/_review.json。

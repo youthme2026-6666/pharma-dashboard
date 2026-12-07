@@ -53,6 +53,55 @@
   "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"different-asset\",\"a\":\"dato-dxd\",\"b\":\"datroway\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
  },
  {
+  "id": "28d2ff11",
+  "type": "alias-conflict",
+  "co": "cspc",
+  "aid": "cspc.anbentiamab_injection",
+  "title": "Anbentiamab injection 的名字被归成一个资产，但出现了多个通用名：anbenitamab injection、anbentiamab injection",
+  "names": [
+   [
+    [
+     "Anbenitamab injection",
+     "inn"
+    ],
+    [
+     "Anbentiamab injection",
+     "inn"
+    ],
+    [
+     "KN026",
+     "code"
+    ]
+   ]
+  ],
+  "evidence": [
+   {
+    "date": "2026-04-28",
+    "series": "cspc:hkex",
+    "quote": "In February 2026, the first site was initiated in the phase III clinical trial conducted in China of anbentiamab injection in combination with docetaxel (albumin-bound) and chemotherapy for the neoadjuvant treatment of HER2-positive breast cancer.",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf"
+   },
+   {
+    "date": "2026-04-28",
+    "series": "cspc:hkex",
+    "quote": "In April 2025, the last subject was enrolled in the phase III clinical trial conducted in China of anbentiamab injection in combination with docetaxel (albumin-bound) compared with trastuzumab and pertuzumab in combination with docetaxel injection for the first-line treatment of HER2-positive breast",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf"
+   },
+   {
+    "date": "2026-04-28",
+    "series": "cspc:hkex",
+    "quote": "In July 2025, the clinical study summary report was completed for the phase II/III clinical trial conducted in China of anbentiamab injection in combination with paclitaxel or irinotecan for the treatment of HER2-positive gastric cancer in second line and beyond (including gastroesophageal junction ",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf"
+   }
+  ],
+  "suggest": "如果其实是两个药，回复“不是”，我把它们分开",
+  "pair": {
+   "a": "anbenitamab injection",
+   "b": "anbentiamab injection"
+  },
+  "cmd": "add ruling --json '{\"co\":\"cspc\",\"type\":\"different-asset\",\"a\":\"anbenitamab injection\",\"b\":\"anbentiamab injection\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
   "id": "ffa51759",
   "type": "same-asset?",
   "co": "az",
@@ -381,6 +430,62 @@
    "b": "neoadjuvant high-risk HER2+ early breast cancer"
   },
   "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"trastuzumab deruxtecan\",\"a\":\"neoadjuvant HER2+ breast cancer\",\"b\":\"neoadjuvant high-risk HER2+ early breast cancer\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "a129d401",
+  "type": "dup-indication?",
+  "co": "beone",
+  "aid": "beone.sonrotoclax",
+  "title": "Sonrotoclax：“TN CLL/SLL”（在研）和“301 TN CLL”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "beone:10k",
+    "quote": "Initial results from an ongoing Phase 1/1b study (NCT04277637) were presented at ASH 2025. Sonrotoclax plus obinutuzumab was generally well-tolerated in patients with TN CLL/SLL",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm"
+   },
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "Sonrotoclax BCL2i  301 TN CLL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Sonrotoclax",
+   "a": "TN CLL/SLL",
+   "b": "301 TN CLL"
+  },
+  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Sonrotoclax\",\"a\":\"TN CLL/SLL\",\"b\":\"301 TN CLL\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "b247f4ea",
+  "type": "dup-indication?",
+  "co": "beone",
+  "aid": "beone.a_amgen_amg_509",
+  "title": "Xaluritamig：“Prostate cancer”（在研）和“20180146 mCRPC”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "beone:10k",
+    "quote": "Xaluritamig | | | Prostate cancer | | | Phase 1 | | | Mainland China",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm"
+   },
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "Xaluritamig2 STEAP1xCD3 BiTE®  20180146 mCRPC",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Xaluritamig",
+   "a": "Prostate cancer",
+   "b": "20180146 mCRPC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Xaluritamig\",\"a\":\"Prostate cancer\",\"b\":\"20180146 mCRPC\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "784185aa",
@@ -2419,6 +2524,22 @@
   "cmd": ""
  },
  {
+  "id": "57504ef6",
+  "type": "quality",
+  "co": "amgen",
+  "title": "amgen:pipeline-pdf 2026-12-07：原文核对丢弃了 41 / 43 行",
+  "evidence": [
+   {
+    "date": "2026-12-07",
+    "series": "amgen:pipeline-pdf",
+    "quote": "",
+    "url": "https://www.amgenpipeline.com/-/media/Themes/Amgen/amgenpipeline-com/amgenpipeline-com/PDF/amgen-pipeline-chart.pdf"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
   "id": "abb678e8",
   "type": "quality",
   "co": "az",
@@ -2429,6 +2550,38 @@
     "series": "az:20f",
     "quote": "",
     "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "cfcd79cc",
+  "type": "quality",
+  "co": "beone",
+  "title": "beone:10k 2026-02-26：原文核对丢弃了 27 / 73 行",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "beone:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "92aba9a6",
+  "type": "quality",
+  "co": "beone",
+  "title": "beone:pipeline-pdf 2026-12-07：原文核对丢弃了 24 / 72 行",
+  "evidence": [
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
    }
   ],
   "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
@@ -2467,6 +2620,22 @@
   "cmd": ""
  },
  {
+  "id": "956f9b71",
+  "type": "quality",
+  "co": "novartis",
+  "title": "novartis:20f 2026-02-04：原文核对丢弃了 45 / 50 行",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "novartis:20f",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
   "id": "a8cba971",
   "type": "quality",
   "co": "pfizer",
@@ -2493,6 +2662,22 @@
     "series": "regeneron:10q",
     "quote": "",
     "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "ef18d517",
+  "type": "quality",
+  "co": "sinobiopharm",
+  "title": "sinobiopharm:hkex 2026-04-29：原文核对丢弃了 12 / 23 行",
+  "evidence": [
+   {
+    "date": "2026-04-29",
+    "series": "sinobiopharm:hkex",
+    "quote": "",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042901036.pdf"
    }
   ],
   "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
