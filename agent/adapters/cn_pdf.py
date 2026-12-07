@@ -1917,8 +1917,13 @@ def run_update(company, ctx, source):
 def finish(company, ctx, records, res, done, source):
     """核对每份报告的结果和跨报告一致性，生成统一格式的行。"""
     fye = company.get("fiscal_year_end_month", 12)
+    covered = {(r.get("fiscal_year"), r.get("months")) for r in records.values() if r.get("status") == "ok" and r.get("kind") == "report"}
     for r in sorted(records.values(), key=lambda r: r["published"]):
-        if r.get("status") == "failed":
+        if r.get("status") == "failed" and r.get("kind") == "announcement" and (r.get("fiscal_year"), r.get("months")) in covered:
+            # 业绩公告是同一期间完整报告的摘要：报告已经通过核对时，公告读不出来不影响数据（不用公告的数），只提醒
+            res.warnings.append("%s：没读出来，同一期间的报告已通过核对，用报告的数（%s）" % (
+                r["title"], "；".join(r.get("problems", [])[:2])))
+        elif r.get("status") == "failed":
             res.check("%s 核对" % r["title"], False, "；".join(r.get("problems", [])[:6]) + "（%s）" % r["url"])
         elif r.get("status") == "no_statements":
             res.warnings.append("%s：%s（%s）" % (r["title"], "；".join(r.get("problems", [])), r["url"]))
