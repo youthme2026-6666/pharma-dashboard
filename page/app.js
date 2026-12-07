@@ -24,7 +24,7 @@ const PER_ZH = CO.half ? '半年' : '季度';
 const termEn = (k) => enOf('terms', TERM[k] || k);
 const TYPE_ORDER = ['获批', '并购', '业绩说明', '定价与可及', '临床', '产能'];
 const TYPE_SYMBOL = { 获批: d3.symbolCircle, 并购: d3.symbolDiamond, 业绩说明: d3.symbolSquare, 定价与可及: d3.symbolTriangle, 临床: d3.symbolStar, 产能: d3.symbolCross };
-const DEFAULTS = { tv: 'area', tm: 'total', tg: 'q', ol: 'margin', cv: 'area', rg: 'Total Revenue', hm: 'rev', cmp: 'yoy', et: '全部', bsv: 'assets' };
+const DEFAULTS = { tv: 'area', tm: 'total', tg: 'q', ol: 'margin', cv: 'area', rg: 'Total Revenue', hm: 'rev', hg: 'q', cmp: 'yoy', et: '全部', bsv: 'assets', bg: 'q' };
 const FLOW = { cost_of_sales: ['营业成本', 4], rnd: ['研发', 1], msa: [lbl('flow_msa', '销售及管理'), 2], acquired_iprd: ['外购在研项目', 3], impairment_restructuring: ['减值与重组', 6], other_opex: ['其他营业费用', 6], other_expense: ['其他净支出', 7], income_tax: ['所得税', 5], net_income: ['净利润', 0] };
 const PRV_KEYS = [['volume', '销量', 0], ['price', '价格', 3], ['rate', '汇率', 6]];
 // 热力图只列出最近 HEAT_WINDOW 个季度收入合计不少于 HEAT_MIN（百万美元）的产品。
@@ -255,6 +255,19 @@ const markPeriod = (g, x, per, y0, y1) => {
   const off = (x.step() - x.bandwidth()) / 2;
   const x0 = x(qs[0]) - off, x1 = x(qs[qs.length - 1]) + x.bandwidth() + off;
   g.append('rect').attr('x', x0).attr('width', x1 - x0).attr('y', y0).attr('height', y1 - y0).style('fill', 'var(--color-fg)').attr('fill-opacity', 0.07).attr('rx', 3);
+};
+// 年度视图：一年里已公布的期间数（不满一年的年份在横轴上标 *）；标出所选期间所在的那一年
+const periodsInYear = (y) => allQ().filter((q) => q.startsWith(y)).length;
+const yearTick = (y) => (periodsInYear(y) < PPY ? `${y}*` : y);
+const yearTip = (y) => {
+  const n = periodsInYear(y);
+  return `${y}${FY}${n < PPY ? (CO.half ? '（上半年）' : `（前 ${n} 个季度）`) : ''}`;
+};
+const markYear = (g, x, per, y0, y1) => {
+  const yp = String(per || '').slice(0, 4);
+  if (x(yp) == null) return;
+  const off = (x.step() - x.bandwidth()) / 2;
+  g.append('rect').attr('x', x(yp) - off).attr('width', x.step()).attr('y', y0).attr('height', y1 - y0).style('fill', 'var(--color-fg)').attr('fill-opacity', 0.07).attr('rx', 3);
 };
 const refreshHover = () => {
   dash.draw('mixdonut');
@@ -801,10 +814,12 @@ dash.draw('bsbars', (el) => {
 dash.draw('bstrend', (el) => {
   if (!guard(el, ['bs_lines', 'bs_kpi'], 'chart')) return;
   const defs = param('bsv') === 'claims' ? BS_CLAIMS : BS_ASSETS;
-  const rows = rowsOf('bs_lines').filter((r) => r.kind === 'q');
+  const yearly = param('bg') === 'y', kind = yearly ? 'y' : 'q';
+  const rows = rowsOf('bs_lines').filter((r) => r.kind === kind);
   const quarters = [...new Set(rows.map((r) => r.period))].sort();
   const by = new Map(rows.map((r) => [`${r.period}|${r.line}`, Number(r.value)]));
-  const ratio = new Map(rowsOf('bs_kpi').filter((r) => r.kind === 'q').map((r) => [r.period, Number(r.liab_ratio)]));
+  const asOf = new Map(rows.map((r) => [r.period, r.as_of]));
+  const ratio = new Map(rowsOf('bs_kpi').filter((r) => r.kind === kind && r.liab_ratio != null && r.liab_ratio !== '').map((r) => [r.period, Number(r.liab_ratio)]));
   el.replaceChildren();
   if (!quarters.length) return;
   const table = quarters.map((q) => {
@@ -827,7 +842,7 @@ dash.draw('bstrend', (el) => {
   const g = svg.append('g');
   g.append('g').selectAll('line').data(ticks).join('line').attr('x1', leftW).attr('x2', W - rightW).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
   g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => fInt(t));
-  markPeriod(g, x, selPer(), topY - 4, bottom);
+  (yearly ? markYear : markPeriod)(g, x, selPer(), topY - 4, bottom);
   layers.forEach((layer) => {
     const def = defs.find((d) => d[0] === layer.key);
     g.append('g').style('fill', bsColor(def[2])).attr('fill-opacity', def[3]).selectAll('rect').data(layer).join('rect')
@@ -837,7 +852,8 @@ dash.draw('bstrend', (el) => {
   const cx = (d) => x(d.q) + x.bandwidth() / 2;
   g.append('path').attr('d', d3.line().x(cx).y((d) => yR(d.v))(pts)).style('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-opacity', 0.75).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
   g.append('g').attr('class', 'ly-tick').selectAll('text').data([0, 0.5, 1]).join('text').attr('x', W - rightW + 8).attr('y', (t) => yR(t)).attr('dy', '0.32em').text((t) => fPct0(t));
-  yearLabels(g.append('g').attr('class', 'ly-tick'), quarters, x, H - 6);
+  if (yearly) g.append('g').attr('class', 'ly-tick').selectAll('text').data(quarters).join('text').attr('x', (p) => x(p) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(yearTick);
+  else yearLabels(g.append('g').attr('class', 'ly-tick'), quarters, x, H - 6);
   const tip = makeTip(el);
   const hoverBand = g.append('rect').attr('y', topY - 4).attr('height', bottom - topY + 4).attr('width', step).style('fill', 'var(--color-fg)').attr('fill-opacity', 0).attr('rx', 3).attr('pointer-events', 'none');
   g.append('g').selectAll('rect').data(table).join('rect').attr('x', (o) => x(o.period) - off).attr('width', step).attr('y', 0).attr('height', bottom).attr('fill', 'transparent').style('cursor', 'pointer')
@@ -845,7 +861,7 @@ dash.draw('bstrend', (el) => {
       hoverBand.attr('x', x(o.period) - off).attr('fill-opacity', 0.05);
       const [px, py] = d3.pointer(event, el);
       showTip(tip, el, px, py, (t) => {
-        tipHead(t, `${perName(o.period)}末`);
+        tipHead(t, yearly ? (periodsInYear(o.period) < PPY ? `${o.period}${FY}（截至 ${asOf.get(o.period)}）` : `${o.period}${FY}末`) : `${perName(o.period)}末`);
         defs.slice().reverse().forEach(([key, label, ci]) => {
           if (!o[key]) return;
           tipLine(t, bsColor(ci), label, `${fYi(o[key])} 亿`);
@@ -1045,25 +1061,30 @@ dash.draw('heatmin', (el) => {
 // ---------- 产品热力图 ----------
 dash.draw('heat', (el) => {
   if (!guard(el, ['product_p'], 'chart')) return;
-  const hm = param('hm');
-  const rows = rowsOf('product_p').filter((r) => r.kind === 'q');
-  const quarters = [...new Set(rows.map((r) => r.period))].sort();
+  const hm = param('hm'), yearly = param('hg') === 'y';
+  const qrows = rowsOf('product_p').filter((r) => r.kind === 'q');
+  const quarters = [...new Set(qrows.map((r) => r.period))].sort();
   const recent = new Set(quarters.slice(-HEAT_WINDOW));
-  const ttm = d3.rollup(rows.filter((r) => recent.has(r.period)), (v) => d3.sum(v, (r) => Number(r.total)), (r) => r.product);
-  const areaOf = new Map(rows.map((r) => [r.product, r.area]));
+  // 列哪些产品：两种视图都按最近几个季度的收入选，切换时行不变
+  const ttm = d3.rollup(qrows.filter((r) => recent.has(r.period)), (v) => d3.sum(v, (r) => Number(r.total)), (r) => r.product);
+  const areaOf = new Map(qrows.map((r) => [r.product, r.area]));
+  const rows = yearly ? rowsOf('product_p').filter((r) => r.kind === 'y') : qrows;
+  const periods = yearly ? [...new Set(rows.map((r) => r.period))].sort() : quarters;
   const prods = [...ttm.entries()].filter(([p, v]) => v >= HEAT_MIN && !p.startsWith('Other')).sort((a, b) => AREAS.indexOf(areaOf.get(a[0])) - AREAS.indexOf(areaOf.get(b[0])) || b[1] - a[1]).map((e) => e[0]);
   el.replaceChildren();
   if (!prods.length) return;
   const cell = new Map(rows.map((r) => [`${r.period}|${r.product}`, r]));
-  const rowMax = new Map(prods.map((p) => [p, d3.max(quarters, (q) => Math.max(0, Number((cell.get(`${q}|${p}`) || {}).total || 0))) || 1]));
+  const rowMax = new Map(prods.map((p) => [p, d3.max(periods, (q) => Math.max(0, Number((cell.get(`${q}|${p}`) || {}).total || 0))) || 1]));
   const W = Math.max(320, el.clientWidth || 720), rowH = 20, top = 20, H = top + prods.length * rowH + 4;
   const svg = svgIn(el, W, H);
   const labW = Math.ceil(textWidth(svg, prods, 'ly-tick')) + 20;
-  const x = d3.scaleBand(quarters, [labW, W - 2]).paddingInner(0.08);
+  const x = d3.scaleBand(periods, [labW, W - 2]).paddingInner(0.08);
   const y = d3.scaleBand(prods, [top, top + prods.length * rowH]).paddingInner(0.14);
   const g = svg.append('g');
-  yearLabels(g.append('g').attr('class', 'ly-tick'), quarters, x, 12);
-  const p0 = selP(), qs0 = quartersIn(selPer()).filter((q) => x(q) != null);
+  if (yearly) g.append('g').attr('class', 'ly-tick').selectAll('text').data(periods).join('text').attr('x', (p) => x(p) + x.bandwidth() / 2).attr('y', 12).attr('text-anchor', 'middle').text(yearTick);
+  else yearLabels(g.append('g').attr('class', 'ly-tick'), quarters, x, 12);
+  const p0 = selP(), yp0 = selPer().slice(0, 4);
+  const qs0 = yearly ? (x(yp0) != null ? [yp0] : []) : quartersIn(selPer()).filter((q) => x(q) != null);
   prods.forEach((p) => {
     g.append('circle').attr('cx', 5).attr('cy', y(p) + y.bandwidth() / 2).attr('r', 3.5).style('fill', areaColor(areaOf.get(p)));
     const t = g.append('text').attr('class', 'ly-tick ly-heat-label').attr('x', 14).attr('y', y(p) + y.bandwidth() / 2).attr('dy', '0.32em').text(p).style('cursor', 'pointer').on('click', () => dash.setParams({ p }));
@@ -1074,7 +1095,7 @@ dash.draw('heat', (el) => {
     g.append('rect').attr('x', x0).attr('width', x1 - x0).attr('y', top - 2).attr('height', prods.length * rowH + 2).style('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-opacity', 0.5).attr('rx', 2);
   }
   const cells = [];
-  prods.forEach((p) => quarters.forEach((q) => {
+  prods.forEach((p) => periods.forEach((q) => {
     const c = cell.get(`${q}|${p}`);
     if (c) cells.push(c);
   }));
@@ -1097,9 +1118,9 @@ dash.draw('heat', (el) => {
     .on('pointerenter pointermove', (event, c) => {
       const [px, py] = d3.pointer(event, el);
       showTip(tip, el, px, py, (t) => {
-        tipHead(t, `${c.product} · ${perName(c.period)}`);
+        tipHead(t, `${c.product} · ${yearly ? yearTip(c.period) : perName(c.period)}`);
         tipLine(t, areaColor(c.area), '收入', `${fNum(Number(c.total))} 百万${CUR}`);
-        tipLine(t, null, '同比', c.yoy == null ? '—' : fSPct(Number(c.yoy)));
+        tipLine(t, null, yearly && periodsInYear(c.period) < PPY ? '同比（相同期间）' : '同比', c.yoy == null ? '—' : fSPct(Number(c.yoy)));
         tipLine(t, null, '占总营收', fPct(Number(c.share)));
       });
     })

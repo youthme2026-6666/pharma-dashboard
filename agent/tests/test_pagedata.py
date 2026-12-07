@@ -140,6 +140,8 @@ class TestPageData(unittest.TestCase):
         self.assertNotIn('data-co="growth"', body)                      # 没有价格/销量拆分，整块删掉
         self.assertNotIn('data-co="eps-ng"', body)
         self.assertIn('data-draw="mixname"', body)
+        for param in ("tg", "hg", "bg"):                                 # 收入趋势、产品热力图、资产负债结构趋势都能切季度 / 年度
+            self.assertIn('data-param="%s" data-value="y">年度</button>' % param, body)
         self.assertEqual(body.count("<article"), body.count("</article>"))
         self.assertEqual(body.count("<section"), body.count("</section>"))
         with self.assertRaises(KeyError):
@@ -173,6 +175,11 @@ class TestPageData(unittest.TestCase):
             self.assertIsNone(p["subs"][key], key)
         self.assertIn("港交所披露易", p["subs"]["notes"])
         self.assertIn("半年", p["subs"]["eyebrow"])
+        with open(os.path.join(ROOT, "page", "index.html"), encoding="utf-8") as f:
+            body = PD.apply_subs(f.read(), p["subs"])        # 热力图整张删掉时，里面的“半年”替换不能报错
+        self.assertNotIn('data-param="hg"', body)
+        self.assertIn('data-param="bg" data-value="q" data-co="bg-q">半年</button>', body)
+        self.assertIn("一个半年末", body)
 
     def test_site_links_every_page(self):
         reg = load_registry()
