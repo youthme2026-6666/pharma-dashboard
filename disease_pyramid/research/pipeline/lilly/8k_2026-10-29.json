@@ -1,11 +1,17 @@
 {
+ "v": 2,
  "series": "lilly:8k",
+ "kind": "events",
  "source": {
   "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
   "title": "8-K 业绩公告（2026-10-29）",
   "date": "2026-10-29",
   "kind": "sec",
   "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:26Z"
  },
  "chars": 32057,
  "chunks": 2,
@@ -14,134 +20,89 @@
  },
  "rows": [
   {
-   "company": "lilly",
    "asset": "Jaypirca (pirtobrutinib)",
+   "asset_raw": "Jaypirca (pirtobrutinib)",
    "indication": "previously untreated CLL/SLL",
    "phase": "Approved",
+   "phase_raw": "Approved",
    "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
    "quote": "Lilly's Jaypirca (pirtobrutinib), the first-and-only approved non-covalent BTK inhibitor, receives expanded indication from U.S. FDA for certain patients with previously untreated CLL/SLL (announcement)",
    "event": "approval",
-   "note": "FDA批准Jaypirca用于初治CLL/SLL成人患者。"
+   "note": "美国FDA批准Jaypirca用于未经治疗CLL/SLL。"
   },
   {
-   "company": "lilly",
    "asset": "Olumiant (baricitinib)",
+   "asset_raw": "Olumiant (baricitinib)",
    "indication": "severe alopecia areata",
    "phase": "Approved",
+   "phase_raw": "Approved",
    "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
    "quote": "FDA approves Lilly's Olumiant (baricitinib) for pediatric patients 12 years of age and older with severe alopecia areata (announcement)",
    "event": "approval",
-   "note": "FDA批准Olumiant用于12岁及以上重度斑秃患儿。"
+   "note": "FDA批准Olumiant用于12岁及以上重度脱发。"
   },
   {
-   "company": "lilly",
    "asset": "Onswik™ (insulin efsitora alfa-gobe)",
+   "asset_raw": "Onswik™ (insulin efsitora alfa-gobe)",
    "indication": "type 2 diabetes",
    "phase": "Approved",
+   "phase_raw": "Approved",
    "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
    "quote": "U.S. Food and Drug Administration (FDA) approves Lilly's Onswik™ (insulin efsitora alfa-gobe), a once-weekly basal insulin injection treatment for adults living with type 2 diabetes (announcement)",
    "event": "approval",
-   "note": "FDA批准Onswik用于2型糖尿病成人每周一次基础胰岛素治疗。"
+   "note": "美国FDA批准Onswik用于2型糖尿病成人。"
   },
   {
-   "company": "lilly",
    "asset": "Inluriyo (imlunestrant) in combination with Verzenio (abemaciclib)",
+   "asset_raw": "Inluriyo (imlunestrant) in combination with Verzenio (abemaciclib)",
    "indication": "ER+, HER2-, ESR1-mutated advanced or metastatic breast cancer",
    "phase": "Approved",
+   "phase_raw": "Approved",
    "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
    "quote": "U.S. FDA approves Inluriyo (imlunestrant) in combination with Verzenio (abemaciclib) for adults with ER+, HER2-, ESR1-mutated advanced or metastatic breast cancer (announcement)",
    "event": "approval",
-   "note": "FDA批准Inluriyo联合Verzenio治疗特定突变晚期乳腺癌成人患者。"
+   "note": "美国FDA批准Inluriyo联合Verzenio用于该乳腺癌。"
   },
   {
-   "company": "lilly",
    "asset": "Mounjaro (tirzepatide)",
+   "asset_raw": "Mounjaro (tirzepatide)",
    "indication": "to reduce cardiovascular risk in adults with type 2 diabetes",
    "phase": "Approved",
+   "phase_raw": "Approved",
    "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
    "quote": "FDA approves Lilly's Mounjaro (tirzepatide) to reduce cardiovascular risk in adults with type 2 diabetes (announcement)",
    "event": "approval",
    "note": "FDA批准Mounjaro用于降低2型糖尿病成人心血管风险。"
   },
   {
-   "company": "lilly",
    "asset": "Ebglyss",
+   "asset_raw": "Ebglyss",
    "indication": "moderate-to-severe hand and foot atopic dermatitis",
    "phase": "Phase 3",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
-   "quote": "Phase 3 results from Ebglyss in moderate-to-severe hand and foot atopic dermatitis",
+   "phase_raw": "Phase 3",
+   "quote": "Pipeline highlights included positive topline results from a head-to-head Phase 3 trial of retatrutide versus Ozempic 2 mg in adults with type 2 diabetes, Phase 3 results from Ebglyss in moderate-to-severe hand and foot atopic dermatitis and Phase 2 results from EloraTZP in adults with obesity and type 2 diabetes, with Phase 3 trials to start in Q4 2026.",
    "event": "readout+",
-   "note": "Ebglyss在中重度手足特应性皮炎III期试验取得结果。"
+   "note": "Ebglyss在中重度手足特应性皮炎Ⅲ期试验有结果。"
   },
   {
-   "company": "lilly",
    "asset": "EloraTZP",
+   "asset_raw": "EloraTZP",
    "indication": "obesity and type 2 diabetes",
    "phase": "Phase 2",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
-   "quote": "Phase 2 results from EloraTZP in adults with obesity and type 2 diabetes, with Phase 3 trials to start in Q4 2026.",
+   "phase_raw": "Phase 2",
+   "quote": "Pipeline highlights included positive topline results from a head-to-head Phase 3 trial of retatrutide versus Ozempic 2 mg in adults with type 2 diabetes, Phase 3 results from Ebglyss in moderate-to-severe hand and foot atopic dermatitis and Phase 2 results from EloraTZP in adults with obesity and type 2 diabetes, with Phase 3 trials to start in Q4 2026.",
    "event": "readout+",
-   "note": "EloraTZP在合并肥胖和2型糖尿病成人II期试验有结果。"
+   "note": "EloraTZP在肥胖合并2型糖尿病Ⅱ期试验取得结果。"
   },
   {
-   "company": "lilly",
    "asset": "EloraTZP",
+   "asset_raw": "EloraTZP",
    "indication": "obesity and type 2 diabetes",
    "phase": "Phase 3",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
+   "phase_raw": "Phase 3",
    "quote": "Phase 2 results from EloraTZP in adults with obesity and type 2 diabetes, with Phase 3 trials to start in Q4 2026.",
    "event": "start",
-   "note": "计划于2026年第四季度启动EloraTZP III期试验。"
-  },
-  {
-   "company": "lilly",
-   "asset": "olomorasib",
-   "indication": "KRAS G12C-mutant non-small cell lung cancer",
-   "phase": "",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
-   "quote": "New data on Lilly's investigational treatment olomorasib at ESMO 2026 show durable first-line activity in KRAS G12C-mutant non-small cell lung cancer (announcement)",
-   "event": "other",
-   "note": "在ESMO 2026展示olomorasib一线治疗NSCLC的耐久疗效数据。"
-  },
-  {
-   "company": "lilly",
-   "asset": "investigational",
-   "indication": "platinum-sensitive ovarian cancer",
-   "phase": "",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
-   "quote": "Lilly presents first clinical data in platinum-sensitive ovarian cancer for its investigational, next-generation, FRα-targeting ADC at ESMO 2026 (announcement)",
-   "event": "other",
-   "note": "在ESMO 2026首次展示该FRα靶向ADC用于铂敏感卵巢癌的临床数据。"
+   "note": "计划于2026年四季度启动EloraTZP的Ⅲ期试验。"
   }
  ],
  "dropped_samples": [
@@ -152,7 +113,7 @@
    "region": "",
    "phase": "Phase 3",
    "trial": "",
-   "note": "头对头III期试验显示retatrutide优于Ozempic 2 mg。",
+   "note": "头对头Ⅲ期试验中retatrutide疗效优于Ozempic。",
    "quote": "Lilly's retatrutide delivered greater A1C reduction and more than double the weight loss of Ozempic's highest approved dose in head-to-head trial (announcement)",
    "why": "适应证不在引用里"
   }

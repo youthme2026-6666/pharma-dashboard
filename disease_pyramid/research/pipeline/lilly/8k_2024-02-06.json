@@ -1,0 +1,91 @@
+{
+ "v": 2,
+ "series": "lilly:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000032/q423lillysalesandearningsp.htm",
+  "title": "8-K 业绩公告（2024-02-06）",
+  "date": "2024-02-06",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:26Z"
+ },
+ "chars": 34173,
+ "chunks": 2,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 4
+ },
+ "rows": [
+  {
+   "asset": "tirzepatide",
+   "asset_raw": "tirzepatide",
+   "indication": "nonalcoholic steatohepatitis (NASH), also known as metabolic dysfunction-associated steatohepatitis (MASH)",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "SYNERGY-NASH",
+   "quote": "•Positive results from SYNERGY-NASH, a Phase 2 study of tirzepatide in adults with nonalcoholic steatohepatitis (NASH), also known as metabolic dysfunction-associated steatohepatitis (MASH), which met its primary endpoint where up to 74% of participants achieved an absence of MASH with no worsening of fibrosis at 52 weeks, compared to nearly 13% of participants on placebo;",
+   "event": "readout+",
+   "note": "SYNERGY-NASH 2期试验达到主要终点。"
+  },
+  {
+   "asset": "Verzenio added to abiraterone",
+   "asset_raw": "Verzenio added to abiraterone",
+   "indication": "metastatic castration-resistant prostate cancer (mCRPC)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "CYCLONE-2",
+   "quote": "•Negative Phase 3 CYCLONE-2 results, in which Verzenio added to abiraterone did not meet the primary endpoint of improved radiographic progression-free survival (rPFS) in men with metastatic castration-resistant prostate cancer (mCRPC); the overall safety and tolerability profile was consistent with the known profiles of the medicines;",
+   "event": "readout-",
+   "note": "CYCLONE-2 3期试验未达到主要终点。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Zepbound",
+   "indication": "adult patients with obesity or overweight with weight-related comorbidities",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准Zepbound用于肥胖或超重成人治疗。",
+   "quote": "•U.S. Food and Drug Administration (FDA) approval of Zepbound® (tirzepatide) for the treatment of adult patients with obesity or overweight with weight-related comorbidities;",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Jaypirca",
+   "indication": "chronic lymphocytic leukemia or small lymphocytic lymphoma (CLL/SLL)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA加速批准Jaypirca用于复治CLL/SLL成人。",
+   "quote": "•FDA approval of Jaypirca® for the treatment of adult patients with chronic lymphocytic leukemia or small lymphocytic lymphoma (CLL/SLL) who have received at least two prior lines of therapy, including a BTK inhibitor and a BCL-2 inhibitor, under the Accelerated Approval Program;",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Ebglyss",
+   "indication": "moderate-to-severe atopic dermatitis",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Ebglyss在欧盟获批用于中重度特应性皮炎。",
+   "quote": "•Approval of Ebglyss® (lebrikizumab) for adult and adolescent patients with moderate-to-severe atopic dermatitis in the European Union and Japan (Almirall S.A. has licensed the rights from Lilly to develop and commercialize Ebglyss in Europe);",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Ebglyss",
+   "indication": "moderate-to-severe atopic dermatitis",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Ebglyss在日本获批用于中重度特应性皮炎。",
+   "quote": "•Approval of Ebglyss® (lebrikizumab) for adult and adolescent patients with moderate-to-severe atopic dermatitis in the European Union and Japan (Almirall S.A. has licensed the rights from Lilly to develop and commercialize Ebglyss in Europe);",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

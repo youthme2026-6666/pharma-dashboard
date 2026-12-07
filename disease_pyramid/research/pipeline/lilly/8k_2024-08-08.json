@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "series": "lilly:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000185/q224lillysalesandearningsp.htm",
+  "title": "8-K 业绩公告（2024-08-08）",
+  "date": "2024-08-08",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:26Z"
+ },
+ "chars": 32631,
+ "chunks": 2,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 2
+ },
+ "rows": [
+  {
+   "asset": "tirzepatide",
+   "asset_raw": "tirzepatide",
+   "indication": "moderate-to-severe obstructive sleep apnea in adults with obesity",
+   "region": "US",
+   "quote": "•Submission of tirzepatide in the U.S. and EU for the treatment of moderate-to-severe obstructive sleep apnea in adults with obesity;",
+   "event": "filing",
+   "note": "替尔泊肽在美国递交治疗肥胖成人中重度阻塞性睡眠呼吸暂停申请。"
+  },
+  {
+   "asset": "tirzepatide",
+   "asset_raw": "tirzepatide",
+   "indication": "moderate-to-severe obstructive sleep apnea in adults with obesity",
+   "region": "EU",
+   "quote": "•Submission of tirzepatide in the U.S. and EU for the treatment of moderate-to-severe obstructive sleep apnea in adults with obesity;",
+   "event": "filing",
+   "note": "替尔泊肽在欧盟递交治疗肥胖成人中重度阻塞性睡眠呼吸暂停申请。"
+  },
+  {
+   "asset": "mirikizumab",
+   "asset_raw": "mirikizumab",
+   "indication": "moderately to severely active Crohn's disease",
+   "region": "JP",
+   "quote": "•Submission of mirikizumab in Japan for the treatment of moderately to severely active Crohn's disease;",
+   "event": "filing",
+   "note": "mirikizumab在日本递交用于中重度活动性克罗恩病申请。"
+  },
+  {
+   "asset": "tirzepatide",
+   "asset_raw": "tirzepatide",
+   "indication": "heart failure with preserved ejection fraction and obesity",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "SUMMIT",
+   "quote": "•Positive topline results from the SUMMIT Phase 3 clinical trial evaluating tirzepatide in adults with heart failure with preserved ejection fraction and obesity;",
+   "event": "readout+",
+   "note": "SUMMIT三期试验积极结果支持替尔泊肽用于保留射血分数心衰合并肥胖。"
+  },
+  {
+   "asset": "insulin efsitora alfa",
+   "asset_raw": "insulin efsitora alfa",
+   "indication": "type 2 diabetes",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "QWINT-2 and QWINT-4",
+   "quote": "•Positive topline results from the QWINT-2 and QWINT-4 Phase 3 clinical trials that showed once-a-week dosing of insulin efsitora alfa in adults with type 2 diabetes delivers A1C reduction and safety profile consistent with daily insulin;",
+   "event": "readout+",
+   "note": "QWINT-2和QWINT-4三期试验显示每周一次insulin efsitora alfa疗效安全性良好。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Kisunla",
+   "indication": "Alzheimer’s disease",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Kisunla在美国获批用于阿尔茨海默病治疗。",
+   "quote": "•U.S. Food and Drug Administration (FDA) approval of Kisunla™ (donanemab-azbt) for the treatment of Alzheimer’s disease;",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Jaypirca",
+   "indication": "relapsed or refractory mantle cell lymphoma",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Jaypirca在日本获批用于复发或难治性套细胞淋巴瘤。",
+   "quote": "•Approval of Jaypirca® in Japan for people with relapsed or refractory mantle cell lymphoma who are resistant or intolerant to other Bruton tyrosine kinase inhibitors;",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

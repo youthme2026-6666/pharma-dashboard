@@ -1,0 +1,150 @@
+{
+ "v": 2,
+ "series": "lilly:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000077/q226lillysalesandearningsp.htm",
+  "title": "8-K 业绩公告（2026-08-05）",
+  "date": "2026-08-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:26Z"
+ },
+ "chars": 30791,
+ "chunks": 2,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 1,
+  "引用不在原文里": 1,
+  "药名不在引用和前文里": 1,
+  "阶段原文看不出阶段": 1
+ },
+ "rows": [
+  {
+   "asset": "Jaypirca (pirtobrutinib)",
+   "asset_raw": "Jaypirca (pirtobrutinib)",
+   "indication": "chronic lymphocytic leukemia (CLL)",
+   "region": "EU",
+   "quote": "Lilly's Jaypirca (pirtobrutinib) recommended by CHMP for approval in the European Union for adults with chronic lymphocytic leukemia (CLL) across all lines of therapy (announcement)",
+   "event": "approval",
+   "note": "CHMP建议在欧盟批准Jaypirca用于CLL成年患者。"
+  },
+  {
+   "asset": "retatrutide",
+   "asset_raw": "retatrutide",
+   "indication": "obesity",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Pipeline highlights included positive data from three additional Phase 3 trials of retatrutide in obesity.",
+   "event": "readout+",
+   "note": "三项额外的3期肥胖试验获得积极结果。"
+  },
+  {
+   "asset": "retatrutide",
+   "asset_raw": "retatrutide",
+   "indication": "obesity and its complications",
+   "quote": "Lilly's triple agonist, retatrutide, drove substantial improvements in weight, A1C, knee osteoarthritis pain, and obstructive sleep apnea, demonstrating its remarkable potential to treat obesity and its complications (announcement)",
+   "event": "readout+",
+   "note": "retatrutide在肥胖及并发症研究中显著改善多项指标。"
+  },
+  {
+   "asset": "olomorasib",
+   "asset_raw": "olomorasib",
+   "indication": "previously treated KRAS G12C-mutant advanced pancreatic cancer",
+   "region": "US",
+   "quote": "Lilly's olomorasib receives U.S. FDA's Breakthrough Therapy designation for the treatment of previously treated KRAS G12C-mutant advanced pancreatic cancer (announcement)",
+   "event": "other",
+   "note": "olomorasib获FDA突破性疗法认定。"
+  },
+  {
+   "asset": "Foundayo (orforglipron)",
+   "asset_raw": "Foundayo (orforglipron)",
+   "indication": "type 2 diabetes",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Lilly's oral GLP-1 Foundayo (orforglipron) delivered superior A1C control and weight loss in three pivotal type 2 diabetes trials (announcement)",
+   "event": "readout+",
+   "note": "三项关键性2型糖尿病试验中控制血糖和减重优于对照。"
+  },
+  {
+   "asset": "Foundayo (orforglipron)",
+   "asset_raw": "Foundayo (orforglipron)",
+   "indication": "women at every stage of menopause",
+   "quote": "Lilly's Foundayo (orforglipron), the only oral GLP-1 taken without food or water restrictions, was associated with significant weight loss in women at every stage of menopause (announcement)",
+   "event": "readout+",
+   "note": "在各绝经阶段女性中orforglipron显著减重。"
+  },
+  {
+   "asset": "Retevmo (selpercatinib)",
+   "asset_raw": "Retevmo (selpercatinib)",
+   "indication": "early-stage RET fusion-positive lung cancer",
+   "quote": "Lilly's Retevmo (selpercatinib) demonstrated an 83% reduction in the risk of disease recurrence or death as adjuvant therapy for people with early-stage RET fusion-positive lung cancer (announcement)",
+   "event": "readout+",
+   "note": "作为辅助治疗时显著降低早期RET融合阳性肺癌复发或死亡风险。"
+  },
+  {
+   "asset": "VERVE-102",
+   "asset_raw": "VERVE-102",
+   "indication": "hypercholesterolemia",
+   "quote": "A single dose of Lilly's PCSK9 base editor, VERVE-102, reduced PCSK9 by up to 88% and LDL-C by up to 62%, with durable effects supporting its potential as a one-time treatment for hypercholesterolemia (announcement)",
+   "event": "readout+",
+   "note": "单次给药VERVE-102显著且持久降低PCSK9和LDL-C。"
+  },
+  {
+   "asset": "Omvoh (mirikizumab-mrkz)",
+   "asset_raw": "Omvoh (mirikizumab-mrkz)",
+   "indication": "ulcerative colitis",
+   "quote": "Lilly's Omvoh (mirikizumab-mrkz) is the first and only IL-23p19 to demonstrate durable disease clearance in ulcerative colitis through four years (announcement)",
+   "event": "readout+",
+   "note": "数据显示Omvoh在溃疡性结肠炎中可维持4年持久缓解。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Ebglyss",
+   "indication": "moderate-to-severe atopic dermatitis",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准Ebglyss用于中重度特应性皮炎维持治疗。",
+   "quote": "FDA approves Lilly's EBGLYSS® (lebrikizumab-lbkz) for one maintenance dose every eight weeks in patients with moderate-to-severe atopic dermatitis (announcement)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "orforglipron",
+   "indication": "type 2 diabetes",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "公司已在美国提交orforglipron治疗2型糖尿病的申请。",
+   "quote": "Regulatory progress included ... the submission for orforglipron for type 2 diabetes in the U.S.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Jaypirca (pirtobrutinib) + venetoclax time-limited regimen",
+   "indication": "previously treated CLL/SLL",
+   "event": "readout+",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "在既治CLL/SLL中联合方案明显降低进展或死亡风险。",
+   "quote": "Lilly's Jaypirca (pirtobrutinib) significantly reduced the risk of disease progression or death by 45% when added to a venetoclax time-limited regimen in people with previously treated CLL/SLL (announcement)",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Foundayo and lower-dose Zepbound",
+   "indication": "weight loss",
+   "event": "readout+",
+   "region": "",
+   "phase": "late-phase",
+   "trial": "",
+   "note": "两项晚期试验显示转换治疗后可维持减重效果。",
+   "quote": "Lilly's Foundayo and lower-dose Zepbound helped people maintain weight loss after switching from higher doses of injectable incretin therapy in two late-phase trials (announcement)",
+   "why": "阶段原文看不出阶段"
+  }
+ ]
+}
