@@ -4,14 +4,17 @@
    (Expressed in United States dollars)
    2025 2024
    Continuing
-## block balance pages=[6] lines=0 good=0 bad=0
+## block balance pages=[6, 7] lines=44 good=44 bad=0
    (Expressed in United States dollars)
-## block cashflow pages=[8] lines=7 good=7 bad=0
+   Note
+   31 December
+   2025
+## block cashflow pages=[8, 9, 10, 11, 12, 13] lines=7 good=7 bad=0
    for the year ended 31 December 2025
    (Expressed in United States dollars)
    2025 2024
    Note US$'000 US$'000
-## parse_document: {'cashflow': [8]}
+## parse_document: {'balance': [6, 7], 'cashflow': [8, 9, 10, 11, 12, 13]}
 ## candidate pages: [1, 3, 6, 58]
 
 ======== page 1 RAW first 14 lines ========
@@ -120,6 +123,91 @@ Profit/(loss) before taxation 6 (232,490) 308,913 76,423 (267,036) 42,251 (224,7
 Income tax 7(a) (23,223) (14,773) (37,996) (36,104) (7,570) (43,674)
 Profit/(loss) for the year (255,713) 294,140 38,427 (303,140) 34,681 (268,459)
 
+======== page 4 RAW first 14 lines ========
+'4'
+'2025 2024'
+'Continuing '
+'operations'
+'Discontinued '
+'operation '
+'(note 15(a)) Total'
+'Continuing '
+'operations'
+'Discontinued '
+'operation '
+'(note 15(a)) Total'
+'Note US$’000 US$’000 US$’000 US$’000 US$’000 US$’000'
+'Attributable to:'
+======== page 4 cleaned ========
+2025 2024
+Continuing
+operations
+Discontinued
+operation
+(note 15(a)) Total
+Continuing
+operations
+Discontinued
+operation
+(note 15(a)) Total
+Note US$'000 US$'000 US$'000 US$'000 US$'000 US$'000
+Attributable to:
+Equity shareholders of the Company (233,849) 282,368 48,519 (232,064) 18,021 (214,043)
+Non-controlling interests (21,864) 11,772 (10,092) (71,076) 16,660 (54,416)
+Profit/(loss) for the year (255,713) 294,140 38,427 (303,140) 34,681 (268,459)
+Earnings/(loss) per share 8
+Basic (in cents) (12.49) 15.08 2.59 (12.67) 0.99 (11.68)
+Diluted (in cents) (12.84) 14.36 1.52 (13.14) 0.99 (12.15)
+
+======== page 5 RAW first 14 lines ========
+'5'
+'CONSOLIDATED STATEMENT OF PROFIT OR LOSS AND OTHER COMPREHENSIVE '
+'INCOME'
+'for the year ended 31 December 2025'
+'(Expressed in United States dollars)'
+'2025 2024'
+'Continuing '
+'operations'
+'Discontinued '
+'operation Total'
+'Continuing '
+'operations'
+'Discontinued '
+'operation Total'
+======== page 5 cleaned ========
+CONSOLIDATED STATEMENT OF PROFIT OR LOSS AND OTHER COMPREHENSIVE
+INCOME
+for the year ended 31 December 2025
+(Expressed in United States dollars)
+2025 2024
+Continuing
+operations
+Discontinued
+operation Total
+Continuing
+operations
+Discontinued
+operation Total
+(note 15(a)) (note 15(a))
+US$'000 US$'000 US$'000 US$'000 US$'000 US$'000
+Profit/(loss) for the year (255,713) 294,140 38,427 (303,140) 34,681 (268,459)
+Other comprehensive income for the year,
+net of tax
+Item that will not be reclassified to profit or loss:
+Remeasurement of net defined benefit liabilities 850 – 850 694 – 694
+Items that may be reclassified subsequently to
+profit or loss:
+Exchange differences on translation of financial
+statements of foreign operations, net of nil tax 33,307 4,653 37,960 (15,292) (2,335) (17,627)
+Share of other comprehensive income of
+equity-accounted investees 235 – 235 (1,062) – (1,062)
+Other comprehensive income for the year 34,392 4,653 39,045 (15,660) (2,335) (17,995)
+Total comprehensive income for the year (221,321) 298,793 77,472 (318,800) 32,346 (286,454)
+Attributable to:
+Equity shareholders of the Company (207,524) 284,724 77,200 (243,513) 17,522 (225,991)
+Non-controlling interests (13,797) 14,069 272 (75,287) 14,824 (60,463)
+Total comprehensive income for the year (221,321) 298,793 77,472 (318,800) 32,346 (286,454)
+
 ======== page 6 RAW first 14 lines ========
 '6'
 'CONSOLIDATED STATEMENT OF FINANCIAL POSITION'
@@ -177,6 +265,47 @@ Derivative financial liabilities – 7,500
 1,129,012 1,179,013
 Net current assets 504,521 558,260
 Total assets less current liabilities 2,567,663 2,454,409
+
+======== page 7 RAW first 14 lines ========
+'7'
+'Note'
+'31 December'
+'2025'
+'31 December'
+'2024'
+'US$’000 US$’000'
+'Non-current liabilities'
+'Interest-bearing borrowings 12 779,566 757,711'
+'Lease liabilities 30,539 47,932'
+'Deferred income 40,910 51,491'
+'Contract liabilities 37,972 26,948'
+'Convertible bonds 13 139,513 374,224'
+'Other payables 13,800 24,124'
+======== page 7 cleaned ========
+Note
+31 December
+2025
+31 December
+2024
+US$'000 US$'000
+Non-current liabilities
+Interest-bearing borrowings 12 779,566 757,711
+Lease liabilities 30,539 47,932
+Deferred income 40,910 51,491
+Contract liabilities 37,972 26,948
+Convertible bonds 13 139,513 374,224
+Other payables 13,800 24,124
+Derivative financial liabilities – 5,534
+Deferred tax liabilities 25,190 21,601
+1,067,490 1,309,565
+NET ASSETS 1,500,173 1,144,844
+CAPITAL AND RESERVES
+Share capital 14 19 18
+Reserves 980,796 603,455
+Total equity attributable to equity shareholders
+of the Company 980,815 603,473
+Non-controlling interests 519,358 541,371
+TOTAL EQUITY 1,500,173 1,144,844
 
 ======== page 58 RAW first 14 lines ========
 '58'
