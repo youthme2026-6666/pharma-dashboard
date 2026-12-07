@@ -121,6 +121,14 @@ def name_type(raw, rules):
     return 'other'
 
 
+def _short_of(x, y):
+    """“arlo-cel”是“arlocabtagene autoleucel”的简称，“dato-dxd”是“datopotamab deruxtecan”的简称。"""
+    m = re.match(r'^([a-z]{3,6})-([a-z]{2,5})$', x)
+    if not m or not y.startswith(m.group(1)):
+        return False
+    return y.endswith(m.group(2)) or any(w.startswith(m.group(2)[0]) for w in y.split()[1:])
+
+
 def _strip_trial(s):
     toks = s.split(' ')
     while len(toks) > 1 and toks[-2] not in ('+', '/', 'and', 'with') and _TRIAL.match(toks[-1]) and not _CODE_RAW.match(toks[-1]):
@@ -219,7 +227,8 @@ def ind_key(text, R, rules):
     t = _FOOT.sub('', t.strip()) + ' '
     t = re.sub(r"[\u2018\u2019']s\b", 's', t)                          # alzheimer's → alzheimers
     t = re.sub(r'[\u2010-\u2015]', '-', t)
-    t = re.sub(r'\(([^()]{1,12})\)', lambda m: ' ' if m.group(1).strip() in rules['abbrev'] else ' ' + m.group(1) + ' ', t)   # “Obstructive Sleep Apnea (OSA)”
+    t = re.sub(r'\(\s*["“”]?([^()]{1,12}?)["“”]?\s*\)', lambda m: ' ' if m.group(1).strip() in rules['abbrev'] or re.match(r'^[a-z]{2,6}$', m.group(1).strip()) and m.group(1).strip() not in ('maintenance', 'adjuvant') else ' ' + m.group(1) + ' ', t)   # “Obstructive Sleep Apnea (OSA)”“Venous thromboembolism ("VTE")”
+    t = re.sub(r'\((?:u\.?s\.?|eu|japan|jp|china|cn|global|ex-u\.?s\.?)(?:\s*(?:and|,|/)\s*(?:u\.?s\.?|eu|japan|jp|china|cn))*\)', ' ', t)   # 地区括号：“FOP (U.S. and EU)”
     for rx, v in c['abbrev']:
         t = rx.sub(' ' + v + ' ', t)
     facets = set()
@@ -338,7 +347,7 @@ def build(db, root, rules=None):
             n += 1
         used.add(aid)
         inns = sorted({name_key(nm) for nm, ty in typed if ty == 'inn'})
-        inns = [x for x in inns if not any(x != y and (x in y or y in x) for y in inns)]
+        inns = [x for x in inns if not any(x != y and (x in y or y in x or _short_of(x, y) or _short_of(y, x)) for y in inns)]
         if len(drugs) > 1 or len(inns) > 1:
             conflicts.append((co, keys, drugs, inns))
         fl = [first_last[(co, k)] for k in keys if (co, k) in first_last]

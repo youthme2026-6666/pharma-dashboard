@@ -1,0 +1,434 @@
+[
+ {
+  "id": "784185aa",
+  "type": "dup-indication?",
+  "co": "bms",
+  "aid": "bms.a_bms_lisocabtagene_maraleucel",
+  "title": "BREYANZI：“3L+ MCL”（已上市）和“treatment of both relapsed or refractory MCL and relapsed or refractory MZL”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-11",
+    "series": "bms:10k",
+    "quote": "BREYANZI --2L+ LBCL --3L+ CLL/SLL --3L+ FL --3L+ MCL --3L+ MZL",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "bms:10q",
+    "quote": "Japan's Ministry of Health, Labour and Welfare approval of Breyanzi for the treatment of both relapsed or refractory MCL and relapsed or refractory MZL.",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "BREYANZI",
+   "a": "3L+ MCL",
+   "b": "treatment of both relapsed or refractory MCL and relapsed or refractory MZL"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"BREYANZI\",\"a\":\"3L+ MCL\",\"b\":\"treatment of both relapsed or refractory MCL and relapsed or refractory MZL\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "6966aeb6",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.sofetabart_mipitecan",
+  "title": "Sofetabart mipitecan：“Platinum-resistant ovarian cancer”（在研）和“platinum-sensitive ovarian cancer”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-12",
+    "series": "lilly:10k",
+    "quote": "Sofetabart mipitecan (FRα ADC)(3) | | | Platinum-resistant ovarian cancer | | | Phase 3 | | | Phase 3 trial was initiated.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "lilly:10q",
+    "quote": "Sofetabart mipitecan(1) | | | A Phase 3 trial was initiated for sofetabart mipitecan for platinum-sensitive ovarian cancer.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Sofetabart mipitecan",
+   "a": "Platinum-resistant ovarian cancer",
+   "b": "platinum-sensitive ovarian cancer"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Sofetabart mipitecan\",\"a\":\"Platinum-resistant ovarian cancer\",\"b\":\"platinum-sensitive ovarian cancer\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "3a07eee6",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.tirzepatide",
+  "title": "Tirzepatide：“Cardiovascular outcomes in type 2 diabetes”（在研）和“reduce cardiovascular risk in type 2 diabetes”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-12",
+    "series": "lilly:10k",
+    "quote": "Cardiovascular outcomes in type 2 diabetes | | | Submitted | | | Submitted in the U.S.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "lilly:10q",
+    "quote": "Tirzepatide (Mounjaro) | | | The FDA approved tirzepatide to reduce cardiovascular risk in type 2 diabetes.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Tirzepatide",
+   "a": "Cardiovascular outcomes in type 2 diabetes",
+   "b": "reduce cardiovascular risk in type 2 diabetes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Tirzepatide\",\"a\":\"Cardiovascular outcomes in type 2 diabetes\",\"b\":\"reduce cardiovascular risk in type 2 diabetes\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "cbbdfa89",
+  "type": "dup-indication?",
+  "co": "pfizer",
+  "aid": "pfizer.a_pfizer_enfortumab_vedotin",
+  "title": "enfortumab vedotin：“Cisplatin-eligible muscle-invasive bladder cancer”（在研）和“MIBC bladder sparing”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "pfizer:10k",
+    "quote": "Padcev (enfortumab vedotin-ejfv)(a) | | | Cisplatin-eligible muscle-invasive bladder cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm"
+   },
+   {
+    "date": "2026-11-03",
+    "series": "pfizer:10q",
+    "quote": "LATE-STAGE CLINICAL PROGRAMS FOR ADDITIONAL USES AND DOSAGE FORMS FOR IN-LINE AND IN-REGISTRATION PRODUCTS | | | Padcev (enfortumab vedotin)(a) | | | MIBC bladder sparing",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "enfortumab vedotin",
+   "a": "Cisplatin-eligible muscle-invasive bladder cancer",
+   "b": "MIBC bladder sparing"
+  },
+  "cmd": "add ruling --json '{\"co\":\"pfizer\",\"type\":\"same-indication\",\"asset\":\"enfortumab vedotin\",\"a\":\"Cisplatin-eligible muscle-invasive bladder cancer\",\"b\":\"MIBC bladder sparing\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "d8241f88",
+  "type": "dup-indication?",
+  "co": "pfizer",
+  "aid": "pfizer.ritlecitinib",
+  "title": "ritlecitinib：“Vitiligo”（在研）和“Treatment of nonsegmental vitiligo in adults”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "pfizer:10k",
+    "quote": "Litfulo (ritlecitinib) | | | Vitiligo",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm"
+   },
+   {
+    "date": "2026-11-03",
+    "series": "pfizer:10q",
+    "quote": "Litfulo (ritlecitinib) | | | Treatment of nonsegmental vitiligo in adults | | | October 2026 (EU)",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "ritlecitinib",
+   "a": "Vitiligo",
+   "b": "Treatment of nonsegmental vitiligo in adults"
+  },
+  "cmd": "add ruling --json '{\"co\":\"pfizer\",\"type\":\"same-indication\",\"asset\":\"ritlecitinib\",\"a\":\"Vitiligo\",\"b\":\"Treatment of nonsegmental vitiligo in adults\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "7d62229e",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.a_alnylam_aln_cc5",
+  "title": "Cemdisiran：“Myasthenia gravis”（在研）和“Generalized myasthenia gravis (\"gMG\")”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Cemdisiran(l) siRNA therapeutic targeting C5 | | | | | | | | | | | | –Myasthenia gravis(c)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "Cemdisiran(k) RNAi therapeutic targeting C5 | | | | | | | | | | | | –Generalized myasthenia gravis (\"gMG\")(c)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Cemdisiran",
+   "a": "Myasthenia gravis",
+   "b": "Generalized myasthenia gravis (\"gMG\")"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Cemdisiran\",\"a\":\"Myasthenia gravis\",\"b\":\"Generalized myasthenia gravis (\"gMG\")\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "97955add",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.a_alnylam_aln_cc5",
+  "title": "Cemdisiran：“Myasthenia gravis”（在研）和“gMG (U.S. and EU)”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Cemdisiran(l) siRNA therapeutic targeting C5 | | | | | | | | | | | | –Myasthenia gravis(c)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "–gMG (U.S. and EU)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Cemdisiran",
+   "a": "Myasthenia gravis",
+   "b": "gMG (U.S. and EU)"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Cemdisiran\",\"a\":\"Myasthenia gravis\",\"b\":\"gMG (U.S. and EU)\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "29b01197",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.garetosmab",
+  "title": "Garetosmab：“FOP (U.S. and EU)”（在研）和“FOP (EU)”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Garetosmab(f) (REGN2477) Antibody to Activin A | | | | | | | | | | | | –Fibrodysplasia ossificans progressiva (\"FOP\")(c)(d)(e) | | | | | | –FOP (U.S. and EU)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "Pasatru (garetosmab)(f) Antibody to Activin A | | | | | | | | | | | | | | | | | | –FOP (EU)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Garetosmab",
+   "a": "FOP (U.S. and EU)",
+   "b": "FOP (EU)"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Garetosmab\",\"a\":\"FOP (U.S. and EU)\",\"b\":\"FOP (EU)\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "a01e0bac",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.ubamatamab",
+  "title": "Ubamatamab：“Ovarian cancer”（在研）和“High-grade serous ovarian cancer”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Ubamatamab(f) (REGN4018) Bispecific antibody targeting MUC16 and CD3 | | | | | | –Ovarian cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "Ubamatamab(f) (REGN4018) Bispecific antibody targeting MUC16 and CD3 | | | | | | –High-grade serous ovarian cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Ubamatamab",
+   "a": "Ovarian cancer",
+   "b": "High-grade serous ovarian cancer"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Ubamatamab\",\"a\":\"Ovarian cancer\",\"b\":\"High-grade serous ovarian cancer\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "a4422966",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.ubamatamab",
+  "title": "Ubamatamab：“Ovarian cancer”（在研）和“Low-grade serous ovarian cancer (potentially pivotal study)”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Ubamatamab(f) (REGN4018) Bispecific antibody targeting MUC16 and CD3 | | | | | | –Ovarian cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "–Low-grade serous ovarian cancer (potentially pivotal study)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Ubamatamab",
+   "a": "Ovarian cancer",
+   "b": "Low-grade serous ovarian cancer (potentially pivotal study)"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Ubamatamab\",\"a\":\"Ovarian cancer\",\"b\":\"Low-grade serous ovarian cancer (potentially pivotal study)\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "c9b3b721",
+  "type": "dup-indication?",
+  "co": "vertex",
+  "aid": "vertex.a_vertex_vx_006",
+  "title": "povetacicept：“IgAN”（在研）和“adults with IgAN”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-13",
+    "series": "vertex:10k",
+    "quote": "We completed enrollment in RAINIER, the global Phase 3 pivotal trial of povetacicept versus placebo in people with IgAN.",
+    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000056/vrtx-20251231.htm"
+   },
+   {
+    "date": "2026-11-03",
+    "series": "vertex:10q",
+    "quote": "Povetacicept is under review for accelerated approval for adults with IgAN in Saudi Arabia, and the Saudi Food and Drug Authority has granted Breakthrough designation to povetacicept.",
+    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/vrtx-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "povetacicept",
+   "a": "IgAN",
+   "b": "adults with IgAN"
+  },
+  "cmd": "add ruling --json '{\"co\":\"vertex\",\"type\":\"same-indication\",\"asset\":\"povetacicept\",\"a\":\"IgAN\",\"b\":\"adults with IgAN\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "41f407ea",
+  "type": "dup-indication?",
+  "co": "vertex",
+  "aid": "vertex.a_vertex_suzetrigine",
+  "title": "suzetrigine：“a common form of peripheral neuropathic pain”（在研）和“a form of peripheral neuropathic pain”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-13",
+    "series": "vertex:10k",
+    "quote": "We previously initiated the first Phase 3 clinical trial evaluating suzetrigine for the treatment of people with diabetic peripheral neuropathy (“DPN”), a common form of peripheral neuropathic pain, and have initiated a second Phase 3 clinical trial evaluating suzetrigine in DPN in the fourth quarte",
+    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000056/vrtx-20251231.htm"
+   },
+   {
+    "date": "2026-11-03",
+    "series": "vertex:10q",
+    "quote": "We expect to complete enrollment in both Phase 3 clinical trials evaluating suzetrigine in diabetic peripheral neuropathy, a form of peripheral neuropathic pain, by the end of 2026 and expect to share results in mid-2027.",
+    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/vrtx-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "suzetrigine",
+   "a": "a common form of peripheral neuropathic pain",
+   "b": "a form of peripheral neuropathic pain"
+  },
+  "cmd": "add ruling --json '{\"co\":\"vertex\",\"type\":\"same-indication\",\"asset\":\"suzetrigine\",\"a\":\"a common form of peripheral neuropathic pain\",\"b\":\"a form of peripheral neuropathic pain\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "982df4ef",
+  "type": "quality",
+  "co": "abbvie",
+  "title": "abbvie:10k 2026-02-20：原文核对丢弃了 6 / 18 行",
+  "evidence": [
+   {
+    "date": "2026-02-20",
+    "series": "abbvie:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "55732a03",
+  "type": "quality",
+  "co": "bms",
+  "title": "bms:10k 2026-02-11：原文核对丢弃了 64 / 164 行",
+  "evidence": [
+   {
+    "date": "2026-02-11",
+    "series": "bms:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "440a63f6",
+  "type": "quality",
+  "co": "gilead",
+  "title": "gilead:10k 2026-02-24：原文核对丢弃了 10 / 31 行",
+  "evidence": [
+   {
+    "date": "2026-02-24",
+    "series": "gilead:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/gild-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "a8cba971",
+  "type": "quality",
+  "co": "pfizer",
+  "title": "pfizer:10k 2026-02-26：原文核对丢弃了 25 / 53 行",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "pfizer:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "1cb827a1",
+  "type": "quality",
+  "co": "regeneron",
+  "title": "regeneron:10q 2026-10-30：原文核对丢弃了 23 / 76 行",
+  "evidence": [
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "96bd4e3d",
+  "type": "quality",
+  "co": "vertex",
+  "title": "vertex:10k 2026-02-13：原文核对丢弃了 18 / 28 行",
+  "evidence": [
+   {
+    "date": "2026-02-13",
+    "series": "vertex:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000056/vrtx-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ }
+]
