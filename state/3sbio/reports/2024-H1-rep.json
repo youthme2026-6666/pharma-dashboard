@@ -17,7 +17,6 @@
     "Trade and notes receivables"
    ],
    "short_term_investments": [
-    "Non-pledged time deposits",
     "Financial assets at fair value through profit or loss",
     "Non-pledged time deposits"
    ],
@@ -75,7 +74,7 @@
  "parse_version": 2,
  "period_end": "2024-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：revenue 的行号必须是I开头的本表行号（['C59', 'C65', 'C68', 'C71', 'C74'] 不对）；pretax_income 的行号必须是I开头的本表行号（['C0'] 不对）"
+  "GPT 的对照没通过核对（问了 2 次）：利润表没有对到 revenue、pretax_income"
  ],
  "processed": "2026-12-07",
  "published": "2024-09-30",
@@ -86,7 +85,7 @@
   "n fair value 48,473 (71,056) Net other comprehensive income that will not be reclassified to profit or loss in subsequent periods 48,473 (71,056) OTHER COMPREHENS",
   "— — 10,042 — — (46,911) — — (36,869) — (36,869) At 1 January 2023 (restated) 149 (235,641) 3,693,433 342,221 110,744 1,142,169 7,843,100 (35,502) 65,132"
  ],
- "retry_version": 5,
+ "retry_version": 6,
  "signatures": {
   "balance": "d47f06f81d1d083d",
   "cashflow": "74565ec15e94567c",
