@@ -2,7 +2,53 @@
  "check_version": 3,
  "doc": "2025-FY-ann",
  "fiscal_year": 2025,
- "gpt_answer": {
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    15
+   ],
+   "inventories": [
+    12
+   ],
+   "receivables": [
+    13
+   ],
+   "short_term_investments": [
+    11,
+    14
+   ],
+   "total_assets": [
+    10,
+    18
+   ],
+   "total_current_assets": [
+    18
+   ],
+   "total_current_liabilities": [
+    26
+   ],
+   "total_debt": [
+    21,
+    29,
+    22,
+    33
+   ],
+   "total_equity": [
+    43
+   ],
+   "total_liabilities": [
+    26,
+    37
+   ]
+  },
+  "cashflow": {
+   "cfo": [
+    0
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -29,7 +75,16 @@
    ],
    "total_debt": [
     "Interest-bearing borrowings",
+    "Interest-bearing borrowings",
+    "Convertible bonds",
     "Convertible bonds"
+   ],
+   "total_equity": [
+    "TOTAL EQUITY"
+   ],
+   "total_liabilities": [
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
    ]
   },
   "cashflow": {
@@ -38,15 +93,12 @@
    ]
   }
  },
- "kind": "announcement",
- "mapping_source": "GPT 对照",
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
  "months": 12,
  "parse_version": 2,
  "period_end": "2025-12-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：资产负债表没有对到 total_liabilities、total_equity"
- ],
- "processed": "2026-12-06",
+ "problems": [],
+ "processed": "2026-12-07",
  "published": "2026-03-31",
  "restatement_texts": [
   "Other comprehensive income for the year, net of tax Item that will not be reclassified to profit or loss: Remeasurement of net defined benefit liabilities 850 – 85",
@@ -57,9 +109,9 @@
   "er Percentage change 2025 2024 in US$ excluding the foreign exchange impact (Re-presented) (Note) Continuing operations Cardiovascular devices business 182,181 165,735",
   "52 Note: The comparative information of segment revenue has been re-presented to reflect the changes in allocation of resources and assessment of performa"
  ],
- "retry_version": 1,
+ "retry_version": 4,
  "signatures": {
-  "balance": "b7512c8f5e91f104",
+  "balance": "d4130b8a60932d9e",
   "cashflow": "62ce6aa4a3fc39ab"
  },
  "statements": {
@@ -250,10 +302,101 @@
      "Current liabilities",
      "2,567,663",
      "2,454,409"
+    ],
+    [
+     "Interest-bearing borrowings",
+     "Non-current liabilities",
+     "779,566",
+     "757,711"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "30,539",
+     "47,932"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "40,910",
+     "51,491"
+    ],
+    [
+     "Contract liabilities",
+     "Non-current liabilities",
+     "37,972",
+     "26,948"
+    ],
+    [
+     "Convertible bonds",
+     "Non-current liabilities",
+     "139,513",
+     "374,224"
+    ],
+    [
+     "Other payables",
+     "Non-current liabilities",
+     "13,800",
+     "24,124"
+    ],
+    [
+     "Derivative financial liabilities",
+     "Non-current liabilities",
+     "–",
+     "5,534"
+    ],
+    [
+     "Deferred tax liabilities",
+     "Non-current liabilities",
+     "25,190",
+     "21,601"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "1,067,490",
+     "1,309,565"
+    ],
+    [
+     "NET ASSETS",
+     "Non-current liabilities",
+     "1,500,173",
+     "1,144,844"
+    ],
+    [
+     "Share capital",
+     "CAPITAL AND RESERVES",
+     "19",
+     "18"
+    ],
+    [
+     "Reserves",
+     "CAPITAL AND RESERVES",
+     "980,796",
+     "603,455"
+    ],
+    [
+     "Total equity attributable to equity shareholders of the Company",
+     "CAPITAL AND RESERVES",
+     "980,815",
+     "603,473"
+    ],
+    [
+     "Non-controlling interests",
+     "CAPITAL AND RESERVES",
+     "519,358",
+     "541,371"
+    ],
+    [
+     "TOTAL EQUITY",
+     "CAPITAL AND RESERVES",
+     "1,500,173",
+     "1,144,844"
     ]
    ],
    "pages": [
-    6
+    6,
+    7
    ],
    "unit_text": "(Expressed in United States dollars)\nNote\n31 December\n2025\n31 December\n2024\nUS$'000 US$'000\nNon-current assets\n(Expressed in United States dollars)\nNote\n31 December\n2025\n31 December\n2024\nUS$'000 US$'000\nNon-current assets\nInvestment properties 4,191 4,214\nProperty, plant and equipment 871,677 934,159\n875,868 938,373\nIntangible assets 183,305 234,317"
   },
@@ -312,14 +455,73 @@
     ]
    ],
    "pages": [
-    8
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
    ],
    "unit_text": "for the year ended 31 December 2025\n(Expressed in United States dollars)\n2025 2024\nNote US$'000 US$'000\nNet cash generated from/(used in) operating\nfor the year ended 31 December 2025\n(Expressed in United States dollars)\n2025 2024\nNote US$'000 US$'000\nNet cash generated from/(used in) operating\nactivities 69,132 (49,669)\nNet cash generated from/(used in) investing activities 16,155 (149,730)\nNet cash used in financing activities (129,110) (97,919)\nNet decrease in cash and cash equivalents (43,823) (297,318)\nCash and cash equivalents at 1 January 712,995 1,019,551\nEffect of foreign exchange rate changes 13,336 (9,238)\nCash and cash equivalents at 31 December 682,508 712,995"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001
+ },
  "style": "ifrs",
  "title": "ANNOUNCEMENT OF ANNUAL RESULTS FOR THE YEAR ENDED 31 DECEMBER 2025",
+ "unit": {
+  "currency": "USD",
+  "eps_unit": null,
+  "scale": 0.001,
+  "text": "US$'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033103887.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 682.508,
+    "equity_parent": null,
+    "inventories": 349.199,
+    "receivables": 468.967,
+    "short_term_investments": 131.42000000000002,
+    "total_assets": 3696.675,
+    "total_current_assets": 1633.5330000000001,
+    "total_current_liabilities": 1129.012,
+    "total_debt": 1549.339,
+    "total_equity": 1500.173,
+    "total_liabilities": 2196.502
+   },
+   "prior": {
+    "cash": 712.995,
+    "equity_parent": null,
+    "inventories": 379.288,
+    "receivables": 376.564,
+    "short_term_investments": 265.326,
+    "total_assets": 3633.422,
+    "total_current_assets": 1737.2730000000001,
+    "total_current_liabilities": 1179.013,
+    "total_debt": 1597.134,
+    "total_equity": 1144.844,
+    "total_liabilities": 2488.578
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": null,
+    "cfo": 69.132,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": null,
+    "cfo": -49.669000000000004,
+    "dividends_paid": null
+   }
+  }
+ },
  "warnings": []
 }

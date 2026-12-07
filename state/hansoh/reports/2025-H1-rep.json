@@ -2,7 +2,91 @@
  "check_version": 3,
  "doc": "2025-H1-rep",
  "fiscal_year": 2025,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    11
+   ],
+   "inventories": [
+    6
+   ],
+   "receivables": [
+    7
+   ],
+   "short_term_investments": [
+    3,
+    9,
+    10
+   ],
+   "total_assets": [
+    5,
+    12
+   ],
+   "total_current_assets": [
+    12
+   ],
+   "total_current_liabilities": [
+    20
+   ],
+   "total_debt": [
+    16
+   ],
+   "total_equity": [
+    31
+   ],
+   "total_liabilities": [
+    20,
+    26
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    38
+   ],
+   "capex": [
+    25,
+    26
+   ],
+   "cfo": [
+    23
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    13
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    9
+   ],
+   "net_income": [
+    10
+   ],
+   "net_income_parent": [
+    11
+   ],
+   "pretax_income": [
+    8
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and bank balances"
@@ -14,6 +98,7 @@
     "Trade and bills receivables"
    ],
    "short_term_investments": [
+    "Financial assets at fair value through profit or loss",
     "Financial assets at fair value through profit or loss",
     "Other financial assets"
    ],
@@ -30,8 +115,12 @@
    "total_debt": [
     "Convertible bonds"
    ],
+   "total_equity": [
+    "Total equity"
+   ],
    "total_liabilities": [
-    "Total current liabilities"
+    "Total current liabilities",
+    "Total non-current liabilities"
    ]
   },
   "cashflow": {
@@ -80,23 +169,20 @@
    ]
   }
  },
- "kind": "report",
- "mapping_source": "GPT 对照",
+ "mapping_source": "GPT 对照（第 2 次才通过核对）",
  "months": 6,
  "parse_version": 2,
  "period_end": "2025-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：资产负债表没有对到 total_equity"
- ],
- "processed": "2026-12-06",
+ "problems": [],
+ "processed": "2026-12-07",
  "published": "2025-09-22",
  "restatement_texts": [
   "OTHER COMPREHENSIVE (LOSS)/INCOME Other comprehensive (loss)/income that may be reclassified to profit or loss in subsequent periods: Exchange differences on translati",
   "operations (86,108) 84,657 Net other comprehensive (loss)/income that may be reclassified to profit or loss in subsequent periods (86,108) 84,657 OTHER COMPREHENSIVE"
  ],
- "retry_version": 1,
+ "retry_version": 4,
  "signatures": {
-  "balance": "60f2fcddb364f5d4",
+  "balance": "2da7e42a07e521da",
   "cashflow": "87be5d043f6ce821",
   "income": "dfab87d7cd07f6ae"
  },
@@ -253,6 +339,60 @@
      "CURRENT LIABILITIES",
      "31,470,393",
      "28,962,631"
+    ],
+    [
+     "Lease liabilities",
+     "NON-CURRENT LIABILITIES",
+     "58,750",
+     "61,013"
+    ],
+    [
+     "Deferred tax liabilities",
+     "NON-CURRENT LIABILITIES",
+     "293,788",
+     "200,189"
+    ],
+    [
+     "Other non-current liabilities",
+     "NON-CURRENT LIABILITIES",
+     "21,279",
+     "21,515"
+    ],
+    [
+     "Total non-current liabilities",
+     "NON-CURRENT LIABILITIES",
+     "373,817",
+     "282,717"
+    ],
+    [
+     "NET ASSETS",
+     "NON-CURRENT LIABILITIES",
+     "31,096,576",
+     "28,679,914"
+    ],
+    [
+     "Share capital",
+     "Equity attributable to owners of the parent",
+     "52",
+     "52"
+    ],
+    [
+     "Treasury shares",
+     "Equity attributable to owners of the parent",
+     "(3,284)",
+     "(13,215)"
+    ],
+    [
+     "Reserves",
+     "Equity attributable to owners of the parent",
+     "31,099,808",
+     "28,693,077"
+    ],
+    [
+     "Total equity",
+     "Equity attributable to owners of the parent",
+     "31,096,576",
+     "28,679,914"
     ]
    ],
    "pages": [
@@ -686,9 +826,92 @@
    "unit_text": "For the six months ended 30 June 2025\nNotes 2025 2024\n(Unaudited) (Unaudited)\nRMB '000 RMB '000\nFor the six months ended 30 June 2025\nNotes 2025 2024\n(Unaudited) (Unaudited)\nRMB '000 RMB '000\nREVENUE 4 7,433,559 6,505,501\nCost of sales (660,786) (579,218)\nGross profit 6,772,773 5,926,283\nOther income 4 578,413 480,963\nSelling and distribution expenses (1,817,936) (1,720,670)\nAdministrative expenses (342,770) (353,898)\nResearch and development costs (1,440,841) (1,196,454)\nOther expenses, net 4 (61,487) (18,038)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "INTERIM REPORT 2025",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB '000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092200944.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 27103.694,
+    "equity_parent": 31096.576,
+    "inventories": 653.489,
+    "receivables": 2793.734,
+    "short_term_investments": 750.1800000000001,
+    "total_assets": 35071.388,
+    "total_current_assets": 30819.092,
+    "total_current_liabilities": 3600.995,
+    "total_debt": 40.976,
+    "total_equity": 31096.576,
+    "total_liabilities": 3974.812
+   },
+   "prior": {
+    "cash": 22621.566,
+    "equity_parent": 28679.914,
+    "inventories": 651.224,
+    "receivables": 3169.763,
+    "short_term_investments": 1466.988,
+    "total_assets": 31657.849000000002,
+    "total_current_assets": 27441.795000000002,
+    "total_current_liabilities": 2695.218,
+    "total_debt": 40.874,
+    "total_equity": 28679.914,
+    "total_liabilities": 2977.935
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": -0.0,
+    "capex": 226.435,
+    "cfo": 3605.48,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": 33.693,
+    "capex": 128.076,
+    "cfo": 2682.3830000000003,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 660.7860000000001,
+    "eps_diluted": 0.53,
+    "gross_profit": 6772.773,
+    "income_tax": 553.223,
+    "net_income": 3134.929,
+    "net_income_parent": 3134.929,
+    "operating_income": null,
+    "pretax_income": 3688.152,
+    "revenue": 7433.559,
+    "rnd": 1440.8410000000001,
+    "sga": 2160.706
+   },
+   "prior": {
+    "cost_of_sales": 579.218,
+    "eps_diluted": 0.46,
+    "gross_profit": 5926.283,
+    "income_tax": 392.661,
+    "net_income": 2725.525,
+    "net_income_parent": 2725.525,
+    "operating_income": null,
+    "pretax_income": 3118.186,
+    "revenue": 6505.501,
+    "rnd": 1196.454,
+    "sga": 2074.568
+   }
+  }
+ },
  "warnings": []
 }

@@ -39,7 +39,7 @@ from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
-RETRY_VERSION = 3        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
+RETRY_VERSION = 8        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
                          # 外国发行人的 HTML 业绩公告不用下载 PDF，通过的也重做，好补上新读法带来的信息，例如重述说明）
 CHECK_VERSION = 3        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
@@ -291,7 +291,25 @@ _STOP = re.compile(r"^(?:公司负责人|企业负责人|法定代表人|主管�
 
 
 _LIGATURE_NAME = re.compile(r"/f_(f_)?([il])")
-_LIGATURE_GAP = re.compile(r"(ffi|ffl|fi|fl) (?=[a-z])")
+_LIGATURE_GAP = re.compile(r"(ffi|ffl|fi|fl) +(?=[a-z])")          # 空格可能不止一个（三生制药中报：“Profi  t”）
+
+
+_PAREN_NUM = re.compile(r"\(\s+([\d,]+(?:\.\d+)?)\s*\)|\(([\d,]+(?:\.\d+)?)\s+\)")
+
+
+_SPLIT_DEC = re.compile(r"(\d{1,3}(?:,\d{3})+)\.\s+(\d{2})(?=\s|$)")
+_SPLIT_DEC1 = re.compile(r"(\d{1,3}(?:,\d{3})+\.\d)\s+(\d)(?=\s|$)")
+_TWO_DEC = re.compile(r"\d{1,3}(?:,\d{3})+\.\d{2}\b")
+
+
+def fix_paren_numbers(line):
+    """括号里的负数前后多了空格（复星医药：“(675,759,872.93 )”）：去掉空格，才能当成数。
+    小数点后面被断开的数（复星医药：“4,476,981,262. 22”）：接回去。以“.”结尾的千分位数不会是一个完整的数，所以接回去是安全的。"""
+    line = _SPLIT_DEC.sub(r"\1.\2", line)
+    if _TWO_DEC.search(line):
+        # 同一行别的数都是两位小数时，“17,993,261,369.1 3”是最后一位被断开（联影医疗）
+        line = _SPLIT_DEC1.sub(r"\1\2", line)
+    return _PAREN_NUM.sub(lambda m: "(%s)" % (m.group(1) or m.group(2)), line)
 
 
 def fix_ligatures(line):
@@ -303,7 +321,7 @@ def fix_ligatures(line):
 
 def clean_pages(pages):
     """每页拆行，去掉页码行和每页重复的页眉页脚（例如“江苏恒瑞医药股份有限公司 2026 年第三季度报告”）。"""
-    split = [[fix_ligatures(l.strip()) for l in norm(p).splitlines() if l.strip()] for p in pages]
+    split = [[fix_paren_numbers(fix_ligatures(l.strip())) for l in norm(p).splitlines() if l.strip()] for p in pages]
     edge = {}
     for ls in split:
         for l in set(ls[:2] + ls[-2:]):
@@ -372,10 +390,11 @@ def _title_kind(text):
 _NUMROW = re.compile(r"\d{1,3}(?:,\d{3})+|\d+\.\d+")
 
 
-def _header_notes(line, collected):
+def _header_notes(line, collected, pno):
     """表头里单独一行的“Notes / 附注”（附注编号那一列的列名），不是报表后面“财务报表附注”的开头：
-    这张表还没读到带数的行时才这样认。"""
-    return bool(re.match(r"^(?:notes?|附注)$", line.strip(), re.I)) and not any(_NUMROW.search(l) for _, l in collected)
+    这张表在这一页还没读到带数的行时才这样认（跨页的报表，续页的表头里也有这一列）。"""
+    return bool(re.match(r"^(?:notes?|附注)$", line.strip(), re.I)) and \
+        not any(_NUMROW.search(l) for p, l in collected if p == pno)
 
 
 def find_blocks(pages):
@@ -396,7 +415,7 @@ def find_blocks(pages):
                 i += used
                 continue
             if cur:
-                if (_STOP.match(line) and not _header_notes(line, cur[1])) or pno - cur[2] > 5:
+                if (_STOP.match(line) and not _header_notes(line, cur[1], pno)) or pno - cur[2] > 5:
                     blocks.append(cur)
                     cur = None
                 else:
@@ -779,11 +798,19 @@ def cas_core(label):
     s = re.sub(r"\([^()]*\)", "", s)
     s = re.sub(r"\([^()]*\)", "", s)
     s = re.sub(r"\([^()]*$", "", s)          # 括号说明折到下一行、没有收尾的：'资产处置收益(损失以"-"'
+    s = re.sub(r"[/／]+$", "", s)             # “公允价值变动收益/(损失)”去掉括号后剩下的斜杠（复星医药）
+    s = re.sub(r"^[^()]*\)", "", s) if "(" not in s.split(")")[0] else s    # 开头是上一行折下来的括号尾巴：'列)公允价值…'
     while True:
         t = re.sub(r"^(?:[一二三四五六七八九十]+[、.]|\(?[一二三四五六七八九十]+\)|\d+[.、]|\(\d+\)|其中:|加:|减:)", "", s)
         if t == s:
-            return s
+            break
         s = t
+    if s not in CAS_ITEMS:
+        # 几个标准行名连在一起（没有数的行和下一行的行名被拼到一行，例如“公允价值变动收益信用减值损失”）：数属于最后一个
+        tail = [x for x in CAS_ITEMS if len(x) >= 4 and s.endswith(x) and len(s) > len(x) and s[:-len(x)] in CAS_ITEMS]
+        if tail:
+            return max(tail, key=len)
+    return s
 
 
 CAS_RULES = {
@@ -986,6 +1013,25 @@ def _total_of(st, ids):
     return tot
 
 
+_SECTION_TOTALS = ("total_assets", "total_current_assets", "total_current_liabilities", "total_liabilities")
+
+
+def _last_subtotal(st, i):
+    """第 i 行是没有行名的小计（“[小计] Current assets”）、同一节后面还有一个小计（“[小计 2，含上一行…]”，
+    例如把持有待售资产加进去）时，返回后面那个；否则返回 i。之后照常核对 资产 = 负债 + 权益 等。"""
+    lines = st["lines"]
+    if not lines[i]["label"].startswith("[小计"):
+        return i
+    sec = lines[i].get("section")
+    last = i
+    for j in range(i + 1, len(lines)):
+        if lines[j].get("section") != sec:
+            break
+        if lines[j]["label"].startswith("[小计"):
+            last = j
+    return last
+
+
 _NC_ASSETS = re.compile(r"^(?:total non-?current assets|非流动资产合计)$", re.I)
 _C_ASSETS = re.compile(r"^(?:total current assets|流动资产合计)$", re.I)
 
@@ -1022,6 +1068,8 @@ def verify_mapping(stmts, ans, header_text):
             if len(set(ids)) != len(ids) or any(i < 0 or i >= len(st["lines"]) for i in ids):
                 probs.append("%s 的行号不存在：%s" % (f, raw))
                 continue
+            if kind == "balance" and f in _SECTION_TOTALS:
+                ids = [_last_subtotal(st, i) for i in ids]   # 一节有两个没有行名的小计时，取最后一个（含持有待售资产等）
             if kind == "balance" and f == "total_assets" and (not ids or any(guard_problem(f, st["lines"][i]) for i in ids)):
                 ids = _assets_from_subtotals(st) or ids    # 港股常见版式没有“资产总计”：非流动资产合计 + 流动资产合计
             if f not in MULTI and len(ids) > 1:
@@ -1260,6 +1308,19 @@ def ifrs_income_checks(st, m, col, scale, tag):
     return []
 
 
+_EPS_MAIN = re.compile(r"\bin (?:rmb|renminbi|hk\$|hkd|us\$|usd|gbp|eur|dkk)\b|(?:rmb|hk\$|us\$)\s*(?:yuan\s*)?per share|"
+                       r"\((?:rmb|hk\$|us\$|usd|元|人民币元)\)|元/股|人民币元", re.I)
+
+
+def _eps_in_main_unit(st, ids):
+    """每股收益那一行（含小节名）写明了以元、美元等主币为单位。"""
+    for i in ids or []:
+        l = st["lines"][i]
+        if _EPS_MAIN.search("%s %s" % (l["label"], l.get("section") or "")):
+            return True
+    return False
+
+
 def check_balance(st, m, vals, scale, style):
     probs = []
     step = _step(st) * scale
@@ -1290,23 +1351,40 @@ def check_balance(st, m, vals, scale, style):
     return probs
 
 
+def _steps_by_core(st, col):
+    """每个标准行名的数在原文里的最小单位（按它自己的小数位：少印一位小数的数只精确到 0.1）。"""
+    out = {}
+    for l in st["lines"]:
+        c = cas_core(l["label"])
+        t = l["cur"] if col == 0 else l["prior"]
+        if c not in out and t and parse_value(t) not in (None, 0):
+            out[c] = 10 ** (-decimals(t))
+    return out
+
+
 def cas_balance_checks(st, col, tag, v, scale):
     b = _vals_by_core(st, col)
     unit = _step(st)
+    steps = _steps_by_core(st, col)
     probs = []
+
+    def tol(keys):
+        """每一项半个它自己的最小单位（联影医疗 2023 年三季报“17,993,261,369.1”只印到一位小数）。"""
+        return 0.5 * sum(max(steps.get(k, unit), unit) for k in keys) + 0.5 * unit + 1e-9
 
     def chk(a, parts, what):
         if b.get(a) is not None and all(b.get(p) is not None for p in parts):
-            if abs(b[a] - sum(b[p] for p in parts)) > _tol(len(parts) + 1, unit):
+            if abs(b[a] - sum(b[p] for p in parts)) > tol([a] + parts):
                 probs.append("%s（%s）" % (what, tag))
     chk("资产总计", ["流动资产合计", "非流动资产合计"], "资产总计 ≠ 流动资产 + 非流动资产")
     chk("负债合计", ["流动负债合计", "非流动负债合计"], "负债合计 ≠ 流动负债 + 非流动负债")
     total_le = next((x for k, x in b.items() if re.match(r"^负债和(?:所有者|股东)权益总计$", k)), None)
     if total_le is not None and b.get("资产总计") is not None and abs(total_le - b["资产总计"]) > _tol(2, unit):
         probs.append("负债和所有者权益总计 ≠ 资产总计（%s）" % tag)
-    te = next((x for k, x in b.items() if re.match(r"^(?:所有者|股东)权益合计$", k)), None)
-    ep = next((x for k, x in b.items() if re.match(r"^归属于母公司(?:所有者|股东)权益合计$", k)), None)
-    if None not in (te, ep, b.get("少数股东权益")) and abs(te - ep - b["少数股东权益"]) > _tol(3, unit):
+    te_k = next((k for k in b if re.match(r"^(?:所有者|股东)权益合计$", k)), None)
+    ep_k = next((k for k in b if re.match(r"^归属于母公司(?:所有者|股东)权益合计$", k)), None)
+    te, ep = b.get(te_k) if te_k else None, b.get(ep_k) if ep_k else None
+    if None not in (te, ep, b.get("少数股东权益")) and abs(te - ep - b["少数股东权益"]) > tol([te_k, ep_k, "少数股东权益"]):
         probs.append("所有者权益合计 ≠ 归属于母公司 + 少数股东权益（%s）" % tag)
     return probs
 
@@ -1387,10 +1465,11 @@ RESTATE = re.compile(r"因会计政策变更[^。]{0,40}追溯调整|重要会�
                      r"\(restated\)|\(re-presented\)|\bas restated\b|(?:figures|amounts|information|statements?) (?:have|has) been "
                      r"(?:restated|reclassified|re-presented)|certain comparative (?:figures|amounts)[^.]{0,80}reclassified|"
                      r"adjustments? to (?:the )?prior[- ]year (?:figures|amounts)|prior[- ]year (?:figures|amounts) (?:have been|were) "
-                     r"(?:adjusted|reclassified|restated)", re.I)
+                     r"(?:adjusted|reclassified|restated)|\(restated\b|\band restated\)|"
+                     r"(?:information|comparatives|figures|amounts) (?:is|are|was|were|has been|have been) restated", re.I)
 
 
-_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|restat|re-present|reclassif|adjustments? to (?:the )?prior[- ]year", re.I)
+_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|被合并方|存在重大\s*差异|restat|re-present|reclassif|adjustments? to (?:the )?prior[- ]year", re.I)
 
 
 def restatement_texts(pages, limit=24):
@@ -1406,12 +1485,20 @@ def restatement_texts(pages, limit=24):
     return out
 
 
+# A 股利润表下面的固定一句：“本期发生同一控制下企业合并的，被合并方在合并前实现的净利润为：…元，上期被合并方实现的净利润为：…元”。
+# 上期那个数不是 0，说明上年同期的比较数据已经把被合并方并进来了（同一控制下企业合并要追溯调整比较期），
+# 季报首页“是否需追溯调整或重述以前年度会计数据”有时仍勾“否”。
+_COMMON_CONTROL = re.compile(r"上期被合并方实现的净利润为[:：]?-?(?=[\d,.]*[1-9])[\d,]+(?:\.\d+)?元")
+
+
 def restatement_hint(rec):
     """这份报告里明确的重述说明（按现在的规则）；没有返回空字符串。"""
     for t in rec.get("restatement_texts") or [rec.get("restatement_hint") or ""]:
-        m = RESTATE.search(t or "")
-        if m:
+        if RESTATE.search(t or ""):
             return t
+        m = _COMMON_CONTROL.search(re.sub(r"\s+", "", t or ""))
+        if m:
+            return "同一控制下企业合并，" + m.group(0)
     return ""
 
 
@@ -1452,7 +1539,10 @@ def evaluate(doc, stmts, mapping, unit, style):
         if kind == "income":
             mult = 0.01 if unit.get("eps_unit") == "cents" else eps_scale(st, m.get("eps_diluted"))
             if unit.get("eps_unit") == "cents" and eps_scale(st, m.get("eps_diluted")) != 0.01:
-                probs.append("GPT 说每股收益以分计，但原文没有写 cents")
+                if _eps_in_main_unit(st, m.get("eps_diluted")):
+                    mult = 1.0              # 行名写明了“(in RMB)”“RMB per share”：以原文为准，不用 GPT 说的“分”
+                else:
+                    probs.append("GPT 说每股收益以分计，但原文没有写 cents")
         vals, p = compute_values(kind, st, m, scale, style, mult)
         if not has_nci(st):
             # 报表里没有少数股东（IAS 1、企业会计准则都要求有少数股东时单列归属）：归属于母公司的就是合计数
@@ -1690,11 +1780,30 @@ def _primary(obs_list):
     return (cur or obs_list)[0]
 
 
+# A 股年报“分季度主要财务指标”下面的固定问句：“上述财务指标或其加总数是否与公司已披露季度报告、半年度报告相关财务指标
+# 存在重大差异”勾了“是”——这一年的季度、半年度数据已经重述，之后报告里的上年同期数和当初的季报、中报不同是有说明的
+# （智飞生物 2025 年报：同一控制下企业合并、会计差错更正，重述了一季度、半年度数据；2026 年季报首页仍勾“否”）。
+# 勾选的框常是字体私有字符（智飞生物：U+F052），所以“是”前面允许一个任意字符，只要“否”前面是空框 □。
+_QUARTERS_DIFFER = re.compile(r"财务指标存在重大差异(?:√是|[^\s□]?是□否)")
+
+
+def quarters_restated(records):
+    """{财年: 年报标题}：年报说这一年的季度、半年度数据与已披露的季报、中报存在重大差异。"""
+    out = {}
+    for r in records.values():
+        if r.get("kind") != "report" or r.get("months") != 12:
+            continue
+        if any(_QUARTERS_DIFFER.search(re.sub(r"\s+", "", t or "")) for t in r.get("restatement_texts") or []):
+            out[r.get("fiscal_year")] = r.get("title") or r.get("doc")
+    return out
+
+
 def consistency(records, fye, fresh=()):
     """同一期间在不同报告里的数要一致（上年同期、业绩公告与年报/中报）。返回 (problems, notes, warnings)：
     核心科目对不上、而后一份报告里没有重述说明 → problems（需要处理）；有重述说明的、或非核心科目（对照有判断成分）
     对不上 → notes（每次报告里列出）；其中涉及本次新处理的报告 → 另记一条提醒。"""
     probs, notes, warns = [], [], []
+    qr = quarters_restated(records)
     for (kind, key), lst in _obs(records, fye).items():
         if len(lst) < 2:
             continue
@@ -1715,6 +1824,10 @@ def consistency(records, fye, fresh=()):
                 where = "%s %s %s" % (KIND_ZH[kind], key if isinstance(key, str) else "%d 年 %d 个月" % key, f)
                 msg = "%s：%s 写的是 %s，%s 写的是 %s" % (where, base["title"], _fmt(a), r["title"], _fmt(b))
                 hint = restatement_hint(r)
+                if not hint and any(_CORRECTED.search(x.get("title") or "") for x in (r, base)):
+                    hint = "其中一份是更正后的报告（更正公告本身就是说明）"
+                if not hint and isinstance(key, tuple) and key[1] < 12 and key[0] in qr:
+                    hint = "%s：这一年的季度、半年度数据与已披露的季报、中报存在重大差异（已重述）" % qr[key[0]]
                 if f == "eps_diluted" and not hint and _same_profit(bv, v, tol):
                     hint = "归母净利润一致，每股收益按送转股、拆股等追溯调整了股数"
                 if f in CORE[kind] and not hint:
@@ -1724,6 +1837,9 @@ def consistency(records, fye, fresh=()):
                 if r["doc"] in fresh:
                     warns.append(msg)
     return probs, notes, warns
+
+
+_CORRECTED = re.compile(r"更正后|修订版|更正版|\(更正\)|（更正）|revised", re.I)
 
 
 def _same_profit(a, b, tol):
@@ -1918,10 +2034,16 @@ def finish(company, ctx, records, res, done, source):
     """核对每份报告的结果和跨报告一致性，生成统一格式的行。"""
     fye = company.get("fiscal_year_end_month", 12)
     covered = {(r.get("fiscal_year"), r.get("months")) for r in records.values() if r.get("status") == "ok" and r.get("kind") == "report"}
+    ann_ok = {(r.get("fiscal_year"), r.get("months")) for r in records.values() if r.get("status") == "ok" and r.get("kind") == "announcement"}
     for r in sorted(records.values(), key=lambda r: r["published"]):
         if r.get("status") == "failed" and r.get("kind") == "announcement" and (r.get("fiscal_year"), r.get("months")) in covered:
             # 业绩公告是同一期间完整报告的摘要：报告已经通过核对时，公告读不出来不影响数据（不用公告的数），只提醒
             res.warnings.append("%s：没读出来，同一期间的报告已通过核对，用报告的数（%s）" % (
+                r["title"], "；".join(r.get("problems", [])[:2])))
+        elif r.get("status") == "failed" and r.get("kind") == "report" and (r.get("fiscal_year"), r.get("months")) in ann_ok:
+            # 反过来：完整报告读不出来（晶泰科技 2025 年报的中英双语现金流量表，中文是乱码、英文行名被拆到别的行），
+            # 同一期间的业绩公告已通过全部核对（港股业绩公告的数与报告相同，年度的经核数师同意）：用公告的数，只提醒
+            res.warnings.append("%s：没读出来，同一期间的业绩公告已通过核对，用公告的数（%s）" % (
                 r["title"], "；".join(r.get("problems", [])[:2])))
         elif r.get("status") == "failed":
             res.check("%s 核对" % r["title"], False, "；".join(r.get("problems", [])[:6]) + "（%s）" % r["url"])
@@ -1932,6 +2054,10 @@ def finish(company, ctx, records, res, done, source):
             res.check("%s 核对" % r["title"], True, r.get("mapping_source", ""))
         for w in r.get("warnings", []):
             res.warnings.append("%s：%s" % (r["title"], w))
+    # 同一期间有通过核对的完整报告时，业绩公告是它的摘要：不参与跨报告比对和取数（荣昌生物 2023 年中期公告有排印错误，
+    # 归母净利润少了括号；报告是对的）
+    superseded = {k for k, r in records.items() if r.get("kind") == "announcement" and (r.get("fiscal_year"), r.get("months")) in covered}
+    records = {k: r for k, r in records.items() if k not in superseded}
     probs, notes, warns = consistency(records, fye, {r["doc"] for r in done})
     res.check("同一期间在不同报告里的数一致", not probs, "；".join(probs[:6]))
     res.warnings += ["与以前的报告不同：" + w for w in warns[:6]]
