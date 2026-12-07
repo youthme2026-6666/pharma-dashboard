@@ -2,7 +2,98 @@
  "check_version": 3,
  "doc": "2023-FY-rep",
  "fiscal_year": 2023,
- "gpt_answer": {
+ "kind": "report",
+ "mapping": {
+  "balance": {
+   "cash": [
+    18
+   ],
+   "equity_parent": [
+    49
+   ],
+   "inventories": [
+    12
+   ],
+   "receivables": [
+    13
+   ],
+   "short_term_investments": [
+    8,
+    16,
+    17
+   ],
+   "total_assets": [
+    11,
+    21
+   ],
+   "total_current_assets": [
+    21
+   ],
+   "total_current_liabilities": [
+    34
+   ],
+   "total_debt": [
+    25,
+    40,
+    38
+   ],
+   "total_equity": [
+    51
+   ],
+   "total_liabilities": [
+    34,
+    44
+   ]
+  },
+  "cashflow": {
+   "buybacks": [
+    67
+   ],
+   "capex": [
+    41
+   ],
+   "cfo": [
+    36
+   ],
+   "dividends_paid": [
+    63
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    21
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    12
+   ],
+   "net_income": [
+    15
+   ],
+   "net_income_parent": [
+    16
+   ],
+   "pretax_income": [
+    11
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    8
+   ],
+   "sga": [
+    5,
+    6
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and bank balances"
@@ -62,6 +153,9 @@
    "cost_of_sales": [
     "Cost of sales"
    ],
+   "eps_diluted": [
+    "Diluted – For profit for the year"
+   ],
    "gross_profit": [
     "Gross profit"
    ],
@@ -89,15 +183,12 @@
    ]
   }
  },
- "kind": "report",
  "mapping_source": "GPT 对照",
  "months": 12,
  "parse_version": 2,
  "period_end": "2023-12-31",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：eps_diluted 只能对一行：['I21', 'I22']"
- ],
- "processed": "2026-12-06",
+ "problems": [],
+ "processed": "2026-12-07",
  "published": "2024-04-29",
  "restatement_texts": [
   "st five financial years, as extracted from the audited financial statements and reclassified as appropriate, is set out below. This summary does not form part of the au",
@@ -125,7 +216,7 @@
   "hat significantly modifies the cash flows that would otherwise be required or a reclassification of a financial asset out of the fair value through profit or loss categ",
   "redit risk which are presented in other comprehensive income with no subsequent reclassification to profit or loss. The net fair value gain or loss recognised in the st"
  ],
- "retry_version": 1,
+ "retry_version": 3,
  "signatures": {
   "balance": "ad782b1d7c66e097",
   "cashflow": "ab8c112782909672",
@@ -1104,9 +1195,92 @@
    "unit_text": "2023 2022\nNotes RMB'000 RMB'000\nCONTINUING OPERATIONS\n2023 2022\nNotes RMB'000 RMB'000\nCONTINUING OPERATIONS\nREVENUE 5 26,199,409 26,026,164\nCost of sales (4,989,877) (4,487,616)\nGross profit 21,209,532 21,538,548\nOther income 5 1,134,432 689,626\nOther losses, net 6 (142,816) (258,733)\nSelling and distribution costs (9,193,351) (9,809,372)\nAdministrative expenses (1,873,284) (1,899,408)\nOther expenses (4,703,660) (4,463,322)\nIncluding: Research and development costs (4,402,973) (4,164,498)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "2023 ANNUAL REPORT",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "cents",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0429/2024042901184.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 9451.878,
+    "equity_parent": 30474.469,
+    "inventories": 1993.472,
+    "receivables": 4510.195,
+    "short_term_investments": 10425.931,
+    "total_assets": 63604.819,
+    "total_current_assets": 23805.531,
+    "total_current_liabilities": 22606.775,
+    "total_debt": 12210.362000000001,
+    "total_equity": 38169.953,
+    "total_liabilities": 25434.866
+   },
+   "prior": {
+    "cash": 12066.217,
+    "equity_parent": 29747.035,
+    "inventories": 2328.844,
+    "receivables": 4638.396,
+    "short_term_investments": 11207.446,
+    "total_assets": 64064.284,
+    "total_current_assets": 25934.905,
+    "total_current_liabilities": 20150.677,
+    "total_debt": 10151.012,
+    "total_equity": 37943.548,
+    "total_liabilities": 26120.736
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": 396.39300000000003,
+    "capex": 1067.823,
+    "cfo": 6065.734,
+    "dividends_paid": 632.669
+   },
+   "prior": {
+    "buybacks": 867.613,
+    "capex": 1243.325,
+    "cfo": 6265.155,
+    "dividends_paid": 1267.622
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 4989.877,
+    "eps_diluted": 0.1259,
+    "gross_profit": 21209.532,
+    "income_tax": null,
+    "net_income": 5097.398,
+    "net_income_parent": 2331.939,
+    "operating_income": null,
+    "pretax_income": 5409.906,
+    "revenue": 26199.409,
+    "rnd": 4402.973,
+    "sga": 11066.635
+   },
+   "prior": {
+    "cost_of_sales": 4487.616,
+    "eps_diluted": 0.1215,
+    "gross_profit": 21538.548,
+    "income_tax": null,
+    "net_income": 5002.618,
+    "net_income_parent": 2543.57,
+    "operating_income": null,
+    "pretax_income": 5214.869,
+    "revenue": 26026.164,
+    "rnd": 4164.4980000000005,
+    "sga": 11708.78
+   }
+  }
+ },
  "warnings": []
 }
