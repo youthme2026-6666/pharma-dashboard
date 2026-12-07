@@ -16,6 +16,8 @@ jobs:
           python-version: "3.12"
       - run: pip install pypdf==6.21.4
       - run: python tools/diag_cn.py
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
       - run: |
           git config user.name "pharma-dashboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
