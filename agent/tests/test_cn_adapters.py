@@ -638,6 +638,15 @@ class TestBatch2Layouts(unittest.TestCase):
         self.assertEqual(P._clean_label('"-"号填列) 七(70)'), '"-"号填列)')
         self.assertEqual(P._clean_label("货币资金 七、1"), "货币资金")
 
+    def test_total_line_among_several(self):
+        st = _st([("Profit attributable to shareholders", "1,490", "1,802"),
+                  ("Diluted earnings per share from continuing operations", "0.365", "0.369"),
+                  ("Diluted earnings per share from discontinued operations", "–", "0.075"),
+                  ("Total diluted earnings per share", "0.365", "0.444")])
+        self.assertEqual(P._total_of(st, [1, 2, 3]), [3])
+        st["lines"][3]["prior"] = "0.500"                           # 合计不等于其余之和：不替 GPT 选
+        self.assertIsNone(P._total_of(st, [1, 2, 3]))
+
     def test_minor_fields_can_be_dropped(self):
         buy = "buybacks 对到的行“Shares acquired by ESOP trust”行名不符合（…）"
         rnd = "rnd 对到的行“Selling and marketing expenses”行名不符合（…）"

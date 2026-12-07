@@ -39,7 +39,7 @@ from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
-RETRY_VERSION = 2        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
+RETRY_VERSION = 3        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
                          # 外国发行人的 HTML 业绩公告不用下载 PDF，通过的也重做，好补上新读法带来的信息，例如重述说明）
 CHECK_VERSION = 3        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
@@ -970,6 +970,22 @@ def _line_id(x, kind):
     return int(m.group(2))
 
 
+def _total_of(st, ids):
+    """几行里恰好一行以 Total / 合计 开头，而且两列都等于其余几行之和（四舍五入范围内）：返回 [这一行]，否则 None。"""
+    lines = st["lines"]
+    tot = [i for i in ids if re.match(r"^(?:total\b|合计|总计)", lines[i]["label"].strip(), re.I)]
+    if len(tot) != 1:
+        return None
+    rest = [i for i in ids if i != tot[0]]
+    step = _step(st)
+    for col in (0, 1):
+        t = line_value(lines[tot[0]], col)
+        xs = [line_value(lines[i], col) for i in rest]
+        if t is None or any(x is None for x in xs) or abs(t - sum(xs)) > _tol(len(ids), step):
+            return None
+    return tot
+
+
 _NC_ASSETS = re.compile(r"^(?:total non-?current assets|非流动资产合计)$", re.I)
 _C_ASSETS = re.compile(r"^(?:total current assets|流动资产合计)$", re.I)
 
@@ -1008,6 +1024,8 @@ def verify_mapping(stmts, ans, header_text):
                 continue
             if kind == "balance" and f == "total_assets" and (not ids or any(guard_problem(f, st["lines"][i]) for i in ids)):
                 ids = _assets_from_subtotals(st) or ids    # 港股常见版式没有“资产总计”：非流动资产合计 + 流动资产合计
+            if f not in MULTI and len(ids) > 1:
+                ids = _total_of(st, ids) or ids      # 给了“持续经营 + 终止经营 + 合计”几行：合计行正好是其余之和时取合计行
             if f not in MULTI and len(ids) > 1:
                 probs.append("%s 只能对一行：%s" % (f, raw))
                 continue
