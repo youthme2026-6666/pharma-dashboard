@@ -1469,7 +1469,7 @@ RESTATE = re.compile(r"因会计政策变更[^。]{0,40}追溯调整|重要会�
                      r"(?:information|comparatives|figures|amounts) (?:is|are|was|were|has been|have been) restated", re.I)
 
 
-_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|restat|re-present|reclassif|adjustments? to (?:the )?prior[- ]year", re.I)
+_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|被合并方|restat|re-present|reclassif|adjustments? to (?:the )?prior[- ]year", re.I)
 
 
 def restatement_texts(pages, limit=24):
@@ -1485,12 +1485,20 @@ def restatement_texts(pages, limit=24):
     return out
 
 
+# A 股利润表下面的固定一句：“本期发生同一控制下企业合并的，被合并方在合并前实现的净利润为：…元，上期被合并方实现的净利润为：…元”。
+# 上期那个数不是 0，说明上年同期的比较数据已经把被合并方并进来了（同一控制下企业合并要追溯调整比较期），
+# 季报首页“是否需追溯调整或重述以前年度会计数据”有时仍勾“否”。
+_COMMON_CONTROL = re.compile(r"上期被合并方实现的净利润为[:：]?-?(?=[\d,.]*[1-9])[\d,]+(?:\.\d+)?元")
+
+
 def restatement_hint(rec):
     """这份报告里明确的重述说明（按现在的规则）；没有返回空字符串。"""
     for t in rec.get("restatement_texts") or [rec.get("restatement_hint") or ""]:
-        m = RESTATE.search(t or "")
-        if m:
+        if RESTATE.search(t or ""):
             return t
+        m = _COMMON_CONTROL.search(re.sub(r"\s+", "", t or ""))
+        if m:
+            return "同一控制下企业合并，" + m.group(0)
     return ""
 
 
@@ -2005,10 +2013,16 @@ def finish(company, ctx, records, res, done, source):
     """核对每份报告的结果和跨报告一致性，生成统一格式的行。"""
     fye = company.get("fiscal_year_end_month", 12)
     covered = {(r.get("fiscal_year"), r.get("months")) for r in records.values() if r.get("status") == "ok" and r.get("kind") == "report"}
+    ann_ok = {(r.get("fiscal_year"), r.get("months")) for r in records.values() if r.get("status") == "ok" and r.get("kind") == "announcement"}
     for r in sorted(records.values(), key=lambda r: r["published"]):
         if r.get("status") == "failed" and r.get("kind") == "announcement" and (r.get("fiscal_year"), r.get("months")) in covered:
             # 业绩公告是同一期间完整报告的摘要：报告已经通过核对时，公告读不出来不影响数据（不用公告的数），只提醒
             res.warnings.append("%s：没读出来，同一期间的报告已通过核对，用报告的数（%s）" % (
+                r["title"], "；".join(r.get("problems", [])[:2])))
+        elif r.get("status") == "failed" and r.get("kind") == "report" and (r.get("fiscal_year"), r.get("months")) in ann_ok:
+            # 反过来：完整报告读不出来（晶泰科技 2025 年报的中英双语现金流量表，中文是乱码、英文行名被拆到别的行），
+            # 同一期间的业绩公告已通过全部核对（港股业绩公告的数与报告相同，年度的经核数师同意）：用公告的数，只提醒
+            res.warnings.append("%s：没读出来，同一期间的业绩公告已通过核对，用公告的数（%s）" % (
                 r["title"], "；".join(r.get("problems", [])[:2])))
         elif r.get("status") == "failed":
             res.check("%s 核对" % r["title"], False, "；".join(r.get("problems", [])[:6]) + "（%s）" % r["url"])

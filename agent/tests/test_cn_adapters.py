@@ -614,6 +614,16 @@ class TestBatch2Layouts(unittest.TestCase):
         self.assertEqual([(k, sorted({p for p, _ in ls})) for k, ls in blocks], [("balance", [2, 3])])
         self.assertIn("Total equity 2,664,610 3,437,269", [l for _, l in blocks[0][1]])
 
+    def test_common_control_restatement(self):
+        text = ("（二）合并利润表 … 本期发生同一控制下企业合并的,被合并方在合并前实现的净利润为:-38,120,551.07 元,"
+                "上期被合并方实现的净利润为: -56,621,233. 12 元。")
+        self.assertEqual(P.restatement_hint({"restatement_texts": [text]}),
+                         "同一控制下企业合并，上期被合并方实现的净利润为:-56,621,233.12元")
+        for t in ("本期发生同一控制下企业合并的,被合并方在合并前实现的净利润为:0.00 元,上期被合并方实现的净利润为:0.00 元。",
+                  "本期发生同一控制下企业合并的,被合并方在合并前实现的净利润为: 元,上期被合并方实现的净利润为: 元。"):
+            self.assertEqual(P.restatement_hint({"restatement_texts": [t]}), "")
+        self.assertTrue(P.restatement_texts([text]))
+
     def test_last_subtotal_in_section(self):
         st = _st([("Cash and cash equivalents", "682,508", "712,995", "Current assets"), ("[小计] Current assets", "1,869,501", "1,734,173", "Current assets"),
                   ("Assets classified as held-for-sale", "3,290", "3,100", "Current assets"),
@@ -701,6 +711,25 @@ class TestBatch2Layouts(unittest.TestCase):
         self.assertEqual([e["name"] for e in res.errors], ["2023-H1-ann 核对"])
         self.assertEqual(seen, [["b", "r"]])                     # 被同期报告取代的公告不参与比对和取数
         self.assertTrue(any(w.startswith("2024-H1-ann：没读出来") for w in res.warnings))
+
+    def test_failed_report_covered_by_announcement(self):
+        """完整报告读不出来、同一期间的业绩公告已通过：只提醒，用公告的数；没有公告覆盖的报告没读出来照样算需要处理。"""
+        from agent.adapters.base import Result
+        rec = lambda doc, kind, status, fy, months: {"doc": doc, "title": doc, "url": "u/" + doc, "published": "2026-0%d-01" % (len(doc) % 9 + 1),  # noqa: E731
+                                                     "kind": kind, "status": status, "fiscal_year": fy, "months": months,
+                                                     "problems": ["capex 对到的行“˹ಛ”行名不符合"]}
+        records = {"a": rec("2025-FY-ann", "announcement", "ok", 2025, 12), "r": rec("2025-FY-rep", "report", "failed", 2025, 12),
+                   "q": rec("2024-FY-rep", "report", "failed", 2024, 12)}
+        saved, seen = (P.consistency, P.build_rows), []
+        P.consistency = lambda recs, *a, **k: (seen.append(sorted(recs)), ([], [], []))[1]
+        P.build_rows = lambda *a, **k: {"income": [], "balance": [], "cashflow": [], "segments": []}
+        try:
+            res = P.finish({"id": "x"}, None, records, Result("x"), [], FakeSource([], "ifrs", "HK"))
+        finally:
+            P.consistency, P.build_rows = saved
+        self.assertEqual([e["name"] for e in res.errors], ["2024-FY-rep 核对"])
+        self.assertEqual(seen, [["a", "q", "r"]])               # 公告没有被（没通过的）报告取代，照常参与比对和取数
+        self.assertTrue(any(w.startswith("2025-FY-rep：没读出来，同一期间的业绩公告已通过核对") for w in res.warnings))
 
     def test_restatement_wordings(self):
         for t in ("Last period's financial information is restated to exclude discontinued operations",
