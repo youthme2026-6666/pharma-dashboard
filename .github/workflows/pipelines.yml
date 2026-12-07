@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v7
       - id: list
         env:
-          COMPANY: ${{ github.event_name == 'push' && 'lilly az' || inputs.company }}
+          COMPANY: ${{ github.event_name == 'push' && 'merck amgen beone novartis hengrui cspc sinobiopharm hansoh' || inputs.company }}
         run: |
           if [ -n "$COMPANY" ]; then
             echo "companies=$(python3 -c "import json,sys;print(json.dumps(sys.argv[1].split()))" "$COMPANY")" >> "$GITHUB_OUTPUT"
@@ -76,7 +76,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
-          YEARS: ${{ github.event_name == 'push' && '5' || inputs.years || '0' }}
+          YEARS: ${{ github.event_name == 'push' && '0' || inputs.years || '0' }}
           FORCE: ${{ inputs.force }}
         run: |
           args="--company ${{ matrix.company }} --years $YEARS --max-minutes 300"
