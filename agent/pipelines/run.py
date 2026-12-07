@@ -96,7 +96,9 @@ def discover(src, sec, web, today):
         best = None
         for f in [x for x in subs if x["filing_date"] >= since][:40]:
             if f["form"] == "8-K" and "2.02" in f["items"]:
-                docs = [d for d in _sec_docs(sec, src["cik"], f["accession"]) if re.search(r"ex-?_?99|exhibit99|991", d[1], re.I)]
+                # 附件名各家不一（ex99-1、q326lillysalesandearningsp、amgn-20260930earningsrelea）：除了 8-K 正文和 R 页都看，最大的在前
+                docs = sorted((d for d in _sec_docs(sec, src["cik"], f["accession"])
+                               if d[1] != f["primary"] and not re.match(r"R\d+\.htm", d[1])), key=lambda d: -d[2])[:2]
             elif f["form"] == "6-K":
                 docs = [d for d in _sec_docs(sec, src["cik"], f["accession"]) if d[2] > 50000]
             else:
@@ -140,14 +142,24 @@ def to_text(doc):
 def pyr_rows(co, items, doc, mode):
     out = []
     for it in items:
-        base = {"company": co, "asset": it.get("asset", ""), "indication": it.get("indication", ""), "phase": it.get("phase", ""),
+        raw = it.get("phase", "")
+        ph = X.canon_phase(raw) if raw else ""
+        notes = []
+        if it.get("trial"):
+            notes.append("试验：" + it["trial"])
+        if raw and ph and X._n(ph) != X._n(raw):
+            notes.append("原文阶段：" + raw)
+        base = {"company": co, "asset": it.get("asset", ""), "indication": it.get("indication", ""), "phase": ph,
                 "region": it.get("region", ""), "source": doc["url"], "source_title": doc["title"], "source_kind": doc["kind"],
                 "quote": it.get("quote", "")}
         if mode == "events":
-            base.update(event=it.get("event", ""), note=it.get("note", ""))
+            base.update(event=it.get("event", ""), note="；".join([it.get("note", "")] + notes[:1]).strip("；"))
         else:
+            if not ph:
+                continue
             base.update(code=it.get("code", ""), inn=it.get("inn", ""), brand=it.get("brand", ""), mechanism=it.get("mechanism", ""),
-                        partner=it.get("partner", ""), status="removed" if it.get("status") == "discontinued" else "", conf="A")
+                        partner=it.get("partner", ""), status="removed" if it.get("status") == "discontinued" else "", conf="A",
+                        note="；".join(notes))
         out.append(base)
     return out
 
@@ -169,22 +181,23 @@ def process(co, src, ctx):
     sha = hashlib.sha1(text.encode("utf-8")).hexdigest()
     if st.get("sha") == sha and not ctx["force"]:
         return "没变（%s，%s）" % (doc["title"], doc["url"])
-    chunks = X.sections(text, hint=X.EVENT_HINT if mode == "events" else X.PHASE_HINT)
+    chunks = X.sections(text, hint=X.EVENT_HINT if mode == "events" else X.PIPE_HINT)
     log = []
     items, dropped = X.run_gpt(ctx["gpt"], chunks, co, doc["title"], kind=mode, log=log)
+    samples = log.pop() if log and isinstance(log[-1], list) else []
     rows = pyr_rows(co, items, doc, mode)
     as_of = doc["date"]
     path = os.path.join(OUT, co, "%s_%s.json" % (series.split(":", 1)[1], as_of))
     save_json(path, {"series": series, "source": {k: doc[k] for k in ("url", "title", "date", "kind", "format")},
-                     "chars": len(text), "chunks": len(chunks), "dropped": dropped, "rows": rows})
+                     "chars": len(text), "chunks": len(chunks), "dropped": dropped, "rows": rows, "dropped_samples": samples})
     rel = os.path.relpath(path, PYR)
     msg = "%s：%s，%d 段，通过核对 %d 行%s" % (doc["title"], doc["url"], len(chunks), len(rows),
                                          ("，丢弃 " + "、".join("%s %d" % kv for kv in dropped.items())) if dropped else "")
     if ctx["dry"]:
         return msg + "（试运行，没有导入）"
-    snapshot = mode == "rows"
+    snapshot = mode == "rows" and src.get("snapshot", True)
     prev = st.get("rows") or 0
-    if len(rows) < MIN_ROWS and mode == "rows":
+    if len(rows) < MIN_ROWS and snapshot:
         ctx["warn"].append("%s 只读出 %d 行，没有导入（文件可能换了格式）" % (series, len(rows)))
         return msg + "；行数太少，没有导入"
     if snapshot and prev and len(rows) < SHRINK * prev:

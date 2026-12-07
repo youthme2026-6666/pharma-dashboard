@@ -18,6 +18,12 @@ PHASE_WORD = re.compile(
     r"pre-?clinical|IND-enabling|期|临床前|申报|上市|获批|NDA|BLA|MAA", re.I)
 EVENT_HINT = re.compile(r"approv|submi|filing|filed|accept|readout|met (?:the|its|all|both)|did not meet|discontinu|"
                         r"terminat|initiat|start|positive|negative|futility|获批|递交|受理|读出|终止|启动", re.I)
+PIPE_HINT = re.compile(                         # 挑段落用：比 PHASE_HINT 严，年报里“filed with the SEC”“approved by the Board”这类不算
+    r"\bphase\s*(?:[0-4]|i{1,3}v?|iv)(?:[ab])?\b|\bph\s?[1-3]\b|pre-?clinical|IND-enabling|\b(?:pre-?)?registration\b(?! statement)|"
+    r"regulatory (?:review|submission|filing)|submitted (?:for|in|to the)|(?:FDA|EMA|EC|PMDA|NMPA|CHMP)\b.{0,40}(?:approv|accept|submi)|"
+    r"[ⅠⅡⅢⅣ]\s*期|(?:I|II|III|IV|1|2|3|4|一|二|三)\s*期|临床前|申报上市|上市申请", re.I)
+HEAD_RE = re.compile(r"^\W{0,3}(?:phase\s*(?:[0-4]|i{1,3}v?|iv)\b|pre-?clinical|(?:pre-?)?registration|late[- ]stage|early[- ]stage|"
+                     r"[ⅠⅡⅢⅣ]+\s*期|临床前|(?:I|II|III|IV)\s*期)", re.I)          # 以阶段开头的短行：管线表的小标题
 MAX_CHUNK = 12000      # 一段太长，GPT 列出的行会超过输出上限
 
 
@@ -31,20 +37,57 @@ def _n(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def sections(text, hint=PHASE_HINT, before=6, after=3, min_hits=2, budget=160000):
-    """挑出提到阶段的行和它们前后几行，合并成块；只留至少有 min_hits 行命中的块。
-    超出 budget 时按命中密度保留。返回若干段文字（每段不超过 MAX_CHUNK）。"""
+def _is_table(ln):
+    return " | " in ln or ln.startswith("| ") or ln.endswith(" |")
+
+
+def sections(text, hint=PIPE_HINT, before=6, after=3, min_hits=2, budget=160000, ctx_lines=8):
+    """挑出管线相关的文字，切成若干段（每段不超过 MAX_CHUNK）：
+    - 表格：表格本身或它前面 ctx_lines 行里提到阶段，就整张表都要（管线表常把阶段写在小标题里，数据行本身没有阶段字样）；
+    - 段落：提到阶段的行和前后几行，合并后至少 min_hits 行命中才要。
+    每段开头补上它前面最近的“阶段小标题”（如“Phase II”），切在表格中间时 GPT 也知道这一段是哪个阶段。
+    超出 budget 时按命中密度保留。"""
     lines = text.split("\n")
-    hot = [i for i, ln in enumerate(lines) if hint.search(ln)]
+    hit = [bool(hint.search(ln)) for ln in lines]
     blocks = []
-    for i in hot:
-        a, b = max(0, i - before), min(len(lines), i + after + 1)
-        if blocks and a <= blocks[-1][1]:
-            blocks[-1][1] = max(blocks[-1][1], b)
-            blocks[-1][2] += 1
+    i = 0
+    while i < len(lines):                                     # 表格（中间夹几行页码、标题也算同一张表）
+        if not _is_table(lines[i]):
+            i += 1
+            continue
+        a = last = i
+        j, gap = i + 1, 0
+        while j < len(lines):
+            if _is_table(lines[j]):
+                last, gap = j, 0
+            elif len(lines[j]) < 100 and gap < 4:
+                gap += 1
+            else:
+                break
+            j += 1
+        b = last + 1
+        c = max(0, a - ctx_lines)
+        n = sum(hit[c:b])
+        if n:
+            blocks.append([c, b, n])
+        i = b
+    for k, h in enumerate(hit):                               # 段落
+        if not h or _is_table(lines[k]):
+            continue
+        a, b = max(0, k - before), min(len(lines), k + after + 1)
+        blocks.append([a, b, 1, "p"])
+    blocks.sort(key=lambda x: (x[0], x[1]))
+    merged = []
+    for bl in blocks:
+        if merged and bl[0] <= merged[-1][1]:
+            m = merged[-1]
+            m[1] = max(m[1], bl[1])
+            m[2] += bl[2]
+            if len(bl) < 4 and len(m) == 4:
+                m.pop()                                       # 含有表格的块不再按段落门槛筛
         else:
-            blocks.append([a, b, 1])
-    blocks = [b for b in blocks if b[2] >= min_hits]
+            merged.append(list(bl))
+    blocks = [bl[:3] for bl in merged if len(bl) < 4 or bl[2] >= min_hits]
     size = lambda b: sum(len(lines[i]) + 1 for i in range(b[0], b[1]))
     if sum(size(b) for b in blocks) > budget:
         keep, used = [], 0
@@ -53,25 +96,38 @@ def sections(text, hint=PHASE_HINT, before=6, after=3, min_hits=2, budget=160000
                 keep.append(b)
                 used += size(b)
         blocks = sorted(keep)
-    chunks, cur = [], []
+    heads = [k for k, ln in enumerate(lines) if not _is_table(ln) and len(ln) <= 120 and HEAD_RE.match(ln)]
+
+    def head_before(k):
+        h = [x for x in heads if x < k]
+        return "（上文标题）" + lines[h[-1]] + "\n" if h else ""
+
+    pieces = []                                                # (起始行号, 文字)
     for a, b, _ in blocks:
-        part = "\n".join(lines[a:b])
-        while len(part) > MAX_CHUNK:          # 特别长的块按行切开
-            cut = part.rfind("\n", 0, MAX_CHUNK)
-            cut = cut if cut > 0 else MAX_CHUNK
-            chunks.append(part[:cut])
-            part = part[cut:]
+        k = a
+        while k < b:                                          # 特别长的块按行切开
+            n, e = 0, k
+            while e < b and n + len(lines[e]) + 1 <= MAX_CHUNK:
+                n += len(lines[e]) + 1
+                e += 1
+            e = max(e, k + 1)
+            pieces.append((k, "\n".join(lines[k:e])))
+            k = e
+    chunks, cur, start = [], [], 0
+    for k, part in pieces:
         if cur and sum(len(x) for x in cur) + len(part) > MAX_CHUNK:
-            chunks.append("\n…\n".join(cur))
+            chunks.append(head_before(start) + "\n…\n".join(cur))
             cur = []
+        if not cur:
+            start = k
         cur.append(part)
     if cur:
-        chunks.append("\n…\n".join(cur))
+        chunks.append(head_before(start) + "\n…\n".join(cur))
     return chunks
 
 
 # ---------------------------------------------------------------- GPT
-ROW_FIELDS = ["asset", "code", "inn", "brand", "indication", "phase", "region", "mechanism", "partner", "status", "quote"]
+ROW_FIELDS = ["asset", "code", "inn", "brand", "indication", "phase", "region", "mechanism", "partner", "trial", "status", "quote"]
 ROWS_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["rows"],
     "properties": {"rows": {"type": "array", "items": {
@@ -83,7 +139,8 @@ ROWS_PROMPT = """You read excerpts of a pharmaceutical company's own disclosure 
 Return one row per compound x indication (x region, only when the text gives a different status per region) whose CURRENT development status the text states.
 Rules:
 - Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.
-- asset: the compound as written (e.g. "Retatrutide", "MK-1022", "Enhertu"). code / inn / brand: fill only if written; otherwise "".
+- asset: the compound or regimen name only, as written (e.g. "Retatrutide", "MK-1022", "Imfinzi + Imjudo"), without the trial name.
+  code / inn / brand: fill only if written; otherwise "". trial: the trial or study name if written in the row (e.g. "SERENA-6"); else "".
 - indication: as written (abbreviations allowed, e.g. "1L HER2+ mBC").
 - phase: the status text exactly as written for this row: e.g. "Phase 3", "Phase II", "Submitted", "Registration", "Approved", "Ⅲ期".
   If the table puts the phase in a column header or page header instead of the row, copy that header text.
@@ -94,7 +151,7 @@ Rules:
 - Phase 1 and preclinical rows count too if listed.
 Return JSON: {{"rows": [...]}}; an empty list if the excerpt has no pipeline entries."""
 
-EVENT_FIELDS = ["asset", "indication", "event", "region", "phase", "note", "quote"]
+EVENT_FIELDS = ["asset", "indication", "event", "region", "phase", "trial", "note", "quote"]
 EVENT_TYPES = ["approval", "filing", "readout+", "readout-", "start", "stop", "other"]
 EVENTS_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["events"],
@@ -106,12 +163,37 @@ EVENTS_PROMPT = """You read excerpts of a pharmaceutical company's quarterly res
 One event per compound x indication x event type (x region when regions are listed separately):
 - event: approval (regulatory approval), filing (submission or acceptance of a marketing application), readout+ (trial met its primary endpoint),
   readout- (trial did not meet its primary endpoint), start (trial or phase initiated), stop (trial or program discontinued/terminated), other.
-- asset and indication: copied exactly as written. phase: the phase of the trial or the new status if written (e.g. "Phase III", "Approved"), else "".
+- asset: the compound or regimen as written. indication: the shortest phrase in the quote naming the disease or setting, copied exactly.
+- phase: the phase of the trial or the new status if written (e.g. "Phase III", "Approved"), else "". trial: the trial name if written, else "".
+- The same event is often reported twice (a summary table and a detailed paragraph): list it once.
 - region: e.g. "US", "EU", "JP", "CN" if written for this event; else "".
 - note: one short Chinese sentence (max 60 characters) stating what happened, using only facts in the quote.
 - quote: the exact table row or sentence (max 400 characters), copied verbatim.
 Skip financial results, sales, guidance, business development, and events of other companies' products.
 Return JSON: {{"events": [...]}}; an empty list if there are none."""
+
+
+PHASE_TOKEN = re.compile(
+    r"phase\s*(?:[0-4]|i{1,3}v?|iv)[ab]?(?:\s*[/-]\s*(?:[0-4]|i{1,3}v?|iv)[ab]?)?(?![a-z0-9])|\bph\s?[1-3]\b|"
+    r"(?P<filed>(?:pre-?)?registration|submitted|submission|filed|filing|under (?:regulatory )?review|regulatory review)|"
+    r"(?P<appr>approved|approval|launched|marketed)|(?P<pre>pre-?clinical|IND-enabling)|"
+    r"[ⅠⅡⅢⅣ]+\s*(?:/\s*[ⅠⅡⅢⅣ]+\s*)?期|(?:I|II|III|IV|1|2|3|4)\s*(?:/\s*(?:I|II|III|IV|1|2|3|4)\s*)?期|临床前|申报上市|上市申请|已上市|获批", re.I)
+
+
+def canon_phase(text):
+    """从阶段原文里取出阶段：“(PP) Phase II LCM”→“Phase II”，“Projects in Phase III unless otherwise noted.”→“Phase III”，
+    “Pre-registration”→“Filed”。取不出返回空。"""
+    m = PHASE_TOKEN.search(text or "")
+    if not m:
+        return ""
+    if m.group("filed"):
+        return "Filed"
+    if m.group("appr"):
+        return "Approved"
+    if m.group("pre"):
+        return "Preclinical"
+    t = m.group(0)
+    return re.sub(r"(?i)^ph\s?", "Phase ", t) if re.match(r"(?i)ph\s?\d", t) else t
 
 
 def _find(hay, needle):
@@ -149,7 +231,7 @@ def verify(row, chunk_n, kind="rows"):
 def run_gpt(gpt, chunks, company, title, kind="rows", log=None):
     """逐段调用 GPT；返回 (通过核对的行, 丢弃统计)。"""
     prompt, schema, key = (ROWS_PROMPT, ROWS_SCHEMA, "rows") if kind == "rows" else (EVENTS_PROMPT, EVENTS_SCHEMA, "events")
-    out, dropped, seen = [], {}, set()
+    out, dropped, seen, samples = [], {}, set(), []
     for i, ch in enumerate(chunks):
         r = gpt.respond(prompt.format(company=company, title=title), ch, schema=schema, max_tokens=16000)
         items = ((r.get("data") or {}).get(key)) or []
@@ -160,10 +242,19 @@ def run_gpt(gpt, chunks, company, title, kind="rows", log=None):
             ok, why = verify(it, cn, kind)
             if not ok:
                 dropped[why] = dropped.get(why, 0) + 1
+                if len(samples) < 40:
+                    samples.append(dict(it, why=why))
                 continue
-            k = tuple(_n(it.get(f)) for f in (("asset", "indication", "region") if kind == "rows" else ("asset", "indication", "event", "region")))
+            if kind == "rows":
+                k = tuple(_n(it.get(f)) for f in ("asset", "indication", "region"))
+            elif it.get("trial"):                 # 同一试验的同一事件在摘要表和正文里各出现一次
+                k = (_n(it["asset"]).split(" ")[0], _n(it["trial"]), it.get("event"), _n(it.get("region")))
+            else:
+                k = (_n(it.get("asset")), _n(it.get("indication")), it.get("event"), _n(it.get("region")))
             if k in seen:
                 continue
             seen.add(k)
             out.append(it)
+    if log is not None:
+        log.append(samples)
     return out, dropped

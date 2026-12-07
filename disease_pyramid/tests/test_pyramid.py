@@ -37,6 +37,13 @@ class Copy:
         shutil.rmtree(self.tmp, ignore_errors=True)
 
 
+def empty_pipeline(root):
+    """管线导入的测试只关心导入逻辑：临时副本里先清空已有的管线数据（真实数据随时间会变）。"""
+    for f in ('pipeline.json', 'pipechanges.json'):
+        with open(os.path.join(root, 'data', f), 'w', encoding='utf-8') as fh:
+            fh.write('[]\n')
+
+
 class Integrity(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -324,6 +331,7 @@ class DealsTrials(unittest.TestCase):
     def test_import_pipeline_snapshots_and_changes(self):
         """一家公司每期的完整管线（--snapshot）：第一次导入不记“新进入”；第二期记下推进、新进入、移出；对话里的零星更新只改不删。"""
         with Copy() as root:
+            empty_pipeline(root)
             q1 = os.path.join(root, 'research', 'p1.csv')
             with open(q1, 'w', encoding='utf-8') as f:
                 f.write('company,asset,inn,code,indication,phase,mechanism,area,source\n'
@@ -381,6 +389,7 @@ class DealsTrials(unittest.TestCase):
     def test_import_pipeline_scopes_and_events(self):
         """两个来源系列（年报后期表、公司完整清单）各管各的移出；已获批的从表里消失不算移出；研发事件只记事不改条目。"""
         with Copy() as root:
+            empty_pipeline(root)
             def write(name, text):
                 path = os.path.join(root, 'research', name)
                 with open(path, 'w', encoding='utf-8') as f:

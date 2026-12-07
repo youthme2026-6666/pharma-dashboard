@@ -150,8 +150,28 @@ class Import(unittest.TestCase):
         out = R.process("lilly", src, ctx)
         self.assertTrue(any("只合并，不移出" in w for w in ctx["warn"]), out)
         pipe = json.load(open(os.path.join(self.pyr, "data", "pipeline.json"), encoding="utf-8"))
-        self.assertEqual(sum(1 for p in pipe if p["co"] == "lilly" and p.get("status") != "removed"), 4)
-        self.assertTrue(all(p["conf"] == "A" and p["src"]["kind"] == "sec" for p in pipe if p["co"] == "lilly"))
+        mine = [p for p in pipe if p["co"] == "lilly" and p["src"]["url"] == doc["url"]]
+        self.assertEqual(sum(1 for p in mine if p.get("status") != "removed"), 4)
+        self.assertTrue(all(p["conf"] == "A" and p["src"]["kind"] == "sec" and p["scope"] == "lilly:sec" for p in mine))
+
+    def test_canon_phase(self):
+        self.assertEqual(X.canon_phase("(PP) Phase II LCM"), "Phase II")
+        self.assertEqual(X.canon_phase("Projects in Phase III unless otherwise noted."), "Phase III")
+        self.assertEqual(X.canon_phase("Phase III/Pivotal Phase II/Registration (listed until launched)"), "Phase III")
+        self.assertEqual(X.canon_phase("Phase 1b/2"), "Phase 1b/2")
+        self.assertEqual(X.canon_phase("Pre-registration"), "Filed")
+        self.assertEqual(X.canon_phase("Approved in the EU"), "Approved")
+        self.assertEqual(X.canon_phase("Ⅲ期"), "Ⅲ期")
+        self.assertEqual(X.canon_phase("Ph2"), "Phase 2")
+        self.assertEqual(X.canon_phase("LCM"), "")
+
+    def test_rows_keep_original_phase_and_trial(self):
+        doc = {"url": "u", "title": "t", "kind": "sec"}
+        rows = R.pyr_rows("az", [row("camizestrant", "1L HR+ HER2- ESR1m advanced breast cancer", "Projects in Phase III unless otherwise noted.",
+                                     "q", trial="SERENA-6"), row("x", "y", "LCM", "q")], doc, "rows")
+        self.assertEqual(len(rows), 1)                    # 取不出阶段的行不导入
+        self.assertEqual(rows[0]["phase"], "Phase III")
+        self.assertEqual(rows[0]["note"], "试验：SERENA-6；原文阶段：Projects in Phase III unless otherwise noted.")
 
 
 if __name__ == "__main__":

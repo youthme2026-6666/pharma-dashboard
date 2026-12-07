@@ -196,7 +196,7 @@ def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False, scop
                'mod': mod_of(row.get('modality')) or mod_of(row.get('mechanism')), 'area': row.get('area') or '',
                'areaId': area_of(ind, row.get('area'), row.get('mechanism')), 'partner': row.get('partner') or '', 'since': row.get('since') or '',
                'status': st, 'src': {'url': urls[0] if urls else '', 'title': row.get('source_title') or '', 'date': as_of, 'kind': kind},
-               'conf': conf, 'by': by, 'checked': today, 'note': row.get('note') or '', 'scope': scope}
+               'conf': conf, 'by': by, 'checked': today, 'note': row.get('note') or '', 'scope': scope if snapshot else ''}
         if re.search(r'/', row.get('phase') or ''):
             rec['note'] = ('；'.join(x for x in (rec['note'], f'原文阶段：{row.get("phase")}') if x))
         rec = {k: v for k, v in rec.items() if v not in (None, '')}
