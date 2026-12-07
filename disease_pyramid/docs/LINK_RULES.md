@@ -54,6 +54,11 @@
 | L41 | 治疗方案（试验组 / 对照组归类） | `drugs[]` | drug | 可选 |  | 自动从这里移除 |  | `link regimen:<id> drugs <drugid>` | 方案里的药物 |
 | L42 | 临床试验结果 | `arm_rx` | regimen | 可选 |  | 拦下（先处理引用再删） |  | `link trial:<id> arm_rx <regimenid>` | 试验组方案；证据网络里的一条边从这里出发 |
 | L43 | 临床试验结果 | `ctrl_rx` | regimen | 可选 |  | 拦下（先处理引用再删） |  | `link trial:<id> ctrl_rx <regimenid>` | 对照组方案；同一对照的试验可以并排 |
+| L44 | 公司管线条目（公司 × 资产 × 适应证 × 地区） | `co` | company | 必需 | 1 | 拦下（先处理引用再删） |  | `link pipe:<id> co <companyid>` | 管线属于公布它的公司；公司删除前先处理它的管线 |
+| L45 | 公司管线条目（公司 × 资产 × 适应证 × 地区） | `drug` | drug | 可选 |  | 自动从这里移除 |  | `link pipe:<id> drug <drugid>` | 对到的金字塔药物：公司视图里由此接到靶点、疾病、技术 |
+| L46 | 公司管线条目（公司 × 资产 × 适应证 × 地区） | `dis` | disease|catalog | 可选 |  | 自动从这里移除 |  | `link pipe:<id> dis <diseaseid>` | 对到的疾病 |
+| L47 | 管线变化（按期间） | `co` | company | 必需 | 1 | 拦下（先处理引用再删） |  | `link pipechange:<id> co <companyid>` |  |
+| L48 | 管线变化（按期间） | `pipe` | pipe | 可选 |  | 自动从这里移除 |  | `link pipechange:<id> pipe <pipeid>` | 变化对应的管线条目 |
 | L23 | 技术耦合 | `a` | node | 必需 | 1 | 连本条记录一起删 | E7 | `add synergy` |  |
 | L24 | 技术耦合 | `b` | node | 必需 | 1 | 连本条记录一起删 | E7 | `add synergy` |  |
 
@@ -78,7 +83,7 @@
 
 它要指出去的线：L16 `techs[]`→node（建议，≥5）；L17 `journeys[]`→journey（建议，≥1）；L18 `research.studyIds[]`→study（可选）；L19 `research.targets[]`→target（可选）；L20 `research.nodeIds[]`→node（可选）
 
-别人指向它的线：L01 subtype.`dis`；L04 drug.`inds[].dis`；L21 group.`members[]`；L26 indication.`dis`；L33 deal.`dis`；L36 trial.`dis`；L39 arena.`dis`
+别人指向它的线：L01 subtype.`dis`；L04 drug.`inds[].dis`；L21 group.`members[]`；L26 indication.`dis`；L33 deal.`dis`；L36 trial.`dis`；L39 arena.`dis`；L46 pipe.`dis`
 
 清单：
 - [ ] area / gap / gapStage / status / gapText 必填
@@ -91,7 +96,7 @@
 
 ### 疾病目录（轻量）（`catalog`）
 
-别人指向它的线：L04 drug.`inds[].dis`；L21 group.`members[]`；L26 indication.`dis`；L33 deal.`dis`；L36 trial.`dis`；L39 arena.`dis`
+别人指向它的线：L04 drug.`inds[].dis`；L21 group.`members[]`；L26 indication.`dis`；L33 deal.`dis`；L36 trial.`dis`；L39 arena.`dis`；L46 pipe.`dis`
 
 清单：
 - [ ] 药物的 inds 里加上它，否则它在顶层是孤点
@@ -128,7 +133,7 @@
 
 它要指出去的线：L04 `inds[].dis`→disease|catalog（建议，≥1）；L05 `inds[].sub`→subtype（可选）；L06 `targets[]`→target（建议，≥1）；L07 `techs[]`→node（建议，≥1）；L08 `cos[].c`→company（可选）；L09 `research.studyIds[]`→study（可选）；L10 `research.journeyId`→journey（可选）；L11 `research.nodeIds[]`→node（可选）；L12 `research.targets[]`→target（可选）
 
-别人指向它的线：L25 indication.`drug`；L28 indication.`partners[]`；L30 deal.`drug`；L34 trial.`drug`；L35 trial.`partners[]`；L41 regimen.`drugs[]`
+别人指向它的线：L25 indication.`drug`；L28 indication.`partners[]`；L30 deal.`drug`；L34 trial.`drug`；L35 trial.`partners[]`；L41 regimen.`drugs[]`；L45 pipe.`drug`
 
 清单：
 - [ ] inds ≥ 1（否则停在药物层后排“待补”带）
@@ -187,6 +192,24 @@
 - [ ] drugs 指向已有药物；化疗等非药物部分写在 backbone
 - [ ] 被试验的 arm_rx 或 ctrl_rx 引用
 
+### 公司管线条目（公司 × 资产 × 适应证 × 地区）（`pipe`）
+
+它要指出去的线：L44 `co`→company（必需，≥1）；L45 `drug`→drug（可选）；L46 `dis`→disease|catalog（可选）
+
+别人指向它的线：L48 pipechange.`pipe`
+
+清单：
+- [ ] 用 import-pipeline 导入，不要手写；大公司每期的完整管线加 --snapshot（没出现的条目记为移出）
+- [ ] 公司必须已有（没有先 add company）
+- [ ] 每条至少一个来源链接（公司官方管线文件记 A）
+
+### 管线变化（按期间）（`pipechange`）
+
+它要指出去的线：L47 `co`→company（必需，≥1）；L48 `pipe`→pipe（可选）
+
+清单：
+- [ ] 由 import-pipeline 自动生成，不要手写
+
 ### 技术 · 方法 · 证据节点（`node`）
 
 它要指出去的线：L13 `pre[]`→node（可选）；L14 `research.studyIds[]`→study（可选）；L15 `research.targets[]`→target（可选）
@@ -220,7 +243,7 @@
 
 ### 公司（药物的属性）（`company`）
 
-别人指向它的线：L08 drug.`cos[].c`；L31 deal.`licensor`；L32 deal.`licensee`
+别人指向它的线：L08 drug.`cos[].c`；L31 deal.`licensor`；L32 deal.`licensee`；L44 pipe.`co`；L47 pipechange.`co`
 
 清单：
 - [ ] 被某个药物的 cos 引用

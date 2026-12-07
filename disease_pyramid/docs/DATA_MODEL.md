@@ -221,6 +221,57 @@
 | `cls` | str |  | 方案类别（决定颜色）：tki（小分子靶向） / mab（单抗） / bsab（双抗） / adc（含 ADC） / chemo（化疗）；按方案里最新的那类药归 |
 | `note` | str |  | 归类口径，如“吉非替尼或厄洛替尼都归入一代 EGFR TKI” |
 
+## 公司管线条目（公司 × 资产 × 适应证 × 地区） · `pipe`
+
+文件 `data/pipeline.json` · 主键 `id` · 层 不上金字塔（面板里出现） · 现有 0 条
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `id` | str | ✓ | 由 import-pipeline 自动生成：<公司>.<资产>.<适应证>[.<地区>] |
+| `co` | ref:company | ✓ | 公布这条管线的公司 |
+| `asset` | str | ✓ | 资产名（照公司原文，如“retatrutide (LY3437943)”） |
+| `code` | str |  | 公司代码，如 MK-1022 |
+| `inn` | str |  | 通用名 |
+| `brand` | str |  | 商品名 |
+| `drug` | ref:drug |  | 对到的金字塔药物；对不上就空着（管线条目不要求是金字塔里的药物） |
+| `ind` | str | ✓ | 适应证（照公司原文） |
+| `dis` | ref:disease|catalog |  | 对到的疾病 |
+| `phase` | enum:phases | ✓ | 当前阶段；原文写“2/3 期”这类时取较低的，原文写进 note |
+| `region` | str |  | 地区（公司分地区列阶段时填） |
+| `mech` | str |  | 作用机制（照公司原文） |
+| `mod` | enum:mods |  | 药物形态 |
+| `area` | str |  | 公司写的治疗领域 |
+| `areaId` | enum:areas |  | 归到金字塔的治疗领域（公司视图的列） |
+| `partner` | str |  | 合作方 / 授权来源（照原文） |
+| `since` | str |  | 进入当前阶段的日期（公司公布时填） |
+| `status` | str |  | active 在研 / removed 已移出（移出的保留，页面上显示在“本季度变化”里） |
+| `first` | str |  | 首次出现的期间 |
+| `last` | str |  | 最近一次出现的期间 |
+| `removed` | str |  | 移出的期间 |
+| `src` | obj |  | {url, title, date, kind}；kind：company 公司管线文件 / sec 美国证监会申报 / ctgov 试验登记 / report 定期报告 / manual 对话里告知 |
+| `conf` | enum:conf | ✓ | A 公司官方管线文件 / B 其他有来源 / C 未核实 |
+| `by` | str |  |  |
+| `checked` | str |  |  |
+| `note` | str |  |  |
+
+## 管线变化（按期间） · `pipechange`
+
+文件 `data/pipechanges.json` · 主键 `id` · 层 不上金字塔（面板里出现） · 现有 0 条
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `id` | str | ✓ | 由 import-pipeline 自动生成：<公司>.<期间>.<序号> |
+| `co` | ref:company | ✓ |  |
+| `as_of` | str | ✓ | 这一期的期间或日期，如 2026-Q3 |
+| `pipe` | ref:pipe |  | 对应的管线条目 |
+| `asset` | str |  |  |
+| `ind` | str |  |  |
+| `kind` | str | ✓ | new 新进入 / up 阶段推进 / down 阶段退回 / removed 移出 / back 重新出现 |
+| `from` | str |  | 原阶段 |
+| `to` | str |  | 新阶段 |
+| `src` | str |  | 来源链接 |
+| `note` | str |  |  |
+
 ## 技术 · 方法 · 证据节点 · `node`
 
 文件 `data/nodes.json` · 主键 `id` · 层 L4–L8 · 现有 323 条

@@ -1105,6 +1105,31 @@ def cmd_import_trials(db, a):
     return _import_generic(db, a, DT.import_trials, '临床试验', force=a.force)
 
 
+def cmd_import_pipeline(db, a):
+    from pyramid import pipeline as PL
+    return _import_generic(db, a, PL.import_pipeline, '公司管线', as_of=a.as_of or '', snapshot=a.snapshot, force=a.force)
+
+
+def cmd_pipeline(db, a):
+    from pyramid import pipeline as PL
+    names = {p['id']: p for p in db.recs['pipe']}
+    cos = a.companies or sorted({p['co'] for p in db.recs['pipe']})
+    for co in cos:
+        c = db.get('company', co)
+        if not c:
+            die(f'找不到公司 {co}（ls company --grep …）')
+        s = PL.summary(db, co)
+        pn = {x['id']: x['name'] for x in db.taxonomy['phases']}
+        ph = ' · '.join(f'{pn.get(k, k)} {v}' for k, v in s['by_phase'].items() if v)
+        print(f'{c["name"]}（{co}）：{s["items"]} 条，{s["assets"]} 个资产，截至 {s["as_of"] or "—"}　{ph}')
+        if s['changes']:
+            print(f'  {s["changes_as_of"]} 的变化：')
+            for ch in s['changes'][:40]:
+                print(f'    {PL.KIND_ZH.get(ch["kind"], ch["kind"])}：{ch.get("asset")} · {ch.get("ind")}'
+                      + (f'（{ch.get("from") or "—"} → {ch.get("to") or "—"}）' if ch['kind'] in ('up', 'down') else ''))
+    return 0
+
+
 def cmd_tag_trials(db, a):
     from pyramid import arenas as AR
     return _import_generic(db, a, AR.tag_trials, '战场标注')
@@ -1338,6 +1363,18 @@ def main(argv=None):
         p.add_argument('--force', action='store_true', help='覆盖已核对（A）的记录；来源已核对时允许记为 A')
         p.add_argument('--strict', action='store_true')
         p.add_argument('--dry-run', action='store_true')
+
+    p = sub('import-pipeline', '导入公司管线（CSV / JSON，一行一个“资产 × 适应证”）：逐行校验后合并，并记下和上一期相比的变化', cmd_import_pipeline)
+    p.add_argument('file')
+    p.add_argument('--by')
+    p.add_argument('--as-of', help='这一期的期间或日期，如 2026-Q3（默认今天）')
+    p.add_argument('--snapshot', action='store_true', help='文件是这家公司这一期的完整管线：上一期有、这一期没有的条目记为移出')
+    p.add_argument('--force', action='store_true', help='用非官方来源覆盖已有官方来源（A）的条目')
+    p.add_argument('--strict', action='store_true')
+    p.add_argument('--dry-run', action='store_true')
+
+    p = sub('pipeline', '公司管线概况和最近一期的变化：pipeline lilly merck', cmd_pipeline)
+    p.add_argument('companies', nargs='*')
 
     p = sub('tag-trials', '给已有试验标上战场字段（一行一项：trial, cells, arm_rx, ctrl_rx, region, extra, expect, sources）', cmd_tag_trials)
     p.add_argument('file')

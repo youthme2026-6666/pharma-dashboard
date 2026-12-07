@@ -321,6 +321,63 @@ class DealsTrials(unittest.TestCase):
             self.assertEqual(len([x for x in DB(root).recs['deal'] if x.get('by') == 'test']), 1)
             self.assertEqual(issues_of(DB(root), 'error'), [])
 
+    def test_import_pipeline_snapshots_and_changes(self):
+        """一家公司每期的完整管线（--snapshot）：第一次导入不记“新进入”；第二期记下推进、新进入、移出；对话里的零星更新只改不删。"""
+        with Copy() as root:
+            q1 = os.path.join(root, 'research', 'p1.csv')
+            with open(q1, 'w', encoding='utf-8') as f:
+                f.write('company,asset,inn,code,indication,phase,mechanism,area,source\n'
+                        'lilly,retatrutide (LY3437943),retatrutide,LY3437943,Obesity,Phase 3,GIP/GLP-1/glucagon receptor agonist,Cardiometabolic Health,https://example.com/q1\n'
+                        'lilly,LY0000001,,LY0000001,Non-small cell lung cancer,Phase 1,KRAS inhibitor,Oncology,https://example.com/q1\n'
+                        'lilly,tirzepatide,tirzepatide,,Heart failure with preserved ejection fraction,Phase 2/3,,Cardiometabolic Health,https://example.com/q1\n'
+                        'lilly,LY0000002,,,Psoriasis,Phase 9,,Immunology,https://example.com/q1\n'
+                        'no_such_co,X,,,Asthma,Phase 1,,,https://example.com/q1\n')
+            code, out = run(root, 'import-pipeline', q1, '--by', 'test', '--as-of', '2026-Q2', '--snapshot')
+            self.assertEqual(code, 0, out)
+            self.assertIn('新增 3', out)
+            self.assertIn('拒绝 2', out)
+            self.assertIn('第一次导入', out)
+            db = DB(root)
+            P = {p['id']: p for p in db.recs['pipe'] if p['co'] == 'lilly'}
+            reta = next(p for p in P.values() if p.get('inn') == 'retatrutide')
+            self.assertEqual((reta['drug'], reta['dis'], reta['phase'], reta['areaId'], reta['conf']), ('a_lilly_ly3437943', 'obesity', 'p3', 'meta', 'A'))
+            tirz = next(p for p in P.values() if p.get('inn') == 'tirzepatide')
+            self.assertEqual((tirz['drug'], tirz['phase'], tirz['areaId']), ('tirzepatide', 'p2', 'cv'))      # 2/3 期取较低的，原文进 note
+            self.assertIn('Phase 2/3', tirz['note'])
+            self.assertEqual([c for c in db.recs['pipechange'] if c['co'] == 'lilly'], [])
+            q2 = os.path.join(root, 'research', 'p2.csv')
+            with open(q2, 'w', encoding='utf-8') as f:
+                f.write('company,asset,inn,code,indication,phase,area,source\n'
+                        'lilly,retatrutide (LY3437943),retatrutide,LY3437943,Obesity,Submitted,Cardiometabolic Health,https://example.com/q2\n'
+                        'lilly,tirzepatide,tirzepatide,,Heart failure with preserved ejection fraction,Phase 2/3,Cardiometabolic Health,https://example.com/q2\n'
+                        'lilly,LY0000003,,LY0000003,Alzheimer disease,Phase 1,Neuroscience,https://example.com/q2\n')
+            code, out = run(root, 'import-pipeline', q2, '--by', 'test', '--as-of', '2026-Q3', '--snapshot')
+            self.assertEqual(code, 0, out)
+            db = DB(root)
+            ch = {(c['kind'], c.get('asset')) for c in db.recs['pipechange'] if c['co'] == 'lilly' and c['as_of'] == '2026-Q3'}
+            self.assertEqual(ch, {('up', 'retatrutide (LY3437943)'), ('new', 'LY0000003'), ('removed', 'LY0000001')})
+            gone = next(p for p in db.recs['pipe'] if p.get('code') == 'LY0000001')
+            self.assertEqual((gone['status'], gone['removed']), ('removed', '2026-Q3'))
+            reta = next(p for p in db.recs['pipe'] if p.get('inn') == 'retatrutide')
+            self.assertEqual((reta['phase'], reta['first'], reta['last']), ('filed', '2026-Q2', '2026-Q3'))
+            # 对话里告知的零星更新：不加 --snapshot，只改不删；移出要明写 status=removed
+            m = os.path.join(root, 'research', 'm.csv')
+            with open(m, 'w', encoding='utf-8') as f:
+                f.write('company,asset,indication,phase,status,source_kind,source\n'
+                        'lilly,LY0000003,Alzheimer disease,Phase 2,,manual,https://example.com/news\n'
+                        'lilly,tirzepatide,Heart failure with preserved ejection fraction,Phase 3,removed,manual,https://example.com/news\n'
+                        'lilly,retatrutide (LY3437943),Obesity,Approved,,manual,\n')
+            code, out = run(root, 'import-pipeline', m, '--by', 'user', '--as-of', '2026-11-20')
+            self.assertIn('已有官方来源（A），这一行没有来源（C）', out)
+            db = DB(root)
+            self.assertEqual(sum(1 for p in db.recs['pipe'] if p['co'] == 'lilly' and p.get('status') != 'removed'), 2)
+            self.assertIn('LY0000003', {c.get('asset') for c in db.recs['pipechange'] if c['as_of'] == '2026-11-20' and c['kind'] == 'up'})
+            ly3 = next(p for p in db.recs['pipe'] if p.get('code') == 'LY0000003')
+            self.assertEqual((ly3['phase'], ly3['conf'], ly3['src']['kind']), ('p2', 'B', 'manual'))     # 有来源的新消息可以更新
+            reta = next(p for p in db.recs['pipe'] if p.get('inn') == 'retatrutide')
+            self.assertEqual((reta['conf'], reta['phase']), ('A', 'filed'))                         # 没来源的不能覆盖官方条目
+            self.assertEqual(issues_of(DB(root), 'error'), [])
+
     def test_import_trials_merges_endpoints(self):
         with Copy() as root:
             csvp = os.path.join(root, 'research', 't.csv')

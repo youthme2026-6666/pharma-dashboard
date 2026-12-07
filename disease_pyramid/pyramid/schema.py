@@ -133,6 +133,38 @@ KINDS = {
         'sources': ('list', False, ''), 'conf': ('enum:conf', True, 'A / B / C'),
         'by': ('str', False, ''), 'checked': ('str', False, ''), 'note': ('str', False, ''),
     }),
+    'pipe': dict(file='pipeline.json', key='id', label='公司管线条目（公司 × 资产 × 适应证 × 地区）', layer=None, fields={
+        'id': ('str', True, '由 import-pipeline 自动生成：<公司>.<资产>.<适应证>[.<地区>]'),
+        'co': ('ref:company', True, '公布这条管线的公司'),
+        'asset': ('str', True, '资产名（照公司原文，如“retatrutide (LY3437943)”）'),
+        'code': ('str', False, '公司代码，如 MK-1022'), 'inn': ('str', False, '通用名'), 'brand': ('str', False, '商品名'),
+        'drug': ('ref:drug', False, '对到的金字塔药物；对不上就空着（管线条目不要求是金字塔里的药物）'),
+        'ind': ('str', True, '适应证（照公司原文）'),
+        'dis': ('ref:disease|catalog', False, '对到的疾病'),
+        'phase': ('enum:phases', True, '当前阶段；原文写“2/3 期”这类时取较低的，原文写进 note'),
+        'region': ('str', False, '地区（公司分地区列阶段时填）'),
+        'mech': ('str', False, '作用机制（照公司原文）'),
+        'mod': ('enum:mods', False, '药物形态'),
+        'area': ('str', False, '公司写的治疗领域'),
+        'areaId': ('enum:areas', False, '归到金字塔的治疗领域（公司视图的列）'),
+        'partner': ('str', False, '合作方 / 授权来源（照原文）'),
+        'since': ('str', False, '进入当前阶段的日期（公司公布时填）'),
+        'status': ('str', False, 'active 在研 / removed 已移出（移出的保留，页面上显示在“本季度变化”里）'),
+        'first': ('str', False, '首次出现的期间'), 'last': ('str', False, '最近一次出现的期间'), 'removed': ('str', False, '移出的期间'),
+        'src': ('obj', False, '{url, title, date, kind}；kind：company 公司管线文件 / sec 美国证监会申报 / ctgov 试验登记 / report 定期报告 / manual 对话里告知'),
+        'conf': ('enum:conf', True, 'A 公司官方管线文件 / B 其他有来源 / C 未核实'),
+        'by': ('str', False, ''), 'checked': ('str', False, ''), 'note': ('str', False, ''),
+    }),
+    'pipechange': dict(file='pipechanges.json', key='id', label='管线变化（按期间）', layer=None, fields={
+        'id': ('str', True, '由 import-pipeline 自动生成：<公司>.<期间>.<序号>'),
+        'co': ('ref:company', True, ''),
+        'as_of': ('str', True, '这一期的期间或日期，如 2026-Q3'),
+        'pipe': ('ref:pipe', False, '对应的管线条目'),
+        'asset': ('str', False, ''), 'ind': ('str', False, ''),
+        'kind': ('str', True, 'new 新进入 / up 阶段推进 / down 阶段退回 / removed 移出 / back 重新出现'),
+        'from': ('str', False, '原阶段'), 'to': ('str', False, '新阶段'),
+        'src': ('str', False, '来源链接'), 'note': ('str', False, ''),
+    }),
     'node': dict(file='nodes.json', key='id', label='技术 · 方法 · 证据节点', layer='L4–L8', fields={
         'id': ('str', True, ''), 'name': ('str', True, ''), 'en': ('str', False, ''),
         'stage': ('enum:stages', True, '所在阶段，决定落在哪一层、哪一带'),
@@ -191,7 +223,7 @@ KINDS = {
         'a': ('ref:node', True, ''), 'b': ('ref:node', True, ''), 'label': ('str', True, ''),
     }),
 }
-ORDER = ['disease', 'catalog', 'group', 'subtype', 'target', 'drug', 'indication', 'deal', 'trial', 'arena', 'regimen', 'node', 'journey', 'study', 'company', 'synergy']
+ORDER = ['disease', 'catalog', 'group', 'subtype', 'target', 'drug', 'indication', 'deal', 'trial', 'arena', 'regimen', 'pipe', 'pipechange', 'node', 'journey', 'study', 'company', 'synergy']
 ID_RE = r'^[A-Za-z0-9_][A-Za-z0-9_.:\-]*$'
 TAX_KEY = {  # enum:<name> -> 取值集合在 taxonomy.json 中的位置
     'areas': ('areas', 'id'), 'gaps': ('gaps', 'id'), 'stages': ('stages', 'id'), 'tclasses': ('tclasses', 'id'),
@@ -267,6 +299,11 @@ LINKS = [
     dict(id='L41', kind='regimen', path='drugs[]', to='drug', need='', min=0, on_del='detach', draw='', why='方案里的药物'),
     dict(id='L42', kind='trial', path='arm_rx', to='regimen', need='', min=0, on_del='block', draw='', why='试验组方案；证据网络里的一条边从这里出发'),
     dict(id='L43', kind='trial', path='ctrl_rx', to='regimen', need='', min=0, on_del='block', draw='', why='对照组方案；同一对照的试验可以并排'),
+    dict(id='L44', kind='pipe', path='co', to='company', need='error', min=1, on_del='block', draw='', why='管线属于公布它的公司；公司删除前先处理它的管线'),
+    dict(id='L45', kind='pipe', path='drug', to='drug', need='', min=0, on_del='detach', draw='', why='对到的金字塔药物：公司视图里由此接到靶点、疾病、技术'),
+    dict(id='L46', kind='pipe', path='dis', to='disease|catalog', need='', min=0, on_del='detach', draw='', why='对到的疾病'),
+    dict(id='L47', kind='pipechange', path='co', to='company', need='error', min=1, on_del='block', draw='', why=''),
+    dict(id='L48', kind='pipechange', path='pipe', to='pipe', need='', min=0, on_del='detach', draw='', why='变化对应的管线条目'),
     dict(id='L23', kind='synergy', path='a', to='node', need='error', min=1, on_del='cascade', draw='E7', why=''),
     dict(id='L24', kind='synergy', path='b', to='node', need='error', min=1, on_del='cascade', draw='E7', why=''),
 ]
@@ -305,5 +342,8 @@ ADD_CHECKLIST = {
     'arena': ['id 只用小写字母、数字、下划线', 'axes 1–2 个维度，值按显示顺序', '这块战场上的试验用 tag-trials 标上 cells / arm_rx / ctrl_rx'],
     'regimen': ['drugs 指向已有药物；化疗等非药物部分写在 backbone', '被试验的 arm_rx 或 ctrl_rx 引用'],
     'synergy': ['a、b 都是已有节点'],
+    'pipe': ['用 import-pipeline 导入，不要手写；大公司每期的完整管线加 --snapshot（没出现的条目记为移出）',
+             '公司必须已有（没有先 add company）', '每条至少一个来源链接（公司官方管线文件记 A）'],
+    'pipechange': ['由 import-pipeline 自动生成，不要手写'],
     'group': ['members 指向已有疾病或疾病目录'],
 }
