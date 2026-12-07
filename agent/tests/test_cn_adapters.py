@@ -574,6 +574,16 @@ class TestBatch2Layouts(unittest.TestCase):
         label, vals = P.split_line(P.fix_paren_numbers("信用减值损失 (512,345.67 ) (1,234.00 )"))
         self.assertEqual((label, vals), ("信用减值损失", [(-512345.67, "(512,345.67)"), (-1234.0, "(1,234.00)")]))
 
+    def test_split_decimal(self):
+        line = P.fix_paren_numbers("经营活动产生的现金流量净额 64 4,476,981,262. 22 3,414,217,063.59")
+        self.assertEqual(line, "经营活动产生的现金流量净额 64 4,476,981,262.22 3,414,217,063.59")
+        self.assertEqual(P.cas_core(P.split_line(line)[0]), "经营活动产生的现金流量净额")
+
+    def test_split_last_digit(self):
+        self.assertEqual(P.fix_paren_numbers("归属于母公司所有者权益合计 17,993,261,369.1 3 17,483,275,310.26"),
+                         "归属于母公司所有者权益合计 17,993,261,369.13 17,483,275,310.26")
+        self.assertEqual(P.fix_paren_numbers("Finance expenses (27.4) 3"), "Finance expenses (27.4) 3")    # 没有两位小数的数：不动
+
     def test_ligatures(self):
         self.assertEqual(P.fix_ligatures("Consolidated Statement of Profi t or Loss"), "Consolidated Statement of Profit or Loss")
         self.assertEqual(P.fix_ligatures("Gross Pro/f_it 589,400 568,205"), "Gross Profit 589,400 568,205")
@@ -643,6 +653,10 @@ class TestBatch2Layouts(unittest.TestCase):
         self.assertEqual(P.cas_income_checks(st, {}, 0, 1e-6, "本期"), [])
         st["lines"][3]["cur"] = "-1,000,000.00"                  # 补上也对不上：照样报错
         self.assertTrue(P.cas_income_checks(st, {}, 0, 1e-6, "本期"))
+
+    def test_cas_core_slash_loss(self):
+        self.assertEqual(P.cas_core("公允价值变动收益/(损失)"), "公允价值变动收益")
+        self.assertEqual(P.cas_core("汇兑收益/(损失)"), "汇兑收益")
 
     def test_note_reference_without_separator(self):
         self.assertEqual(P._clean_label("其中:营业成本 七(61)"), "其中:营业成本")
@@ -720,6 +734,11 @@ class TestBatch2Layouts(unittest.TestCase):
         self.assertTrue(any("送转股" in n for n in notes))
         probs, _, _ = P.consistency(recs(diff), 12)
         self.assertTrue(probs)
+        r = recs(diff)
+        r["a"]["title"] = "2023年一季度报告(更正后)"
+        probs, notes, _ = P.consistency(r, 12)
+        self.assertEqual(probs, [])
+        self.assertTrue(any("更正" in n for n in notes))
 
 
 class TestRegistry(unittest.TestCase):

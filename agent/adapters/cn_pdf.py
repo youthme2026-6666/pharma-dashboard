@@ -39,7 +39,7 @@ from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
-RETRY_VERSION = 5        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
+RETRY_VERSION = 6        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
                          # 外国发行人的 HTML 业绩公告不用下载 PDF，通过的也重做，好补上新读法带来的信息，例如重述说明）
 CHECK_VERSION = 3        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
@@ -297,8 +297,18 @@ _LIGATURE_GAP = re.compile(r"(ffi|ffl|fi|fl) (?=[a-z])")
 _PAREN_NUM = re.compile(r"\(\s+([\d,]+(?:\.\d+)?)\s*\)|\(([\d,]+(?:\.\d+)?)\s+\)")
 
 
+_SPLIT_DEC = re.compile(r"(\d{1,3}(?:,\d{3})+)\.\s+(\d{2})(?=\s|$)")
+_SPLIT_DEC1 = re.compile(r"(\d{1,3}(?:,\d{3})+\.\d)\s+(\d)(?=\s|$)")
+_TWO_DEC = re.compile(r"\d{1,3}(?:,\d{3})+\.\d{2}\b")
+
+
 def fix_paren_numbers(line):
-    """括号里的负数前后多了空格（复星医药：“(675,759,872.93 )”）：去掉空格，才能当成数。"""
+    """括号里的负数前后多了空格（复星医药：“(675,759,872.93 )”）：去掉空格，才能当成数。
+    小数点后面被断开的数（复星医药：“4,476,981,262. 22”）：接回去。以“.”结尾的千分位数不会是一个完整的数，所以接回去是安全的。"""
+    line = _SPLIT_DEC.sub(r"\1.\2", line)
+    if _TWO_DEC.search(line):
+        # 同一行别的数都是两位小数时，“17,993,261,369.1 3”是最后一位被断开（联影医疗）
+        line = _SPLIT_DEC1.sub(r"\1\2", line)
     return _PAREN_NUM.sub(lambda m: "(%s)" % (m.group(1) or m.group(2)), line)
 
 
@@ -788,11 +798,19 @@ def cas_core(label):
     s = re.sub(r"\([^()]*\)", "", s)
     s = re.sub(r"\([^()]*\)", "", s)
     s = re.sub(r"\([^()]*$", "", s)          # 括号说明折到下一行、没有收尾的：'资产处置收益(损失以"-"'
+    s = re.sub(r"[/／]+$", "", s)             # “公允价值变动收益/(损失)”去掉括号后剩下的斜杠（复星医药）
+    s = re.sub(r"^[^()]*\)", "", s) if "(" not in s.split(")")[0] else s    # 开头是上一行折下来的括号尾巴：'列)公允价值…'
     while True:
         t = re.sub(r"^(?:[一二三四五六七八九十]+[、.]|\(?[一二三四五六七八九十]+\)|\d+[.、]|\(\d+\)|其中:|加:|减:)", "", s)
         if t == s:
-            return s
+            break
         s = t
+    if s not in CAS_ITEMS:
+        # 几个标准行名连在一起（没有数的行和下一行的行名被拼到一行，例如“公允价值变动收益信用减值损失”）：数属于最后一个
+        tail = [x for x in CAS_ITEMS if len(x) >= 4 and s.endswith(x) and len(s) > len(x) and s[:-len(x)] in CAS_ITEMS]
+        if tail:
+            return max(tail, key=len)
+    return s
 
 
 CAS_RULES = {
@@ -1741,6 +1759,8 @@ def consistency(records, fye, fresh=()):
                 where = "%s %s %s" % (KIND_ZH[kind], key if isinstance(key, str) else "%d 年 %d 个月" % key, f)
                 msg = "%s：%s 写的是 %s，%s 写的是 %s" % (where, base["title"], _fmt(a), r["title"], _fmt(b))
                 hint = restatement_hint(r)
+                if not hint and any(_CORRECTED.search(x.get("title") or "") for x in (r, base)):
+                    hint = "其中一份是更正后的报告（更正公告本身就是说明）"
                 if f == "eps_diluted" and not hint and _same_profit(bv, v, tol):
                     hint = "归母净利润一致，每股收益按送转股、拆股等追溯调整了股数"
                 if f in CORE[kind] and not hint:
@@ -1750,6 +1770,9 @@ def consistency(records, fye, fresh=()):
                 if r["doc"] in fresh:
                     warns.append(msg)
     return probs, notes, warns
+
+
+_CORRECTED = re.compile(r"更正后|修订版|更正版|\(更正\)|（更正）|revised", re.I)
 
 
 def _same_profit(a, b, tol):
