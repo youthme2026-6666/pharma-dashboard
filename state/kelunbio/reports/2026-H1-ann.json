@@ -15,6 +15,7 @@
    ],
    "short_term_investments": [
     "Financial assets measured at fair value through profit or loss (\"FVPL\")",
+    "Financial assets measured at FVOCI",
     "Financial assets measured at amortized cost"
    ],
    "total_assets": [
@@ -28,6 +29,9 @@
   "income": {
    "cost_of_sales": [
     "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Profit/(loss) for the period"
    ],
    "gross_profit": [
     "Gross profit"
@@ -62,15 +66,15 @@
  "parse_version": 2,
  "period_end": "2026-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：资产负债表没有对到 total_liabilities、total_equity"
+  "GPT 的对照没通过核对（问了 2 次）：I12 行同时对到了 net_income 和 eps_diluted"
  ],
- "processed": "2026-12-06",
+ "processed": "2026-12-07",
  "published": "2026-08-17",
  "restatement_texts": [
   "75) Other comprehensive income for the period (after tax) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of fin",
   "etrospectively. As permitted by the transition requirements, the Group has not restated prior periods. The application of the exception does not have a material impa"
  ],
- "retry_version": 1,
+ "retry_version": 3,
  "signatures": {
   "balance": "76b619c428a6297a",
   "cashflow": "f6188f6d5078ebc2",
