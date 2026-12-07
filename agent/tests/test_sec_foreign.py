@@ -204,7 +204,7 @@ class Releases(unittest.TestCase):
         self.assertEqual(period, {"fiscal_year": 2026, "months": 9})
         inc, bal = pages
         self.assertEqual(inc[:4], ["Consolidated Statement of Profit or Loss", "2026 2025", "GBP million", "TURNOVER 24,925 24,049"])
-        self.assertIn("Diluted earnings per share 0.918 1.198", inc)       # 便士 ÷ 100
+        self.assertIn("Diluted earnings per share (GBP, converted from pence) 0.918 1.198", inc)       # 便士 ÷ 100，行名注明
         self.assertEqual(bal[1:4], ["2026 2025", "GBP million", "Total assets 66,000 61,118"])
 
     def test_bntx_style_two_row_header_and_notes(self):

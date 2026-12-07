@@ -1367,10 +1367,12 @@ CHECKS = {"income": check_income, "balance": check_balance, "cashflow": check_ca
 RESTATE = re.compile(r"因会计政策变更[^。]{0,40}追溯调整|重要会计政策变更\s*√\s*适用|调整后\s*调整前|调整前\s*调整后|"
                      r"追溯调整或重述以前年度会计数据\s*(?:√\s*是|是\s*□\s*否)|同一控制下企业合并[^。]{0,20}(?:追溯调整|重述)|"
                      r"\(restated\)|\(re-presented\)|\bas restated\b|(?:figures|amounts|information|statements?) (?:have|has) been "
-                     r"(?:restated|reclassified|re-presented)|certain comparative (?:figures|amounts)[^.]{0,80}reclassified", re.I)
+                     r"(?:restated|reclassified|re-presented)|certain comparative (?:figures|amounts)[^.]{0,80}reclassified|"
+                     r"adjustments? to (?:the )?prior[- ]year (?:figures|amounts)|prior[- ]year (?:figures|amounts) (?:have been|were) "
+                     r"(?:adjusted|reclassified|restated)", re.I)
 
 
-_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|restat|re-present|reclassif", re.I)
+_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|restat|re-present|reclassif|adjustments? to (?:the )?prior[- ]year", re.I)
 
 
 def restatement_texts(pages, limit=24):

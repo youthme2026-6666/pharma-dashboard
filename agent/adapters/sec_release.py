@@ -27,7 +27,7 @@ from .base import Result  # noqa: F401  (保持和其他来源一样的导入)
 SOURCE_ZH = "SEC 6-K 业绩公告"
 STYLE = "ifrs"
 MARKET = "A"            # 季度公告：资产负债表按季度编号（和 A 股一样）
-ANALYSIS_VERSION = 3    # HTML → 报表文字 的规则；改了就重新分析（下载的原文不用重下）
+ANALYSIS_VERSION = 4    # HTML → 报表文字 的规则；改了就重新分析（下载的原文不用重下）
 RESULTS = re.compile(r"result|quarter|interim|half[- ]?year|\bcaq\d|q[1-4]\s*20\d\d|q[1-4]20\d\d|quarterlyre|earnings|"
                      r"financial report|annual report|\bq[1-4]\b", re.I)
 NOT_RESULTS = re.compile(r"phase|trial|agm|general meeting|date confirmed|block listing|holding|director|dealing|transaction in own|"
@@ -266,7 +266,7 @@ def analyse_table(tb):
             break
     if not cols:
         return None
-    rows, odd = [], 0
+    rows, odd, pence = [], 0, []
     for label, toks, vals in parsed[data_at:]:
         nums = [v for v in vals if v is not None]
         if len(nums) == n + 1 and _NOTE_TOKEN.match(toks[0]):     # 数前面的附注号
@@ -280,10 +280,12 @@ def analyse_table(tb):
         if not label and not nums:
             continue
         rows.append((label, nums))
+        if any(t.strip().endswith("p") for t in toks):
+            pence.append((label, nums))         # 便士已经换算成镑：写成文字时在行名里注明
     if odd > max(2, len(rows) // 4):
         return None                        # 不少行的数和表头对不上：不是简单的报表（例如带同比、汇率影响的摘要表）
     head = " ".join(P.norm(t) for r in tb["rows"][:data_at] for t, _ in r) + " " + tb["before"][-200:]
-    return {"kind": kind, "cols": cols, "rows": rows, "unit_text": head}
+    return {"kind": kind, "cols": cols, "rows": rows, "unit_text": head, "pence": pence}
 
 
 def unit_line(text, currency):
@@ -335,6 +337,8 @@ def statement_pages(analysed, currency):
                     break
                 label = t
             label = label or "[subtotal]"
+            if nums and (label, nums) in a.get("pence", ()):
+                label = re.sub(r"\s*\((?:pence|p)\)", "", label, flags=re.I) + " (%s, converted from pence)" % currency
             lines.append("%s %s %s" % (label, nums[ci], nums[pi]) if nums else label)
         pages.append("\n".join(lines))
         if len({p.split("\n", 1)[0] for p in pages}) == 3:
