@@ -31,7 +31,8 @@
     "Bank loans and other borrowings"
    ],
    "total_liabilities": [
-    "[小计] Current liabilities"
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
    ]
   },
   "cashflow": {
@@ -82,7 +83,7 @@
  "parse_version": 2,
  "period_end": "2023-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：资产负债表没有对到 total_equity"
+  "GPT 的对照没通过核对（问了 2 次）：total_equity 对到的行“TOTAL DEFICIT”行名不符合（total_equity 应是：所有者权益合计 / Total equity（含少数股东权益）；报表没有这样的行就给空数组）"
  ],
  "processed": "2026-12-07",
  "published": "2023-08-28",
@@ -90,9 +91,9 @@
   "0,864) Other comprehensive income for the period (after tax) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of f",
   "ot control all the triggering events of its redemption obligation, the Company reclassified RMB1,323,475,000 from capital reserves to financial liabilities as \"financi"
  ],
- "retry_version": 3,
+ "retry_version": 8,
  "signatures": {
-  "balance": "2d0c2792488c550f",
+  "balance": "903a7058648100d1",
   "cashflow": "ca2ff885b3d44278",
   "income": "f61703a973c01edd"
  },
@@ -245,10 +246,53 @@
      "Current liabilities",
      "(470,013)",
      "(3,174,216)"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "44,520",
+     "41,292"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "10,678",
+     "10,678"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "55,198",
+     "51,970"
+    ],
+    [
+     "NET LIABILITIES",
+     "Non-current liabilities",
+     "(525,211)",
+     "(3,226,186)"
+    ],
+    [
+     "Share capital",
+     "CAPITAL AND RESERVES",
+     "193,383",
+     "107,370"
+    ],
+    [
+     "Reserves",
+     "CAPITAL AND RESERVES",
+     "(718,594)",
+     "(3,333,556)"
+    ],
+    [
+     "TOTAL DEFICIT",
+     "CAPITAL AND RESERVES",
+     "(525,211)",
+     "(3,226,186)"
     ]
    ],
    "pages": [
-    6
+    6,
+    7
    ],
    "unit_text": "at June 30, 2023 – unaudited\n(Expressed in RMB)\nNote\nAs at\nJune 30,\n2023\nAs at\nDecember 31,\n2022\nRMB'000 RMB'000\nNon-current assets\nat June 30, 2023 – unaudited\n(Expressed in RMB)\nNote\nAs at\nJune 30,\n2023\nAs at\nDecember 31,\n2022\nRMB'000 RMB'000\nNon-current assets\nProperty, plant and equipment 543,398 530,349"
   },

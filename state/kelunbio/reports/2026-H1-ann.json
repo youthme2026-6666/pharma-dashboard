@@ -24,6 +24,16 @@
    ],
    "total_current_assets": [
     "[小计] Current assets"
+   ],
+   "total_current_liabilities": [
+    "869,5"
+   ],
+   "total_equity": [
+    "TOTAL EQUITY"
+   ],
+   "total_liabilities": [
+    "869,5",
+    "[小计] Non-current liabilities"
    ]
   },
   "income": {
@@ -38,9 +48,6 @@
    ],
    "income_tax": [
     "Income tax"
-   ],
-   "net_income": [
-    "Profit/(loss) for the period"
    ],
    "net_income_parent": [
     "Profit/(loss) for the period attributable to equity shareholders of the Company"
@@ -66,7 +73,7 @@
  "parse_version": 2,
  "period_end": "2026-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：I12 行同时对到了 net_income 和 eps_diluted"
+  "GPT 的对照没通过核对（问了 2 次）：net_income 对到的行“Profit/(loss) for the period attributabl”行名不符合（net_income 应是：净利润 / Profit (loss) for the period/year（含少数股东）；报表没有这样的行就给空数组）"
  ],
  "processed": "2026-12-07",
  "published": "2026-08-17",
@@ -74,9 +81,9 @@
   "75) Other comprehensive income for the period (after tax) Item that may be reclassified subsequently to profit or loss: Exchange differences on translation of fin",
   "etrospectively. As permitted by the transition requirements, the Group has not restated prior periods. The application of the exception does not have a material impa"
  ],
- "retry_version": 3,
+ "retry_version": 8,
  "signatures": {
-  "balance": "76b619c428a6297a",
+  "balance": "045c3259a8570b31",
   "cashflow": "f6188f6d5078ebc2",
   "income": "14d7748f145a4569"
  },
@@ -187,10 +194,95 @@
      "Current assets",
      "5,512,086",
      "5,148,635"
+    ],
+    [
+     "Trade and other payables",
+     "Current liabilities",
+     "594,670",
+     "684,518"
+    ],
+    [
+     "Amounts due to related parties",
+     "Current liabilities",
+     "72,008",
+     "17,542"
+    ],
+    [
+     "Contract liabilities",
+     "Current liabilities",
+     "168,789",
+     "258,033"
+    ],
+    [
+     "Lease liabilities",
+     "Current liabilities",
+     "34,053",
+     "44,401"
+    ],
+    [
+     "869,5",
+     "Current liabilities",
+     "20",
+     "1,004,494"
+    ],
+    [
+     "Net current assets 4,642,5",
+     "Current liabilities",
+     "66",
+     "4,144,141"
+    ],
+    [
+     "Total assets less current liabilities",
+     "Current liabilities",
+     "5,452,204",
+     "4,984,051"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "47,301",
+     "44,043"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "68,052",
+     "72,938"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "115,353",
+     "116,981"
+    ],
+    [
+     "NET ASSETS",
+     "Non-current liabilities",
+     "5,336,851",
+     "4,867,070"
+    ],
+    [
+     "Share capital",
+     "CAPITAL AND RESERVES",
+     "233,186",
+     "233,186"
+    ],
+    [
+     "Reserves",
+     "CAPITAL AND RESERVES",
+     "5,103,665",
+     "4,633,884"
+    ],
+    [
+     "TOTAL EQUITY",
+     "CAPITAL AND RESERVES",
+     "5,336,851",
+     "4,867,070"
     ]
    ],
    "pages": [
-    22
+    22,
+    23
    ],
    "unit_text": "at June 30, 2026 – unaudited\n(Expressed in RMB)\nNote\nAs at\nJune 30,\n2026\nAs at\nDecember 31,\n2025\nRMB'000 RMB'000\nNon-current assets\nat June 30, 2026 – unaudited\n(Expressed in RMB)\nNote\nAs at\nJune 30,\n2026\nAs at\nDecember 31,\n2025\nRMB'000 RMB'000\nNon-current assets\nProperty, plant and equipment 633,137 635,905"
   },

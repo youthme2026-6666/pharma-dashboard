@@ -2,7 +2,87 @@
  "check_version": 3,
  "doc": "2024-H1-ann",
  "fiscal_year": 2024,
- "gpt_answer": {
+ "kind": "announcement",
+ "mapping": {
+  "balance": {
+   "cash": [
+    11
+   ],
+   "inventories": [
+    5
+   ],
+   "receivables": [
+    6
+   ],
+   "short_term_investments": [
+    8,
+    9
+   ],
+   "total_assets": [
+    4,
+    12
+   ],
+   "total_current_assets": [
+    12
+   ],
+   "total_current_liabilities": [
+    17
+   ],
+   "total_equity": [
+    26
+   ],
+   "total_liabilities": [
+    17,
+    22
+   ]
+  },
+  "cashflow": {
+   "capex": [
+    1,
+    3
+   ],
+   "cfo": [
+    0
+   ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    12
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    10
+   ],
+   "net_income": [
+    13
+   ],
+   "net_income_parent": [
+    11
+   ],
+   "operating_income": [
+    7
+   ],
+   "pretax_income": [
+    9
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    6
+   ],
+   "sga": [
+    4,
+    5
+   ]
+  }
+ },
+ "mapping_labels": {
   "balance": {
    "cash": [
     "Cash and cash equivalents"
@@ -27,8 +107,12 @@
    "total_current_liabilities": [
     "[小计] Current liabilities"
    ],
+   "total_equity": [
+    "TOTAL EQUITY"
+   ],
    "total_liabilities": [
-    "[小计] Current liabilities"
+    "[小计] Current liabilities",
+    "[小计] Non-current liabilities"
    ]
   },
   "cashflow": {
@@ -77,14 +161,11 @@
    ]
   }
  },
- "kind": "announcement",
  "mapping_source": "GPT 对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2024-06-30",
- "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：资产负债表没有对到 total_equity"
- ],
+ "problems": [],
  "processed": "2026-12-07",
  "published": "2024-08-19",
  "restatement_texts": [
@@ -92,9 +173,9 @@
   "ering and over-allotment, net of issuing costs 25,813 1,336,861 – – 1,362,674 Reclassification of financial liabilities recognized for preferential rights issued t",
   "of its liabilities as current or non-current and did not identify any material reclassification to be made. Amendments to IFRS 16, Leases: Lease liability in a sale and"
  ],
- "retry_version": 3,
+ "retry_version": 8,
  "signatures": {
-  "balance": "b6814faa66cd5caf",
+  "balance": "098bdd78e475ec2b",
   "cashflow": "f1741ad14901a740",
   "income": "7b9f3f22e3da418a"
  },
@@ -235,6 +316,48 @@
      "Current liabilities",
      "3,280,919",
      "2,399,751"
+    ],
+    [
+     "Lease liabilities",
+     "Non-current liabilities",
+     "3,886",
+     "5,513"
+    ],
+    [
+     "Deferred income",
+     "Non-current liabilities",
+     "67,848",
+     "64,741"
+    ],
+    [
+     "[小计] Non-current liabilities",
+     "Non-current liabilities",
+     "71,734",
+     "70,254"
+    ],
+    [
+     "NET ASSETS",
+     "Non-current liabilities",
+     "3,209,185",
+     "2,329,497"
+    ],
+    [
+     "Share capital",
+     "CAPITAL AND RESERVES",
+     "222,845",
+     "219,196"
+    ],
+    [
+     "Reserves",
+     "CAPITAL AND RESERVES",
+     "2,986,340",
+     "2,110,301"
+    ],
+    [
+     "TOTAL EQUITY",
+     "CAPITAL AND RESERVES",
+     "3,209,185",
+     "2,329,497"
     ]
    ],
    "pages": [
@@ -508,9 +631,92 @@
    "unit_text": "for the six months ended June 30, 2024 – unaudited\n(Expressed in Renminbi ( \"RMB\"))\nSix months ended June 30,\nNote 2024 2023\nRMB'000 RMB'000\nfor the six months ended June 30, 2024 – unaudited\n(Expressed in Renminbi ( \"RMB\"))\nSix months ended June 30,\nNote 2024 2023\nRMB'000 RMB'000\nRevenue 3 1,382,791 1,046,226\nCost of sales (306,101) (370,566)\nGross profit 1,076,690 675,660\nOther net income 94,395 24,120\nAdministrative expenses (65,839) (89,424)\nSelling and distribution expenses (41,151) –\nResearch and development expenses (652,337) (490,347)"
   }
  },
- "status": "failed",
+ "status": "ok",
+ "step": {
+  "balance": 0.001,
+  "cashflow": 0.001,
+  "income": 1e-05
+ },
  "style": "ifrs",
  "title": "INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED JUNE 30, 2024",
+ "unit": {
+  "currency": "CNY",
+  "eps_unit": "yuan",
+  "scale": 0.001,
+  "text": "RMB'000"
+ },
  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0819/2024081901322.pdf",
+ "values": {
+  "balance": {
+   "cur": {
+    "cash": 2130.296,
+    "equity_parent": 3209.185,
+    "inventories": 60.912,
+    "receivables": 197.67600000000002,
+    "short_term_investments": 754.87,
+    "total_assets": 3834.69,
+    "total_current_assets": 3157.926,
+    "total_current_liabilities": 553.771,
+    "total_debt": null,
+    "total_equity": 3209.185,
+    "total_liabilities": 625.505
+   },
+   "prior": {
+    "cash": 1528.7740000000001,
+    "equity_parent": 2329.497,
+    "inventories": 63.032000000000004,
+    "receivables": 214.761,
+    "short_term_investments": 959.575,
+    "total_assets": 3509.755,
+    "total_current_assets": 2807.487,
+    "total_current_liabilities": 1110.0040000000001,
+    "total_debt": null,
+    "total_equity": 2329.497,
+    "total_liabilities": 1180.258
+   }
+  },
+  "cashflow": {
+   "cur": {
+    "buybacks": null,
+    "capex": 37.412,
+    "cfo": -68.912,
+    "dividends_paid": null
+   },
+   "prior": {
+    "buybacks": null,
+    "capex": 33.267,
+    "cfo": 471.08,
+    "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 306.101,
+    "eps_diluted": 1.41,
+    "gross_profit": 1076.69,
+    "income_tax": 99.025,
+    "net_income": 310.226,
+    "net_income_parent": 310.226,
+    "operating_income": 411.758,
+    "pretax_income": 409.25100000000003,
+    "revenue": 1382.791,
+    "rnd": 652.337,
+    "sga": 106.99000000000001
+   },
+   "prior": {
+    "cost_of_sales": 370.56600000000003,
+    "eps_diluted": -0.17,
+    "gross_profit": 675.66,
+    "income_tax": 72.407,
+    "net_income": -31.13,
+    "net_income_parent": -31.13,
+    "operating_income": 120.009,
+    "pretax_income": 41.277,
+    "revenue": 1046.226,
+    "rnd": 490.34700000000004,
+    "sga": 89.424
+   }
+  }
+ },
  "warnings": []
 }
