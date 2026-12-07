@@ -1469,7 +1469,7 @@ RESTATE = re.compile(r"因会计政策变更[^。]{0,40}追溯调整|重要会�
                      r"(?:information|comparatives|figures|amounts) (?:is|are|was|were|has been|have been) restated", re.I)
 
 
-_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|被合并方|restat|re-present|reclassif|adjustments? to (?:the )?prior[- ]year", re.I)
+_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|被合并方|存在重大\s*差异|restat|re-present|reclassif|adjustments? to (?:the )?prior[- ]year", re.I)
 
 
 def restatement_texts(pages, limit=24):
@@ -1780,11 +1780,30 @@ def _primary(obs_list):
     return (cur or obs_list)[0]
 
 
+# A 股年报“分季度主要财务指标”下面的固定问句：“上述财务指标或其加总数是否与公司已披露季度报告、半年度报告相关财务指标
+# 存在重大差异”勾了“是”——这一年的季度、半年度数据已经重述，之后报告里的上年同期数和当初的季报、中报不同是有说明的
+# （智飞生物 2025 年报：同一控制下企业合并、会计差错更正，重述了一季度、半年度数据；2026 年季报首页仍勾“否”）。
+# 勾选的框常是字体私有字符（智飞生物：U+F052），所以“是”前面允许一个任意字符，只要“否”前面是空框 □。
+_QUARTERS_DIFFER = re.compile(r"财务指标存在重大差异(?:√是|[^\s□]?是□否)")
+
+
+def quarters_restated(records):
+    """{财年: 年报标题}：年报说这一年的季度、半年度数据与已披露的季报、中报存在重大差异。"""
+    out = {}
+    for r in records.values():
+        if r.get("kind") != "report" or r.get("months") != 12:
+            continue
+        if any(_QUARTERS_DIFFER.search(re.sub(r"\s+", "", t or "")) for t in r.get("restatement_texts") or []):
+            out[r.get("fiscal_year")] = r.get("title") or r.get("doc")
+    return out
+
+
 def consistency(records, fye, fresh=()):
     """同一期间在不同报告里的数要一致（上年同期、业绩公告与年报/中报）。返回 (problems, notes, warnings)：
     核心科目对不上、而后一份报告里没有重述说明 → problems（需要处理）；有重述说明的、或非核心科目（对照有判断成分）
     对不上 → notes（每次报告里列出）；其中涉及本次新处理的报告 → 另记一条提醒。"""
     probs, notes, warns = [], [], []
+    qr = quarters_restated(records)
     for (kind, key), lst in _obs(records, fye).items():
         if len(lst) < 2:
             continue
@@ -1807,6 +1826,8 @@ def consistency(records, fye, fresh=()):
                 hint = restatement_hint(r)
                 if not hint and any(_CORRECTED.search(x.get("title") or "") for x in (r, base)):
                     hint = "其中一份是更正后的报告（更正公告本身就是说明）"
+                if not hint and isinstance(key, tuple) and key[1] < 12 and key[0] in qr:
+                    hint = "%s：这一年的季度、半年度数据与已披露的季报、中报存在重大差异（已重述）" % qr[key[0]]
                 if f == "eps_diluted" and not hint and _same_profit(bv, v, tol):
                     hint = "归母净利润一致，每股收益按送转股、拆股等追溯调整了股数"
                 if f in CORE[kind] and not hint:

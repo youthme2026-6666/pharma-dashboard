@@ -506,6 +506,30 @@ class TestEndToEnd(unittest.TestCase):
         self.assertAlmostEqual(out["values"]["income"]["cur"]["revenue"], 8617.801, places=6)
         self.assertAlmostEqual(out["values"]["cashflow"]["cur"]["capex"], 184.553, places=6)
 
+    def test_quarters_restated_in_annual_report(self):
+        """年报说这一年的季度数据与已披露的季报存在重大差异（勾“是”）：第二年季报里的上年同期数与当初季报不同，算有说明。"""
+        co = RG.get(self.reg, "hengrui")
+        P.run_update(co, self.ctx(), FakeSource(["hengrui_2026q3"], "cas", "A"))
+        recs = P.load_records(self.ctx(), "hengrui")
+        nxt = copy.deepcopy(recs["2026-9M"])
+        nxt.update(doc="2027-9M", title="2027年三季度报告", fiscal_year=2027, published="2027-10-28", restatement_texts=[],
+                   period_end="2027-09-30")
+        nxt["values"]["income"]["prior"] = dict(recs["2026-9M"]["values"]["income"]["cur"])
+        nxt["values"]["income"]["prior"]["revenue"] += 20
+        recs["2027-9M"] = nxt
+        probs = P.consistency(recs, 12)[0]
+        self.assertTrue(any("2026 年 9 个月 revenue" in p for p in probs), probs)
+        fy = {"doc": "2026-FY", "title": "2026年年度报告", "kind": "report", "months": 12, "fiscal_year": 2026, "status": "failed",
+              "published": "2027-04-28", "restatement_texts": ["上述财务指标或其加总数是否与公司已披露季度报告、半年度报告相关财务指标存在重大 差异 □是 否"]}
+        recs["2026-FY"] = fy
+        self.assertTrue(P.consistency(recs, 12)[0])                                  # 勾“否”不算
+        fy["restatement_texts"] = ["关财务指标存在重大 差异 □是 \uf052否"]
+        self.assertTrue(P.consistency(recs, 12)[0])
+        fy["restatement_texts"] = ["关财务指标存在重大 差异 \uf052是 □否 本报告期内,公司以现金增资持有重庆宸安生物制药有限公司 51%股权"]   # 从句子中间开始；勾是私有字符
+        probs, notes, _ = P.consistency(recs, 12)
+        self.assertEqual(probs, [])
+        self.assertTrue(any("已重述" in n for n in notes), notes)
+
     def test_gpt_retry_and_failure(self):
         co = RG.get(self.reg, "innovent")
         src = FakeSource(["innovent_2026h1_ann"], "ifrs", "HK")
