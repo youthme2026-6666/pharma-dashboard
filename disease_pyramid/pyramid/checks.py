@@ -52,6 +52,7 @@ CODES = {
     'C076': ('error', '试验的 cells / region / expect 写法不对，或写了 cells 却不在任何战场上'),
     'C077': ('warn', '战场上的试验还没标注覆盖格子或方案归类（cells / arm_rx / ctrl_rx）'),
     'C079': ('error', '治疗方案的类别（cls）不认识'),
+    'C080': ('warn', '管线条目标为 A/B 却没有来源链接'),
     'C078': ('warn', '战场上进行中的试验既没有预计读出时间（expect），也没有说明（expect_note）'),
 }
 
@@ -253,6 +254,9 @@ def run(db, layout_res=None, contracts=None):
             add('C073', 'trial', t['id'], f'conf={t.get("conf")}')
         if not t.get('endpoints'):
             add('C074', 'trial', t['id'], '结果待补')
+    for p in db.recs.get('pipe', []):
+        if p.get('conf') in ('A', 'B') and not (p.get('src') or {}).get('url'):
+            add('C080', 'pipe', p['id'], f'conf={p.get("conf")}')
     # ---------- 临床战场
     from . import arenas as AR
     ax_ok = set()
