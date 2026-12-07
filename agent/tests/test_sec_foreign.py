@@ -150,3 +150,97 @@ class MissingFilings(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Releases(unittest.TestCase):
+    """业绩公告（6-K 附的 HTML）→ 报表文字：三种表头写法。样本是按葛兰素史克、BioNTech、诺和诺德的公告格式缩写的。"""
+
+    GSK = """<p>Income statement</p><table>
+      <tr><td></td><td>Q3 2026 £m</td><td>Q3 2025 £m</td><td>9 months 2026 £m</td><td>9 months 2025 £m</td></tr>
+      <tr><td>TURNOVER</td><td>8,887</td><td>8,547</td><td>24,925</td><td>24,049</td></tr>
+      <tr><td>Cost of sales</td><td>(2,390)</td><td>(2,258)</td><td>(6,531)</td><td>(6,360)</td></tr>
+      <tr><td>Gross profit</td><td>6,497</td><td>6,289</td><td>18,394</td><td>17,689</td></tr>
+      <tr><td>PROFIT BEFORE TAXATION</td><td>1,935</td><td>2,456</td><td>4,433</td><td>6,449</td></tr>
+      <tr><td>Taxation</td><td>(232)</td><td>(312)</td><td>(338)</td><td>(889)</td></tr>
+      <tr><td>PROFIT AFTER TAXATION FOR THE PERIOD</td><td>1,703</td><td>2,144</td><td>4,095</td><td>5,560</td></tr>
+      <tr><td>Diluted earnings per share</td><td>38.2p</td><td>49.5p</td><td>91.8p</td><td>119.8p</td></tr>
+    </table>
+    <p>Balance sheet</p><table>
+      <tr><td></td><td>30 September 2026 £m</td><td>31 December 2025 £m</td></tr>
+      <tr><td>Total assets</td><td>66,000</td><td>61,118</td></tr>
+      <tr><td>Total liabilities</td><td>(49,000)</td><td>(45,162)</td></tr>
+      <tr><td>Total equity</td><td>17,000</td><td>15,956</td></tr>
+    </table>"""
+    BNTX = """<table>
+      <tr><td></td><td></td><td colspan="2">Three months ended September 30,</td><td colspan="2">Nine months ended September 30,</td></tr>
+      <tr><td></td><td></td><td>2026</td><td>2025</td><td>2026</td><td>2025</td></tr>
+      <tr><td>(in millions €, except per share data)</td><td>Note</td><td>(unaudited)</td><td>(unaudited)</td><td>(unaudited)</td><td>(unaudited)</td></tr>
+      <tr><td>Revenues</td><td>3</td><td>1,289.2</td><td>1,518.9</td><td>1,512.9</td><td>1,962.5</td></tr>
+      <tr><td>Cost of sales</td><td>4.1</td><td>(</td><td>103.3</td><td>)</td><td>(148.3)</td><td>(271.7)</td><td>(308.5)</td></tr>
+      <tr><td>Research and development expenses</td><td>4.1</td><td>(748.1)</td><td>(564.8)</td><td>(1,856.1)</td><td>(1,599.5)</td></tr>
+      <tr><td>Profit / (Loss) before tax</td><td></td><td>222.0</td><td>24.7</td><td>(1,204.8)</td><td>(823.4)</td></tr>
+      <tr><td>Net profit / (loss)</td><td></td><td>184.5</td><td>(28.7)</td><td>(1,168.2)</td><td>(831.1)</td></tr>
+    </table>"""
+    NVO = """<table>
+      <tr><td>DKK million</td><td>2025</td><td>2024</td></tr>
+      <tr><td>Income statement</td></tr>
+      <tr><td>Net sales</td><td>309,064</td><td>290,403</td></tr>
+      <tr><td>Cost of goods sold</td><td>(58,788)</td><td>(44,522)</td></tr>
+      <tr><td>Gross profit</td><td>250,276</td><td>245,881</td></tr>
+      <tr><td>Profit before income taxes</td><td>130,540</td><td>127,191</td></tr>
+      <tr><td>Income taxes</td><td>(28,106)</td><td>(26,203)</td></tr>
+      <tr><td>NET PROFIT</td><td>102,434</td><td>100,988</td></tr>
+    </table>
+    <table><tr><td>PROFIT AND LOSS</td><td>2025</td><td>2024</td><td>% change</td></tr>
+      <tr><td>Net sales</td><td>309,064</td><td>290,403</td><td>6</td><td>%</td></tr></table>"""
+
+    def lines(self, html, cur):
+        from agent.adapters import sec_release as R
+        pages, period = R.analyse_document(html, cur)
+        return [p.split("\n") for p in pages], period
+
+    def test_gsk_style_year_to_date_and_pence(self):
+        pages, period = self.lines(self.GSK, "GBP")
+        self.assertEqual(period, {"fiscal_year": 2026, "months": 9})
+        inc, bal = pages
+        self.assertEqual(inc[:4], ["Consolidated Statement of Profit or Loss", "2026 2025", "GBP million", "TURNOVER 24,925 24,049"])
+        self.assertIn("Diluted earnings per share (GBP, converted from pence) 0.918 1.198", inc)       # 便士 ÷ 100，行名注明
+        self.assertEqual(bal[1:4], ["2026 2025", "GBP million", "Total assets 66,000 61,118"])
+
+    def test_bntx_style_two_row_header_and_notes(self):
+        pages, period = self.lines(self.BNTX, "EUR")
+        self.assertEqual(period, {"fiscal_year": 2026, "months": 9})
+        self.assertEqual(pages[0][2:5], ["EUR million", "Revenues 1,512.9 1,962.5", "Cost of sales (271.7) (308.5)"])
+
+    def test_nvo_style_year_only_header(self):
+        pages, period = self.lines(self.NVO, "DKK")
+        self.assertEqual(period, {"fiscal_year": 2025, "months": 12})
+        self.assertEqual(pages[0][3], "Net sales 309,064 290,403")
+        from agent.adapters import cn_pdf as P
+        st = P.parse_document(["\n".join(p) for p in pages])["income"]
+        self.assertEqual(P.detect_unit(st), (1.0, "DKK"))
+        self.assertEqual(len(st["lines"]), 6)
+
+    def test_no_currency_no_pages(self):
+        pages, period = self.lines(self.NVO, "GBP")         # 表头里没有公司的报告币种：不读
+        self.assertEqual(pages, [])
+
+    def test_fy_cross_check_against_20f(self):
+        from agent.adapters import cn_pdf as P
+        from agent.adapters.base import Result
+        rel = {"income": [{"fiscal_year": "2025", "fiscal_period": "FY", "revenue": 309064.0, "net_income": 102434.0}],
+               "balance": [], "cashflow": []}
+
+        class R:
+            checks, warnings, notes, skipped, rows = [], [], [], None, rel
+        old = P.run_update
+        P.run_update = lambda *a, **k: R
+        try:
+            for x_rev, ok in ((309064.0, True), (309100.0, False)):
+                res = Result("nvo")
+                xbrl = {"income": [{"fiscal_year": "2025", "fiscal_period": "FY", "revenue": x_rev, "net_income": 102434.0}], "balance": []}
+                rows = G.from_releases({"id": "nvo"}, None, res, xbrl)
+                self.assertEqual(res.ok, ok)
+                self.assertEqual(rows["segments"], [])
+        finally:
+            P.run_update = old

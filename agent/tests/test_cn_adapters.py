@@ -638,6 +638,31 @@ class TestBatch2Layouts(unittest.TestCase):
         self.assertEqual(P._clean_label('"-"号填列) 七(70)'), '"-"号填列)')
         self.assertEqual(P._clean_label("货币资金 七、1"), "货币资金")
 
+    def test_total_line_among_several(self):
+        st = _st([("Profit attributable to shareholders", "1,490", "1,802"),
+                  ("Diluted earnings per share from continuing operations", "0.365", "0.369"),
+                  ("Diluted earnings per share from discontinued operations", "–", "0.075"),
+                  ("Total diluted earnings per share", "0.365", "0.444")])
+        self.assertEqual(P._total_of(st, [1, 2, 3]), [3])
+        st["lines"][3]["prior"] = "0.500"                           # 合计不等于其余之和：不替 GPT 选
+        self.assertIsNone(P._total_of(st, [1, 2, 3]))
+
+    def test_minor_fields_can_be_dropped(self):
+        buy = "buybacks 对到的行“Shares acquired by ESOP trust”行名不符合（…）"
+        rnd = "rnd 对到的行“Selling and marketing expenses”行名不符合（…）"
+        self.assertEqual(P._droppable([buy]), {"buybacks"})
+        self.assertEqual(P._droppable([buy, rnd]), set())          # 研发对错了：整份不通过
+        self.assertEqual(P._droppable([buy, "资产负债表：资产 ≠ 负债 + 权益（期末）"]), set())
+
+    def test_liabilities_in_brackets(self):
+        st = _st([("TOTAL ASSETS", "62,869", "61,118"), ("Total current liabilities", "(22,429)", "(21,391)"),
+                  ("TOTAL LIABILITIES", "(45,447)", "(45,162)"), ("TOTAL EQUITY", "17,422", "15,956")])
+        vals = {"cur": {"total_assets": 62869.0, "total_current_liabilities": -22429.0, "total_liabilities": -45447.0, "total_equity": 17422.0},
+                "prior": {"total_assets": 61118.0, "total_current_liabilities": -21391.0, "total_liabilities": -45162.0, "total_equity": 15956.0}}
+        m = {"total_assets": [0], "total_current_liabilities": [1], "total_liabilities": [2], "total_equity": [3]}
+        self.assertFalse([p for p in P.check_balance(st, m, vals, 1.0, "ifrs") if "负债" in p])
+        self.assertEqual(vals["cur"]["total_liabilities"], 45447.0)
+
     def test_eps_restated_for_share_count_only(self):
         base = {"income": {"net_income_parent": 100.0, "eps_diluted": 1.27}}
         same = {"income": {"net_income_parent": 100.0, "eps_diluted": 0.85}}

@@ -362,6 +362,8 @@ def _join_zh(a, b):
 def _source_key(co, data_dir, income):
     """说明文字用哪一套：SEC 的外国发行人（数据出处是 20-F/6-K）单独一套，科目体系看 state/<公司>/state.json 的 taxonomy。"""
     key = co.get("source") or "sec"
+    if key == "sec" and any("sec.gov/Archives/edgar" in (r.get("source") or "") for r in income):
+        return "sec_release"
     if key == "sec" and any(" 20-F " in (r.get("source") or "") or " 6-K " in (r.get("source") or "") for r in income):
         st = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(data_dir))), "state", co["id"], "state.json")
         tax = None
@@ -494,6 +496,13 @@ SOURCES = {
         "basis": "国际财务报告准则口径",
         "footer": "数据来自{zh}向美国证监会（SEC）提交的 20-F 和 6-K（XBRL 财务数据）。",
         "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，各期之和 = 全年）才写入。",
+        "missing": ["分产品、分业务和分地区的收入", "价格、汇率与销量拆分", "公司自己公布的核心（非国际财务报告准则）数字"],
+    },
+    "sec_release": {
+        "notes": "{zh}随 6-K 向美国证监会（SEC）提交的季度业绩公告：程序读出公告里的利润表、资产负债表和现金流量表（年初至今本期与上年同期两列），第二、三、四季度由年初至今相减得出（例如第四季度 = 全年 − 前三季度）。每个全年都和 20-F 年报里的 XBRL 数核对过。",
+        "basis": "国际财务报告准则口径",
+        "footer": "数据来自{zh}随 6-K 向美国证监会（SEC）提交的季度业绩公告，全年数与 20-F 年报核对。",
+        "update": "每天检查 SEC 的新公告，核对通过（毛利 = 营收 − 营业成本，从营收逐行加到税前利润，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，同一期间在不同公告里一致，全年 = 20-F）才写入。",
         "missing": ["分产品、分业务和分地区的收入", "价格、汇率与销量拆分", "公司自己公布的核心（非国际财务报告准则）数字"],
     },
     "sec_foreign_us": {

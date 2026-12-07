@@ -39,7 +39,8 @@ from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
-RETRY_VERSION = 1        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天）
+RETRY_VERSION = 3        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
+                         # 外国发行人的 HTML 业绩公告不用下载 PDF，通过的也重做，好补上新读法带来的信息，例如重述说明）
 CHECK_VERSION = 3        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
 MAX_DOCS_PER_RUN = 16    # 每家公司每次最多新处理几份报告（首次补数据可能分几次完成；真正的限制是下面的时间上限）
@@ -734,7 +735,7 @@ def unit_of(text):
             cur = _CUR_ZH[m2.group(1)]
         return {"元": 1e-6, "千元": 1e-3, "万元": 1e-2, "百万元": 1.0}[m.group(2)], cur
     cur_map = (("rmb", "CNY"), ("renminbi", "CNY"), ("us$", "USD"), ("usd", "USD"), ("us dollar", "USD"), ("united states dollar", "USD"),
-               ("hk$", "HKD"), ("hkd", "HKD"), ("hong kong dollar", "HKD"))
+               ("hk$", "HKD"), ("hkd", "HKD"), ("hong kong dollar", "HKD"), ("gbp", "GBP"), ("dkk", "DKK"), ("eur", "EUR"), ("chf", "CHF"))
     low = t.lower()
 
     def cur_in(s):
@@ -745,7 +746,7 @@ def unit_of(text):
     m = re.search(r"(rmb|renminbi|us\$|usd|hk\$|hkd)\s*'\s*000\b", low)
     if m:
         return 1e-3, cur_in(m.group(1))
-    m = re.search(r"(rmb|renminbi|us\$|usd|hk\$|hkd)\s*(?:in\s+)?(million|thousand)s?\b", low)
+    m = re.search(r"(rmb|renminbi|us\$|usd|hk\$|hkd|gbp|dkk|eur|chf)\s*(?:in\s+)?(million|thousand)s?\b", low)
     if m:
         return (1.0 if m.group(2) == "million" else 1e-3), cur_in(m.group(1))
     m = re.search(r"in (thousands|millions) of (renminbi|rmb|us dollars|united states dollars|hong kong dollars|hk\$|us\$)", low)
@@ -917,7 +918,7 @@ GUARD = {
     "operating_income": (r"营业利润|营业亏损|operating \(?(?:profit|loss|income)|(?:profit|loss) from operations", r"before|税前"),
     "pretax_income": (r"利润总额|亏损总额|before (?:income )?tax", None),
     "income_tax": (r"所得税|income tax|taxation|tax (?:expense|credit)", r"before|税前|利润总额"),
-    "net_income": (r"净利润|净亏损|(?:profit|loss)\)?\s*for the (?:period|year)|net (?:profit|income|loss)",
+    "net_income": (r"净利润|净亏损|(?:profit|loss)\)?\s*for the (?:period|year)|net (?:profit|income|loss)|(?:profit|loss)\)? after tax",
                    r"归属|attributable|少数|non-controlling|综合收益|comprehensive|持续经营|continuing|before"),
     "net_income_parent": (r"归属于(?:母公司|上市公司)|owners|equity holders|shareholders of the|parent", r"综合收益|comprehensive|少数|non-controlling"),
     "eps_diluted": (r"稀释|diluted", None),
@@ -969,6 +970,22 @@ def _line_id(x, kind):
     return int(m.group(2))
 
 
+def _total_of(st, ids):
+    """几行里恰好一行以 Total / 合计 开头，而且两列都等于其余几行之和（四舍五入范围内）：返回 [这一行]，否则 None。"""
+    lines = st["lines"]
+    tot = [i for i in ids if re.match(r"^(?:total\b|合计|总计)", lines[i]["label"].strip(), re.I)]
+    if len(tot) != 1:
+        return None
+    rest = [i for i in ids if i != tot[0]]
+    step = _step(st)
+    for col in (0, 1):
+        t = line_value(lines[tot[0]], col)
+        xs = [line_value(lines[i], col) for i in rest]
+        if t is None or any(x is None for x in xs) or abs(t - sum(xs)) > _tol(len(ids), step):
+            return None
+    return tot
+
+
 _NC_ASSETS = re.compile(r"^(?:total non-?current assets|非流动资产合计)$", re.I)
 _C_ASSETS = re.compile(r"^(?:total current assets|流动资产合计)$", re.I)
 
@@ -1007,6 +1024,8 @@ def verify_mapping(stmts, ans, header_text):
                 continue
             if kind == "balance" and f == "total_assets" and (not ids or any(guard_problem(f, st["lines"][i]) for i in ids)):
                 ids = _assets_from_subtotals(st) or ids    # 港股常见版式没有“资产总计”：非流动资产合计 + 流动资产合计
+            if f not in MULTI and len(ids) > 1:
+                ids = _total_of(st, ids) or ids      # 给了“持续经营 + 终止经营 + 合计”几行：合计行正好是其余之和时取合计行
             if f not in MULTI and len(ids) > 1:
                 probs.append("%s 只能对一行：%s" % (f, raw))
                 continue
@@ -1247,6 +1266,12 @@ def check_balance(st, m, vals, scale, style):
     for name in ("cur", "prior"):
         v = vals[name]
         tag = "期末" if name == "cur" else "上期末"
+        tl, ta, te = v.get("total_liabilities"), v.get("total_assets"), v.get("total_equity")
+        if style == "ifrs" and None not in (tl, ta, te) and tl < 0 and abs(ta + tl - te) <= _tol(3 + len(m.get("total_assets", [])), step):
+            # 负债用括号列示（葛兰素史克等英国公司的写法：TOTAL LIABILITIES (45,447)）：统一格式里记正数
+            for f in ("total_liabilities", "total_current_liabilities", "total_debt"):
+                if v.get(f) is not None and v[f] < 0:
+                    v[f] = -v[f]
         for f in REQUIRED["balance"]:
             if v.get(f) is None:
                 probs.append("资产负债表缺少 %s（%s）" % (f, tag))
@@ -1360,10 +1385,12 @@ CHECKS = {"income": check_income, "balance": check_balance, "cashflow": check_ca
 RESTATE = re.compile(r"因会计政策变更[^。]{0,40}追溯调整|重要会计政策变更\s*√\s*适用|调整后\s*调整前|调整前\s*调整后|"
                      r"追溯调整或重述以前年度会计数据\s*(?:√\s*是|是\s*□\s*否)|同一控制下企业合并[^。]{0,20}(?:追溯调整|重述)|"
                      r"\(restated\)|\(re-presented\)|\bas restated\b|(?:figures|amounts|information|statements?) (?:have|has) been "
-                     r"(?:restated|reclassified|re-presented)|certain comparative (?:figures|amounts)[^.]{0,80}reclassified", re.I)
+                     r"(?:restated|reclassified|re-presented)|certain comparative (?:figures|amounts)[^.]{0,80}reclassified|"
+                     r"adjustments? to (?:the )?prior[- ]year (?:figures|amounts)|prior[- ]year (?:figures|amounts) (?:have been|were) "
+                     r"(?:adjusted|reclassified|restated)", re.I)
 
 
-_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|restat|re-present|reclassif", re.I)
+_RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|restat|re-present|reclassif|adjustments? to (?:the )?prior[- ]year", re.I)
 
 
 def restatement_texts(pages, limit=24):
@@ -1465,8 +1492,13 @@ def process_doc(doc, company, ctx, http, records, style, old=None):
     """处理一份报告：下载 → 抽文字 → 找报表 → 拆行 → 对照 → 核对。返回 (record, 提醒)。
     record["status"]：ok / failed（数字核对不过）/ no_statements（找不到报表）。网络或 GPT 失败时抛异常，下次再试。"""
     fye = company.get("fiscal_year_end_month", 12)
-    pages = pdf_pages(http, doc["url"])
-    stmts = parse_document(pages, layout=lambda nums: pdf_layout(http, doc["url"], nums))
+    if doc.get("format") == "html":          # 外国发行人随 6-K 提交的业绩公告：报表已经按“本期 上期”写成文字（sec_release.py）
+        from . import sec_release
+        pages = sec_release.doc_pages(http, doc)
+        stmts = parse_document(pages)
+    else:
+        pages = pdf_pages(http, doc["url"])
+        stmts = parse_document(pages, layout=lambda nums: pdf_layout(http, doc["url"], nums))
     pe = doc_period_end(doc, fye)
     rec = {"doc": doc["id"], "title": doc["title"], "url": doc["url"], "published": doc["published"], "kind": doc["kind"],
            "fiscal_year": doc["fiscal_year"], "months": doc["months"], "period_end": pe.isoformat(),
@@ -1576,6 +1608,14 @@ def finish_record(rec, company, ctx, records):
                 break
             feedback = probs
         if probs:
+            drop = _droppable(probs)
+            if drop:
+                got2 = {k: {f: ids for f, ids in v.items() if f not in drop} for k, v in got.items()}
+                trial = {k: load_statements(json.loads(json.dumps({"statements": {k: rec["statements"][k]}})))[k] for k in need}
+                if not evaluate(meta, trial, got2, dict(u2, scale=scale or u2.get("scale")), style)[1]:
+                    got, probs = got2, []
+                    how.append("GPT 对到的 %s 行名不符，这几项留空" % "、".join(sorted(drop)))
+        if probs:
             rec.update(status="failed", problems=["GPT 的对照没通过核对（问了 2 次）：" + "；".join(probs[:8])],
                        mapping_source="；".join(how + ["GPT 对照"]), gpt_answer=mapping_labels(sub, got) if got else {})
             return rec
@@ -1601,6 +1641,26 @@ def finish_record(rec, company, ctx, records):
                step={k: _step(st) * unit["scale"] for k, st in stmts.items()}, values=values,
                warnings=warns, problems=probs, status="failed" if probs else "ok", check_version=CHECK_VERSION)
     return rec
+
+
+_GUARD_PROB = re.compile(r"^(\w+) 对到的行“")
+DROPPABLE = ("buybacks", "dividends_paid", "short_term_investments", "total_debt")   # 对错了可以留空的次要科目（营收、成本、研发、利润、总数都不行）
+
+
+def _droppable(probs):
+    """GPT 两次都没对好、而且剩下的问题全是次要科目（DROPPABLE）的行名不符（例如把“ESOP 信托买入股份”当成回购）：
+    返回这些科目，留空它们（统一格式里没披露就留空），其余科目照常核对。有任何别的问题时返回空。"""
+    out = set()
+    for p in probs:
+        m = _GUARD_PROB.match(p)
+        if not m:
+            return set()
+        f = m.group(1)
+        kind = next((k for k in KINDS if f in FIELDS[k]), None)
+        if kind is None or f not in DROPPABLE:
+            return set()
+        out.add(f)
+    return out
 
 
 class NeedGPT(RuntimeError):
@@ -1825,7 +1885,8 @@ def run_update(company, ctx, source):
         for d in docs:
             old = records.get(d["id"])
             if old and old.get("url") == d["url"] and old.get("parse_version") == PARSE_VERSION:
-                retry = old.get("status") in ("failed", "no_statements") and old.get("retry_version", 0) < RETRY_VERSION
+                retry = (old.get("status") in ("failed", "no_statements") or d.get("format") == "html") and \
+                    old.get("retry_version", 0) < RETRY_VERSION
                 if not retry and (old.get("status") != "failed" or
                                   old.get("processed", "") >= (ctx.today - dt.timedelta(days=30)).isoformat()):
                     continue
