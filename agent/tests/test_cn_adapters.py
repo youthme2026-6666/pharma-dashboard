@@ -638,6 +638,20 @@ class TestBatch2Layouts(unittest.TestCase):
         self.assertEqual([(k, sorted({p for p, _ in ls})) for k, ls in blocks], [("balance", [2, 3])])
         self.assertIn("Total equity 2,664,610 3,437,269", [l for _, l in blocks[0][1]])
 
+    def test_current_only_items(self):
+        """短期投资等只取流动资产里的行：非流动资产里的定期存款、金融资产去掉；认不出流动资产这一节时不动。"""
+        st = _st([("Term deposits", "1,108,000", "806,252", "Non-current assets"),
+                  ("Other financial assets", "7,037,974", "6,291,367", "Non-current assets"),
+                  ("Other financial assets", "2,622,589", "886,741", "Current assets"),
+                  ("Cash and cash equivalents", "8,000,000", "7,000,000", "Current assets"),
+                  ("[小计] Current assets", "25,005,509", "22,013,335", "Current assets")])
+        m = {"short_term_investments": [0, 1, 2], "cash": [3], "total_current_assets": [4]}
+        self.assertEqual(P.current_only(st, m)["short_term_investments"], [2])
+        self.assertEqual(P.current_only(st, m)["cash"], [3])
+        for l in st["lines"]:
+            l["section"] = ""
+        self.assertEqual(P.current_only(st, m)["short_term_investments"], [0, 1, 2])
+
     def test_three_columns_per_year(self):
         """微创医疗 2025 年度：每年“持续经营 / 终止经营 / 合计”三列，取合计列，每行核对 持续 + 终止 = 合计。"""
         text = """CONSOLIDATED STATEMENT OF PROFIT OR LOSS
@@ -777,6 +791,37 @@ Diluted (in cents) (12.84) 14.36 1.52 (13.14) 0.99 (12.15)"""
         self.assertEqual([e["name"] for e in res.errors], ["2023-H1-ann 核对"])
         self.assertEqual(seen, [["b", "r"]])                     # 被同期报告取代的公告不参与比对和取数
         self.assertTrue(any(w.startswith("2024-H1-ann：没读出来") for w in res.warnings))
+
+    def test_announcement_keeps_statements_report_lacks(self):
+        """报告通过、但没有资产负债表（科伦博泰中报）：公告里的资产负债表照样参与比对和取数，公告的利润表不用；
+        公告没通过、而报告缺公告里有的表：不算被覆盖，照样需要处理。"""
+        from agent.adapters.base import Result
+        rec = lambda doc, kind, status, fy, months, kinds: {  # noqa: E731
+            "doc": doc, "title": doc, "url": "u/" + doc, "published": "2026-0%d-01" % (len(doc) % 9 + 1), "kind": kind, "status": status,
+            "fiscal_year": fy, "months": months, "problems": ["net_income 行名不符合"],
+            "statements": {k: {} for k in kinds}, "values": {k: {"cur": {}, "prior": {}} for k in kinds} if status == "ok" else {}}
+        records = {"a": rec("2025-H1-ann", "announcement", "ok", 2025, 6, ["income", "balance"]),
+                   "r": rec("2025-H1-rep", "report", "ok", 2025, 6, ["income", "cashflow"]),
+                   "b": rec("2026-H1-ann", "announcement", "failed", 2026, 6, ["income", "balance", "cashflow"]),
+                   "s": rec("2026-H1-rep", "report", "ok", 2026, 6, ["income", "cashflow"])}
+        saved, seen = (P.consistency, P.build_rows), []
+        P.consistency = lambda recs, *a, **k: (seen.append({d: sorted(r.get("values") or {}) for d, r in recs.items()}), ([], [], []))[1]
+        P.build_rows = lambda *a, **k: {"income": [], "balance": [], "cashflow": [], "segments": []}
+        try:
+            res = P.finish({"id": "x"}, None, records, Result("x"), [], FakeSource([], "ifrs", "HK"))
+        finally:
+            P.consistency, P.build_rows = saved
+        self.assertEqual(seen[0]["a"], ["balance"])
+        self.assertEqual(seen[0]["r"], ["cashflow", "income"])
+        self.assertEqual([e["name"] for e in res.errors], ["2026-H1-ann 核对"])
+        records["s"]["values"]["balance"] = {"cur": {}, "prior": {}}          # 报告也有资产负债表了：公告整份被取代，没通过只提醒
+        P.consistency = lambda recs, *a, **k: (seen.append({d: sorted(r.get("values") or {}) for d, r in recs.items()}), ([], [], []))[1]
+        P.build_rows = lambda *a, **k: {"income": [], "balance": [], "cashflow": [], "segments": []}
+        try:
+            res = P.finish({"id": "x"}, None, records, Result("x"), [], FakeSource([], "ifrs", "HK"))
+        finally:
+            P.consistency, P.build_rows = saved
+        self.assertEqual(res.errors, [])
 
     def test_failed_report_covered_by_announcement(self):
         """完整报告读不出来、同一期间的业绩公告已通过：只提醒，用公告的数；没有公告覆盖的报告没读出来照样算需要处理。"""

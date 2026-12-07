@@ -393,6 +393,12 @@ def balance_values(m, end, vintage):
         out["total_equity"] = out["equity_parent"]
     if out["equity_parent"] is None and out["total_equity"] is not None and m.f.pick(["MinorityInterest"], key, vintage, accn) is None:
         out["equity_parent"] = out["total_equity"]       # 这份申报没有少数股东权益：归母权益 = 权益合计
+    cs, c0, st = out["cash_and_sti"], out["cash"], out["short_term_investments"]
+    if cs is not None and c0 is not None and st is not None and abs(cs.v - c0.v - st.v) > total_tol(cs, c0, st) \
+            and abs(cs.v) >= 100 and abs(cs.v / 100 - round(cs.v / 100)) < 1e-9:
+        # 按 1 亿取整、又和“现金 + 短期投资”对不上：这是正文里“约 12 亿美元现金及有价证券”的说法（常含长期有价证券），
+        # 不是报表数（Beam：12 亿 vs 2.82 + 8.68 亿）；用报表里的现金 + 短期投资
+        out["cash_and_sti"] = c0 + st
     if out["cash_and_sti"] is None and out["cash"] is not None:     # 这份申报没列短期投资时，现金及短期投资 = 现金
         out["cash_and_sti"] = out["cash"] + out["short_term_investments"] if out["short_term_investments"] is not None else out["cash"]
     if out["total_liabilities"] is None and le is not None and out["total_equity"] is not None:
@@ -510,6 +516,29 @@ def _year_problems(vals, loose):
     return probs
 
 
+def _q1_from_half(vals, orig, filings):
+    """年中出售业务（碧迪 2026 财年与 Waters 的交易）：以后的申报把上半年、9 个月改按持续经营列示，第一季度要等下一年的
+    一季报才有新口径的数——最新一套数里 Q1 还是旧口径，季度之和对不上。这时新口径的 Q1 = 上半年 − 第二季度（推算）。
+    只在 Q1 确实没被重述过（最新与首次申报相同、申报早于上半年那份）时用。返回换了 Q1 的一套数，或 None。"""
+    q1, q2, h1 = vals.get("Q1"), vals.get("Q2"), vals.get("H1")
+    if not (q1 and q2 and h1) or "Q1" not in orig:
+        return None
+
+    def filed(v):
+        return filings.get(v["_accn"], {}).get("filed", "")
+    if filed(q1) >= filed(h1) or not _same({"Q1": q1}, {"Q1": orig["Q1"]}):
+        return None
+    new = {f: (h1[f] - q2[f] if h1.get(f) is not None and q2.get(f) is not None else None) for f in ADDITIVE_INCOME}
+    for f in ("_discontinued", "_equity_method"):
+        a, b = h1.get(f), q2.get(f)
+        new[f] = a - b if a is not None and b is not None else None
+    new["_op_calc"] = bool(h1.get("_op_calc") or q2.get("_op_calc"))
+    new["_accn"], new["_q1_from"] = h1["_accn"], (h1["_accn"], q2["_accn"])
+    out = dict(vals)
+    out["Q1"] = new
+    return out
+
+
 def _year_values(m, per, vintage):
     """一个财年在某套申报口径下的各期间数值。latest：季度和年初至今取最新申报，全年取 9 个月那份申报之后的第一份 10-K。"""
     vals = {}
@@ -561,6 +590,10 @@ def build_statements(facts, first_year=2021, overrides=None):
         if not restated:
             tried["original"] = _merge(tried["original"], tried["latest"])
             order = ("original", "latest")
+        fix = _q1_from_half(tried["latest"], tried["original"], facts.filings)
+        if fix:                              # 重述过：新口径优先；没重述过（出售发生在本财年内）：前两套都对不上时才用
+            tried["latest_q1"] = fix
+            order = ("latest", "latest_q1", "original") if restated else order + ("latest_q1",)
         chosen = None
         for loose in (False, True):          # 先要求在四舍五入范围内一致，都不行再用统一格式“四个季度之和 ≈ 全年”的容差
             for vintage in order:
@@ -576,14 +609,20 @@ def build_statements(facts, first_year=2021, overrides=None):
             chosen = ("original", vals)
         vintage, vals = chosen
         vintage_used[lab] = vintage if restated else "same"
+        if vintage == "latest_q1":
+            vintage = "latest"               # 现金流量表、资产负债表照常用最新申报
+            notes.append("%s 财年：第一季度还没有按新口径重述，用新口径的上半年 − 第二季度推算" % lab)
         for p, v in vals.items():
-            rev = v.get("revenue")
+            rev = v.get("revenue") if not v.get("_q1_from") else None   # 推算的 Q1 不和一季报里的收入构成对齐
             used[(str(lab), p)] = {"accn": v["_accn"], "start": per[p][0], "end": per[p][1],
                                    "revenue": rev.v if rev is not None else None, "tol": rev.tol if rev is not None else 0}
         for q in ("Q1", "Q2", "Q3"):
             if q in vals:
-                row = _row_base(lab, q, per[q][0], per[q][1], 3, cur, "reported",
-                                _src(facts, [vals[q]["_accn"]], [vals[q].get("_filled")]))
+                if vals[q].get("_q1_from"):
+                    row = _row_base(lab, q, per[q][0], per[q][1], 3, cur, "derived", _src(facts, list(vals[q]["_q1_from"])))
+                else:
+                    row = _row_base(lab, q, per[q][0], per[q][1], 3, cur, "reported",
+                                    _src(facts, [vals[q]["_accn"]], [vals[q].get("_filled")]))
                 income.append(_fill_income(row, vals[q], after_tax_rows, errors, op_calc_rows))
         if "FY" in vals:
             fyv = vals["FY"]
@@ -644,7 +683,7 @@ def build_statements(facts, first_year=2021, overrides=None):
     for r in cashflow:
         r["fcf"] = round(r["cfo"] - r["capex"], 6) if r.get("cfo") is not None and r.get("capex") is not None else None
     balance = build_balance(m, cal, cur, warns, errors)
-    later = [str(y) for y, v in sorted(vintage_used.items()) if v == "latest"]
+    later = [str(y) for y, v in sorted(vintage_used.items()) if v in ("latest", "latest_q1")]
     first = [str(y) for y, v in sorted(vintage_used.items()) if v == "original"]
     if later:
         notes.append("%s 财年的数后来被重述过，用最新申报（含重述）的一套数" % "、".join(later))
