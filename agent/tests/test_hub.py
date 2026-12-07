@@ -43,7 +43,7 @@ class Hub(unittest.TestCase):
         self.assertEqual(self.problems, [])
 
     def test_every_module_entity_is_indexed(self):
-        """金字塔里的每个实体、看板里的每家公司在全景页都有一项；跳转表里的键都存在；只有两个模块。"""
+        """金字塔里的每个实体、看板里的每家公司在全景页都有一项；跳转表里的键都存在；模块只有看板、金字塔和公司管线。"""
         ents = self.idx["entities"]
         self.assertEqual(set(self.idx["maps"]), {"pyramid", "dash"})
         for rid, key in self.idx["maps"]["dash"].items():
@@ -54,7 +54,7 @@ class Hub(unittest.TestCase):
         self.assertEqual(len(self.idx["maps"]["pyramid"]["r"]), len(self.feed["drugs"]))
         live = [c["id"] for c in self.reg["companies"] if c.get("status") != "removed"]
         self.assertEqual(sorted(self.idx["maps"]["dash"]), sorted(live))
-        self.assertEqual({m["m"] for e in ents.values() for m in e["mods"]} - {"hub_m_dash", "hub_m_pyr"}, set())
+        self.assertEqual({m["m"] for e in ents.values() for m in e["mods"]} - {"hub_m_dash", "hub_m_pyr", "hub_m_pipe"}, set())
         self.assertEqual({e["k"] for e in ents.values()} - set(HB.KINDS), set())
 
     def test_relations_resolve(self):
@@ -68,7 +68,7 @@ class Hub(unittest.TestCase):
         """礼来：看板（有页面、有最新一期数字）和金字塔是同一项。"""
         e = self.idx["entities"]["co/lilly"]
         mods = {m["m"]: m for m in e["mods"]}
-        self.assertEqual(set(mods), {"hub_m_dash", "hub_m_pyr"})
+        self.assertEqual(set(mods) - {"hub_m_pipe"}, {"hub_m_dash", "hub_m_pyr"})      # 有管线数据时还有“公司管线”一栏
         self.assertEqual(e["mods"][0]["m"], "hub_m_dash")
         self.assertEqual(mods["hub_m_dash"]["href"], "../c/lly/")
         rows = {r[0]: r for r in mods["hub_m_dash"]["rows"]}
