@@ -296,12 +296,18 @@
     <article class="ly-card" id="balance-trend">
       <div class="ly-card-head">
         <h2 class="ly-card-title">资产负债结构趋势 <span class="ly-en">Balance sheet structure</span></h2>
-        <div class="ly-seg" role="group" aria-label="结构">
-          <button type="button" data-param="bsv" data-value="assets">资产</button>
-          <button type="button" data-param="bsv" data-value="claims">负债与权益</button>
+        <div class="ly-ctrls">
+          <div class="ly-seg" role="group" aria-label="结构">
+            <button type="button" data-param="bsv" data-value="assets">资产</button>
+            <button type="button" data-param="bsv" data-value="claims">负债与权益</button>
+          </div>
+          <div class="ly-seg" role="group" aria-label="周期">
+            <button type="button" data-param="bg" data-value="q" data-co="bg-q">季度</button>
+            <button type="button" data-param="bg" data-value="y">年度</button>
+          </div>
         </div>
       </div>
-      <p class="ly-card-note">每根柱子是一个季度末的资产（或负债与股东权益）构成，单位亿美元；折线是资产负债率。点击柱子把整页切换到该季度。</p>
+      <p class="ly-card-note" data-co="bst-note">每根柱子是一个季度末的资产（或负债与股东权益）构成，单位亿美元；折线是资产负债率。年度视图每根柱子是年末（标 * 的年份还没满四个季度，取最近一个季度末）。点击柱子把整页切换到该期间。</p>
       <div class="ly-legend" data-draw="bslegend" data-source="bs_lines"></div>
       <div class="ly-chart ly-chart-bstrend" data-draw="bstrend" data-source="bs_lines bs_kpi"></div>
     </article>
@@ -339,12 +345,18 @@
   <article class="ly-card" id="heat" data-co="heat">
     <div class="ly-card-head">
       <h2 class="ly-card-title">产品热力图 <span class="ly-en">Product heatmap</span></h2>
-      <div class="ly-seg" role="group" aria-label="热力图口径">
-        <button type="button" data-param="hm" data-value="rev">收入</button>
-        <button type="button" data-param="hm" data-value="yoy">同比增速</button>
+      <div class="ly-ctrls">
+        <div class="ly-seg" role="group" aria-label="热力图口径">
+          <button type="button" data-param="hm" data-value="rev">收入</button>
+          <button type="button" data-param="hm" data-value="yoy">同比增速</button>
+        </div>
+        <div class="ly-seg" role="group" aria-label="周期">
+          <button type="button" data-param="hg" data-value="q" data-co="hg-q">季度</button>
+          <button type="button" data-param="hg" data-value="y">年度</button>
+        </div>
       </div>
     </div>
-    <p class="ly-card-note">每行一个产品（最近 <span data-draw="heatwin">—</span> 个季度收入合计不少于 <span data-draw="heatmin">—</span> 亿美元），每格一个季度。“收入”模式下，颜色深浅按该产品自己最高的季度收入换算，可以看出每个产品的生命周期；“同比增速”模式下绿色为增长、红色为下降。点击格子查看该产品和季度。</p>
+    <p class="ly-card-note" data-co="heat-note">每行一个产品（最近 <span data-draw="heatwin">—</span> 个季度收入合计不少于 <span data-draw="heatmin">—</span> 亿美元），每格一个季度，年度视图每格一年（标 * 的年份还没满四个季度，只含已公布的季度，同比只与上年相同季度比较）。“收入”模式下，颜色深浅按该产品自己最高的一格换算，可以看出每个产品的生命周期；“同比增速”模式下绿色为增长、红色为下降。点击格子查看该产品和期间。</p>
     <div class="ly-chart ly-chart-heat" data-draw="heat" data-source="product_p"></div>
   </article>
 
