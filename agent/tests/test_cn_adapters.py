@@ -638,6 +638,48 @@ class TestBatch2Layouts(unittest.TestCase):
         self.assertEqual([(k, sorted({p for p, _ in ls})) for k, ls in blocks], [("balance", [2, 3])])
         self.assertIn("Total equity 2,664,610 3,437,269", [l for _, l in blocks[0][1]])
 
+    def test_three_columns_per_year(self):
+        """微创医疗 2025 年度：每年“持续经营 / 终止经营 / 合计”三列，取合计列，每行核对 持续 + 终止 = 合计。"""
+        text = """CONSOLIDATED STATEMENT OF PROFIT OR LOSS
+for the year ended 31 December 2025
+(Expressed in United States dollars)
+2025 2024
+Continuing
+operations
+Discontinued
+operation
+(note 15(a)) Total
+Continuing
+operations
+Discontinued
+operation
+(note 15(a)) Total
+Note US$'000 US$'000 US$'000 US$'000 US$'000 US$'000
+Revenue 4 994,909 110,472 1,105,381 924,369 106,694 1,031,063
+Cost of sales (441,398) (29,399) (470,797) (428,048) (28,923) (456,971)
+Gross profit 553,511 81,073 634,584 496,321 77,771 574,092
+Research and development costs (135,499) (11,005) (146,504) (202,958) (13,557) (216,515)
+Distribution costs (294,601) (23,514) (318,115) (285,540) (18,614) (304,154)
+Expected credit loss on trade and other
+receivables and financial guarantee issued (5,235) – (5,235) (2,250) – (2,250)
+Profit/(loss) before taxation 6 (232,490) 308,913 76,423 (267,036) 42,251 (224,785)
+Income tax 7(a) (23,223) (14,773) (37,996) (36,104) (7,570) (43,674)
+Profit/(loss) for the year (255,713) 294,140 38,427 (303,140) 34,681 (268,459)
+Diluted (in cents) (12.84) 14.36 1.52 (13.14) 0.99 (12.15)"""
+        lines = [(3, l) for l in text.splitlines()]
+        self.assertTrue(P._three_per_year(lines))
+        st = P.parse_block(lines)
+        got = {l["label"]: (l["cur"], l["prior"]) for l in st["lines"]}
+        self.assertEqual(got["Revenue"], ("1,105,381", "1,031,063"))
+        self.assertEqual(got["Profit/(loss) for the year"], ("38,427", "(268,459)"))
+        self.assertEqual(got["Expected credit loss on trade and other receivables and financial guarantee issued"], ("(5,235)", "(2,250)"))
+        self.assertEqual(got["Diluted (in cents)"], ("1.52", "(12.15)"))
+        self.assertEqual(st["bad"], [])
+        bad = text.replace("1,105,381", "1,105,391")                   # 合计对不上的行不取
+        st = P.parse_block([(3, l) for l in bad.splitlines()])
+        self.assertNotIn("Revenue", {l["label"] for l in st["lines"]})
+        self.assertFalse(P._three_per_year([(3, "2025 2024"), (3, "Revenue 994,909 924,369")]))
+
     def test_common_control_restatement(self):
         text = ("（二）合并利润表 … 本期发生同一控制下企业合并的,被合并方在合并前实现的净利润为:-38,120,551.07 元,"
                 "上期被合并方实现的净利润为: -56,621,233. 12 元。")

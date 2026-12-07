@@ -558,15 +558,48 @@ def _clean_label(label):
     return re.sub(r"\s+%s$" % _NOTE_REF, "", label).strip()
 
 
+def _three_per_year(lines):
+    """表头是“持续经营 / 终止经营 / 合计”、每年三列（微创医疗 2025 年度：出售业务当年的利润表）：
+    第一行多列数之前的文字里写了 Discontinued，且 Total 出现两次。"""
+    text = []
+    for _, raw in lines:
+        label, vals = split_line(raw)
+        if len([1 for _, t in vals if not _YEAR.match(t)]) >= 3:
+            break
+        text.append(raw)
+    t = " ".join(text)
+    return bool(re.search(r"discontinued", t, re.I)) and len(re.findall(r"\btotal\b", t, re.I)) >= 2
+
+
+def _totals_of_three(vals):
+    """每年三列（持续、终止、合计）的一行 → [本期合计, 上期合计]；两年都要 持续 + 终止 = 合计（按印出来的最小位数，差一个尾数也算），
+    否则返回 None。“–”算 0。"""
+    if len(vals) < 6 or not all(_NOTE.match(t) or _DASH.match(t) for _, t in vals[:-6]):
+        return None
+    six = vals[-6:]
+    nums = [0.0 if _DASH.match(t) else v for v, t in six]
+    dec = max((len(t.split(".")[1].rstrip(")")) for _, t in six if "." in t), default=0)
+    tol = 1.5 * 10 ** -dec
+    if abs(nums[0] + nums[1] - nums[2]) <= tol and abs(nums[3] + nums[4] - nums[5]) <= tol:
+        return [six[2], six[5]]
+    return None
+
+
 def parse_block(lines):
     """报表文字块 → {header, lines: [{label, section, cur, prior, raw}], bad}。
     每行取最后两个数（本期、上期）；前面多出的小整数是附注号；只有文字的行是小标题或折行的行名；
-    没有行名的数行是小计，行名记为“[小计] 小节名”。"""
+    没有行名的数行是小计，行名记为“[小计] 小节名”。每年分“持续经营 / 终止经营 / 合计”三列的表取两年的合计列
+    （与以前各期、同年中报的口径相同），每行都核对 持续 + 终止 = 合计。"""
     header, rows, bad = [], [], []
     pending, section, seen_value = "", "", False
     counts, foreign = {}, 0
+    three = _three_per_year(lines)
     for ri, (pno, raw) in enumerate(lines):
         label, vals = split_line(raw)
+        if three and len(vals) >= 6:
+            tot = _totals_of_three(vals)
+            if tot:
+                vals = tot
         if not label and len(vals) == 1 and re.match(r"^\d{1,3}$", vals[0][1]):
             continue                     # 夹在表里的页码
         if vals and all(_YEAR.match(t) for _, t in vals):
@@ -1599,6 +1632,9 @@ def process_doc(doc, company, ctx, http, records, style, old=None):
         return rec
     if old and old.get("status") == "ok" and old.get("url") == doc["url"]:
         rec.update({k: old[k] for k in ("signatures", "mapping", "unit") if old.get(k)})    # 版式没变的表沿用原有对照
+    if not stmts.get("income"):            # 只找到资产负债表等：利润表没认出来（例如版式特殊），这份报告不能算通过
+        rec.update(status="failed", problems=["没有找到合并利润表（找到了%s）" % "、".join(KIND_ZH.get(k, k) for k in stmts)])
+        return rec
     rec["statements"] = {k: {"pages": st["pages"], "header": st["header"], "unit_text": st["unit_text"], "eps_cents": st["eps_cents"],
                              "bad": st["bad"], "lines": [[l["label"], l["section"], l["cur"], l["prior"]] for l in st["lines"]]}
                          for k, st in stmts.items()}

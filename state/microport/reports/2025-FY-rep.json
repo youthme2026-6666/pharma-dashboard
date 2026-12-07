@@ -53,6 +53,39 @@
    "cfo": [
     3
    ]
+  },
+  "income": {
+   "cost_of_sales": [
+    1
+   ],
+   "eps_diluted": [
+    23
+   ],
+   "gross_profit": [
+    2
+   ],
+   "income_tax": [
+    17
+   ],
+   "net_income": [
+    18
+   ],
+   "net_income_parent": [
+    19
+   ],
+   "pretax_income": [
+    16
+   ],
+   "revenue": [
+    0
+   ],
+   "rnd": [
+    3
+   ],
+   "sga": [
+    4,
+    5
+   ]
   }
  },
  "mapping_labels": {
@@ -105,6 +138,39 @@
    "cfo": [
     "Net cash generated from/(used in) operating activities"
    ]
+  },
+  "income": {
+   "cost_of_sales": [
+    "Cost of sales"
+   ],
+   "eps_diluted": [
+    "Diluted (in cents)"
+   ],
+   "gross_profit": [
+    "Gross profit"
+   ],
+   "income_tax": [
+    "Income tax"
+   ],
+   "net_income": [
+    "Profit/(loss) for the year"
+   ],
+   "net_income_parent": [
+    "Equity shareholders of the Company"
+   ],
+   "pretax_income": [
+    "Profit/(loss) before taxation"
+   ],
+   "revenue": [
+    "Revenue"
+   ],
+   "rnd": [
+    "Research and development costs"
+   ],
+   "sga": [
+    "Distribution costs",
+    "Administrative expenses"
+   ]
   }
  },
  "mapping_source": "沿用 2025-FY-ann 的对照（版式相同）；GPT 对照（第 2 次才通过核对）",
@@ -131,10 +197,11 @@
   "rting (continued) (i) Segment results, assets and liabilities (continued) 2024 (Re-presented) Continuing operations Discontinued operation Cardiovascular devices busin",
   ",392 1,837,281 Note: The comparative information of segment reporting has been re-presented to reflect the changes in allocation of resources and assessment of performa"
  ],
- "retry_version": 4,
+ "retry_version": 8,
  "signatures": {
   "balance": "d4130b8a60932d9e",
-  "cashflow": "a374cae3d42dbc86"
+  "cashflow": "a374cae3d42dbc86",
+  "income": "514dfddf5556f8a9"
  },
  "statements": {
   "balance": {
@@ -687,18 +754,243 @@
     100
    ],
    "unit_text": "Note 2025 2024\nUS$'000 US$'000\nOperating activities\nNote 2025 2024\nUS$'000 US$'000\nOperating activities\nCash generated from/(used in) operations 20(c) 101,189 (19,122)\nIncome tax refund received 9,395 19,149\nIncome tax paid (41,452) (49,696)\nNet cash generated from/(used in) operating activities  69,132 (49,669)\nInvesting activities\nPayments for the purchase of property, plant and equipment  (86,814) (88,284)\nPayments for acquisition of subsidiaries, net of cash acquired  – (63,442)\nSettlements of consideration in connection with previous year's\nacquisitions of subsidiaries  (730) (703)"
+  },
+  "income": {
+   "bad": [],
+   "eps_cents": true,
+   "header": [
+    "Note 2025 2024",
+    "Continuing",
+    "operations",
+    "Discontinued",
+    "operation",
+    "(note 30(a)(i)) Total",
+    "Continuing",
+    "operations",
+    "Discontinued",
+    "operation",
+    "(note 30(a)(i)) Total",
+    "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000"
+   ],
+   "lines": [
+    [
+     "Revenue",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "1,105,381",
+     "1,031,063"
+    ],
+    [
+     "Cost of sales",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(470,797)",
+     "(456,971)"
+    ],
+    [
+     "Gross profit",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "634,584",
+     "574,092"
+    ],
+    [
+     "Research and development costs",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(146,504)",
+     "(216,515)"
+    ],
+    [
+     "Distribution costs",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(318,115)",
+     "(304,154)"
+    ],
+    [
+     "Administrative expenses",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(169,635)",
+     "(176,641)"
+    ],
+    [
+     "Other net income",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "54,995",
+     "29,359"
+    ],
+    [
+     "Other operating costs",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(31,789)",
+     "(13,260)"
+    ],
+    [
+     "Finance costs",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(111,483)",
+     "(106,404)"
+    ],
+    [
+     "Expected credit loss on trade and other receivables and financial guarantee issued",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(5,235)",
+     "(2,250)"
+    ],
+    [
+     "Changes in the fair value of convertible bonds",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(23,744)",
+     "(18,849)"
+    ],
+    [
+     "Changes in the fair value of other financial instruments",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(1,183)",
+     "1,600"
+    ],
+    [
+     "Impairment losses of non-current assets",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(107,250)",
+     "(87,864)"
+    ],
+    [
+     "Gain on disposal of subsidiaries",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "326,540",
+     "98,155"
+    ],
+    [
+     "Gain on disposal of interests in equity-accounted investees",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "3,884",
+     "16,729"
+    ],
+    [
+     "Share of profits less losses of equity-accounted investees",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(28,642)",
+     "(18,783)"
+    ],
+    [
+     "Profit/(loss) before taxation",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "76,423",
+     "(224,785)"
+    ],
+    [
+     "Income tax",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "(37,996)",
+     "(43,674)"
+    ],
+    [
+     "Profit/(loss) for the year",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "38,427",
+     "(268,459)"
+    ],
+    [
+     "Equity shareholders of the Company",
+     "Attributable to:",
+     "48,519",
+     "(214,043)"
+    ],
+    [
+     "Non-controlling interests",
+     "Attributable to:",
+     "(10,092)",
+     "(54,416)"
+    ],
+    [
+     "Profit/(loss) for the year",
+     "Attributable to:",
+     "38,427",
+     "(268,459)"
+    ],
+    [
+     "Basic (in cents)",
+     "Earnings/(loss) per share",
+     "2.59",
+     "(11.68)"
+    ],
+    [
+     "Diluted (in cents)",
+     "Earnings/(loss) per share",
+     "1.52",
+     "(12.15)"
+    ],
+    [
+     "Profit/(loss) for the year",
+     "US$'000 US$'000 US$'000 US$'000 US$'000 US$'000",
+     "38,427",
+     "(268,459)"
+    ],
+    [
+     "Remeasurement of net defined benefit liabilities",
+     "Item that will not be reclassified to profit or loss:",
+     "850",
+     "694"
+    ],
+    [
+     "Exchange differences on translation of financial statements of foreign operations, net of nil tax",
+     "profit or loss:",
+     "37,960",
+     "(17,627)"
+    ],
+    [
+     "Share of other comprehensive income of equity-accounted investees",
+     "profit or loss:",
+     "235",
+     "(1,062)"
+    ],
+    [
+     "Other comprehensive income for the year",
+     "profit or loss:",
+     "39,045",
+     "(17,995)"
+    ],
+    [
+     "Total comprehensive income for the year",
+     "profit or loss:",
+     "77,472",
+     "(286,454)"
+    ],
+    [
+     "Equity shareholders of the Company",
+     "Attributable to:",
+     "77,200",
+     "(225,991)"
+    ],
+    [
+     "Non-controlling interests",
+     "Attributable to:",
+     "272",
+     "(60,463)"
+    ],
+    [
+     "Total comprehensive income for the year",
+     "Attributable to:",
+     "77,472",
+     "(286,454)"
+    ]
+   ],
+   "pages": [
+    89,
+    90,
+    91
+   ],
+   "unit_text": "Note 2025 2024\nContinuing\noperations\nDiscontinued\noperation\n(note 30(a)(i)) Total\nContinuing\noperations\nDiscontinued\noperation\n(note 30(a)(i)) Total\nUS$'000 US$'000 US$'000 US$'000 US$'000 US$'000\nNote 2025 2024\nContinuing\noperations\nDiscontinued\noperation\n(note 30(a)(i)) Total\nContinuing\noperations\nDiscontinued\noperation\n(note 30(a)(i)) Total\nUS$'000 US$'000 US$'000 US$'000 US$'000 US$'000"
   }
  },
  "status": "ok",
  "step": {
   "balance": 0.001,
-  "cashflow": 0.001
+  "cashflow": 0.001,
+  "income": 1e-05
  },
  "style": "ifrs",
  "title": "ANNUAL REPORT 2025",
  "unit": {
   "currency": "USD",
-  "eps_unit": null,
+  "eps_unit": "cents",
   "scale": 0.001,
   "text": "US$'000"
  },
@@ -744,6 +1036,34 @@
     "capex": 108.433,
     "cfo": -49.669000000000004,
     "dividends_paid": null
+   }
+  },
+  "income": {
+   "cur": {
+    "cost_of_sales": 470.797,
+    "eps_diluted": 0.0152,
+    "gross_profit": 634.5840000000001,
+    "income_tax": 37.996,
+    "net_income": 38.427,
+    "net_income_parent": 48.519,
+    "operating_income": null,
+    "pretax_income": 76.423,
+    "revenue": 1105.381,
+    "rnd": 146.504,
+    "sga": 487.75
+   },
+   "prior": {
+    "cost_of_sales": 456.971,
+    "eps_diluted": -0.1215,
+    "gross_profit": 574.092,
+    "income_tax": 43.674,
+    "net_income": -268.459,
+    "net_income_parent": -214.043,
+    "operating_income": null,
+    "pretax_income": -224.785,
+    "revenue": 1031.063,
+    "rnd": 216.51500000000001,
+    "sga": 480.795
    }
   }
  },
