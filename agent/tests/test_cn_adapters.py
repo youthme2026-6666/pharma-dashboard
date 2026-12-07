@@ -666,15 +666,29 @@ class TestBatch2Layouts(unittest.TestCase):
                                                      "problems": ["资产负债表没有对到 total_equity"]}
         records = {"a": rec("2024-H1-ann", "announcement", "failed", 2024, 6), "r": rec("2024-H1-rep", "report", "ok", 2024, 6),
                    "b": rec("2023-H1-ann", "announcement", "failed", 2023, 6)}
-        saved = (P.consistency, P.build_rows)
-        P.consistency = lambda *a, **k: ([], [], [])
+        saved, seen = (P.consistency, P.build_rows), []
+        P.consistency = lambda recs, *a, **k: (seen.append(sorted(recs)), ([], [], []))[1]
         P.build_rows = lambda *a, **k: {"income": [], "balance": [], "cashflow": [], "segments": []}
         try:
             res = P.finish({"id": "x"}, None, records, Result("x"), [], FakeSource([], "ifrs", "HK"))
         finally:
             P.consistency, P.build_rows = saved
         self.assertEqual([e["name"] for e in res.errors], ["2023-H1-ann 核对"])
+        self.assertEqual(seen, [["b", "r"]])                     # 被同期报告取代的公告不参与比对和取数
         self.assertTrue(any(w.startswith("2024-H1-ann：没读出来") for w in res.warnings))
+
+    def test_restatement_wordings(self):
+        for t in ("Last period's financial information is restated to exclude discontinued operations",
+                  "2024 2023 Change RMB'Billion % (Restated (Note 1) ) Revenue 15.87 14.28",
+                  "Continuing operations (comparatives are restated)", "% (Unaudited) (Unaudited and restated) Profit"):
+            self.assertTrue(P.RESTATE.search(t), t)
+        self.assertFalse(P.RESTATE.search("we could be required to restate our financial statements"))
+
+    def test_eps_label_states_main_unit(self):
+        st = _st([("Revenue", "1,851,735", "1,941,257"), ("Basic and diluted loss per share (in RMB)", "(39.8)", "(131.3)", "Loss per share")])
+        self.assertTrue(P._eps_in_main_unit(st, [1]))
+        st["lines"][1]["label"] = "Basic and diluted loss per share"
+        self.assertFalse(P._eps_in_main_unit(st, [1]))
 
     def test_minor_fields_can_be_dropped(self):
         buy = "buybacks 对到的行“Shares acquired by ESOP trust”行名不符合（…）"

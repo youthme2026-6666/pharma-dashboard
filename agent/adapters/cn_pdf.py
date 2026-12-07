@@ -39,7 +39,7 @@ from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
 PARSE_VERSION = 2        # 文字 → 报表行 的规则版本：改了就重新下载、重新拆行（版式没变的表沿用原有对照，不重新问 GPT）
-RETRY_VERSION = 4        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
+RETRY_VERSION = 5        # 修了“没找到报表 / 没通过核对”的读法时加 1：这些报告马上重试一次（通过的报告不动，不用等 30 天；
                          # 外国发行人的 HTML 业绩公告不用下载 PDF，通过的也重做，好补上新读法带来的信息，例如重述说明）
 CHECK_VERSION = 3        # 报表行 → 科目、核对 的规则版本：改了就用 state 里存的报表行重新核对（不用下载；已有对照的不重新问 GPT）
 FIRST_YEAR = 2023        # 从 2023 财年的报告开始补（报告里的上年同期数再补到 2022 年）
@@ -1269,6 +1269,19 @@ def ifrs_income_checks(st, m, col, scale, tag):
     return []
 
 
+_EPS_MAIN = re.compile(r"\bin (?:rmb|renminbi|hk\$|hkd|us\$|usd|gbp|eur|dkk)\b|(?:rmb|hk\$|us\$)\s*(?:yuan\s*)?per share|"
+                       r"\((?:rmb|hk\$|us\$|usd|元|人民币元)\)|元/股|人民币元", re.I)
+
+
+def _eps_in_main_unit(st, ids):
+    """每股收益那一行（含小节名）写明了以元、美元等主币为单位。"""
+    for i in ids or []:
+        l = st["lines"][i]
+        if _EPS_MAIN.search("%s %s" % (l["label"], l.get("section") or "")):
+            return True
+    return False
+
+
 def check_balance(st, m, vals, scale, style):
     probs = []
     step = _step(st) * scale
@@ -1396,7 +1409,8 @@ RESTATE = re.compile(r"因会计政策变更[^。]{0,40}追溯调整|重要会�
                      r"\(restated\)|\(re-presented\)|\bas restated\b|(?:figures|amounts|information|statements?) (?:have|has) been "
                      r"(?:restated|reclassified|re-presented)|certain comparative (?:figures|amounts)[^.]{0,80}reclassified|"
                      r"adjustments? to (?:the )?prior[- ]year (?:figures|amounts)|prior[- ]year (?:figures|amounts) (?:have been|were) "
-                     r"(?:adjusted|reclassified|restated)", re.I)
+                     r"(?:adjusted|reclassified|restated)|\(restated\b|\band restated\)|"
+                     r"(?:information|comparatives|figures|amounts) (?:is|are|was|were|has been|have been) restated", re.I)
 
 
 _RESTATE_WIDE = re.compile(r"重述|追溯调整|调整前|会计政策变更|restat|re-present|reclassif|adjustments? to (?:the )?prior[- ]year", re.I)
@@ -1461,7 +1475,10 @@ def evaluate(doc, stmts, mapping, unit, style):
         if kind == "income":
             mult = 0.01 if unit.get("eps_unit") == "cents" else eps_scale(st, m.get("eps_diluted"))
             if unit.get("eps_unit") == "cents" and eps_scale(st, m.get("eps_diluted")) != 0.01:
-                probs.append("GPT 说每股收益以分计，但原文没有写 cents")
+                if _eps_in_main_unit(st, m.get("eps_diluted")):
+                    mult = 1.0              # 行名写明了“(in RMB)”“RMB per share”：以原文为准，不用 GPT 说的“分”
+                else:
+                    probs.append("GPT 说每股收益以分计，但原文没有写 cents")
         vals, p = compute_values(kind, st, m, scale, style, mult)
         if not has_nci(st):
             # 报表里没有少数股东（IAS 1、企业会计准则都要求有少数股东时单列归属）：归属于母公司的就是合计数
@@ -1941,6 +1958,10 @@ def finish(company, ctx, records, res, done, source):
             res.check("%s 核对" % r["title"], True, r.get("mapping_source", ""))
         for w in r.get("warnings", []):
             res.warnings.append("%s：%s" % (r["title"], w))
+    # 同一期间有通过核对的完整报告时，业绩公告是它的摘要：不参与跨报告比对和取数（荣昌生物 2023 年中期公告有排印错误，
+    # 归母净利润少了括号；报告是对的）
+    superseded = {k for k, r in records.items() if r.get("kind") == "announcement" and (r.get("fiscal_year"), r.get("months")) in covered}
+    records = {k: r for k, r in records.items() if k not in superseded}
     probs, notes, warns = consistency(records, fye, {r["doc"] for r in done})
     res.check("同一期间在不同报告里的数一致", not probs, "；".join(probs[:6]))
     res.warnings += ["与以前的报告不同：" + w for w in warns[:6]]
