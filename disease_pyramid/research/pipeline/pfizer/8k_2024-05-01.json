@@ -1,0 +1,187 @@
+{
+ "v": 2,
+ "series": "pfizer:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800324000103/pfe-3312024xex99.htm",
+  "title": "8-K 业绩公告（2024-05-01）",
+  "date": "2024-05-01",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:15Z"
+ },
+ "chars": 74827,
+ "chunks": 7,
+ "dropped": {
+  "引用不在原文里": 9,
+  "适应证不在引用里": 2
+ },
+ "rows": [
+  {
+   "asset": "Emblaveo (aztreonam-avibactam)",
+   "asset_raw": "Emblaveo (aztreonam-avibactam)",
+   "indication": "infections due to aerobic Gram-negative organisms in adult patients with limited treatment options",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "It is also indicated for the treatment of infections due to aerobic Gram-negative organisms in adult patients with limited treatment options.",
+   "event": "approval",
+   "note": "欧盟批准Emblaveo用于治疗治疗选择受限的革兰阴性感染。"
+  },
+  {
+   "asset": "tisotumab vedotin",
+   "asset_raw": "tisotumab vedotin",
+   "indication": "adult patients with recurrent or metastatic cervical cancer with disease progression on or after first-line therapy",
+   "region": "EU",
+   "quote": "February 2024. The European Medicines Agency (EMA) validated for review the marketing authorization application (MAA) of tisotumab vedotin, an antibody-drug conjugate (ADC) developed for the treatment of adult patients with recurrent or metastatic cervical cancer with disease progression on or after first-line therapy.",
+   "event": "filing",
+   "note": "EMA受理tisotumab vedotin在EU的上市申请。"
+  },
+  {
+   "asset": "Velsipity (etrasimod)",
+   "asset_raw": "Velsipity (etrasimod)",
+   "indication": "moderately to severely active ulcerative colitis (UC)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "February 2024. The EC granted marketing authorization for Velsipity in the EU to treat patients 16 years of age and older with moderately to severely active ulcerative colitis (UC) who have had an inadequate response, lost response, or were intolerant to either conventional therapy, or a biological agent.",
+   "event": "approval",
+   "note": "欧盟批准Velsipity用于中重度溃疡性结肠炎。"
+  },
+  {
+   "asset": "Vepdegestrant (ARV-471)",
+   "asset_raw": "Vepdegestrant (ARV-471)",
+   "indication": "estrogen receptor (ER) positive/human growth epidermal growth factor 2 (HER2) negative (ER+/HER2-) locally advanced or metastatic breast cancer",
+   "region": "US",
+   "quote": "February 2024. The FDA granted Fast Track designation for the investigation of vepdegestrant for monotherapy in the treatment of adults with estrogen receptor (ER) positive/human growth epidermal growth factor 2 (HER2) negative (ER+/HER2-) locally advanced or metastatic breast cancer previously treated with endocrine-based therapy.",
+   "event": "other",
+   "note": "FDA授予vepdegestrant单药治疗ER+/HER2-乳腺癌快速通道资格。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Abrysvo",
+   "indication": "adults 18 to 59 years of age at risk of developing severe RSV-associated lower respiratory tract disease (LRTD)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "MONeT",
+   "note": "MONeT三期试验获得积极免疫原性与安全性结果。",
+   "quote": "April 2024. Reported positive top-line immunogenicity and safety data from the ongoing pivotal Phase 3 clinical trial, MONeT ... in adults 18 to 59 years of age at risk of developing severe RSV-associated lower respiratory tract disease (LRTD).",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Abrysvo",
+   "indication": "adults 18 to 59 years of age at risk of developing severe RSV-associated lower respiratory tract disease (LRTD)",
+   "event": "filing",
+   "region": "",
+   "phase": "",
+   "trial": "MONeT",
+   "note": "公司计划提交数据以申请扩展适应症年龄。",
+   "quote": "The company intends to submit these data to regulatory agencies and request expansion of the age group from the current indication to 18 years of age and older.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Abrysvo",
+   "indication": "adults 60 years of age and older",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "RENOIR",
+   "note": "RENOIR三期第二季数据显示疫苗疗效持久。",
+   "quote": "February 2024. Reported positive top-line efficacy and safety data for Abrysvo in adults 60 years of age and older following a second season ... The vaccine demonstrated durable efficacy after two seasons against RSV-associated LRTD.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Adcetris in combination with lenalidomide and rituximab",
+   "indication": "relapsed/refractory diffuse large B-cell lymphoma (DLBCL)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "ECHELON-3",
+   "note": "ECHELON-3三期试验在OS等终点上取得阳性结果。",
+   "quote": "March 2024. The Phase 3 study, ECHELON-3, of Adcetris in combination with lenalidomide and rituximab for the treatment of patients with relapsed/refractory diffuse large B-cell lymphoma (DLBCL) showed a statistically significant and clinically meaningful improvement in overall survival (OS)...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Adcetris in combination with lenalidomide and rituximab",
+   "indication": "relapsed/refractory diffuse large B-cell lymphoma (DLBCL)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "ECHELON-3",
+   "note": "公司计划将ECHELON-3数据提交FDA以支持申报。",
+   "quote": "Pfizer plans to share the ECHELON-3 data with the U.S. Food and Drug Administration (FDA) to potentially support regulatory filing in the U.S.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Beqvez (fidanacogene elaparvovec-dzkt)",
+   "indication": "moderate to severe hemophilia B",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "BENEGENE-2",
+   "note": "FDA批准Beqvez用于成人中重度甲型B血友病。",
+   "quote": "April 2024. The FDA approved Beqvez, a one-time gene therapy for adults with moderate to severe hemophilia B who currently use factor IX prophylaxis therapy, or have current or historical life-threatening hemorrhage, or have repeated, serious spontaneous bleeding episodes...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Emblaveo (aztreonam-avibactam)",
+   "indication": "complicated intra-abdominal infections (cIAI)",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准Emblaveo用于成人复杂腹腔内感染。",
+   "quote": "April 2024. The European Commission (EC) granted marketing authorization for Emblaveo for the treatment of adult patients with complicated intra-abdominal infections (cIAI)...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Emblaveo (aztreonam-avibactam)",
+   "indication": "hospital-acquired pneumonia (HAP), including ventilator-associated pneumonia (VAP)",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准Emblaveo用于医院获得性肺炎及VAP。",
+   "quote": "...granted marketing authorization for Emblaveo for the treatment of adult patients with ... hospital-acquired pneumonia (HAP), including ventilator-associated pneumonia (VAP)...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Emblaveo (aztreonam-avibactam)",
+   "indication": "complicated urinary tract infections (cUTI), including pyelonephritis",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准Emblaveo用于复杂尿路感染含肾盂肾炎。",
+   "quote": "...and complicated urinary tract infections (cUTI), including pyelonephritis.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Prevnar 20 (20-valent pneumococcal conjugate vaccine)",
+   "indication": "infants, children and adolescents from 6 weeks to less than 18 years of age",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准Prevenar 20用于6周至<18岁人群免疫。",
+   "quote": "March 2024. The EC granted marketing authorization for the company’s 20-valent pneumococcal conjugate vaccine ... for active immunization ... in infants, children and adolescents from 6 weeks to less than 18 years of age.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Tivdak (tisotumab vedotin-tftv)",
+   "indication": "recurrent or metastatic cervical cancer with disease progression on or after chemotherapy",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "innovaTV 301",
+   "note": "FDA授予Tivdak完全批准用于复发或转移性宫颈癌。",
+   "quote": "April 2024. The FDA granted Pfizer and Genmab A/S full approval for Tidvak for the treatment of patients with recurrent or metastatic cervical cancer with disease progression on or after chemotherapy. Conversion to full approval from accelerated approval was based on positive results from the global Phase 3 innovaTV 301 study...",
+   "why": "引用不在原文里"
+  }
+ ]
+}

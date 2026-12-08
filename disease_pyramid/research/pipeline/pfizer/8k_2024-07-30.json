@@ -1,0 +1,156 @@
+{
+ "v": 2,
+ "series": "pfizer:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800324000155/pfe-6302024xex99.htm",
+  "title": "8-K 业绩公告（2024-07-30）",
+  "date": "2024-07-30",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:15Z"
+ },
+ "chars": 94335,
+ "chunks": 7,
+ "dropped": {
+  "引用不在原文里": 7,
+  "没有药名": 1
+ },
+ "rows": [
+  {
+   "asset": "Adcetris in combination with lenalidomide and rituximab",
+   "asset_raw": "Adcetris in combination with lenalidomide and rituximab",
+   "indication": "relapsed/refractory large B-cell lymphoma",
+   "region": "US",
+   "quote": "July 2024. Pfizer’s supplemental Biologics License Application (sBLA) for Adcetris in combination with lenalidomide and rituximab for patients with relapsed/refractory large B-cell lymphoma was accepted for review by the U.S. Food and Drug Administration (FDA).",
+   "event": "filing",
+   "note": "FDA已受理该适应证的sBLA并设定PDUFA日期。"
+  },
+  {
+   "asset": "Adcetris in combination with lenalidomide and rituximab",
+   "asset_raw": "Adcetris in combination with lenalidomide and rituximab",
+   "indication": "relapsed/refractory diffuse large B-cell lymphoma (DLBCL)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ECHELON-3",
+   "quote": "June 2024. Presented detailed overall survival (OS) results from the investigational Phase 3 ECHELON-3 study of Adcetris in combination with lenalidomide and rituximab for the treatment of patients with relapsed/refractory diffuse large B-cell lymphoma (DLBCL) at the 2024 American Society of Clinical Oncology (ASCO) Annual Meeting.",
+   "event": "other",
+   "note": "公布ECHELON-3研究的详细总生存结果。"
+  },
+  {
+   "asset": "Durveqtix",
+   "asset_raw": "Durveqtix",
+   "indication": "severe and moderately severe hemophilia B (congenital factor IX deficiency)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "July 2024. Announced the EC granted conditional marketing authorization for Durveqtix, a gene therapy for the treatment of severe and moderately severe hemophilia B (congenital factor IX deficiency) in adult patients without a history of factor IX inhibitors and without detectable antibodies to variant AAV serotype Rh74.",
+   "event": "approval",
+   "note": "欧委会已授予Durveqtix有条件上市许可。"
+  },
+  {
+   "asset": "Pandemic Influenza Vaccine Candidate",
+   "asset_raw": "Pandemic Influenza Vaccine Candidate",
+   "indication": "H5 influenza virus",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "trial": "NCT06179446",
+   "quote": "May 2024. Announced that preliminary results from a subset of patients randomized in a Phase 1 study (NCT06179446) evaluating the safety, tolerability, and immunogenicity of multiple doses of a nucleoside-modified mRNA (modRNA) based pandemic influenza vaccine candidate illustrated notable increases in antibody responses against the avian strain [H5, Clade 2.3.4.4b] of H5 influenza virus.",
+   "event": "other",
+   "note": "一期研究初步结果显示针对H5毒株抗体应答显著增加。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Adcetris in combination with intensive chemotherapy",
+   "indication": "newly diagnosed Stage IIb/III/IV classical Hodgkin Lymphoma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "HD21",
+   "note": "HD21四年分析显示PFS优于对照且耐受性更好。",
+   "quote": "June 2024. Takeda and Pfizer announced positive results from the Phase 3 HD21 trial evaluating Adcetris in combination with intensive chemotherapy. The four-year analysis ... showed superior progression-free survival (PFS) and improved tolerability for patients with newly diagnosed Stage IIb/III/IV classical Hodgkin Lymphoma compared to escalated doses of ... eBEACOPP... .",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Comirnaty JN.1",
+   "indication": "active immunization to prevent COVID-19 caused by SARS-CoV-2",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧委会已批准Omicron JN.1改良单价疫苗上市。",
+   "quote": "June 2024. Announced the Committee for Medicinal Products for Human Use (CHMP) of the European Medicines Agency (EMA) recommended marketing authorization for Pfizer and BioNTech’s Omicron JN.1-adapted monovalent COVID-19 vaccine (Comirnaty JN.1)... Subsequently, the European Commission (EC) authorized the vaccine on July 3, 2024.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Elrexfio",
+   "indication": "relapsed or refractory multiple myeloma (RRMM)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "MagnetisMM-3",
+   "note": "公布MagnetisMM-3研究的详细总生存与PFS数据。",
+   "quote": "June 2024. Presented detailed OS results from the Phase 2 MagnetisMM-3 study of Elrexfio in patients with heavily pretreated relapsed or refractory multiple myeloma (RRMM) who had not received prior B-cell maturation antigen (BCMA)-directed therapy... the study demonstrated a median OS of 24.6 months, with median PFS of 17.2 months... .",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Lorbrena",
+   "indication": "previously untreated, anaplastic lymphoma kinase (ALK)-positive advanced non-small cell lung cancer (NSCLC)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "CROWN",
+   "note": "公布CROWN五年随访结果，显示长期疗效和安全性。",
+   "quote": "May 2024. Presented longer-term follow-up results from the Phase 3 CROWN trial evaluating Lorbrena versus Xalkori (crizotinib) in people with previously untreated, anaplastic lymphoma kinase (ALK)-positive advanced non-small cell lung cancer (NSCLC) at the ASCO Annual Meeting... Updated results showed an unprecedented 60% of patients remain alive without disease progression after five years... .",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "danuglipron",
+   "indication": "",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "NCT06153758",
+   "note": "基于正在进行的PK研究结果，选择首选一日一次制剂并计划剂量优化研究。",
+   "quote": "July 2024. Announced advancement of development of once-daily formulation of oral glucagon-like peptide-1 (GLP-1) receptor agonist, danuglipron. Based on results from the ongoing pharmacokinetic study (NCT06153758), the company has selected its preferred once-daily modified release formulation for danuglipron. ... Pfizer plans to conduct dose optimization studies in the second half of 2024 evaluating multiple doses... .",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "fordadistrogene movaparvovec",
+   "indication": "Duchenne muscular dystrophy (DMD)",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "CIFFREO",
+   "note": "CIFFREO三期试验未达到主要终点，关键次要终点亦阴性。",
+   "quote": "June 2024. Announced CIFFREO, a Phase 3 global, multicenter, randomized, double-blind, placebo-controlled study evaluating the investigational mini-dystrophin gene therapy, fordadistrogene movaparvovec, in ambulatory patients with Duchenne muscular dystrophy (DMD) did not meet its primary endpoint... Key secondary endpoints also did not show a significant difference... .",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "giroctocogene fitelparvovec",
+   "indication": "moderately severe to severe hemophilia A",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "AFFINE",
+   "note": "AFFINE三期试验在年化出血率上达成非劣效且优效。",
+   "quote": "July 2024. Announced positive topline results from the Phase 3 AFFINE study (NCT04370054) evaluating giroctocogene fitelparvovec, an investigational gene therapy for the treatment of adults with moderately severe to severe hemophilia A. The AFFINE study achieved its primary objective of non-inferiority, as well as superiority, of total annualized bleeding rate (ABR)... .",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "",
+   "indication": "Duchenne muscular dystrophy (DMD)",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "DMD三期研究出现不利临床结果。",
+   "quote": "The second quarter and first six months of 2024 include a $240 million intangible asset impairment charge, related to in-process research and development (IPR&D) associated with a Phase 3 study for the treatment of Duchenne muscular dystrophy (DMD), which reflects unfavorable clinical trial results.",
+   "why": "没有药名"
+  }
+ ]
+}

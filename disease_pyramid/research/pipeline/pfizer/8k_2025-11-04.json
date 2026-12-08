@@ -1,0 +1,155 @@
+{
+ "v": 2,
+ "series": "pfizer:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800325000149/pfe-09282025xex99.htm",
+  "title": "8-K 业绩公告（2025-11-04）",
+  "date": "2025-11-04",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:15Z"
+ },
+ "chars": 95646,
+ "chunks": 10,
+ "dropped": {
+  "引用不在原文里": 3,
+  "适应证不在引用里": 1,
+  "没有药名": 2
+ },
+ "rows": [
+  {
+   "asset": "Braftovi (encorafenib) + Mektovi (binimetinib)",
+   "asset_raw": "Braftovi (encorafenib) + Mektovi (binimetinib)",
+   "indication": "metastatic non-small cell lung cancer (mNSCLC) with a BRAF V600E mutation",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "PHAROS",
+   "quote": "October 2025. Announced updated follow-up results from the single-arm Phase 2 PHAROS trial evaluating Braftovi + Mektovi for the treatment of adults with metastatic non-small cell lung cancer (mNSCLC) with a BRAF V600E mutation.",
+   "event": "other",
+   "note": "公布PHAROS研究四年随访生存和安全性数据。"
+  },
+  {
+   "asset": "Comirnaty (COVID-19 Vaccine, mRNA)",
+   "asset_raw": "Comirnaty (COVID-19 Vaccine, mRNA)",
+   "indication": "LP.8.1-adapted monovalent Comirnaty 2025-2026 Formula in adults aged 65 and older and in adults aged 18 through 64 with at least one underlying risk condition for severe COVID-19",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "September 2025. Pfizer and BioNTech announced positive topline results from an ongoing Phase 3 clinical trial cohort evaluating the safety, tolerability, and immunogenicity of a 30-µg dose of the LP.8.1-adapted monovalent Comirnaty 2025-2026 Formula in adults aged 65 and older and in adults aged 18 through 64 with at least one underlying risk condition for severe COVID-19.",
+   "event": "readout+",
+   "note": "公布LP.8.1适应疫苗三期队列阳性结果。"
+  },
+  {
+   "asset": "Comirnaty (COVID-19 Vaccine, mRNA)",
+   "asset_raw": "Comirnaty (COVID-19 Vaccine, mRNA)",
+   "indication": "LP.8.1-adapted monovalent COVID-19 vaccine",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "August 2025. Pfizer and BioNTech announced the FDA approved the supplemental Biologics License Application (sBLA) for the companies’ LP.8.1-adapted monovalent COVID-19 vaccine for use in adults ages 65 years and older, as well as in individuals ages 5 through 64 years with at least one underlying condition that puts them at high risk for severe outcomes from COVID-19.",
+   "event": "approval",
+   "note": "FDA批准LP.8.1适应单价新冠疫苗补充生物许可。"
+  },
+  {
+   "asset": "inclacumab",
+   "asset_raw": "inclacumab",
+   "indication": "sickle cell disease (SCD)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "THRIVE-131",
+   "quote": "August 2025. Announced results from the Phase 3 THRIVE-131 study evaluating inclacumab, an investigational P-selectin inhibitor, in patients 16 years of age and older with sickle cell disease (SCD). The study did not meet its primary endpoint of significant reduction in the rate of vaso-occlusive crises (VOCs) in participants receiving inclacumab versus placebo every 12 weeks over 48 weeks.",
+   "event": "readout-",
+   "note": "THRIVE-131三期试验未达到主要终点。"
+  },
+  {
+   "asset": "inclacumab",
+   "asset_raw": "inclacumab",
+   "indication": "sickle cell disease",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "The third quarter and first nine months of 2025 include a $260 million intangible asset impairment charge related to in-process research and development (IPR&D) associated with a Phase 3 study for inclacumab for the treatment of sickle cell disease, which reflects unfavorable clinical trial results.",
+   "event": "readout-",
+   "note": "inclacumab治疗镰状细胞病的三期试验结果不利。"
+  },
+  {
+   "asset": "KRAS G12D",
+   "asset_raw": "KRAS G12D",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "The first nine months of 2025 also include an intangible asset impairment charge of $210 million for KRAS G12D, a Phase 2 indefinite-lived out-licensed asset that was discontinued by our out-licensing partner.",
+   "event": "stop",
+   "note": "一项KRAS G12D二期外授项目被合作方终止。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Padcev (enfortumab vedotin) + pembrolizumab",
+   "indication": "muscle-invasive bladder cancer (MIBC) who are not eligible for or declined cisplatin-based chemotherapy",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "EV-303 (KEYNOTE-905)",
+   "note": "EV-303试验达到主要终点和关键次要终点。",
+   "quote": "October 2025. Pfizer and Astellas Pharma Inc. announced positive results from the Phase 3 EV-303 clinical trial (also known as KEYNOTE-905) evaluating Padcev in combination with pembrolizumab as neoadjuvant and adjuvant treatment (before and after surgery) versus surgery alone, the current standard of care, in patients with muscle-invasive bladder cancer (MIBC) who are not eligible for or declined cisplatin-based chemotherapy. At the first interim efficacy analysis, results from the primary endpoint of event-free survival (EFS) showed a 60% reduction in the risk of tumor recurrence, progression or death... Results from the key secondary endpoint of OS showed a 50% reduction in the risk of death...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Tukysa (tucatinib)",
+   "indication": "human epidermal growth factor receptor 2-positive (HER2+) metastatic breast cancer (MBC)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "HER2CLIMB-05",
+   "note": "HER2CLIMB-05试验达到主要终点PFS获阳性结果。",
+   "quote": "October 2025. Announced positive topline results from the Phase 3 HER2CLIMB-05 trial of first-line combination therapy with the tyrosine kinase inhibitor Tukysa in patients with human epidermal growth factor receptor 2-positive (HER2+) metastatic breast cancer (MBC)... The trial met its primary endpoint, demonstrating a statistically significant and clinically meaningful improvement in progression-free survival (PFS) by investigator assessment in the Tukysa arm versus the placebo arm.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Xtandi (enzalutamide) + leuprolide",
+   "indication": "non-metastatic hormone-sensitive prostate cancer (nmHSPC; also known as nonmetastatic castration-sensitive prostate cancer or nmCSPC) with biochemical recurrence (BCR) at high risk for metastasis",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "EMBARK",
+   "note": "EMBARK研究最终OS结果显示组合疗法获生存获益。",
+   "quote": "October 2025. Pfizer and Astellas Pharma Inc. announced final OS results from the Phase 3 EMBARK study evaluating Xtandi, in combination with leuprolide and as monotherapy, in men with non-metastatic hormone-sensitive prostate cancer (nmHSPC; also known as nonmetastatic castration-sensitive prostate cancer or nmCSPC) with biochemical recurrence (BCR) at high risk for metastasis. For the key secondary endpoint of OS, Xtandi plus leuprolide reduced the risk of death by 40.3% compared to leuprolide alone...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Xtandi (enzalutamide)",
+   "indication": "non-metastatic hormone-sensitive prostate cancer (nmHSPC; also known as nonmetastatic castration-sensitive prostate cancer or nmCSPC) with biochemical recurrence (BCR) at high risk for metastasis",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "EMBARK",
+   "note": "EMBARK研究中Xtandi单药在OS上未达统计学显著。",
+   "quote": "A numerical improvement in OS with Xtandi as monotherapy compared to leuprolide alone (HR: 0.83 [95% CI, 0.63-1.095]; p=0.1867) did not reach statistical significance.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "",
+   "indication": "Duchenne muscular dystrophy (DMD)",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "DMD三期研究结果不利并导致减值。",
+   "quote": "The first nine months of 2024 included a $240 million intangible asset impairment charge, related to IPR&D associated with a Phase 3 study for the treatment of Duchenne muscular dystrophy (DMD), which reflected unfavorable clinical trial results.",
+   "why": "没有药名"
+  },
+  {
+   "asset": "",
+   "indication": "DMD program",
+   "event": "stop",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "公司终止DMD项目并计划出售相关设施。",
+   "quote": "The third quarter and first nine months of 2024 primarily included, among other things, a charge of $420 million related to the expected sale of one of our facilities resulting from the discontinuation of our DMD program.",
+   "why": "没有药名"
+  }
+ ]
+}

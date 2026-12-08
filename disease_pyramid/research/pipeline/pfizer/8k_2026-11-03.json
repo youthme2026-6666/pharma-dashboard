@@ -1,5 +1,7 @@
 {
+ "v": 2,
  "series": "pfizer:8k",
+ "kind": "events",
  "source": {
   "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-9272026xex99.htm",
   "title": "8-K 业绩公告（2026-11-03）",
@@ -7,103 +9,88 @@
   "kind": "sec",
   "format": "html"
  },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:15Z"
+ },
  "chars": 91188,
  "chunks": 9,
  "dropped": {
   "阶段原文不在引用和前面的表头里": 3,
+  "适应证不在引用里": 2,
   "引用不在原文里": 1
  },
  "rows": [
   {
-   "company": "pfizer",
    "asset": "Elrexfio (elranatamab)",
+   "asset_raw": "Elrexfio (elranatamab)",
    "indication": "relapsed or refractory multiple myeloma (RRMM)",
    "phase": "Phase 3",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-9272026xex99.htm",
-   "source_title": "8-K 业绩公告（2026-11-03）",
-   "source_kind": "sec",
+   "phase_raw": "Phase 3",
+   "trial": "MagnetisMM-32",
    "quote": "October 2026. Announced topline results from the investigational Phase 3 MagnetisMM-32 study evaluating Elrexfio as monotherapy in adults with relapsed or refractory multiple myeloma (RRMM) who received at least one prior line of treatment with anti-CD38 therapy and lenalidomide. At the pre-specified interim analysis for efficacy, the study met its primary endpoint of progression-free survival (PFS) as assessed by blinded independent central review (BICR).",
    "event": "readout+",
-   "note": "三期研究中无进展生存期主要终点达标。；试验：MagnetisMM-32"
+   "note": "三期MagnetisMM-32达到PFS主要终点。"
   },
   {
-   "company": "pfizer",
    "asset": "Litfulo (ritlecitinib)",
+   "asset_raw": "Litfulo (ritlecitinib)",
    "indication": "nonsegmental vitiligo (NSV)",
    "phase": "Phase 3",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-9272026xex99.htm",
-   "source_title": "8-K 业绩公告（2026-11-03）",
-   "source_kind": "sec",
+   "phase_raw": "Phase 3",
+   "trial": "TRANQUILLO 2; TRANQUILLO",
    "quote": "October 2026. Presented results from two investigational Phase 3 trials -- TRANQUILLO 2 and TRANQUILLO – in which once-daily oral Litfulo significantly improved facial and total body repigmentation at Week 52 compared to placebo in patients with nonsegmental vitiligo (NSV).",
    "event": "readout+",
-   "note": "两项三期试验显著改善白癜风复色。；试验：TRANQUILLO 2 and TRANQUILLO"
+   "note": "两项三期试验在NSV中达到疗效终点。"
   },
   {
-   "company": "pfizer",
    "asset": "25-valent pneumococcal conjugate vaccine candidate (PF-07872412)",
+   "asset_raw": "25-valent pneumococcal conjugate vaccine candidate (PF-07872412)",
    "indication": "infants",
    "phase": "Phase 2",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-9272026xex99.htm",
-   "source_title": "8-K 业绩公告（2026-11-03）",
-   "source_kind": "sec",
+   "phase_raw": "Phase 2",
+   "trial": "NCT06524414",
    "quote": "October 2026. Announced detailed results across serotypes from a Phase 2 study (NCT06524414) investigating 25-valent pneumococcal conjugate vaccine candidate (25vPnC) in infants. In the study, a four-dose series of 25vPnC elicited robust immune responses against all 25 serotypes and showed safety and tolerability comparable to four doses of Prevnar 20.",
    "event": "readout+",
-   "note": "婴儿二期试验显示免疫原性良好且安全。；试验：NCT06524414"
+   "note": "四剂25价疫苗在婴儿中产生强免疫反应。"
   },
   {
-   "company": "pfizer",
    "asset": "Lyme disease vaccine candidate (PF-07307405)",
+   "asset_raw": "Lyme disease vaccine candidate (PF-07307405)",
    "indication": "Lyme disease",
-   "phase": "",
    "region": "EU",
-   "source": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-9272026xex99.htm",
-   "source_title": "8-K 业绩公告（2026-11-03）",
-   "source_kind": "sec",
+   "trial": "VALOR",
    "quote": "August 2026. Pfizer and Valneva SE announced the European Medicines Agency (EMA) validated the Marketing Authorization Application (MAA) for the companies’ 6-valent outer surface protein A (OspA)-based Lyme disease vaccine candidate and will begin its assessment of the application. The submission was based on favorable efficacy and safety results from the Phase 3 VALOR “Vaccine Against Lyme for Outdoor Recreationists” trial.",
    "event": "filing",
-   "note": "EMA受理莱姆病疫苗上市申请并开始审评。；试验：VALOR"
+   "note": "EMA验证并受理该莱姆病疫苗MAA。"
   },
   {
-   "company": "pfizer",
    "asset": "Tilrekimig (PF-07275315)",
+   "asset_raw": "Tilrekimig (PF-07275315)",
    "indication": "moderate-to-severe atopic dermatitis (AD)",
    "phase": "Phase 2",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-9272026xex99.htm",
-   "source_title": "8-K 业绩公告（2026-11-03）",
-   "source_kind": "sec",
+   "phase_raw": "Phase 2",
    "quote": "October 2026. Presented detailed results from an ongoing Phase 2 study investigating the potentially first-in-class trispecific antibody tilrekimig in adults with moderate-to-severe atopic dermatitis (AD). The study met its primary endpoint, demonstrating a statistically significant increase in the percentage of participants achieving EASI-75 (≥75% reduction in the Eczema Area and Severity Index) at Week 16 across all evaluated doses compared to placebo.",
    "event": "readout+",
-   "note": "中重度特应性皮炎二期主要终点达到。"
+   "note": "AD二期研究达到EASI-75主要终点。"
   },
   {
-   "company": "pfizer",
    "asset": "Oxbryta (voxelotor)",
-   "indication": "",
-   "phase": "",
+   "asset_raw": "Oxbryta (voxelotor)",
    "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-9272026xex99.htm",
-   "source_title": "8-K 业绩公告（2026-11-03）",
-   "source_kind": "sec",
-   "quote": "and (ii) $525 million for Oxbryta (voxelotor) developed technology rights, after engaging with the FDA in July 2026 to discuss their assessment of data and analyses, and it was determined there was no viable pathway to return Oxbryta to the market in the U.S.",
+   "quote": "(ii) $525 million for Oxbryta (voxelotor) developed technology rights, after engaging with the FDA in July 2026 to discuss their assessment of data and analyses, and it was determined there was no viable pathway to return Oxbryta to the market in the U.S.",
    "event": "stop",
-   "note": "与FDA沟通后，确认在美无可行复市途径。"
+   "note": "与FDA沟通后认定在美国无可行重返上市路径。"
   },
   {
-   "company": "pfizer",
    "asset": "inclacumab",
+   "asset_raw": "inclacumab",
    "indication": "treatment of sickle cell disease",
    "phase": "Phase 3",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000125/pfe-9272026xex99.htm",
-   "source_title": "8-K 业绩公告（2026-11-03）",
-   "source_kind": "sec",
+   "phase_raw": "Phase 3",
    "quote": "The amounts for the third quarter and first nine months of 2025 included a $260 million intangible asset impairment charge related to IPR&D associated with a Phase 3 study for inclacumab for the treatment of sickle cell disease, which reflects unfavorable clinical trial results.",
    "event": "readout-",
-   "note": "三期研究结果不佳，相关IPR&D资产减值。"
+   "note": "三期试验结果不利，导致IPR&D资产减值。"
   }
  ],
  "dropped_samples": [
@@ -114,9 +101,20 @@
    "region": "US",
    "phase": "Approved",
    "trial": "",
-   "note": "FDA批准新配方用于特定高风险人群。",
+   "note": "FDA批准新配方用于特定高危人群。",
    "quote": "August 2026. Pfizer and BioNTech announced U.S. Food and Drug Administration (FDA) approval for the companies’ 2026-2027 COVID-19 vaccine formula targeting the XFG variant for use in adults ages 65 years and older, as well as in individuals ages 5 through 64 years with at least one underlying condition that puts them at high risk for severe outcomes from COVID-19.",
    "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Litfulo (ritlecitinib)",
+   "indication": "nonsegmental vitiligo (NSV)",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "公司计划将NSV数据提交全球监管机构。",
+   "quote": "The safety profile of Litfulo in NSV was consistent with the established safety profile in alopecia areata. Pfizer intends to submit these data to regulatory authorities globally.",
+   "why": "适应证不在引用里"
   },
   {
    "asset": "Talzenna (talazoparib)",
@@ -125,7 +123,7 @@
    "region": "US",
    "phase": "Approved",
    "trial": "TALAPRO-3",
-   "note": "FDA扩大适应证用于更早期HRR突变前列腺癌。",
+   "note": "FDA扩大批准与Xtandi联用治疗HRR突变mAPMN/S前列腺癌。",
    "quote": "October 2026. Announced FDA expanded approval of Talzenna in combination with Xtandi expanding use to the treatment of men with metastatic androgen pathway modulation-naïve or -sensitive (mAPMN/S) prostate cancer with homologous recombination repair (HRR) gene mutations, including both BRCA and non-BRCA mutations. Approval was based on the pivotal TALAPRO-3 data, offering a potential new standard of care earlier in the course of disease.",
    "why": "阶段原文不在引用和前面的表头里"
   },
@@ -136,9 +134,20 @@
    "region": "US",
    "phase": "Approved",
    "trial": "",
-   "note": "FDA批准一线维持治疗HER2阳性晚期乳腺癌。",
+   "note": "FDA批准用于HER2+晚期乳腺癌维持治疗。",
    "quote": "October 2026. Announced FDA approval of Tukysa in combination with trastuzumab and pertuzumab for the maintenance treatment of adults with unresectable locally advanced or metastatic human epidermal growth factor receptor 2-positive (HER2+) breast cancer following induction treatment.",
    "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Tilrekimig (PF-07275315)",
+   "indication": "atopic dermatitis (AD)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "AD与哮喘三期关键项目正在进行中。",
+   "quote": "The Phase 3 pivotal program is underway with ongoing studies in AD and asthma. Tilrekimig is also being studied in an ongoing Phase 2b/3 study in chronic obstructive pulmonary disease (COPD).",
+   "why": "适应证不在引用里"
   },
   {
    "asset": "sigvotatug vedotin",
@@ -147,8 +156,8 @@
    "region": "",
    "phase": "Phase 3",
    "trial": "",
-   "note": "三期试验结果不佳，相关IPR&D资产减值。",
-   "quote": "(b)The amount for the first nine months of 2026 represents intangible asset impairment charges composed of: (i) $3.8 billion in impairments of in-process research and development (IPR&D) assets associated with a Phase 3 study for sigvotatug vedotin for the second line treatment of metastatic non-squamous non-small cell lung cancer, reflecting unfavorable clinical trial results",
+   "note": "三期研究结果不利，导致相关IPR&D资产减值。",
+   "quote": "The amount for the first nine months of 2026 represents intangible asset impairment charges composed of: (i) $3.8 billion in impairments of in-process research and development (IPR&D) assets associated with a Phase 3 study for sigvotatug vedotin for the second line treatment of metastatic non-squamous non-small cell lung cancer, reflecting unfavorable clinical trial results",
    "why": "引用不在原文里"
   }
  ]

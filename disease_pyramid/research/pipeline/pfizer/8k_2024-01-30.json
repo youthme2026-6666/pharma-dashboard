@@ -1,0 +1,187 @@
+{
+ "v": 2,
+ "series": "pfizer:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800324000017/pfe-12312023xex99.htm",
+  "title": "8-K 业绩公告（2024-01-30）",
+  "date": "2024-01-30",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:15Z"
+ },
+ "chars": 129820,
+ "chunks": 11,
+ "dropped": {
+  "引用不在原文里": 4,
+  "药名不在引用和前文里": 3,
+  "适应证不在引用里": 1,
+  "阶段原文看不出阶段": 2
+ },
+ "rows": [
+  {
+   "asset": "Prevnar 20 (20-valent pneumococcal conjugate vaccine)",
+   "asset_raw": "Prevnar 20 (20-valent pneumococcal conjugate vaccine)",
+   "indication": "active immunization for the prevention of invasive disease, pneumonia and acute otitis media caused by Streptococcus pneumoniae in infants, children and adolescents from 6 weeks to less than 18 years of age",
+   "region": "EU",
+   "quote": "In January 2024, Pfizer announced the CHMP of the EMA adopted a positive opinion, recommending the granting of a marketing authorization for its 20-valent pneumococcal conjugate vaccine candidate for active immunization for the prevention of invasive disease, pneumonia and acute otitis media caused by Streptococcus pneumoniae in infants, children and adolescents from 6 weeks to less than 18 years of age.",
+   "event": "other",
+   "note": "CHMP对该疫苗发出推荐上市的正面意见。"
+  },
+  {
+   "asset": "Tivdak (tisotumab vedotin-tftv)",
+   "asset_raw": "Tivdak (tisotumab vedotin-tftv)",
+   "indication": "recurrent or metastatic cervical cancer with disease progression on or after first-line therapy",
+   "region": "US",
+   "trial": "innovaTV 301",
+   "quote": "In January 2024, Pfizer and Genmab A/S announced the FDA accepted the supplemental Biologics License Application (sBLA) seeking to convert the accelerated approval of Tivdak, an ADC, to full approval, for the treatment of patients with recurrent or metastatic cervical cancer with disease progression on or after first-line therapy.",
+   "event": "filing",
+   "note": "FDA受理将Tivdak加速批准转为完全批准的sBLA。"
+  },
+  {
+   "asset": "Danuglipron",
+   "asset_raw": "Danuglipron",
+   "indication": "obesity",
+   "phase": "Phase 2b",
+   "phase_raw": "Phase 2b",
+   "quote": "In December 2023, Pfizer announced topline data from the Phase 2b clinical trial investigating its oral glucagon-like peptide-1 receptor agonist (GLP-1RA) candidate danuglipron in adults with obesity and without type 2 diabetes. The study met its primary endpoint demonstrating statistically significant change in body weight from baseline.",
+   "event": "readout+",
+   "note": "肥胖成人2b期试验达成主要体重终点。"
+  },
+  {
+   "asset": "Marstacimab",
+   "asset_raw": "Marstacimab",
+   "indication": "hemophilia A or hemophilia B without inhibitors to Factor VIII (FVIII) or Factor IX (FIX)",
+   "region": "US",
+   "quote": "In December 2023, Pfizer announced the FDA had accepted the company’s Biologics License Application (BLA) for its anti-tissue factor pathway inhibitor (anti-TFPI) candidate marstacimab for individuals living with hemophilia A or hemophilia B without inhibitors to Factor VIII (FVIII) or Factor IX (FIX).",
+   "event": "filing",
+   "note": "FDA受理marstacimab的BLA申请。"
+  },
+  {
+   "asset": "VLA15",
+   "asset_raw": "VLA15",
+   "indication": "Lyme disease",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "VALOR",
+   "quote": "In December 2023, Pfizer and Valneva SE announced the completion of recruitment for the Phase 3 VALOR trial evaluating VLA15, an investigational multivalent protein subunit vaccine for Lyme disease.",
+   "event": "other",
+   "note": "Lyme病疫苗VLA15的VALOR 3期试验完成入组。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Elrexfio (elranatamab-bcmm)",
+   "indication": "relapsed and refractory multiple myeloma",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟委员会授予该药条件性上市许可。",
+   "quote": "In December 2023, Pfizer announced the European Commission (EC) granted conditional marketing authorization for Elrexfio for the treatment of adult patients with relapsed and refractory multiple myeloma who have received at least three prior therapies...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Padcev (enfortumab vedotin-ejfv) with Keytruda(8) (pembrolizumab)",
+   "indication": "previously untreated locally advanced or metastatic urothelial cancer (la/mUC)",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "EMA验证该联合疗法的一类II变更申请。",
+   "quote": "In January 2024, Pfizer and Astellas Pharma Inc. (Astellas) announced that the European Medicines Agency (EMA) validated for review a Type II variation application for Padcev, an antibody-drug conjugate (ADC), with Keytruda(8) (pembrolizumab, a PD-1 inhibitor) as a combination therapy for the first-line treatment of adult patients with previously untreated locally advanced or metastatic urothelial cancer (la/mUC).",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Padcev (enfortumab vedotin-ejfv) with Keytruda(8) (pembrolizumab)",
+   "indication": "la/mUC",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "EV-302",
+   "note": "FDA批准该联合疗法用于治疗la/mUC。",
+   "quote": "In December 2023, Pfizer and Astellas announced that the FDA approved Padcev with Keytruda(8) for the treatment of adult patients with la/mUC based on the results from the Phase 3 EV-302 clinical trial.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Talzenna (talazoparib) in combination with Xtandi (enzalutamide)",
+   "indication": "metastatic castration-resistant prostate cancer (mCRPC)",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟委员会批准该联合疗法用于mCRPC。",
+   "quote": "In January 2024, Pfizer announced that the EC approved Talzenna, an oral poly ADP-ribose polymerase (PARP) inhibitor, in combination with Xtandi (enzalutamide), for the treatment of adult patients with metastatic castration-resistant prostate cancer (mCRPC) in whom chemotherapy is not clinically indicated.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Velsipity (etrasimod)",
+   "indication": "moderately to severely active ulcerative colitis (UC)",
+   "event": "other",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "CHMP对Velsipity治疗中重度UC给出正面意见。",
+   "quote": "In December 2023, Pfizer announced the EMA’s CHMP adopted a positive opinion for Velsipity, an oral, once-daily, selective sphingosine-1-phosphate (S1P) receptor modulator for the treatment of patients 16 years of age and older with moderately to severely active ulcerative colitis (UC)...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Xtandi (enzalutamide)",
+   "indication": "nonmetastatic castration-sensitive prostate cancer (nmCSPC) with biochemical recurrence at high risk for metastasis (high-risk BCR)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "EMBARK",
+   "note": "FDA批准Xtandi治疗高复发风险的nmCSPC。",
+   "quote": "In November 2023, Astellas and Pfizer announced the FDA approved a supplemental New Drug Application (sNDA) for Xtandi ... for the treatment of patients with nonmetastatic castration-sensitive prostate cancer (nmCSPC) with biochemical recurrence at high risk for metastasis (high-risk BCR).",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Marstacimab",
+   "indication": "severe hemophilia A and moderately severe to severe hemophilia B without inhibitors to FVIII or FIX",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "BASIS",
+   "note": "BASIS 3期试验证实年出血率显著降低。",
+   "quote": "Results from the BASIS trial, which were presented at the 2023 American Society of Hematology Annual Meeting and Exposition, demonstrated a statistically significant and clinically meaningful effect on annualized bleeding rate.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Vepdegestrant (ARV-471) in combination with palbociclib (Ibrance)",
+   "indication": "locally advanced or metastatic ER positive/human epidermal growth factor 2 (HER2) negative (ER+/HER2-) breast cancer",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1b",
+   "trial": "",
+   "note": "1b期中期结果显示在重度预治患者中具鼓舞活性。",
+   "quote": "In December 2023, Arvinas, Inc. and Pfizer presented interim results from the Phase 1b trial evaluating vepdegestrant, a novel oral PROteolysis TArgeting Chimera (PROTAC) estrogen receptor (ER) degrader, in combination with palbociclib (Ibrance)... demonstrated encouraging clinical activity in heavily pre-treated patients... with locally advanced or metastatic ER positive/human epidermal growth factor 2 (HER2) negative (ER+/HER2-) breast cancer.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "PF-07265803",
+   "indication": "lamin A/C protein (LMNA)-related dilated cardiomyopathy",
+   "event": "stop",
+   "region": "",
+   "phase": "Clinical program discontinued",
+   "trial": "",
+   "note": "因PF-07265803针对LMNA相关扩张型心肌病项目停运产生减值。",
+   "quote": "The amount for full-year 2022 also included an IPR&D intangible asset impairment charge of $200 million resulting from the discontinuation of the PF-07265803 (lamin A/C protein (LMNA)-related dilated cardiomyopathy) clinical program.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "an out-licensed IPR&D asset",
+   "indication": "prostate cancer",
+   "event": "stop",
+   "region": "",
+   "phase": "Study discontinued",
+   "trial": "",
+   "note": "一项针对前列腺癌的外授权IPR&D研究被终止。",
+   "quote": "Full-year 2023 also includes intangible asset impairment charges of $128 million related to IPR&D and developed technology rights for acquired software assets, and $120 million resulting from the discontinuation of a study related to an out-licensed IPR&D asset for the treatment of prostate cancer.",
+   "why": "阶段原文看不出阶段"
+  }
+ ]
+}

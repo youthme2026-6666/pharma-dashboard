@@ -1,0 +1,130 @@
+{
+ "v": 2,
+ "series": "pfizer:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800325000017/pfe-12312024xex99.htm",
+  "title": "8-K 业绩公告（2025-02-04）",
+  "date": "2025-02-04",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:15Z"
+ },
+ "chars": 101508,
+ "chunks": 10,
+ "dropped": {
+  "药名不在引用和前文里": 2,
+  "引用不在原文里": 2
+ },
+ "rows": [
+  {
+   "asset": "Hympavzi",
+   "asset_raw": "Hympavzi",
+   "indication": "routine prophylaxis of bleeding episodes in adults and adolescents 12 years and older weighing at least 35 kg with severe hemophilia A (congenital factor VIII [FVIII] deficiency, FVIII <1%) without FVIII inhibitors, or severe hemophilia B (congenital factor IX [FIX] deficiency, FIX <1%) without FIX inhibitors",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "November 2024. Announced the European Commission (EC) granted marketing authorization for Hympavzi for the routine prophylaxis of bleeding episodes in adults and adolescents 12 years and older weighing at least 35 kg with severe hemophilia A (congenital factor VIII [FVIII] deficiency, FVIII <1%) without FVIII inhibitors, or severe hemophilia B (congenital factor IX [FIX] deficiency, FIX <1%) without FIX inhibitors.",
+   "event": "approval",
+   "note": "欧盟批准Hympavzi用于重型甲乙型血友病预防。"
+  },
+  {
+   "asset": "Ibrance",
+   "asset_raw": "Ibrance",
+   "indication": "hormone receptor-positive (HR+), human epidermal growth factor receptor 2-positive (HER2+) metastatic breast cancer (MBC)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "PATINA",
+   "quote": "December 2024. Pfizer and Alliance Foundation Trials, LLC presented results from the Phase 3 PATINA trial demonstrating that the addition of Ibrance to current standard-of-care first-line maintenance therapy (following induction chemotherapy) resulted in statistically significant and clinically meaningful improvement in PFS by investigator assessment in patients with hormone receptor-positive (HR+), human epidermal growth factor receptor 2-positive (HER2+) metastatic breast cancer (MBC).",
+   "event": "readout+",
+   "note": "PATINA三期试验显示Ibrance维持治疗显著延长PFS。"
+  },
+  {
+   "asset": "sasanlimab",
+   "asset_raw": "sasanlimab",
+   "indication": "BCG-naïve, high-risk non-muscle invasive bladder cancer (NMIBC)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "CREST",
+   "quote": "January 2025. Announced positive topline results from the pivotal Phase 3 CREST trial evaluating sasanlimab, an investigational anti-PD-1 monoclonal antibody (mAb), in combination with Bacillus Calmette-Guérin (BCG) as induction therapy with or without maintenance in patients with BCG-naïve, high-risk non-muscle invasive bladder cancer (NMIBC). The study met its primary endpoint of event-free survival (EFS) by investigator assessment, demonstrating a clinically meaningful and statistically significant improvement with sasanlimab in combination with BCG (induction and maintenance) as compared to BCG alone (induction and maintenance).",
+   "event": "readout+",
+   "note": "CREST三期试验达到事件无进展生存主要终点。"
+  },
+  {
+   "asset": "vepdegestrant in combination with abemaciclib",
+   "asset_raw": "vepdegestrant in combination with abemaciclib",
+   "indication": "locally advanced or metastatic estrogen receptor positive (ER+)/human epidermal growth factor receptor 2 negative (HER2-) breast cancer",
+   "phase": "Phase 1b",
+   "phase_raw": "Phase 1b",
+   "trial": "TACTIVE-U",
+   "quote": "December 2024. Arvinas, Inc. and Pfizer presented preliminary data from the ongoing Phase 1b portion of the TACTIVE-U sub-study of vepdegestrant in combination with abemaciclib among patients with locally advanced or metastatic estrogen receptor positive (ER+)/human epidermal growth factor receptor 2 negative (HER2-) breast cancer at the 2024 San Antonio Breast Cancer Symposium (SABCS).",
+   "event": "other",
+   "note": "公布TACTIVE-U一期b部分鼓舞人心的初步数据。"
+  },
+  {
+   "asset": "giroctocogene fitelparvovec",
+   "asset_raw": "giroctocogene fitelparvovec",
+   "indication": "adults with moderately severe to severe hemophilia A",
+   "quote": "December 2024. Terminated a global collaboration and license agreement with Sangamo Therapeutics, returning development and commercialization rights to giroctocogene fitelparvovec, an investigational gene therapy candidate for the treatment of adults with moderately severe to severe hemophilia A, to Sangamo.",
+   "event": "stop",
+   "note": "与Sangamo的合作终止并归还该基因疗法权益。"
+  },
+  {
+   "asset": "Oxbryta",
+   "asset_raw": "Oxbryta",
+   "indication": "sickle cell disease",
+   "quote": "In September 2024, we announced our voluntary withdrawal of all lots of Oxbryta for the treatment of sickle cell disease in all markets where it is approved. as well as the discontinuation of expanded access programs worldwide, based on the totality of clinical data that indicated at that time the overall benefit of Oxbryta no longer outweighs the risk in the approved sickle cell patient population.",
+   "event": "stop",
+   "note": "基于临床数据，已在所有获批市场自愿撤回 Oxbryta 并终止扩大使用项目。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Braftovi in combination with cetuximab and mFOLFOX6",
+   "indication": "metastatic colorectal cancer (mCRC) harboring a BRAF V600E mutation",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "BREAKWATER",
+   "note": "公布BREAKWATER三期试验达到PFS主要终点。",
+   "quote": "February 2025. Announced positive topline results from the progression-free survival (PFS) analysis of the Phase 3 BREAKWATER study of Braftovi in combination with cetuximab (marketed as Erbitux®(9)) and mFOLFOX6 (fluorouracil, leucovorin and oxaliplatin) in patients with metastatic colorectal cancer (mCRC) harboring a BRAF V600E mutation.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Braftovi in combination with cetuximab and mFOLFOX6",
+   "indication": "mCRC with a BRAF V600E mutation",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "BREAKWATER",
+   "note": "FDA授予该联合方案加速批准用于该mCRC。",
+   "quote": "December 2024. Announced the FDA granted accelerated approval to Braftovi in combination with cetuximab (marketed as Erbitux®(9)) and mFOLFOX6 (fluorouracil, and oxaliplatin) for the treatment of patients with mCRC with a BRAF V600E mutation, as detected by an FDA-approved test. Approval was based on a statistically significant and clinically meaningful improvement in response rate and durability of response in treatment-naïve patients treated with Braftovi in combination with cetuximab and mFOLFOX6 from the Phase 3 BREAKWATER trial.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "DMD program",
+   "indication": "Duchenne muscular dystrophy (DMD)",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "DMD三期研究出现不利临床试验结果。",
+   "quote": "Full-year 2024 also includes a $240 million intangible asset impairment charge related to IPR&D associated with a Phase 3 study for the treatment of Duchenne muscular dystrophy (DMD), which reflects unfavorable clinical trial results.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "DMD program",
+   "indication": "Duchenne muscular dystrophy (DMD)",
+   "event": "stop",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "由于DMD项目终止，计划出售一处设施。",
+   "quote": "Full-year 2024 also includes, among other things, ... (ii) a charge of $420 million recorded in the third quarter related to the expected sale of one of our facilities resulting from the discontinuation of our DMD program.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

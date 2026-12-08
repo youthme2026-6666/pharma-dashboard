@@ -1,0 +1,79 @@
+{
+ "v": 2,
+ "series": "pfizer:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000054/pfe-20260329.htm",
+  "title": "10-Q（截至 2026-03-29）",
+  "date": "2026-05-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:15Z"
+ },
+ "chars": 244585,
+ "chunks": 3,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 1,
+  "阶段原文看不出阶段": 1
+ },
+ "rows": [
+  {
+   "asset": "Tukysa",
+   "asset_raw": "Tukysa",
+   "indication": "Combination with trastuzumab and pertuzumab for maintenance treatment of adult patients with unresectable locally advanced or metastatic HER2+ breast cancer",
+   "phase": "Filed",
+   "phase_raw": "Regulatory Filings",
+   "region": "February 2026 (U.S.) April 2026 (EU)",
+   "quote": "Tukysa (tucatinib) | | | Combination with trastuzumab and pertuzumab for maintenance treatment of adult patients with unresectable locally advanced or metastatic HER2+ breast cancer | | | February 2026 (U.S.) April 2026 (EU)",
+   "inn": "tucatinib",
+   "brand": "Tukysa"
+  },
+  {
+   "asset": "Padcev",
+   "asset_raw": "Padcev",
+   "indication": "Combination with pembrolizumab as perioperative treatment for adult patients with muscle invasive bladder cancer",
+   "phase": "Filed",
+   "phase_raw": "Regulatory Filings",
+   "region": "April 2026 (U.S.)",
+   "quote": "Padcev (enfortumab vedotin-ejfv)(a) | | | Combination with pembrolizumab as perioperative treatment for adult patients with muscle invasive bladder cancer | | | April 2026 (U.S.)",
+   "inn": "enfortumab vedotin-ejfv",
+   "brand": "Padcev",
+   "partner": "Astellas"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Veppanu",
+   "code": "",
+   "inn": "vepdegestrant",
+   "brand": "Veppanu",
+   "indication": "Treatment of adults with ER+/HER2-, ESR1-mutated advanced or metastatic breast cancer, as detected by an FDA-authorized test, with disease progression following at least one line of endocrine therapy",
+   "phase": "Approved",
+   "region": "May 2026 (U.S.)",
+   "mechanism": "",
+   "partner": "Arvinas, Inc.",
+   "trial": "",
+   "status": "active",
+   "quote": "Veppanu (vepdegestrant)(a) | | | Treatment of adults with ER+/HER2-, ESR1-mutated advanced or metastatic breast cancer, as detected by an FDA-authorized test, with disease progression following at least one line of endocrine therapy | | | May 2026 (U.S.)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "PF-07872412",
+   "code": "PF-07872412",
+   "inn": "",
+   "brand": "",
+   "indication": "Pneumococcal disease - Pediatrics",
+   "phase": "late-stage development",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "CANDIDATE | | | PROPOSED DISEASE AREA\nPF-07872412 | | | Pneumococcal disease - Pediatrics",
+   "why": "阶段原文看不出阶段"
+  }
+ ]
+}

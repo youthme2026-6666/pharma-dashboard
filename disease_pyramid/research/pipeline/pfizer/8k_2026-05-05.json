@@ -1,0 +1,154 @@
+{
+ "v": 2,
+ "series": "pfizer:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000053/pfe-3292026xex99.htm",
+  "title": "8-K 业绩公告（2026-05-05）",
+  "date": "2026-05-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:15Z"
+ },
+ "chars": 77208,
+ "chunks": 8,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 1,
+  "药名不在引用和前文里": 1,
+  "引用不在原文里": 3,
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "Braftovi in combination with cetuximab and FOLFIRI",
+   "asset_raw": "Braftovi in combination with cetuximab and FOLFIRI",
+   "indication": "previously untreated metastatic colorectal cancer (mCRC) with a BRAF V600E mutation",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "BREAKWATER",
+   "quote": "February 2026. Announced positive topline progression-free survival (PFS) results from Cohort 3, a separate, randomized cohort of the pivotal BREAKWATER trial, evaluating Braftovi in combination with cetuximab and FOLFIRI (fluorouracil, leucovorin, and irinotecan) in patients with previously untreated metastatic colorectal cancer (mCRC) with a BRAF V600E mutation.",
+   "event": "readout+",
+   "note": "公布BREAKWATER三期Cohort 3达到PFS终点。"
+  },
+  {
+   "asset": "Elrexfio (elranatamab)",
+   "asset_raw": "Elrexfio (elranatamab)",
+   "indication": "relapsed or refractory multiple myeloma (RRMM)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "MagnetisMM-5",
+   "quote": "April 2026. Announced positive topline results from the Phase 3 MagnetisMM-5 study evaluating Elrexfio as monotherapy in adults with relapsed or refractory multiple myeloma (RRMM) who received at least one prior line of treatment. The study demonstrated a statistically significant and clinically meaningful improvement in the primary endpoint of PFS, as assessed by BICR, versus standard-of-care daratumumab plus pomalidomide and dexamethasone.",
+   "event": "readout+",
+   "note": "MagnetisMM-5三期试验达到主要PFS终点。"
+  },
+  {
+   "asset": "Hympavzi (marstacimab)",
+   "asset_raw": "Hympavzi (marstacimab)",
+   "indication": "hemophilia A (congenital factor VIII [FVIII] deficiency) with FVIII inhibitors, or hemophilia B (congenital factor IX [FIX] deficiency) with FIX inhibitors",
+   "region": "EU",
+   "quote": "March 2026. Announced the Committee for Medicinal Products for Human Use (CHMP) of the European Medicines Agency (EMA) adopted a positive opinion for Hympavzi to expand the approved indication to include patients 12 years of age and older weighing at least 35 kg with hemophilia A (congenital factor VIII [FVIII] deficiency) with FVIII inhibitors, or hemophilia B (congenital factor IX [FIX] deficiency) with FIX inhibitors.",
+   "event": "filing",
+   "note": "EMA CHMP采纳积极意见建议扩展Hympavzi适应症。"
+  },
+  {
+   "asset": "Hympavzi (marstacimab)",
+   "asset_raw": "Hympavzi (marstacimab)",
+   "indication": "the treatment of hemophilia A or B patients 6 years and older with inhibitors, and pediatric patients (ages 6 to 11) with hemophilia A or B without inhibitors",
+   "region": "US",
+   "quote": "February 2026. Announced the FDA accepted and granted priority review for the supplemental Biologics License Application (sBLA) for Hympavzi to expand the approved indication to include the treatment of hemophilia A or B patients 6 years and older with inhibitors, and pediatric patients (ages 6 to 11) with hemophilia A or B without inhibitors.",
+   "event": "filing",
+   "note": "FDA受理并优先审评Hympavzi适应症扩展sBLA。"
+  },
+  {
+   "asset": "Padcev in combination with pembrolizumab or pembrolizumab and berahyaluronidase alfa-pmph",
+   "asset_raw": "Padcev in combination with pembrolizumab or pembrolizumab and berahyaluronidase alfa-pmph",
+   "indication": "muscle-invasive bladder cancer (MIBC)",
+   "region": "US",
+   "quote": "April 2026. Pfizer and Astellas Pharma Inc. announced the FDA accepted for priority review a sBLA for perioperative (before and after surgery) Padcev in combination with pembrolizumab or pembrolizumab and berahyaluronidase alfa-pmph as treatment for patients with muscle-invasive bladder cancer (MIBC).",
+   "event": "filing",
+   "note": "FDA优先审评围手术期Padcev联合方案的sBLA。"
+  },
+  {
+   "asset": "Padcev in combination with pembrolizumab",
+   "asset_raw": "Padcev in combination with pembrolizumab",
+   "indication": "patients with MIBC eligible for cisplatin-based chemotherapy",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "EV-304 (KEYNOTE-B15)",
+   "quote": "February 2026. Pfizer and Astellas announced positive results from the investigational Phase 3 EV-304 clinical trial (also known as KEYNOTE-B15) for Padcev in combination with pembrolizumab in patients with MIBC eligible for cisplatin-based chemotherapy. Perioperative (before and after surgery) Padcev plus pembrolizumab demonstrated a 47% reduction in the risk of tumor recurrence, progression or death compared to patients treated with standard of care neoadjuvant (before surgery) gemcitabine and cisplatin (Hazard Ratio (HR) of 0.53; 95% Confidence Interval (CI), 0.41–0.70; 1-sided p<.0001).",
+   "event": "readout+",
+   "note": "EV-304三期试验显示复发或死亡风险降低47%。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Braftovi in combination with cetuximab and fluorouracil-based chemotherapy",
+   "indication": "metastatic colorectal cancer (mCRC) with a BRAF V600E mutation",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "BREAKWATER",
+   "note": "FDA完全批准该联合方案用于BRAF V600E突变mCRC。",
+   "quote": "February 2026. Announced the U.S. Food and Drug Administration (FDA) granted full approval to Braftovi in combination with cetuximab and fluorouracil-based chemotherapy for the treatment of adult patients with metastatic colorectal cancer (mCRC) with a BRAF V600E mutation based on results from the global Phase 3 BREAKWATER trial (NCT04607421).",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Talzenna (talazoparib) in combination with Xtandi",
+   "indication": "homologous recombination repair (HRR) gene-mutated metastatic castration-sensitive prostate cancer (mCSPC)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "TALAPRO-3",
+   "note": "TALAPRO-3三期试验达到主要rPFS终点。",
+   "quote": "March 2026. Announced positive topline results from the investigational Phase 3 TALAPRO-3 study of Talzenna in combination with Xtandi in people with homologous recombination repair (HRR) gene-mutated metastatic castration-sensitive prostate cancer (mCSPC), also known as metastatic hormone-sensitive prostate cancer (mHSPC). The study met its primary endpoint, with Talzenna plus Xtandi demonstrating a statistically significant and clinically meaningful improvement in radiographic progression-free survival (rPFS), compared to placebo plus Xtandi.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "atirmociclib in combination with fulvestrant",
+   "indication": "hormone receptor (HR)-positive, human epidermal growth factor receptor 2-negative (HER2-) advanced or metastatic breast cancer (MBC)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "FOURLIGHT-1",
+   "note": "FOURLIGHT-1二期试验在PFS上取得显著获益。",
+   "quote": "March 2026. Announced positive topline results from the randomized Phase 2 FOURLIGHT-1 study evaluating atirmociclib in combination with fulvestrant, versus fulvestrant or everolimus plus exemestane, in people with hormone receptor (HR)-positive, human epidermal growth factor receptor 2-negative (HER2-) advanced or metastatic breast cancer (MBC) who had received prior cyclin-dependent kinase (CDK) 4/6 inhibitor-based treatment. The study met its primary endpoint, demonstrating a statistically significant and clinically meaningful improvement in PFS, as assessed by the investigator...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "PF-07307405 (LB6V, formerly known as VLA15)",
+   "indication": "Lyme disease",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "VALOR",
+   "note": "VALOR三期未满足主要终点的预设统计标准。",
+   "quote": "March 2026. Pfizer and Valneva SE announced topline results from the Phase 3 VALOR “Vaccine Against Lyme for Outdoor Recreationists” clinical trial (NCT05477524) of its investigational 6-valent OspA-based Lyme disease vaccine candidate PF-07307405 (LB6V, formerly known as VLA15). ... Fewer than anticipated Lyme disease cases were accrued over the study period, and the pre-determined statistical criterion (95% CI lower bound >20) was not met in the first pre-specified analysis (primary endpoint).",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "PF-07307405 (LB6V, formerly known as VLA15)",
+   "indication": "Lyme disease",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "VALOR",
+   "note": "基于VALOR结果公司计划向监管机构递交资料。",
+   "quote": "The vaccine candidate was well tolerated with no safety concerns identified at time of analysis. Pfizer is planning submissions to regulatory authorities.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "tilrekimig (PF-07275315)",
+   "indication": "moderate to severe atopic dermatitis",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "二期研究达成EASI-75主要疗效终点。",
+   "quote": "March 2026. Announced positive topline results from a Phase 2 study investigating tilrekimig (PF-07275315), a potential first-in-class, investigational trispecific antibody that simultaneously targets interleukin-4 (IL-4), interleukin-13 (IL-13) and thymic stromal lymphopoietin (TSLP), in adults with moderate to severe atopic dermatitis. The study met its primary efficacy endpoint, demonstrating a statistically significant increase in the percentage of participants achieving EASI-75... Phase 3 planning for atopic dermatitis is ongoing, with a pivotal study on track to start this year.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

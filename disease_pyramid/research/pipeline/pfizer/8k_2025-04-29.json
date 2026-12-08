@@ -1,0 +1,121 @@
+{
+ "v": 2,
+ "series": "pfizer:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800325000111/pfe-03302025xex99.htm",
+  "title": "8-K 业绩公告（2025-04-29）",
+  "date": "2025-04-29",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:15Z"
+ },
+ "chars": 74094,
+ "chunks": 7,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 1,
+  "药名不在引用和前文里": 3,
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "Adcetris (brentuximab vedotin)",
+   "asset_raw": "Adcetris (brentuximab vedotin)",
+   "indication": "relapsed or refractory large B-cell lymphoma (LBCL)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "February 2025. Announced the U.S. Food and Drug Administration (FDA) approved the supplemental Biologics License Application (sBLA) for Adcetris in combination with lenalidomide and a rituximab product for the treatment of adult patients with relapsed or refractory large B-cell lymphoma (LBCL), including diffuse large B-cell lymphoma (DLBCL) not otherwise specified, DLBCL arising from indolent lymphoma, or high-grade B-cell lymphoma, after two or more lines of systemic therapy who are not eligible for autologous hematopoietic stem cell transplantation (auto-HSCT) or chimeric antigen receptor (CAR) T-cell therapy.",
+   "event": "approval",
+   "note": "FDA批准Adcetris联合方案用于复发难治LBCL。"
+  },
+  {
+   "asset": "danuglipron (PF-06882961)",
+   "asset_raw": "danuglipron (PF-06882961)",
+   "indication": "chronic weight management",
+   "quote": "April 2025. Announced the decision to discontinue development of danuglipron (PF-06882961), an oral glucagon-like peptide-1 (GLP-1) receptor agonist, which was being investigated for chronic weight management. This decision followed a review of the totality of information, including all clinical data generated to date for danuglipron and recent input from regulators.",
+   "event": "stop",
+   "note": "公司决定终止danuglipron减重开发项目。"
+  },
+  {
+   "asset": "vepdegestrant",
+   "asset_raw": "vepdegestrant",
+   "indication": "estrogen receptor-positive, human epidermal growth factor receptor 2-negative (ER+/HER2-) advanced or metastatic breast cancer",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "VERITAC-2",
+   "quote": "March 2025. Arvinas, Inc. and Pfizer announced topline results from the Phase 3 VERITAC-2 clinical trial (NCT05654623) evaluating vepdegestrant monotherapy versus fulvestrant in adults with estrogen receptor-positive, human epidermal growth factor receptor 2-negative (ER+/HER2-) advanced or metastatic breast cancer whose disease progressed following prior treatment with cyclin-dependent kinase (CDK) 4/6 inhibitors and endocrine therapy. The trial met its primary endpoint in the estrogen receptor 1-mutant (ESR1m) population, demonstrating a statistically significant and clinically meaningful improvement in PFS compared to fulvestrant.",
+   "event": "readout+",
+   "note": "III期试验在ESR1突变人群中达到主要终点。"
+  },
+  {
+   "asset": "KRAS G12D",
+   "asset_raw": "KRAS G12D",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "The amount for the first quarter of 2025 primarily represents an intangible asset impairment charge of $210 million for KRAS G12D, a Phase 2 indefinite-lived out-licensed asset that was discontinued by our out-licensing partner.",
+   "event": "stop",
+   "note": "公司合作方终止了KRAS G12D二期项目。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Abrysvo",
+   "indication": "prevention of lower respiratory tract disease (LRTD) caused by respiratory syncytial virus (RSV) in individuals 18 through 59 years of age",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准扩大Abrysvo适应症至18-59岁成人。",
+   "quote": "April 2025. Announced the European Commission (EC) amended the marketing authorization for Abrysvo to extend the indication to include prevention of lower respiratory tract disease (LRTD) caused by respiratory syncytial virus (RSV) in individuals 18 through 59 years of age. The authorization is valid in all 27 EU member states plus Iceland, Liechtenstein, and Norway.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Padcev plus Keytruda (pembrolizumab)",
+   "indication": "previously untreated locally advanced or metastatic urothelial cancer (la/mUC)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "EV-302 (KEYNOTE-A39)",
+   "note": "公布EV-302额外随访结果，疗效安全性持续。",
+   "quote": "February 2025. Pfizer and Astellas Pharma Inc. presented additional follow-up results from the Phase 3 EV-302 clinical trial (also known as KEYNOTE-A39) evaluating the efficacy and safety of Padcev plus Keytruda(10) (pembrolizumab, a PD-1 inhibitor) in patients with previously untreated locally advanced or metastatic urothelial cancer (la/mUC). The results showed a sustained overall survival (OS) and progression-free survival (PFS) benefit consistent with the findings of the primary analysis after an additional 12 months of follow-up (median follow-up of 29.1 months), with no new safety signals identified.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Talzenna (talazoparib) plus Xtandi (enzalutamide)",
+   "indication": "metastatic castration-resistant prostate cancer (mCRPC)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "TALAPRO-2",
+   "note": "TALAPRO-2三期试验OS主要终点达到。",
+   "quote": "February 2025. Announced positive OS results from the Phase 3 TALAPRO-2 study of Talzenna, an oral poly ADP-ribose polymerase (PARP) inhibitor, in combination with Xtandi (enzalutamide), an androgen receptor pathway inhibitor (ARPI), demonstrating a statistically significant and clinically meaningful improvement in OS compared to placebo plus Xtandi in patients with metastatic castration-resistant prostate cancer (mCRPC), with or without homologous recombination repair (HRR) gene mutations.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "sasanlimab in combination with standard of care (SOC) Bacillus Calmette-Guérin (BCG)",
+   "indication": "BCG-naïve, high-risk non-muscle invasive bladder cancer (NMIBC)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "CREST",
+   "note": "CREST三期试验显示疾病相关事件风险降低32%。",
+   "quote": "April 2025. Presented results from the pivotal Phase 3 CREST trial of sasanlimab, an investigational anti-PD-1 monoclonal antibody (mAb), in combination with standard of care (SOC) Bacillus Calmette-Guérin (BCG) as induction therapy with or without maintenance in patients with BCG-naïve, high-risk non-muscle invasive bladder cancer (NMIBC). The findings showed a 32% reduction in risk of disease-related events, including high-grade disease recurrence or progression, with the sasanlimab combination regimen as compared with SOC treatment alone.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "vepdegestrant",
+   "indication": "estrogen receptor-positive, human epidermal growth factor receptor 2-negative (ER+/HER2-) advanced or metastatic breast cancer",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "VERITAC-2",
+   "note": "III期试验在ITT人群中未达统计学显著。",
+   "quote": "The trial did not reach statistical significance in improvement in PFS in the intent-to-treat (ITT) population.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}
