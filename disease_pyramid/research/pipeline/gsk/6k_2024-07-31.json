@@ -1,0 +1,660 @@
+{
+ "v": 2,
+ "series": "gsk:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1131399/000165495424009683/a4712y.htm",
+  "title": "6-K 业绩公告（2024-07-31）",
+  "date": "2024-07-31",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:06:11Z"
+ },
+ "chars": 195655,
+ "chunks": 6,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 2,
+  "适应证不在引用里": 3,
+  "引用不在原文里": 31,
+  "阶段原文看不出阶段": 3,
+  "药名不在引用和前文里": 2
+ },
+ "rows": [
+  {
+   "asset": "meningitis (ABCWY) vaccine",
+   "asset_raw": "meningitis (ABCWY) vaccine",
+   "indication": "meningitis (ABCWY)",
+   "quote": "Infectious Diseases: FDA approval for Arexvy in adults aged 50-59 at increased risk from RSV; filings accepted for meningitis (ABCWY) vaccine",
+   "event": "filing",
+   "note": "脑膜炎ABCWY疫苗上市申请已被接受。"
+  },
+  {
+   "asset": "CAB-ULA",
+   "asset_raw": "CAB-ULA",
+   "indication": "HIV",
+   "quote": "HIV: regimen selection for CAB-ULA, and data for new 3rd generation integrase inhibitor, support portfolio progression and long-term growth outlooks",
+   "event": "other",
+   "note": "已完成CAB-ULA治疗HIV的方案选择。"
+  },
+  {
+   "asset": "new 3rd generation integrase inhibitor",
+   "asset_raw": "new 3rd generation integrase inhibitor",
+   "indication": "HIV",
+   "quote": "HIV: regimen selection for CAB-ULA, and data for new 3rd generation integrase inhibitor, support portfolio progression and long-term growth outlooks",
+   "event": "other",
+   "note": "获得HIV三代整合酶抑制剂新数据。"
+  },
+  {
+   "asset": "Jemperli",
+   "asset_raw": "Jemperli",
+   "indication": "endometrial cancer",
+   "quote": "Data supporting expanded use of Jemperli in patients with endometrial cancer presented (regulatory decisions expected H2 2024).",
+   "event": "other",
+   "note": "公布子宫内膜癌适应证扩展支持性数据。"
+  },
+  {
+   "asset": "Jemperli",
+   "asset_raw": "Jemperli",
+   "indication": "OS overall population, 1L endometrial cancer",
+   "phase": "Filed",
+   "phase_raw": "Regulatory submission",
+   "region": "EU",
+   "trial": "RUBY part 1",
+   "quote": "Regulatory submissions or acceptances | Jemperli | RUBY part 1 (OS overall population, 1L endometrial cancer) | Regulatory submission (EU)",
+   "event": "filing",
+   "note": "在欧盟提交一线子宫内膜癌适应症申请。"
+  },
+  {
+   "asset": "Blenrep",
+   "asset_raw": "Blenrep",
+   "indication": "2L+ multiple myeloma",
+   "phase": "Filed",
+   "phase_raw": "Regulatory submission",
+   "region": "EU",
+   "trial": "DREAMM-7/8",
+   "quote": "Blenrep | DREAMM-7/8 (2L+ multiple myeloma) | Regulatory submission (EU)",
+   "event": "filing",
+   "note": "在欧盟提交二线及以上多发性骨髓瘤申请。"
+  },
+  {
+   "asset": "depemokimab",
+   "asset_raw": "depemokimab",
+   "indication": "severe asthma",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "SWIFT-1/2",
+   "quote": "Phase III data readouts or other significant events | depemokimab | SWIFT-1/2 (severe asthma) | Positive phase III data readout",
+   "event": "readout+",
+   "note": "SWIFT-1/2重度哮喘III期试验获阳性结果。"
+  },
+  {
+   "asset": "Ventolin (salbutamol)",
+   "asset_raw": "Ventolin (salbutamol)",
+   "indication": "low carbon version of our metered dose inhaler (MDI), Ventolin (salbutamol), using a next generation propellant",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "quote": "In May, Phase III trials started for a low carbon version of our metered dose inhaler (MDI), Ventolin (salbutamol), using a next generation propellant.",
+   "event": "start",
+   "note": "启动含次世代推进剂的Ventolin低碳版III期试验。"
+  },
+  {
+   "asset": "bepirovirsen",
+   "asset_raw": "bepirovirsen",
+   "indication": "chronic hepatitis B",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "quote": "bepirovirsen sequential combination therapy with targeted immunotherapy (chronic hepatitis B) NCT05276297 | II | A trial on the safety, efficacy and immune response following sequential treatment with an anti-sense oligonucleotide against chronic hepatitis B (CHB) and chronic hepatitis B targeted immunotherapy (CHB-TI) in CHB patients receiving nucleos(t)ide analogue (NA) therapy | Trial start: Q2 2022 Data anticipated: 2026+ | Active, not recruiting",
+   "event": "other",
+   "note": "与HBV-TI的序贯联合治疗II期试验在研。"
+  },
+  {
+   "asset": "Dovato",
+   "asset_raw": "Dovato",
+   "indication": "Dovato",
+   "trial": "PASO DOBLE",
+   "quote": "In July 2024, positive data from the PASO DOBLE study, the largest head-to-head randomised clinical trial of Dovato compared against the three-drug-regimen Biktarvy, were presented at the AIDS congress. The study met its primary endpoint with Dovato showing non-inferior efficacy and significantly less weight gain than the three-drug-regimen.",
+   "event": "readout+",
+   "note": "PASO DOBLE研究达主要终点并在会议公布。"
+  },
+  {
+   "asset": "depemokimab",
+   "asset_raw": "depemokimab",
+   "indication": "severe asthma with type 2 inflammation",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "SWIFT-1",
+   "quote": "In May 2024, positive data were reported from the pivotal SWIFT-1 and SWIFT-2 trials evaluating the efficacy and safety of depemokimab in severe asthma with type 2 inflammation. Both trials met their primary endpoints with depemokimab showing statistically significant and clinically meaningful reductions in exacerbations (asthma attacks) over 52 weeks vs. placebo.",
+   "event": "readout+",
+   "note": "SWIFT-1三期试验达到主要终点。"
+  },
+  {
+   "asset": "depemokimab",
+   "asset_raw": "depemokimab",
+   "indication": "severe asthma with type 2 inflammation",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "SWIFT-2",
+   "quote": "In May 2024, positive data were reported from the pivotal SWIFT-1 and SWIFT-2 trials evaluating the efficacy and safety of depemokimab in severe asthma with type 2 inflammation. Both trials met their primary endpoints with depemokimab showing statistically significant and clinically meaningful reductions in exacerbations (asthma attacks) over 52 weeks vs. placebo.",
+   "event": "readout+",
+   "note": "SWIFT-2三期试验达到主要终点。"
+  },
+  {
+   "asset": "belantamab mafodotin",
+   "asset_raw": "belantamab mafodotin",
+   "indication": "relapsed/refractory multiple myeloma",
+   "region": "EU",
+   "quote": "In July 2024, GSK announced that the European Medicines Agency accepted the marketing authorisation application for belantamab mafodotin combinations for the treatment of relapsed/refractory multiple myeloma in the EU.",
+   "event": "filing",
+   "note": "EMA已受理Blenrep复发/难治MM适应证申请。"
+  },
+  {
+   "asset": "momelotinib",
+   "asset_raw": "momelotinib",
+   "indication": "myelofibrosis",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "JP",
+   "quote": "In June 2024, the Ministry of Health, Labour and Welfare (MHLW) approved momelotinib under the brand name Omjjara for the treatment of myelofibrosis in Japan.",
+   "event": "approval",
+   "note": "日本厚生劳动省已批准Omjjara治疗骨髓纤维化。"
+  },
+  {
+   "asset": "niraparib and dostarlimab",
+   "asset_raw": "niraparib and dostarlimab",
+   "indication": "recurrent or primary advanced endometrial cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "quote": "Part 2 trial of niraparib and dostarlimab in recurrent or primary advanced endometrial cancer; the FIRST trial of niraparib and dostarlimab in stage III or IV nonmucinous epithelial ovarian cancer; and the ZEAL trial of niraparib plus pembrolizumab in advanced/metastatic non-small cell lung cancer.",
+   "event": "other",
+   "note": "正在开展针对该适应症的III期试验。"
+  },
+  {
+   "asset": "niraparib and dostarlimab",
+   "asset_raw": "niraparib and dostarlimab",
+   "indication": "stage III or IV nonmucinous epithelial ovarian cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "FIRST",
+   "quote": "the FIRST trial of niraparib and dostarlimab in stage III or IV nonmucinous epithelial ovarian cancer; and the ZEAL trial of niraparib plus pembrolizumab in advanced/metastatic non-small cell lung cancer.",
+   "event": "other",
+   "note": "FIRST为一线卵巢癌III期维持治疗试验。"
+  },
+  {
+   "asset": "niraparib plus pembrolizumab",
+   "asset_raw": "niraparib plus pembrolizumab",
+   "indication": "advanced/metastatic non-small cell lung cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "ZEAL",
+   "quote": "the ZEAL trial of niraparib plus pembrolizumab in advanced/metastatic non-small cell lung cancer.",
+   "event": "other",
+   "note": "ZEAL为晚期/转移性NSCLC的III期试验。"
+  },
+  {
+   "asset": "niraparib",
+   "asset_raw": "niraparib",
+   "indication": "newly diagnosed, MGMT unmethylated glioblastoma",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "quote": "In addition, niraparib is being evaluated in patients with newly diagnosed, MGMT unmethylated glioblastoma in a recently initiated phase III trial sponsored by the Ivy Brain Tumor Center and supported by GSK.",
+   "event": "start",
+   "note": "一项III期试验近期已启动。"
+  },
+  {
+   "asset": "niraparib plus pembrolizumab",
+   "asset_raw": "niraparib plus pembrolizumab",
+   "indication": "1L advanced non-small cell lung cancer maintenance",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "ZEAL-1L",
+   "quote": "ZEAL-1L (1L advanced non-small cell lung cancer maintenance ) NCT04475939 | III | A randomised, double-blind, placebo-controlled, multi-centre trial comparing niraparib plus pembrolizumab versus placebo plus pembrolizumab as maintenance therapy in participants whose disease has remained stable or responded to first-line platinum-based chemotherapy with pembrolizumab for Stage IIIB/IIIC or IV non-small cell lung cancer | Trial start: Q4 2020 Data anticipated: H2 2024 | Active, not recruiting",
+   "event": "other",
+   "note": "ZEAL-1L为一线晚期NSCLC维持的III期试验。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Arexvy",
+   "indication": "adults aged 50-59 at increased risk from RSV",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准Arexvy用于50-59岁高风险成人。",
+   "quote": "Infectious Diseases: FDA approval for Arexvy in adults aged 50-59 at increased risk from RSV;",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "depemokimab",
+   "indication": "severe asthma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "SWIFT 1/2",
+   "note": "SWIFT 1/2三期达标支持重度哮喘申报。",
+   "quote": "Respiratory/Immunology: Pivotal data for depemokimab (SWIFT 1/2) support filings as first ultra-long-acting biologic for severe asthma",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Blenrep",
+   "indication": "multiple myeloma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "DREAMM-8",
+   "note": "DREAMM-8关键试验阳性支持申报。",
+   "quote": "Oncology: Pivotal data for Blenrep (DREAMM-8) support regulatory submissions (EU filed; US H2 2024).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Blenrep",
+   "indication": "multiple myeloma",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "DREAMM-8",
+   "note": "基于DREAMM-8结果已在欧盟递交申报。",
+   "quote": "Oncology: Pivotal data for Blenrep (DREAMM-8) support regulatory submissions (EU filed; US H2 2024).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Omjjara",
+   "indication": "\"",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Omjjara在日本获监管批准。",
+   "quote": "Oncology: ... Approval for Omjjara received in Japan",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Arexvy",
+   "indication": "RSV, adults aged 50-59 years at increased risk",
+   "event": "approval",
+   "region": "US",
+   "phase": "Regulatory decision",
+   "trial": "",
+   "note": "美国就该适应症作出监管决定。",
+   "quote": "Regulatory decisions or other regulatory actions | Arexvy | RSV, adults aged 50-59 years at increased risk | Regulatory decision (US)",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "Arexvy",
+   "indication": "RSV, adults aged 50-59 years at increased risk",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Positive CHMP opinion",
+   "trial": "",
+   "note": "欧盟CHMP对该适应症给出正面意见。",
+   "quote": "Arexvy | RSV, adults aged 50-59 years at increased risk | Positive CHMP opinion (EU)",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "Omjjara",
+   "indication": "myelofibrosis with anaemia",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Regulatory decision",
+   "trial": "MOMENTUM",
+   "note": "日本就合并贫血骨髓纤维化作出监管决定。",
+   "quote": "Omjjara | MOMENTUM (myelofibrosis with anaemia) | Regulatory decision (JP)",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "Arexvy",
+   "indication": "prevention of RSV-LRTD",
+   "event": "other",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "CHMP建议扩大适应症至高危50-59岁成人。",
+   "quote": "In July 2024, the European Medicines Agency’s Committee for Medicinal Products for Human Use (CHMP) adopted a positive opinion recommending extending the vaccine’s approval for the prevention of RSV-LRTD from adults aged 60 and above to include adults aged 50-59 years at increased risk for RSV disease.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults ≥ 60 years old",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV OA=ADJ-004",
+   "note": "III期RSV OA=ADJ-004试验主要终点达成。",
+   "quote": "RSV OA=ADJ-004 (Adults ≥ 60 years old) NCT04732871 | III | ... | Trial start: Q1 2021 Primary data reported: Q2 2022 | Active, not recruiting; primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults ≥ 60 years old",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV OA=ADJ-006",
+   "note": "III期RSV OA=ADJ-006试验主要终点达成。",
+   "quote": "RSV OA=ADJ-006 (ARESVI-006; Adults ≥ 60 years old) NCT04886596 | III | ... | Trial start: Q2 2021 Primary data reported: Q2 2022; two season data reported: Q2 2023 | Active, not recruiting; primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults ≥ 60 years old",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV OA=ADJ-007",
+   "note": "III期RSV OA=ADJ-007试验主要终点达成。",
+   "quote": "RSV OA=ADJ-007 (Adults ≥ 60 years old) NCT04841577 | III | ... | Trial start: Q2 2021 Primary data reported: Q4 2022 | Complete; primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults ≥ 65 years old",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV OA=ADJ-008",
+   "note": "III期RSV OA=ADJ-008试验完成。",
+   "quote": "RSV OA=ADJ-008 (Adults ≥ 65 years old) NCT05559476 | III | ... | Trial start: Q4 2022 Primary data reported: Q2 2023 | Complete",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults ≥ 60 years old",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV OA=ADJ-009",
+   "note": "III期RSV OA=ADJ-009试验主要终点达成。",
+   "quote": "RSV OA=ADJ-009 (Adults ≥ 60 years old) NCT05059301 | III | ... | Trial start: Q4 2021 Trial end: Q2 2022 | Complete; primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults ≥ 65 years old",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV OA=ADJ-017",
+   "note": "III期RSV OA=ADJ-017试验完成。",
+   "quote": "RSV OA=ADJ-017 (Adults ≥ 65 years old) NCT05568797 | III | ... | Trial start: Q4 2022 Primary data reported: Q2 2023 | Complete",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults 50-59 years of age",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV OA=ADJ-018",
+   "note": "III期RSV OA=ADJ-018试验主要终点达成。",
+   "quote": "RSV OA=ADJ-018 (Adults 50-59 years) NCT05590403 | III | ... | Trial start: Q4 2022 Primary data reported: Q4 2023 | Complete; primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults aged 60 years and older",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV OA=ADJ-019",
+   "note": "III期RSV OA=ADJ-019试验已完成。",
+   "quote": "RSV OA=ADJ-019 (Adults ≥ 60 years old) NCT05879107 | III | ... | Trial start: Q2 2023 Data anticipated: H2 2024 | Complete",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Immunocompromised Adults 50-59 years",
+   "event": "other",
+   "region": "",
+   "phase": "Phase IIb",
+   "trial": "RSV OA=ADJ-023",
+   "note": "IIb期RSV OA=ADJ-023试验处于入组结束状态。",
+   "quote": "RSV OA=ADJ-023 (Immunocompromised Adults 50-59 years) NCT05921903 | IIb | ... | Trial start: Q3 2023 Data anticipated: H2 2024 | Active, not recruiting",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "investigational RSV OA vaccine",
+   "indication": "Adults aged >=50 years of age",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV-OA=ADJ-020",
+   "note": "III期RSV-OA=ADJ-020试验入组结束。",
+   "quote": "RSV-OA=ADJ-020 (Adults aged >=50 years of age) NCT05966090 | III | ... | Trial start: Q3 2023 Data anticipated: H2 2024 | Active, not recruiting",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults aged 50 years and above",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RSV-OA=ADJ-013",
+   "note": "III期RSV-OA=ADJ-013试验于2024年二季度启动。",
+   "quote": "RSV-OA=ADJ-013 (Adults aged 50 years and above) NCT06374394 | III | ... | Trial start: Q2 2024 Data anticipated: H2 2024 | Recruiting",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "RSVPreF3 OA investigational vaccine",
+   "indication": "Adults, 18-49 years of age, at increased risk for RSV disease",
+   "event": "start",
+   "region": "",
+   "phase": "Phase IIIb",
+   "trial": "RSV OA=ADJ-025",
+   "note": "IIIb期RSV OA=ADJ-025试验于2024年二季度启动。",
+   "quote": "RSV OA=ADJ-025 (Adults, 18-49 years of age, at increased risk for RSV disease and older adults participants, >=60 YOA) NCT06389487 | IIIb | ... | Trial start: Q2 2024 Data anticipated: H2 2024 | Recruiting",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "bepirovirsen",
+   "indication": "chronic hepatitis B",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "B-Well 1",
+   "note": "III期B-Well 1试验处于入组结束状态。",
+   "quote": "B-Well 1 bepirovirsen in nucleos(t)ide treated patients (chronic hepatitis B) NCT05630807 | III | ... | Trial Start: Q1 2023 Data anticipated: 2026+ | Active, not recruiting",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "bepirovirsen",
+   "indication": "chronic hepatitis B",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "B-Well 2",
+   "note": "III期B-Well 2试验处于入组结束状态。",
+   "quote": "B-Well 2 bepirovirsen in nucleos(t)ide treated patients (chronic hepatitis B) NCT05630820 | III | ... | Trial Start: Q1 2023 Data anticipated: 2026+ | Active, not recruiting",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "gepotidacin",
+   "indication": "uncomplicated urogenital gonorrhoea",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "EAGLE-1",
+   "note": "III期EAGLE-1淋病试验主要终点达成。",
+   "quote": "EAGLE-1 (uncomplicated urogenital gonorrhoea) NCT04010539 | III | ... | Trial start: Q4 2019 Data reported: Q1 2024 | Complete; primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "gepotidacin",
+   "indication": "uncomplicated urinary tract infection (acute cystitis)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "EAGLE-2",
+   "note": "III期EAGLE-2女性uUTI试验主要终点达成。",
+   "quote": "EAGLE-2 (females with uUTI / acute cystitis) NCT04020341 | III | ... | Trial start: Q4 2019 Data reported: Q2 2023 | Complete; primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "gepotidacin",
+   "indication": "uncomplicated urinary tract infection (acute cystitis)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "EAGLE-3",
+   "note": "III期EAGLE-3女性uUTI试验主要终点达成。",
+   "quote": "EAGLE-3 (females with uUTI / acute cystitis) NCT04187144 | III | ... | Trial start: Q2 2020 Data reported: Q2 2023 | Complete; primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "meningococcal ABCWY vaccine",
+   "indication": "healthy adolescents and adults",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase IIIb",
+   "trial": "MenABCWY – 019",
+   "note": "IIIb期MenABCWY‑019试验主要终点达成。",
+   "quote": "MenABCWY – 019 NCT04707391 | IIIb | ... | Trial start: Q1 2021 Data reported: Q1 2024 | Complete, primary endpoints met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "meningococcal ABCWY vaccine",
+   "indication": "healthy adolescents and young adults",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "MenABCWY – V72 72",
+   "note": "III期MenABCWY – V72 72试验主要终点达成。",
+   "quote": "MenABCWY – V72 72 NCT04502693 | III | ... | Trial start: Q3 2020 Data reported: Q1 2023 | Complete; primary endpoints met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "VH184",
+   "indication": "HIV",
+   "event": "other",
+   "region": "",
+   "phase": "Phase I",
+   "trial": "",
+   "note": "第三代整合酶抑制剂VH184首次人体数据公布。",
+   "quote": "First-time-in-human data for GSK’s third-generation integrase inhibitor, VH184, were also shared.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "camlipixant",
+   "indication": "refractory chronic cough",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "CALM-1",
+   "note": "III期CALM-1难治性慢性咳嗽试验在招募。",
+   "quote": "CALM-1 (refractory chronic cough) NCT05599191 | III | ... | Trial start: Q4 2022 Data anticipated: 2025 | Recruiting",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "camlipixant",
+   "indication": "refractory chronic cough",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "CALM-2",
+   "note": "III期CALM-2难治性慢性咳嗽试验在招募。",
+   "quote": "CALM-2 (refractory chronic cough) NCT05600777 | III | ... | Trial start: Q1 2023 Data anticipated: 2025 | Recruiting",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "depemokimab",
+   "indication": "severe eosinophilic asthma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "SWIFT-1",
+   "note": "SWIFT-1三期主要数据已公布并达标。",
+   "quote": "SWIFT-1 (severe eosinophilic asthma) NCT04719832 | III | ... | Trial start: Q1 2021 Data reported: Q2 2024 | Completed, primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "depemokimab",
+   "indication": "severe eosinophilic asthma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "SWIFT-2",
+   "note": "SWIFT-2三期主要数据已公布并达标。",
+   "quote": "SWIFT-2 (severe eosinophilic asthma) NCT04718103 | III | ... | Trial start: Q1 2021 Data reported: Q2 2024 | Completed, primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "belantamab mafodotin",
+   "indication": "relapsed/refractory multiple myeloma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "DREAMM-8",
+   "note": "DREAMM-8三期试验达到主要终点。",
+   "quote": "In June 2024, positive results from the DREAMM-8 phase III head-to-head trial were presented at the 2024 American Society of Clinical Oncology (ASCO) Annual Meeting and simultaneously published in the New England Journal of Medicine. The trial met its primary endpoint of progression-free survival (PFS)...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "belantamab mafodotin",
+   "indication": "2L+ multiple myeloma; MM",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "DREAMM-7",
+   "note": "DREAMM-7三期主要终点已达到。",
+   "quote": "DREAMM-7 (2L+ multiple myeloma; MM) NCT04246047 | III | ... | Trial start: Q2 2020 Primary data reported: Q4 2023 | Primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "belantamab mafodotin",
+   "indication": "2L+ MM",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "DREAMM-8",
+   "note": "DREAMM-8三期主要终点已达到。",
+   "quote": "DREAMM-8 (2L+ MM) NCT04484623 | III | ... | Trial start: Q4 2020 Primary data reported: Q1 2024 | Primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "dostarlimab",
+   "indication": "primary advanced or recurrent endometrial",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "EMA已受理Jemperli子宫内膜癌适应证扩展申请。",
+   "quote": "In June 2024, the European Medicines Agency accepted a regulatory application to extend use of Jemperli (dostarlimab) in combination with standard-of-care chemotherapy (carboplatin and paclitaxel) to all adult patients with primary advanced or recurrent endometrial...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "dostarlimab",
+   "indication": "1L stage III or IV endometrial cancer",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RUBY",
+   "note": "RUBY试验各部分主要终点已达到。",
+   "quote": "RUBY (1L stage III or IV endometrial cancer) NCT03981796 | III | ... | Trial start: Q3 2019 Part 1 data reported: Q4 2022 Part 2 data reported: Q4 2023 | Active, not recruiting; primary endpoints met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "dostarlimab",
+   "indication": "1L metastatic non-small cell lung cancer",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "PERLA",
+   "note": "PERLA二期试验主要终点已达到。",
+   "quote": "PERLA (1L metastatic non-small cell lung cancer) NCT04581824 | II | ... | Trial start: Q4 2020 Primary data reported: Q4 2022 | Active, not recruiting; primary endpoint met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "momelotinib",
+   "indication": "myelofibrosis",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "MOMENTUM",
+   "note": "MOMENTUM三期试验主要终点已达到。",
+   "quote": "MOMENTUM (myelofibrosis) NCT04173494 | III | ... | Trial start: Q1 2020 Primary data reported: Q1 2022 | Complete; primary endpoint met",
+   "why": "引用不在原文里"
+  }
+ ]
+}
