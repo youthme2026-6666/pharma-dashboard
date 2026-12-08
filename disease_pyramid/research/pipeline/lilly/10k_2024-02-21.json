@@ -10,13 +10,14 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:26Z"
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
  },
  "chars": 536507,
  "chunks": 5,
  "dropped": {
-  "阶段原文看不出阶段": 1
+  "阶段原文看不出阶段": 1,
+  "没有适应证": 3
  },
  "rows": [
   {
@@ -53,8 +54,7 @@
    "phase": "Approved",
    "phase_raw": "Approved",
    "region": "U.S., EU, Japan",
-   "quote": "Empagliflozin (Jardiance)(1) | | | Chronic kidney disease | | | Approved | | | Approved in the U.S. and the EU in 2023. Submitted in Japan in 2022.",
-   "brand": "Jardiance"
+   "quote": "Empagliflozin (Jardiance)(1) | | | Chronic kidney disease | | | Approved | | | Approved in the U.S. and the EU in 2023. Submitted in Japan in 2022."
   },
   {
    "asset": "Tirzepatide (Mounjaro, Zepbound®)",
@@ -62,8 +62,8 @@
    "indication": "Obesity",
    "phase": "Approved",
    "phase_raw": "Approved",
-   "quote": "Tirzepatide (Mounjaro, Zepbound®) | | | Obesity | | | Approved | | | Approved in the U.S. and the EU in 2023. Phase III trials are ongoing.",
-   "brand": "Mounjaro, Zepbound®"
+   "region": "U.S., EU",
+   "quote": "Tirzepatide (Mounjaro, Zepbound®) | | | Obesity | | | Approved | | | Approved in the U.S. and the EU in 2023. Phase III trials are ongoing."
   },
   {
    "asset": "Tirzepatide (Mounjaro, Zepbound®)",
@@ -71,8 +71,7 @@
    "indication": "Cardiovascular outcomes in type 2 diabetes",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Cardiovascular outcomes in type 2 diabetes | | | Phase III | | | Phase III trial is ongoing.",
-   "brand": "Mounjaro, Zepbound®"
+   "quote": "Cardiovascular outcomes in type 2 diabetes | | | Phase III | | | Phase III trial is ongoing."
   },
   {
    "asset": "Tirzepatide (Mounjaro, Zepbound®)",
@@ -80,8 +79,7 @@
    "indication": "Heart failure with preserved ejection fraction",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Heart failure with preserved ejection fraction | | | Phase III | | | Phase III trial is ongoing.",
-   "brand": "Mounjaro, Zepbound®"
+   "quote": "Heart failure with preserved ejection fraction | | | Phase III | | | Phase III trial is ongoing."
   },
   {
    "asset": "Tirzepatide (Mounjaro, Zepbound®)",
@@ -89,8 +87,7 @@
    "indication": "Morbidity and mortality in obesity",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Morbidity and mortality in obesity | | | Phase III | | | Phase III trial is ongoing.",
-   "brand": "Mounjaro, Zepbound®"
+   "quote": "Morbidity and mortality in obesity | | | Phase III | | | Phase III trial is ongoing."
   },
   {
    "asset": "Tirzepatide (Mounjaro, Zepbound®)",
@@ -98,8 +95,8 @@
    "indication": "Obstructive sleep apnea (OSA)",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Obstructive sleep apnea (OSA) | | | Phase III | | | Granted U.S. Food and Drug Administration (FDA) Fast Track designation(2). Phase III trial is ongoing.",
-   "brand": "Mounjaro, Zepbound®"
+   "region": "U.S.",
+   "quote": "Obstructive sleep apnea (OSA) | | | Phase III | | | Granted U.S. Food and Drug Administration (FDA) Fast Track designation(2). Phase III trial is ongoing."
   },
   {
    "asset": "Tirzepatide (Mounjaro, Zepbound®)",
@@ -107,8 +104,7 @@
    "indication": "Higher doses",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "Higher doses | | | Phase II | | | Phase II trial initiated in 2023.",
-   "brand": "Mounjaro, Zepbound®"
+   "quote": "Higher doses | | | Phase II | | | Phase II trial initiated in 2023."
   },
   {
    "asset": "Tirzepatide (Mounjaro, Zepbound®)",
@@ -116,8 +112,7 @@
    "indication": "Nonalcoholic steatohepatitis",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "Nonalcoholic steatohepatitis | | | Phase II | | | Announced in 2024 that a Phase II trial met its primary endpoint.",
-   "brand": "Mounjaro, Zepbound®"
+   "quote": "Nonalcoholic steatohepatitis | | | Phase II | | | Announced in 2024 that a Phase II trial met its primary endpoint."
   },
   {
    "asset": "Insulin Efsitora Alfa",
@@ -281,7 +276,7 @@
    "phase": "Filed",
    "phase_raw": "Submitted",
    "region": "U.S., EU, Japan",
-   "quote": "Donanemab | | | Early Alzheimer's disease | | | Submitted | | | Submitted for approval in the U.S., the EU, and Japan in 2023. Granted FDA Breakthrough Therapy designation(4). Phase III trials are ongoing."
+   "quote": "Donanemab | | | Early Alzheimer's disease | | | Submitted | | | Submitted for approval in the U.S., the EU, and Japan in 2023. Granted FDA Breakthrough Therapy designation(4)."
   },
   {
    "asset": "Donanemab",
@@ -314,6 +309,7 @@
    "indication": "Parkinson's disease",
    "phase": "Phase II",
    "phase_raw": "Phase II",
+   "region": "U.S.",
    "quote": "Parkinson's disease | | | Phase II | | | Granted FDA Fast Track designation(2). Phase II trial is ongoing.",
    "mechanism": "Gene Therapy"
   },
@@ -323,6 +319,7 @@
    "indication": "Frontotemporal dementia",
    "phase": "Phase II",
    "phase_raw": "Phase II",
+   "region": "U.S.",
    "quote": "GRN Gene Therapy | | | Frontotemporal dementia | | | Phase II | | | Granted FDA Fast Track designation(2). Phase II trial is ongoing.",
    "mechanism": "Gene Therapy"
   },
@@ -332,8 +329,7 @@
    "indication": "Alzheimer's disease",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "O-GlcNAcase Inh | | | Alzheimer's disease | | | Phase II | | | Phase II trial is ongoing.",
-   "mechanism": "O-GlcNAcase Inh"
+   "quote": "O-GlcNAcase Inh | | | Alzheimer's disease | | | Phase II | | | Phase II trial is ongoing."
   },
   {
    "asset": "OTOF Gene Therapy",
@@ -350,8 +346,7 @@
    "indication": "Pain",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "P2X7 Inhibitor | | | Pain | | | Phase II | | | Phase II trials were completed.",
-   "mechanism": "P2X7 Inhibitor"
+   "quote": "P2X7 Inhibitor | | | Pain | | | Phase II | | | Phase II trials were completed."
   },
   {
    "asset": "SSTR4 Agonist",
@@ -359,28 +354,25 @@
    "indication": "Pain",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "SSTR4 Agonist | | | Pain | | | Phase II | | | Phase II trials are ongoing.",
-   "mechanism": "SSTR4 Agonist"
+   "quote": "SSTR4 Agonist | | | Pain | | | Phase II | | | Phase II trials are ongoing."
   },
   {
    "asset": "Pirtobrutinib (Jaypirca®)",
    "asset_raw": "Pirtobrutinib (Jaypirca®)",
    "indication": "Chronic lymphocytic leukemia",
    "phase": "Approved",
-   "phase_raw": "Approved",
+   "phase_raw": "Approved(5)",
    "region": "U.S.",
-   "quote": "Pirtobrutinib (Jaypirca®) | | | Chronic lymphocytic leukemia | | | Approved(5) | | | FDA granted accelerated approval(5) in the U.S. in 2023. Phase III trials are ongoing.",
-   "brand": "Jaypirca®"
+   "quote": "Pirtobrutinib (Jaypirca®) | | | Chronic lymphocytic leukemia | | | Approved(5) | | | FDA granted accelerated approval(5) in the U.S. in 2023. Phase III trials are ongoing."
   },
   {
    "asset": "Pirtobrutinib (Jaypirca®)",
    "asset_raw": "Pirtobrutinib (Jaypirca®)",
    "indication": "Mantle cell lymphoma",
    "phase": "Approved",
-   "phase_raw": "Approved",
+   "phase_raw": "Approved(5)",
    "region": "U.S., EU, Japan",
-   "quote": "Mantle cell lymphoma | | | Approved(5) | | | FDA granted accelerated approval(5) in the U.S. in 2023. Approved in the EU in 2023. Submitted in Japan in 2023. Phase III trial is ongoing.",
-   "brand": "Jaypirca®"
+   "quote": "Mantle cell lymphoma | | | Approved(5) | | | FDA granted accelerated approval(5) in the U.S. in 2023. Approved in the EU in 2023. Submitted in Japan in 2023. Phase III trial is ongoing."
   },
   {
    "asset": "Imlunestrant",
@@ -412,17 +404,8 @@
    "indication": "a folate receptor alpha antibody drug conjugate for the treatment of ovarian cancer",
    "phase": "Preclinical",
    "phase_raw": "Pre-clinical",
-   "quote": "Mablink Biosciences SAS | | | MBK-103, a folate receptor alpha antibody drug conjugate for the treatment of ovarian cancer | | | December 2023 | | | | | | Pre-clinical",
+   "quote": "Mablink Biosciences SAS | | | MBK-103, a folate receptor alpha antibody drug conjugate for the treatment of ovarian cancer | | | December 2023 | | | | | | Pre-clinical | | | | | | $ | 256.6",
    "partner": "Mablink Biosciences SAS"
-  },
-  {
-   "asset": "Opt-in right for programs targeting PCSK9, ANGPTL3 and an undisclosed liver-mediated, cardiovascular target",
-   "asset_raw": "Opt-in right for programs targeting PCSK9, ANGPTL3 and an undisclosed liver-mediated, cardiovascular target",
-   "indication": "programs targeting PCSK9, ANGPTL3 and an undisclosed liver-mediated, cardiovascular target",
-   "phase": "Phase I",
-   "phase_raw": "Phase I",
-   "quote": "Beam Therapeutics Inc. | | | Opt-in right for programs targeting PCSK9, ANGPTL3 and an undisclosed liver-mediated, cardiovascular target | | | October 2023 | | | | | | Phase I",
-   "partner": "Beam Therapeutics Inc."
   },
   {
    "asset": "DC-806",
@@ -430,7 +413,7 @@
    "indication": "an oral IL-17 inhibitor for the treatment of chronic diseases in immunology",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "DICE Therapeutics, Inc. (DICE) | | | DC-806, an oral IL-17 inhibitor for the treatment of chronic diseases in immunology | | | August 2023 | | | | | | Phase II",
+   "quote": "DICE Therapeutics, Inc. (DICE) | | | DC-806, an oral IL-17 inhibitor for the treatment of chronic diseases in immunology | | | August 2023 | | | | | | Phase II | | | | | | 1,915.5",
    "partner": "DICE Therapeutics, Inc. (DICE)"
   },
   {
@@ -439,7 +422,7 @@
    "indication": "a monoclonal antibody for the treatment of people living with obesity and obesity-related complications",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "Versanis Bio, Inc. (Versanis) | | | Bimagrumab, a monoclonal antibody for the treatment of people living with obesity and obesity-related complications | | | August 2023 | | | | | | Phase II",
+   "quote": "Versanis Bio, Inc. (Versanis) | | | Bimagrumab, a monoclonal antibody for the treatment of people living with obesity and obesity-related complications | | | August 2023 | | | | | | Phase II | | | | | | 604.1",
    "partner": "Versanis Bio, Inc. (Versanis)"
   },
   {
@@ -448,17 +431,8 @@
    "indication": "a Nectin-4 antibody-drug conjugate for the treatment of urothelial cancer",
    "phase": "Preclinical",
    "phase_raw": "Pre-clinical",
-   "quote": "Emergence Therapeutics AG | | | ETx-22, a Nectin-4 antibody-drug conjugate for the treatment of urothelial cancer | | | August 2023 | | | | | | Pre-clinical",
+   "quote": "Emergence Therapeutics AG | | | ETx-22, a Nectin-4 antibody-drug conjugate for the treatment of urothelial cancer | | | August 2023 | | | | | | Pre-clinical | | | | | | 406.5",
    "partner": "Emergence Therapeutics AG"
-  },
-  {
-   "asset": "Pre-clinical targets that could lead to potential new oncology medicines",
-   "asset_raw": "Pre-clinical targets that could lead to potential new oncology medicines",
-   "indication": "pre-clinical targets that could lead to potential new oncology medicines",
-   "phase": "Preclinical",
-   "phase_raw": "Pre-clinical",
-   "quote": "Foghorn Therapeutics Inc. | | | Pre-clinical targets that could lead to potential new oncology medicines | | | December 2021 | | | | | | Pre-clinical",
-   "partner": "Foghorn Therapeutics Inc."
   },
   {
    "asset": "R552",
@@ -466,17 +440,8 @@
    "indication": "a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases",
    "phase": "Phase I",
    "phase_raw": "Phase I",
-   "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I",
+   "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I | | | | | | 125.0",
    "partner": "Rigel Pharmaceuticals, Inc."
-  },
-  {
-   "asset": "Potential in vivo therapies for genetic disorders",
-   "asset_raw": "Potential in vivo therapies for genetic disorders",
-   "indication": "potential in vivo therapies for genetic disorders",
-   "phase": "Preclinical",
-   "phase_raw": "Pre-clinical",
-   "quote": "Precision Biosciences, Inc. | | | Potential in vivo therapies for genetic disorders | | | January 2021 | | | | | | Pre-clinical",
-   "partner": "Precision Biosciences, Inc."
   }
  ],
  "dropped_samples": [
@@ -494,6 +459,51 @@
    "status": "discontinued",
    "quote": "Abemaciclib | | | Prostate cancer | | | Discontinued | | | In 2024, Phase III trials did not meet primary endpoints or were terminated for futility.",
    "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "Opt-in right for programs targeting PCSK9, ANGPTL3 and an undisclosed liver-mediated, cardiovascular target",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "",
+   "phase": "Phase I",
+   "region": "",
+   "mechanism": "",
+   "partner": "Beam Therapeutics Inc.",
+   "trial": "",
+   "status": "active",
+   "quote": "Beam Therapeutics Inc. | | | Opt-in right for programs targeting PCSK9, ANGPTL3 and an undisclosed liver-mediated, cardiovascular target | | | October 2023 | | | | | | Phase I | | | | | | 216.3",
+   "why": "没有适应证"
+  },
+  {
+   "asset": "Pre-clinical targets that could lead to potential new oncology medicines",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "",
+   "phase": "Pre-clinical",
+   "region": "",
+   "mechanism": "",
+   "partner": "Foghorn Therapeutics Inc.",
+   "trial": "",
+   "status": "active",
+   "quote": "Foghorn Therapeutics Inc. | | | Pre-clinical targets that could lead to potential new oncology medicines | | | December 2021 | | | | | | Pre-clinical | | | | | | 316.6",
+   "why": "没有适应证"
+  },
+  {
+   "asset": "Potential in vivo therapies for genetic disorders",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "",
+   "phase": "Pre-clinical",
+   "region": "",
+   "mechanism": "",
+   "partner": "Precision Biosciences, Inc.",
+   "trial": "",
+   "status": "active",
+   "quote": "Precision Biosciences, Inc. | | | Potential in vivo therapies for genetic disorders | | | January 2021 | | | | | | Pre-clinical | | | | | | 107.8",
+   "why": "没有适应证"
   }
  ]
 }

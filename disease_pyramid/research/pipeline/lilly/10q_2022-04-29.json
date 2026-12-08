@@ -10,14 +10,14 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:26Z"
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
  },
  "chars": 208312,
  "chunks": 2,
  "dropped": {
   "药名不在引用和前文里": 2,
-  "阶段原文看不出阶段": 3
+  "阶段原文看不出阶段": 1
  },
  "rows": [
   {
@@ -26,19 +26,10 @@
    "indication": "potential treatment of autoimmune and inflammatory diseases",
    "phase": "Phase I",
    "phase_raw": "Phase I",
-   "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I",
+   "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I | | | | | | 125.0",
    "code": "R552",
    "mechanism": "a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor",
    "partner": "Rigel Pharmaceuticals, Inc."
-  },
-  {
-   "asset": "Potential in vivo therapies for genetic disorders",
-   "asset_raw": "Potential in vivo therapies for genetic disorders",
-   "indication": "genetic disorders",
-   "phase": "Preclinical",
-   "phase_raw": "Pre-clinical",
-   "quote": "Precision Biosciences, Inc. | | | Potential in vivo therapies for genetic disorders | | | January 2021 | | | | | | Pre-clinical | | | | | | 107.8",
-   "partner": "Precision Biosciences, Inc."
   },
   {
    "asset": "Tirzepatide",
@@ -122,7 +113,8 @@
    "indication": "Atopic dermatitis",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Lebrikizumab(1) | | | Atopic dermatitis | | | Phase III | | | Granted FDA Fast Track designation(2). Announced in 2021 that Phase III trials met primary and all key secondary endpoints. Phase III trials are ongoing."
+   "quote": "Lebrikizumab(1) | | | Atopic dermatitis | | | Phase III | | | Granted FDA Fast Track designation(2). Announced in 2021 that Phase III trials met primary and all key secondary endpoints. Phase III trials are ongoing.",
+   "partner": "Almirall, S.A."
   },
   {
    "asset": "CXCR1/2 Ligands Monoclonal Antibody",
@@ -141,12 +133,22 @@
    "quote": "IL-2 Conjugate | | | Systemic lupus erythematosus | | | Phase II | | | Phase II trial is ongoing."
   },
   {
+   "asset": "IL-2 Conjugate",
+   "asset_raw": "IL-2 Conjugate",
+   "indication": "Ulcerative colitis",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "quote": "Ulcerative colitis | | | Discontinued | | | Announced in April 2022 that we have discontinued the Phase II trial due to lack of efficacy based on interim analysis.",
+   "status": "discontinued"
+  },
+  {
    "asset": "Peresolimab (PD-1 MAB Agonist)",
    "asset_raw": "Peresolimab (PD-1 MAB Agonist)",
    "indication": "Rheumatoid arthritis",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "Peresolimab (PD-1 MAB Agonist) | | | Rheumatoid arthritis | | | Phase II | | | Phase II trial is ongoing."
+   "quote": "Peresolimab (PD-1 MAB Agonist) | | | Rheumatoid arthritis | | | Phase II | | | Phase II trial is ongoing.",
+   "mechanism": "PD-1 MAB Agonist"
   },
   {
    "asset": "Donanemab",
@@ -180,7 +182,8 @@
    "phase": "Phase II",
    "phase_raw": "Phase II",
    "quote": "GBA1 Gene Therapy (PR001) | | | Parkinson's disease | | | Phase II | | | Granted FDA Fast Track designation(2). Phase II trials are ongoing.",
-   "code": "PR001"
+   "code": "PR001",
+   "mechanism": "GBA1 Gene Therapy"
   },
   {
    "asset": "GRN Gene Therapy (PR006)",
@@ -189,7 +192,8 @@
    "phase": "Phase II",
    "phase_raw": "Phase II",
    "quote": "GRN Gene Therapy (PR006) | | | Frontotemporal dementia | | | Phase II",
-   "code": "PR006"
+   "code": "PR006",
+   "mechanism": "GRN Gene Therapy"
   },
   {
    "asset": "O-glc-NAcase",
@@ -224,11 +228,20 @@
    "quote": "TRPA1 Antagonist | | | Pain | | | Phase II | | | Phase II trials are ongoing."
   },
   {
+   "asset": "Epiregulin/TGFα MAB",
+   "asset_raw": "Epiregulin/TGFα MAB",
+   "indication": "Chronic pain",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "quote": "Epiregulin/TGFα MAB | | | Chronic pain | | | Discontinued | | | Announced in April 2022 that we have discontinued the Phase II trial because it did not meet criteria for proceeding.",
+   "status": "discontinued"
+  },
+  {
    "asset": "Selpercatinib (Retevmo®)",
    "asset_raw": "Selpercatinib (Retevmo®)",
    "indication": "Lung cancer",
    "phase": "Approved",
-   "phase_raw": "Approved(4)",
+   "phase_raw": "Approved",
    "quote": "Selpercatinib (Retevmo®) | | | Lung cancer | | | Approved(4) | | | Phase III trials are ongoing.",
    "brand": "Retevmo®"
   },
@@ -237,7 +250,7 @@
    "asset_raw": "Selpercatinib (Retevmo®)",
    "indication": "Thyroid cancer",
    "phase": "Approved",
-   "phase_raw": "Approved(4)",
+   "phase_raw": "Approved",
    "quote": "Thyroid cancer",
    "brand": "Retevmo®"
   },
@@ -284,7 +297,8 @@
    "phase": "Approved",
    "phase_raw": "Not approved",
    "region": "U.S.",
-   "quote": "Sintilimab injection(5) | | | Lung cancer | | | Not approved | | | In the first quarter of 2022 the FDA issued a complete response letter indicating that the FDA did not approve the application in its current form and recommended an additional multiregional clinical study be performed. In collaboration with Innovent, we are assessing next steps in the U.S."
+   "quote": "Sintilimab injection(5) | | | Lung cancer | | | Not approved | | | In the first quarter of 2022 the FDA issued a complete response letter indicating that the FDA did not approve the application in its current form and recommended an additional multiregional clinical study be performed. In collaboration with Innovent, we are assessing next steps in the U.S.",
+   "partner": "Innovent Biologics, Inc."
   },
   {
    "asset": "Empagliflozin (Jardiance®)",
@@ -357,43 +371,13 @@
    "why": "药名不在引用和前文里"
   },
   {
-   "asset": "IL-2 Conjugate",
-   "code": "",
-   "inn": "",
-   "brand": "",
-   "indication": "Ulcerative colitis",
-   "phase": "Discontinued",
-   "region": "",
-   "mechanism": "",
-   "partner": "",
-   "trial": "",
-   "status": "discontinued",
-   "quote": "Ulcerative colitis | | | Discontinued | | | Announced in April 2022 that we have discontinued the Phase II trial due to lack of efficacy based on interim analysis.",
-   "why": "阶段原文看不出阶段"
-  },
-  {
-   "asset": "Epiregulin/TGFα MAB",
-   "code": "",
-   "inn": "",
-   "brand": "",
-   "indication": "Chronic pain",
-   "phase": "Discontinued",
-   "region": "",
-   "mechanism": "",
-   "partner": "",
-   "trial": "",
-   "status": "discontinued",
-   "quote": "Epiregulin/TGFα MAB | | | Chronic pain | | | Discontinued | | | Announced in April 2022 that we have discontinued the Phase II trial because it did not meet criteria for proceeding.",
-   "why": "阶段原文看不出阶段"
-  },
-  {
    "asset": "Baricitinib (Olumiant®)",
    "code": "",
    "inn": "",
    "brand": "Olumiant®",
    "indication": "COVID-19",
-   "phase": "Emergency Use Authorization(3)",
-   "region": "U.S., Europe, Japan",
+   "phase": "Emergency Use Authorization",
+   "region": "U.S.",
    "mechanism": "",
    "partner": "",
    "trial": "",

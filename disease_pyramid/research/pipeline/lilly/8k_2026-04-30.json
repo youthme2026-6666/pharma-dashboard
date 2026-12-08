@@ -10,15 +10,13 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:26Z"
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
  },
  "chars": 27297,
  "chunks": 2,
  "dropped": {
-  "阶段原文不在引用和前面的表头里": 1,
-  "适应证不在引用里": 3,
-  "药名不在引用和前文里": 2
+  "阶段原文不在引用和前面的表头里": 1
  },
  "rows": [
   {
@@ -30,17 +28,7 @@
    "region": "US",
    "quote": "FDA approves Lilly's Foundayo™ (orforglipron), the only GLP-1 pill for weight loss that can be taken any time of day without food or water restrictions (announcement)",
    "event": "approval",
-   "note": "美国FDA批准Foundayo作为减重用GLP-1口服药。"
-  },
-  {
-   "asset": "Foundayo (orforglipron)",
-   "asset_raw": "Foundayo (orforglipron)",
-   "indication": "type 2 diabetes and obesity or overweight at increased cardiovascular risk",
-   "phase": "Phase 3",
-   "phase_raw": "Phase 3",
-   "quote": "Pipeline progress included positive Phase 3 results from Foundayo (orforglipron) in adults with type 2 diabetes and obesity or overweight at increased cardiovascular risk,",
-   "event": "readout+",
-   "note": "Foundayo三期试验在合并代谢及心血管风险人群中获阳性结果。"
+   "note": "FDA批准Foundayo作为减重用GLP‑1片剂。"
   },
   {
    "asset": "Olumiant (baricitinib)",
@@ -48,8 +36,37 @@
    "indication": "adolescents with severe alopecia areata",
    "region": "EU",
    "quote": "Lilly's Olumiant (baricitinib) recommended by CHMP for approval of expanded use in the European Union for adolescents with severe alopecia areata (announcement)",
-   "event": "filing",
-   "note": "CHMP建议在欧盟扩大Olumiant用于青少年重度斑秃。"
+   "event": "other",
+   "note": "CHMP建议批准Olumiant在欧盟扩展适应症。"
+  },
+  {
+   "asset": "Foundayo (orforglipron)",
+   "asset_raw": "Foundayo (orforglipron)",
+   "indication": "cardiometabolic health",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ACHIEVE-4",
+   "quote": "ACHIEVE-4, the longest Phase 3 study of Lilly's Foundayo (orforglipron) to date, reaffirmed its cardiovascular and overall safety profile as well as consistent improvements across key measures of cardiometabolic health (announcement)",
+   "event": "readout+",
+   "note": "ACHIEVE-4三期试验证实心血管及代谢安全和获益。"
+  },
+  {
+   "asset": "Jaypirca (pirtobrutinib)",
+   "asset_raw": "Jaypirca (pirtobrutinib)",
+   "indication": "previously treated CLL/SLL",
+   "quote": "Lilly's Jaypirca (pirtobrutinib) significantly extended progression-free survival when added to a venetoclax time-limited regimen in patients with previously treated CLL/SLL (announcement)",
+   "event": "readout+",
+   "note": "Jaypirca联合方案在复治CLL/SLL显著延长PFS。"
+  },
+  {
+   "asset": "Taltz (ixekizumab) plus Zepbound (tirzepatide)",
+   "asset_raw": "Taltz (ixekizumab) plus Zepbound (tirzepatide)",
+   "indication": "adults with psoriatic arthritis and obesity",
+   "phase": "Phase 3b",
+   "phase_raw": "Phase 3b",
+   "quote": "Phase 3b data presented at AAD Annual Meeting show Lilly's Taltz (ixekizumab) plus Zepbound (tirzepatide) delivered superior efficacy for adults with psoriatic arthritis and obesity (announcement)",
+   "event": "readout+",
+   "note": "三期b数据显示联合用药在银关节炎合并肥胖中疗效更优。"
   },
   {
    "asset": "EBGLYSS (lebrikizumab-lbkz)",
@@ -57,7 +74,7 @@
    "indication": "moderate-to-severe atopic dermatitis",
    "quote": "Lilly's EBGLYSS (lebrikizumab-lbkz) delivered up to four years of durable disease control for patients with moderate-to-severe atopic dermatitis (announcement)",
    "event": "other",
-   "note": "EBGLYSS在中重度特应性皮炎中可提供最长四年的持久病情控制。"
+   "note": "EBGLYSS在中重度特应性皮炎中显示最长四年持久控制。"
   },
   {
    "asset": "retatrutide",
@@ -67,7 +84,7 @@
    "phase_raw": "Phase 3",
    "quote": "Lilly's triple agonist, retatrutide, demonstrated significant reductions in A1C and weight in first Phase 3 trial for treatment of type 2 diabetes (announcement)",
    "event": "readout+",
-   "note": "retatrutide首个2型糖尿病三期试验显著降低HbA1c和体重。"
+   "note": "首个三期试验中retatrutide显著降低HbA1c和体重。"
   },
   {
    "asset": "EBGLYSS (lebrikizumab-lbkz)",
@@ -77,7 +94,15 @@
    "phase_raw": "Phase 3",
    "quote": "Lilly's EBGLYSS (lebrikizumab-lbkz) is the first and only selective IL-13 inhibitor to deliver positive Phase 3 outcomes in patients aged six months to 18 years with moderate-to-severe atopic dermatitis (announcement)",
    "event": "readout+",
-   "note": "EBGLYSS在6个月至18岁中重度特应性皮炎三期试验获阳性结果。"
+   "note": "EBGLYSS在6月龄至18岁中重度特应性皮炎三期试验阳性。"
+  },
+  {
+   "asset": "orforglipron",
+   "asset_raw": "orforglipron",
+   "indication": "type 2 diabetes",
+   "quote": "Lilly's oral GLP-1, orforglipron, delivered superior blood sugar control and weight loss compared to oral semaglutide in head-to-head type 2 diabetes trial published in The Lancet (announcement)",
+   "event": "readout+",
+   "note": "口服GLP‑1 orforglipron在头对头试验中优于口服司美格鲁肽。"
   },
   {
    "asset": "Omvoh (mirikizumab-mrkz)",
@@ -85,83 +110,38 @@
    "indication": "Crohn's disease",
    "quote": "Patients with Crohn's disease maintained steroid-free remission for three years with Lilly's Omvoh (mirikizumab-mrkz) (announcement)",
    "event": "other",
-   "note": "Omvoh可使克罗恩病患者维持三年无激素缓解。"
+   "note": "Omvoh在克罗恩病患者中维持三年无激素缓解。"
+  },
+  {
+   "asset": "Taltz (ixekizumab) and Zepbound (tirzepatide)",
+   "asset_raw": "Taltz (ixekizumab) and Zepbound (tirzepatide)",
+   "indication": "adults with psoriasis and obesity or overweight",
+   "phase": "Phase 3b",
+   "phase_raw": "Phase 3b",
+   "quote": "Lilly's Taltz (ixekizumab) and Zepbound (tirzepatide) used together delivered superior efficacy in first-of-its-kind Phase 3b trial for adults with psoriasis and obesity or overweight (announcement)",
+   "event": "readout+",
+   "note": "三期b试验中二者联用在银屑病合并肥胖/超重疗效更佳。"
   },
   {
    "asset": "Retevmo (selpercatinib)",
    "asset_raw": "Retevmo (selpercatinib)",
    "indication": "early-stage RET fusion-positive lung cancer",
    "quote": "Lilly's Retevmo (selpercatinib) delivers substantial event-free survival benefit as an adjuvant therapy in early-stage RET fusion-positive lung cancer (announcement)",
-   "event": "readout+",
-   "note": "Retevmo在早期RET融合阳性肺癌辅助治疗中显著改善无事件生存。"
+   "event": "other",
+   "note": "Retevmo在早期RET融合阳性肺癌辅助治疗中显著改善EFS。"
   }
  ],
  "dropped_samples": [
   {
    "asset": "Foundayo (orforglipron)",
-   "indication": "obesity, or overweight with weight-related medical problems",
+   "indication": "adults with obesity, or overweight with weight-related medical problems",
    "event": "approval",
    "region": "US",
    "phase": "Approved",
    "trial": "",
-   "note": "美国FDA批准Foundayo用于肥胖或超重患者。",
+   "note": "FDA批准Foundayo用于肥胖或超重成人。",
    "quote": "Regulatory progress included U.S. FDA approval of Foundayo (orforglipron) for adults with obesity, or overweight with weight-related medical problems.",
    "why": "阶段原文不在引用和前面的表头里"
-  },
-  {
-   "asset": "Foundayo (orforglipron)",
-   "indication": "adults with type 2 diabetes",
-   "event": "readout+",
-   "region": "",
-   "phase": "Phase 3",
-   "trial": "",
-   "note": "口服GLP-1或弗格利普隆在糖尿病三期头对头试验优于口服司美格鲁肽。",
-   "quote": "Lilly's oral GLP-1, orforglipron, delivered superior blood sugar control and weight loss compared to oral semaglutide in head-to-head type 2 diabetes trial published in The Lancet (announcement)",
-   "why": "适应证不在引用里"
-  },
-  {
-   "asset": "Foundayo (orforglipron)",
-   "indication": "adults with type 2 diabetes and obesity or overweight at increased cardiovascular risk",
-   "event": "readout+",
-   "region": "",
-   "phase": "Phase 3",
-   "trial": "ACHIEVE-4",
-   "note": "ACHIEVE-4三期试验重申Foundayo心血管及整体安全性并改善代谢指标。",
-   "quote": "ACHIEVE-4, the longest Phase 3 study of Lilly's Foundayo (orforglipron) to date, reaffirmed its cardiovascular and overall safety profile as well as consistent improvements across key measures of cardiometabolic health (announcement)",
-   "why": "适应证不在引用里"
-  },
-  {
-   "asset": "Jaypirca (pirtobrutinib) + venetoclax + rituximab",
-   "indication": "relapsed or refractory CLL or SLL",
-   "event": "readout+",
-   "region": "",
-   "phase": "Phase 3",
-   "trial": "",
-   "note": "Jaypirca联合方案在复发/难治CLL/SLL中显著延长无进展生存。",
-   "quote": "Lilly's Jaypirca (pirtobrutinib) significantly extended progression-free survival when added to a venetoclax time-limited regimen in patients with previously treated CLL/SLL (announcement)",
-   "why": "适应证不在引用里"
-  },
-  {
-   "asset": "Taltz (ixekizumab) + Zepbound (tirzepatide)",
-   "indication": "psoriatic arthritis and obesity",
-   "event": "readout+",
-   "region": "",
-   "phase": "Phase 3b",
-   "trial": "",
-   "note": "Taltz加Zepbound在银屑病关节炎合并肥胖成人中显著优效。",
-   "quote": "Phase 3b data presented at AAD Annual Meeting show Lilly's Taltz (ixekizumab) plus Zepbound (tirzepatide) delivered superior efficacy for adults with psoriatic arthritis and obesity (announcement)",
-   "why": "药名不在引用和前文里"
-  },
-  {
-   "asset": "Taltz (ixekizumab) + Zepbound (tirzepatide)",
-   "indication": "psoriasis and obesity or overweight",
-   "event": "readout+",
-   "region": "",
-   "phase": "Phase 3b",
-   "trial": "",
-   "note": "Taltz联合Zepbound在银屑病合并肥胖或超重成人三期b试验中优效。",
-   "quote": "Lilly's Taltz (ixekizumab) and Zepbound (tirzepatide) used together delivered superior efficacy in first-of-its-kind Phase 3b trial for adults with psoriasis and obesity or overweight (announcement)",
-   "why": "药名不在引用和前文里"
   }
  ]
 }

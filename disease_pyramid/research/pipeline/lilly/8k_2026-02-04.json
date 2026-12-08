@@ -10,14 +10,13 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:26Z"
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
  },
  "chars": 28005,
  "chunks": 2,
  "dropped": {
-  "药名不在引用和前文里": 1,
-  "阶段原文不在引用和前面的表头里": 1,
+  "阶段原文不在引用和前面的表头里": 2,
   "适应证不在引用里": 3
  },
  "rows": [
@@ -28,7 +27,7 @@
    "region": "US",
    "quote": "Regulatory progress included FDA approval of Kwikpen for tirzepatide and an expanded indication for Jaypirca, and submissions for orforglipron for obesity to regulatory authorities in the U.S. and Japan and for obesity and type 2 diabetes in the EU.",
    "event": "filing",
-   "note": "已向美国监管机构递交orforglipron肥胖适应症。"
+   "note": "orforglipron已向美国提交肥胖适应症申请。"
   },
   {
    "asset": "orforglipron",
@@ -37,7 +36,7 @@
    "region": "JP",
    "quote": "Regulatory progress included FDA approval of Kwikpen for tirzepatide and an expanded indication for Jaypirca, and submissions for orforglipron for obesity to regulatory authorities in the U.S. and Japan and for obesity and type 2 diabetes in the EU.",
    "event": "filing",
-   "note": "已向日本监管机构递交orforglipron肥胖适应症。"
+   "note": "orforglipron已向日本提交肥胖适应症申请。"
   },
   {
    "asset": "orforglipron",
@@ -46,7 +45,7 @@
    "region": "EU",
    "quote": "Regulatory progress included FDA approval of Kwikpen for tirzepatide and an expanded indication for Jaypirca, and submissions for orforglipron for obesity to regulatory authorities in the U.S. and Japan and for obesity and type 2 diabetes in the EU.",
    "event": "filing",
-   "note": "已向欧盟监管机构递交orforglipron肥胖适应症。"
+   "note": "orforglipron已向欧盟提交肥胖适应症申请。"
   },
   {
    "asset": "orforglipron",
@@ -55,7 +54,7 @@
    "region": "EU",
    "quote": "Regulatory progress included FDA approval of Kwikpen for tirzepatide and an expanded indication for Jaypirca, and submissions for orforglipron for obesity to regulatory authorities in the U.S. and Japan and for obesity and type 2 diabetes in the EU.",
    "event": "filing",
-   "note": "已向欧盟监管机构递交orforglipron 2型糖尿病适应症。"
+   "note": "orforglipron已向欧盟提交2型糖尿病申请。"
   },
   {
    "asset": "sofetabart mipitecan",
@@ -64,17 +63,17 @@
    "region": "US",
    "quote": "Lilly's sofetabart mipitecan receives U.S. FDA's Breakthrough Therapy designation for the treatment of certain patients with platinum-resistant ovarian cancer (announcement)",
    "event": "other",
-   "note": "美国FDA授予该药突破性疗法认定。"
+   "note": "FDA授予sofetabart mipitecan突破性疗法资格。"
   },
   {
    "asset": "Taltz (ixekizumab) and Zepbound (tirzepatide)",
    "asset_raw": "Taltz (ixekizumab) and Zepbound (tirzepatide)",
-   "indication": "adults with active psoriatic arthritis and obesity or overweight",
+   "indication": "active psoriatic arthritis and obesity or overweight",
    "phase": "Phase 3b",
    "phase_raw": "Phase 3b",
    "quote": "Lilly's Taltz (ixekizumab) and Zepbound (tirzepatide) used together delivered superior efficacy in first-of-its-kind Phase 3b trial for adults with active psoriatic arthritis and obesity or overweight (announcement)",
    "event": "readout+",
-   "note": "联合用药的首个IIIb期试验达到优效。"
+   "note": "Taltz与Zepbound联用IIIb期试验达到优效。"
   },
   {
    "asset": "Inluriyo (imlunestrant)",
@@ -82,7 +81,7 @@
    "indication": "ER+, HER2- advanced breast cancer",
    "quote": "Updated data for Lilly's Inluriyo™ (imlunestrant) reinforce efficacy results as monotherapy and in combination with Verzenio® (abemaciclib) in ER+, HER2- advanced breast cancer (announcement)",
    "event": "other",
-   "note": "更新数据强化单药及联合治疗的疗效。"
+   "note": "更新数据强化Inluriyo单药及联合疗效。"
   },
   {
    "asset": "Jaypirca (pirtobrutinib)",
@@ -92,30 +91,30 @@
    "phase_raw": "Phase 3",
    "quote": "Lilly's Jaypirca (pirtobrutinib) significantly improved progression-free survival, reducing the risk of progression or death by 80%, versus chemoimmunotherapy in patients with treatment-naïve CLL/SLL (announcement)",
    "event": "readout+",
-   "note": "在初治CLL/SLL中显著提高无进展生存期。"
+   "note": "Jaypirca在初治CLL/SLL III期试验显著延长PFS。"
   },
   {
    "asset": "eloralintide",
    "asset_raw": "eloralintide",
-   "indication": "adults with obesity or overweight",
+   "indication": "obesity or overweight",
    "phase": "Phase 2",
    "phase_raw": "Phase 2",
    "quote": "Lilly's selective amylin agonist, eloralintide, demonstrated meaningful weight loss and favorable tolerability in a Phase 2 study of adults with obesity or overweight (announcement)",
    "event": "readout+",
-   "note": "II期研究显示显著减重且耐受性良好。"
+   "note": "eloralintide在II期肥胖/超重研究中显示减重。"
   }
  ],
  "dropped_samples": [
   {
-   "asset": "tirzepatide Kwikpen",
-   "indication": "Kwikpen for tirzepatide",
+   "asset": "tirzepatide",
+   "indication": "obesity",
    "event": "approval",
    "region": "US",
    "phase": "Approved",
    "trial": "",
-   "note": "美国FDA批准替尔泊肽Kwikpen装置。",
+   "note": "FDA批准tirzepatide的Kwikpen给药装置。",
    "quote": "Regulatory progress included FDA approval of Kwikpen for tirzepatide and an expanded indication for Jaypirca, and submissions for orforglipron for obesity to regulatory authorities in the U.S. and Japan and for obesity and type 2 diabetes in the EU.",
-   "why": "药名不在引用和前文里"
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Jaypirca (pirtobrutinib)",
@@ -124,7 +123,7 @@
    "region": "US",
    "phase": "Approved",
    "trial": "",
-   "note": "美国FDA批准Jaypirca扩展CLL/SLL适应症。",
+   "note": "FDA批准Jaypirca新的CLL/SLL适应症。",
    "quote": "U.S. FDA approves expanded indication for Lilly's Jaypirca (pirtobrutinib), the first and only non-covalent (reversible) BTK inhibitor, for adults with relapsed or refractory CLL/SLL previously treated with a covalent BTK inhibitor (announcement)",
    "why": "阶段原文不在引用和前面的表头里"
   },
@@ -135,7 +134,7 @@
    "region": "",
    "phase": "Phase 3",
    "trial": "",
-   "note": "III期试验显示换用口服GLP‑1后维持减重。",
+   "note": "orforglipron在III期转换治疗试验中维持减重。",
    "quote": "Lilly's orforglipron helped people maintain weight loss after switching from injectable incretins to oral GLP-1 therapy in first-of-its-kind Phase 3 trial (announcement)",
    "why": "适应证不在引用里"
   },
@@ -146,7 +145,7 @@
    "region": "",
    "phase": "Phase 3",
    "trial": "",
-   "note": "首个成功III期试验显示显著减重及止痛。",
+   "note": "retatrutide在首个III期试验中减重并缓解膝OA疼痛。",
    "quote": "Lilly's triple agonist, retatrutide, delivered weight loss of up to an average of 71.2 lbs along with substantial relief from osteoarthritis pain in first successful Phase 3 trial (announcement)",
    "why": "适应证不在引用里"
   },
@@ -157,7 +156,7 @@
    "region": "",
    "phase": "Phase 3",
    "trial": "",
-   "note": "头对头III期研究中达到主要终点。",
+   "note": "Jaypirca在头对头III期研究中达到主要终点。",
    "quote": "Lilly's Jaypirca (pirtobrutinib) met its primary endpoint in first-of-its-kind, head-to-head Phase 3 study versus Imbruvica (ibrutinib) (announcement)",
    "why": "适应证不在引用里"
   }

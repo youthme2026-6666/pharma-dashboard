@@ -10,12 +10,14 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:26Z"
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
  },
  "chars": 31197,
  "chunks": 2,
- "dropped": {},
+ "dropped": {
+  "适应证不在引用里": 2
+ },
  "rows": [
   {
    "asset": "Omvoh (mirikizumab-mrkz)",
@@ -26,7 +28,7 @@
    "region": "US",
    "quote": "Lilly's Omvoh (mirikizumab-mrkz) approved by U.S. FDA as a single-injection maintenance regimen in adults with ulcerative colitis (announcement)",
    "event": "approval",
-   "note": "美国批准Omvoh单次注射维持治疗溃疡性结肠炎。"
+   "note": "美国FDA批准Omvoh单次注射维持给药方案。"
   },
   {
    "asset": "Kisunla (donanemab)",
@@ -37,7 +39,7 @@
    "region": "EU",
    "quote": "Lilly's Kisunla (donanemab) receives marketing authorization by European Commission for the treatment of early symptomatic Alzheimer's disease (announcement)",
    "event": "approval",
-   "note": "欧盟批准Kisunla用于早期症状性阿尔茨海默病。"
+   "note": "欧盟委员会批准Kisunla治疗早期症状期阿尔茨海默病。"
   },
   {
    "asset": "Inluriyo (imlunestrant)",
@@ -48,7 +50,7 @@
    "region": "US",
    "quote": "U.S. FDA approves Inluriyo (imlunestrant) for adults with ER+, HER2-, ESR1-mutated advanced or metastatic breast cancer (announcement)",
    "event": "approval",
-   "note": "美国批准Inluriyo用于特定晚期或转移性乳腺癌。"
+   "note": "美国FDA批准Inluriyo用于特定晚期或转移性乳腺癌成人。"
   },
   {
    "asset": "olomorasib",
@@ -64,8 +66,8 @@
    "asset_raw": "Omvoh (mirikizumab-mrkz)",
    "indication": "ulcerative colitis",
    "quote": "Lilly's Omvoh (mirikizumab-mrkz) demonstrated early and sustained improvement in bowel urgency outcomes for patients with ulcerative colitis (announcement)",
-   "event": "readout+",
-   "note": "Omvoh在溃疡性结肠炎中显示早期且持久的改善。"
+   "event": "other",
+   "note": "Omvoh在溃疡性结肠炎中显示早期且持久的排便急迫改善。"
   },
   {
    "asset": "EBGLYSS (lebrikizumab-lbkz)",
@@ -73,7 +75,7 @@
    "indication": "moderate-to-severe atopic dermatitis",
    "quote": "Lilly's EBGLYSS (lebrikizumab-lbkz) delivered durable disease control when administered once every eight weeks in patients with moderate-to-severe atopic dermatitis (announcement)",
    "event": "readout+",
-   "note": "EBGLYSS在中重度特应性皮炎中实现持久疾病控制。"
+   "note": "EBGLYSS在中重度特应性皮炎患者中实现持久疾病控制。"
   },
   {
    "asset": "Verzenio (abemaciclib)",
@@ -81,7 +83,7 @@
    "indication": "HR+, HER2-, high-risk early breast cancer",
    "quote": "Lilly's Verzenio (abemaciclib) prolonged survival in HR+, HER2-, high-risk early breast cancer with two years of treatment (announcement)",
    "event": "readout+",
-   "note": "Verzenio在高危早期乳腺癌中延长生存。"
+   "note": "Verzenio在高危早期乳腺癌中延长生存期。"
   },
   {
    "asset": "orforglipron",
@@ -91,7 +93,7 @@
    "phase_raw": "Phase 3",
    "quote": "Lilly’s oral GLP-1, orforglipron, demonstrated superior glycemic control in two successful Phase 3 trials, reconfirming its potential as a foundational treatment in type 2 diabetes (announcement)",
    "event": "readout+",
-   "note": "orforglipron在两项三期2型糖尿病试验中控糖优于对照。"
+   "note": "口服GLP-1或forglipron在两项3期糖尿病试验中显示优效。"
   },
   {
    "asset": "Mounjaro (tirzepatide)",
@@ -101,22 +103,17 @@
    "phase_raw": "Phase 3",
    "quote": "Lilly's Mounjaro (tirzepatide), a GIP/GLP-1 dual receptor agonist, reduced A1C by an average of 2.2% in a Phase 3 trial of children and adolescents with type 2 diabetes (announcement)",
    "event": "readout+",
-   "note": "Mounjaro在三期儿青少年2型糖尿病试验中平均降糖2.2%。"
+   "note": "Mounjaro在儿童及青少年2型糖尿病3期试验中平均降糖2.2%。"
   },
   {
    "asset": "orforglipron",
    "asset_raw": "orforglipron",
-   "quote": "Lilly's oral GLP-1, orforglipron, superior to oral semaglutide in head-to-head trial (announcement)",
+   "indication": "obesity",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Lilly's oral GLP-1, orforglipron, is successful in third Phase 3 trial, triggering global regulatory submissions this year for the treatment of obesity (announcement)",
    "event": "readout+",
-   "note": "orforglipron在与口服司美格鲁肽头对头试验中表现更优。"
-  },
-  {
-   "asset": "orforglipron",
-   "asset_raw": "orforglipron",
-   "trial": "ATTAIN-1",
-   "quote": "Lilly's oral GLP-1, orforglipron, demonstrated meaningful weight loss and cardiometabolic improvements in complete ATTAIN-1 results published in The New England Journal of Medicine (announcement)",
-   "event": "readout+",
-   "note": "ATTAIN-1结果显示orforglipron可显著减重并改善心代谢指标。"
+   "note": "口服GLP-1或forglipron第三项肥胖3期试验成功，将触发全球申报。"
   },
   {
    "asset": "Jaypirca (pirtobrutinib)",
@@ -129,23 +126,36 @@
   {
    "asset": "orforglipron",
    "asset_raw": "orforglipron",
-   "indication": "obesity",
-   "phase": "Phase 3",
-   "phase_raw": "Phase 3",
-   "quote": "Lilly's oral GLP-1, orforglipron, is successful in third Phase 3 trial, triggering global regulatory submissions this year for the treatment of obesity (announcement)",
-   "event": "readout+",
-   "note": "第三项orforglipron三期肥胖试验成功，将触发全球申报。"
-  },
-  {
-   "asset": "orforglipron",
-   "asset_raw": "orforglipron",
-   "indication": "obesity",
+   "indication": "type 2 diabetes and obesity",
    "phase": "Phase 3",
    "phase_raw": "Phase 3",
    "quote": "Pipeline progress included positive results in four Phase 3 trials of orforglipron, across type 2 diabetes and obesity, with plans to submit to global regulatory authorities by the end of the year for the treatment of obesity.",
-   "event": "other",
-   "note": "四项orforglipron三期试验成功，计划年底启动全球肥胖适应症申报。"
+   "event": "readout+",
+   "note": "或forglipron在四项3期糖尿病和肥胖试验中获得阳性结果。"
   }
  ],
- "dropped_samples": []
+ "dropped_samples": [
+  {
+   "asset": "orforglipron",
+   "indication": "type 2 diabetes",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "或forglipron在头对头试验中优于口服司美格鲁肽。",
+   "quote": "Lilly's oral GLP-1, orforglipron, superior to oral semaglutide in head-to-head trial (announcement)",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "orforglipron",
+   "indication": "obesity",
+   "event": "readout+",
+   "region": "",
+   "phase": "",
+   "trial": "ATTAIN-1",
+   "note": "ATTAIN-1结果显示或forglipron带来显著减重和心代谢改善。",
+   "quote": "Lilly's oral GLP-1, orforglipron, demonstrated meaningful weight loss and cardiometabolic improvements in complete ATTAIN-1 results published in The New England Journal of Medicine (announcement)",
+   "why": "适应证不在引用里"
+  }
+ ]
 }

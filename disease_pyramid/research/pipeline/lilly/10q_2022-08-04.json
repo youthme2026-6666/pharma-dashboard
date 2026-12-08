@@ -10,20 +10,21 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:26Z"
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
  },
  "chars": 245465,
  "chunks": 2,
  "dropped": {
   "药名不在引用和前文里": 1,
+  "阶段原文看不出阶段": 1,
   "引用不在原文里": 1
  },
  "rows": [
   {
    "asset": "R552",
    "asset_raw": "R552",
-   "indication": "potential treatment of autoimmune and inflammatory diseases",
+   "indication": "autoimmune and inflammatory diseases",
    "phase": "Phase I",
    "phase_raw": "Phase I",
    "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I | | | | | | 125.0",
@@ -46,8 +47,7 @@
    "indication": "Type 2 diabetes",
    "phase": "Approved",
    "phase_raw": "Approved",
-   "quote": "Tirzepatide (Mounjaro®) | | | Type 2 diabetes | | | Approved | | | Approved in the U.S. in the second quarter of 2022. Submitted in Europe and Japan in 2021.",
-   "brand": "Mounjaro®"
+   "quote": "Tirzepatide (Mounjaro®) | | | Type 2 diabetes | | | Approved | | | Approved in the U.S. in the second quarter of 2022."
   },
   {
    "asset": "Tirzepatide (Mounjaro®)",
@@ -55,8 +55,7 @@
    "indication": "Heart failure with preserved ejection fraction",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Heart failure with preserved ejection fraction | | | Phase III | | | Phase III trials are ongoing.",
-   "brand": "Mounjaro®"
+   "quote": "Heart failure with preserved ejection fraction | | | Phase III | | | Phase III trials are ongoing."
   },
   {
    "asset": "Tirzepatide (Mounjaro®)",
@@ -64,8 +63,7 @@
    "indication": "Obesity",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Obesity | | | Phase III | | | Announced in the second quarter of 2022 that the initial Phase III trial met co-primary and all key secondary endpoints. Phase III trials are ongoing.",
-   "brand": "Mounjaro®"
+   "quote": "Obesity | | | Phase III | | | Announced in the second quarter of 2022 that the initial Phase III trial met co-primary and all key secondary endpoints. Phase III trials are ongoing."
   },
   {
    "asset": "Tirzepatide (Mounjaro®)",
@@ -73,8 +71,7 @@
    "indication": "Obstructive sleep apnea",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Obstructive sleep apnea | | | Phase III | | | Phase III trial initiated in July 2022.",
-   "brand": "Mounjaro®"
+   "quote": "Obstructive sleep apnea | | | Phase III | | | Phase III trial initiated in July 2022."
   },
   {
    "asset": "Tirzepatide (Mounjaro®)",
@@ -82,8 +79,7 @@
    "indication": "Nonalcoholic steatohepatitis",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "Nonalcoholic steatohepatitis | | | Phase II | | | Phase II trial is ongoing.",
-   "brand": "Mounjaro®"
+   "quote": "Nonalcoholic steatohepatitis | | | Phase II | | | Phase II trial is ongoing."
   },
   {
    "asset": "Basal",
@@ -132,7 +128,7 @@
    "indication": "Atopic dermatitis",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Lebrikizumab(1) | | | Atopic dermatitis | | | Phase III | | | Granted FDA Fast Track designation(2). Announced in 2021 and in the second quarter of 2022 that Phase III trials met primary and all key secondary endpoints. Phase III trials are ongoing.",
+   "quote": "Lebrikizumab(1) | | | Atopic dermatitis | | | Phase III | | | Granted FDA Fast Track designation(2).",
    "partner": "Almirall, S.A."
   },
   {
@@ -173,7 +169,7 @@
    "indication": "Early Alzheimer's disease",
    "phase": "Filed",
    "phase_raw": "Submitted",
-   "quote": "Donanemab | | | Early Alzheimer's disease | | | Submitted | | | Granted FDA Breakthrough Therapy designation(3). Submitted in the U.S. in the second quarter of 2022."
+   "quote": "Donanemab | | | Early Alzheimer's disease | | | Submitted | | | Granted FDA Breakthrough Therapy designation(3)."
   },
   {
    "asset": "Donanemab",
@@ -197,7 +193,7 @@
    "indication": "Parkinson's disease",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "GBA1 Gene Therapy (PR001) | | | Parkinson's disease | | | Phase II | | | Granted FDA Fast Track designation(2). Phase II trials are ongoing.",
+   "quote": "GBA1 Gene Therapy (PR001) | | | Parkinson's disease | | | Phase II | | | Granted FDA Fast Track designation(2).",
    "code": "PR001"
   },
   {
@@ -246,18 +242,8 @@
    "asset_raw": "Selpercatinib (Retevmo®)",
    "indication": "Lung cancer",
    "phase": "Approved",
-   "phase_raw": "Approved(4)",
-   "quote": "Selpercatinib (Retevmo®) | | | Lung cancer | | | Approved(4) | | | Phase III trials are ongoing.",
-   "brand": "Retevmo®"
-  },
-  {
-   "asset": "Selpercatinib (Retevmo®)",
-   "asset_raw": "Selpercatinib (Retevmo®)",
-   "indication": "Thyroid cancer",
-   "phase": "Approved",
-   "phase_raw": "Approved(4)",
-   "quote": "Thyroid cancer",
-   "brand": "Retevmo®"
+   "phase_raw": "Approved",
+   "quote": "Selpercatinib (Retevmo®) | | | Lung cancer | | | Approved(4) | | | Phase III trials are ongoing."
   },
   {
    "asset": "Pirtobrutinib (LOXO-305)",
@@ -265,8 +251,7 @@
    "indication": "Mantle cell lymphoma",
    "phase": "Filed",
    "phase_raw": "Submitted",
-   "quote": "Pirtobrutinib (LOXO-305) | | | Mantle cell lymphoma | | | Submitted | | | Submitted in the U.S. in second quarter of 2022.",
-   "code": "LOXO-305"
+   "quote": "Pirtobrutinib (LOXO-305) | | | Mantle cell lymphoma | | | Submitted | | | Submitted in the U.S. in second quarter of 2022."
   },
   {
    "asset": "Pirtobrutinib (LOXO-305)",
@@ -274,8 +259,7 @@
    "indication": "Chronic lymphocytic leukemia",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Chronic lymphocytic leukemia | | | Phase III | | | Phase III trials are ongoing.",
-   "code": "LOXO-305"
+   "quote": "Chronic lymphocytic leukemia | | | Phase III | | | Phase III trials are ongoing."
   },
   {
    "asset": "Pirtobrutinib (LOXO-305)",
@@ -283,8 +267,7 @@
    "indication": "B-cell malignancies",
    "phase": "Phase II",
    "phase_raw": "Phase II",
-   "quote": "B-cell malignancies | | | Phase II | | | Phase II trial is ongoing.",
-   "code": "LOXO-305"
+   "quote": "B-cell malignancies | | | Phase II | | | Phase II trial is ongoing."
   },
   {
    "asset": "Imlunestrant",
@@ -300,8 +283,7 @@
    "indication": "Heart failure with preserved ejection fraction",
    "phase": "Approved",
    "phase_raw": "Approved",
-   "quote": "Empagliflozin (Jardiance®)(1) | | | Heart failure with preserved ejection fraction | | | Approved | | | Approved in the U.S. and Europe in the first quarter of 2022 and in Japan in the second quarter of 2022.",
-   "brand": "Jardiance®"
+   "quote": "Empagliflozin (Jardiance®)(1) | | | Heart failure with preserved ejection fraction | | | Approved | | | Approved in the U.S. and Europe in the first quarter of 2022 and in Japan in the second quarter of 2022."
   },
   {
    "asset": "Empagliflozin (Jardiance®)",
@@ -309,8 +291,7 @@
    "indication": "Chronic kidney disease",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Chronic kidney disease | | | Phase III | | | Granted FDA Fast Track designation(2). In the first quarter of 2022 the Independent Data Monitoring Committee recommended stopping the Phase III trial early due to clear positive efficacy.",
-   "brand": "Jardiance®"
+   "quote": "Chronic kidney disease | | | Phase III | | | Granted FDA Fast Track designation(2)."
   },
   {
    "asset": "Baricitinib (Olumiant®)",
@@ -318,8 +299,7 @@
    "indication": "Alopecia areata",
    "phase": "Approved",
    "phase_raw": "Approved",
-   "quote": "Baricitinib (Olumiant®) | | | Alopecia areata | | | Approved | | | Approved in the U.S., Europe and Japan in the second quarter of 2022.",
-   "brand": "Olumiant®"
+   "quote": "Baricitinib (Olumiant®) | | | Alopecia areata | | | Approved | | | Approved in the U.S., Europe and Japan in the second quarter of 2022."
   },
   {
    "asset": "Baricitinib (Olumiant®)",
@@ -327,8 +307,7 @@
    "indication": "COVID-19",
    "phase": "Approved",
    "phase_raw": "Approved",
-   "quote": "COVID-19 | | | Approved | | | Approved in the U.S. in the second quarter of 2022.",
-   "brand": "Olumiant®"
+   "quote": "COVID-19 | | | Approved | | | Approved in the U.S. in the second quarter of 2022."
   },
   {
    "asset": "Abemaciclib (Verzenio®)",
@@ -336,8 +315,7 @@
    "indication": "Prostate cancer",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Abemaciclib (Verzenio®) | | | Prostate cancer | | | Phase III | | | Phase III trials are ongoing.",
-   "brand": "Verzenio®"
+   "quote": "Abemaciclib (Verzenio®) | | | Prostate cancer | | | Phase III | | | Phase III trials are ongoing."
   }
  ],
  "dropped_samples": [
@@ -347,7 +325,7 @@
    "inn": "",
    "brand": "",
    "indication": "Type 2 diabetes",
-   "phase": "Phase II",
+   "phase": "",
    "region": "",
    "mechanism": "",
    "partner": "",
@@ -355,6 +333,21 @@
    "status": "active",
    "quote": "Type 2 diabetes",
    "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Selpercatinib (Retevmo®)",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "Thyroid cancer",
+   "phase": "",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "Thyroid cancer",
+   "why": "阶段原文看不出阶段"
   },
   {
    "asset": "Sintilimab injection",
@@ -368,7 +361,7 @@
    "partner": "Innovent Biologics, Inc.",
    "trial": "",
    "status": "discontinued",
-   "quote": "Sintilimab injection(5) | | | Lung cancer | | | Not pursuing submission | | | ... Lilly does not plan to further pursue submission.",
+   "quote": "Sintilimab injection(5) | | | Lung cancer | | | Not pursuing submission | | | In the first quarter of 2022 the FDA issued a complete response letter...",
    "why": "引用不在原文里"
   }
  ]

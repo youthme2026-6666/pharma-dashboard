@@ -10,14 +10,14 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:26Z"
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
  },
  "chars": 30165,
  "chunks": 2,
  "dropped": {
   "阶段原文不在引用和前面的表头里": 3,
-  "适应证不在引用里": 1
+  "适应证不在引用里": 2
  },
  "rows": [
   {
@@ -26,8 +26,8 @@
    "indication": "moderately to severely active Crohn's disease in adults",
    "region": "EU",
    "quote": "•FDA approval of Omvoh for the treatment of moderately to severely active Crohn's disease in adults and a recommendation for approval by the European Medicines Agency's Committee for Medicinal Products for Human Use;",
-   "event": "approval",
-   "note": "EMA药品委员会建议在欧盟批准Omvoh该适应证。"
+   "event": "other",
+   "note": "EMA人用药品委员会建议在欧盟批准Omvoh。"
   },
   {
    "asset": "pirtobrutinib",
@@ -38,26 +38,18 @@
    "trial": "BRUIN CLL-321",
    "quote": "•Positive Phase 3 results from the BRUIN CLL-321 trial evaluating pirtobrutinib, a non-covalent (reversible) Bruton's tyrosine kinase (BTK) inhibitor in adult patients with chronic lymphocytic leukemia or small lymphocytic lymphoma (CLL/SLL) previously treated with a covalent BTK inhibitor;",
    "event": "readout+",
-   "note": "BRUIN CLL-321三期试验在既往cBTKi治疗的CLL/SLL成人中取得阳性结果。"
+   "note": "BRUIN CLL-321三期试验获得阳性结果。"
   },
   {
    "asset": "imlunestrant",
    "asset_raw": "imlunestrant",
    "indication": "second-line ER+, HER2- metastatic breast cancer",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
    "trial": "EMBER-3",
    "quote": "•Presentation and publication of the EMBER-3 study showing that imlunestrant (oral SERD), in patients with second-line ER+, HER2- metastatic breast cancer, reduced the risk of progression or death as a monotherapy in patients with ESR1 mutations, and in combination with Verzenio, regardless of ESR1 mutation status;",
-   "event": "readout+",
-   "note": "EMBER-3研究显示imlunestrant在该乳腺癌中降低进展或死亡风险。"
-  },
-  {
-   "asset": "muvalaplin",
-   "asset_raw": "muvalaplin",
-   "indication": "a genetically inherited risk factor for heart disease",
-   "phase": "Phase 2",
-   "phase_raw": "Phase 2",
-   "quote": "•Positive Phase 2 results for muvalaplin, an investigational once-daily, orally administered selective inhibitor of lipoprotein(a) [Lp(a)], a genetically inherited risk factor for heart disease;",
-   "event": "readout+",
-   "note": "muvalaplin在针对遗传性心脏病风险因子的二期试验中取得阳性结果。"
+   "event": "other",
+   "note": "EMBER-3结果发表，显示imlunestrant降低进展或死亡风险。"
   }
  ],
  "dropped_samples": [
@@ -79,7 +71,7 @@
    "region": "US",
    "phase": "Approved",
    "trial": "",
-   "note": "Omvoh在美国获批用于成人中重度活动性克罗恩病。",
+   "note": "Omvoh在美国获批用于成人中重度活动期克罗恩病。",
    "quote": "•FDA approval of Omvoh for the treatment of moderately to severely active Crohn's disease in adults and a recommendation for approval by the European Medicines Agency's Committee for Medicinal Products for Human Use;",
    "why": "阶段原文不在引用和前面的表头里"
   },
@@ -90,7 +82,7 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "",
-   "note": "Kisunla在中国获批治疗早期症状性阿尔茨海默病。",
+   "note": "Kisunla在中国获批用于早期有症状阿尔茨海默病。",
    "quote": "•Approval of Kisunla in China for the treatment of early symptomatic Alzheimer's disease;",
    "why": "阶段原文不在引用和前面的表头里"
   },
@@ -101,8 +93,19 @@
    "region": "",
    "phase": "Phase 3b",
    "trial": "SURMOUNT-5",
-   "note": "SURMOUNT-5试验中Zepbound对肥胖显示更大减重效果。",
+   "note": "SURMOUNT-5三期b研究显示Zepbound减重优于Wegovy。",
    "quote": "•Positive topline results from the SURMOUNT-5 Phase 3b open-label randomized trial in which Zepbound (tirzepatide) showed a 47% greater relative weight loss compared to Wegovy (semaglutide) head-to-head;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "muvalaplin",
+   "indication": "elevated lipoprotein(a) [Lp(a)]",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "muvalaplin二期试验取得阳性结果。",
+   "quote": "•Positive Phase 2 results for muvalaplin, an investigational once-daily, orally administered selective inhibitor of lipoprotein(a) [Lp(a)], a genetically inherited risk factor for heart disease;",
    "why": "适应证不在引用里"
   }
  ]

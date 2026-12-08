@@ -10,13 +10,13 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:26Z"
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
  },
  "chars": 529637,
  "chunks": 7,
  "dropped": {
-  "阶段原文看不出阶段": 1
+  "阶段原文看不出阶段": 2
  },
  "rows": [
   {
@@ -94,22 +94,6 @@
    "phase": "Phase II",
    "phase_raw": "Phase II",
    "quote": "Retatrutide | | | Obesity | | | Phase II | | | Phase II trials were recently completed."
-  },
-  {
-   "asset": "Lebrikizumab",
-   "asset_raw": "Lebrikizumab",
-   "indication": "Atopic dermatitis",
-   "phase": "Filed",
-   "phase_raw": "Submitted",
-   "quote": "Lebrikizumab(1) | | | Atopic dermatitis | | | Submitted | | | Submitted in the U.S. and Europe in 2022. Phase III trials are ongoing."
-  },
-  {
-   "asset": "Mirikizumab",
-   "asset_raw": "Mirikizumab",
-   "indication": "Ulcerative colitis",
-   "phase": "Filed",
-   "phase_raw": "Submitted",
-   "quote": "Mirikizumab | | | Ulcerative colitis | | | Submitted | | | Submitted in the U.S., Europe, and Japan in 2022."
   },
   {
    "asset": "Mirikizumab",
@@ -231,6 +215,7 @@
    "indication": "Mantle cell lymphoma",
    "phase": "Approved",
    "phase_raw": "Approved(4)",
+   "region": "U.S.",
    "quote": "Pirtobrutinib (JaypircaTM) | | | Mantle cell lymphoma | | | Approved(4) | | | FDA granted accelerated approval(4) in the U.S. in January 2023. Phase III trial is ongoing.",
    "brand": "JaypircaTM"
   },
@@ -292,8 +277,10 @@
    "indication": "Chronic kidney disease",
    "phase": "Filed",
    "phase_raw": "Submitted",
+   "region": "U.S. and Europe",
    "quote": "Empagliflozin (Jardiance®)(1) | | | Chronic kidney disease | | | Submitted | | | Granted FDA Fast Track designation(2). Submitted in the U.S. and Europe in January 2023.",
-   "brand": "Jardiance®"
+   "brand": "Jardiance®",
+   "partner": "Boehringer Ingelheim."
   },
   {
    "asset": "Tirzepatide (Mounjaro®)",
@@ -301,6 +288,7 @@
    "indication": "Obesity",
    "phase": "Filed",
    "phase_raw": "Submission initiated",
+   "region": "U.S.",
    "quote": "Tirzepatide (Mounjaro®) | | | Obesity | | | Submission initiated | | | Granted FDA Fast Track designation(2) in 2022. Initiated a rolling submission in the U.S. in 2022. Phase III trials are ongoing.",
    "brand": "Mounjaro®"
   },
@@ -346,18 +334,19 @@
    "indication": "potential treatment of autoimmune and inflammatory diseases",
    "phase": "Phase I",
    "phase_raw": "Phase I",
-   "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I |",
+   "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I | | | | | | 125.0",
+   "code": "R552",
    "mechanism": "a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor",
    "partner": "Rigel Pharmaceuticals, Inc."
   },
   {
    "asset": "Sintilimab injection",
    "asset_raw": "Sintilimab injection",
-   "indication": "an anti-PD-1 monoclonal antibody immuno-oncology medicine, for geographies outside of China",
+   "indication": "immuno-oncology medicine, for geographies outside of China",
    "phase": "Phase III",
    "phase_raw": "Phase III",
    "region": "geographies outside of China",
-   "quote": "Innovent Biologics, Inc. (Innovent) | | | Sintilimab injection, an anti-PD-1 monoclonal antibody immuno-oncology medicine, for geographies outside of China(2) | | | October 2020 | | | | | | Phase III |",
+   "quote": "Innovent Biologics, Inc. (Innovent) | | | Sintilimab injection, an anti-PD-1 monoclonal antibody immuno-oncology medicine, for geographies outside of China(2) | | | October 2020 | | | | | | Phase III | | | | | | 200.0",
    "mechanism": "an anti-PD-1 monoclonal antibody immuno-oncology medicine",
    "partner": "Innovent Biologics, Inc. (Innovent)"
   }
@@ -370,12 +359,27 @@
    "brand": "",
    "indication": "Early Alzheimer's disease",
    "phase": "Complete Response Letter",
-   "region": "",
+   "region": "U.S.",
    "mechanism": "",
    "partner": "",
    "trial": "",
    "status": "active",
-   "quote": "Donanemab | | | Early Alzheimer's disease | | | Complete Response Letter | | | Granted U.S. Food and Drug Administration (FDA) Breakthrough Therapy designation(2).",
+   "quote": "Donanemab | | | Early Alzheimer's disease | | | Complete Response Letter | | | Granted U.S. Food and Drug Administration (FDA) Breakthrough Therapy designation(2). Submitted in the U.S. in 2022 under the accelerated approval pathway. In January 2023, the FDA issued a complete response letter for the accelerated approval submission. Phase III trials are ongoing.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "GBA1 Gene Therapy (PR001)",
+   "code": "PR001",
+   "inn": "",
+   "brand": "",
+   "indication": "GBA1 Gene Therapy",
+   "phase": "",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "discontinued",
+   "quote": "Asset impairment, restructuring, and other special charges recognized during the year ended December 31, 2022 were primarily related to an intangible asset impairment for GBA1 Gene Therapy (PR001), acquired in the Prevail acquisition, as a result of changes in key assumptions used in the valuation due to delays in estimated launch timing.",
    "why": "阶段原文看不出阶段"
   }
  ]

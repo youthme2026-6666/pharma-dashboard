@@ -10,27 +10,18 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:26Z"
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
  },
  "chars": 30791,
  "chunks": 2,
  "dropped": {
-  "阶段原文不在引用和前面的表头里": 1,
+  "阶段原文不在引用和前面的表头里": 2,
   "引用不在原文里": 1,
-  "药名不在引用和前文里": 1,
+  "适应证不在引用里": 1,
   "阶段原文看不出阶段": 1
  },
  "rows": [
-  {
-   "asset": "Jaypirca (pirtobrutinib)",
-   "asset_raw": "Jaypirca (pirtobrutinib)",
-   "indication": "chronic lymphocytic leukemia (CLL)",
-   "region": "EU",
-   "quote": "Lilly's Jaypirca (pirtobrutinib) recommended by CHMP for approval in the European Union for adults with chronic lymphocytic leukemia (CLL) across all lines of therapy (announcement)",
-   "event": "approval",
-   "note": "CHMP建议在欧盟批准Jaypirca用于CLL成年患者。"
-  },
   {
    "asset": "retatrutide",
    "asset_raw": "retatrutide",
@@ -39,15 +30,7 @@
    "phase_raw": "Phase 3",
    "quote": "Pipeline highlights included positive data from three additional Phase 3 trials of retatrutide in obesity.",
    "event": "readout+",
-   "note": "三项额外的3期肥胖试验获得积极结果。"
-  },
-  {
-   "asset": "retatrutide",
-   "asset_raw": "retatrutide",
-   "indication": "obesity and its complications",
-   "quote": "Lilly's triple agonist, retatrutide, drove substantial improvements in weight, A1C, knee osteoarthritis pain, and obstructive sleep apnea, demonstrating its remarkable potential to treat obesity and its complications (announcement)",
-   "event": "readout+",
-   "note": "retatrutide在肥胖及并发症研究中显著改善多项指标。"
+   "note": "三项额外3期肥胖试验获得积极结果。"
   },
   {
    "asset": "olomorasib",
@@ -56,33 +39,55 @@
    "region": "US",
    "quote": "Lilly's olomorasib receives U.S. FDA's Breakthrough Therapy designation for the treatment of previously treated KRAS G12C-mutant advanced pancreatic cancer (announcement)",
    "event": "other",
-   "note": "olomorasib获FDA突破性疗法认定。"
+   "note": "FDA授予olomorasib突破性疗法认定。"
   },
   {
-   "asset": "Foundayo (orforglipron)",
-   "asset_raw": "Foundayo (orforglipron)",
+   "asset": "Jaypirca",
+   "asset_raw": "Jaypirca",
+   "indication": "previously treated CLL/SLL",
+   "quote": "Lilly's Jaypirca (pirtobrutinib) significantly reduced the risk of disease progression or death by 45% when added to a venetoclax time-limited regimen in people with previously treated CLL/SLL (announcement)",
+   "event": "readout+",
+   "note": "Jaypirca联合方案显著降低CLL/SLL进展或死亡风险。"
+  },
+  {
+   "asset": "orforglipron",
+   "asset_raw": "orforglipron",
    "indication": "type 2 diabetes",
-   "phase": "Phase 3",
-   "phase_raw": "Phase 3",
    "quote": "Lilly's oral GLP-1 Foundayo (orforglipron) delivered superior A1C control and weight loss in three pivotal type 2 diabetes trials (announcement)",
    "event": "readout+",
-   "note": "三项关键性2型糖尿病试验中控制血糖和减重优于对照。"
+   "note": "orforglipron在三项关键糖尿病试验中优于对照。"
   },
   {
-   "asset": "Foundayo (orforglipron)",
-   "asset_raw": "Foundayo (orforglipron)",
+   "asset": "orforglipron",
+   "asset_raw": "orforglipron",
    "indication": "women at every stage of menopause",
    "quote": "Lilly's Foundayo (orforglipron), the only oral GLP-1 taken without food or water restrictions, was associated with significant weight loss in women at every stage of menopause (announcement)",
    "event": "readout+",
-   "note": "在各绝经阶段女性中orforglipron显著减重。"
+   "note": "orforglipron在各绝经阶段女性中显著减重。"
   },
   {
-   "asset": "Retevmo (selpercatinib)",
-   "asset_raw": "Retevmo (selpercatinib)",
+   "asset": "retatrutide",
+   "asset_raw": "retatrutide",
+   "indication": "obesity and its complications",
+   "quote": "Lilly's triple agonist, retatrutide, drove substantial improvements in weight, A1C, knee osteoarthritis pain, and obstructive sleep apnea, demonstrating its remarkable potential to treat obesity and its complications (announcement)",
+   "event": "readout+",
+   "note": "retatrutide改善体重、A1C、膝骨关节炎痛及OSA。"
+  },
+  {
+   "asset": "Omvoh",
+   "asset_raw": "Omvoh",
+   "indication": "ulcerative colitis",
+   "quote": "Lilly's Omvoh (mirikizumab-mrkz) is the first and only IL-23p19 to demonstrate durable disease clearance in ulcerative colitis through four years (announcement)",
+   "event": "readout+",
+   "note": "Omvoh在溃疡性结肠炎中实现4年持久缓解。"
+  },
+  {
+   "asset": "RETEVMO",
+   "asset_raw": "RETEVMO",
    "indication": "early-stage RET fusion-positive lung cancer",
    "quote": "Lilly's Retevmo (selpercatinib) demonstrated an 83% reduction in the risk of disease recurrence or death as adjuvant therapy for people with early-stage RET fusion-positive lung cancer (announcement)",
    "event": "readout+",
-   "note": "作为辅助治疗时显著降低早期RET融合阳性肺癌复发或死亡风险。"
+   "note": "Retevmo作为辅助治疗将复发或死亡风险降83%。"
   },
   {
    "asset": "VERVE-102",
@@ -90,15 +95,7 @@
    "indication": "hypercholesterolemia",
    "quote": "A single dose of Lilly's PCSK9 base editor, VERVE-102, reduced PCSK9 by up to 88% and LDL-C by up to 62%, with durable effects supporting its potential as a one-time treatment for hypercholesterolemia (announcement)",
    "event": "readout+",
-   "note": "单次给药VERVE-102显著且持久降低PCSK9和LDL-C。"
-  },
-  {
-   "asset": "Omvoh (mirikizumab-mrkz)",
-   "asset_raw": "Omvoh (mirikizumab-mrkz)",
-   "indication": "ulcerative colitis",
-   "quote": "Lilly's Omvoh (mirikizumab-mrkz) is the first and only IL-23p19 to demonstrate durable disease clearance in ulcerative colitis through four years (announcement)",
-   "event": "readout+",
-   "note": "数据显示Omvoh在溃疡性结肠炎中可维持4年持久缓解。"
+   "note": "单次VERVE-102给药显著、持久降低PCSK9与LDL-C。"
   }
  ],
  "dropped_samples": [
@@ -109,8 +106,19 @@
    "region": "US",
    "phase": "Approved",
    "trial": "",
-   "note": "FDA批准Ebglyss用于中重度特应性皮炎维持治疗。",
+   "note": "FDA批准Ebglyss用于每8周一次维持给药。",
    "quote": "FDA approves Lilly's EBGLYSS® (lebrikizumab-lbkz) for one maintenance dose every eight weeks in patients with moderate-to-severe atopic dermatitis (announcement)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Jaypirca",
+   "indication": "chronic lymphocytic leukemia (CLL) across all lines of therapy",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "CHMP建议欧盟批准Jaypirca用于CLL全治疗线。",
+   "quote": "Lilly's Jaypirca (pirtobrutinib) recommended by CHMP for approval in the European Union for adults with chronic lymphocytic leukemia (CLL) across all lines of therapy (announcement)",
    "why": "阶段原文不在引用和前面的表头里"
   },
   {
@@ -120,20 +128,20 @@
    "region": "US",
    "phase": "",
    "trial": "",
-   "note": "公司已在美国提交orforglipron治疗2型糖尿病的申请。",
+   "note": "公司已在美国提交orforglipron用于2型糖尿病。",
    "quote": "Regulatory progress included ... the submission for orforglipron for type 2 diabetes in the U.S.",
    "why": "引用不在原文里"
   },
   {
-   "asset": "Jaypirca (pirtobrutinib) + venetoclax time-limited regimen",
-   "indication": "previously treated CLL/SLL",
-   "event": "readout+",
+   "asset": "retatrutide",
+   "indication": "obesity and its complications",
+   "event": "other",
    "region": "",
    "phase": "",
    "trial": "",
-   "note": "在既治CLL/SLL中联合方案明显降低进展或死亡风险。",
-   "quote": "Lilly's Jaypirca (pirtobrutinib) significantly reduced the risk of disease progression or death by 45% when added to a venetoclax time-limited regimen in people with previously treated CLL/SLL (announcement)",
-   "why": "药名不在引用和前文里"
+   "note": "完整数据包支持肥胖及并发症的全球注册。",
+   "quote": "The clinical data package is now complete to support global registrations for obesity, obstructive sleep apnea, and knee osteoarthritis pain, with plans to submit a Biologics License Application to the U.S. FDA in the first quarter of 2027.",
+   "why": "适应证不在引用里"
   },
   {
    "asset": "Foundayo and lower-dose Zepbound",
@@ -142,7 +150,7 @@
    "region": "",
    "phase": "late-phase",
    "trial": "",
-   "note": "两项晚期试验显示转换治疗后可维持减重效果。",
+   "note": "两项晚期试验显示维持减重效果良好。",
    "quote": "Lilly's Foundayo and lower-dose Zepbound helped people maintain weight loss after switching from higher doses of injectable incretin therapy in two late-phase trials (announcement)",
    "why": "阶段原文看不出阶段"
   }
