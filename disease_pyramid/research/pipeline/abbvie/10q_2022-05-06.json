@@ -1,0 +1,49 @@
+{
+ "v": 2,
+ "series": "abbvie:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115222000017/abbv-20220331.htm",
+  "title": "10-Q（截至 2022-03-31）",
+  "date": "2022-05-06",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
+ "chars": 170822,
+ "chunks": 3,
+ "dropped": {
+  "没有适应证": 1
+ },
+ "rows": [
+  {
+   "asset": "BoNTE (AGN-151586)",
+   "asset_raw": "BoNTE (AGN-151586)",
+   "indication": "treatment of glabellar lines",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "•In March 2022, AbbVie initiated three Phase 3 clinical trials to evaluate the efficacy and safety of BoNTE (AGN-151586) for the treatment of glabellar lines.",
+   "code": "AGN-151586"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "SDI-118",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "",
+   "phase": "Phase 1b",
+   "region": "",
+   "mechanism": "novel modulators of the synaptic vesicle protein 2A (SV2A)",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "SDI-118 is a small molecule currently in Phase 1b studies, which is being evaluated to target nerve terminals to enhance synaptic efficiency.",
+   "why": "没有适应证"
+  }
+ ]
+}

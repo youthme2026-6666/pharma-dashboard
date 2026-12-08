@@ -1,0 +1,57 @@
+{
+ "v": 2,
+ "series": "abbvie:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115223000023/abbv-20230331.htm",
+  "title": "10-Q（截至 2023-03-31）",
+  "date": "2023-05-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
+ "chars": 167788,
+ "chunks": 3,
+ "dropped": {
+  "没有适应证": 1
+ },
+ "rows": [
+  {
+   "asset": "Skyrizi",
+   "asset_raw": "Skyrizi",
+   "indication": "moderately to severely active ulcerative colitis",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "INSPIRE",
+   "quote": "In March 2023, AbbVie announced positive top-line results from its Phase 3 induction study, INSPIRE, for Skyrizi in patients with moderately to severely active ulcerative colitis met the primary and all secondary endpoints."
+  },
+  {
+   "asset": "epcoritamab",
+   "asset_raw": "epcoritamab",
+   "indication": "newly diagnosed diffuse large B-cell lymphoma",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "In March 2023, AbbVie initiated a Phase 3 clinical trial to evaluate epcoritamab in combination with R-CHOP compared to R-CHOP in patients with newly diagnosed diffuse large B-cell lymphoma."
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "SDI-118",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "",
+   "phase": "Phase 1b",
+   "region": "",
+   "mechanism": "novel modulators of the synaptic vesicle protein 2A",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "SDI-118 is a small molecule currently in Phase 1b studies, which is being evaluated to target nerve terminals to enhance synaptic efficiency.",
+   "why": "没有适应证"
+  }
+ ]
+}

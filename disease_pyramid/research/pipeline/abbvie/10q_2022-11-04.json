@@ -1,0 +1,84 @@
+{
+ "v": 2,
+ "series": "abbvie:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115222000045/abbv-20220930.htm",
+  "title": "10-Q（截至 2022-09-30）",
+  "date": "2022-11-04",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
+ "chars": 218961,
+ "chunks": 2,
+ "dropped": {
+  "没有适应证": 1,
+  "引用不在原文里": 1
+ },
+ "rows": [
+  {
+   "asset": "DJS-002",
+   "asset_raw": "DJS-002",
+   "indication": "Idiopathic Pulmonary Fibrosis and other fibrotic diseases",
+   "phase": "Preclinical",
+   "phase_raw": "preclinical",
+   "quote": "DJS-002 is an LPAR1 antagonist antibody currently in preclinical studies for the treatment of Idiopathic Pulmonary Fibrosis and other fibrotic diseases.",
+   "code": "DJS-002",
+   "mechanism": "LPAR1 antagonist antibody currently in preclinical studies"
+  },
+  {
+   "asset": "Teliso-V",
+   "asset_raw": "Teliso-V",
+   "indication": "previously treated c-Met overexpressing, epidermal growth factor receptor wild type, advanced/metastatic non-squamous non-small cell lung cancer",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "In May 2022, AbbVie initiated a Phase 3 clinical trial to evaluate Teliso-V versus docetaxel for the treatment of patients with previously treated c-Met overexpressing, epidermal growth factor receptor wild type, advanced/metastatic non-squamous non-small cell lung cancer.",
+   "inn": "telisotuzumab vedotin"
+  },
+  {
+   "asset": "BoNTE (AGN-151586)",
+   "asset_raw": "BoNTE (AGN-151586)",
+   "indication": "glabellar lines",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "In March 2022, AbbVie initiated three Phase 3 clinical trials to evaluate the efficacy and safety of BoNTE (AGN-151586) for the treatment of glabellar lines.",
+   "code": "AGN-151586"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "SDI-118",
+   "code": "SDI-118",
+   "inn": "",
+   "brand": "",
+   "indication": "",
+   "phase": "Phase 1b",
+   "region": "",
+   "mechanism": "small molecule currently in Phase 1b studies, which is being evaluated to target nerve terminals to enhance synaptic efficiency",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "SDI-118 is a small molecule currently in Phase 1b studies, which is being evaluated to target nerve terminals to enhance synaptic efficiency.",
+   "why": "没有适应证"
+  },
+  {
+   "asset": "TNB-383B",
+   "code": "TNB-383B",
+   "inn": "",
+   "brand": "",
+   "indication": "relapsed or refractory multiple myeloma (R/R MM)",
+   "phase": "Phase 1",
+   "region": "",
+   "mechanism": "a BCMA-targeting immunotherapeutic... a bispecific antibody that simultaneously targets BCMA and CD3",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "...TNB-383B, a BCMA-targeting immunotherapeutic for the potential treatment of relapsed or refractory multiple myeloma (R/R MM)... based on an interim analysis of an ongoing Phase 1 study...",
+   "why": "引用不在原文里"
+  }
+ ]
+}

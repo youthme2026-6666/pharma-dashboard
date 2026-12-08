@@ -1,0 +1,99 @@
+{
+ "v": 2,
+ "series": "abbvie:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115224000007/abbv-20231231xexhibit991.htm",
+  "title": "8-K 业绩公告（2024-02-02）",
+  "date": "2024-02-02",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
+ "chars": 46982,
+ "chunks": 2,
+ "dropped": {
+  "适应证不在引用里": 2
+ },
+ "rows": [
+  {
+   "asset": "lutikizumab",
+   "asset_raw": "lutikizumab",
+   "indication": "moderate to severe hidradenitis suppurativa (HS)",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "AbbVie announced lutikizumab showed positive results in a Phase 2 trial in adults with moderate to severe hidradenitis suppurativa (HS) who had previously failed anti-TNF therapy.",
+   "event": "readout+",
+   "note": "二期研究在中重度化脓性汗腺炎患者中达阳性结果。"
+  },
+  {
+   "asset": "telisotuzumab-vedotin (Teliso-V)",
+   "asset_raw": "telisotuzumab-vedotin (Teliso-V)",
+   "indication": "advanced/metastatic nonsquamous non-small cell lung cancer (NSCLC)",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "LUMINOSITY",
+   "quote": "AbbVie announced positive topline results from the Phase 2 LUMINOSITY trial evaluating telisotuzumab-vedotin (Teliso-V) in patients with c-Met protein overexpression, epidermal growth factor receptor (EGFR) wild type, advanced/metastatic nonsquamous non-small cell lung cancer (NSCLC).",
+   "event": "readout+",
+   "note": "Teliso-V在晚期/转移性非鳞NSCLC二期试验达阳性。"
+  },
+  {
+   "asset": "Epkinly (epcoritamab)",
+   "asset_raw": "Epkinly (epcoritamab)",
+   "indication": "relapsed/refractory (r/r) follicular lymphoma (FL)",
+   "phase": "Phase 1/2",
+   "phase_raw": "Phase 1/2",
+   "trial": "EPCORE NHL-1",
+   "quote": "AbbVie announced new data for Epkinly (epcoritamab) which showed strong, durable treatment response for patients with difficult-to-treat relapsed/refractory (r/r) follicular lymphoma (FL). Data from the Phase 1/2 EPCORE NHL-1 study showed patients treated with Epkinly experienced 82% ORR including 63% complete response (CR) rate.",
+   "event": "readout+",
+   "note": "EPCORE NHL-1一期/二期研究在复发难治FL中示强劲持久缓解。"
+  },
+  {
+   "asset": "Tepkinly (epcoritamab)",
+   "asset_raw": "Tepkinly (epcoritamab)",
+   "indication": "r/r FL after two or more therapies",
+   "region": "EU",
+   "quote": "Additionally, the U.S. Food and Drug Administration (FDA) granted Breakthrough Therapy Designation (BTD) to Epkinly and the European Medicines Agency (EMA) validated a Type II application for Tepkinly (epcoritamab) for the treatment of adult patients with r/r FL after two or more therapies.",
+   "event": "filing",
+   "note": "EMA确认受理Tepkinly治疗复发难治FL的II类变更申请。"
+  },
+  {
+   "asset": "Produodopa (foslevodopa/foscarbidopa)",
+   "asset_raw": "Produodopa (foslevodopa/foscarbidopa)",
+   "indication": "advanced PD",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "AbbVie announced the launch of Produodopa (foslevodopa/foscarbidopa) in the European Union (EU) for the treatment of advanced PD.",
+   "event": "approval",
+   "note": "欧盟已批准并在高级帕金森病中上市Produodopa。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "lutikizumab",
+   "indication": "hidradenitis suppurativa (HS)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "公司将基于数据把化脓性汗腺炎项目推进至三期。",
+   "quote": "Based on these data, AbbVie will advance its clinical program of lutikizumab in HS to Phase 3.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Epkinly (epcoritamab)",
+   "indication": "relapsed/refractory (r/r) follicular lymphoma (FL)",
+   "event": "other",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "美国FDA授予Epkinly治疗复发难治滤泡淋巴瘤BTD。",
+   "quote": "Additionally, the U.S. Food and Drug Administration (FDA) granted Breakthrough Therapy Designation (BTD) to Epkinly and the European Medicines Agency (EMA) validated a Type II application for Tepkinly (epcoritamab) for the treatment of adult patients with r/r FL after two or more therapies.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

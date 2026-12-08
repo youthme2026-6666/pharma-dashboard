@@ -1,5 +1,7 @@
 {
+ "v": 2,
  "series": "abbvie:8k",
+ "kind": "events",
  "source": {
   "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
   "title": "8-K 业绩公告（2026-10-30）",
@@ -7,102 +9,89 @@
   "kind": "sec",
   "format": "html"
  },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
  "chars": 48490,
  "chunks": 3,
  "dropped": {
-  "引用不在原文里": 7
+  "引用不在原文里": 8
  },
  "rows": [
   {
-   "company": "abbvie",
    "asset": "Skyrizi (risankizumab)",
+   "asset_raw": "Skyrizi (risankizumab)",
    "indication": "moderately to severely active Crohn's disease (CD)",
    "phase": "Approved",
+   "phase_raw": "Approved",
    "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
-   "source_title": "8-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
-   "quote": "AbbVie announced the U.S. Food and Drug Administration (FDA) approved Skyrizi (risankizumab) for subcutaneous (SC) induction in the treatment of moderately to severely active Crohn's disease (CD).",
+   "trial": "AFFIRM",
+   "quote": "AbbVie announced the U.S. Food and Drug Administration (FDA) approved Skyrizi (risankizumab) for subcutaneous (SC) induction in the treatment of moderately to severely active Crohn's disease (CD). The approval offers adult CD patients an additional option for induction of Skyrizi and is supported by positive data from the Phase 3 AFFIRM study.",
    "event": "approval",
-   "note": "FDA批准Skyrizi皮下注射诱导治疗成人中重度CD。；试验：AFFIRM"
+   "note": "美国FDA批准Skyrizi用于CD患者皮下诱导治疗。"
   },
   {
-   "company": "abbvie",
    "asset": "Skyrizi (risankizumab)",
+   "asset_raw": "Skyrizi (risankizumab)",
    "indication": "moderately to severely active CD",
-   "phase": "",
    "region": "EU",
-   "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
-   "source_title": "8-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
    "quote": "Additionally, AbbVie announced it submitted an application to the European Medicines Agency (EMA) seeking approval for Skyrizi for SC induction in the treatment of adult patients with moderately to severely active CD.",
    "event": "filing",
-   "note": "已向EMA递交Skyrizi皮下诱导治疗成人中重度CD申请。"
+   "note": "公司向EMA递交Skyrizi皮下诱导治疗CD的申请。"
   },
   {
-   "company": "abbvie",
+   "asset": "ABBV-466 (Skyrizi + ABBV-382)",
+   "asset_raw": "ABBV-466 (Skyrizi + ABBV-382)",
+   "indication": "moderate to severe CD",
+   "phase": "Phase 2a",
+   "phase_raw": "Phase 2a",
+   "trial": "TARGET-CD",
+   "quote": "Key disclosures included late-breaking results from the Phase 2a TARGET-CD trial for combination therapy ABBV-466 (Skyrizi + ABBV-382) which demonstrated higher endoscopic remission rates than either Skyrizi or ABBV-382 monotherapy at Week 12, the primary endpoint, with remission rates continuing to increase through Week 24 in patients with moderate to severe CD.",
+   "event": "readout+",
+   "note": "IIa期TARGET-CD联合疗法在CD中达主要终点。"
+  },
+  {
    "asset": "Rinvoq",
+   "asset_raw": "Rinvoq",
    "indication": "non-segmental vitiligo (NSV)",
    "phase": "Phase 3",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
-   "source_title": "8-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
-   "quote": "late-breaking presentations from the Phase 3 Viti-Up-1 and Viti-Up-2 studies of Rinvoq in non-segmental vitiligo (NSV), which showed continued facial and total body repigmentation through week 76",
-   "event": "other",
-   "note": "Viti-Up 3期研究显示NSV患者至第76周继续复色。；试验：Viti-Up-1 and Viti-Up-2"
+   "phase_raw": "Phase 3",
+   "trial": "Viti-Up-1 and Viti-Up-2",
+   "quote": "Highlights included late-breaking presentations from the Phase 3 Viti-Up-1 and Viti-Up-2 studies of Rinvoq in non-segmental vitiligo (NSV), which showed continued facial and total body repigmentation through week 76;",
+   "event": "readout+",
+   "note": "III期Viti-Up研究在NSV中显示持续复色效果。"
   },
   {
-   "company": "abbvie",
    "asset": "zumilokibart",
+   "asset_raw": "zumilokibart",
    "indication": "moderate to severe AD",
    "phase": "Phase 2",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
-   "source_title": "8-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
-   "quote": "primary results from the Phase 2 APEX Part B study evaluating zumilokibart in adult patients with moderate to severe AD, which showed all three dose regimens met the primary endpoint with significantly greater improvements in Eczema Area and Severity Index-75 (EASI-75) response rates versus placebo at week 16",
+   "phase_raw": "Phase 2",
+   "trial": "APEX Part B",
+   "quote": "primary results from the Phase 2 APEX Part B study evaluating zumilokibart in adult patients with moderate to severe AD, which showed all three dose regimens met the primary endpoint with significantly greater improvements in Eczema Area and Severity Index-75 (EASI-75) response rates versus placebo at week 16;",
    "event": "readout+",
-   "note": "APEX B期研究中，zumilokibart在中重度AD达主要终点。；试验：APEX Part B"
+   "note": "II期APEX Part B在中重度AD中达到主要终点。"
   },
   {
-   "company": "abbvie",
-   "asset": "Juvmo (tavapadon)",
-   "indication": "Parkinson's disease (PD)",
-   "phase": "Approved",
-   "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
-   "source_title": "8-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
-   "quote": "AbbVie announced the FDA approved Juvmo (tavapadon) tablets as the only selective D1/D5 receptor agonist for the treatment of adults with Parkinson's disease (PD).",
-   "event": "approval",
-   "note": "FDA批准Juvmo用于治疗成人帕金森病。；试验：TEMPO"
-  },
-  {
-   "company": "abbvie",
-   "asset": "Botox Cosmetic (onabotulinumtoxinA)",
-   "indication": "marked to very marked masseter muscle prominence (MMP) associated with masseter muscle activity in adults",
-   "phase": "",
-   "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
-   "source_title": "8-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
-   "quote": "Allergan Aesthetics announced the FDA accepted for review its supplemental BLA for Botox Cosmetic (onabotulinumtoxinA) for the temporary improvement in the appearance of marked to very marked masseter muscle prominence (MMP) associated with masseter muscle activity in adults.",
-   "event": "filing",
-   "note": "FDA已受理Botox Cosmetic用于成人咬肌肥大sBLA。"
-  },
-  {
-   "company": "abbvie",
    "asset": "ABBV-295",
+   "asset_raw": "ABBV-295",
    "indication": "obesity",
    "phase": "Phase 1",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
-   "source_title": "8-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
-   "quote": "At the European Association for the Study of Diabetes (EASD) 2026 Annual Meeting, AbbVie announced detailed Phase 1 data for ABBV-295, a long-acting amylin analog being developed for the treatment of obesity. Data presented demonstrated an approximately 11- to 12-day half-life and dose-proportional increases in plasma exposure, supporting evaluation of ABBV-295 at dosing intervals beyond weekly administration, including every-other-week and monthly regimens. ABBV-295 also showed meaningful body weight reduction and a favorable tolerability profile at all evaluated dose levels, with topline results announced earlier this year. Findings support advancement of ABBV-295 into Phase 2 development for chronic weight management.",
+   "phase_raw": "Phase 1",
+   "quote": "At the European Association for the Study of Diabetes (EASD) 2026 Annual Meeting, AbbVie announced detailed Phase 1 data for ABBV-295, a long-acting amylin analog being developed for the treatment of obesity.",
    "event": "other",
-   "note": "公布一期详细数据并支持推进至二期。"
+   "note": "公布肥胖适应症的Ⅰ期详细数据。"
+  },
+  {
+   "asset": "ABBV-295",
+   "asset_raw": "ABBV-295",
+   "indication": "chronic weight management",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "ABBV-295 also showed meaningful body weight reduction and a favorable tolerability profile at all evaluated dose levels, with topline results announced earlier this year. Findings support advancement of ABBV-295 into Phase 2 development for chronic weight management.",
+   "event": "other",
+   "note": "研究结果支持推进至慢性体重管理Ⅱ期。"
   }
  ],
  "dropped_samples": [
@@ -113,19 +102,19 @@
    "region": "",
    "phase": "Phase 3",
    "trial": "INTREPID",
-   "note": "INTREPID三期试验在中重度HS中达到主要终点。",
-   "quote": "AbbVie announced positive topline results from the Phase 3 INTREPID study evaluating the safety and efficacy of lutikizumab...in adults and adolescents with moderate to severe hidradenitis suppurativa (HS). In the study, lutikizumab met the primary endpoint...",
+   "note": "III期INTREPID试验在HS中达到主要终点。",
+   "quote": "AbbVie announced positive topline results from the Phase 3 INTREPID study evaluating the safety and efficacy of lutikizumab...in adults and adolescents with moderate to severe hidradenitis suppurativa (HS). In the study, lutikizumab met the primary endpoint, achieving a significantly higher response rate...compared with placebo and also met the majority of ranked secondary endpoints...",
    "why": "引用不在原文里"
   },
   {
-   "asset": "ABBV-466 (Skyrizi + ABBV-382)",
-   "indication": "moderate to severe CD",
-   "event": "readout+",
-   "region": "",
-   "phase": "Phase 2a",
-   "trial": "TARGET-CD",
-   "note": "TARGET-CD 2a期中，联合疗法在中重度CD达主要终点。",
-   "quote": "late-breaking results from the Phase 2a TARGET-CD trial for combination therapy ABBV-466 (Skyrizi + ABBV-382) which demonstrated higher endoscopic remission rates than either Skyrizi or ABBV-382 monotherapy at Week 12, the primary endpoint...",
+   "asset": "Juvmo (tavapadon)",
+   "indication": "Parkinson's disease (PD)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "TEMPO",
+   "note": "美国FDA批准Juvmo用于成人帕金森病治疗。",
+   "quote": "AbbVie announced the FDA approved Juvmo (tavapadon) tablets as the only selective D1/D5 receptor agonist for the treatment of adults with Parkinson's disease (PD).... This approval is supported by the Phase 3 TEMPO program, which demonstrated significant improvements in daily functioning, increased \"on\" time without troublesome dyskinesia and a favorable safety profile.",
    "why": "引用不在原文里"
   },
   {
@@ -135,7 +124,7 @@
    "region": "",
    "phase": "Phase 3",
    "trial": "LUNA",
-   "note": "LUNA三期试验中Qulipta在经期偏头痛达主要和全部次要终点。",
+   "note": "III期LUNA试验在经期偏头痛中达到所有研究终点。",
    "quote": "AbbVie announced positive topline results from the Phase 3 LUNA study, which evaluated Qulipta (atogepant)...for the preventive treatment of menstrual migraine in adults. In the study, Qulipta demonstrated statistically significant reductions in migraine days...meeting the primary and all eight ranked secondary endpoints versus placebo.",
    "why": "引用不在原文里"
   },
@@ -146,19 +135,19 @@
    "region": "US",
    "phase": "",
    "trial": "CERVINO",
-   "note": "已向FDA递交etentamig用于复发难治MM的BLA。",
-   "quote": "AbbVie announced submission of a Biologics License Application (BLA) to the FDA for etentamig...for the treatment of patients living with relapsed/refractory multiple myeloma (RRMM). The submission is supported by positive results from the Phase 3 CERVINO study...",
+   "note": "公司向FDA提交etentamig用于复发/难治多发性骨髓瘤的BLA。",
+   "quote": "AbbVie announced submission of a Biologics License Application (BLA) to the FDA for etentamig...for the treatment of patients living with relapsed/refractory multiple myeloma (RRMM). The submission is supported by positive results from the Phase 3 CERVINO study which demonstrated that etentamig achieved significant improvements in overall response rate...and progression-free survival...",
    "why": "引用不在原文里"
   },
   {
    "asset": "Epkinly (epcoritamab) + R-CHOP",
-   "indication": "diffuse large B-cell lymphoma (DLBCL)",
+   "indication": "newly diagnosed patients with diffuse large B-cell lymphoma (DLBCL)",
    "event": "readout+",
    "region": "",
    "phase": "Phase 3",
    "trial": "EPCORE DLBCL-2",
-   "note": "EPCORE DLBCL-2三期显示Epkinly+R-CHOP显著改善PFS。",
-   "quote": "AbbVie and Genmab announced positive topline results from the Phase 3 EPCORE DLBCL-2 trial evaluating fixed treatment duration Epkinly (epcoritamab)...in newly diagnosed patients with diffuse large B-cell lymphoma (DLBCL). The trial demonstrated a statistically significant and clinically meaningful improvement in PFS...",
+   "note": "III期EPCORE DLBCL-2试验在新诊断DLBCL中显著改善PFS。",
+   "quote": "AbbVie and Genmab announced positive topline results from the Phase 3 EPCORE DLBCL-2 trial evaluating fixed treatment duration Epkinly (epcoritamab)...in combination with standard of care...R-CHOP, compared to R-CHOP alone, in newly diagnosed patients with diffuse large B-cell lymphoma (DLBCL). The trial demonstrated a statistically significant and clinically meaningful improvement in PFS...",
    "why": "引用不在原文里"
   },
   {
@@ -168,7 +157,7 @@
    "region": "US",
    "phase": "",
    "trial": "",
-   "note": "FDA授予Temab-A在CRC中的突破性治疗认定。",
+   "note": "FDA授予Temab-A在CRC中的突破性疗法资格。",
    "quote": "AbbVie announced the FDA granted two Breakthrough Therapy Designations (BTDs) for telisotuzumab adizutecan (Temab-A)...in colorectal cancer (CRC) and non-small cell lung cancer (NSCLC).",
    "why": "引用不在原文里"
   },
@@ -179,8 +168,19 @@
    "region": "US",
    "phase": "",
    "trial": "",
-   "note": "FDA授予Temab-A在NSCLC中的突破性治疗认定。",
+   "note": "FDA授予Temab-A在NSCLC中的突破性疗法资格。",
    "quote": "AbbVie announced the FDA granted two Breakthrough Therapy Designations (BTDs) for telisotuzumab adizutecan (Temab-A)...in colorectal cancer (CRC) and non-small cell lung cancer (NSCLC).",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Botox Cosmetic (onabotulinumtoxinA)",
+   "indication": "marked to very marked masseter muscle prominence (MMP) associated with masseter muscle activity in adults",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "FDA已受理肉毒素美容用于成人咬肌肥大型MMP的sBLA。",
+   "quote": "Allergan Aesthetics announced the FDA accepted for review its supplemental BLA for Botox Cosmetic (onabotulinumtoxinA) for the temporary improvement in the appearance of marked to very marked masseter muscle prominence (MMP) associated with masseter muscle activity in adults. The submission is supported by two Phase 3 studies...",
    "why": "引用不在原文里"
   }
  ]

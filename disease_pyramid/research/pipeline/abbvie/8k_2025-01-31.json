@@ -1,0 +1,116 @@
+{
+ "v": 2,
+ "series": "abbvie:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000011/abbv-20241231xexhibit991.htm",
+  "title": "8-K 业绩公告（2025-01-31）",
+  "date": "2025-01-31",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
+ "chars": 44535,
+ "chunks": 2,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 1,
+  "适应证不在引用里": 1,
+  "引用不在原文里": 1
+ },
+ "rows": [
+  {
+   "asset": "Epkinly (epcoritamab)",
+   "asset_raw": "Epkinly (epcoritamab)",
+   "indication": "relapsed or refractory (r/r) follicular lymphoma (FL)",
+   "quote": "At the American Society of Hematology (ASH) Annual Meeting, AbbVie announced updated clinical trial results that showed Epkinly (epcoritamab) combination therapy demonstrated high response rates in adult patients with relapsed or refractory (r/r) follicular lymphoma (FL).",
+   "event": "readout+",
+   "note": "ASH会议更新显示在r/r FL中联合治疗响应率高。"
+  },
+  {
+   "asset": "Epkinly (epcoritamab)",
+   "asset_raw": "Epkinly (epcoritamab)",
+   "indication": "diffuse large B-cell lymphoma (DLBCL)",
+   "quote": "The company also announced new results from two ongoing clinical trials which showed Epkinly induced durable complete responses as monotherapy and combination treatment in patients with diffuse large B-cell lymphoma (DLBCL).",
+   "event": "readout+",
+   "note": "两项DLBCL试验结果显示单药及联合治疗诱导持久CR。"
+  },
+  {
+   "asset": "SIM0500",
+   "asset_raw": "SIM0500",
+   "indication": "multiple myeloma (MM)",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "AbbVie and Simcere Zaiming announced a partnership to develop a novel trispecific antibody candidate in multiple myeloma (MM). This option-to-license agreement will develop SIM0500, an investigational new drug candidate that is currently in Phase 1 clinical trials in patients with r/r MM.",
+   "event": "start",
+   "note": "SIM0500目前处于针对复发/难治MM的Ⅰ期试验中。"
+  },
+  {
+   "asset": "tavapadon",
+   "asset_raw": "tavapadon",
+   "indication": "early Parkinson's disease (PD)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "TEMPO-2",
+   "quote": "AbbVie announced positive topline results from its pivotal Phase 3 TEMPO-2 trial evaluating tavapadon as a flexible-dose monotherapy in early Parkinson's disease (PD). In the study, tavapadon met the primary endpoint, demonstrating a statistically significant improvement from baseline in the Movement Disorder Society - Unified Parkinson’s Disease Rating Scale (MDS-UPDRS) Parts II and III combined score at week 26.",
+   "event": "readout+",
+   "note": "Ⅲ期TEMPO-2试验在早期PD中达到主要终点。"
+  },
+  {
+   "asset": "emraclidine",
+   "asset_raw": "emraclidine",
+   "indication": "schizophrenia",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "EMPOWER",
+   "quote": "AbbVie announced that its two Phase 2 EMPOWER trials investigating emraclidine as a once-daily, oral monotherapy treatment for adults with schizophrenia who are experiencing an acute exacerbation of psychotic symptoms, did not meet their primary endpoint of showing a statistically significant reduction (improvement) in the change from baseline in the Positive and Negative Syndrome Scale (PANSS) total score compared to the placebo group at week 6.",
+   "event": "readout-",
+   "note": "两项Ⅱ期EMPOWER试验在精神分裂症中未达主要终点。"
+  },
+  {
+   "asset": "ALIA-1758",
+   "asset_raw": "ALIA-1758",
+   "indication": "Alzheimer's disease (AD)",
+   "quote": "AbbVie announced that it completed its acquisition of Aliada Therapeutics. The transaction strengthens AbbVie’s neuroscience pipeline and R&D capabilities with the addition of a potential best-in-class disease-modifying therapy for Alzheimer's disease (AD), ALIA-1758, and novel blood-brain barrier (BBB)-crossing technology.",
+   "event": "other",
+   "note": "完成收购Aliada，获得潜在改良AD治疗ALIA-1758。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Elahere (mirvetuximab soravtansine)",
+   "indication": "adult patients with folate receptor-alpha (FRα) positive, platinum-resistant high grade serous epithelial ovarian, fallopian tube or primary peritoneal cancer",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准Elahere用于FRα阳性铂耐受卵巢相关癌。",
+   "quote": "AbbVie announced the European Commission (EC) granted marketing authorization for Elahere (mirvetuximab soravtansine) for the treatment of adult patients with folate receptor-alpha (FRα) positive, platinum-resistant high grade serous epithelial ovarian, fallopian tube or primary peritoneal cancer who have received one to three prior systemic treatment regimens.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "tavapadon",
+   "indication": "early Parkinson's disease (PD)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "公司计划于年内向FDA提交tavapadon NDA。",
+   "quote": "Tavapadon has demonstrated positive results across all three Phase 3 TEMPO trials and AbbVie remains on track to submit a New Drug Application (NDA) to the U.S. Food and Drug Administration (FDA) later this year.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "investigational oral peptide IL23R inhibitor",
+   "indication": "psoriasis (PsO)",
+   "event": "other",
+   "region": "",
+   "phase": "Preclinical",
+   "trial": "",
+   "note": "完成收购Nimble，获得一款银屑病口服IL23R抑制剂。",
+   "quote": "AbbVie announced that it completed its acquisition of Nimble Therapeutics, strengthening AbbVie's pipeline and R&D capabilities. The transaction includes Nimble’s lead asset, an investigational oral peptide IL23R inhibitor in preclinical development for the treatment of psoriasis (PsO)...",
+   "why": "引用不在原文里"
+  }
+ ]
+}

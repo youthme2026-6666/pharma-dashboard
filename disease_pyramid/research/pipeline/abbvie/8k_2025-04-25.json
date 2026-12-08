@@ -1,0 +1,79 @@
+{
+ "v": 2,
+ "series": "abbvie:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000026/abbv-20250331xexhibit991.htm",
+  "title": "8-K 业绩公告（2025-04-25）",
+  "date": "2025-04-25",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
+ "chars": 27058,
+ "chunks": 1,
+ "dropped": {
+  "引用不在原文里": 2,
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "Elahere (mirvetuximab soravtansine-gynx)",
+   "asset_raw": "Elahere (mirvetuximab soravtansine-gynx)",
+   "indication": "folate receptor alpha (FRα)-positive platinum-resistant ovarian cancer (PROC)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "MIRASOL",
+   "quote": "At the Society of Gynecologic Oncology (SGO) Annual Meeting, AbbVie announced final data analysis from the Phase 3 MIRASOL trial evaluating the efficacy and safety of Elahere (mirvetuximab soravtansine-gynx) in women with folate receptor alpha (FRα)-positive platinum-resistant ovarian cancer (PROC) compared to chemotherapy.",
+   "event": "other",
+   "note": "公布MIRASOL三期试验最终数据分析结果。"
+  },
+  {
+   "asset": "trenibotulinumtoxinE (BoNT/E)",
+   "asset_raw": "trenibotulinumtoxinE (BoNT/E)",
+   "indication": "moderate to severe glabellar lines",
+   "region": "US",
+   "quote": "AbbVie announced that it submitted a Biologics License Application (BLA) to the U.S. Food and Drug Administration (FDA) for approval of trenibotulinumtoxinE (BoNT/E) for the treatment of moderate to severe glabellar lines.",
+   "event": "filing",
+   "note": "向FDA提交BLA申请治疗中重度川字纹。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Rinvoq (upadacitinib)",
+   "indication": "giant cell arteritis (GCA) in adult patients",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "SELECT-GCA",
+   "note": "欧盟批准Rinvoq用于治疗成人巨细胞动脉炎。",
+   "quote": "AbbVie announced that the European Commission (EC) granted marketing authorization to Rinvoq (upadacitinib) for the treatment of giant cell arteritis (GCA) in adult patients. The approval was supported by data from the pivotal Phase 3 SELECT-GCA trial...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "GUB014295 (ABBV-295)",
+   "indication": "obesity",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "一期MAD研究A部分显示安全且减重良好。",
+   "quote": "Prior to the close of the agreement, Gubra announced positive interim results from Part A of a Phase 1 multiple ascending dose (MAD) study, which showed that GUB014295 was well tolerated with body weight loss that was sustained in a manner consistent with data from a previously announced single ascending dose (SAD) study.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Emblaveo (aztreonam and avibactam)",
+   "indication": "complicated intra-abdominal infections",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "REVISIT",
+   "note": "FDA批准Emblaveo用于治疗复杂腹腔内感染。",
+   "quote": "AbbVie announced that the FDA approved Emblaveo (aztreonam and avibactam), as the first monobactam/β-lactamase inhibitor combination antibiotic therapy to treat complicated intra-abdominal infections, including those caused by Gram-negative bacteria... as well as clinical trial results from the Phase 3 REVISIT study.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

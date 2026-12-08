@@ -1,0 +1,102 @@
+{
+ "v": 2,
+ "series": "abbvie:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000036/abbv-20250630xexhibit991.htm",
+  "title": "8-K 业绩公告（2025-07-31）",
+  "date": "2025-07-31",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
+ "chars": 40722,
+ "chunks": 2,
+ "dropped": {
+  "引用不在原文里": 3
+ },
+ "rows": [
+  {
+   "asset": "Rinvoq (upadacitinib)",
+   "asset_raw": "Rinvoq (upadacitinib)",
+   "indication": "giant cell arteritis (GCA)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "trial": "SELECT-GCA",
+   "quote": "AbbVie announced the U.S. Food and Drug Administration (FDA) approved Rinvoq (upadacitinib) as the first oral Janus Kinase (JAK) inhibitor approved for the treatment of adults with giant cell arteritis (GCA).",
+   "event": "approval",
+   "note": "FDA批准Rinvoq用于治疗成人GCA。"
+  },
+  {
+   "asset": "Emrelis (telisotuzumab vedotin-tllv)",
+   "asset_raw": "Emrelis (telisotuzumab vedotin-tllv)",
+   "indication": "locally advanced or metastatic, non-squamous non-small cell lung cancer (NSCLC) with high c-Met protein overexpression",
+   "phase": "Approved",
+   "phase_raw": "Accelerated approval",
+   "region": "US",
+   "quote": "AbbVie announced that Emrelis (telisotuzumab vedotin-tllv) was granted accelerated approval by the FDA for the treatment of adult patients with locally advanced or metastatic, non-squamous non-small cell lung cancer (NSCLC) with high c-Met protein overexpression who have received a prior systemic therapy.",
+   "event": "approval",
+   "note": "FDA授予Emrelis加速批准用于特定NSCLC。"
+  },
+  {
+   "asset": "Venclexta (venetoclax) and acalabrutinib combination therapy",
+   "asset_raw": "Venclexta (venetoclax) and acalabrutinib combination therapy",
+   "indication": "chronic lymphocytic leukemia (CLL)",
+   "region": "US",
+   "trial": "AMPLIFY",
+   "quote": "AbbVie announced the submission of a supplemental New Drug Application (sNDA) to the FDA for Venclexta (venetoclax) and acalabrutinib combination therapy for the treatment of chronic lymphocytic leukemia (CLL).",
+   "event": "filing",
+   "note": "已向FDA提交该联合疗法治疗CLL的sNDA。"
+  },
+  {
+   "asset": "Venclexta (venetoclax) in combination with azacitidine",
+   "asset_raw": "Venclexta (venetoclax) in combination with azacitidine",
+   "indication": "newly diagnosed higher-risk myelodysplastic syndrome (MDS)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "VERONA",
+   "quote": "AbbVie announced the global Phase 3 VERONA trial evaluating Venclexta (venetoclax) in combination with azacitidine in the treatment of newly diagnosed higher-risk myelodysplastic syndrome (MDS) did not meet the primary endpoint of overall survival.",
+   "event": "readout-",
+   "note": "VERONA试验未达到总生存期主要终点。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Rinvoq",
+   "indication": "severe alopecia areata (AA)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "UP-AA",
+   "note": "Rinvoq在严重斑秃III期研究达主要终点。",
+   "quote": "AbbVie announced positive topline results from the first of two pivotal studies in the Phase 3 UP-AA clinical program evaluating the safety and efficacy of Rinvoq in adult and adolescent patients with severe alopecia areata (AA). In the study, Rinvoq achieved the primary endpoint...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Qulipta (atogepant)",
+   "indication": "the preventive treatment of migraine",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "TEMPLE",
+   "note": "Qulipta在TEMPLE头对头研究达主要终点。",
+   "quote": "AbbVie announced new data from its Phase 3 TEMPLE head-to-head study evaluating the tolerability, safety and efficacy of Qulipta (atogepant) compared to topiramate for the preventive treatment of migraine in adult patients... Qulipta met the primary endpoint of fewer treatment discontinuations...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Mavyret (glecaprevir/pibrentasvir)",
+   "indication": "acute or chronic hepatitis C virus (HCV)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准Mavyret标签扩展至急性或慢性丙肝。",
+   "quote": "AbbVie announced the FDA approved a label expansion for Mavyret (glecaprevir/pibrentasvir)... Mavyret is the first oral eight-week pangenotypic treatment option approved for people with acute or chronic hepatitis C virus (HCV).",
+   "why": "引用不在原文里"
+  }
+ ]
+}

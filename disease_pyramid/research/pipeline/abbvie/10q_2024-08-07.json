@@ -1,0 +1,181 @@
+{
+ "v": 2,
+ "series": "abbvie:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115224000031/abbv-20240630.htm",
+  "title": "10-Q（截至 2024-06-30）",
+  "date": "2024-08-07",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
+ "chars": 221300,
+ "chunks": 2,
+ "dropped": {
+  "适应证不在引用里": 2,
+  "阶段原文看不出阶段": 1,
+  "引用不在原文里": 1,
+  "阶段原文不在引用和前面的表头里": 1
+ },
+ "rows": [
+  {
+   "asset": "Rinvoq",
+   "asset_raw": "Rinvoq",
+   "indication": "non-segmental vitiligo who are eligible for systemic therapy",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "In January 2024, AbbVie initiated a Phase 3 clinical trial to evaluate Rinvoq in adults and adolescents with non-segmental vitiligo who are eligible for systemic therapy.",
+   "brand": "Rinvoq"
+  },
+  {
+   "asset": "Rinvoq",
+   "asset_raw": "Rinvoq",
+   "indication": "giant cell arteritis (GCA)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "SELECT-GCA",
+   "quote": "In April 2024, AbbVie announced positive top-line results from its Phase 3 SELECT-GCA trial for Rinvoq in combination with a 26-week steroid taper regimen in patients with giant cell arteritis (GCA) achieved its primary endpoint.",
+   "brand": "Rinvoq"
+  },
+  {
+   "asset": "Rinvoq",
+   "asset_raw": "Rinvoq",
+   "indication": "moderate to severe atopic dermatitis",
+   "phase": "Phase 3b/4",
+   "phase_raw": "Phase 3b/4",
+   "trial": "Level-Up",
+   "quote": "In April 2024, AbbVie announced positive top-line results from the head-to-head Phase 3b/4 Level-Up trial evaluating Rinvoq compared to dupilumab in adolescent and adult patients with moderate to severe atopic dermatitis.",
+   "brand": "Rinvoq"
+  },
+  {
+   "asset": "Epkinly",
+   "asset_raw": "Epkinly",
+   "indication": "previously untreated follicular lymphoma (FL)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "In March 2024, AbbVie initiated a Phase 3 clinical trial to evaluate Epkinly in combination with rituximab and lenalidomide in patients with previously untreated follicular lymphoma (FL).",
+   "brand": "Epkinly"
+  },
+  {
+   "asset": "Epkinly",
+   "asset_raw": "Epkinly",
+   "indication": "relapsed or refractory (R/R) FL after two or more lines of prior therapy",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "FDA",
+   "quote": "In June 2024, AbbVie announced that the FDA has approved Epkinly for the treatment of adults with relapsed or refractory (R/R) FL after two or more lines of prior therapy.",
+   "brand": "Epkinly"
+  },
+  {
+   "asset": "Elahere",
+   "asset_raw": "Elahere",
+   "indication": "folate receptor alpha (FRα)-positive, platinum-resistant epithelial ovarian, fallopian tube or primary peritoneal adult cancer",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "FDA",
+   "quote": "In March 2024, AbbVie announced that the FDA granted full approval for Elahere for the treatment of folate receptor alpha (FRα)-positive, platinum-resistant epithelial ovarian, fallopian tube or primary peritoneal adult cancer patients treated with up to three prior therapies.",
+   "brand": "Elahere"
+  },
+  {
+   "asset": "Elahere",
+   "asset_raw": "Elahere",
+   "indication": "FRα positive, platinum-sensitive ovarian cancer",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "PICCOLO",
+   "quote": "In June 2024, AbbVie announced positive topline results from the Phase 2 PICCOLO trial evaluating Elahere monotherapy in heavily pre-treated patients with FRα positive, platinum-sensitive ovarian cancer.",
+   "brand": "Elahere"
+  },
+  {
+   "asset": "ABBV-383",
+   "asset_raw": "ABBV-383",
+   "indication": "R/R multiple myeloma who have received at least two lines of prior therapy",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "CERVINO",
+   "quote": "In June 2024, AbbVie initiated the CERVINO Phase 3 clinical trial to evaluate ABBV-383 monotherapy compared with standard available therapies in adult patients with R/R multiple myeloma who have received at least two lines of prior therapy.",
+   "code": "ABBV-383"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Rinvoq",
+   "code": "",
+   "inn": "",
+   "brand": "Rinvoq",
+   "indication": "giant cell arteritis (GCA)",
+   "phase": "Submitted",
+   "region": "FDA, European Medicines Agency (EMA)",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "In July 2024, AbbVie announced that it has submitted applications for a new indication to the FDA and European Medicines Agency (EMA) for Rinvoq for the treatment of adult patients with GCA.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Lutikizumab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "moderate to severe hidradenitis suppurativa (HS)",
+   "phase": "Phase 3",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "In July 2024, AbbVie initiated a Phase 3 clinical trial to evaluate lutikizumab in adult and adolescent patients with moderate to severe HS.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Tepkinly",
+   "code": "",
+   "inn": "",
+   "brand": "Tepkinly",
+   "indication": "R/R FL after two or more prior therapies",
+   "phase": "conditional marketing authorization",
+   "region": "European Commission",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "In June 2024, AbbVie announced that the EMA Committee for Medicinal Products for Human Use has adopted a positive opinion recommending the conditional marketing authorization of Tepkinly as a monotherapy for the treatment of adult patients with R/R FL after two or more prior therapies.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "Navitoclax",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "R/R myelofibrosis",
+   "phase": "Phase 3",
+   "region": "",
+   "mechanism": "a BCL-XL/BCL-2 inhibitor",
+   "partner": "",
+   "trial": "TRANSFORM-2",
+   "status": "discontinued",
+   "quote": "In April 2024, AbbVie announced its decision to discontinue the Phase 3 TRANSFORM-2 study evaluating navitoclax, a BCL-XL/BCL-2 inhibitor, plus ruxolitinib in patients with R/R myelofibrosis...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "ABBV-951",
+   "code": "ABBV-951",
+   "inn": "",
+   "brand": "Produodopa",
+   "indication": "advanced Parkinson's disease with severe motor fluctuations and hyperkinesia (excessive movement) or dyskinesia (involuntary movement), and when available combinations of Parkinson's medicinal products have not given satisfactory results.",
+   "phase": "launched",
+   "region": "European Union",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "In January 2024, AbbVie announced the launch of Produodopa (ABBV-951) in the European Union for the treatment of advanced Parkinson's disease with severe motor fluctuations and hyperkinesia (excessive movement) or dyskinesia (involuntary movement), and when available combinations of Parkinson's medicinal products have not given satisfactory results.",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

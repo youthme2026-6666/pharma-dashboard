@@ -1,0 +1,157 @@
+{
+ "v": 2,
+ "series": "abbvie:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000047/abbv-20250930xexhibit991.htm",
+  "title": "8-K 业绩公告（2025-10-31）",
+  "date": "2025-10-31",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:12Z"
+ },
+ "chars": 46139,
+ "chunks": 2,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 2,
+  "引用不在原文里": 5,
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "Rinvoq 15 mg",
+   "asset_raw": "Rinvoq 15 mg",
+   "indication": "non-segmental vitiligo (NSV)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "AbbVie announced topline results from two replicate Phase 3 studies evaluating the efficacy and safety of Rinvoq 15 mg in adult and adolescent patients living with non-segmental vitiligo (NSV). In the studies, Rinvoq achieved the co-primary endpoints of 50% reduction in total Vitiligo Area Scoring Index (T-VASI 50) from baseline and 75% reduction in Facial Vitiligo Area Scoring Index (F-VASI 75) from baseline at week 48.",
+   "event": "readout+",
+   "note": "Rinvoq在两项NSV三期重复研究达到联合主要终点。"
+  },
+  {
+   "asset": "tavapadon",
+   "asset_raw": "tavapadon",
+   "indication": "Parkinson's disease (PD)",
+   "region": "US",
+   "trial": "TEMPO",
+   "quote": "AbbVie announced that it submitted a New Drug Application (NDA) to the FDA for tavapadon, a novel selective dopamine D1/D5 receptor partial agonist for the treatment of Parkinson's disease (PD). The submission is supported by data from the Phase 3 TEMPO program, which demonstrated symptomatic improvement across the PD spectrum.",
+   "event": "filing",
+   "note": "公司已向FDA提交tavapadon治疗PD的新药申请。"
+  },
+  {
+   "asset": "Botox (onabotulinumtoxinA)",
+   "asset_raw": "Botox (onabotulinumtoxinA)",
+   "indication": "upper limb essential tremor",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "ELATE",
+   "quote": "AbbVie announced positive topline results from the Phase 2 ELATE trial evaluating the safety and efficacy of Botox (onabotulinumtoxinA) for the treatment of upper limb essential tremor. Botox met the primary endpoint in the Phase 2 trial, demonstrating a statistically significant improvement from baseline in the Tremor Disability Scale-Revised (TREDS-R) total unilateral score compared to placebo. The trial also met all six secondary endpoints.",
+   "event": "readout+",
+   "note": "Botox在ELATE二期试验中达到主要和全部次要终点。"
+  },
+  {
+   "asset": "Epkinly (epcoritamab)",
+   "asset_raw": "Epkinly (epcoritamab)",
+   "indication": "R/R diffuse large B-cell lymphoma (DLBCL)",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "EPCORE NHL-6",
+   "quote": "At the Society of Hematologic Oncology (SOHO) Annual Meeting, AbbVie announced updated results from the Phase 2 EPCORE NHL-6 trial evaluating the feasibility of dosing and monitoring patients in the outpatient setting for the first full dose of Epkinly (epcoritamab) monotherapy in adult patients with R/R diffuse large B-cell lymphoma (DLBCL) who have received at least one prior line of systemic therapy.",
+   "event": "other",
+   "note": "EPCORE NHL-6研究更新结果显示安全性与既往一致。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Rinvoq (upadacitinib)",
+   "indication": "moderately to severely active ulcerative colitis (UC)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准更新Rinvoq在中重度UC的适应证说明。",
+   "quote": "AbbVie announced the U.S. Food and Drug Administration (FDA) approval of a supplemental New Drug Application (sNDA) that updates the indication statement for Rinvoq (upadacitinib) for the treatment of adults with moderately to severely active ulcerative colitis (UC) and moderately to severely active Crohn's disease (CD).",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Rinvoq (upadacitinib)",
+   "indication": "moderately to severely active Crohn's disease (CD)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准更新Rinvoq在中重度CD的适应证说明。",
+   "quote": "AbbVie announced the U.S. Food and Drug Administration (FDA) approval of a supplemental New Drug Application (sNDA) that updates the indication statement for Rinvoq (upadacitinib) for the treatment of adults with moderately to severely active ulcerative colitis (UC) and moderately to severely active Crohn's disease (CD).",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Rinvoq",
+   "indication": "severe alopecia areata (AA)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "UP-AA",
+   "note": "Rinvoq在UP-AA二期关键三期试验达主要终点。",
+   "quote": "AbbVie announced positive topline results from the second of two pivotal studies of the Phase 3 UP-AA clinical program evaluating the safety and efficacy of Rinvoq in adult and adolescent patients with severe alopecia areata (AA). In the study, Rinvoq achieved the primary endpoint, demonstrating that 45.2% and 55.0% of patients with severe AA treated with Rinvoq 15 mg and 30 mg, respectively, reached 80% or more scalp hair coverage at week 24...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Rinvoq",
+   "indication": "moderate to severe rheumatoid arthritis (RA)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3b/4",
+   "trial": "SELECT-SWITCH",
+   "note": "SELECT-SWITCH头对头试验中Rinvoq优于Humira。",
+   "quote": "AbbVie announced positive topline results from the Phase 3b/4 head-to-head SELECT-SWITCH study evaluating the efficacy and safety of Rinvoq compared to Humira (adalimumab) in adult patients with moderate to severe rheumatoid arthritis (RA), who had an inadequate response or intolerance to a single TNF inhibitor other than Humira. In the study, Rinvoq demonstrated superiority versus Humira in the primary endpoint of achieving low disease activity...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "bretisilocin",
+   "indication": "moderate-to-severe major depressive disorder (MDD)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 2a",
+   "trial": "",
+   "note": "bretisilocin在MDD的2a期研究已显示阳性结果。",
+   "quote": "Positive topline results from a Phase 2a study of bretisilocin in MDD were previously announced, demonstrating a clinically impactful and statistically significant reduction in severity of depressive symptoms versus low dose active comparator, as measured by the Montgomery-Åsberg Depression Rating Scale (MADRS) total score.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "pivekimab sunirine (PVEK)",
+   "indication": "blastic plasmacytoid dendritic cell neoplasm (BPDCN)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "CADENZA",
+   "note": "公司已向FDA提交PVEK治疗BPDCN的BLA申请。",
+   "quote": "AbbVie announced submission of a new Biologics License Application (BLA) to the FDA for approval of pivekimab sunirine (PVEK), an investigational antibody-drug conjugate (ADC), for treatment of blastic plasmacytoid dendritic cell neoplasm (BPDCN). The submission is based on data from the Phase 1/2 CADENZA trial...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Temab-A (telisotuzumab adizutecan)",
+   "indication": "advanced, solid tumors",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "在ESMO大会上展示了Temab-A在晚期实体瘤的新数据。",
+   "quote": "At the European Society for Medical Oncology (ESMO) Congress, AbbVie presented new data from its ADC portfolio in patients with difficult-to-treat tumor types. Highlights included three oral presentations for Temab-A (telisotuzumab adizutecan) as a monotherapy or in combination across advanced, solid tumors...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "ABBV-706",
+   "indication": "R/R small cell lung cancer (SCLC)",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "在ESMO大会上公布了ABBV-706治疗复发难治SCLC的新分析。",
+   "quote": "At the European Society for Medical Oncology (ESMO) Congress, AbbVie presented new data from its ADC portfolio in patients with difficult-to-treat tumor types. Highlights included ... as well as new analysis of ABBV-706 for the treatment of R/R small cell lung cancer (SCLC).",
+   "why": "引用不在原文里"
+  }
+ ]
+}
