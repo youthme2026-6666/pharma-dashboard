@@ -102,6 +102,113 @@
   "cmd": "add ruling --json '{\"co\":\"cspc\",\"type\":\"different-asset\",\"a\":\"anbenitamab injection\",\"b\":\"anbentiamab injection\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
  },
  {
+  "id": "6837a43e",
+  "type": "alias-conflict",
+  "co": "novartis",
+  "aid": "novartis.a_novartis_ewf980",
+  "title": "del-desiran 的名字被归成一个资产，但出现了多个通用名：del-desiran、delpacibart etedesiran",
+  "names": [
+   [
+    [
+     "EWF980",
+     "code"
+    ],
+    [
+     "del-desiran",
+     "inn"
+    ],
+    [
+     "delpacibart etedesiran",
+     "inn"
+    ]
+   ]
+  ],
+  "evidence": [],
+  "suggest": "如果其实是两个药，回复“不是”，我把它们分开",
+  "pair": {
+   "a": "del-desiran",
+   "b": "delpacibart etedesiran"
+  },
+  "cmd": "add ruling --json '{\"co\":\"novartis\",\"type\":\"different-asset\",\"a\":\"del-desiran\",\"b\":\"delpacibart etedesiran\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "adbbc101",
+  "type": "alias-conflict",
+  "co": "novartis",
+  "aid": "novartis.a_novartis_lutetium_lu177_vipivotide_te",
+  "title": "lutetium vipivotide tetraxetan 的名字被归成一个资产，但出现了多个通用名：lutetium oxodotreotide、lutetium vipivotide tetraxetan",
+  "names": [
+   [
+    [
+     "177Lu",
+     "other"
+    ],
+    [
+     "177Lu- PSMA-617",
+     "other"
+    ],
+    [
+     "AAA601",
+     "code"
+    ],
+    [
+     "AAA617",
+     "code"
+    ],
+    [
+     "Lutathera",
+     "brand"
+    ],
+    [
+     "Pluvicto",
+     "brand"
+    ],
+    [
+     "lutetium Lu 177 dotatate",
+     "other"
+    ],
+    [
+     "lutetium Lu 177 vipivotide tetraxetan",
+     "other"
+    ],
+    [
+     "lutetium oxodotreotide",
+     "inn"
+    ],
+    [
+     "lutetium vipivotide tetraxetan",
+     "inn"
+    ]
+   ]
+  ],
+  "evidence": [
+   {
+    "date": "2022-02-02",
+    "series": "novartis:20f",
+    "quote": "177Lu- PSMA-617 | | lutetium Lu 177 vipivotide tetraxetan/ lutetium (177Lu) vipivotide tetraxetan | | Radioligand therapy targeting PSMA | | Metastatic castration-resistant prostate cancer, post-taxane11 | | Solid Tumor | | Intravenous infusion | | 2021 | | US/EU registration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036822000010/nvs-20211231.htm"
+   },
+   {
+    "date": "2022-02-02",
+    "series": "novartis:20f",
+    "quote": "177Lu- PSMA-617 | | lutetium Lu 177 vipivotide tetraxetan/ lutetium (177Lu) vipivotide tetraxetan | | Radioligand therapy targeting PSMA | | Metastatic castration-resistant prostate cancer, post-taxane11 | | Solid Tumor | | Intravenous infusion | | 2021 | | US/EU registration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036822000010/nvs-20211231.htm"
+   },
+   {
+    "date": "2025-01-31",
+    "series": "novartis:20f",
+    "quote": "Lutathera | | lutetium Lu 177 dotatate/ lutetium (177Lu) oxodotreotide | | Radioligand therapy targeting SSTR | | Gastroenteropancreatic neuroendocrine tumors, 1st line in G2/3 tumors | | Oncology | | Intravenous infusion | | 2024 | | EU registration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036825000004/nvs-20241231.htm"
+   }
+  ],
+  "suggest": "如果其实是两个药，回复“不是”，我把它们分开",
+  "pair": {
+   "a": "lutetium oxodotreotide",
+   "b": "lutetium vipivotide tetraxetan"
+  },
+  "cmd": "add ruling --json '{\"co\":\"novartis\",\"type\":\"different-asset\",\"a\":\"lutetium oxodotreotide\",\"b\":\"lutetium vipivotide tetraxetan\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
   "id": "ffa51759",
   "type": "same-asset?",
   "co": "az",
@@ -2462,6 +2569,132 @@
   }
  },
  {
+  "id": "df20d2d2",
+  "type": "unlisted",
+  "co": "novartis",
+  "aid": "novartis.atrasentan",
+  "title": "Atrasentan · IgA nephropathy（filed）在 2026-02-04 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-01-31",
+    "series": "novartis:20f",
+    "quote": "EXV811 | | atrasentan | | ETA receptor antagonist | | IgA nephropathy | | Cardiovascular, Renal and Metabolic | | Oral | | 2024 | | US registration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036825000004/nvs-20241231.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Atrasentan",
+   "a": "IgA nephropathy"
+  }
+ },
+ {
+  "id": "defbc764",
+  "type": "unlisted",
+  "co": "novartis",
+  "aid": "novartis.artemether_lumefantrine",
+  "title": "Coartem · Malaria（filed）在 2026-02-04 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-01-31",
+    "series": "novartis:20f",
+    "quote": "Coartem | | artemether + lumefantrine | | PGH-1 (artemisinin combination therapy) | | Malaria, uncomplicated (<5 kg patients) | | Global Health | | Oral | | 2024 | | Registration 1",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036825000004/nvs-20241231.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Coartem",
+   "a": "Malaria"
+  }
+ },
+ {
+  "id": "6912feb1",
+  "type": "unlisted",
+  "co": "novartis",
+  "aid": "novartis.artemether_lumefantrine",
+  "title": "Coartem · uncomplicated (<5 kg patients)（filed）在 2026-02-04 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-01-31",
+    "series": "novartis:20f",
+    "quote": "Coartem | | artemether + lumefantrine | | PGH-1 (artemisinin combination therapy) | | Malaria, uncomplicated (<5 kg patients) | | Global Health | | Oral | | 2024 | | Registration 1",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036825000004/nvs-20241231.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Coartem",
+   "a": "uncomplicated (<5 kg patients)"
+  }
+ },
+ {
+  "id": "da259ed8",
+  "type": "unlisted",
+  "co": "novartis",
+  "aid": "novartis.brolucizumab",
+  "title": "brolucizumab · Diabetic retinopathy（filed）在 2026-02-04 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-01-31",
+    "series": "novartis:20f",
+    "quote": "Beovu | | brolucizumab | | VEGF inhibitor | | Diabetic retinopathy | | Global Health | | Intravitreal injection | | 2024 | | Registration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036825000004/nvs-20241231.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "brolucizumab",
+   "a": "Diabetic retinopathy"
+  }
+ },
+ {
+  "id": "21cafed2",
+  "type": "unlisted",
+  "co": "novartis",
+  "aid": "novartis.a_novartis_lutetium_lu177_vipivotide_te",
+  "title": "lutetium vipivotide tetraxetan · 1st line in G2/3 tumors（filed）在 2026-02-04 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-01-31",
+    "series": "novartis:20f",
+    "quote": "Lutathera | | lutetium Lu 177 dotatate/ lutetium (177Lu) oxodotreotide | | Radioligand therapy targeting SSTR | | Gastroenteropancreatic neuroendocrine tumors, 1st line in G2/3 tumors | | Oncology | | Intravenous infusion | | 2024 | | EU registration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036825000004/nvs-20241231.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "lutetium vipivotide tetraxetan",
+   "a": "1st line in G2/3 tumors"
+  }
+ },
+ {
+  "id": "a80c24f3",
+  "type": "unlisted",
+  "co": "novartis",
+  "aid": "novartis.a_novartis_lutetium_lu177_vipivotide_te",
+  "title": "lutetium vipivotide tetraxetan · pre-taxane（filed）在 2026-02-04 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-01-31",
+    "series": "novartis:20f",
+    "quote": "Pluvicto | | lutetium Lu 177 vipivotide tetraxetan/ lutetium (177Lu) vipivotide tetraxetan | | Radioligand therapy targeting PSMA | | Metastatic castration-resistant prostate cancer, pre-taxane | | Oncology | | Intravenous infusion | | 2024 | | US registration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036825000004/nvs-20241231.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "lutetium vipivotide tetraxetan",
+   "a": "pre-taxane"
+  }
+ },
+ {
   "id": "d32a3dc6",
   "type": "source-conflict",
   "co": "az",
@@ -2485,6 +2718,23 @@
     "series": "az:20f",
     "quote": "Breztri/Trixeo (PT010) KALOS LOGOS | | LABA/LAMA/ICS | | asthma | | Breztri in Japan, China and the US. Trixeo in the EU. | | H1 2025 |",
     "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "以完整清单为准；需要的话忽略错的那一行",
+  "cmd": ""
+ },
+ {
+  "id": "113b18a6",
+  "type": "source-conflict",
+  "co": "novartis",
+  "aid": "novartis.remibrutinib",
+  "title": "remibrutinib · Chronic inducible urticaria：2026-02-04 几个来源说法不同（novartis:20f filed；novartis:6k approved）",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "novartis:20f",
+    "quote": "LOU064 | | remibrutinib | | BTK inhibitor | | Chronic inducible urticaria | | Immunology | | Oral | | 2023 | | Registration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm"
    }
   ],
   "suggest": "以完整清单为准；需要的话忽略错的那一行",
@@ -2604,10 +2854,106 @@
   "cmd": ""
  },
  {
+  "id": "8853bd27",
+  "type": "quality",
+  "co": "novartis",
+  "title": "novartis:20f 2022-02-02：原文核对丢弃了 77 / 93 行",
+  "evidence": [
+   {
+    "date": "2022-02-02",
+    "series": "novartis:20f",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036822000010/nvs-20211231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "b782c163",
+  "type": "quality",
+  "co": "novartis",
+  "title": "novartis:20f 2023-02-01：原文核对丢弃了 49 / 60 行",
+  "evidence": [
+   {
+    "date": "2023-02-01",
+    "series": "novartis:20f",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036823000006/nvs-20221231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "6c4488f6",
+  "type": "quality",
+  "co": "novartis",
+  "title": "novartis:20f 2024-01-31：原文核对丢弃了 60 / 62 行",
+  "evidence": [
+   {
+    "date": "2024-01-31",
+    "series": "novartis:20f",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036824000004/nvs-20231231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "6c4488f6",
+  "type": "quality",
+  "co": "novartis",
+  "title": "novartis:20f 2024-01-31：行数从上一份的 12 条降到 2 条，没有用它判断“未再列出”",
+  "evidence": [
+   {
+    "date": "2024-01-31",
+    "series": "novartis:20f",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036824000004/nvs-20231231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "e6c0d06a",
+  "type": "quality",
+  "co": "novartis",
+  "title": "novartis:20f 2025-01-31：原文核对丢弃了 35 / 42 行",
+  "evidence": [
+   {
+    "date": "2025-01-31",
+    "series": "novartis:20f",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036825000004/nvs-20241231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
   "id": "956f9b71",
   "type": "quality",
   "co": "novartis",
   "title": "novartis:20f 2026-02-04：原文核对丢弃了 45 / 50 行",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "novartis:20f",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "956f9b71",
+  "type": "quality",
+  "co": "novartis",
+  "title": "novartis:20f 2026-02-04：行数从上一份的 10 条降到 5 条",
   "evidence": [
    {
     "date": "2026-02-04",

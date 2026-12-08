@@ -1,20 +1,26 @@
 # 管线核对清单
 
-共 110 份原始文件、755 个资产、1392 条资产 × 适应证（在研 990、已上市 192、未再列出 209、已终止 1）。
+共 132 份原始文件、786 个资产、1423 条资产 × 适应证（在研 991、已上市 198、未再列出 233、已终止 1）。
 
-待确认：别名冲突 2；疑似同一资产 6；疑似重复适应证 44；阶段倒退 6；未再列出 38；来源说法不一 2；读取质量 11
+待确认：别名冲突 4；疑似同一资产 6；疑似重复适应证 44；阶段倒退 6；未再列出 44；来源说法不一 3；读取质量 17
 
 回复方式：在这个 issue 下评论，一行一条，写编号加处理意见，例如“a1b2c3d4 合并”“e5f6a7b8 不是”“0c1d2e3f 终止”。“合并 / 是同一个”“不是 / 分开 / 保持”会自动转成裁定并重算；其他意见我看到后处理。
 
-## 别名冲突（2）
+## 别名冲突（4）
 
 - [ ] `28d2ff11` **Anbentiamab injection 的名字被归成一个资产，但出现了多个通用名：anbenitamab injection、anbentiamab injection**
   - 2026-04-28 cspc:hkex：“In February 2026, the first site was initiated in the phase III clinical trial conducted in China of anbentiamab injection in combination with docetaxel (albumin-bound) and chemotherapy for the neoadj” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf)
   - 2026-04-28 cspc:hkex：“In April 2025, the last subject was enrolled in the phase III clinical trial conducted in China of anbentiamab injection in combination with docetaxel (albumin-bound) compared with trastuzumab and per” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf)
   - 建议：如果其实是两个药，回复“不是”，我把它们分开
+- [ ] `adbbc101` **lutetium vipivotide tetraxetan 的名字被归成一个资产，但出现了多个通用名：lutetium oxodotreotide、lutetium vipivotide tetraxetan**
+  - 2022-02-02 novartis:20f：“177Lu- PSMA-617 | | lutetium Lu 177 vipivotide tetraxetan/ lutetium (177Lu) vipivotide tetraxetan | | Radioligand therapy targeting PSMA | | Metastatic castration-resistant prostate cancer, post-taxan” [原文](https://www.sec.gov/Archives/edgar/data/1114448/000137036822000010/nvs-20211231.htm)
+  - 2022-02-02 novartis:20f：“177Lu- PSMA-617 | | lutetium Lu 177 vipivotide tetraxetan/ lutetium (177Lu) vipivotide tetraxetan | | Radioligand therapy targeting PSMA | | Metastatic castration-resistant prostate cancer, post-taxan” [原文](https://www.sec.gov/Archives/edgar/data/1114448/000137036822000010/nvs-20211231.htm)
+  - 建议：如果其实是两个药，回复“不是”，我把它们分开
 - [ ] `25e205c7` **datopotamab deruxtecan 的名字被归成一个资产，但对到多个金字塔药物：a_daiichi_datopotamab_deruxtecan_ds_10、datopotamab_deruxtecan**
   - 2022-02-22 az:20f：“datopotamab deruxtecan TROPION-Lung01 | | TROP2 targeting antibody drug conjugate | | 2L+ NSCLC without actionable genomic mutations” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm)
   - 2023-02-21 az:20f：“datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1st-line NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) | | >2024” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm)
+  - 建议：如果其实是两个药，回复“不是”，我把它们分开
+- [ ] `6837a43e` **del-desiran 的名字被归成一个资产，但出现了多个通用名：del-desiran、delpacibart etedesiran**
   - 建议：如果其实是两个药，回复“不是”，我把它们分开
 
 ## 疑似同一资产（6）
@@ -134,7 +140,7 @@
   - 2023-02-21 az:20f：“Tezspire COURSE | | TSLP mAb | | COPD | | (PP) Phase II | |” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm)
   - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
 
-## 未再列出（38，先列最近的 15 条）
+## 未再列出（44，先列最近的 15 条）
 
 - [ ] `00efa11e` **AZD0486 · follicular lymphoma（p3）在 2026-02-24 的清单里不见了，没看到终止的说法**
   - 2025-02-18 az:20f：“AZD0486 SOUNDTRACK-F1 | | CD19/CD3 next-generation bispecific T-cell engager | | follicular lymphoma | | | | >2026 |” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm)
@@ -182,17 +188,20 @@
   - 2025-02-18 az:20f：“Datroway + pembrolizumab TROPION-Lung07 | | TROP2 ADC | | L NSCLC PD-L1 <50% non-squamous | | (PP) | | 2026 |” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm)
   - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
 
-## 来源说法不一（2）
+## 来源说法不一（3）
 
 - [ ] `12e178ac` **Garetosmab · FOP (EU)：2026-10-30 几个来源说法不同（regeneron:10q filed；regeneron:8k approved）**
   - 2026-10-30 regeneron:10q：“Pasatru (garetosmab)(f) Antibody to Activin A | | | | | | | | | | | | | | | | | | –FOP (EU)” [原文](https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm)
+  - 建议：以完整清单为准；需要的话忽略错的那一行
+- [ ] `113b18a6` **remibrutinib · Chronic inducible urticaria：2026-02-04 几个来源说法不同（novartis:20f filed；novartis:6k approved）**
+  - 2026-02-04 novartis:20f：“LOU064 | | remibrutinib | | BTK inhibitor | | Chronic inducible urticaria | | Immunology | | Oral | | 2023 | | Registration” [原文](https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm)
   - 建议：以完整清单为准；需要的话忽略错的那一行
 - [ ] `d32a3dc6` **Breztri · asthma：2025-11-06 几个来源说法不同（az:6k approved；az:6k filed）**
   - 2023-02-21 az:20f：“Airsupra (PT010) | | ICS/SABA | | asthma | | (PP) | | Approved” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm)
   - 2024-02-20 az:20f：“Breztri/Trixeo (PT010) KALOS LOGOS | | LABA/LAMA/ICS | | asthma | | | | 2025 |” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm)
   - 建议：以完整清单为准；需要的话忽略错的那一行
 
-## 读取质量（11）
+## 读取质量（17，先列最近的 15 条）
 
 - [ ] `92aba9a6` **beone:pipeline-pdf 2026-12-07：原文核对丢弃了 24 / 72 行**
   - [beone:pipeline-pdf 2026-12-07](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
@@ -224,8 +233,20 @@
 - [ ] `956f9b71` **novartis:20f 2026-02-04：原文核对丢弃了 45 / 50 行**
   - [novartis:20f 2026-02-04](https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm)
   - 建议：检查这份文件的抽取（换了格式、表格没读全）
-- [ ] `abb678e8` **az:20f 2022-02-22：原文核对丢弃了 72 / 171 行**
-  - [az:20f 2022-02-22](https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm)
+- [ ] `956f9b71` **novartis:20f 2026-02-04：行数从上一份的 10 条降到 5 条**
+  - [novartis:20f 2026-02-04](https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
+- [ ] `e6c0d06a` **novartis:20f 2025-01-31：原文核对丢弃了 35 / 42 行**
+  - [novartis:20f 2025-01-31](https://www.sec.gov/Archives/edgar/data/1114448/000137036825000004/nvs-20241231.htm)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
+- [ ] `6c4488f6` **novartis:20f 2024-01-31：原文核对丢弃了 60 / 62 行**
+  - [novartis:20f 2024-01-31](https://www.sec.gov/Archives/edgar/data/1114448/000137036824000004/nvs-20231231.htm)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
+- [ ] `6c4488f6` **novartis:20f 2024-01-31：行数从上一份的 12 条降到 2 条，没有用它判断“未再列出”**
+  - [novartis:20f 2024-01-31](https://www.sec.gov/Archives/edgar/data/1114448/000137036824000004/nvs-20231231.htm)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
+- [ ] `b782c163` **novartis:20f 2023-02-01：原文核对丢弃了 49 / 60 行**
+  - [novartis:20f 2023-02-01](https://www.sec.gov/Archives/edgar/data/1114448/000137036823000006/nvs-20221231.htm)
   - 建议：检查这份文件的抽取（换了格式、表格没读全）
 
-还有 52 条没列出，见仓库里的 disease_pyramid/research/pipeline/_review.json。
+还有 60 条没列出，见仓库里的 disease_pyramid/research/pipeline/_review.json。
