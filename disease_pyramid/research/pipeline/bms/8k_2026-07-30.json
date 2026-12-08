@@ -1,0 +1,124 @@
+{
+ "v": 2,
+ "series": "bms:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/a2026q2ex991-filing.htm",
+  "title": "8-K 业绩公告（2026-07-30）",
+  "date": "2026-07-30",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:54:05Z"
+ },
+ "chars": 62321,
+ "chunks": 3,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 3
+ },
+ "rows": [
+  {
+   "asset": "izalontamab brengitecan (iza-bren)",
+   "asset_raw": "izalontamab brengitecan (iza-bren)",
+   "indication": "heavily pretreated, unresectable, locally advanced or metastatic triple-negative breast cancer",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Announced with SystImmune that SystImmune's parent company, Sichuan Biokin Pharmaceutical Co., Ltd., reported positive results from prespecified interim analyses of two Phase 3 studies evaluating iza-bren. In the studies, iza-bren achieved statistically significant and clinically meaningful improvements in overall survival and progression-free survival (PFS) in heavily pretreated, unresectable, locally advanced or metastatic triple-negative breast cancer and recurrent or metastatic esophageal squamous cell carcinoma.",
+   "event": "readout+",
+   "note": "两项3期研究在晚期三阴性乳腺癌中获得阳性结果。"
+  },
+  {
+   "asset": "izalontamab brengitecan (iza-bren)",
+   "asset_raw": "izalontamab brengitecan (iza-bren)",
+   "indication": "recurrent or metastatic esophageal squamous cell carcinoma",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Announced with SystImmune that SystImmune's parent company, Sichuan Biokin Pharmaceutical Co., Ltd., reported positive results from prespecified interim analyses of two Phase 3 studies evaluating iza-bren. In the studies, iza-bren achieved statistically significant and clinically meaningful improvements in overall survival and progression-free survival (PFS) in heavily pretreated, unresectable, locally advanced or metastatic triple-negative breast cancer and recurrent or metastatic esophageal squamous cell carcinoma.",
+   "event": "readout+",
+   "note": "两项3期研究在复发或转移食管鳞癌中获得阳性结果。"
+  },
+  {
+   "asset": "Opdivo (nivolumab)",
+   "asset_raw": "Opdivo (nivolumab)",
+   "indication": "previously untreated Stage III or IV classical Hodgkin Lymphoma",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "trial": "SWOG 1826 (Study CA2098UT)",
+   "quote": "The European Commission (EC) approved Opdivo in combination with doxorubicin, vinblastine and dacarbazine for the treatment of adult and adolescent patients 12 years of age and older with previously untreated Stage III or IV classical Hodgkin Lymphoma. The EC approval is based on data from the Phase 3 SWOG 1826 (Study CA2098UT).",
+   "event": "approval",
+   "note": "欧盟委员会批准Opdivo联合化疗用于晚期初治经典型霍奇金淋巴瘤。"
+  },
+  {
+   "asset": "pumitamig plus chemotherapy",
+   "asset_raw": "pumitamig plus chemotherapy",
+   "indication": "previously untreated advanced non-small cell lung cancer (NSCLC)",
+   "phase": "Phase 2/3",
+   "phase_raw": "Phase 2/3",
+   "trial": "ROSETTA Lung-02",
+   "quote": "Interim Phase 2 data, announced with BioNTech SE, from the global Phase 2/3 ROSETTA Lung-02 trial evaluating pumitamig plus chemotherapy in patients with previously untreated advanced non-small cell lung cancer (NSCLC) demonstrated robust anti-tumor activity with high response rates observed in both non-squamous and squamous NSCLC and at each PD-L1 expression level.",
+   "event": "other",
+   "note": "ROSETTA Lung-02中期2期数据显示在晚期NSCLC中有较强抗肿瘤活性。"
+  },
+  {
+   "asset": "mezigdomide in combination with carfilzomib and dexamethasone (MeziKd)",
+   "asset_raw": "mezigdomide in combination with carfilzomib and dexamethasone (MeziKd)",
+   "indication": "RRMM",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "SUCCESSOR-2",
+   "quote": "Announced positive results from the Phase 3 SUCCESSOR-2 trial of MeziKd versus carfilzomib and dexamethasone alone (Kd) in patients with RRMM. MeziKd demonstrated a clinically meaningful and statistically significant improvement in PFS, representing a 52% reduction in the risk of disease progression or death compared with Kd.",
+   "event": "readout+",
+   "note": "SUCCESSOR-2试验中MeziKd在PFS上显著优于Kd。"
+  },
+  {
+   "asset": "Sotyktu (deucravacitinib)",
+   "asset_raw": "Sotyktu (deucravacitinib)",
+   "indication": "psoriatic arthritis (PsA)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "trial": "POETYK PsA-1; POETYK PsA-2",
+   "quote": "The EC approved Sotyktu, alone or in combination with methotrexate, for the treatment of psoriatic arthritis (PsA) in adults who have had an inadequate response or who have been intolerant to a prior disease-modifying antirheumatic therapy. The EC approval is based on positive results from the pivotal POETYK PsA-1 and POETYK PsA-2 Phase 3 clinical trials.",
+   "event": "approval",
+   "note": "欧盟委员会批准Sotyktu单药或合用MTX治疗成人PsA。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Reblozyl (luspatercept)",
+   "indication": "myelofibrosis-associated anemia receiving red blood cell transfusions",
+   "event": "filing",
+   "region": "US",
+   "phase": "sBLA accepted",
+   "trial": "INDEPENDENCE",
+   "note": "FDA已受理联合JAK抑制剂用于骨髓纤维化贫血的sBLA。",
+   "quote": "The U.S. Food and Drug Administration (FDA) accepted the supplemental Biologics License Application for Reblozyl with concomitant janus kinase inhibitor therapy in adult patients with myelofibrosis-associated anemia receiving red blood cell transfusions. The acceptance was supported by results from the Phase 3 INDEPENDENCE study.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "mezigdomide in combination with carfilzomib and dexamethasone (MeziKd)",
+   "indication": "relapsed or refractory multiple myeloma (RRMM)",
+   "event": "filing",
+   "region": "US",
+   "phase": "NDA accepted",
+   "trial": "SUCCESSOR-2",
+   "note": "FDA已受理MeziKd用于复发或难治多发性骨髓瘤的NDA。",
+   "quote": "The FDA accepted a New Drug Application for mezigdomide in combination with carfilzomib and dexamethasone (MeziKd) in patients with relapsed or refractory multiple myeloma (RRMM), granting a PDUFA date of May 13, 2027. The filing was based on the positive results from the Phase 3 SUCCESSOR-2 trial.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Camzyos (mavacamten)",
+   "indication": "symptomatic obstructive hypertrophic cardiomyopathy",
+   "event": "filing",
+   "region": "US",
+   "phase": "sNDA accepted (priority review)",
+   "trial": "SCOUT-HCM",
+   "note": "FDA已优先审评受理Camzyos用于青少年梗阻型肥厚心肌病的sNDA。",
+   "quote": "The FDA accepted for priority review a supplemental New Drug Application (sNDA) for Camzyos as a potential treatment for adolescents ages 12 to <18 years with symptomatic obstructive hypertrophic cardiomyopathy. The sNDA submission was based on data from the Phase 3 SCOUT-HCM trial.",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

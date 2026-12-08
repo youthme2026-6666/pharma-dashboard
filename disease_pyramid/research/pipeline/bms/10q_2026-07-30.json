@@ -1,0 +1,164 @@
+{
+ "v": 2,
+ "series": "bms:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000020/bmy-20260630.htm",
+  "title": "10-Q（截至 2026-06-30）",
+  "date": "2026-07-30",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:54:05Z"
+ },
+ "chars": 198156,
+ "chunks": 2,
+ "dropped": {
+  "适应证不在引用里": 3,
+  "引用不在原文里": 3
+ },
+ "rows": [
+  {
+   "asset": "pumitamig",
+   "asset_raw": "pumitamig",
+   "indication": "previously untreated advanced NSCLC",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "trial": "ROSETTA Lung-02",
+   "quote": "positive interim Phase II results from the ROSETTA Lung-02 study of pumitamig in patients with previously untreated advanced NSCLC"
+  },
+  {
+   "asset": "iza-bren",
+   "asset_raw": "iza-bren",
+   "indication": "heavily pretreated, unresectable locally advanced or metastatic TNBC",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "region": "China",
+   "quote": "positive interim results from two Phase III studies conducted in China for iza-bren in heavily pretreated, unresectable locally advanced or metastatic TNBC and recurrent or metastatic ESCC"
+  },
+  {
+   "asset": "iza-bren",
+   "asset_raw": "iza-bren",
+   "indication": "recurrent or metastatic ESCC",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "region": "China",
+   "quote": "positive interim results from two Phase III studies conducted in China for iza-bren in heavily pretreated, unresectable locally advanced or metastatic TNBC and recurrent or metastatic ESCC"
+  },
+  {
+   "asset": "pumitamig",
+   "asset_raw": "pumitamig",
+   "indication": "NSCLC",
+   "phase": "Phase II/III",
+   "phase_raw": "Phase II/III",
+   "trial": "ROSETTA Lung-02",
+   "quote": "Announced interim Phase II data from the global Phase II/III ROSETTA Lung-02 clinical trial evaluating the investigational PD-L1xVEGF-A bispecific immunomodulator pumitamig plus chemotherapy in patients with previously untreated advanced NSCLC.",
+   "mechanism": "PD-L1xVEGF-A bispecific immunomodulator"
+  },
+  {
+   "asset": "Reblozyl",
+   "asset_raw": "Reblozyl",
+   "indication": "MF-Associated Anemia",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "region": "U.S.",
+   "trial": "INDEPENDENCE",
+   "quote": "The FDA accepted the supplemental Biologics License Application for Reblozyl with concomitant janus kinase inhibitor therapy in adults patients with MF-associated anemia receiving red blood cell transfusions. The acceptance was supported by results from the Phase III INDEPENDENCE study.",
+   "brand": "Reblozyl"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Breyanzi",
+   "code": "",
+   "inn": "",
+   "brand": "Breyanzi",
+   "indication": "MCL & MZL",
+   "phase": "Phase II",
+   "region": "Japan",
+   "mechanism": "",
+   "partner": "",
+   "trial": "TRANSCEND FL",
+   "status": "active",
+   "quote": "Japan's Ministry of Health Labour and Welfare approval of Breyanzi for the treatment of both relapsed or refractory MCL and relapsed or refractory MZL. This approval is based on Cohort 4 of the Phase II TRANSCEND FL study and the MCL cohort of the Phase I TRANSCEND NHL study.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Breyanzi",
+   "code": "",
+   "inn": "",
+   "brand": "Breyanzi",
+   "indication": "MCL & MZL",
+   "phase": "Phase I",
+   "region": "Japan",
+   "mechanism": "",
+   "partner": "",
+   "trial": "TRANSCEND NHL",
+   "status": "active",
+   "quote": "Japan's Ministry of Health Labour and Welfare approval of Breyanzi for the treatment of both relapsed or refractory MCL and relapsed or refractory MZL. This approval is based on Cohort 4 of the Phase II TRANSCEND FL study and the MCL cohort of the Phase I TRANSCEND NHL study.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Camzyos",
+   "code": "",
+   "inn": "",
+   "brand": "Camzyos",
+   "indication": "oHCM",
+   "phase": "Phase III",
+   "region": "U.S.",
+   "mechanism": "",
+   "partner": "",
+   "trial": "SCOUT-HCM",
+   "status": "active",
+   "quote": "Announced FDA acceptance of an sNDA for Camzyos as a potential treatment for adolescents (ages 12 years to <18 years) with symptomatic oHCM. ... The sNDA submission was based on data from the Phase III SCOUT-HCM trial, which met its primary endpoint.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "iza-bren",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "TNBC & ESCC",
+   "phase": "Phase III",
+   "region": "",
+   "mechanism": "",
+   "partner": "SystImmune’s parent company, Sichuan Biokin Pharmaceutical Co., Ltd. (Biokin)",
+   "trial": "PANKU-Breast02; PANKU-Esophagus01",
+   "status": "active",
+   "quote": "...reported positive results from prespecified interim analyses of two Phase III studies evaluating iza-bren, PANKU-Breast02 and PANKU-Esophagus01. The studies demonstrated iza-bren achieved ... in ... TNBC and recurrent or metastatic ESCC.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "mezigdomide",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "RRMM",
+   "phase": "Phase III",
+   "region": "U.S.",
+   "mechanism": "",
+   "partner": "",
+   "trial": "SUCCESSOR-2",
+   "status": "active",
+   "quote": "Announced that the FDA accepted an NDA for mezigdomide in combination with carfilzomib and dexamethasone (MeziKd) in patients with RRMM. The filing was based on positive results from the Phase III SUCCESSOR-2 trial...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Opdivo",
+   "code": "",
+   "inn": "",
+   "brand": "Opdivo",
+   "indication": "cHL",
+   "phase": "Phase III",
+   "region": "EU",
+   "mechanism": "",
+   "partner": "",
+   "trial": "SWOG 1826 (Study CA209-8UT)",
+   "status": "active",
+   "quote": "The EC approval is based on data from the Phase III SWOG 1826 (Study CA209-8UT) which demonstrated a 58% reduction in the risk of disease progression or death with Opdivo in combination with AVD versus brentuximab vedotin plus AVD.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

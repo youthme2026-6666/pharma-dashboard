@@ -1,0 +1,233 @@
+{
+ "v": 2,
+ "series": "bms:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000121/q22024ex991-filing.htm",
+  "title": "8-K 业绩公告（2024-07-26）",
+  "date": "2024-07-26",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:54:05Z"
+ },
+ "chars": 68485,
+ "chunks": 4,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 2,
+  "引用不在原文里": 8
+ },
+ "rows": [
+  {
+   "asset": "alnuctamab",
+   "asset_raw": "alnuctamab",
+   "quote": "research and development expenses increased 28% to $2.9 billion, primarily due to an IPRD impairment charge resulting from the decision to discontinue further development of alnuctamab.",
+   "event": "stop",
+   "note": "公司决定停止进一步开发alnuctamab。"
+  },
+  {
+   "asset": "subcutaneous Nivolumab",
+   "asset_raw": "subcutaneous Nivolumab",
+   "region": "US",
+   "quote": "Subcutaneous Nivolumab Under Regulatory Review in the U.S. and E.U.",
+   "event": "filing",
+   "note": "皮下给药nivolumab在美国处于监管审评中。"
+  },
+  {
+   "asset": "subcutaneous Nivolumab",
+   "asset_raw": "subcutaneous Nivolumab",
+   "region": "EU",
+   "quote": "Subcutaneous Nivolumab Under Regulatory Review in the U.S. and E.U.",
+   "event": "filing",
+   "note": "皮下给药nivolumab在欧盟处于监管审评中。"
+  },
+  {
+   "asset": "cendakimab",
+   "asset_raw": "cendakimab",
+   "indication": "eosinophilic esophagitis (EoE)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Today, the company is announcing that the Phase 3 trial evaluating the efficacy and safety of cendakimab in patients with eosinophilic esophagitis (EoE) met both co-primary endpoints.",
+   "event": "readout+",
+   "note": "三期EoE试验达到两个共同主要终点。"
+  },
+  {
+   "asset": "Opdivo® (nivolumab) + Yervoy® (ipilimumab)",
+   "asset_raw": "Opdivo® (nivolumab) + Yervoy® (ipilimumab)",
+   "indication": "unresectable or advanced hepatocellular carcinoma (HCC)",
+   "region": "EU",
+   "trial": "CheckMate -9DW",
+   "quote": "The EMA validated the Type II variation application for Opdivo plus Yervoy as a potential first-line treatment option for adult patients with unresectable or advanced hepatocellular carcinoma (HCC) who have not received prior systemic therapy. The application was based on results from the Phase 3 CheckMate -9DW trial.",
+   "event": "filing",
+   "note": "EMA确认受理关于HCC一线治疗的变更申请。"
+  },
+  {
+   "asset": "Opdivo + Yervoy",
+   "asset_raw": "Opdivo + Yervoy",
+   "indication": "microsatellite instability–high or mismatch repair deficient metastatic CRC",
+   "region": "EU",
+   "trial": "CheckMate -8HW",
+   "quote": "The EMA validated the Type II variation application for Opdivo plus Yervoy for the first-line treatment of adult patients with microsatellite instability–high or mismatch repair deficient metastatic CRC. The application is based on results from the Phase 3 CheckMate -8HW trial.",
+   "event": "filing",
+   "note": "EMA验证Opdivo+Yervoy用于MSI-H或dMMR转移性CRC的一线申请。"
+  },
+  {
+   "asset": "Opdivo + Yervoy",
+   "asset_raw": "Opdivo + Yervoy",
+   "indication": "unresectable HCC",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "CheckMate -9DW",
+   "quote": "Results from the Phase 3 CheckMate -9DW trial showed the dual immunotherapy combination of Opdivo plus Yervoy meaningfully improved overall survival, the trial’s primary endpoint, compared to investigator’s choice of lenvatinib or sorafenib as a first-line treatment for patients with unresectable HCC.",
+   "event": "readout+",
+   "note": "CheckMate-9DW显示联合疗法显著改善总生存期。"
+  },
+  {
+   "asset": "Opdivo + Yervoy",
+   "asset_raw": "Opdivo + Yervoy",
+   "indication": "unresectable, locally advanced stage III NSCLC",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "CheckMate -73L",
+   "quote": "The Phase 3 CheckMate -73L trial did not meet its primary endpoint of PFS in unresectable, locally advanced stage III NSCLC.",
+   "event": "readout-",
+   "note": "CheckMate-73L未达到无进展生存期主要终点。"
+  },
+  {
+   "asset": "Breyanzi",
+   "asset_raw": "Breyanzi",
+   "indication": "relapsed or refractory follicular lymphoma (FL)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "trial": "TRANSCEND FL",
+   "quote": "The FDA granted accelerated approval for Breyanzi for the treatment of adult patients with relapsed or refractory follicular lymphoma (FL) who have received two or more prior lines of systemic therapy. The approval is based on results from the Phase 2 TRANSCEND FL trial.",
+   "event": "approval",
+   "note": "FDA加速批准Breyanzi用于复发或难治性FL。"
+  },
+  {
+   "asset": "cendakimab",
+   "asset_raw": "cendakimab",
+   "indication": "EoE",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "The pivotal Phase 3 trial evaluating the efficacy and safety of cendakimab in patients with EoE met both co-primary endpoints, demonstrating statistically significant reductions versus placebo in symptoms (dysphagia days) and esophageal eosinophil counts after 24 weeks of treatment.",
+   "event": "readout+",
+   "note": "关键三期EoE研究达到共同主要终点。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Breyanzi",
+   "indication": "Follicular Lymphoma",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Breyanzi在美国获滤泡性淋巴瘤适应证批准。",
+   "quote": "Achieved U.S. Approval of Breyanzi in Both Follicular Lymphoma and Mantle Cell Lymphoma",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Breyanzi",
+   "indication": "Mantle Cell Lymphoma",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Breyanzi在美国获套细胞淋巴瘤适应证批准。",
+   "quote": "Achieved U.S. Approval of Breyanzi in Both Follicular Lymphoma and Mantle Cell Lymphoma",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Krazati® (adagrasib) + cetuximab",
+   "indication": "KRASG12C-mutated locally advanced or metastatic colorectal cancer (CRC)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "KRYSTAL-1",
+   "note": "FDA加速批准Krazati联合西妥昔单抗用于KRASG12C突变CRC。",
+   "quote": "The FDA granted accelerated approval for Krazati in combination with cetuximab as a targeted treatment option for adult patients with KRASG12C-mutated locally advanced or metastatic colorectal cancer (CRC)... The approval is based on results from the Phase 1/2 KRYSTAL-1 study.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Subcutaneous nivolumab",
+   "indication": "multiple previously approved adult solid tumor indications",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "CheckMate -67T",
+   "note": "EMA验证静脉用纳武利尤单抗皮下制剂扩展申请。",
+   "quote": "The EMA validated the extension application to introduce a new route of administration (subcutaneous use) for nivolumab... across multiple previously approved adult solid tumor indications... The validation, based on results from the Phase 3 CheckMate -67T trial, confirms the submission is complete and begins the EMA’s centralized review procedure.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Augtyro™ (repotrectinib)",
+   "indication": "solid tumors that have a neurotrophic tyrosine receptor kinase (NTRK) gene fusion",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "TRIDENT-1",
+   "note": "FDA加速批准Augtyro用于NTRK基因融合实体瘤。",
+   "quote": "The FDA granted accelerated approval of Augtyro for the treatment of adult and pediatric patients 12 years of age and older with solid tumors that have a neurotrophic tyrosine receptor kinase (NTRK) gene fusion... The approval is based on results from the Phase 1/2 TRIDENT-1 trial.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Opdivo",
+   "indication": "unresectable or metastatic urothelial carcinoma (UC)",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "CheckMate -901",
+   "note": "欧委会批准Opdivo联合顺铂和吉西他滨一线治疗UC。",
+   "quote": "The European Commission (EC) approved Opdivo in combination with cisplatin and gemcitabine for the first-line treatment of adult patients with unresectable or metastatic urothelial carcinoma (UC). The approval is based on the results from the CheckMate -901 trial.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Subcutaneous nivolumab",
+   "indication": "all previously approved adult, solid tumor Opdivo indications",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "FDA受理含hyaluronidase的纳武利尤单抗皮下制剂BLA。",
+   "quote": "The FDA accepted the Biologics License Application (BLA) for the subcutaneous formulation of nivolumab co-formulated with Halozyme’s proprietary recombinant human hyaluronidase across all previously approved adult, solid tumor Opdivo indications... The FDA assigned a Prescription Drug User Fee Act (PDUFA) goal date of December 29, 2024.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Krazati",
+   "indication": "locally advanced or metastatic KRASG12C -mutated NSCLC",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "KRYSTAL-12",
+   "note": "KRYSTAL-12达到主要终点PFS，研究仍在进行。",
+   "quote": "Results from the Phase 3 KRYSTAL-12 study evaluating Krazati compared to standard of care chemotherapy in patients with locally advanced or metastatic KRASG12C -mutated NSCLC... demonstrated a statistically significant and clinically meaningful improvement in progression-free survival (PFS), the study’s primary endpoint.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Breyanzi® (lisocabtagene maraleucel)",
+   "indication": "relapsed or refractory mantle cell lymphoma (MCL)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "TRANSCEND NHL 001",
+   "note": "FDA批准Breyanzi用于复发或难治性MCL。",
+   "quote": "The FDA approved Breyanzi for the treatment of adult patients with relapsed or refractory mantle cell lymphoma (MCL) who have received at least two prior lines of systemic therapy... This FDA approval is based on results from the MCL cohort of the Phase 1 TRANSCEND NHL 001 trial.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Sotyktu® (deucravacitinib)",
+   "indication": "moderate-to-severe plaque psoriasis",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "POETYK PSO",
+   "note": "POETYK PSO四年延长期结果显示疗效持久且安全性稳定。",
+   "quote": "Four-year results from the POETYK PSO long-term extension trial of Sotyktu treatment in adult patients with moderate-to-severe plaque psoriasis showed that, after four years of continuous Sotyktu treatment, clinical response was maintained in more than seven out of 10 patients... the safety profile... remained consistent... with no new safety signals identified.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

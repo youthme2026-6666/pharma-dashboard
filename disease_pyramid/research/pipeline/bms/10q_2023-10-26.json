@@ -1,0 +1,161 @@
+{
+ "v": 2,
+ "series": "bms:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427223000181/bmy-20230930.htm",
+  "title": "10-Q（截至 2023-09-30）",
+  "date": "2023-10-26",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:54:05Z"
+ },
+ "chars": 253723,
+ "chunks": 5,
+ "dropped": {
+  "适应证不在引用里": 2,
+  "阶段原文看不出阶段": 3,
+  "没有适应证": 1,
+  "阶段原文不在引用和前面的表头里": 1,
+  "引用不在原文里": 1
+ },
+ "rows": [
+  {
+   "asset": "Krazati",
+   "asset_raw": "Krazati*",
+   "indication": "second-line treatment for patients with NSCLC",
+   "phase": "Approved",
+   "phase_raw": "approved",
+   "quote": "Krazati* is a best-in-class inhibitor of KRASG12C mutation, which was approved by the FDA as a second-line treatment for patients with NSCLC",
+   "inn": "adagrasib",
+   "brand": "Krazati*",
+   "mechanism": "inhibitor of KRASG12C mutation",
+   "partner": "Mirati"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "BBP-398",
+   "code": "BBP-398",
+   "inn": "",
+   "brand": "",
+   "indication": "oncology",
+   "phase": "Phase I",
+   "region": "",
+   "mechanism": "SHP2 inhibitor",
+   "partner": "BridgeBio",
+   "trial": "",
+   "status": "active",
+   "quote": "BridgeBio is responsible for funding and completing ongoing BBP-398 Phase I monotherapy and combination therapy trials.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Krazati*",
+   "code": "",
+   "inn": "adagrasib",
+   "brand": "Krazati*",
+   "indication": "first-line therapy for patients with NSCLC",
+   "phase": "in clinical development",
+   "region": "",
+   "mechanism": "inhibitor of KRASG12C mutation",
+   "partner": "Mirati",
+   "trial": "",
+   "status": "active",
+   "quote": "and is in clinical development in combination with a PD-1 inhibitor as a first-line therapy for patients with NSCLC, as well as in other indications.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "MRTX1719",
+   "code": "MRTX1719",
+   "inn": "",
+   "brand": "",
+   "indication": "specific indications",
+   "phase": "Phase 1 development",
+   "region": "",
+   "mechanism": "MTA-cooperative PRMT5 inhibitor",
+   "partner": "Mirati",
+   "trial": "",
+   "status": "active",
+   "quote": "MRTX1719, is a potential first-in-class MTA-cooperative PRMT5 inhibitor in Phase 1 development.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "mavacamten",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "currently in development and not approved for commercial use in China",
+   "phase": "currently in development",
+   "region": "China",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "as mavacamten is currently in development and not approved for commercial use in China.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "IMA401",
+   "code": "IMA401",
+   "inn": "",
+   "brand": "",
+   "indication": "oncology",
+   "phase": "being studied",
+   "region": "",
+   "mechanism": "TCR bispecific",
+   "partner": "Immatics",
+   "trial": "",
+   "status": "active",
+   "quote": "BMS obtained a global exclusive license to Immatics' TCR bispecific IMA401 program, which is being studied in oncology.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "interleukin-12 (\"IL-12\")",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "",
+   "phase": "Phase I",
+   "region": "",
+   "mechanism": "interleukin-12 (\"IL-12\")",
+   "partner": "Dragonfly",
+   "trial": "",
+   "status": "discontinued",
+   "quote": "During the first quarter of 2022, a Phase I development milestone for interleukin-12 (\"IL-12\") was achieved resulting in a $175 million payment to Dragonfly and an Acquired IPRD charge. During the first quarter of 2023, BMS notified Dragonfly of its termination of the global exclusive license related to Dragonfly’s IL-12.",
+   "why": "没有适应证"
+  },
+  {
+   "asset": "repotrectinib",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "locally advanced or metastatic ROS1-positive NSCLC",
+   "phase": "Japan NDA submission",
+   "region": "Japan",
+   "mechanism": "next-generation ROS1/TRK tyrosine kinase inhibitor",
+   "partner": "",
+   "trial": "TRIDENT-1",
+   "status": "active",
+   "quote": "Announced the submission of the Japan NDA to the Pharmaceuticals and Medical Devices Agency for repotrectinib, a next-generation ROS1/TRK tyrosine kinase inhibitor, for the treatment of adult patients with locally advanced or metastatic ROS1-positive NSCLC.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "BMS-986278",
+   "code": "BMS-986278",
+   "inn": "",
+   "brand": "",
+   "indication": "progressive pulmonary fibrosis (PPF)",
+   "phase": "Phase II",
+   "region": "",
+   "mechanism": "oral, lysophosphatidic acid receptor 1 (LPA1) antagonist",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "Announced that the FDA has granted Breakthrough Therapy Designation for BMS-986278, a potential first-in-class, oral, lysophosphatidic acid receptor 1 (LPA1) antagonist, for the treatment of progressive pulmonary fibrosis (PPF). The Breakthrough Therapy Designation is based on results from the global, randomized Phase II study...",
+   "why": "引用不在原文里"
+  }
+ ]
+}

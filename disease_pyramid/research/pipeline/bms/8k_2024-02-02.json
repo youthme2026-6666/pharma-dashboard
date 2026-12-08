@@ -1,0 +1,287 @@
+{
+ "v": 2,
+ "series": "bms:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000020/q42023ex991-filing.htm",
+  "title": "8-K 业绩公告（2024-02-02）",
+  "date": "2024-02-02",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:54:05Z"
+ },
+ "chars": 90859,
+ "chunks": 5,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 2,
+  "引用不在原文里": 14,
+  "药名不在引用和前文里": 1,
+  "适应证不在引用里": 2
+ },
+ "rows": [
+  {
+   "asset": "Breyanzi",
+   "asset_raw": "Breyanzi",
+   "indication": "Follicular Lymphoma",
+   "region": "US",
+   "quote": "Advances Research Pipeline Including U.S. Approval of Augtyro and FDA Acceptance of sBLAs for Breyanzi in Follicular Lymphoma and Mantle Cell Lymphoma for Priority Review",
+   "event": "filing",
+   "note": "FDA已受理Breyanzi治疗滤泡淋巴瘤的补充生物制剂申请。"
+  },
+  {
+   "asset": "Breyanzi",
+   "asset_raw": "Breyanzi",
+   "indication": "Mantle Cell Lymphoma",
+   "region": "US",
+   "quote": "Advances Research Pipeline Including U.S. Approval of Augtyro and FDA Acceptance of sBLAs for Breyanzi in Follicular Lymphoma and Mantle Cell Lymphoma for Priority Review",
+   "event": "filing",
+   "note": "FDA已受理Breyanzi用于套细胞淋巴瘤的sBLA并优先审评。"
+  },
+  {
+   "asset": "repotrectinib",
+   "asset_raw": "repotrectinib",
+   "indication": "ROS1-positive locally advanced or metastatic NSCLC",
+   "region": "EU",
+   "trial": "TRIDENT-1; CARE",
+   "quote": "The European Medicines Agency (EMA) validated the marketing authorization application for repotrectinib as a treatment for ROS1 tyrosine kinase inhibitor (TKI)-naïve and -pretreated adult patients with ROS1-positive locally advanced or metastatic NSCLC and TKI naïve- and -pretreated adult and pediatric patients 12 years and older with NTRK-positive locally advanced or metastatic solid tumors. The application was based on the registrational Phase 1/2 TRIDENT-1 trial and CARE study.",
+   "event": "filing",
+   "note": "EMA已受理repotrectinib在ROS1阳性NSCLC的MMA。"
+  },
+  {
+   "asset": "Breyanzi",
+   "asset_raw": "Breyanzi",
+   "indication": "relapsed or refractory FL",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "TRANSCEND FL",
+   "quote": "First disclosure of primary analysis results from the high-risk, second-line cohort of the Phase 2 TRANSCEND FL trial evaluating Breyanzi in patients with relapsed or refractory FL demonstrated 95.7% complete response for patients with high-risk relapsed or refractory FL treated in a second-line setting.",
+   "event": "readout+",
+   "note": "TRANSCEND FL二线高危队列主要分析显示CR率95.7%。"
+  },
+  {
+   "asset": "Reblozyl",
+   "asset_raw": "Reblozyl",
+   "indication": "anemia in erythropoiesis stimulating agent (ESA)-naïve patients with lower-risk myelodysplastic syndromes",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "COMMANDS",
+   "quote": "Updated results from the primary analysis of the Phase 3 COMMANDS trial, comparing Reblozyl versus epoetin alfa for the treatment of anemia in erythropoiesis stimulating agent (ESA)-naïve patients with lower-risk myelodysplastic syndromes who may require red blood cell transfusions, confirmed positive outcome of the interim analysis with superior efficacy and durability compared to ESAs.",
+   "event": "readout+",
+   "note": "COMMANDS主要分析更新确认Reblozyl优于促红素。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Augtyro",
+   "indication": "Augtyro",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "公司报告Augtyro在美国获批。",
+   "quote": "Advances Research Pipeline Including U.S. Approval of Augtyro and FDA Acceptance of sBLAs for Breyanzi in Follicular Lymphoma and Mantle Cell Lymphoma for Priority Review",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "AugtyroTM (repotrectinib)",
+   "indication": "locally advanced or metastatic ROS1-positive NSCLC",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "TRIDENT-1",
+   "note": "FDA批准Augtyro用于ROS1阳性晚期NSCLC。",
+   "quote": "In November 2023, Augtyro received U.S. regulatory approval in non-small cell lung cancer. ... The FDA approved Augtyro, a TKI, for the treatment of adult patients with locally advanced or metastatic ROS1-positive NSCLC. The approval is based on results from the pivotal TRIDENT-1 study.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "KRAZATI® (adagrasib)",
+   "indication": "KRASG12C -mutated advanced non-small cell lung cancer (NSCLC)",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟有条件批准KRAZATI用于KRASG12C突变NSCLC。",
+   "quote": "The European Commission (EC) granted conditional marketing authorization for KRAZATI as a targeted treatment option for adult patients with KRASG12C -mutated advanced non-small cell lung cancer (NSCLC) and disease progression after at least one prior systemic therapy.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "repotrectinib",
+   "indication": "NTRK-positive locally advanced or metastatic solid tumors",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "TRIDENT-1; CARE",
+   "note": "EMA已受理repotrectinib在NTRK阳性实体瘤的MMA。",
+   "quote": "The European Medicines Agency (EMA) validated the marketing authorization application for repotrectinib as a treatment for ... adult and pediatric patients 12 years and older with NTRK-positive locally advanced or metastatic solid tumors.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Opdivo® (nivolumab) + cisplatin-based chemotherapy",
+   "indication": "unresectable or metastatic urothelial carcinoma",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "CheckMate -901",
+   "note": "FDA已受理Opdivo联合顺铂方案一线尿路上皮癌sBLA。",
+   "quote": "The FDA accepted the sBLA for Opdivo in combination with cisplatin-based chemotherapy as a first-line treatment for adult patients with unresectable or metastatic urothelial carcinoma. The FDA granted the application Priority Review... The FDA’s sBLA acceptance ... are based on results from the Phase 3 CheckMate -901 trial.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Opdivo® (nivolumab) + cisplatin-based chemotherapy",
+   "indication": "unresectable or metastatic urothelial carcinoma",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "CheckMate -901",
+   "note": "EMA已验证Opdivo联合顺铂方案一线尿路上皮癌变更申请。",
+   "quote": "In addition, the EMA validated the type II variation application for Opdivo in combination with cisplatin-based chemotherapy as a first-line treatment for adult patients with unresectable or metastatic urothelial carcinoma. Application validation confirms the submission is complete and begins the EMA’s centralized review procedure.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "subcutaneous nivolumab",
+   "indication": "advanced or metastatic clear cell renal cell carcinoma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "CheckMate -67T",
+   "note": "CM-67T证实皮下注射nivolumab药代与静脉制剂非劣。",
+   "quote": "Data from the Phase 3 CheckMate -67T trial, evaluating the subcutaneous formulation of Opdivo (nivolumab) ... in patients with advanced or metastatic clear cell renal cell carcinoma ... demonstrated noninferiority for the co-primary endpoints of Cavgd28 ... and Cminss ... compared to intravenous Opdivo. In addition, subcutaneous nivolumab displayed noninferior objective response rate...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Opdivo + CABOMETYX® (cabozantinib)",
+   "indication": "previously untreated advanced or metastatic renal cell carcinoma (RCC)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "CheckMate -9ER",
+   "note": "CM-9ER四年随访继续显示PFS和ORR优于舒尼替尼。",
+   "quote": "Four-year follow-up results from the CheckMate -9ER trial evaluating Opdivo in combination with CABOMETYX® (cabozantinib) vs. sunitinib in patients with previously untreated advanced or metastatic renal cell carcinoma (RCC) continued to show superior progression-free survival (PFS) and objective response rates... Superior overall survival (OS) was also observed...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Opdivo+Yervoy",
+   "indication": "previously untreated advanced or metastatic RCC",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "CheckMate -214",
+   "note": "CM-214八年随访显示组合较舒尼替尼持续生存获益。",
+   "quote": "Eight-year data from the Phase 3 CheckMate -214 trial evaluating Opdivo plus Yervoy versus sunitinib ... continued to demonstrate long-term survival results, reducing the risk of death by 28% in patients with previously untreated advanced or metastatic RCC... Patients treated with Opdivo plus Yervoy maintained superior survival and more durable response benefits...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Opdivo plus Yervoy",
+   "indication": "microsatellite instability-high or mismatch repair deficient metastatic colorectal cancer (MSI-H/dMMR mCRC)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "CheckMate -8HW",
+   "note": "CM-8HW在MSI-H/dMMR转移结直肠癌中达到PFS主要终点。",
+   "quote": "The Phase 3 CheckMate -8HW trial evaluating Opdivo plus Yervoy compared to investigator’s choice of chemotherapy ... met the dual primary endpoint of PFS as assessed by BICR at a pre-specified interim analysis. The study is ongoing to assess the other dual primary endpoint... data from the Phase 3 CheckMate -8HW trial showed that the combination of Opdivo plus Yervoy reduced the risk of disease progression or death by 79% versus chemotherapy...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "OpdualagTM (nivolumab and relatlimab)",
+   "indication": "microsatellite stable metastatic colorectal cancer",
+   "event": "stop",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "RELATIVITY-123",
+   "note": "因无效预期，RELATIVITY-123试验将被停止。",
+   "quote": "The Phase 3 RELATIVITY-123 trial evaluating the fixed-dose combination of nivolumab and relatlimab for the treatment of microsatellite stable metastatic colorectal cancer patients ... will be discontinued due to futility based on a planned analysis conducted by an independent data monitoring committee. It was determined that the trial was unlikely to meet its primary endpoints...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Abecma® (idecabtagene vicleucel)",
+   "indication": "relapsed and refractory multiple myeloma",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "CHMP已建议批准Abecma用于复发难治多发性骨髓瘤。",
+   "quote": "The Committee for Medicinal Products for Human Use (CHMP) of the EMA has recommended marketing authorization approval of Abecma for the treatment of adult patients with relapsed and refractory multiple myeloma who have received at least two prior therapies... The CHMP recommendation will now be reviewed by the EC...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Reblozyl® (luspatercept-aamt)",
+   "indication": "myelodysplastic syndrome (MDS)-related anemia",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "COMMANDS; MEDALIST; MDS-003",
+   "note": "日本MHLW批准Reblozyl用于MDS相关贫血。",
+   "quote": "Japan's Ministry of Health, Labour and Welfare (MHLW) granted manufacturing and marketing approval for Reblozyl 25 mg/75 mg injection for subcutaneous use indicated for myelodysplastic syndrome (MDS)-related anemia. The approval is based on the results of the global Phase 3 COMMANDS trial and the Phase 3 MEDALIST study, as well as a Japanese Phase 2 study (Study MDS-003)...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Breyanzi® (lisocabtagene maraleucel)",
+   "indication": "relapsed or refractory follicular lymphoma (FL)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "TRANSCEND FL",
+   "note": "FDA已受理Breyanzi在复发/难治FL的sBLA并优先审评。",
+   "quote": "The FDA accepted sBLAs for Breyanzi to expand into new indications to include the treatment of adult patients with relapsed or refractory follicular lymphoma (FL) ... The FDA granted both applications Priority Review ... In relapsed or refractory FL, the applications for Breyanzi in the U.S. ... are based on results from the TRANSCEND FL study.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Breyanzi® (lisocabtagene maraleucel)",
+   "indication": "relapsed or refractory mantle cell lymphoma (MCL)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "TRANSCEND NHL 001",
+   "note": "FDA已受理Breyanzi在复发/难治MCL的sBLA并优先审评。",
+   "quote": "The FDA accepted sBLAs for Breyanzi to expand into new indications to include the treatment of adult patients with ... relapsed or refractory mantle cell lymphoma (MCL) after a Bruton tyrosine kinase inhibitor. The FDA granted both applications Priority Review... In relapsed or refractory MCL, the application for Breyanzi in the U.S. is based on results from the MCL cohort of the TRANSCEND NHL 001 study.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Breyanzi® (lisocabtagene maraleucel)",
+   "indication": "relapsed or refractory follicular lymphoma (FL)",
+   "event": "filing",
+   "region": "JP",
+   "phase": "",
+   "trial": "TRANSCEND FL",
+   "note": "日本MHLW已受理Breyanzi在复发/难治FL的sNDA。",
+   "quote": "Japan's MHLW has also accepted the company's supplemental New Drug Application (sNDA) for Breyanzi for the treatment of relapsed or refractory FL. In relapsed or refractory FL, the applications for Breyanzi in the U.S. and Japan are based on results from the TRANSCEND FL study.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Abecma",
+   "indication": "relapsed or refractory multiple myeloma",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "KarMMa-3",
+   "note": "日本MHLW批准Abecma额外适应证用于复发/难治骨髓瘤。",
+   "quote": "Japan's MHLW granted manufacturing and marketing approval of the sNDA for an additional indication for Abecma for patients with relapsed or refractory multiple myeloma who have received at least two prior therapies... The approval is based on the interim analysis from the KarMMa-3 trial.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Breyanzi",
+   "indication": "relapsed or refractory chronic lymphocytic leukemia or small lymphocytic lymphoma",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "FDA已受理Breyanzi在复发/难治CLL/SLL的sBLA并优先审评。",
+   "quote": "The FDA accepted the sBLA for Breyanzi to expand its current indication to include the treatment of adult patients with relapsed or refractory chronic lymphocytic leukemia or small lymphocytic lymphoma who received a prior Bruton tyrosine kinase inhibitor and B-cell lymphoma 2 inhibitor. The FDA granted the application Priority Review...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Abecma",
+   "indication": "relapsed and refractory multiple myeloma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "KarMMa-3",
+   "note": "KarMMa-3终期PFS分析显示Abecma显著延长PFS。",
+   "quote": "Results from the preplanned final progression-free survival (PFS) analysis of the pivotal Phase 3, open-label, global, randomized controlled KarMMa-3 trial demonstrated a significantly improved PFS maintained with Abecma compared to standard regimens, with a 51% reduction in the risk of disease progression or death.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

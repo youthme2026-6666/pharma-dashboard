@@ -1,0 +1,112 @@
+{
+ "v": 2,
+ "series": "bms:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000002/a2025q4ex991.htm",
+  "title": "8-K 业绩公告（2026-02-05）",
+  "date": "2026-02-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:54:05Z"
+ },
+ "chars": 74396,
+ "chunks": 3,
+ "dropped": {
+  "药名不在引用和前文里": 2
+ },
+ "rows": [
+  {
+   "asset": "Camzyos (mavacamten)",
+   "asset_raw": "Camzyos (mavacamten)",
+   "indication": "adolescents with symptomatic obstructive hypertrophic cardiomyopathy",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "SCOUT-HCM",
+   "quote": "Announced positive topline results from the Phase 3 SCOUT-HCM trial evaluating Camzyos in adolescents with symptomatic obstructive hypertrophic cardiomyopathy. The trial met its primary endpoint, and statistical significance was also met for multiple secondary endpoints. No new safety signals were reported in this new, younger population.",
+   "event": "readout+",
+   "note": "SCOUT-HCM三期试验达到主要终点且结果积极。"
+  },
+  {
+   "asset": "pumitamig plus chemotherapy",
+   "asset_raw": "pumitamig plus chemotherapy",
+   "indication": "locally advanced/metastatic triple-negative breast cancer irrespective of PD-L1 expression levels",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Announced, alongside BioNTech, first interim data from the Phase 2 trial evaluating pumitamig plus chemotherapy in patients with locally advanced/metastatic triple-negative breast cancer irrespective of PD-L1 expression levels, which showed encouraging anti-tumor responses and a manageable safety profile in first- and second-line treatment.",
+   "event": "other",
+   "note": "公布二期中期数据，显示抗肿瘤活性和可控安全性。"
+  },
+  {
+   "asset": "Breyanzi (lisocabtagene maraleucel)",
+   "asset_raw": "Breyanzi (lisocabtagene maraleucel)",
+   "indication": "relapsed or refractory marginal zone lymphoma",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "The FDA approved Breyanzi as the first and only CAR T treatment for adult patients with relapsed or refractory marginal zone lymphoma who have received at least two prior lines of systemic therapy.",
+   "event": "approval",
+   "note": "FDA批准用于经至少两线全身治疗后的成人MZL。"
+  },
+  {
+   "asset": "Cobenfy (xanomeline and trospium chloride)",
+   "asset_raw": "Cobenfy (xanomeline and trospium chloride)",
+   "indication": "psychosis associated with Alzheimer’s Disease",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ADEPT-2",
+   "quote": "Announced the continuation of the Phase 3 ADEPT-2 study evaluating Cobenfy for the treatment of psychosis associated with Alzheimer’s Disease in order to enroll additional patients.",
+   "event": "other",
+   "note": "宣布ADEPT-2三期研究继续进行以增加入组。"
+  },
+  {
+   "asset": "Breyanzi",
+   "asset_raw": "Breyanzi",
+   "indication": "relapsed or refractory mantle cell lymphoma",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "The European Commission granted approval to Breyanzi for the treatment of adult patients with relapsed or refractory mantle cell lymphoma after at least two lines of systemic therapy including a Bruton's tyrosine kinase inhibitor.",
+   "event": "approval",
+   "note": "欧盟委员会批准用于经至少两线治疗后的成人MCL。"
+  },
+  {
+   "asset": "milvexian",
+   "asset_raw": "milvexian",
+   "indication": "patients after a recent acute coronary syndrome event",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "Librexia ACS",
+   "quote": "Announced, in collaboration with Johnson & Johnson, the decision to stop the Phase 3 Librexia ACS trial evaluating the efficacy and safety of milvexian when added to the standard of care (conventional antiplatelet therapy) for patients after a recent acute coronary syndrome event. No new safety concerns were identified, and the Librexia STROKE and Librexia AF studies continue as planned.",
+   "event": "stop",
+   "note": "决定停止Librexia ACS三期试验，其他研究继续。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Opdivo (nivolumab) in combination with doxorubicin, vinblastine and dacarbazine",
+   "indication": "previously untreated Stage III or IV classical Hodgkin Lymphoma (cHL)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "FDA受理并优先审评该适应症的补充BLA。",
+   "quote": "The U.S. Food and Drug Administration (FDA) granted priority review to the supplemental Biologics License Application for Opdivo in combination with doxorubicin, vinblastine and dacarbazine for adult and pediatric (12 years and older) patients with previously untreated Stage III or IV classical Hodgkin Lymphoma (cHL).",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Opdivo (nivolumab) plus doxorubicin, vinblastine and dacarbazine",
+   "indication": "previously untreated Stage III or IV cHL",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "EMA确认并验证该适应症的II类变更申请。",
+   "quote": "In addition, the European Medicines Agency (EMA) validated the Type II variation application for Opdivo plus doxorubicin, vinblastine and dacarbazine for adults and adolescents (12 years of age and older) with previously untreated Stage III or IV cHL. Validation confirms the submission is complete and begins the EMA's centralized review procedure.",
+   "why": "药名不在引用和前文里"
+  }
+ ]
+}

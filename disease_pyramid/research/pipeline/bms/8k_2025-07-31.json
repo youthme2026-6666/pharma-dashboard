@@ -1,0 +1,147 @@
+{
+ "v": 2,
+ "series": "bms:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427225000129/a2025q2ex991-filing.htm",
+  "title": "8-K 业绩公告（2025-07-31）",
+  "date": "2025-07-31",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:54:05Z"
+ },
+ "chars": 66094,
+ "chunks": 3,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 3,
+  "适应证不在引用里": 4
+ },
+ "rows": [
+  {
+   "asset": "Reblozyl® (luspatercept)",
+   "asset_raw": "Reblozyl® (luspatercept)",
+   "indication": "myelofibrosis-associated anemia",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "INDEPENDENCE",
+   "quote": "The Phase 3 INDEPENDENCE trial evaluating Reblozyl with concomitant janus kinase inhibitor therapy in adult patients with myelofibrosis-associated anemia receiving red blood cell (RBC) transfusions did not meet its primary endpoint of RBC transfusion independence during any consecutive 12-week period, starting within the first 24 weeks of treatment, compared to placebo.",
+   "event": "readout-",
+   "note": "INDEPENDENCE三期试验未达到主要终点。"
+  },
+  {
+   "asset": "Breyanzi",
+   "asset_raw": "Breyanzi",
+   "indication": "relapsed or refractory disease",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "TRANSCEND FL",
+   "quote": "Primary analysis results of the marginal zone lymphoma cohort of the Phase 2 TRANSCEND FL study evaluating Breyanzi in patients with relapsed or refractory disease demonstrated high rates of durable responses and a consistent safety profile in a fifth cancer type.",
+   "event": "readout+",
+   "note": "TRANSCEND FL边缘区淋巴瘤队列显示高持久缓解率。"
+  },
+  {
+   "asset": "Subcutaneous formulation of Opdivo® (nivolumab)",
+   "asset_raw": "Subcutaneous formulation of Opdivo® (nivolumab)",
+   "indication": "multiple adult solid tumors",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "The European Commission (EC) approved a new Opdivo formulation associated with a new route of administration (subcutaneous use), a new pharmaceutical form, and a new strength. Opdivo SC, or nivolumab for subcutaneous use co-formulated with recombinant human hyaluronidase (rHuPH20), has been approved for use across multiple adult solid tumors as monotherapy, monotherapy maintenance following completion of intravenous nivolumab plus Yervoy® (ipilimumab) combination therapy, or in combination with chemotherapy or cabozantinib.",
+   "event": "approval",
+   "note": "欧盟批准用于多种成人实体瘤的Opdivo皮下注射剂型。"
+  },
+  {
+   "asset": "Opdivo",
+   "asset_raw": "Opdivo",
+   "indication": "resectable non-small cell lung cancer at high risk of recurrence",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "The EC approved the perioperative regimen of neoadjuvant Opdivo and chemotherapy followed by surgery and adjuvant Opdivo for the treatment of resectable non-small cell lung cancer at high risk of recurrence in adult patients whose tumors have PD-L1 expression ≥1%.",
+   "event": "approval",
+   "note": "欧盟批准Opdivo围手术期方案用于高复发风险可切除NSCLC。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Sotyktu® (deucravacitinib)",
+   "indication": "active psoriatic arthritis",
+   "event": "filing",
+   "region": "US",
+   "phase": "sNDA accepted",
+   "trial": "POETYK PsA-1 and POETYK PsA-2",
+   "note": "FDA已接受Sotyktu治疗活动性银屑病关节炎的sNDA。",
+   "quote": "The U.S. Food and Drug Administration (FDA) accepted for review the supplemental New Drug Application (sNDA) for Sotyktu based on positive results from the pivotal Phase 3 POETYK PsA-1 and POETYK PsA-2 clinical trials for the treatment of adults with active psoriatic arthritis.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Sotyktu® (deucravacitinib)",
+   "indication": "active psoriatic arthritis",
+   "event": "filing",
+   "region": "CN",
+   "phase": "sNDA accepted",
+   "trial": "",
+   "note": "中国CDE已接受Sotyktu该适应症的sNDA。",
+   "quote": "In addition, China's Center for Drug Evaluation of National Medical Products Administration and Japan's Ministry of Health, Labour and Welfare accepted sNDAs for Sotyktu in the same indication.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Sotyktu® (deucravacitinib)",
+   "indication": "active psoriatic arthritis",
+   "event": "filing",
+   "region": "JP",
+   "phase": "sNDA accepted",
+   "trial": "",
+   "note": "日本厚生劳动省已接受Sotyktu该适应症的sNDA。",
+   "quote": "In addition, China's Center for Drug Evaluation of National Medical Products Administration and Japan's Ministry of Health, Labour and Welfare accepted sNDAs for Sotyktu in the same indication.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Sotyktu® (deucravacitinib)",
+   "indication": "active psoriatic arthritis",
+   "event": "filing",
+   "region": "EU",
+   "phase": "Type II variation validated",
+   "trial": "",
+   "note": "EMA已验证Sotyktu扩展该疾病适应证的变更申请。",
+   "quote": "The European Medicines Agency (EMA) has also validated the Type II variation application to expand the indication for Sotyktu to include this disease.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Reblozyl® (luspatercept)",
+   "indication": "myelofibrosis-associated anemia",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "INDEPENDENCE",
+   "note": "公司计划与多家监管机构讨论递交上市申请。",
+   "quote": "Patients saw a numerical and clinically meaningful improvement in RBC transfusion independence favoring Reblozyl, in line with previous results from the Phase 2 trial. The company will engage with the FDA and EMA, and plans to engage other health authorities to discuss the submission of marketing applications.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Breyanzi® (lisocabtagene maraleucel)",
+   "indication": "CAR T cell therapies Breyanzi and Abecma",
+   "event": "approval",
+   "region": "US",
+   "phase": "Label update approved",
+   "trial": "",
+   "note": "FDA批准Breyanzi标签更新并取消REMS项目。",
+   "quote": "The FDA approved label updates for CAR T cell therapies Breyanzi and Abecma that reduce certain patient monitoring requirements and remove the Risk Evaluation and Mitigation Strategy (REMS) programs that were in place since each product was initially approved.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Abecma® (idecabtagene vicleucel)",
+   "indication": "CAR T cell therapies Breyanzi and Abecma",
+   "event": "approval",
+   "region": "US",
+   "phase": "Label update approved",
+   "trial": "",
+   "note": "FDA批准Abecma标签更新并取消REMS项目。",
+   "quote": "The FDA approved label updates for CAR T cell therapies Breyanzi and Abecma that reduce certain patient monitoring requirements and remove the Risk Evaluation and Mitigation Strategy (REMS) programs that were in place since each product was initially approved.",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}
