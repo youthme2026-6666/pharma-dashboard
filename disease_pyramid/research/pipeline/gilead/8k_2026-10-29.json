@@ -1,11 +1,17 @@
 {
+ "v": 2,
  "series": "gilead:8k",
+ "kind": "events",
  "source": {
   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000037/exhibit991earningspressrel.htm",
   "title": "8-K 业绩公告（2026-10-29）",
   "date": "2026-10-29",
   "kind": "sec",
   "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:57:24Z"
  },
  "chars": 56414,
  "chunks": 3,
@@ -14,69 +20,56 @@
  },
  "rows": [
   {
-   "company": "gilead",
-   "asset": "lenacapavir",
+   "asset": "once-yearly lenacapavir",
+   "asset_raw": "once-yearly lenacapavir",
    "indication": "HIV prevention",
-   "phase": "",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000037/exhibit991earningspressrel.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "PURPOSE-365",
    "quote": "Announced the expansion of the six royalty-free voluntary licensing agreements for twice-yearly lenacapavir to include the investigational once-yearly lenacapavir for HIV prevention, if approved. This agreement covers 120 high-incidence countries and will support manufacturing readiness, technology transfer and future supply while the Phase 3 PURPOSE-365 trial is ongoing.",
    "event": "other",
-   "note": "扩展自愿许可协议涵盖一年一次预防用药。；试验：PURPOSE-365"
+   "note": "公司扩展自愿许可涵盖一年一次 lenacapavir。"
   },
   {
-   "company": "gilead",
-   "asset": "lenacapavir",
+   "asset": "twice-yearly lenacapavir",
+   "asset_raw": "twice-yearly lenacapavir",
    "indication": "HIV prevention",
-   "phase": "",
    "region": "Latin America and the Caribbean",
-   "source": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000037/exhibit991earningspressrel.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
    "quote": "Announced a new agreement with the Pan American Health Organization (“PAHO”) to accelerate access for twice-yearly lenacapavir for HIV prevention across all PAHO Member States in Latin America and the Caribbean.",
    "event": "other",
-   "note": "与PAHO达成协议加速预防用药在成员国的使用。"
+   "note": "与泛美卫生产组织签署协议以加速预防用药获取。"
   },
   {
-   "company": "gilead",
    "asset": "Trodelvy in combination with Keytruda",
+   "asset_raw": "Trodelvy in combination with Keytruda",
    "indication": "unresectable locally advanced or metastatic triple-negative breast cancer",
    "phase": "Approved",
+   "phase_raw": "Approved",
    "region": "EU",
-   "source": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000037/exhibit991earningspressrel.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
    "quote": "Announced European Commission (“EC”) marketing authorization for Trodelvy in combination with Keytruda® (pembrolizumab) for the treatment of adult patients with unresectable locally advanced or metastatic triple-negative breast cancer (“mTNBC”) who have not received prior systemic therapy for metastatic disease and whose tumors express PD-L1 (CPS≥10).",
    "event": "approval",
-   "note": "欧盟批准Trodelvy联合Keytruda用于特定mTNBC成人。"
+   "note": "欧盟批准 Trodelvy 联合 Keytruda 治疗 mTNBC。"
   },
   {
-   "company": "gilead",
    "asset": "HCXT-2001",
+   "asset_raw": "HCXT-2001",
    "indication": "immune-mediated inflammatory diseases",
    "phase": "Phase 1",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000037/exhibit991earningspressrel.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
+   "phase_raw": "Phase 1",
    "quote": "Announced a definitive agreement with PepStar Therapeutics Limited (“PepStar”), a privately held, clinical-stage biotechnology company, to acquire PepStar’s oral IL-23R inhibitor program. This includes lead asset HCXT-2001, an investigational, oral, macrocyclic peptide inhibitor of IL-23R, currently in Phase 1 development for immune-mediated inflammatory diseases.",
    "event": "other",
-   "note": "宣布拟收购处于一期开发的HCXT-2001项目。"
+   "note": "公司签署协议收购 PepStar 的 HCXT-2001 项目。"
   },
   {
-   "company": "gilead",
    "asset": "emvistegrast 200mg",
-   "indication": "ulcerative colitis",
+   "asset_raw": "emvistegrast 200mg",
+   "indication": "moderately-to-severely active ulcerative colitis",
    "phase": "Phase 2",
-   "region": "",
-   "source": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000037/exhibit991earningspressrel.htm",
-   "source_title": "8-K 业绩公告（2026-10-29）",
-   "source_kind": "sec",
+   "phase_raw": "Phase 2",
+   "trial": "SWIFT",
    "quote": "Presented new positive results from the Phase 2 SWIFT study evaluating emvistegrast, a once-daily oral alpha-4-beta-7 inhibitor, in adults with moderately-to-severely active ulcerative colitis (“UC”) at the United European Gastroenterology Week. Emvistegrast 200mg met its primary endpoint of clinical response at Week 12, with a generally well-tolerated safety profile.",
    "event": "readout+",
-   "note": "SWIFT二期研究在UC中达到主要终点。；试验：SWIFT"
+   "note": "SWIFT 二期研究在 UC 中达到主要终点。"
   }
  ],
  "dropped_samples": [
@@ -87,7 +80,7 @@
    "region": "US",
    "phase": "Approved",
    "trial": "",
-   "note": "FDA批准Bixlenvo用于治疗符合条件的HIV成人。",
+   "note": "Bixlenvo 获得 FDA 批准用于治疗 HIV。",
    "quote": "Received U.S. Food and Drug Administration (“FDA”) approval for Bixlenvo™ (bictegravir 75 mg/lenacapavir 50 mg) for the treatment of HIV in adults who are virologically suppressed on a stable antiretroviral regimen, including those switching from complex multi-tablet regimens.",
    "why": "阶段原文不在引用和前面的表头里"
   }

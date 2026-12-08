@@ -1,0 +1,117 @@
+{
+ "v": 2,
+ "series": "gilead:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209524000003/exhibit991earningspressrel.htm",
+  "title": "8-K 业绩公告（2024-02-06）",
+  "date": "2024-02-06",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:57:24Z"
+ },
+ "chars": 55907,
+ "chunks": 3,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 3
+ },
+ "rows": [
+  {
+   "asset": "obeldesivir",
+   "asset_raw": "obeldesivir",
+   "indication": "non-hospitalized participants without risk factors for developing severe COVID-19",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "OAKTREE",
+   "quote": "Announced that the Phase 3 OAKTREE trial of obeldesivir in non-hospitalized participants without risk factors for developing severe COVID-19 did not meet its primary endpoint of improvement in time to symptom alleviation.",
+   "event": "readout-",
+   "note": "OAKTREE三期试验未达到主要终点。"
+  },
+  {
+   "asset": "Trodelvy",
+   "asset_raw": "Trodelvy",
+   "indication": "previously treated metastatic non-small cell lung cancer",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "EVOKE-01",
+   "quote": "Announced that the Phase 3 EVOKE-01 study of Trodelvy versus docetaxel in previously treated metastatic non-small cell lung cancer did not meet its primary endpoint of overall survival.",
+   "event": "readout-",
+   "note": "EVOKE-01三期试验未达到主要终点。"
+  },
+  {
+   "asset": "Trodelvy",
+   "asset_raw": "Trodelvy",
+   "indication": "HR+/HER2- metastatic breast cancer",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "TROPiCS-02",
+   "quote": "Presented new data at the San Antonio Breast Cancer Symposium 2023, including a post-hoc, subgroup analysis of clinical outcomes by age from the Phase 3 TROPiCS-02 study of Trodelvy in HR+/HER2- metastatic breast cancer.",
+   "event": "other",
+   "note": "在TROPiCS-02中报告新的年龄分组分析数据。"
+  },
+  {
+   "asset": "Yescarta",
+   "asset_raw": "Yescarta",
+   "indication": "R/R LBCL",
+   "quote": "Presented new data at the American Society of Hematology 2023 Annual Meeting (“ASH”) including long-term follow-up across Yescarta trials in R/R LBCL, first-line high-risk LBCL, and R/R follicular lymphoma, as well as real-world data for Tecartus in R/R MCL and B-cell ALL.",
+   "event": "other",
+   "note": "在R/R LBCL等多项Yescarta试验中报告长期随访数据。"
+  },
+  {
+   "asset": "Tecartus",
+   "asset_raw": "Tecartus",
+   "indication": "R/R MCL and B-cell ALL",
+   "quote": "Presented new data at the American Society of Hematology 2023 Annual Meeting (“ASH”) including long-term follow-up across Yescarta trials in R/R LBCL, first-line high-risk LBCL, and R/R follicular lymphoma, as well as real-world data for Tecartus in R/R MCL and B-cell ALL.",
+   "event": "other",
+   "note": "在R/R MCL和B细胞ALL中报告Tecartus真实世界数据。"
+  },
+  {
+   "asset": "anitocabtagene autoleucel",
+   "asset_raw": "anitocabtagene autoleucel",
+   "indication": "R/R multiple myeloma",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Our partner Arcellx presented updated data at ASH from the Phase 1 trial evaluating anitocabtagene autoleucel (“anito-cel”) in R/R multiple myeloma. With 26.5 months of median follow-up, the data demonstrated continued deep and durable responses, including in patients with extramedullary disease, with median progression-free survival not reached.",
+   "event": "other",
+   "note": "在复发难治多发性骨髓瘤一期试验中报告更新数据。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Trodelvy",
+   "indication": "pretreated HR+/HER2- metastatic breast cancer",
+   "event": "approval",
+   "region": "",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Trodelvy于2023年2月获批用于该乳腺癌适应症。",
+   "quote": "Product gross margin was 70.4% in the fourth quarter 2023 compared to 81.0% in the same period in 2022, primarily driven by restructuring expenses related to changes in our manufacturing strategy, intangible asset amortization expenses related to Trodelvy following approval for pretreated HR+/HER2- metastatic breast cancer in February 2023, and product mix.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Yescarta",
+   "indication": "second-line R/R LBCL",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "ZUMA-7",
+   "note": "FDA批准更新Yescarta标签以加入ZUMA-7的OS数据。",
+   "quote": "Received U.S. Food and Drug Administration (“FDA”) approval of Yescarta’s label update to include overall survival (“OS”) data from the Phase 3 ZUMA-7 study, which showed a statistically significant OS improvement for Yescarta in second-line R/R LBCL versus standard of care.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Yescarta",
+   "indication": "",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准Yescarta生产工艺变更以缩短周转时间。",
+   "quote": "Received FDA approval of a manufacturing process change resulting in reduced median turnaround time for Yescarta in the U.S. to an anticipated 14 days (from 16 days previously).",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

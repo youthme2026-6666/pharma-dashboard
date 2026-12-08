@@ -1,0 +1,151 @@
+{
+ "v": 2,
+ "series": "gilead:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000024/gild-20260331.htm",
+  "title": "10-Q（截至 2026-03-31）",
+  "date": "2026-05-07",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:57:24Z"
+ },
+ "chars": 261375,
+ "chunks": 7,
+ "dropped": {
+  "没有适应证": 1,
+  "阶段原文看不出阶段": 3,
+  "引用不在原文里": 2,
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "TUB-040",
+   "asset_raw": "TUB-040",
+   "indication": "platinum-resistant ovarian cancer",
+   "phase": "Phase 1b/2",
+   "phase_raw": "Phase 1b/2",
+   "quote": "the lead asset, TUB-040, a NaPi2b-directed topoisomerase-I inhibitor ADC currently in Phase 1b/2 development for platinum-resistant ovarian cancer and non-small cell lung cancer (“NSCLC”), represents substantially all of the fair value of the gross assets acquired.",
+   "mechanism": "a NaPi2b-directed topoisomerase-I inhibitor ADC"
+  },
+  {
+   "asset": "TUB-040",
+   "asset_raw": "TUB-040",
+   "indication": "non-small cell lung cancer (“NSCLC”)",
+   "phase": "Phase 1b/2",
+   "phase_raw": "Phase 1b/2",
+   "quote": "the lead asset, TUB-040, a NaPi2b-directed topoisomerase-I inhibitor ADC currently in Phase 1b/2 development for platinum-resistant ovarian cancer and non-small cell lung cancer (“NSCLC”), represents substantially all of the fair value of the gross assets acquired.",
+   "mechanism": "a NaPi2b-directed topoisomerase-I inhibitor ADC"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "OM336",
+   "code": "OM336",
+   "inn": "gamgertamig",
+   "brand": "",
+   "indication": "",
+   "phase": "clinical-stage",
+   "region": "",
+   "mechanism": "a clinical-stage BCMAxCD3 TCE",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "the lead asset, OM336 (gamgertamig), a clinical-stage BCMAxCD3 TCE, represents substantially all of the fair value of the gross assets acquired.",
+   "why": "没有适应证"
+  },
+  {
+   "asset": "anitocabtagene autoleucel",
+   "code": "",
+   "inn": "anitocabtagene autoleucel",
+   "brand": "",
+   "indication": "patients with relapsed and/or refractory multiple myeloma",
+   "phase": "late-stage",
+   "region": "",
+   "mechanism": "an investigational BCMA-directed chimeric antigen receptor T-cell therapy",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "anito-cel, an investigational BCMA-directed chimeric antigen receptor T-cell therapy for patients with relapsed and/or refractory multiple myeloma.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "bictegravir and lenacapavir",
+   "code": "",
+   "inn": "",
+   "brand": "BIC/LEN",
+   "indication": "virologically suppressed people with HIV",
+   "phase": "New Drug Application",
+   "region": "U.S.",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "Announced U.S. Food and Drug Administration (“FDA”) accepted New Drug Application for bictegravir and lenacapavir (“BIC/LEN”) for virologically suppressed people with HIV under priority review, with a Prescription Drug User Fee Act (“PDUFA”) date of August 27, 2026.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "anitocabtagene autoleucel",
+   "code": "",
+   "inn": "",
+   "brand": "anito-cel",
+   "indication": "4L+ R/R MM",
+   "phase": "Biologics License Application",
+   "region": "U.S.",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "Announced that the Biologics License Application for anito-cel in 4L+ R/R MM has been accepted by FDA, with a PDUFA target action date of December 23, 2026.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "TUB-040",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "platinum-resistant ovarian cancer",
+   "phase": "Phase 1b/2",
+   "region": "",
+   "mechanism": "NaPi2b-directed topoisomerase-I inhibitor ADC",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "...including lead asset TUB-040, a NaPi2b-directed topoisomerase-I inhibitor ADC currently in Phase 1b/2 development for platinum-resistant ovarian cancer and non-small cell lung cancer.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "TUB-040",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "non-small cell lung cancer",
+   "phase": "Phase 1b/2",
+   "region": "",
+   "mechanism": "NaPi2b-directed topoisomerase-I inhibitor ADC",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "...including lead asset TUB-040, a NaPi2b-directed topoisomerase-I inhibitor ADC currently in Phase 1b/2 development for platinum-resistant ovarian cancer and non-small cell lung cancer.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "OM336",
+   "code": "",
+   "inn": "",
+   "brand": "gamgertamig",
+   "indication": "autoimmune diseases",
+   "phase": "clinical-stage",
+   "region": "",
+   "mechanism": "BCMAxCD3 TCE",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "This acquisition adds Ouro’s lead asset, OM336 (gamgertamig), a BCMAxCD3 TCE, to Gilead’s portfolio.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

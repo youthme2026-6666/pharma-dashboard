@@ -1,0 +1,60 @@
+{
+ "v": 2,
+ "series": "gilead:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209523000031/gild-20230930.htm",
+  "title": "10-Q（截至 2023-09-30）",
+  "date": "2023-11-07",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:57:24Z"
+ },
+ "chars": 303906,
+ "chunks": 4,
+ "dropped": {
+  "阶段原文看不出阶段": 1
+ },
+ "rows": [
+  {
+   "asset": "magrolimab",
+   "asset_raw": "magrolimab",
+   "indication": "higher-risk myelodysplastic syndromes",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ENHANCE",
+   "quote": "More recently, we announced the discontinuation of the Phase 3 ENHANCE study of magrolimab in higher-risk myelodysplastic syndromes and the Phase 3 ENHANCE-2 study of magrolimab in first-line TP53m acute myeloid leukemia (“AML”), as well as the partial clinical hold placed by FDA on magrolimab studies in AML.",
+   "status": "discontinued"
+  },
+  {
+   "asset": "magrolimab",
+   "asset_raw": "magrolimab",
+   "indication": "first-line TP53m acute myeloid leukemia (“AML”)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ENHANCE-2",
+   "quote": "More recently, we announced the discontinuation of the Phase 3 ENHANCE study of magrolimab in higher-risk myelodysplastic syndromes and the Phase 3 ENHANCE-2 study of magrolimab in first-line TP53m acute myeloid leukemia (“AML”), as well as the partial clinical hold placed by FDA on magrolimab studies in AML.",
+   "status": "discontinued"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "bulevirtide",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "treatment of adults with hepatitis delta virus infection",
+   "phase": "",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "For example, in October 2022, we announced that FDA issued a complete response letter for our Biologics License Application for bulevirtide for the treatment of adults with hepatitis delta virus infection.",
+   "why": "阶段原文看不出阶段"
+  }
+ ]
+}

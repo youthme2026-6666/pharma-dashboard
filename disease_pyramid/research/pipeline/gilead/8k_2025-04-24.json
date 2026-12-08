@@ -1,0 +1,87 @@
+{
+ "v": 2,
+ "series": "gilead:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209525000009/exhibit991earningspressrel.htm",
+  "title": "8-K 业绩公告（2025-04-24）",
+  "date": "2025-04-24",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:57:24Z"
+ },
+ "chars": 40417,
+ "chunks": 2,
+ "dropped": {
+  "药名不在引用和前文里": 1,
+  "阶段原文看不出阶段": 1
+ },
+ "rows": [
+  {
+   "asset": "lenacapavir",
+   "asset_raw": "lenacapavir",
+   "indication": "HIV prevention",
+   "region": "US",
+   "quote": "Announced FDA accepted New Drug Application submissions for twice-yearly lenacapavir for HIV prevention under priority review, with a PDUFA date of June 19, 2025.",
+   "event": "filing",
+   "note": "FDA已受理预防HIV的半年一次lenacapavir新药申请。"
+  },
+  {
+   "asset": "lenacapavir",
+   "asset_raw": "lenacapavir",
+   "indication": "HIV prevention",
+   "region": "EU",
+   "quote": "Announced the European Medicines Agency validated the Marketing Authorization Application and EU-Medicines for All application for twice-yearly lenacapavir for HIV prevention, which will undergo parallel reviews under an Accelerated Assessment timeline.",
+   "event": "filing",
+   "note": "EMA已验证半年一次lenacapavir预防HIV的上市申请。"
+  },
+  {
+   "asset": "lenacapavir",
+   "asset_raw": "lenacapavir",
+   "indication": "HIV prevention",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Presented initial Phase 1 data evaluating investigational once-yearly lenacapavir for HIV prevention at the Conference on Retroviruses and Opportunistic Infections (“CROI”), and announced plans to launch a Phase 3 study in the second half of 2025.",
+   "event": "other",
+   "note": "公布一年一次lenacapavir预防HIV的I期初步数据。"
+  },
+  {
+   "asset": "Trodelvy plus Keytruda",
+   "asset_raw": "Trodelvy plus Keytruda",
+   "indication": "previously untreated PD-L1+ unresectable locally advanced or metastatic triple-negative breast cancer",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ASCENT-04",
+   "quote": "Announced Trodelvy plus Keytruda® (pembrolizumab) demonstrated a statistically significant and clinically meaningful improvement in progression free survival in patients with previously untreated PD-L1+ unresectable locally advanced or metastatic triple-negative breast cancer in the Phase 3 ASCENT-04 trial.",
+   "event": "readout+",
+   "note": "ASCENT-04研究中该联合方案无进展生存期显著获益。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "lenacapavir + teropavimab + zinlirvimab",
+   "indication": "HIV treatment",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "公布lenacapavir联合两种bNAb治疗HIV的II期主要结果。",
+   "quote": "Presented HIV treatment research data at CROI, including long-term outcomes evaluating the use of Biktarvy in people with HIV/HBV coinfection and the primary results of a Phase 2 study evaluating the investigational combination regimen of lenacapavir and broadly neutralizing antibodies teropavimab and zinlirvimab.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "seladelpar",
+   "indication": "PBC",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Conditional Marketing Authorization",
+   "trial": "",
+   "note": "欧盟有条件批准seladelpar用于PBC治疗。",
+   "quote": "Received conditional marketing authorization from the European Commission for seladelpar for the treatment of PBC in combination with ursodeoxycholic acid (“UDCA”) in adults who have an inadequate response to UDCA alone, or as monotherapy in those unable to tolerate UDCA.",
+   "why": "阶段原文看不出阶段"
+  }
+ ]
+}

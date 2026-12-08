@@ -1,0 +1,65 @@
+{
+ "v": 2,
+ "series": "gilead:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000022/exhibit991earningspressrel.htm",
+  "title": "8-K 业绩公告（2026-05-07）",
+  "date": "2026-05-07",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:57:24Z"
+ },
+ "chars": 44373,
+ "chunks": 2,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 1
+ },
+ "rows": [
+  {
+   "asset": "bictegravir and lenacapavir (\"BIC/LEN\")",
+   "asset_raw": "bictegravir and lenacapavir (\"BIC/LEN\")",
+   "indication": "virologically suppressed people with HIV",
+   "region": "US",
+   "quote": "Announced U.S. Food and Drug Administration (“FDA”) accepted New Drug Application for bictegravir and lenacapavir (“BIC/LEN”) for virologically suppressed people with HIV under priority review, with a Prescription Drug User Fee Act (“PDUFA”) target action date of August 27, 2026.",
+   "event": "filing",
+   "note": "FDA已受理BIC/LEN治疗病毒学抑制HIV患者的新药申请。"
+  },
+  {
+   "asset": "bictegravir and lenacapavir (\"BIC/LEN\")",
+   "asset_raw": "bictegravir and lenacapavir (\"BIC/LEN\")",
+   "indication": "virologically suppressed people with HIV",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ARTISTRY-1 and ARTISTRY-2",
+   "quote": "Presented late-breaking Phase 3 results from the ARTISTRY-1 and ARTISTRY-2 trials at the 2026 Conference on Retroviruses and Opportunistic Infections (CROI), evaluating the investigational daily oral single-tablet regimen of BIC/LEN for virologically suppressed people with HIV. BIC/LEN maintained high levels of virologic suppression, demonstrating comparable efficacy to complex regimens and to Biktarvy at Week 48 in people with HIV who switched antiretroviral therapy.",
+   "event": "readout+",
+   "note": "公布ARTISTRY-1和2三期试验阳性结果。"
+  },
+  {
+   "asset": "anitocabtagene autoleucel (\"anito-cel\")",
+   "asset_raw": "anitocabtagene autoleucel (\"anito-cel\")",
+   "indication": "4L+ R/R MM",
+   "region": "US",
+   "quote": "Announced that the Biologics License Application for anito-cel in 4L+ R/R MM has been accepted by FDA, with a PDUFA target action date of December 23, 2026.",
+   "event": "filing",
+   "note": "FDA已受理anito-cel用于4L+复发难治MM的BLA。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Tecartus",
+   "indication": "adult patients with R/R mantle cell lymphoma",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "ZUMA-2",
+   "note": "FDA授予Tecartus在成人复发难治MCL的完全批准。",
+   "quote": "Received FDA full approval for Tecartus in adult patients with R/R mantle cell lymphoma, following an accelerated approval in this setting in July 2020. Tecartus’ label now includes efficacy, safety and pharmacokinetic data from Cohort 3 of the ZUMA-2 study in patients who are R/R after one or more lines of therapy and who are Bruton tyrosine kinase inhibitor-naïve.",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "v": 2,
+ "series": "gilead:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209524000028/gild-20240930.htm",
+  "title": "10-Q（截至 2024-09-30）",
+  "date": "2024-11-12",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:57:24Z"
+ },
+ "chars": 313236,
+ "chunks": 5,
+ "dropped": {
+  "适应证不在引用里": 3,
+  "引用不在原文里": 3,
+  "阶段原文看不出阶段": 1
+ },
+ "rows": [
+  {
+   "asset": "lenacapavir",
+   "asset_raw": "lenacapavir",
+   "indication": "HIV prevention",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "PURPOSE 2",
+   "quote": "Announced results of PURPOSE 2, the second Phase 3 study of twice-yearly lenacapavir for HIV prevention, with data presented at the HIV Research for Prevention Conference."
+  },
+  {
+   "asset": "Trodelvy",
+   "asset_raw": "Trodelvy",
+   "indication": "treatment of adult patients with locally advanced or metastatic urothelial cancer who have previously received a platinum-containing chemotherapy and either programmed death receptor-1 (PD-1) or programmed death-ligand 1 (PD-L1) inhibitor",
+   "phase": "Approved",
+   "phase_raw": "accelerated approval",
+   "region": "U.S.",
+   "quote": "In October 2024, we announced plans to voluntarily withdraw the U.S. accelerated approval for Trodelvy (sacituzumab govitecan-hziy; SG) for treatment of adult patients with locally advanced or metastatic urothelial cancer who have previously received a platinum-containing chemotherapy and either programmed death receptor-1 (PD-1) or programmed death-ligand 1 (PD-L1) inhibitor.",
+   "inn": "sacituzumab govitecan-hziy; SG",
+   "status": "discontinued"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Trodelvy",
+   "code": "",
+   "inn": "sacituzumab govitecan-hziy",
+   "brand": "Trodelvy",
+   "indication": "metastatic NSCLC in the second-line indication",
+   "phase": "Phase 3",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "EVOKE-01",
+   "status": "discontinued",
+   "quote": "In September 2024, based on discussions with regulators and external opinion leaders and the completed evaluation of the Phase 3 EVOKE-01 study data, we made a strategic decision to discontinue our clinical development program in metastatic NSCLC for Trodelvy in the second-line indication.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Trodelvy",
+   "code": "",
+   "inn": "sacituzumab govitecan-hziy",
+   "brand": "",
+   "indication": "metastatic NSCLC - first-line",
+   "phase": "ongoing Phase 3 clinical trial",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "EVOKE-01",
+   "status": "active",
+   "quote": "Gilead’s clinical development program in metastatic NSCLC includes ongoing Phase 2 and registrational Phase 3 studies for Trodelvy as a first- or second-line indication.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Trodelvy",
+   "code": "",
+   "inn": "sacituzumab govitecan-hziy",
+   "brand": "",
+   "indication": "metastatic NSCLC - second-line",
+   "phase": "registrational Phase 3 studies",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "EVOKE-01",
+   "status": "discontinued",
+   "quote": "In September 2024, based on discussions with regulators and external opinion leaders and the completed evaluation of the Phase 3 EVOKE-01 study data, we made a strategic decision to discontinue our clinical development program in metastatic NSCLC for Trodelvy in the second-line indication.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "sacituzumab govitecan-hziy",
+   "code": "",
+   "inn": "",
+   "brand": "Trodelvy",
+   "indication": "previously treated metastatic non-small cell lung cancer (“NSCLC”)",
+   "phase": "Phase 3",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "EVOKE-01",
+   "status": "discontinued",
+   "quote": "For example, in January 2024, we announced that our Phase 3 EVOKE-01 study evaluating sacituzumab govitecan-hziy did not meet its primary endpoint of overall survival in previously treated metastatic non-small cell lung cancer (“NSCLC”), which resulted in us recording an impairment charge...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "sacituzumab govitecan-hziy",
+   "code": "",
+   "inn": "",
+   "brand": "Trodelvy",
+   "indication": "metastatic urothelial cancer",
+   "phase": "Phase 3",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "TROPiCs-04",
+   "status": "active",
+   "quote": "In May 2024, we provided an update that (i) our Phase 3 TROPiCs-04 study did not meet its primary endpoint, which was a confirmatory study required in connection with the accelerated approval of sacituzumab govitecan-hziy for treatment of metastatic urothelial cancer...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "magrolimab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "hematologic cancers",
+   "phase": "",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "discontinued",
+   "quote": "In addition, following results and data from several magrolimab studies as well as corresponding FDA clinical holds, we announced in February 2024 that we would not pursue further development of magrolimab in hematologic cancers.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "domvanalimab plus zimberelimab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "first-line locally advanced or metastatic, PD-L1-high NSCLC",
+   "phase": "Phase 3",
+   "region": "",
+   "mechanism": "",
+   "partner": "Arcus Biosciences, Inc. (“Arcus”)",
+   "trial": "ARC-10",
+   "status": "discontinued",
+   "quote": "For example, in January 2024, we announced with our partner Arcus Biosciences, Inc. (“Arcus”) the discontinuation of further enrollment in the Phase 3 ARC-10 study evaluating domvanalimab plus zimberelimab in first-line locally advanced or metastatic, PD-L1-high NSCLC based on strategic prioritization...",
+   "why": "引用不在原文里"
+  }
+ ]
+}

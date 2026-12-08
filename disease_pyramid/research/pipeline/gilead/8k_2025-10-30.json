@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "series": "gilead:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209525000044/exhibit991earningspressrel.htm",
+  "title": "8-K 业绩公告（2025-10-30）",
+  "date": "2025-10-30",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:57:24Z"
+ },
+ "chars": 51551,
+ "chunks": 2,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 1,
+  "药名不在引用和前文里": 1
+ },
+ "rows": [
+  {
+   "asset": "Yeztugo (lenacapavir)",
+   "asset_raw": "Yeztugo (lenacapavir)",
+   "indication": "HIV pre-exposure prophylaxis (“PrEP”)",
+   "region": "US",
+   "quote": "Received a strong recommendation for the use of twice-yearly injectable Yeztugo® (lenacapavir) for HIV pre-exposure prophylaxis (“PrEP”) in the new U.S. Centers for Disease Control and Prevention guidelines.",
+   "event": "other",
+   "note": "CDC指南强烈推荐Yeztugo用于HIV暴露前预防。"
+  },
+  {
+   "asset": "Trodelvy",
+   "asset_raw": "Trodelvy",
+   "indication": "1L metastatic triple-negative breast cancer (“mTNBC”) patients who are not candidates for PD-1/PD-L1 checkpoint inhibitors",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ASCENT-03",
+   "quote": "Presented Phase 3 ASCENT-03 data for Trodelvy® in 1L metastatic triple-negative breast cancer (“mTNBC”) patients who are not candidates for PD-1/PD-L1 checkpoint inhibitors at the 2025 European Society for Medical Oncology (“ESMO”) Congress. Trodelvy is not approved in this setting.",
+   "event": "other",
+   "note": "在ESMO公布Trodelvy三期ASCENT-03研究数据。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Yeytuo (lenacapavir)",
+   "indication": "PrEP to reduce the risk of sexually acquired HIV-1 in adults and adolescents with increased HIV-1 acquisition risk",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟委员会批准Yeytuo用于PrEP降低HIV-1风险。",
+   "quote": "Received European Commission marketing authorization for Yeytuo® (lenacapavir) for use as PrEP to reduce the risk of sexually acquired HIV-1 in adults and adolescents with increased HIV-1 acquisition risk.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "domvanalimab plus zimberelimab and chemo",
+   "indication": "advanced gastric or esophageal cancer that has spread or cannot be removed with surgery",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "EDGE-Gastric",
+   "note": "在ESMO公布EDGE-Gastric研究A1组总生存结果。",
+   "quote": "Presented overall survival results at ESMO from Arm A1 of the Phase 2 EDGE-Gastric study evaluating combination treatment of the Fc-silent anti-TIGIT domvanalimab plus the anti-PD-1 zimberelimab and chemo in people with advanced gastric or esophageal cancer that has spread or cannot be removed with surgery.",
+   "why": "药名不在引用和前文里"
+  }
+ ]
+}

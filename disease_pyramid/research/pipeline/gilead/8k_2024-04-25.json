@@ -1,0 +1,134 @@
+{
+ "v": 2,
+ "series": "gilead:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209524000010/exhibit991earningspressrel.htm",
+  "title": "8-K 业绩公告（2024-04-25）",
+  "date": "2024-04-25",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:57:24Z"
+ },
+ "chars": 40392,
+ "chunks": 2,
+ "dropped": {
+  "适应证不在引用里": 4,
+  "阶段原文不在引用和前面的表头里": 2
+ },
+ "rows": [
+  {
+   "asset": "lenacapavir in combination with Merck & Co., Inc.’s islatravir",
+   "asset_raw": "lenacapavir in combination with Merck & Co., Inc.’s islatravir",
+   "indication": "HIV long-acting treatment",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Presented data at the Conference on Retroviruses and Opportunistic Infections (“CROI”) across Gilead’s HIV long-acting treatment pipeline. For once-weekly oral dosing, this included Phase 2 data evaluating lenacapavir in combination with Merck & Co., Inc.’s islatravir",
+   "event": "other",
+   "note": "公布复方长效HIV口服周给药II期数据。"
+  },
+  {
+   "asset": "Biktarvy",
+   "asset_raw": "Biktarvy",
+   "indication": "HIV and coinfections of HBV or tuberculosis",
+   "quote": "Announced data at CROI evaluating Biktarvy for treatment of people with HIV and coinfections of HBV or tuberculosis",
+   "event": "other",
+   "note": "公布Biktarvy用于合并HBV或结核感染数据。"
+  },
+  {
+   "asset": "Veklury",
+   "asset_raw": "Veklury",
+   "indication": "COVID-19",
+   "quote": "Presented multiple real-world analyses at CROI supporting the use of Veklury for people hospitalized with COVID-19, including in immunocompromised people.",
+   "event": "other",
+   "note": "在CROI展示住院新冠及免疫低下人群真实世界分析。"
+  },
+  {
+   "asset": "Veklury",
+   "asset_raw": "Veklury",
+   "indication": "long-COVID",
+   "quote": "Additionally, presented a real-world analysis evaluating the impact of Veklury on the risk of developing long-COVID.",
+   "event": "other",
+   "note": "公布Veklury对降低长新冠风险的真实世界分析。"
+  },
+  {
+   "asset": "Hepcludex (bulevirtide)",
+   "asset_raw": "Hepcludex (bulevirtide)",
+   "indication": "coinfections of HIV, HBV and HDV",
+   "quote": "Announced data at CROI evaluating the safety and efficacy of Hepcludex® (bulevirtide) in people living with coinfections of HIV, HBV and HDV.",
+   "event": "other",
+   "note": "公布Hepcludex在HIV/HBV/HDV合并感染人群数据。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "GS-1720",
+   "indication": "HIV long-acting treatment",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1b",
+   "trial": "",
+   "note": "公布GS-1720长效HIV初始Ib期数据。",
+   "quote": "as well as initial Phase 1b data for GS-1720, Gilead’s novel, investigational integrase inhibitor.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "lenacapavir in combination with investigational broadly neutralizing antibodies, teropavimab and zinlirvimab",
+   "indication": "HIV long-acting treatment",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1b",
+   "trial": "",
+   "note": "公布半年一次注射Ib期联合用药更新结果。",
+   "quote": "Additionally, updated results were presented from the twice-yearly injectable Phase 1b study of lenacapavir in combination with investigational broadly neutralizing antibodies, teropavimab and zinlirvimab.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "once-daily oral combination of bictegravir and lenacapavir",
+   "indication": "HIV",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 2/3",
+   "trial": "",
+   "note": "公布每日一次口服bictegravir+lenacapavir II/III期结果。",
+   "quote": "as well as results from a Phase 2/3 study evaluating once-daily oral combination of bictegravir and lenacapavir.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Biktarvy",
+   "indication": "HIV",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准扩展Biktarvy在已抑制患者中的适应证。",
+   "quote": "Received approval by the U.S. Food and Drug Administration (“FDA”) to expand Biktarvy’s label to include treatment of people with HIV who have suppressed viral loads with known or suspected M184V/I resistance.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Vemlidy (tenofovir alafenamide)",
+   "indication": "chronic HBV",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准Vemlidy用于≥6岁儿童慢性乙肝。",
+   "quote": "Received approval from FDA to expand the indication for Vemlidy® (tenofovir alafenamide) to include treatment of chronic HBV in children six years and older who weigh at least 25 kg with compensated liver disease.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "seladelpar",
+   "indication": "primary biliary cholangitis (“PBC”)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "FDA已接受seladelpar治疗PBC的新药申请。",
+   "quote": "FDA accepted the New Drug Application for seladelpar in February 2024 for priority review, with a Prescription Drug User Fee Act target action date of August 14, 2024.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}
