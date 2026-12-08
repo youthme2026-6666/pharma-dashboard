@@ -1,0 +1,184 @@
+{
+ "v": 2,
+ "series": "regeneron:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/872589/000180422024000026/exhibit991q22024.htm",
+  "title": "8-K 业绩公告（2024-08-01）",
+  "date": "2024-08-01",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:11Z"
+ },
+ "chars": 44784,
+ "chunks": 3,
+ "dropped": {
+  "引用不在原文里": 5,
+  "药名不在引用和前文里": 3
+ },
+ "rows": [
+  {
+   "asset": "EYLEA HD (aflibercept) 8 mg",
+   "asset_raw": "EYLEA HD (aflibercept) 8 mg",
+   "indication": "wet age-related macular degeneration (wAMD) and diabetic macular edema (DME)",
+   "region": "US",
+   "quote": "In June 2024, a supplemental Biologics License Application (sBLA) with two-year data for wet age-related macular degeneration (wAMD) and diabetic macular edema (DME) was submitted to the U.S. Food and Drug Administration (FDA).",
+   "event": "filing",
+   "note": "向FDA提交含两年数据的补充BLA申请。"
+  },
+  {
+   "asset": "Dupixent (dupilumab)",
+   "asset_raw": "Dupixent (dupilumab)",
+   "indication": "uncontrolled COPD",
+   "region": "US",
+   "quote": "In May 2024, after requesting additional efficacy analyses, the FDA extended by three months the target action date of its priority review of the sBLA for Dupixent as an add-on maintenance treatment in certain adult patients with uncontrolled COPD, with a revised target action date of September 27, 2024.",
+   "event": "other",
+   "note": "FDA将COPD适应症优先审评PDUFA期延后三个月。"
+  },
+  {
+   "asset": "Dupixent (dupilumab)",
+   "asset_raw": "Dupixent (dupilumab)",
+   "indication": "uncontrolled COPD characterized by raised blood eosinophils",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "In June 2024, the European Commission (EC) approved Dupixent as an add-on maintenance treatment for adults with uncontrolled COPD characterized by raised blood eosinophils.",
+   "event": "approval",
+   "note": "欧盟批准Dupixent用于伴嗜酸粒细胞升高的COPD。"
+  },
+  {
+   "asset": "Dupixent (dupilumab)",
+   "asset_raw": "Dupixent (dupilumab)",
+   "indication": "chronic rhinosinusitis with nasal polyposis (CRSwNP)",
+   "region": "US",
+   "quote": "The FDA accepted for priority review the sBLA for Dupixent as an add-on maintenance treatment for adolescents aged 12 to 17 years with inadequately controlled chronic rhinosinusitis with nasal polyposis (CRSwNP), with a target action date of September 15, 2024.",
+   "event": "filing",
+   "note": "FDA受理并优先审评CRSwNP青少年的sBLA。"
+  },
+  {
+   "asset": "Kevzara (sarilumab)",
+   "asset_raw": "Kevzara (sarilumab)",
+   "indication": "active polyarticular juvenile idiopathic arthritis (pJIA)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "In June 2024, the FDA approved Kevzara® (sarilumab) for the treatment of patients weighing 63 kg or greater with active polyarticular juvenile idiopathic arthritis (pJIA), a form of arthritis that impacts multiple joints at a time.",
+   "event": "approval",
+   "note": "FDA批准Kevzara用于体重≥63kg的活动性pJIA。"
+  },
+  {
+   "asset": "REGN7508",
+   "asset_raw": "REGN7508",
+   "indication": "thrombosis",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "A Phase 2 study for REGN7508, an antibody to Factor XI, was initiated in patients with thrombosis.",
+   "event": "start",
+   "note": "启动REGN7508在血栓患者中的二期研究。"
+  },
+  {
+   "asset": "DB-OTO",
+   "asset_raw": "DB-OTO",
+   "indication": "congenital auditory neuropathy secondary to biallelic mutations of the otoferlin gene",
+   "phase": "Phase 1/2",
+   "phase_raw": "Phase 1/2",
+   "region": "US",
+   "quote": "In addition, the FDA recently granted DB-OTO Regenerative Medicine Advanced Therapy (RMAT) designation for the treatment of congenital auditory neuropathy secondary to biallelic mutations of the otoferlin gene.",
+   "event": "other",
+   "note": "FDA授予DB-OTO用于该遗传性听神经病的RMAT资格。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Dupixent (dupilumab)",
+   "indication": "uncontrolled COPD",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "NOTUS",
+   "note": "公布NOTUS三期试验阳性结果并发表于NEJM。",
+   "quote": "The Company and Sanofi presented at the 2024 American Thoracic Society International Conference positive data from the NOTUS Phase 3 trial evaluating Dupixent as an add-on maintenance treatment in adults with uncontrolled COPD on maximal standard-of-care inhaled therapy... The data from the NOTUS trial were also published in the New England Journal of Medicine (NEJM).",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Dupixent (dupilumab)",
+   "indication": "eosinophilic esophagitis (EoE)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "NEJM发表1-11岁EoE患儿三期试验阳性结果。",
+   "quote": "The NEJM published results from a positive Phase 3 trial for Dupixent in children aged 1 to 11 years with eosinophilic esophagitis (EoE). The trial showed a greater proportion of those receiving weight-tiered higher dose Dupixent experienced significant improvements... compared to placebo at week 16.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "odronextamab",
+   "indication": "relapsed/refractory (R/R) follicular lymphoma (FL) or R/R diffuse large B-cell lymphoma (DLBCL)",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "CHMP给出有条件上市许可的积极意见。",
+   "quote": "The European Medicines Agency’s (EMA) Committee for Medicinal Products for Human Use (CHMP) adopted a positive opinion recommending conditional marketing authorization of odronextamab... to treat adults with relapsed/refractory (R/R) follicular lymphoma (FL) or R/R diffuse large B-cell lymphoma (DLBCL), after two or more lines of systemic therapy.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "linvoseltamab",
+   "indication": "patients with R/R multiple myeloma",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "在EHA大会公布并发表14个月随访期的更新数据。",
+   "quote": "In June 2024, the 14-month median follow-up data from the pivotal Phase 1/2 trial of linvoseltamab... in patients with R/R multiple myeloma were presented at the European Hematology Association (EHA) Congress 2024 and published in the Journal of Clinical Oncology.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "fianlimab in combination with Libtayo (cemiplimab)",
+   "indication": "perioperative non-small cell lung cancer (NSCLC)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "启动fianlimab联合Libtayo的围手术期NSCLC二期研究。",
+   "quote": "A Phase 2 study for fianlimab, an antibody to LAG-3, in combination with Libtayo (cemiplimab) for perioperative non-small cell lung cancer (NSCLC) was initiated.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "fianlimab in combination with Libtayo (cemiplimab)",
+   "indication": "perioperative melanoma",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2/3",
+   "trial": "",
+   "note": "启动fianlimab联合Libtayo的围手术期黑色素瘤II/III期研究。",
+   "quote": "A Phase 2/3 study for fianlimab, in combination with Libtayo, for perioperative melanoma was also initiated.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "REGN7075 in combination with Libtayo",
+   "indication": "advanced solid tumors",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "公布早期试验中在部分MSS结直肠癌患者的抗肿瘤反应。",
+   "quote": "The Company announced positive updated results from an ongoing Phase 1/2 trial evaluating REGN7075... in combination with Libtayo in patients with advanced solid tumors. Data from the dose-escalation portion of the trial showed the investigational combination led to anti-tumor responses in certain patients with microsatellite stable colorectal cancer.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "trevogrumab in combination with semaglutide with and without garetosmab",
+   "indication": "obesity",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "启动trevogrumab与司美格鲁肽±garetosmab的肥胖二期研究。",
+   "quote": "A Phase 2 study in obesity was initiated for trevogrumab, an antibody to myostatin (GDF8), in combination with semaglutide with and without garetosmab, an antibody to Activin A.",
+   "why": "药名不在引用和前文里"
+  }
+ ]
+}
