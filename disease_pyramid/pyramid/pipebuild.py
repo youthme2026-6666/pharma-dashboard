@@ -544,7 +544,9 @@ def build(db, root, rules=None):
             scope = {p for p in PHASE_ORDER if lo <= _rank(p) <= _rank('filed')}
             scope = set(d['scope']) if d.get('scope') else scope
             scope = set(rules['scope']['series'].get(d['series'], scope))
-            if prev is not None:
+            n_prev = prev['n'] if prev else 0
+            broken = bool(n_prev) and len(seen) < rules['scope'].get('min_kept', 0.4) * n_prev
+            if prev is not None and not broken:          # 读坏了的一份（行数骤减）不用来判断谁不见了
                 _continue_rewordings(d, items, seen, changes, same_ind, rules)
                 for it in list(items.values()):
                     if (it['co'] == d['co'] and d['series'] in it['_ser'] and it['id'] not in seen and it['status'] == 'active'
@@ -560,10 +562,10 @@ def build(db, root, rules=None):
                             continue
                         change(d, 'unlisted', it, **{'from': it['phase']})
                         it.update(status='unlisted', since=d['date'])
-            n_prev = prev['n'] if prev else 0
             if n_prev and len(seen) < 0.6 * n_prev:
-                quality.append((d, '行数从上一份的 %d 条降到 %d 条' % (n_prev, len(seen))))
-            per_series[d['series']] = {'n': len(seen), 'date': d['date']}
+                quality.append((d, '行数从上一份的 %d 条降到 %d 条%s' % (n_prev, len(seen), '，没有用它判断“未再列出”' if broken else '')))
+            if not broken:
+                per_series[d['series']] = {'n': len(seen), 'date': d['date']}
         kept, drop = len(rows), sum(d['dropped'].values())
         if kept + drop >= 10 and drop > 0.3 * (kept + drop):
             quality.append((d, '原文核对丢弃了 %d / %d 行' % (drop, kept + drop)))

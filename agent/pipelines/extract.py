@@ -221,7 +221,8 @@ def canon_phase(text):
     “Pre-registration”→“Filed”。取不出返回空。"""
     m = PHASE_TOKEN.search(text or "")
     if not m:
-        return ""
+        y = YEAR_PHASE.match(text or "")         # 诺华 20-F：“2028/III”= 计划递交年份 / 现在的阶段
+        return "Phase " + y.group(1).upper() if y else ""
     if m.group("filed"):
         return "Filed"
     if m.group("appr"):
@@ -232,6 +233,7 @@ def canon_phase(text):
     return re.sub(r"(?i)^ph\s?", "Phase ", t) if re.match(r"(?i)ph\s?\d", t) else t
 
 
+YEAR_PHASE = re.compile(r"^\s*[≥>]?\s*20\d\d\s*/\s*(i{1,3}|iv|[1-4])\s*$", re.I)
 FOOTNOTE = re.compile(r"(?:\s*\((?:\d{1,2}|[a-z])\)|[*†‡§]+)+$")     # 不去掉不带括号的数字（COVID-19、Bax24）
 
 
@@ -239,6 +241,8 @@ def clean_indication(s):
     """去掉适应证末尾的脚注记号：“Obesity(1)”→“Obesity”，“CRSwNP*”→“CRSwNP”。"""
     s = (s or "").strip()
     t = FOOTNOTE.sub("", s).strip()
+    if re.search(r"[A-Za-z)]\s[1-9]$", t) and not re.search(r"(?i)\b(?:type|stage|grade|class|phase|part|cohort|group|tier|level|line|cycle|subtype|week|days?)\s[1-9]$", t):
+        t = t[:-2].strip()
     return t if len(t) >= 2 else s
 
 

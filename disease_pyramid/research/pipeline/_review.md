@@ -1,8 +1,8 @@
 # 管线核对清单
 
-共 111 份原始文件、755 个资产、1394 条资产 × 适应证（在研 992、已上市 192、未再列出 209、已终止 1）。
+共 110 份原始文件、755 个资产、1392 条资产 × 适应证（在研 990、已上市 192、未再列出 209、已终止 1）。
 
-待确认：别名冲突 2；疑似同一资产 6；疑似重复适应证 44；阶段倒退 6；未再列出 38；来源说法不一 2；读取质量 12
+待确认：别名冲突 2；疑似同一资产 6；疑似重复适应证 44；阶段倒退 6；未再列出 38；来源说法不一 2；读取质量 11
 
 回复方式：在这个 issue 下评论，一行一条，写编号加处理意见，例如“a1b2c3d4 合并”“e5f6a7b8 不是”“0c1d2e3f 终止”。“合并 / 是同一个”“不是 / 分开 / 保持”会自动转成裁定并重算；其他意见我看到后处理。
 
@@ -192,11 +192,8 @@
   - 2024-02-20 az:20f：“Breztri/Trixeo (PT010) KALOS LOGOS | | LABA/LAMA/ICS | | asthma | | | | 2025 |” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm)
   - 建议：以完整清单为准；需要的话忽略错的那一行
 
-## 读取质量（12）
+## 读取质量（11）
 
-- [ ] `57504ef6` **amgen:pipeline-pdf 2026-12-07：原文核对丢弃了 41 / 43 行**
-  - [amgen:pipeline-pdf 2026-12-07](https://www.amgenpipeline.com/-/media/Themes/Amgen/amgenpipeline-com/amgenpipeline-com/PDF/amgen-pipeline-chart.pdf)
-  - 建议：检查这份文件的抽取（换了格式、表格没读全）
 - [ ] `92aba9a6` **beone:pipeline-pdf 2026-12-07：原文核对丢弃了 24 / 72 行**
   - [beone:pipeline-pdf 2026-12-07](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：检查这份文件的抽取（换了格式、表格没读全）
