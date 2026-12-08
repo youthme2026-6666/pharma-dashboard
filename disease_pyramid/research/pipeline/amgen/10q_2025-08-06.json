@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "series": "amgen:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815425000056/amgn-20250630.htm",
+  "title": "10-Q（截至 2025-06-30）",
+  "date": "2025-08-06",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:55:40Z"
+ },
+ "chars": 306802,
+ "chunks": 3,
+ "dropped": {
+  "引用不在原文里": 1,
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "Maridebart cafraglutide (MariTide™)",
+   "asset_raw": "Maridebart cafraglutide (MariTide™)",
+   "indication": "participants living with obesity without type 2 diabetes",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "In Part 1 of the Phase 2 study, among participants living with obesity without type 2 diabetes, MariTide demonstrated average weight loss up to approximately 20% compared to 2.6% in the placebo arm."
+  },
+  {
+   "asset": "Maridebart cafraglutide (MariTide™)",
+   "asset_raw": "Maridebart cafraglutide (MariTide™)",
+   "indication": "participants living with obesity and type 2 diabetes",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "In participants living with obesity and type 2 diabetes, MariTide demonstrated average weight loss up to approximately 17% compared to 1.4% in the placebo arm, per the efficacy estimand."
+  },
+  {
+   "asset": "IMDELLTRA/IMDYLLTRA",
+   "asset_raw": "IMDELLTRA/IMDYLLTRA",
+   "indication": "patients with small cell lung cancer (SCLC) who had progressed on or after one line of platinum-based chemotherapy",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "DeLLphi-304",
+   "quote": "In June 2025, Amgen announced interim results from the global Phase 3 DeLLphi-304 trial evaluating IMDELLTRA/IMDYLLTRA in patients with small cell lung cancer (SCLC) who had progressed on or after one line of platinum-based chemotherapy."
+  },
+  {
+   "asset": "TEPEZZA",
+   "asset_raw": "TEPEZZA",
+   "indication": "treatment of adults with moderate to severe thyroid eye disease (TED)",
+   "phase": "Approved",
+   "phase_raw": "marketing authorization approval",
+   "region": "European Commission",
+   "quote": "In June 2025, the European Commission granted marketing authorization approval of TEPEZZA for treatment of adults with moderate to severe thyroid eye disease (TED)."
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "MariTide",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "lower starting doses of MariTide",
+   "phase": "Phase 1",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "PK-LDI",
+   "status": "active",
+   "quote": "...complete results from the primary analysis of the Phase 1 pharmacokinetics low dose initiation (PK-LDI) study evaluating lower starting doses of MariTide were presented...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "bemarituzumab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "first-line ... unresectable locally advanced or metastatic gastric or gastroesophageal junction (G/GEJ) cancer with FGFR2b overexpression and who are non-HER2 positive",
+   "phase": "Phase 3",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "FORTITUDE-101",
+   "status": "active",
+   "quote": "In June 2025, Amgen announced interim results from the Phase 3 FORTITUDE-101 clinical trial evaluating first-line bemarituzumab plus chemotherapy (mFOLFOX6).",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

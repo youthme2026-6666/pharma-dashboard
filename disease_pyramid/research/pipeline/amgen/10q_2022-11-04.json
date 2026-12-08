@@ -1,0 +1,57 @@
+{
+ "v": 2,
+ "series": "amgen:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815422000055/amgn-20220930.htm",
+  "title": "10-Q（截至 2022-09-30）",
+  "date": "2022-11-04",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:55:40Z"
+ },
+ "chars": 261301,
+ "chunks": 7,
+ "dropped": {
+  "引用不在原文里": 1
+ },
+ "rows": [
+  {
+   "asset": "AMG 340",
+   "asset_raw": "AMG 340",
+   "indication": "metastatic castration-resistant prostate cancer (mCRPC)",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "The estimated fair values of acquired IPR&D assets totaled $991 million, of which $784 million relates to AMG 340, that is in a Phase 1 clinical trial for the treatment of metastatic castration-resistant prostate cancer (mCRPC), and the balance relates to four separate preclinical oncology programs.",
+   "code": "TNB-585"
+  },
+  {
+   "asset": "bemarituzumab",
+   "asset_raw": "bemarituzumab",
+   "indication": "gastric cancer",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "This transaction was accounted for as an asset acquisition because substantially all the value of the assets acquired was concentrated in the intellectual property rights of bemarituzumab, a Phase 3 first-in-class program for gastric cancer."
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "ABP 959",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "paroxysmal nocturnal hemoglobinuria (PNH)",
+   "phase": "Phase 3",
+   "region": "",
+   "mechanism": "biosimilar candidate to SOLIRIS® (eculizumab)",
+   "partner": "",
+   "trial": "DAHLIA",
+   "status": "active",
+   "quote": "...a randomized, double-blind, active-controlled, two-period crossover Phase 3 study evaluating the efficacy and safety of ABP 959, a biosimilar candidate to SOLIRIS® (eculizumab), compared with SOLIRIS® in adult patients with paroxysmal nocturnal hemoglobinuria (PNH).",
+   "why": "引用不在原文里"
+  }
+ ]
+}
