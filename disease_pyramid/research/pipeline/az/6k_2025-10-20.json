@@ -10,26 +10,61 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:21Z"
+  "rules": 3,
+  "at": "2026-12-08T00:58:25Z"
  },
  "chars": 16102,
  "chunks": 1,
  "dropped": {
-  "引用不在原文里": 1
+  "适应证不在引用里": 3
  },
- "rows": [],
- "dropped_samples": [
+ "rows": [
   {
    "asset": "Tezspire (tezepelumab)",
+   "asset_raw": "Tezspire (tezepelumab)",
    "indication": "chronic rhinosinusitis with nasal polyps",
-   "event": "approval",
-   "region": "US",
    "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
    "trial": "WAYPOINT",
-   "note": "美国FDA批准Tezspire用于CRSwNP患者维持治疗。",
-   "quote": "AstraZeneca and Amgen's Tezspire (tezepelumab) has been approved in the US for the add-on maintenance treatment of adult and paediatric patients aged 12 years and older with inadequately controlled chronic rhinosinusitis with nasal polyps (CRSwNP)... The approval by the US Food and Drug Administration (FDA) was based on efficacy and safety data from the WAYPOINT Phase III trial.",
-   "why": "引用不在原文里"
+   "quote": "AstraZeneca and Amgen's Tezspire (tezepelumab) has been approved in the US for the add-on maintenance treatment of adult and paediatric patients aged 12 years and older with inadequately controlled chronic rhinosinusitis with nasal polyps (CRSwNP), a complex epithelial-driven inflammatory condition.",
+   "event": "approval",
+   "note": "Tezspire在美国获批用于CRSwNP患者的维持治疗。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Tezspire",
+   "indication": "CRSwNP",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "Tezspire在欧盟的CRSwNP上市申请处于审评中。",
+   "quote": "Regulatory applications are currently under review in the EU, China, Japan and several other countries.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Tezspire",
+   "indication": "CRSwNP",
+   "event": "filing",
+   "region": "CN",
+   "phase": "",
+   "trial": "",
+   "note": "Tezspire在中国的CRSwNP上市申请处于审评中。",
+   "quote": "Regulatory applications are currently under review in the EU, China, Japan and several other countries.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Tezspire",
+   "indication": "CRSwNP",
+   "event": "filing",
+   "region": "JP",
+   "phase": "",
+   "trial": "",
+   "note": "Tezspire在日本的CRSwNP上市申请处于审评中。",
+   "quote": "Regulatory applications are currently under review in the EU, China, Japan and several other countries.",
+   "why": "适应证不在引用里"
   }
  ]
 }

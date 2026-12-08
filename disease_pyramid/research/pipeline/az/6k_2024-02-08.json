@@ -10,15 +10,16 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:21Z"
+  "rules": 3,
+  "at": "2026-12-08T00:58:25Z"
  },
  "chars": 144430,
  "chunks": 7,
  "dropped": {
-  "适应证不在引用里": 4,
-  "引用不在原文里": 5,
-  "阶段原文不在引用和前面的表头里": 5
+  "适应证不在引用里": 2,
+  "引用不在原文里": 9,
+  "阶段原文不在引用和前面的表头里": 4,
+  "药名不在引用和前文里": 1
  },
  "rows": [
   {
@@ -29,21 +30,9 @@
    "phase_raw": "Approved",
    "region": "US",
    "trial": "CAPItello-291",
-   "quote": "US approvals for Truqap plus Faslodex in HR-positive, HER2-negative advanced breast cancer with biomarker alterations (CAPItello-291)",
+   "quote": "US approvals for Truqap plus Faslodex in HR-positive, HER2-negative advanced breast cancer with biomarker alterations (CAPItello-291),",
    "event": "approval",
-   "note": "Truqap联合Faslodex在美国获该适应症批准。"
-  },
-  {
-   "asset": "Wainua",
-   "asset_raw": "Wainua",
-   "indication": "ATTRv-PN",
-   "phase": "Approved",
-   "phase_raw": "Approved",
-   "region": "US",
-   "trial": "NEURO-TTRansform",
-   "quote": "US approvals for Truqap plus Faslodex in HR-positive, HER2-negative advanced breast cancer with biomarker alterations (CAPItello-291), and Wainua for ATTRv-PN (NEURO-TTRansform).",
-   "event": "approval",
-   "note": "Wainua在美国获ATTRv-PN适应症批准。"
+   "note": "美国批准Truqap联合Faslodex用于该乳腺癌。"
   },
   {
    "asset": "Beyfortus",
@@ -53,9 +42,9 @@
    "phase_raw": "Approved",
    "region": "CN",
    "trial": "MEDLEY/MELODY",
-   "quote": "China approvals for Imfinzi in mBTC (TOPAZ-1) and Beyfortus for prevention of RSV in infants (MEDLEY/MELODY).",
+   "quote": "China approvals for Imfinzi in mBTC (TOPAZ-1)\nand Beyfortus for prevention of RSV in infants\n(MEDLEY/MELODY).",
    "event": "approval",
-   "note": "Beyfortus在中国获婴儿RSV预防适应症批准。"
+   "note": "中国批准Beyfortus用于预防婴儿RSV。"
   },
   {
    "asset": "Voydeya",
@@ -65,146 +54,165 @@
    "phase_raw": "Approved",
    "region": "JP",
    "trial": "ALPHA",
-   "quote": "First approval, in Japan, for Voydeya, as an add-on therapy to Ultomiris or Soliris for PNH with EVH (ALPHA)",
+   "quote": "First approval, in Japan,\nfor Voydeya, as an add-on therapy to Ultomiris or Soliris for PNH with EVH (ALPHA)",
    "event": "approval",
-   "note": "Voydeya在日本获PNH合并EVH适应症首批批准。"
+   "note": "日本首次批准Voydeya作为补充治疗PNH伴EVH。"
   },
   {
-   "asset": "Enhertu",
-   "asset_raw": "Enhertu",
-   "indication": "metastatic HER2-positive solid tumours",
-   "region": "US",
-   "quote": "Enhertu granted Priority Review in the US for patients with metastatic HER2-positive solid tumours",
-   "event": "filing",
-   "note": "Enhertu在美国获转移性HER2阳性实体瘤优先审评。"
-  },
-  {
-   "asset": "Truqap",
-   "asset_raw": "Truqap",
-   "indication": "HR-positive HER2-negative advanced breast cancer with biomarker alterations (CAPItello-291)",
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "Biliary tract cancer",
    "phase": "Approved",
    "phase_raw": "Approved",
-   "region": "US",
-   "quote": "Regulatory approvals and other regulatory actions | Truqap | HR-positive HER2-negative advanced breast cancer with biomarker alterations (CAPItello-291) | Regulatory approval (US)",
+   "region": "CN",
+   "trial": "TOPAZ-1",
+   "quote": "Imfinzi | Biliary tract cancer (TOPAZ-1) | Regulatory approval (CN)",
    "event": "approval",
-   "note": "Truqap在美国获该乳腺癌适应症监管批准。"
-  },
-  {
-   "asset": "Lynparza",
-   "asset_raw": "Lynparza",
-   "indication": "gBRCA breast cancer (adjuvant) (OlympiA)",
-   "region": "CN",
-   "quote": "Regulatory submissionsor acceptances* | Lynparza | gBRCA breast cancer (adjuvant) (OlympiA) | Regulatory submission (CN)",
-   "event": "filing",
-   "note": "Lynparza在中国就该辅助治疗适应症提交申请。"
-  },
-  {
-   "asset": "Lynparza + Imfinzi",
-   "asset_raw": "Lynparza + Imfinzi",
-   "indication": "Endometrial cancer (1st-line) (DUO-E)",
-   "region": "US",
-   "quote": "Lynparza + Imfinzi | Endometrial cancer (1st-line) (DUO-E) | Regulatory submission (US, EU, JP)",
-   "event": "filing",
-   "note": "该联合方案在美国提交一线子宫内膜癌上市申请。"
-  },
-  {
-   "asset": "Lynparza + Imfinzi",
-   "asset_raw": "Lynparza + Imfinzi",
-   "indication": "Endometrial cancer (1st-line) (DUO-E)",
-   "region": "EU",
-   "quote": "Lynparza + Imfinzi | Endometrial cancer (1st-line) (DUO-E) | Regulatory submission (US, EU, JP)",
-   "event": "filing",
-   "note": "该联合方案在欧盟提交一线子宫内膜癌上市申请。"
-  },
-  {
-   "asset": "Lynparza + Imfinzi",
-   "asset_raw": "Lynparza + Imfinzi",
-   "indication": "Endometrial cancer (1st-line) (DUO-E)",
-   "region": "JP",
-   "quote": "Lynparza + Imfinzi | Endometrial cancer (1st-line) (DUO-E) | Regulatory submission (US, EU, JP)",
-   "event": "filing",
-   "note": "该联合方案在日本提交一线子宫内膜癌上市申请。"
-  },
-  {
-   "asset": "Enhertu",
-   "asset_raw": "Enhertu",
-   "indication": "HER2-expressing tumours (DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02)",
-   "region": "US",
-   "quote": "Enhertu | HER2-expressing tumours (DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02) | Regulatory submission (US), Priority Review (US)",
-   "event": "filing",
-   "note": "Enhertu在美国就HER2表达肿瘤提交上市申请。"
-  },
-  {
-   "asset": "Enhertu",
-   "asset_raw": "Enhertu",
-   "indication": "HER2-expressing tumours (DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02)",
-   "region": "US",
-   "quote": "Enhertu | HER2-expressing tumours (DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02) | Regulatory submission (US), Priority Review (US)",
-   "event": "other",
-   "note": "Enhertu该适应症在美国获优先审评资格。"
-  },
-  {
-   "asset": "Enhertu",
-   "asset_raw": "Enhertu",
-   "indication": "HER2+/HER2-low gastric (1st-line) (DESTINY-Gastric01)",
-   "region": "CN",
-   "quote": "Enhertu | HER2+/HER2-low gastric (1st-line) (DESTINY-Gastric01) | Regulatory submission (CN)",
-   "event": "filing",
-   "note": "Enhertu在中国就一线HER2相关胃癌提交申请。"
-  },
-  {
-   "asset": "Imfinzi + Imjudo",
-   "asset_raw": "Imfinzi + Imjudo",
-   "indication": "NSCLC (neoadjuvant) (AEGEAN)",
-   "region": "EU",
-   "quote": "Imfinzi + Imjudo | NSCLC (neoadjuvant) (AEGEAN) | Regulatory submission (EU)",
-   "event": "filing",
-   "note": "Imfinzi+Imjudo在欧盟提交新辅助NSCLC上市申请。"
+   "note": "Imfinzi在中国获胆道癌适应证批准。"
   },
   {
    "asset": "Wainua",
    "asset_raw": "Wainua",
-   "indication": "ATTRv-PN (NEURO-TTRansform)",
+   "indication": "ATTRv-PN",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "trial": "NEURO-TTRansform",
+   "quote": "Wainua | ATTRv-PN (NEURO-TTRansform) | Regulatory approval (US)",
+   "event": "approval",
+   "note": "Wainua在美国获ATTRv-PN适应证批准。"
+  },
+  {
+   "asset": "Beyfortus",
+   "asset_raw": "Beyfortus",
+   "indication": "RSV",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "trial": "MELODY-MEDLEY",
+   "quote": "Beyfortus | RSV (MELODY-MEDLEY) | Regulatory approval (CN)",
+   "event": "approval",
+   "note": "Beyfortus在中国获RSV预防适应证批准。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "HER2-expressing tumours",
+   "region": "US",
+   "trial": "DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02",
+   "quote": "Enhertu | HER2-expressing tumours (DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02) | Regulatory submission (US), Priority Review (US)",
+   "event": "filing",
+   "note": "Enhertu在美国提交HER2表达肿瘤适应证申请。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "HER2+/HER2-low gastric (1st-line)",
+   "region": "CN",
+   "trial": "DESTINY-Gastric01",
+   "quote": "Enhertu | HER2+/HER2-low gastric (1st-line) (DESTINY-Gastric01) | Regulatory submission (CN)",
+   "event": "filing",
+   "note": "Enhertu在中国提交一线胃癌适应证申请。"
+  },
+  {
+   "asset": "Lynparza",
+   "asset_raw": "Lynparza",
+   "indication": "gBRCA breast cancer (adjuvant)",
+   "region": "CN",
+   "trial": "OlympiA",
+   "quote": "Lynparza | gBRCA breast cancer (adjuvant) (OlympiA) | Regulatory submission (CN)",
+   "event": "filing",
+   "note": "Lynparza在中国提交gBRCA乳腺癌辅助治疗申请。"
+  },
+  {
+   "asset": "Lynparza + Imfinzi",
+   "asset_raw": "Lynparza + Imfinzi",
+   "indication": "Endometrial cancer (1st-line)",
+   "region": "US",
+   "trial": "DUO-E",
+   "quote": "Lynparza + Imfinzi | Endometrial cancer (1st-line) (DUO-E) | Regulatory submission (US, EU, JP)",
+   "event": "filing",
+   "note": "该联合方案在美国提交一线子宫内膜癌申请。"
+  },
+  {
+   "asset": "Lynparza + Imfinzi",
+   "asset_raw": "Lynparza + Imfinzi",
+   "indication": "Endometrial cancer (1st-line)",
    "region": "EU",
+   "trial": "DUO-E",
+   "quote": "Lynparza + Imfinzi | Endometrial cancer (1st-line) (DUO-E) | Regulatory submission (US, EU, JP)",
+   "event": "filing",
+   "note": "该联合方案在欧盟提交一线子宫内膜癌申请。"
+  },
+  {
+   "asset": "Lynparza + Imfinzi",
+   "asset_raw": "Lynparza + Imfinzi",
+   "indication": "Endometrial cancer (1st-line)",
+   "region": "JP",
+   "trial": "DUO-E",
+   "quote": "Lynparza + Imfinzi | Endometrial cancer (1st-line) (DUO-E) | Regulatory submission (US, EU, JP)",
+   "event": "filing",
+   "note": "该联合方案在日本提交一线子宫内膜癌申请。"
+  },
+  {
+   "asset": "Imfinzi + Imjudo",
+   "asset_raw": "Imfinzi + Imjudo",
+   "indication": "NSCLC (neoadjuvant)",
+   "region": "EU",
+   "trial": "AEGEAN",
+   "quote": "Imfinzi + Imjudo | NSCLC (neoadjuvant) (AEGEAN) | Regulatory submission (EU)",
+   "event": "filing",
+   "note": "Imfinzi联合Imjudo在欧盟提交NSCLC新辅助治疗申请。"
+  },
+  {
+   "asset": "Wainua",
+   "asset_raw": "Wainua",
+   "indication": "ATTRv-PN",
+   "region": "EU",
+   "trial": "NEURO-TTRansform",
    "quote": "Wainua | ATTRv-PN (NEURO-TTRansform) | Regulatory submission (EU)",
    "event": "filing",
-   "note": "Wainua在欧盟就ATTRv-PN适应症提交申请。"
+   "note": "Wainua在欧盟提交ATTRv-PN适应证申请。"
   },
   {
    "asset": "Fasenra",
    "asset_raw": "Fasenra",
-   "indication": "EGPA (MANDARA)",
+   "indication": "EGPA",
    "region": "US",
+   "trial": "MANDARA",
    "quote": "Fasenra | EGPA (MANDARA) | Regulatory submission (US, EU, JP)",
    "event": "filing",
-   "note": "Fasenra在美国就EGPA适应症提交申请。"
+   "note": "Fasenra在美国提交EGPA适应证申请。"
   },
   {
    "asset": "Fasenra",
    "asset_raw": "Fasenra",
-   "indication": "EGPA (MANDARA)",
+   "indication": "EGPA",
    "region": "EU",
+   "trial": "MANDARA",
    "quote": "Fasenra | EGPA (MANDARA) | Regulatory submission (US, EU, JP)",
    "event": "filing",
-   "note": "Fasenra在欧盟就EGPA适应症提交申请。"
+   "note": "Fasenra在欧盟提交EGPA适应证申请。"
   },
   {
    "asset": "Fasenra",
    "asset_raw": "Fasenra",
-   "indication": "EGPA (MANDARA)",
+   "indication": "EGPA",
    "region": "JP",
+   "trial": "MANDARA",
    "quote": "Fasenra | EGPA (MANDARA) | Regulatory submission (US, EU, JP)",
    "event": "filing",
-   "note": "Fasenra在日本就EGPA适应症提交申请。"
+   "note": "Fasenra在日本提交EGPA适应证申请。"
   },
   {
    "asset": "Ultomiris",
    "asset_raw": "Ultomiris",
-   "indication": "NMOSD (CHAMPION-NMOSD)",
+   "indication": "NMOSD",
    "region": "US",
+   "trial": "CHAMPION-NMOSD",
    "quote": "Ultomiris | NMOSD (CHAMPION-NMOSD) | Regulatory submission (US)",
    "event": "filing",
-   "note": "Ultomiris在美国就NMOSD适应症提交申请。"
+   "note": "Ultomiris在美国提交NMOSD适应证申请。"
   },
   {
    "asset": "Ultomiris",
@@ -213,17 +221,28 @@
    "region": "CN",
    "quote": "Ultomiris | gMG | Regulatory submission (CN)",
    "event": "filing",
-   "note": "Ultomiris在中国就gMG适应症提交申请。"
+   "note": "Ultomiris在中国提交gMG适应证申请。"
   },
   {
    "asset": "Imfinzi",
    "asset_raw": "Imfinzi",
-   "indication": "NSCLC (unresectable, Stg. III) (PACIFIC-2)",
+   "indication": "NSCLC (unresectable, Stg. III)",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "quote": "Major Phase III data readouts and other developments | Imfinzi | NSCLC (unresectable, Stg. III) (PACIFIC-2) | Primary endpoint not met",
+   "trial": "PACIFIC-2",
+   "quote": "Imfinzi | NSCLC (unresectable, Stg. III) (PACIFIC-2) | Primary endpoint not met",
    "event": "readout-",
-   "note": "Imfinzi在PACIFIC-2试验中主要终点未达到。"
+   "note": "Imfinzi在PACIFIC-2试验中未达到主要终点。"
+  },
+  {
+   "asset": "acoramidis",
+   "asset_raw": "acoramidis",
+   "indication": "ATTR-CM",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "quote": "acoramidis [8] | ATTR-CM | Primary endpoint met",
+   "event": "readout+",
+   "note": "acoramidis在ATTR-CM试验中达到主要终点。"
   },
   {
    "asset": "datopotamab deruxtecan",
@@ -232,9 +251,9 @@
    "phase": "Phase III",
    "phase_raw": "Phase III",
    "trial": "AVANZAR",
-   "quote": "Table 4: Phase III trials started since 1 January 2023\nMedicine | Trial name | Indication\ndatopotamab deruxtecan | AVANZAR | NSCLC (1st-line)",
+   "quote": "datopotamab deruxtecan | AVANZAR | NSCLC (1st-line)",
    "event": "start",
-   "note": "启动AVANZAR三期试验评估一线NSCLC。"
+   "note": "AVANZAR三期试验已启动，适应证为一线NSCLC。"
   },
   {
    "asset": "datopotamab deruxtecan",
@@ -245,29 +264,7 @@
    "trial": "TROPION-Lung07",
    "quote": "datopotamab deruxtecan | AVANZAR | NSCLC (1st-line)\n| TROPION-Lung07 | Non-squamous NSCLC (1st-line)",
    "event": "start",
-   "note": "启动TROPION-Lung07三期试验评估一线非鳞NSCLC。"
-  },
-  {
-   "asset": "datopotamab deruxtecan",
-   "asset_raw": "datopotamab deruxtecan",
-   "indication": "Neoadjuvant/adjuvant triple-negative or HR-low/HER2-negative breast cancer",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "trial": "TROPION-Breast04",
-   "quote": "| TROPION-Lung07 | Non-squamous NSCLC (1st-line)\n| TROPION-Breast04 | Neoadjuvant/adjuvant triple-negative or HR-low/HER2-negative breast cancer",
-   "event": "start",
-   "note": "启动TROPION-Breast04三期试验评估该乳腺癌。"
-  },
-  {
-   "asset": "datopotamab deruxtecan",
-   "asset_raw": "datopotamab deruxtecan",
-   "indication": "PD-L1-positive locally recurrent inoperable or metastatic TNBC",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "trial": "TROPION-Breast05",
-   "quote": "| TROPION-Breast04 | Neoadjuvant/adjuvant triple-negative or HR-low/HER2-negative breast cancer\n| TROPION-Breast05 | PD-L1-positive locally recurrent inoperable or metastatic TNBC",
-   "event": "start",
-   "note": "启动TROPION-Breast05三期试验评估PD-L1阳性TNBC。"
+   "note": "TROPION-Lung07三期试验已启动，适应证为一线非鳞NSCLC。"
   },
   {
    "asset": "camizestrant",
@@ -278,18 +275,7 @@
    "trial": "CAMBRIA-1",
    "quote": "camizestrant | CAMBRIA-1 | HR-positive/HER2-negative adjuvant breast cancer",
    "event": "start",
-   "note": "启动CAMBRIA-1三期试验评估HR+HER2-乳腺癌辅助治疗。"
-  },
-  {
-   "asset": "camizestrant",
-   "asset_raw": "camizestrant",
-   "indication": "HR-positive/HER2-negative adjuvant breast cancer",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "trial": "CAMBRIA-2",
-   "quote": "| CAMBRIA-1 | HR-positive/HER2-negative adjuvant breast cancer\n| CAMBRIA-2 | HR-positive/HER2-negative adjuvant breast cancer",
-   "event": "start",
-   "note": "启动CAMBRIA-2三期试验评估HR+HER2-乳腺癌辅助治疗。"
+   "note": "CAMBRIA-1三期试验已启动，适应证为HR阳性/HER2阴性乳腺癌。"
   },
   {
    "asset": "Truqap",
@@ -300,7 +286,7 @@
    "trial": "CAPItello-292",
    "quote": "Truqap | CAPItello-292 | HR-positive/HER2-negative advanced breast cancer",
    "event": "start",
-   "note": "启动CAPItello-292三期试验评估晚期HR+HER2-乳腺癌。"
+   "note": "CAPItello-292三期试验已启动，适应证为HR阳性/HER2阴性晚期乳腺癌。"
   },
   {
    "asset": "volrustomig",
@@ -311,40 +297,7 @@
    "trial": "eVOLVE-Cervical",
    "quote": "volrustomig | eVOLVE-Cervical | High-risk locally advanced cervical cancer",
    "event": "start",
-   "note": "启动eVOLVE-Cervical三期试验评估高危局晚期宫颈癌。"
-  },
-  {
-   "asset": "volrustomig",
-   "asset_raw": "volrustomig",
-   "indication": "mNSCLC (1st-line) with PD-L1 <50%",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "trial": "eVOLVE-Lung02",
-   "quote": "| eVOLVE-Cervical | High-risk locally advanced cervical cancer\n| eVOLVE-Lung02 | mNSCLC (1st-line) with PD-L1 <50%",
-   "event": "start",
-   "note": "启动eVOLVE-Lung02三期试验评估一线mNSCLC。"
-  },
-  {
-   "asset": "volrustomig",
-   "asset_raw": "volrustomig",
-   "indication": "Unresectable malignant pleural mesothelioma (1st-line)",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "trial": "eVOLVE-Meso",
-   "quote": "| eVOLVE-Lung02 | mNSCLC (1st-line) with PD-L1 <50%\n| eVOLVE-Meso | Unresectable malignant pleural mesothelioma (1st-line)",
-   "event": "start",
-   "note": "启动eVOLVE-Meso三期试验评估一线恶性胸膜间皮瘤。"
-  },
-  {
-   "asset": "volrustomig",
-   "asset_raw": "volrustomig",
-   "indication": "Unresected, locally advanced HNSCC",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "trial": "eVOLVE-HNSCC",
-   "quote": "| eVOLVE-Meso | Unresectable malignant pleural mesothelioma (1st-line)\n| eVOLVE-HNSCC | Unresected, locally advanced HNSCC",
-   "event": "start",
-   "note": "启动eVOLVE-HNSCC三期试验评估局晚期HNSCC。"
+   "note": "eVOLVE-Cervical三期试验已启动，适应证为高危局晚期宫颈癌。"
   },
   {
    "asset": "rilvegostomig",
@@ -355,7 +308,7 @@
    "trial": "ARTEMIDE-Biliary01",
    "quote": "rilvegostomig | ARTEMIDE-Biliary01 | BTC with curative intent",
    "event": "start",
-   "note": "启动ARTEMIDE-Biliary01三期试验评估可治愈意图BTC。"
+   "note": "ARTEMIDE-Biliary01三期试验已启动，适应证为根治性胆道癌。"
   },
   {
    "asset": "saruparib",
@@ -366,7 +319,7 @@
    "trial": "EvoPAR-PR01",
    "quote": "saruparib | EvoPAR-PR01 | HRRm and Non-HRRm mCSPC",
    "event": "start",
-   "note": "启动EvoPAR-PR01三期试验评估mCSPC。"
+   "note": "EvoPAR-PR01三期试验已启动，适应证为mCSPC。"
   },
   {
    "asset": "zibo/dapa",
@@ -377,7 +330,7 @@
    "trial": "ZENITH High Proteinuria",
    "quote": "zibo/dapa | ZENITH High Proteinuria | CKD with high proteinuria",
    "event": "start",
-   "note": "启动ZENITH High Proteinuria三期试验评估高蛋白尿CKD。"
+   "note": "ZENITH High Proteinuria三期试验已启动，适应证为高蛋白尿CKD。"
   },
   {
    "asset": "Saphnelo",
@@ -388,7 +341,7 @@
    "trial": "DAISY",
    "quote": "Saphnelo | DAISY | Systemic sclerosis",
    "event": "start",
-   "note": "启动DAISY三期试验评估系统性硬化症。"
+   "note": "DAISY三期试验已启动，适应证为系统性硬化症。"
   },
   {
    "asset": "baxdrostat",
@@ -399,7 +352,7 @@
    "trial": "BaxHTN",
    "quote": "baxdrostat | BaxHTN | Uncontrolled, including treatment-resistant, hypertension",
    "event": "start",
-   "note": "启动BaxHTN三期试验评估难控高血压。"
+   "note": "BaxHTN三期试验已启动，适应证为难治性高血压。"
   },
   {
    "asset": "Tezspire",
@@ -410,7 +363,7 @@
    "trial": "CROSSING",
    "quote": "Tezspire | CROSSING | Eosinophilic oesophagitis",
    "event": "start",
-   "note": "启动CROSSING三期试验评估嗜酸性食管炎。"
+   "note": "CROSSING三期试验已启动，适应证为嗜酸性食管炎。"
   },
   {
    "asset": "Breztri",
@@ -421,48 +374,18 @@
    "trial": "LITHOS",
    "quote": "Breztri | LITHOS | Mild to moderate asthma",
    "event": "start",
-   "note": "启动LITHOS三期试验评估轻中度哮喘。"
+   "note": "LITHOS三期试验已启动，适应证为轻中度哮喘。"
   },
   {
-   "asset": "Breztri",
-   "asset_raw": "Breztri",
+   "asset": "pMDI portfolio",
+   "asset_raw": "pMDI portfolio",
    "indication": "COPD",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "trial": "ATHLOS",
-   "quote": "| LITHOS | Mild to moderate asthma\n| ATHLOS | COPD",
-   "event": "start",
-   "note": "启动ATHLOS三期试验评估COPD。"
-  },
-  {
-   "asset": "pMDI portfolio HFO1234ze + Breztri",
-   "asset_raw": "pMDI portfolio HFO1234ze + Breztri",
-   "indication": "COPD",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
+   "trial": "HFO1234ze + Breztri",
    "quote": "pMDI portfolio | HFO1234ze + Breztri | COPD",
    "event": "start",
-   "note": "启动含HFO1234ze+Breztri的COPD三期试验。"
-  },
-  {
-   "asset": "pMDI portfolio HFO1234ze",
-   "asset_raw": "pMDI portfolio HFO1234ze",
-   "indication": "Mucociliary clearance in healthy volunteers",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "quote": "| HFO1234ze + Breztri | COPD\n| HFO1234ze | Mucociliary clearance in healthy volunteers",
-   "event": "start",
-   "note": "启动HFO1234ze三期试验评估健康志愿者纤毛清除。"
-  },
-  {
-   "asset": "pMDI portfolio HFO1234ze",
-   "asset_raw": "pMDI portfolio HFO1234ze",
-   "indication": "Asthma",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "quote": "| HFO1234ze | Mucociliary clearance in healthy volunteers\n| HFO1234ze | Asthma",
-   "event": "start",
-   "note": "启动HFO1234ze三期试验评估哮喘。"
+   "note": "HFO1234ze + Breztri三期试验已启动，适应证为COPD。"
   },
   {
    "asset": "tozorakimab",
@@ -473,7 +396,7 @@
    "trial": "MIRANDA",
    "quote": "tozorakimab | MIRANDA | COPD",
    "event": "start",
-   "note": "启动MIRANDA三期试验评估COPD。"
+   "note": "MIRANDA三期试验已启动，适应证为COPD。"
   },
   {
    "asset": "ipavibart (AZD3152)",
@@ -484,7 +407,7 @@
    "trial": "SUPERNOVA",
    "quote": "ipavibart (AZD3152) | SUPERNOVA | COVID-19 prophylaxis",
    "event": "start",
-   "note": "启动SUPERNOVA三期试验评估新冠预防。"
+   "note": "SUPERNOVA三期试验已启动，适应证为新冠预防。"
   },
   {
    "asset": "Ultomiris",
@@ -495,7 +418,7 @@
    "trial": "ARTEMIS",
    "quote": "Ultomiris | ARTEMIS | Cardiac surgery-associated acute kidney injury",
    "event": "start",
-   "note": "启动ARTEMIS三期试验评估心外科相关AKI。"
+   "note": "ARTEMIS三期试验已启动，适应证为心外科相关AKI。"
   },
   {
    "asset": "ALXN2220",
@@ -506,7 +429,7 @@
    "trial": "DepleTTR-CM",
    "quote": "ALXN2220 | DepleTTR-CM | Transthyretin amyloid cardiomyopathy",
    "event": "start",
-   "note": "启动DepleTTR-CM三期试验评估TTR心肌病。"
+   "note": "DepleTTR-CM三期试验已启动，适应证为TTR淀粉样心肌病。"
   },
   {
    "asset": "efzimfotase alfa (ALXN1850)",
@@ -517,7 +440,7 @@
    "trial": "HICKORY",
    "quote": "efzimfotase alfa (ALXN1850) | HICKORY | Hypophosphatasia",
    "event": "start",
-   "note": "启动HICKORY三期试验评估低磷酸酶症。"
+   "note": "HICKORY三期试验已启动，适应证为低磷酸酶症。"
   },
   {
    "asset": "Truqap",
@@ -526,7 +449,7 @@
    "trial": "CAPItello-291",
    "quote": "Truqap was approved in the US on 16 November 2023 in HR-positive HER2-negative metastatic breast cancer with one or more biomarker alterations (CAPItello-291) and regulatory submissions in other markets are ongoing.",
    "event": "filing",
-   "note": "Truqap在其他市场的上市申请正在进行中。"
+   "note": "Truqap在其他市场的监管申报正在进行中。"
   },
   {
    "asset": "Orpathys",
@@ -535,7 +458,7 @@
    "region": "CN",
    "quote": "Orpathys | | 46 | 37% | 44% | ∗ Included in the NRDL in China from March 2023, for the treatment of patients with NSCLC with MET exon 14 skipping alterations",
    "event": "other",
-   "note": "Orpathys自2023年3月起被纳入中国NRDL用于该适应症。"
+   "note": "Orpathys自2023年3月起被纳入中国NRDL用于该NSCLC人群。"
   },
   {
    "asset": "Farxiga",
@@ -546,60 +469,81 @@
    "region": "EU",
    "quote": "Europe | | ∗ Benefited from the addition of cardiovascular outcomes trial data to the label and growth in HFrEF, CKD and the HFpEF approval in February 2023 ∗ ESC guidelines updated in August 2023 to also include treatment of patients with HFpEF",
    "event": "approval",
-   "note": "Farxiga于2023年2月在欧洲获批HFpEF适应症。"
+   "note": "Farxiga于2023年2月在欧洲获批HFpEF适应证。"
   },
   {
-   "asset": "Imfinzi",
-   "asset_raw": "Imfinzi",
-   "indication": "unresectable, Stage III NSCLC",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "trial": "PACIFIC-2",
-   "quote": "PACIFIC-2 Phase III trial for Imfinzi concurrently administered with chemoradiotherapy did not achieve statistical significance for the primary endpoint of PFS versus chemoradiotherapy alone for the treatment of patients with unresectable, Stage III NSCLC. (November 2023)",
-   "event": "readout-",
-   "note": "PACIFIC-2试验未在PFS主要终点达到统计学显著。"
+   "asset": "Tezspire",
+   "asset_raw": "Tezspire",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "US | | ∗ Maintained new-to-brand market share with majority of patients new to biologics ∗ Pre-filled pen approved in February 2023",
+   "event": "approval",
+   "note": "Tezspire 预充式注射笔于2023年2月在美国获批。"
+  },
+  {
+   "asset": "Tezspire",
+   "asset_raw": "Tezspire",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "Europe | | ∗ Achieved new-to-brand leadership in key markets ∗ Pre-filled pen approved in January 2023",
+   "event": "approval",
+   "note": "Tezspire 预充式注射笔于2023年1月在欧洲获批。"
+  },
+  {
+   "asset": "FluMist",
+   "asset_raw": "FluMist",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "JP",
+   "quote": "FluMist | | 226 | 30% | 22% | ∗ $10m milestone received from Daiichi Sankyo in the second quarter of 2023 following FluMist approval in Japan",
+   "event": "approval",
+   "note": "FluMist 在日本获批并触发一笔里程碑款。"
   },
   {
    "asset": "Imfinzi plus TACE and bevacizumab",
    "asset_raw": "Imfinzi plus TACE and bevacizumab",
    "indication": "patients treated with the Imfinzi combination",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
    "trial": "EMERALD-1",
    "quote": "Imfinzi plus TACE and bevacizumab reduced the risk of disease progression or death by 23% compared to TACE alone (HR 0.77; 95% CI 0.61-0.98; p=0.032) with median PFS of 15 months in patients treated with the Imfinzi combination versus 8.2 months with TACE. (January 2024)",
    "event": "readout+",
-   "note": "EMERALD-1显示Imfinzi联合方案显著降低疾病进展或死亡风险。"
-  },
-  {
-   "asset": "Enhertu",
-   "asset_raw": "Enhertu",
-   "indication": "unresectable or metastatic HER2-positive (immunohistochemistry IHC 3+) solid tumours",
-   "phase_raw": "Priority Review",
-   "region": "US",
-   "trial": "DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02",
-   "quote": "Priority Review | US | | For the treatment of adult patients with unresectable or metastatic HER2-positive (immunohistochemistry IHC 3+) solid tumours who have received prior treatment or who have no satisfactory alternative treatment options. (DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02, January 2024)",
-   "event": "filing",
-   "note": "FDA受理Enhertu治疗HER2阳性实体瘤的优先审评。"
+   "note": "EMERALD-1中Imfinzi联合方案较TACE单药降低疾病进展或死亡风险23%。"
   },
   {
    "asset": "Lokelma",
    "asset_raw": "Lokelma",
-   "indication": "STABILIZE-CKD and DIALIZE-Outcomes Phase III evidence trials",
+   "indication": "STABILIZE-CKD",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "trial": "STABILIZE-CKD and DIALIZE-Outcomes",
+   "trial": "STABILIZE-CKD",
    "quote": "Termination | | | STABILIZE-CKD and DIALIZE-Outcomes Phase III evidence trials discontinued. Decision was made due to substantially increased enrolment timelines and low event rates, respectively, which made it prohibitive to deliver study results within a timeframe to meaningfully advance clinical practice. (December 2023)",
    "event": "stop",
-   "note": "由于入组困难和事件率低，两项Lokelma三期试验终止。"
+   "note": "因入组时间延长和事件率低，STABILIZE-CKD三期试验终止。"
+  },
+  {
+   "asset": "Lokelma",
+   "asset_raw": "Lokelma",
+   "indication": "DIALIZE-Outcomes",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "DIALIZE-Outcomes",
+   "quote": "Termination | | | STABILIZE-CKD and DIALIZE-Outcomes Phase III evidence trials discontinued. Decision was made due to substantially increased enrolment timelines and low event rates, respectively, which made it prohibitive to deliver study results within a timeframe to meaningfully advance clinical practice. (December 2023)",
+   "event": "stop",
+   "note": "因入组时间延长和事件率低，DIALIZE-Outcomes三期试验终止。"
   },
   {
    "asset": "Voydeya",
    "asset_raw": "Voydeya",
-   "indication": "clinically significant EVH in the small subset of PNH patients who experience this condition while treated with C5 inhibitor therapy",
+   "indication": "PNH patients who experience this condition while treated with C5 inhibitor therapy",
    "phase": "Phase III",
    "phase_raw": "Phase III",
-   "trial": "ALPHA",
+   "trial": "LTE ALPHA Phase III trial",
    "quote": "New results from the 24-week and long-term extension period from the pivotal ALPHA Phase III trial reinforce the potential for Voydeya add-on therapy to address clinically significant EVH in the small subset of PNH patients who experience this condition while treated with C5 inhibitor therapy, allowing them to maintain control of intravascular haemolysis through standard-of-care treatment with Ultomiris or Soliris. (December 2023)",
    "event": "other",
-   "note": "ASH报告ALPHA三期长期随访结果强化Voydeya加用潜力。"
+   "note": "ALPHA三期及长期延长期数据显示Voydeya加用治疗可处理C5抑制剂治疗下PNH患者的临床显著EVH。"
   },
   {
    "asset": "acoramidis",
@@ -609,9 +553,9 @@
    "phase_raw": "Phase III",
    "region": "JP",
    "trial": "ATTRibute-CM",
-   "quote": "Phase III data readout | ATTRibute-CM (BridgeBio) | | Positive high-level results from the Japan Phase III trial of acoramidis in adults with ATTR-CM showed consistency to those in the global BridgeBio Pharma, Inc. (BridgeBio) ATTRibute-CM Phase III trial, including survival, cardiac-related hospitalisations and other measures of improved functions at 30 months. (February 2024)",
+   "quote": "Positive high-level results from the Japan Phase III trial of acoramidis in adults with ATTR-CM showed consistency to those in the global BridgeBio Pharma, Inc. (BridgeBio) ATTRibute-CM Phase III trial, including survival, cardiac-related hospitalisations and other measures of improved functions at 30 months. (February 2024)",
    "event": "readout+",
-   "note": "日本三期ATTRibute-CM试验获得与全球试验一致的阳性结果。"
+   "note": "日本三期试验取得与全球试验一致的积极高层结果。"
   }
  ],
  "dropped_samples": [
@@ -622,107 +566,129 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "TOPAZ-1",
-   "note": "Imfinzi在中国获胆道癌适应症批准。",
+   "note": "中国批准Imfinzi用于胆道癌。",
    "quote": "China approvals for Imfinzi in mBTC (TOPAZ-1)",
    "why": "适应证不在引用里"
   },
   {
-   "asset": "Truqap",
-   "indication": "HR-positive HER2-negative advanced breast cancer with biomarker alterations",
-   "event": "approval",
+   "asset": "Enhertu",
+   "indication": "HER2-expressing tumours",
+   "event": "other",
    "region": "US",
-   "phase": "Approved",
-   "trial": "CAPItello-291",
-   "note": "Truqap在美国单列为首批新分子实体获批之一。",
-   "quote": "Three first approvals for new molecular entities: Truqap (capivasertib), Wainua (eplontersen), Voydeya (danicopan)",
+   "phase": "",
+   "trial": "DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02",
+   "note": "Enhertu在美国获HER2表达肿瘤适应证优先审评。",
+   "quote": "Enhertu granted\nPriority Review in the US for patients with metastatic\nHER2-positive solid tumours",
    "why": "适应证不在引用里"
   },
   {
-   "asset": "Wainua",
-   "indication": "ATTRv-PN",
-   "event": "approval",
-   "region": "US",
-   "phase": "Approved",
-   "trial": "NEURO-TTRansform",
-   "note": "Wainua被列为本期新分子实体首批批准药物。",
-   "quote": "Three first approvals for new molecular entities: Truqap (capivasertib), Wainua (eplontersen), Voydeya (danicopan)",
-   "why": "适应证不在引用里"
-  },
-  {
-   "asset": "Voydeya",
-   "indication": "PNH with EVH",
-   "event": "approval",
-   "region": "JP",
-   "phase": "Approved",
-   "trial": "ALPHA",
-   "note": "Voydeya作为新分子实体取得首批批准。",
-   "quote": "Three first approvals for new molecular entities: Truqap (capivasertib), Wainua (eplontersen), Voydeya (danicopan)",
-   "why": "适应证不在引用里"
-  },
-  {
-   "asset": "Imfinzi",
-   "indication": "Biliary tract cancer (TOPAZ-1)",
-   "event": "approval",
-   "region": "CN",
-   "phase": "Approved",
-   "trial": "",
-   "note": "Imfinzi在中国获胆道癌适应症监管批准。",
-   "quote": "Regulatory approvals and other regulatory actions | Imfinzi | Biliary tract cancer (TOPAZ-1) | Regulatory approval (CN)",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "Wainua",
-   "indication": "ATTRv-PN (NEURO-TTRansform)",
-   "event": "approval",
-   "region": "US",
-   "phase": "Approved",
-   "trial": "",
-   "note": "Wainua在美国获ATTRv-PN适应症监管批准。",
-   "quote": "Regulatory approvals and other regulatory actions | Wainua | ATTRv-PN (NEURO-TTRansform) | Regulatory approval (US)",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "Beyfortus",
-   "indication": "RSV (MELODY-MEDLEY)",
-   "event": "approval",
-   "region": "CN",
-   "phase": "Approved",
-   "trial": "",
-   "note": "Beyfortus在中国获RSV相关适应症监管批准。",
-   "quote": "Regulatory approvals and other regulatory actions | Beyfortus | RSV (MELODY-MEDLEY) | Regulatory approval (CN)",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "Voydeya",
-   "indication": "PNH with EVH (ALPHA)",
-   "event": "approval",
-   "region": "JP",
-   "phase": "Approved",
-   "trial": "",
-   "note": "Voydeya在日本获PNH伴EVH适应症监管批准。",
-   "quote": "Regulatory approvals and other regulatory actions | Voydeya | PNH with EVH (ALPHA) | Regulatory approval (JP)",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "acoramidis",
-   "indication": "ATTR-CM",
-   "event": "readout+",
+   "asset": "datopotamab deruxtecan",
+   "indication": "Neoadjuvant/adjuvant triple-negative or HR-low/HER2-negative breast cancer",
+   "event": "start",
    "region": "",
    "phase": "Phase III",
-   "trial": "",
-   "note": "acoramidis在ATTR-CM三期试验中达到主要终点。",
-   "quote": "Major Phase III data readouts and other developments | acoramidis [8] | ATTR-CM | Primary endpoint met",
+   "trial": "TROPION-Breast04",
+   "note": "TROPION-Breast04三期试验已启动，适应证为TNBC或HR低乳腺癌。",
+   "quote": "datopotamab deruxtecan | ... | TROPION-Breast04 | Neoadjuvant/adjuvant triple-negative or HR-low/HER2-negative breast cancer",
    "why": "引用不在原文里"
   },
   {
-   "asset": "Lynparza PROpel",
-   "indication": "Lynparza PROpel",
+   "asset": "datopotamab deruxtecan",
+   "indication": "PD-L1-positive locally recurrent inoperable or metastatic TNBC",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "TROPION-Breast05",
+   "note": "TROPION-Breast05三期试验已启动，适应证为PD-L1阳性TNBC。",
+   "quote": "datopotamab deruxtecan | ... | TROPION-Breast05 | PD-L1-positive locally recurrent inoperable or metastatic TNBC",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "camizestrant",
+   "indication": "HR-positive/HER2-negative adjuvant breast cancer",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "CAMBRIA-2",
+   "note": "CAMBRIA-2三期试验已启动，适应证为HR阳性/HER2阴性乳腺癌。",
+   "quote": "camizestrant | CAMBRIA-2 | HR-positive/HER2-negative adjuvant breast cancer",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "volrustomig",
+   "indication": "mNSCLC (1st-line) with PD-L1 <50%",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "eVOLVE-Lung02",
+   "note": "eVOLVE-Lung02三期试验已启动，适应证为一线mNSCLC。",
+   "quote": "volrustomig | ... | eVOLVE-Lung02 | mNSCLC (1st-line) with PD-L1 <50%",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "volrustomig",
+   "indication": "Unresectable malignant pleural mesothelioma (1st-line)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "eVOLVE-Meso",
+   "note": "eVOLVE-Meso三期试验已启动，适应证为一线恶性胸膜间皮瘤。",
+   "quote": "volrustomig | ... | eVOLVE-Meso | Unresectable malignant pleural mesothelioma (1st-line)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "volrustomig",
+   "indication": "Unresected, locally advanced HNSCC",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "eVOLVE-HNSCC",
+   "note": "eVOLVE-HNSCC三期试验已启动，适应证为局晚期HNSCC。",
+   "quote": "volrustomig | ... | eVOLVE-HNSCC | Unresected, locally advanced HNSCC",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Breztri",
+   "indication": "COPD",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "ATHLOS",
+   "note": "ATHLOS三期试验已启动，适应证为COPD。",
+   "quote": "Breztri | ATHLOS | COPD",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "pMDI portfolio",
+   "indication": "Mucociliary clearance in healthy volunteers",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "HFO1234ze",
+   "note": "HFO1234ze三期试验已启动，评估健康志愿者黏液纤毛清除。",
+   "quote": "pMDI portfolio | HFO1234ze | Mucociliary clearance in healthy volunteers",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "pMDI portfolio",
+   "indication": "Asthma",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "HFO1234ze",
+   "note": "HFO1234ze三期试验已启动，适应证为哮喘。",
+   "quote": "pMDI portfolio | HFO1234ze | Asthma",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Lynparza",
+   "indication": "PROpel",
    "event": "approval",
    "region": "US",
    "phase": "Approved",
    "trial": "",
-   "note": "Lynparza PROpel在美国获得监管批准并触发里程碑付款。",
-   "quote": "Lynparza remains the leading medicine in the PARP inhibitor class globally across four tumour types (ovarian, breast, prostate, pancreatic), as measured by total prescription volume ∗ Following achievement of the regulatory approval for Lynparza PROpel in the US, AstraZeneca recognised $245m in milestone-related income from MSD in Q4 2023",
+   "note": "Lynparza在美国获得PROpel相关适应证的监管批准。",
+   "quote": "Following achievement of the regulatory approval for Lynparza PROpel in the US, AstraZeneca recognised $245m in milestone-related income from MSD in Q4 2023",
    "why": "阶段原文不在引用和前面的表头里"
   },
   {
@@ -732,20 +698,20 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "TOPAZ-1",
-   "note": "中国批准Imfinzi联合Imjudo和化疗一线治疗BTC。",
+   "note": "中国批准用于联合化疗一线治疗局晚期或转移性BTC成人患者。",
    "quote": "Approval | China | | For the 1st-line treatment of adult patients with locally advanced or metastatic BTC in combination with chemotherapy (gemcitabine and cisplatin). (TOPAZ-1, November 2023)",
    "why": "阶段原文不在引用和前面的表头里"
   },
   {
-   "asset": "Truqap",
+   "asset": "Truqap in combination with Faslodex",
    "indication": "HR-positive, HER2-negative locally advanced or metastatic breast cancer",
    "event": "approval",
    "region": "US",
    "phase": "Approved",
    "trial": "CAPItello-291",
-   "note": "美国批准Truqap联合Faslodex治疗特定HR+乳腺癌。",
+   "note": "美国批准Truqap联合Faslodex用于HR阳性HER2阴性局晚期或转移乳腺癌。",
    "quote": "Approval | US | | In combination with Faslodex for the treatment of adult patients with HR-positive, HER2-negative locally advanced or metastatic breast cancer with one or more biomarker alterations (PIK3CA, AKT1 or PTEN) that have progressed on at least one endocrine-based regimen in the metastatic setting or experienced recurrence on or within 12 months of completing adjuvant therapy. (CAPItello-291, November 2023)",
-   "why": "阶段原文不在引用和前面的表头里"
+   "why": "药名不在引用和前文里"
   },
   {
    "asset": "Wainua",
@@ -754,18 +720,18 @@
    "region": "US",
    "phase": "Approved",
    "trial": "NEURO-TTRansform",
-   "note": "美国批准Wainua用于治疗成人ATTRv相关周围神经病。",
+   "note": "美国批准Wainua用于成人遗传性TTR淀粉样变性多发神经病。",
    "quote": "Approval | US | | Treatment of the polyneuropathy of hereditary transthyretin-mediated amyloidosis in adults, commonly referred to as ATTRv-PN. (NEURO-TTRansform, December 2023)",
    "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Voydeya",
-   "indication": "PNH with clinically significant EVH while treated with Ultomiris or Soliris",
+   "indication": "PNH with clinically significant EVH",
    "event": "approval",
    "region": "JP",
    "phase": "Approved",
    "trial": "ALPHA",
-   "note": "日本批准Voydeya用于C5抑制剂治疗中仍有EVH的PNH患者。",
+   "note": "日本批准Voydeya用于接受Ultomiris或Soliris且仍有临床显著EVH的PNH患者。",
    "quote": "Approval | JP | | Treatment of patients with PNH with clinically significant EVH while treated with Ultomiris or Soliris. (ALPHA, January 2024)",
    "why": "阶段原文不在引用和前面的表头里"
   }

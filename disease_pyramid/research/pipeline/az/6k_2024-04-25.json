@@ -10,14 +10,15 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:21Z"
+  "rules": 3,
+  "at": "2026-12-08T00:58:25Z"
  },
  "chars": 114070,
  "chunks": 6,
  "dropped": {
-  "阶段原文不在引用和前面的表头里": 9,
-  "引用不在原文里": 10,
+  "阶段原文不在引用和前面的表头里": 8,
+  "适应证不在引用里": 1,
+  "引用不在原文里": 6,
   "药名不在引用和前文里": 1
  },
  "rows": [
@@ -29,7 +30,57 @@
    "trial": "TROPION-Lung01",
    "quote": "Regulatory submissionsor acceptances* | Dato-DXd | Non-squamous NSCLC (2nd- and 3rd-line) (TROPION-Lung01) | Regulatory submission (US)",
    "event": "filing",
-   "note": "Dato-DXd在美国提交非鳞NSCLC注册申请。"
+   "note": "Dato-DXd在美国提交用于二三线非鳞NSCLC。"
+  },
+  {
+   "asset": "Dato-DXd",
+   "asset_raw": "Dato-DXd",
+   "indication": "HR+/HER2- breast cancer (inoperable and/or met.)",
+   "region": "US",
+   "trial": "TROPION-Breast01",
+   "quote": "Dato-DXd | HR+/HER2- breast cancer (inoperable and/or met.) (TROPION-Breast01) | Regulatory submission (US, EU, JP, CN)",
+   "event": "filing",
+   "note": "Dato-DXd在美国提交用于HR+/HER2-乳腺癌。"
+  },
+  {
+   "asset": "Dato-DXd",
+   "asset_raw": "Dato-DXd",
+   "indication": "HR+/HER2- breast cancer (inoperable and/or met.)",
+   "region": "EU",
+   "trial": "TROPION-Breast01",
+   "quote": "Dato-DXd | HR+/HER2- breast cancer (inoperable and/or met.) (TROPION-Breast01) | Regulatory submission (US, EU, JP, CN)",
+   "event": "filing",
+   "note": "Dato-DXd在欧盟提交用于HR+/HER2-乳腺癌。"
+  },
+  {
+   "asset": "Dato-DXd",
+   "asset_raw": "Dato-DXd",
+   "indication": "HR+/HER2- breast cancer (inoperable and/or met.)",
+   "region": "JP",
+   "trial": "TROPION-Breast01",
+   "quote": "Dato-DXd | HR+/HER2- breast cancer (inoperable and/or met.) (TROPION-Breast01) | Regulatory submission (US, EU, JP, CN)",
+   "event": "filing",
+   "note": "Dato-DXd在日本提交用于HR+/HER2-乳腺癌。"
+  },
+  {
+   "asset": "Dato-DXd",
+   "asset_raw": "Dato-DXd",
+   "indication": "HR+/HER2- breast cancer (inoperable and/or met.)",
+   "region": "CN",
+   "trial": "TROPION-Breast01",
+   "quote": "Dato-DXd | HR+/HER2- breast cancer (inoperable and/or met.) (TROPION-Breast01) | Regulatory submission (US, EU, JP, CN)",
+   "event": "filing",
+   "note": "Dato-DXd在中国提交用于HR+/HER2-乳腺癌。"
+  },
+  {
+   "asset": "acoramidis",
+   "asset_raw": "acoramidis",
+   "indication": "ATTR-CM",
+   "region": "JP",
+   "trial": "ALXN2060-TAC-302",
+   "quote": "acoramidis | ATTR-CM (ALXN2060-TAC-302) | Regulatory submission (JP)",
+   "event": "filing",
+   "note": "acoramidis在日本提交用于ATTR-CM。"
   },
   {
    "asset": "Tagrisso",
@@ -40,18 +91,18 @@
    "trial": "LAURA",
    "quote": "Major Phase III data readouts and other developments | Tagrisso | EGFRm NSCLC (unresectable Stg. III) (LAURA) | Primary endpoint met",
    "event": "readout+",
-   "note": "Tagrisso在LAURA研究中达到主要终点。"
+   "note": "Tagrisso在不可切除III期EGFRm NSCLC试验达主要终点。"
   },
   {
    "asset": "Imfinzi",
    "asset_raw": "Imfinzi",
-   "indication": "LS-SCLC",
+   "indication": "LS-SCLC who had not progressed following cCRT",
    "phase": "Phase III",
    "phase_raw": "Phase III",
    "trial": "ADRIATIC",
    "quote": "Phase III trial read out | ADRIATIC | | Met primary endpoint, demonstrating that Imfinzi resulted in a statistically significant and clinically meaningful improvement in the dual primary endpoints of OS and PFS in patients with LS-SCLC who had not progressed following cCRT compared to placebo after cCRT. (April 2024).",
    "event": "readout+",
-   "note": "ADRIATIC三期试验在LS-SCLC中达到双主要终点。"
+   "note": "ADRIATIC三期试验达到双主要终点。"
   }
  ],
  "dropped_samples": [
@@ -73,9 +124,20 @@
    "region": "US",
    "phase": "Approved",
    "trial": "FLAURA2",
-   "note": "Tagrisso在美国获批一线EGFRm NSCLC。",
-   "quote": "Regulatory approvals and other regulatory actions | Tagrisso | EGFRm NSCLC (1st-line) (FLAURA2) | Regulatory approval (US)",
-   "why": "引用不在原文里"
+   "note": "Tagrisso联合化疗在美国一线EGFRm NSCLC获批。",
+   "quote": "Tagrisso | EGFRm NSCLC (1st-line) (FLAURA2) | Regulatory approval (US)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Truqap plus Faslodex",
+   "indication": "HR+/HER2-neg breast cancer (2nd-line)",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "CAPItello-291",
+   "note": "Truqap联合Faslodex在日本二线HR+/HER2-乳腺癌获批。",
+   "quote": "Japan approval for Truqap plus Faslodex in unresectable or recurrent PIK3CA-, AKT1-, or PTEN-altered HR-positive, HER2-negative breast cancer (CAPItello-291).",
+   "why": "适应证不在引用里"
   },
   {
    "asset": "Truqap",
@@ -84,7 +146,7 @@
    "region": "JP",
    "phase": "Approved",
    "trial": "CAPItello-291",
-   "note": "Truqap在日本获批用于二线HR+/HER2-乳腺癌。",
+   "note": "Truqap在日本二线HR+/HER2-乳腺癌获批。",
    "quote": "Regulatory approvals and other regulatory actions | Truqap | HR+/HER2-neg breast cancer (2nd-line) (CAPItello-291) | Regulatory approval (JP)",
    "why": "引用不在原文里"
   },
@@ -95,7 +157,7 @@
    "region": "JP",
    "phase": "Approved",
    "trial": "MELODY-MEDLEY",
-   "note": "Beyfortus在日本获批用于RSV相关预防。",
+   "note": "Beyfortus在日本获批用于RSV。",
    "quote": "Regulatory approvals and other regulatory actions | Beyfortus | RSV (MELODY-MEDLEY) | Regulatory approval (JP)",
    "why": "引用不在原文里"
   },
@@ -117,9 +179,9 @@
    "region": "US",
    "phase": "Approved",
    "trial": "ALPHA",
-   "note": "Voydeya在美国获批治疗伴EVH的PNH。",
-   "quote": "Voydeya | PNH with EVH (ALPHA) | Regulatory approval (US, EU)",
-   "why": "阶段原文不在引用和前面的表头里"
+   "note": "Voydeya在美国获批用于伴EVH的PNH。",
+   "quote": "Regulatory approvals and other regulatory actions | Voydeya | PNH with EVH (ALPHA) | Regulatory approval (US, EU)",
+   "why": "引用不在原文里"
   },
   {
    "asset": "Voydeya",
@@ -128,63 +190,8 @@
    "region": "EU",
    "phase": "Approved",
    "trial": "ALPHA",
-   "note": "Voydeya在欧盟获批治疗伴EVH的PNH。",
-   "quote": "Voydeya | PNH with EVH (ALPHA) | Regulatory approval (US, EU)",
-   "why": "阶段原文不在引用和前面的表头里"
-  },
-  {
-   "asset": "Dato-DXd",
-   "indication": "HR+/HER2- breast cancer (inoperable and/or met.)",
-   "event": "filing",
-   "region": "US",
-   "phase": "",
-   "trial": "TROPION-Breast01",
-   "note": "Dato-DXd在美国提交HR+/HER2-乳腺癌注册申请。",
-   "quote": "Regulatory submissionsor acceptances* | Dato-DXd | HR+/HER2- breast cancer (inoperable and/or met.) (TROPION-Breast01) | Regulatory submission (US, EU, JP, CN)",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "Dato-DXd",
-   "indication": "HR+/HER2- breast cancer (inoperable and/or met.)",
-   "event": "filing",
-   "region": "EU",
-   "phase": "",
-   "trial": "TROPION-Breast01",
-   "note": "Dato-DXd在欧盟提交HR+/HER2-乳腺癌注册申请。",
-   "quote": "Regulatory submissionsor acceptances* | Dato-DXd | HR+/HER2- breast cancer (inoperable and/or met.) (TROPION-Breast01) | Regulatory submission (US, EU, JP, CN)",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "Dato-DXd",
-   "indication": "HR+/HER2- breast cancer (inoperable and/or met.)",
-   "event": "filing",
-   "region": "JP",
-   "phase": "",
-   "trial": "TROPION-Breast01",
-   "note": "Dato-DXd在日本提交HR+/HER2-乳腺癌注册申请。",
-   "quote": "Regulatory submissionsor acceptances* | Dato-DXd | HR+/HER2- breast cancer (inoperable and/or met.) (TROPION-Breast01) | Regulatory submission (US, EU, JP, CN)",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "Dato-DXd",
-   "indication": "HR+/HER2- breast cancer (inoperable and/or met.)",
-   "event": "filing",
-   "region": "CN",
-   "phase": "",
-   "trial": "TROPION-Breast01",
-   "note": "Dato-DXd在中国提交HR+/HER2-乳腺癌注册申请。",
-   "quote": "Regulatory submissionsor acceptances* | Dato-DXd | HR+/HER2- breast cancer (inoperable and/or met.) (TROPION-Breast01) | Regulatory submission (US, EU, JP, CN)",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "acoramidis",
-   "indication": "ATTR-CM",
-   "event": "filing",
-   "region": "JP",
-   "phase": "",
-   "trial": "ALXN2060-TAC-302",
-   "note": "acoramidis在日本提交ATTR-CM注册申请。",
-   "quote": "Regulatory submissionsor acceptances* | acoramidis | ATTR-CM (ALXN2060-TAC-302) | Regulatory submission (JP)",
+   "note": "Voydeya在欧盟获批用于伴EVH的PNH。",
+   "quote": "Regulatory approvals and other regulatory actions | Voydeya | PNH with EVH (ALPHA) | Regulatory approval (US, EU)",
    "why": "引用不在原文里"
   },
   {
@@ -194,7 +201,7 @@
    "region": "",
    "phase": "Phase III",
    "trial": "ADRIATIC",
-   "note": "Imfinzi在ADRIATIC限期SCLC研究中达主要终点。",
+   "note": "Imfinzi在局限期SCLC试验达主要终点。",
    "quote": "Major Phase III data readouts and other developments | Imfinzi | SCLC (limited-stage) (ADRIATIC) | Primary endpoint met",
    "why": "引用不在原文里"
   },
@@ -205,7 +212,7 @@
    "region": "US",
    "phase": "Approved",
    "trial": "FLAURA2",
-   "note": "美国批准塔格瑞索联合化疗用于EGFRm NSCLC。",
+   "note": "美国批准Tagrisso联合化疗用于EGFRm NSCLC。",
    "quote": "Approval | US | | Tagrisso with the addition of chemotherapy for the treatment of adult patients with locally advanced or metastatic EGFRm NSCLC. (FLAURA2, February 2024)",
    "why": "阶段原文不在引用和前面的表头里"
   },
@@ -215,8 +222,8 @@
    "event": "approval",
    "region": "US",
    "phase": "Approved",
-   "trial": "DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02",
-   "note": "美国批准Enhertu用于HER2阳性晚期实体瘤。",
+   "trial": "DESTINY-PanTumor02 / DESTINY-Lung01 / DESTINY-CRC02",
+   "note": "美国批准Enhertu用于HER2阳性实体瘤。",
    "quote": "Approval | US | | For the treatment of adult patients with unresectable or metastatic HER2-positive (IHC 3+) solid tumours who have received prior systemic treatment and have no satisfactory alternative treatment options (DESTINY-PanTumor02, DESTINY-Lung01, DESTINY-CRC02, April 2024)",
    "why": "阶段原文不在引用和前面的表头里"
   },
@@ -227,18 +234,18 @@
    "region": "Japan",
    "phase": "Approved",
    "trial": "CAPItello-291",
-   "note": "日本批准Truqap联合Faslodex用于特定乳腺癌。",
+   "note": "日本批准Truqap联合Faslodex用于乳腺癌。",
    "quote": "Approval | Japan | | In combination with Faslodex for the treatment of adult patients with unresectable or recurrent PIK3CA, AKT1, or PTEN-altered HR-positive, HER2-negative breast cancer following progression after treatment with endocrine therapy. (CAPItello-291, March 2024)",
    "why": "药名不在引用和前文里"
   },
   {
    "asset": "Fasenra",
    "indication": "severe eosinophilic asthma",
-   "event": "approval",
+   "event": "other",
    "region": "US",
    "phase": "Approved",
    "trial": "TATE",
-   "note": "美国Fasenra重度嗜酸性哮喘适应证扩展至≥6岁。",
+   "note": "美国Fasenra哮喘适应证标签获扩展。",
    "quote": "Label expansion | US | | Fasenra's approval in severe eosinophilic asthma has been expanded to include patients 6 years and older, from the previous 12 years and older (TATE, April 2024)",
    "why": "阶段原文不在引用和前面的表头里"
   },
@@ -260,18 +267,18 @@
    "region": "US",
    "phase": "Approved",
    "trial": "ALPHA",
-   "note": "美国批准Voydeya作为PNH患者外周溶血的加用治疗。",
+   "note": "美国批准Voydeya作为PNH EVEH加用治疗。",
    "quote": "Approval | US | | For the treatment of extravascular haemolysis in adults with paroxysmal nocturnal haemoglobinuria, as add-on therapy to Ultomiris or Soliris. (ALPHA, April 2024)",
    "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Voydeya",
-   "indication": "paroxysmal nocturnal haemoglobinuria who have residual haemolytic anaemia",
+   "indication": "adult patients with paroxysmal nocturnal haemoglobinuria who have residual haemolytic anaemia",
    "event": "approval",
    "region": "EU",
    "phase": "Approved",
    "trial": "ALPHA",
-   "note": "欧盟批准Voydeya用于残余溶血性贫血的PNH成人。",
+   "note": "欧盟批准Voydeya作为PNH残余溶血的加用疗法。",
    "quote": "Approval | EU | | For the treatment of adult patients with paroxysmal nocturnal haemoglobinuria who have residual haemolytic anaemia, as an add-on therapy to Ultomiris or Soliris. (ALPHA, February 2024).",
    "why": "阶段原文不在引用和前面的表头里"
   }

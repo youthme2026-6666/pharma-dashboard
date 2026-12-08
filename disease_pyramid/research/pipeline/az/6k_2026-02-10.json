@@ -10,14 +10,14 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:21Z"
+  "rules": 3,
+  "at": "2026-12-08T00:58:25Z"
  },
  "chars": 128449,
  "chunks": 6,
  "dropped": {
-  "引用不在原文里": 22,
-  "阶段原文不在引用和前面的表头里": 2
+  "阶段原文不在引用和前面的表头里": 13,
+  "适应证不在引用里": 1
  },
  "rows": [
   {
@@ -27,9 +27,20 @@
    "phase": "Phase III",
    "phase_raw": "Phase III",
    "trial": "LATIFY",
-   "quote": "Phase III and other registrational data readouts\nMedicine | Trial | Indication | Event\nceralasertib + Imfinzi | LATIFY | Post-IO NSCLC | Primary endpoint not met",
+   "quote": "ceralasertib + Imfinzi | LATIFY | Post-IO NSCLC | Primary endpoint not met",
    "event": "readout-",
-   "note": "LATIFY试验主要终点未达到。"
+   "note": "LATIFY三期试验主要终点未达到。"
+  },
+  {
+   "asset": "baxdrostat",
+   "asset_raw": "baxdrostat",
+   "indication": "Treatment resistant hypertension",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "BaxAsia",
+   "quote": "baxdrostat | BaxAsia | Treatment resistant hypertension | Primary endpoint met",
+   "event": "readout+",
+   "note": "BaxAsia三期试验主要终点达到。"
   },
   {
    "asset": "Datroway",
@@ -37,9 +48,9 @@
    "indication": "Metastatic TNBC not candidates for IO",
    "region": "US",
    "trial": "TROPION-Breast02",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\nDatroway | TROPION-Breast02 | Metastatic TNBC not candidates for IO | US, EU, CN",
+   "quote": "Datroway | TROPION-Breast02 | Metastatic TNBC not candidates for IO | US, EU, CN",
    "event": "filing",
-   "note": "Datroway在美国提交或获受理由TROPION-Breast02支持。"
+   "note": "Datroway在美国递交（并获受理）转移性TNBC申请。"
   },
   {
    "asset": "Datroway",
@@ -47,9 +58,9 @@
    "indication": "Metastatic TNBC not candidates for IO",
    "region": "EU",
    "trial": "TROPION-Breast02",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\nDatroway | TROPION-Breast02 | Metastatic TNBC not candidates for IO | US, EU, CN",
+   "quote": "Datroway | TROPION-Breast02 | Metastatic TNBC not candidates for IO | US, EU, CN",
    "event": "filing",
-   "note": "Datroway在欧盟提交或获受理由TROPION-Breast02支持。"
+   "note": "Datroway在欧盟递交（并获受理）转移性TNBC申请。"
   },
   {
    "asset": "Datroway",
@@ -57,9 +68,99 @@
    "indication": "Metastatic TNBC not candidates for IO",
    "region": "CN",
    "trial": "TROPION-Breast02",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\nDatroway | TROPION-Breast02 | Metastatic TNBC not candidates for IO | US, EU, CN",
+   "quote": "Datroway | TROPION-Breast02 | Metastatic TNBC not candidates for IO | US, EU, CN",
    "event": "filing",
-   "note": "Datroway在中国提交或获受理由TROPION-Breast02支持。"
+   "note": "Datroway在中国递交（并获受理）转移性TNBC申请。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "1L HER2+ mBC",
+   "region": "EU",
+   "trial": "DESTINY-Breast09",
+   "quote": "Enhertu | DESTINY-Breast09 | 1L HER2+ mBC | EU",
+   "event": "filing",
+   "note": "Enhertu在欧盟递交（并获受理）一线HER2+转移性乳腺癌申请。"
+  },
+  {
+   "asset": "Ultomiris",
+   "asset_raw": "Ultomiris",
+   "indication": "PNH",
+   "region": "CN",
+   "trial": "ALXN1210-PNH-323",
+   "quote": "Ultomiris | ALXN1210-PNH-323 | PNH | CN",
+   "event": "filing",
+   "note": "Ultomiris在中国递交（并获受理）PNH适应症申请。"
+  },
+  {
+   "asset": "baxdrostat",
+   "asset_raw": "baxdrostat",
+   "indication": "Treatment resistant hypertension",
+   "region": "US",
+   "trial": "BaxHTN / Bax24",
+   "quote": "baxdrostat | BaxHTN / Bax24 | Treatment resistant hypertension | US, EU",
+   "event": "filing",
+   "note": "baxdrostat在美国递交（并获受理）难治性高血压申请。"
+  },
+  {
+   "asset": "baxdrostat",
+   "asset_raw": "baxdrostat",
+   "indication": "Treatment resistant hypertension",
+   "region": "EU",
+   "trial": "BaxHTN / Bax24",
+   "quote": "baxdrostat | BaxHTN / Bax24 | Treatment resistant hypertension | US, EU",
+   "event": "filing",
+   "note": "baxdrostat在欧盟递交（并获受理）难治性高血压申请。"
+  },
+  {
+   "asset": "gefurulimab",
+   "asset_raw": "gefurulimab",
+   "indication": "Generalised myasthenia gravis",
+   "region": "US",
+   "trial": "PREVAIL",
+   "quote": "gefurulimab | PREVAIL | Generalised myasthenia gravis | US, EU, CN",
+   "event": "filing",
+   "note": "gefurulimab在美国递交（并获受理）全身型重症肌无力申请。"
+  },
+  {
+   "asset": "gefurulimab",
+   "asset_raw": "gefurulimab",
+   "indication": "Generalised myasthenia gravis",
+   "region": "EU",
+   "trial": "PREVAIL",
+   "quote": "gefurulimab | PREVAIL | Generalised myasthenia gravis | US, EU, CN",
+   "event": "filing",
+   "note": "gefurulimab在欧盟递交（并获受理）全身型重症肌无力申请。"
+  },
+  {
+   "asset": "gefurulimab",
+   "asset_raw": "gefurulimab",
+   "indication": "Generalised myasthenia gravis",
+   "region": "CN",
+   "trial": "PREVAIL",
+   "quote": "gefurulimab | PREVAIL | Generalised myasthenia gravis | US, EU, CN",
+   "event": "filing",
+   "note": "gefurulimab在中国递交（并获受理）全身型重症肌无力申请。"
+  },
+  {
+   "asset": "anselamimab",
+   "asset_raw": "anselamimab",
+   "indication": "Kappa light chain amyloidosis",
+   "region": "EU",
+   "trial": "CARES",
+   "quote": "anselamimab | CARES | Kappa light chain amyloidosis | EU, JP",
+   "event": "filing",
+   "note": "anselamimab在欧盟递交（并获受理）κ轻链淀粉样变申请。"
+  },
+  {
+   "asset": "anselamimab",
+   "asset_raw": "anselamimab",
+   "indication": "Kappa light chain amyloidosis",
+   "region": "JP",
+   "trial": "CARES",
+   "quote": "anselamimab | CARES | Kappa light chain amyloidosis | EU, JP",
+   "event": "filing",
+   "note": "anselamimab在日本递交（并获受理）κ轻链淀粉样变申请。"
   },
   {
    "asset": "Datroway",
@@ -70,7 +171,17 @@
    "trial": "TROPION-Lung12",
    "quote": "Recruitment into the TROPION-Lung12 Phase III trial of adjuvant Datroway in combination with rilvegostomig or rilvegostomig monotherapy versus standard-of-care, following complete tumour resection, in participants with Stage I adenocarcinoma NSCLC who are ctDNA-positive or have high-risk pathological features has been discontinued due to operational feasibility.",
    "event": "stop",
-   "note": "因运营可行性原因停止III期试验入组。"
+   "note": "因可行性问题停止TROPION-Lung12入组。"
+  },
+  {
+   "asset": "Datroway",
+   "asset_raw": "Datroway",
+   "indication": "Unresectable or metastatic TNBC",
+   "region": "US",
+   "trial": "TROPION-Breast02",
+   "quote": "Priority review US | TROPION-Breast02 February 2025 | Unresectable or metastatic TNBC for patients that are not candidates for PD-1/PD-L1 inhibitor therapy.",
+   "event": "other",
+   "note": "美国TROPION-Breast02获优先审评。"
   },
   {
    "asset": "Enhertu",
@@ -82,7 +193,7 @@
    "trial": "DESTINY-Gastric04",
    "quote": "Approval EU | DESTINY-Gastric04 November 2025 New disclosure | Locally advanced or metastatic HER2-positive (IHC3+ or IHC2+/ISH+) gastric or gastroesophageal junction adenocarcinoma who have received a prior trastuzumab-based regimen.",
    "event": "approval",
-   "note": "EU批准用于既往曲妥珠单抗治疗的HER2阳性胃癌。"
+   "note": "欧盟批准DESTINY-Gastric04相关适应证。"
   },
   {
    "asset": "Enhertu",
@@ -94,7 +205,7 @@
    "trial": "DESTINY-Breast09",
    "quote": "Approval US | DESTINY-Breast09 December 2025 | 1st-line treatment for unresectable or metastatic HER2-positive breast cancer.",
    "event": "approval",
-   "note": "美国批准用于一线不可切除或转移性HER2阳性乳腺癌。"
+   "note": "美国批准DESTINY-Breast09一线适应证。"
   },
   {
    "asset": "Enhertu",
@@ -106,7 +217,7 @@
    "trial": "DESTINY-Breast06",
    "quote": "Approval CN | DESTINY-Breast06 December 2025 New disclosure | Unresectable or metastatic HR-positive, HER2 low (IHC 1+ or IHC 2+/ISH-) or HER2 ultralow (IHC 0 with membrane staining) breast cancer that has progressed on one or more endocrine therapies in the metastatic setting.",
    "event": "approval",
-   "note": "中国批准用于HR阳性HER2低或超低不可切除或转移性乳腺癌。"
+   "note": "中国批准HR阳性HER2低/超低乳腺癌适应证。"
   },
   {
    "asset": "Enhertu",
@@ -118,19 +229,19 @@
    "trial": "DESTINY-Gastric04",
    "quote": "Approval CN | DESTINY-Gastric04 January 2026 New disclosure | Locally advanced or metastatic HER2-positive gastric or gastroesophageal junction adenocarcinoma who have received one prior trastuzumab based regimen.",
    "event": "approval",
-   "note": "中国批准用于既往接受一次曲妥珠单抗方案的HER2阳性胃癌。"
+   "note": "中国批准HER2阳性胃或GEJ癌适应证。"
   },
   {
    "asset": "Imfinzi",
    "asset_raw": "Imfinzi",
-   "indication": "Unresectable Stage III NSCLC with no known sensitising EGFRm or ALK rearrangements",
+   "indication": "Unresectable Stage III NSCLC",
    "phase": "Approved",
    "phase_raw": "Approved",
    "region": "CN",
    "trial": "PACIFIC-5",
    "quote": "Approval CN | PACIFIC-5 November 2025 New disclosure | Unresectable Stage III NSCLC with no known sensitising EGFRm or ALK rearrangements whose disease has not progressed following platinum-based chemotherapy and radiation therapy.",
    "event": "approval",
-   "note": "中国批准用于不可切除III期NSCLC同步放化疗后维持治疗。"
+   "note": "中国批准PACIFIC-5中相关NSCLC适应证。"
   },
   {
    "asset": "Imfinzi",
@@ -142,7 +253,7 @@
    "trial": "MATTERHORN",
    "quote": "Approval US | MATTERHORN November 2025 | In combination with FLOT chemotherapy as neoadjuvant and adjuvant treatment, followed by single agent Imfinzi, for the treatment of resectable gastric or gastroesophageal junction adenocarcinoma.",
    "event": "approval",
-   "note": "美国批准与FLOT用于可切除胃或胃食管交界腺癌新辅助和辅助治疗。"
+   "note": "美国批准MATTERHORN胃或GEJ腺癌方案。"
   },
   {
    "asset": "Imfinzi",
@@ -154,7 +265,7 @@
    "trial": "DUO-E",
    "quote": "Approval CN | DUO-E January 2026 New disclosure | In combination with carboplatin and paclitaxel for the 1st-line treatment of adult patients with primary advanced or recurrent endometrial cancer that is mismatch repair deficient, followed by Imfinzi as a single agent for maintenance treatment.",
    "event": "approval",
-   "note": "中国批准与化疗联用一线治疗错配修复缺陷型晚期或复发子宫内膜癌。"
+   "note": "中国批准DUO-E中dMMR子宫内膜癌方案。"
   },
   {
    "asset": "Imfinzi",
@@ -164,17 +275,7 @@
    "trial": "MATTERHORN",
    "quote": "CHMP opinion EU | MATTERHORN January 2026 | Recommended in combination with standard-of-care FLOT chemotherapy for the treatment of resectable, early-stage and locally advanced (Stages II, III, IVA) gastric and gastroesophageal junction cancers.",
    "event": "other",
-   "note": "EU药审委员会建议批准Imfinzi与FLOT用于可切除胃癌。"
-  },
-  {
-   "asset": "Lynparza",
-   "asset_raw": "Lynparza",
-   "indication": "DUO-O",
-   "region": "Global",
-   "trial": "DUO-O",
-   "quote": "Regulatory update Global | DUO-O Q4 2025 New disclosure | Following further data follow up and health authority interactions, the decision has been taken to not progress with regulatory filings in US, Europe, China or Japan.",
-   "event": "other",
-   "note": "公司决定不在美欧中日推进DUO-O相关申报。"
+   "note": "欧盟CHMP对MATTERHORN方案给出积极意见。"
   },
   {
    "asset": "baxdrostat",
@@ -183,9 +284,9 @@
    "phase": "Phase III",
    "phase_raw": "Phase III",
    "trial": "Bax24",
-   "quote": "Positive results from the Bax24 Phase III trial showed baxdrostat showed clinically meaningful and consistent blood pressure reductions versus placebo in patients with treatment-resistant hypertension. At 12 weeks, the placebo-adjusted reduction in ambulatory 24-hour average SBP was 14.0 mmHg (95% CI -17.2, -10.8; p<0.0001).",
+   "quote": "Positive results from the Bax24 Phase III trial showed baxdrostat showed clinically meaningful and consistent blood pressure reductions versus placebo in patients with treatment-resistant hypertension.",
    "event": "readout+",
-   "note": "Bax24 III期试验显示显著降压效果。"
+   "note": "Bax24三期显示显著降压效果。"
   },
   {
    "asset": "baxdrostat",
@@ -194,19 +295,8 @@
    "region": "US",
    "trial": "BaxHTN",
    "quote": "Priority Review US | BaxHTN December 2025 | For uncontrolled or treatment-resistant hypertension as an add-on to other antihypertensive medicines when these do not provide adequate lowering of blood pressure.",
-   "event": "filing",
-   "note": "美国FDA已受理baxdrostat用于难治或难控高血压的优先审评。"
-  },
-  {
-   "asset": "baxdrostat",
-   "asset_raw": "baxdrostat",
-   "indication": "uncontrolled or treatment-resistant hypertension",
-   "phase": "Phase III",
-   "phase_raw": "Phase III",
-   "trial": "BaxAsia",
-   "quote": "Phase III readout | BaxAsia December 2025 New disclosure | High-level results from the supportive BaxAsia Phase III trial showed baxdrostat 2mg met the primary endpoint, demonstrating a statistically significant and clinically meaningful reduction in mean seated systolic blood pressure at 12 weeks compared with placebo in patients with uncontrolled or treatment-resistant hypertension.",
-   "event": "readout+",
-   "note": "BaxAsia III期试验达到主要终点，显著降低坐位收缩压。"
+   "event": "other",
+   "note": "美国BaxHTN申请获优先审评资格。"
   },
   {
    "asset": "Wainua",
@@ -218,7 +308,7 @@
    "trial": "NEURO-TTRansform",
    "quote": "Approval CN | NEURO-TTRansform December 2025 | For the treatment of adult patients with polyneuropathy associated with hereditary transthyretin-mediated amyloidosis (ATTRv-PN).",
    "event": "approval",
-   "note": "中国批准Wainua用于ATTRv相关多发性神经病。"
+   "note": "中国批准Wainua治疗ATTRv-PN。"
   },
   {
    "asset": "elecoglipron (AZD5004)",
@@ -229,7 +319,7 @@
    "trial": "VISTA",
    "quote": "Phase IIb readout | VISTA February 2026 New disclosure | Positive high-level results showed that treatment with elecoglipron in participants with obesity or overweight and at least one comorbidity met the primary endpoints (change in body weight from baseline at 26 weeks and proportion of participants with weight loss ≥5% from baseline weight at 26 weeks), supporting initiation of a Phase III programme.",
    "event": "readout+",
-   "note": "VISTA IIb期试验在体重减轻主要终点上获阳性结果。"
+   "note": "VISTA IIb试验在减重主要终点上获阳性结果。"
   },
   {
    "asset": "elecoglipron (AZD5004)",
@@ -240,7 +330,7 @@
    "trial": "SOLSTICE",
    "quote": "Phase IIb readout | SOLSTICE February 2026 New disclosure | Positive high-level results showed that treatment with elecoglipron in participants with T2D met the primary endpoint (change in HbA1c from baseline at 26 weeks), supporting initiation of a Phase III programme.",
    "event": "readout+",
-   "note": "SOLSTICE IIb期试验在HbA1c变化主要终点上获阳性结果。"
+   "note": "SOLSTICE IIb试验HbA1c主要终点达标。"
   },
   {
    "asset": "Fasenra",
@@ -252,7 +342,7 @@
    "trial": "MANDARA",
    "quote": "Approval CN | MANDARA December 2025 New disclosure | For adult patients with eosinophilic granulomatosis with polyangiitis (EGPA).",
    "event": "approval",
-   "note": "中国批准Fasenra用于EGPA成人患者治疗。"
+   "note": "中国批准Fasenra用于EGPA成人患者。"
   },
   {
    "asset": "Saphnelo",
@@ -264,7 +354,16 @@
    "trial": "TULIP-SC",
    "quote": "Approval EU | TULIP-SC December 2025 | For subcutaneous self-administration as a pre-filled pen for adult patients with systemic lupus erythematosus on top of standard therapy.",
    "event": "approval",
-   "note": "欧盟批准Saphnelo皮下注射预充笔用于SLE成人患者。"
+   "note": "欧盟批准Saphnelo皮下自用预充笔。"
+  },
+  {
+   "asset": "Saphnelo",
+   "asset_raw": "Saphnelo",
+   "indication": "systemic lupus erythematosus",
+   "trial": "TULIP-SC",
+   "quote": "Data publication | TULIP-SC January 2026 | Positive full results showed the subcutaneous administration of Saphnelo demonstrated a statistically significant and clinically meaningful reduction in disease activity compared to placebo in patients with systemic lupus erythematosus.",
+   "event": "readout+",
+   "note": "TULIP-SC显示疾病活动度显著降低。"
   },
   {
    "asset": "Saphnelo",
@@ -273,8 +372,8 @@
    "region": "US",
    "trial": "TULIP-SC",
    "quote": "Regulatory update US | TULIP-SC February 2026 | The FDA issued a complete response letter regarding the Biologics License Application for Saphnelo for subcutaneous administration in adult patients with systemic lupus erythematosus. AstraZeneca subsequently provided the information requested in the CRL and is committed to working with the FDA to progress the application as quickly as possible.",
-   "event": "other",
-   "note": "FDA对Saphnelo皮下给药BLA发出CRL，公司已提交补充资料。"
+   "event": "filing",
+   "note": "FDA对Saphnelo皮下制剂发CRL，公司已回复。"
   },
   {
    "asset": "Koselugo",
@@ -286,7 +385,7 @@
    "trial": "KOMET",
    "quote": "Approval US | KOMET November 2025 | For the treatment of adult patients with symptomatic, inoperable plexiform neurofibromas in neurofibromatosis type 1.",
    "event": "approval",
-   "note": "美国批准Koselugo用于成人NF1相关症状性、不可切除丛状神经纤维瘤。"
+   "note": "美国批准Koselugo成人NF1相关PN适应证。"
   },
   {
    "asset": "Koselugo",
@@ -298,7 +397,7 @@
    "trial": "SPRINKLE",
    "quote": "Approval EU | SPRINKLE January 2026 New disclosure | Granule formulation for paediatric patients one year of age and older with neurofibromatosis type 1 who have symptomatic, inoperable plexiform neurofibromas.",
    "event": "approval",
-   "note": "欧盟批准Koselugo颗粒剂型用于≥1岁NF1患儿。"
+   "note": "欧盟批准SPRINKLE颗粒剂用于NF1患儿。"
   },
   {
    "asset": "Soliris",
@@ -310,21 +409,10 @@
    "trial": "NCT03759366",
    "quote": "Approval CN | NCT03759366 January 2026 New disclosure | For expanded use to include the treatment of refractory gMG in paediatric patients aged six years and older who are anti-acetylcholine receptor antibody-positive.",
    "event": "approval",
-   "note": "中国批准Soliris扩展用于≥6岁难治性gMG儿童患者。"
+   "note": "中国批准Soliris用于难治性儿童gMG。"
   }
  ],
  "dropped_samples": [
-  {
-   "asset": "baxdrostat",
-   "indication": "Treatment resistant hypertension",
-   "event": "readout+",
-   "region": "",
-   "phase": "Phase III",
-   "trial": "BaxAsia",
-   "note": "BaxAsia试验主要终点达到。",
-   "quote": "Phase III and other registrational data readouts\nMedicine | Trial | Indication | Event\nbaxdrostat | BaxAsia | Treatment resistant hypertension | Primary endpoint met",
-   "why": "引用不在原文里"
-  },
   {
    "asset": "Enhertu",
    "indication": "2L HER2+ gastric/GEJ cancer",
@@ -332,8 +420,8 @@
    "region": "EU",
    "phase": "Approved",
    "trial": "DESTINY-Gastric04",
-   "note": "Enhertu在欧盟获2L HER2+胃/GEJ癌批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nEnhertu | DESTINY-Gastric04 | 2L HER2+ gastric/GEJ cancer | EU, CN",
+   "note": "Enhertu在欧盟获二线HER2+胃/GEJ癌批准。",
+   "quote": "Enhertu | DESTINY-Gastric04 | 2L HER2+ gastric/GEJ cancer | EU, CN",
    "why": "阶段原文不在引用和前面的表头里"
   },
   {
@@ -343,8 +431,8 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "DESTINY-Gastric04",
-   "note": "Enhertu在中国获2L HER2+胃/GEJ癌批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nEnhertu | DESTINY-Gastric04 | 2L HER2+ gastric/GEJ cancer | EU, CN",
+   "note": "Enhertu在中国获二线HER2+胃/GEJ癌批准。",
+   "quote": "Enhertu | DESTINY-Gastric04 | 2L HER2+ gastric/GEJ cancer | EU, CN",
    "why": "阶段原文不在引用和前面的表头里"
   },
   {
@@ -354,9 +442,9 @@
    "region": "US",
    "phase": "Approved",
    "trial": "DESTINY-Breast09",
-   "note": "Enhertu在美国获1L HER2+ mBC批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nEnhertu | DESTINY-Breast09 | 1L HER2+ mBC | US",
-   "why": "引用不在原文里"
+   "note": "Enhertu在美国获一线HER2+转移性乳腺癌批准。",
+   "quote": "Enhertu | DESTINY-Breast09 | 1L HER2+ mBC | US",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Enhertu",
@@ -365,9 +453,9 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "DESTINY-Breast06",
-   "note": "Enhertu在中国获HER2-low/-ultralow mBC批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nEnhertu | DESTINY-Breast06 | CTx naïve HER2-low and -ultralow mBC | CN",
-   "why": "引用不在原文里"
+   "note": "Enhertu在中国获化疗初治HER2低/超低转移性乳腺癌批准。",
+   "quote": "Enhertu | DESTINY-Breast06 | CTx naïve HER2-low and -ultralow mBC | CN",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Imfinzi",
@@ -376,9 +464,9 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "PACIFIC-5",
-   "note": "Imfinzi在中国获III期NSCLC适应证批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nImfinzi | PACIFIC-5 | Stage III NSCLC | CN",
-   "why": "引用不在原文里"
+   "note": "Imfinzi在中国获III期NSCLC适应症批准。",
+   "quote": "Imfinzi | PACIFIC-5 | Stage III NSCLC | CN",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Imfinzi",
@@ -387,9 +475,9 @@
    "region": "US",
    "phase": "Approved",
    "trial": "MATTERHORN",
-   "note": "Imfinzi在美国获可切除胃/GEJ癌批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nImfinzi | MATTERHORN | Resectable gastric/GEJ cancer | US",
-   "why": "引用不在原文里"
+   "note": "Imfinzi在美国获可切除胃/GEJ癌适应症批准。",
+   "quote": "Imfinzi | MATTERHORN | Resectable gastric/GEJ cancer | US",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Imfinzi",
@@ -398,9 +486,9 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "DUO-E",
-   "note": "Imfinzi在中国获dMMR子宫内膜癌批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nImfinzi | DUO-E | dMMR endometrial cancer | CN",
-   "why": "引用不在原文里"
+   "note": "Imfinzi在中国获dMMR子宫内膜癌适应症批准。",
+   "quote": "Imfinzi | DUO-E | dMMR endometrial cancer | CN",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Wainua",
@@ -409,9 +497,9 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "NEURO-TTRANSFORM",
-   "note": "Wainua在中国获ATTRv-PN适应证批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nWainua | NEURO-TTRANSFORM | ATTRv-PN | CN",
-   "why": "引用不在原文里"
+   "note": "Wainua在中国获ATTRv-PN适应症批准。",
+   "quote": "Wainua | NEURO-TTRANSFORM | ATTRv-PN | CN",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Fasenra",
@@ -420,9 +508,9 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "MANDARA",
-   "note": "Fasenra在中国获EGPA适应证批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nFasenra | MANDARA | EGPA | CN",
-   "why": "引用不在原文里"
+   "note": "Fasenra在中国获EGPA适应症批准。",
+   "quote": "Fasenra | MANDARA | EGPA | CN",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Saphnelo",
@@ -431,9 +519,9 @@
    "region": "EU",
    "phase": "Approved",
    "trial": "TULIP-SC",
-   "note": "Saphnelo在欧盟获皮下SLE适应证批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nSaphnelo | TULIP-SC | SLE (subcutaneous) | EU",
-   "why": "引用不在原文里"
+   "note": "Saphnelo在欧盟获皮下给药SLE适应症批准。",
+   "quote": "Saphnelo | TULIP-SC | SLE (subcutaneous) | EU",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Koselugo",
@@ -442,9 +530,9 @@
    "region": "US",
    "phase": "Approved",
    "trial": "KOMET",
-   "note": "Koselugo在美国获成人NF1-PN批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nKoselugo | KOMET | Adult patients with NF1-PN | US",
-   "why": "引用不在原文里"
+   "note": "Koselugo在美国获成人NF1-PN适应症批准。",
+   "quote": "Koselugo | KOMET | Adult patients with NF1-PN | US",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Koselugo",
@@ -453,9 +541,9 @@
    "region": "EU",
    "phase": "Approved",
    "trial": "SPRINKLE",
-   "note": "Koselugo颗粒剂在欧盟获儿童NF1-PN批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nKoselugo | SPRINKLE | Paediatric patients with NF1-PN (granule formulation) | EU",
-   "why": "引用不在原文里"
+   "note": "Koselugo颗粒剂在欧盟获儿童NF1-PN适应症批准。",
+   "quote": "Koselugo | SPRINKLE | Paediatric patients with NF1-PN (granule formulation) | EU",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "Soliris",
@@ -464,119 +552,20 @@
    "region": "CN",
    "phase": "Approved",
    "trial": "NCT03759366",
-   "note": "Soliris在中国获儿童gMG适应证批准。",
-   "quote": "Regulatory approvals\nMedicine | Trial | Indication | Region\nSoliris | NCT03759366 | gMG (paediatric patients) | CN",
-   "why": "引用不在原文里"
+   "note": "Soliris在中国获儿科gMG适应症批准。",
+   "quote": "Soliris | NCT03759366 | gMG (paediatric patients) | CN",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
-   "asset": "Enhertu",
-   "indication": "1L HER2+ mBC",
-   "event": "filing",
-   "region": "EU",
+   "asset": "Lynparza",
+   "indication": "ovarian cancer",
+   "event": "stop",
+   "region": "Global",
    "phase": "",
-   "trial": "DESTINY-Breast09",
-   "note": "Enhertu在欧盟就1L HER2+ mBC提交或获受理。",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\nEnhertu | DESTINY-Breast09 | 1L HER2+ mBC | EU",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "Ultomiris",
-   "indication": "PNH",
-   "event": "filing",
-   "region": "CN",
-   "phase": "",
-   "trial": "ALXN1210-PNH-323",
-   "note": "Ultomiris在中国就PNH提交或获受理。",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\nUltomiris | ALXN1210-PNH-323 | PNH | CN",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "baxdrostat",
-   "indication": "Treatment resistant hypertension",
-   "event": "filing",
-   "region": "US",
-   "phase": "",
-   "trial": "BaxHTN / Bax24",
-   "note": "baxdrostat在美国就难治性高血压提交或获受理。",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\nbaxdrostat | BaxHTN / Bax24 | Treatment resistant hypertension | US, EU",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "baxdrostat",
-   "indication": "Treatment resistant hypertension",
-   "event": "filing",
-   "region": "EU",
-   "phase": "",
-   "trial": "BaxHTN / Bax24",
-   "note": "baxdrostat在欧盟就难治性高血压提交或获受理。",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\nbaxdrostat | BaxHTN / Bax24 | Treatment resistant hypertension | US, EU",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "gefurulimab",
-   "indication": "Generalised myasthenia gravis",
-   "event": "filing",
-   "region": "US",
-   "phase": "",
-   "trial": "PREVAIL",
-   "note": "gefurulimab在美国就广泛重症肌无力提交或获受理。",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\ngefurulimab | PREVAIL | Generalised myasthenia gravis | US, EU, CN",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "gefurulimab",
-   "indication": "Generalised myasthenia gravis",
-   "event": "filing",
-   "region": "EU",
-   "phase": "",
-   "trial": "PREVAIL",
-   "note": "gefurulimab在欧盟就广泛重症肌无力提交或获受理。",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\ngefurulimab | PREVAIL | Generalised myasthenia gravis | US, EU, CN",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "gefurulimab",
-   "indication": "Generalised myasthenia gravis",
-   "event": "filing",
-   "region": "CN",
-   "phase": "",
-   "trial": "PREVAIL",
-   "note": "gefurulimab在中国就广泛重症肌无力提交或获受理。",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\ngefurulimab | PREVAIL | Generalised myasthenia gravis | US, EU, CN",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "anselamimab",
-   "indication": "Kappa light chain amyloidosis",
-   "event": "filing",
-   "region": "EU",
-   "phase": "",
-   "trial": "CARES",
-   "note": "anselamimab在欧盟就κ轻链淀粉样变提交或获受理。",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\nanselamimab | CARES | Kappa light chain amyloidosis | EU, JP",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "anselamimab",
-   "indication": "Kappa light chain amyloidosis",
-   "event": "filing",
-   "region": "JP",
-   "phase": "",
-   "trial": "CARES",
-   "note": "anselamimab在日本就κ轻链淀粉样变提交或获受理。",
-   "quote": "Regulatory submissions or acceptances* in major\nregions\nMedicine | Trial | Indication | Region\nanselamimab | CARES | Kappa light chain amyloidosis | EU, JP",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "Saphnelo",
-   "indication": "systemic lupus erythematosus",
-   "event": "readout+",
-   "region": "",
-   "phase": "",
-   "trial": "TULIP-SC",
-   "note": "TULIP-SC结果显示Saphnelo皮下注射显著降低SLE疾病活动度。",
-   "quote": "Data publication | TULIP-SC January 2026 | Positive full results showed the subcutaneous administration of Saphnelo demonstrated a statistically significant and clinically meaningful reduction in disease activity compared to placebo in patients with systemic lupus erythematosus. 56.2% of patients who received Saphnelo achieved a reduction in disease activity at Week 52 versus 37.1% receiving placebo...",
-   "why": "引用不在原文里"
+   "trial": "DUO-O",
+   "note": "决定不在主要地区推进DUO-O注册。",
+   "quote": "Regulatory update Global | DUO-O Q4 2025 New disclosure | Following further data follow up and health authority interactions, the decision has been taken to not progress with regulatory filings in US, Europe, China or Japan.",
+   "why": "适应证不在引用里"
   }
  ]
 }

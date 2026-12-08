@@ -10,48 +10,25 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:21Z"
+  "rules": 3,
+  "at": "2026-12-08T00:58:25Z"
  },
  "chars": 20975,
  "chunks": 2,
- "dropped": {
-  "适应证不在引用里": 3
- },
- "rows": [],
- "dropped_samples": [
+ "dropped": {},
+ "rows": [
   {
    "asset": "Enhertu (trastuzumab deruxtecan)",
-   "indication": "HER2-low or HER2-ultralow metastatic breast cancer",
-   "event": "approval",
-   "region": "US",
+   "asset_raw": "Enhertu (trastuzumab deruxtecan)",
+   "indication": "unresectable or metastatic hormone receptor (HR)-positive, HER2-low (IHC 1+ or IHC 2+/ISH-) or HER2-ultralow (IHC 0 with membrane staining) breast cancer",
    "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
    "trial": "DESTINY-Breast06",
-   "note": "FDA批准Enhertu用于HR阳性、HER2-low或HER2-ultralow转移性乳腺癌内分泌治疗后用药。",
-   "quote": "AstraZeneca and Daiichi Sankyo's Enhertu (trastuzumab deruxtecan) has been approved in the US for the treatment of adult patients with unresectable or metastatic hormone receptor (HR)-positive, HER2-low (IHC 1+ or IHC 2+/ISH-) or HER2-ultralow (IHC 0 with membrane staining) breast cancer, as determined by a Food and Drug Administration (FDA)-approved test, that has progressed on one or more endocrine therapies in the metastatic setting.",
-   "why": "适应证不在引用里"
-  },
-  {
-   "asset": "Enhertu (trastuzumab deruxtecan)",
-   "indication": "metastatic breast cancer",
-   "event": "filing",
-   "region": "EU",
-   "phase": "",
-   "trial": "DESTINY-Breast06",
-   "note": "基于DESTINY-Breast06结果的EU上市申请正在审评中。",
-   "quote": "Regulatory applications are under review in the EU, Japan and several other countries based on the DESTINY-Breast06 results.",
-   "why": "适应证不在引用里"
-  },
-  {
-   "asset": "Enhertu (trastuzumab deruxtecan)",
-   "indication": "metastatic breast cancer",
-   "event": "filing",
-   "region": "JP",
-   "phase": "",
-   "trial": "DESTINY-Breast06",
-   "note": "基于DESTINY-Breast06结果的日本上市申请正在审评中。",
-   "quote": "Regulatory applications are under review in the EU, Japan and several other countries based on the DESTINY-Breast06 results.",
-   "why": "适应证不在引用里"
+   "quote": "AstraZeneca and Daiichi Sankyo's Enhertu (trastuzumab deruxtecan) has been\napproved in the US for the treatment of adult patients\nwith unresectable or metastatic hormone receptor (HR)-positive,\nHER2-low (IHC 1+ or IHC 2+/ISH-) or HER2-ultralow\n(IHC 0 with membrane staining) breast cancer, as determined by\na Food and Drug Administration (FDA)-approved test, that has\nprogressed on one or more endocrine therapies in the metastatic\nsetting.",
+   "event": "approval",
+   "note": "FDA批准Enhertu用于HR阳性HER2-low或HER2-ultralow转移性乳腺癌。"
   }
- ]
+ ],
+ "dropped_samples": []
 }

@@ -10,83 +10,37 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:21Z"
+  "rules": 3,
+  "at": "2026-12-08T00:58:25Z"
  },
  "chars": 21035,
  "chunks": 2,
  "dropped": {
-  "引用不在原文里": 1,
-  "药名不在引用和前文里": 1
+  "适应证不在引用里": 2
  },
- "rows": [
+ "rows": [],
+ "dropped_samples": [
   {
    "asset": "Enhertu (trastuzumab deruxtecan)",
-   "asset_raw": "Enhertu (trastuzumab deruxtecan)",
-   "indication": "unresectable or metastatic hormone receptor (HR)-positive, HER2-low or HER2-ultralow breast cancer",
-   "phase": "Approved",
-   "phase_raw": "Approved",
-   "region": "EU",
-   "trial": "DESTINY-Breast06",
-   "quote": "AstraZeneca and Daiichi Sankyo's Enhertu (trastuzumab deruxtecan) has been approved in the European Union (EU) as a monotherapy for the treatment of adult patients with unresectable or metastatic hormone receptor (HR)-positive, HER2-low or HER2-ultralow breast cancer who have received at least one endocrine therapy in the metastatic setting and who are not considered suitable for endocrine therapy as the next line of treatment.",
+   "indication": "HR-positive, HER2-low or HER2-ultralow metastatic breast cancer",
    "event": "approval",
-   "note": "欧盟批准Enhertu用于HR阳性HER2低或超低转移性乳腺癌。"
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "DESTINY-Breast06",
+   "note": "欧盟批准Enhertu用于HR阳性HER2低或超低转移性乳腺癌。",
+   "quote": "AstraZeneca and Daiichi Sankyo's Enhertu (trastuzumab deruxtecan) has been approved in the European Union (EU) as a monotherapy for the treatment of adult patients with unresectable or metastatic hormone receptor (HR)-positive, HER2-low or HER2-ultralow breast cancer who have received at least one endocrine therapy in the metastatic setting and who are not considered suitable for endocrine therapy as the next line of treatment.",
+   "why": "适应证不在引用里"
   },
   {
    "asset": "Enhertu",
-   "asset_raw": "Enhertu",
-   "indication": "previously treated HER2-positive, HER2-low and HER2-ultralow metastatic breast cancer",
-   "quote": "With Enhertu, AstraZeneca and Daiichi Sankyo are aiming to improve outcomes in previously treated HER2-positive, HER2-low and HER2-ultralow metastatic breast cancer, and are exploring its potential in earlier lines of treatment and in new breast cancer settings.",
-   "event": "other",
-   "note": "正在探索早期治疗线及新乳腺癌适应症中的潜力。"
-  },
-  {
-   "asset": "Truqap (capivasertib)",
-   "asset_raw": "Truqap (capivasertib)",
-   "indication": "HR-positive breast cancer",
-   "quote": "In HR-positive breast cancer, AstraZeneca continues to improve outcomes with foundational medicines Faslodex (fulvestrant) and Zoladex (goserelin) and aims to reshape the HR-positive space with first-in-class AKT inhibitor, Truqap (capivasertib), the TROP2-directed ADC, Datroway (datopotamab deruxtecan) and next-generation oral SERD and potential new medicine",
-   "event": "other",
-   "note": "作为首创AKT抑制剂重塑HR阳性领域。"
-  },
-  {
-   "asset": "Datroway (datopotamab deruxtecan)",
-   "asset_raw": "Datroway (datopotamab deruxtecan)",
-   "indication": "HR-positive breast cancer",
-   "quote": "In HR-positive breast cancer, AstraZeneca continues to improve outcomes with foundational medicines Faslodex (fulvestrant) and Zoladex (goserelin) and aims to reshape the HR-positive space with first-in-class AKT inhibitor, Truqap (capivasertib), the TROP2-directed ADC, Datroway (datopotamab deruxtecan) and next-generation oral SERD and potential new medicine",
-   "event": "other",
-   "note": "作为TROP2靶向ADC用于HR阳性乳腺癌研发。"
-  },
-  {
-   "asset": "Datroway",
-   "asset_raw": "Datroway",
-   "indication": "triple-negative breast cancer",
-   "quote": "To bring much-needed treatment options to patients with triple-negative breast cancer, an aggressive form of breast cancer, AstraZeneca is collaborating with Daiichi Sankyo to evaluate the potential of Datroway alone and in combination with immunotherapy Imfinzi (durvalumab).",
-   "event": "other",
-   "note": "与Imfinzi联合评估用于三阴性乳腺癌。"
-  }
- ],
- "dropped_samples": [
-  {
-   "asset": "Lynparza",
-   "indication": "early and metastatic breast cancer patients with an inherited BRCA mutation",
-   "event": "other",
-   "region": "",
-   "phase": "",
-   "trial": "",
-   "note": "与MSD持续在BRCA突变乳腺癌中开展研究。",
-   "quote": "…that has been studied in early and metastatic breast cancer patients with an inherited BRCA mutation. AstraZeneca with MSD (Merck & Co., Inc. in the US and Canada) continue to research Lynparza in these settings and to explore its potential in earlier disease.",
-   "why": "引用不在原文里"
-  },
-  {
-   "asset": "saruparib + camizestrant",
-   "indication": "BRCA-mutated, HR-positive, HER2-negative advanced breast cancer",
-   "event": "other",
-   "region": "",
-   "phase": "",
-   "trial": "",
-   "note": "正在联合探索治疗BRCA突变HR阳性HER2阴性晚期乳腺癌。",
-   "quote": "AstraZeneca is also exploring the potential of saruparib, a potent and selective inhibitor of PARP1, in combination with camizestrant in BRCA-mutated, HR-positive, HER2-negative advanced breast cancer.",
-   "why": "药名不在引用和前文里"
+   "indication": "HER2-low and HER2-ultralow metastatic breast cancer",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "DESTINY-Breast06",
+   "note": "美国已基于DESTINY-Breast06批准此适应证。",
+   "quote": "Enhertu was approved in the US earlier this year based on the DESTINY-Breast06 results. Regulatory applications are under review in Japan and several other countries for this indication.",
+   "why": "适应证不在引用里"
   }
  ]
 }

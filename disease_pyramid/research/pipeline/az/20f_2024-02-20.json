@@ -10,12 +10,14 @@
   "format": "html"
  },
  "extract": {
-  "rules": 2,
-  "at": "2026-12-07T17:21:21Z"
+  "rules": 3,
+  "at": "2026-12-08T00:58:25Z"
  },
  "chars": 883499,
  "chunks": 7,
- "dropped": {},
+ "dropped": {
+  "药名不在引用和前文里": 1
+ },
  "rows": [
   {
    "asset": "AZD0305",
@@ -538,11 +540,12 @@
    "mechanism": "myeloperoxidase"
   },
   {
-   "asset": "tozorakimab FRONTIER 3",
+   "asset": "tozorakimab",
    "asset_raw": "tozorakimab FRONTIER 3",
    "indication": "asthma",
    "phase": "Phase II",
    "phase_raw": "Phase II",
+   "trial": "FRONTIER",
    "quote": "tozorakimab FRONTIER 3 | | IL-33 mAb | | | | asthma |",
    "mechanism": "IL-33 mAb"
   },
@@ -590,6 +593,7 @@
    "phase": "Phase II",
    "phase_raw": "Phase II",
    "quote": "Voydeya (danicopan) | | oral factor D inhibitor | | | | geographic atrophy |",
+   "brand": "Voydeya",
    "mechanism": "oral factor D inhibitor"
   },
   {
@@ -599,7 +603,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "SERENA-6",
-   "quote": "camizestrant + CDK4/6i SERENA-6 | | selective estrogen receptor degrader + CDK4/6 inhibitors | | 1st-line HR+ HER2- ESR1m breast cancer | | | | 2025 |",
+   "quote": "camizestrant + CDK4/6i SERENA-6 | | selective estrogen receptor degrader + CDK4/6 inhibitors | | 1st-line HR+ HER2- ESR1m breast cancer |",
    "mechanism": "selective estrogen receptor degrader + CDK4/6 inhibitors"
   },
   {
@@ -609,7 +613,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "SERENA-4",
-   "quote": "camizestrant +palbociclib SERENA-4 | | selective estrogen receptor degrader + CDK4/6 inhibitor | | 1st-line HR+ HER2- breast cancer | | | | 2025 |",
+   "quote": "camizestrant +palbociclib SERENA-4 | | selective estrogen receptor degrader + CDK4/6 inhibitor | | 1st-line HR+ HER2- breast cancer |",
    "mechanism": "selective estrogen receptor degrader + CDK4/6 inhibitor"
   },
   {
@@ -619,7 +623,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "CAMBRIA-1",
-   "quote": "camizestrant CAMBRIA-1 | | selective estrogen receptor degrader | | HR+ HER2- extended adjuvant breast cancer | | | | >2025 |",
+   "quote": "camizestrant CAMBRIA-1 | | selective estrogen receptor degrader | | HR+ HER2- extended adjuvant breast cancer |",
    "mechanism": "selective estrogen receptor degrader"
   },
   {
@@ -629,7 +633,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "CAMBRIA-2",
-   "quote": "camizestrant CAMBRIA-2 | | selective estrogen receptor degrader | | ER+/HER2- early breast cancer | | | | >2025 |",
+   "quote": "camizestrant CAMBRIA-2 | | selective estrogen receptor degrader | | ER+/HER2- early breast cancer |",
    "mechanism": "selective estrogen receptor degrader"
   },
   {
@@ -639,7 +643,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "LATIFY",
-   "quote": "ceralasertib +Imfinzi LATIFY | | ATR inhibitor + PDL-1 mAb | | NSCLC | | | | >2025 |",
+   "quote": "ceralasertib +Imfinzi LATIFY | | ATR inhibitor + PDL-1 mAb | | NSCLC |",
    "mechanism": "ATR inhibitor + PDL-1 mAb"
   },
   {
@@ -649,7 +653,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "AVANZAR",
-   "quote": "datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1L NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) | | 2025 |",
+   "quote": "datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1L NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) |",
    "mechanism": "TROP2 ADC",
    "partner": "(PP)"
   },
@@ -660,7 +664,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "TROPION-Breast01",
-   "quote": "datopotamab deruxtecan TROPION-Breast01 | | TROP2 ADC | | 2-3L HR+ HER2- breast cancer | | (PP) | | H1 2024 |",
+   "quote": "datopotamab deruxtecan TROPION-Breast01 | | TROP2 ADC | | 2-3L HR+ HER2- breast cancer | | (PP) |",
    "mechanism": "TROP2 ADC",
    "partner": "(PP)"
   },
@@ -671,7 +675,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "TROPION-Breast02",
-   "quote": "datopotamab deruxtecan TROPION-Breast02 | | TROP2 ADC | | 1st-line triple negative breast cancer | | (PP) | | 2025 |",
+   "quote": "datopotamab deruxtecan TROPION-Breast02 | | TROP2 ADC | | 1st-line triple negative breast cancer | | (PP) |",
    "mechanism": "TROP2 ADC",
    "partner": "(PP)"
   },
@@ -682,7 +686,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "TROPION-Breast03",
-   "quote": "datopotamab deruxtecan TROPION-Breast03 | | TROP2 ADC | | adjuvant residual disease triple negative breast cancer | | (PP) | | >2025 |",
+   "quote": "datopotamab deruxtecan TROPION-Breast03 | | TROP2 ADC | | adjuvant residual disease triple negative breast cancer | | (PP) |",
    "mechanism": "TROP2 ADC",
    "partner": "(PP)"
   },
@@ -693,18 +697,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "TROPION-Breast04",
-   "quote": "datopotamab deruxtecan TROPION-Breast04 | | TROP2 ADC | | neoadjuvant/adjuvant triple negative or HR-low/HER2-negative breast cancer | | (PP) | | >2025 |",
-   "mechanism": "TROP2 ADC",
-   "partner": "(PP)"
-  },
-  {
-   "asset": "datopotamab deruxtecan",
-   "asset_raw": "datopotamab deruxtecan",
-   "indication": "1L PD-L1+ triple negative breast cancer",
-   "phase": "Phase III",
-   "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
-   "trial": "TROPION-Breast05",
-   "quote": "datopotamab deruxtecan TROPION-Breast05 | | TROP2 ADC | | 1L PD-L1+ triple negative breast cancer | | (PP) | | >2025 |",
+   "quote": "datopotamab deruxtecan TROPION-Breast04 | | TROP2 ADC | | neoadjuvant/adjuvant triple negative or HR-low/HER2-negative breast cancer | | (PP) |",
    "mechanism": "TROP2 ADC",
    "partner": "(PP)"
   },
@@ -715,7 +708,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "TROPION-Lung01",
-   "quote": "datopotamab deruxtecan TROPION-Lung01 | | TROP2 ADC | | 2L+ NSCLC with or without actionable genomic alterations | | (PP) | | H1 2024 |",
+   "quote": "datopotamab deruxtecan TROPION-Lung01 | | TROP2 ADC | | 2L+ NSCLC with or without actionable genomic alterations | | (PP) |",
    "mechanism": "TROP2 ADC",
    "partner": "(PP)"
   },
@@ -726,7 +719,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "TROPION-Lung07",
-   "quote": "datopotamab deruxtecan TROPION-Lung07 | | TROP 2 ADC | | 1L NSCLC PD-L1 <50% non-squamous | | (PP) | | >2025 |",
+   "quote": "datopotamab deruxtecan TROPION-Lung07 | | TROP 2 ADC | | 1L NSCLC PD-L1 <50% non-squamous | | (PP) |",
    "mechanism": "TROP 2 ADC",
    "partner": "(PP)"
   },
@@ -737,7 +730,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "TROPION-Lung08",
-   "quote": "datopotamab deruxtecan TROPION-Lung08 | | TROP2 ADC | | 1L metastatic NSCLC without actionable genomic alterations and PD-L1 TPS ≥50 | % | (PP) | | 2025 |",
+   "quote": "datopotamab deruxtecan TROPION-Lung08 | | TROP2 ADC | | 1L metastatic NSCLC without actionable genomic alterations and PD-L1 TPS ≥50 | % | (PP) |",
    "mechanism": "TROP2 ADC",
    "partner": "(PP)"
   },
@@ -748,7 +741,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "HIMALAYA",
-   "quote": "Imfinzi + Imjudo HIMALAYA | | PD-L1 mAb + CTLA-4 mAb | | 1st-line hepatocellular carcinoma | | (PP) | | Launched |",
+   "quote": "Imfinzi + Imjudo HIMALAYA | | PD-L1 mAb + CTLA-4 mAb | | 1st-line hepatocellular carcinoma | | (PP) |",
    "mechanism": "PD-L1 mAb + CTLA-4 mAb",
    "partner": "(PP)"
   },
@@ -759,7 +752,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "PACIFIC-9",
-   "quote": "Imfinzi +/- oleclumab +/- monalizumab PACIFIC-9 | | PD-L1 + NKG2A or PD-L1 + CD73 | | unresectable Stage III NSCLC | | (PP) | | >2025 |",
+   "quote": "Imfinzi +/- oleclumab +/- monalizumab PACIFIC-9 | | PD-L1 + NKG2A or PD-L1 + CD73 | | unresectable Stage III NSCLC | | (PP) |",
    "mechanism": "PD-L1 + NKG2A or PD-L1 + CD73",
    "partner": "(PP)"
   },
@@ -770,7 +763,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "ARTEMIDEBiliary01",
-   "quote": "rilvegostomig ARTEMIDEBiliary01 | | PD-1/TIGIT bispecific mAb | | adjuvant biliary tract cancer | | (PP) | | >2025 |",
+   "quote": "rilvegostomig ARTEMIDEBiliary01 | | PD-1/TIGIT bispecific mAb | | adjuvant biliary tract cancer | | (PP) |",
    "mechanism": "PD-1/TIGIT bispecific mAb",
    "partner": "(PP)"
   },
@@ -781,7 +774,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "EvoPAR-Prostate01",
-   "quote": "saruparib EvoPAR-Prostate01 | | PARP1Sel | | metastatic castration-sensitive prostate cancer | | | | >2025 |",
+   "quote": "saruparib EvoPAR-Prostate01 | | PARP1Sel | | metastatic castration-sensitive prostate cancer |",
    "mechanism": "PARP1Sel"
   },
   {
@@ -791,7 +784,8 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "CAPItello-291",
-   "quote": "Truqap (capivasertib) + Faslodex CAPItello-291 | | AKT inhibitor + fulvestrant | | 2nd-line and beyond in aromatase inhibitor resistant locally advanced (inoperable) or metastatic breast cancer | | (PP) | | Launched |",
+   "quote": "Truqap (capivasertib) + Faslodex CAPItello-291 | | AKT inhibitor + fulvestrant | | 2nd-line and beyond in aromatase inhibitor resistant locally advanced (inoperable) or metastatic breast cancer | | (PP) |",
+   "brand": "Truqap",
    "mechanism": "AKT inhibitor + fulvestrant",
    "partner": "(PP)"
   },
@@ -802,7 +796,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "eVOLVE-Cervical",
-   "quote": "volrustomig eVOLVE-Cervical | | PD-1/CTLA-4 bispecific mAb | | locally advanced cervical cancer | | | | >2025 |",
+   "quote": "volrustomig eVOLVE-Cervical | | PD-1/CTLA-4 bispecific mAb | | locally advanced cervical cancer |",
    "mechanism": "PD-1/CTLA-4 bispecific mAb"
   },
   {
@@ -812,7 +806,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "eVOLVE-HNSCC",
-   "quote": "volrustomig eVOLVE-HNSCC | | PD-1/CTLA-4 bispecific mAb | | unresected locally advanced head and neck squamous cell carcinoma | | | | >2025 |",
+   "quote": "volrustomig eVOLVE-HNSCC | | PD-1/CTLA-4 bispecific mAb | | unresected locally advanced head and neck squamous cell carcinoma |",
    "mechanism": "PD-1/CTLA-4 bispecific mAb"
   },
   {
@@ -822,7 +816,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "eVOLVE-Lung02",
-   "quote": "volrustomig eVOLVE-Lung02 | | PD-1/CTLA-4 bispecific mAb | | 1L metastatic NSCLC | | | | >2025 |",
+   "quote": "volrustomig eVOLVE-Lung02 | | PD-1/CTLA-4 bispecific mAb | | 1L metastatic NSCLC |",
    "mechanism": "PD-1/CTLA-4 bispecific mAb"
   },
   {
@@ -832,7 +826,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "trial": "eVOLVE-Meso",
-   "quote": "volrustomig eVOLVE-Meso | | PD-1/CTLA-4 bispecific mAb | | 1L unresectable malignant pleural mesothelioma | | | | >2025 |",
+   "quote": "volrustomig eVOLVE-Meso | | PD-1/CTLA-4 bispecific mAb | | 1L unresectable malignant pleural mesothelioma |",
    "mechanism": "PD-1/CTLA-4 bispecific mAb"
   },
   {
@@ -871,6 +865,7 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
    "quote": "Wainua (eplontersen) | | ligand-conjugated antisense | | patients with hereditary transthyretin-mediated amyloid polyneuropathy (ATTRv-PN) | | (PP) | | Launched |",
+   "brand": "Wainua",
    "mechanism": "ligand-conjugated antisense",
    "partner": "(PP)"
   },
@@ -947,8 +942,8 @@
    "partner": "(PP)"
   },
   {
-   "asset": "sipavibart (AZD3152)",
-   "asset_raw": "sipavibart (AZD3152)",
+   "asset": "sipavibart",
+   "asset_raw": "sipavibart",
    "indication": "prevention of COVID-19",
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration",
@@ -973,7 +968,6 @@
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration",
    "quote": "ALXN2220 | | transthyretin depleter | | transthyretin amyloid cardiomyopathy | | (PP) | | >2025 |",
-   "code": "ALXN2220",
    "mechanism": "transthyretin depleter"
   },
   {
@@ -986,14 +980,13 @@
    "mechanism": "fibril-reactive mAb"
   },
   {
-   "asset": "efzimfotase alfa (ALXN1850)",
-   "asset_raw": "efzimfotase alfa (ALXN1850)",
+   "asset": "efzimfotase alfa",
+   "asset_raw": "efzimfotase alfa",
    "indication": "hypophosphatasia",
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration",
    "quote": "efzimfotase alfa (ALXN1850) | | next generation TNSALP ERT | | hypophosphatasia | | | | >2025 |",
    "code": "ALXN1850",
-   "inn": "efzimfotase alfa",
    "mechanism": "next generation TNSALP ERT"
   },
   {
@@ -1006,8 +999,8 @@
    "mechanism": "humanised bispecific VHH antibody"
   },
   {
-   "asset": "Voydeya (danicopan)",
-   "asset_raw": "Voydeya (danicopan)",
+   "asset": "Voydeya",
+   "asset_raw": "Voydeya",
    "indication": "paroxysmal nocturnal haemoglobinuria with clinically significant extravascular haemolysis",
    "phase": "Phase III",
    "phase_raw": "Phase III/Pivotal Phase II/Registration",
@@ -1247,7 +1240,6 @@
    "phase_raw": "Phase III",
    "trial": "PACIFIC-8",
    "quote": "Imfinzi + domvanalimab (AB154) PACIFIC-8 | | PD-L1 mAb + TIGIT | | unresectable Stage III NSCLC | | (PP) | | >2025 |",
-   "code": "AB154",
    "mechanism": "PD-L1 mAb + TIGIT"
   },
   {
@@ -1451,8 +1443,8 @@
    "mechanism": "EGFR inhibitor + MET inhibitor"
   },
   {
-   "asset": "Tagrisso +/- CTx neoadjuvant",
-   "asset_raw": "Tagrisso +/- CTx neoadjuvant",
+   "asset": "Tagrisso +/- CTx",
+   "asset_raw": "Tagrisso +/- CTx",
    "indication": "Stage II/III resectable EGFRm NSCLC",
    "phase": "Phase III",
    "phase_raw": "Phase III",
@@ -1498,6 +1490,7 @@
    "phase_raw": "Phase III",
    "quote": "Truqap (capivasertib) | | AKT inhibitor | | prostate cancer | | Phase II LCM | | |",
    "inn": "capivasertib",
+   "brand": "Truqap",
    "mechanism": "AKT inhibitor"
   },
   {
@@ -1508,7 +1501,6 @@
    "phase_raw": "Phase III",
    "trial": "CAPItello-281",
    "quote": "Truqap (capivasertib) + abiraterone CAPItello-281 | | AKT inhibitor + abiraterone | | PTEN deficient metastatic hormone sensitive prostate cancer | | | | 2025 |",
-   "inn": "capivasertib",
    "mechanism": "AKT inhibitor + abiraterone"
   },
   {
@@ -1519,7 +1511,6 @@
    "phase_raw": "Phase III",
    "trial": "CAPItello-290",
    "quote": "Truqap (capivasertib) + CTx CAPItello-290 | | AKT inhibitor + CTx | | 1st-line metastatic triple negative breast cancer | | | | H2 2024 |",
-   "inn": "capivasertib",
    "mechanism": "AKT inhibitor + CTx"
   },
   {
@@ -1530,7 +1521,6 @@
    "phase_raw": "Phase III",
    "trial": "CAPItello-280",
    "quote": "Truqap (capivasertib) + docetaxel CAPItello-280 | | AKT inhibitor + docetaxel | | mCRPC prostate cancer | | | | >2025 |",
-   "inn": "capivasertib",
    "mechanism": "AKT inhibitor + docetaxel"
   },
   {
@@ -1541,7 +1531,6 @@
    "phase_raw": "Phase III",
    "trial": "CAPItello-292",
    "quote": "Truqap (capivasertib) + Faslodex + Palbociclib CAPItello-292 | | AKT inhibitor + fulvestrant + CDK4/6 inhibitor | | 1st-line triplet in early relapse/ET resistant locally advanced (inoperable) or metastatic breast cancer | | PhIb/III | | >2025 |",
-   "inn": "capivasertib",
    "mechanism": "AKT inhibitor + fulvestrant + CDK4/6 inhibitor"
   },
   {
@@ -1596,15 +1585,13 @@
    "mechanism": "LABA/LAMA/ICS"
   },
   {
-   "asset": "Breztri/Trixeo (PT010)",
-   "asset_raw": "Breztri/Trixeo (PT010)",
+   "asset": "Breztri/Trixeo",
+   "asset_raw": "Breztri/Trixeo",
    "indication": "COPD cardiopulmonary exercise test (CPET) trial",
    "phase": "Phase III",
    "phase_raw": "Phase III",
    "trial": "ATHLOS",
    "quote": "Breztri/Trixeo ATHLOS | | LABA/LAMA/ICS | | COPD cardiopulmonary exercise test (CPET) trial | | | | 2025 |",
-   "code": "PT010",
-   "brand": "Breztri/Trixeo",
    "mechanism": "LABA/LAMA/ICS"
   },
   {
@@ -1753,17 +1740,23 @@
    "trial": "CHAMPIONN-MOSD",
    "quote": "Ultomiris CHAMPIONN-MOSD | | anti-complement C5 mAb | | neuromyelitis optica spectrum disorder | | | | Launched |",
    "mechanism": "anti-complement C5 mAb"
-  },
-  {
-   "asset": "Vaxzevria17 (ChAdOx1-S Recombinant)",
-   "asset_raw": "Vaxzevria17 (ChAdOx1-S Recombinant)",
-   "indication": "active immunisation against COVID-19.",
-   "phase": "Phase III",
-   "phase_raw": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
-   "quote": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)\nVaxzevria17 (ChAdOx1-S Recombinant) | | An adenoviral vector vaccine, based on a weakened version of the common cold virus, for active immunisation against COVID-19.",
-   "brand": "Vaxzevria17",
-   "mechanism": "An adenoviral vector vaccine, based on a weakened version of the common cold virus, for active immunisation against COVID-19."
   }
  ],
- "dropped_samples": []
+ "dropped_samples": [
+  {
+   "asset": "datapotamab deruxtecan",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "1L PD-L1+ triple negative breast cancer",
+   "phase": "Phase III/Pivotal Phase II/Registration (listed until launch in all applicable major markets)",
+   "region": "",
+   "mechanism": "TROP2 ADC",
+   "partner": "(PP)",
+   "trial": "TROPION-Breast05",
+   "status": "active",
+   "quote": "datopotamab deruxtecan TROPION-Breast05 | | TROP2 ADC | | 1L PD-L1+ triple negative breast cancer | | (PP) |",
+   "why": "药名不在引用和前文里"
+  }
+ ]
 }
