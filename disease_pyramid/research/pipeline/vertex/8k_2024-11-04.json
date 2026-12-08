@@ -1,0 +1,393 @@
+{
+ "v": 2,
+ "series": "vertex:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532024000221/ex-991_q32024.htm",
+  "title": "8-K 业绩公告（2024-11-04）",
+  "date": "2024-11-04",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:13Z"
+ },
+ "chars": 38680,
+ "chunks": 4,
+ "dropped": {
+  "适应证不在引用里": 20,
+  "阶段原文不在引用和前面的表头里": 1,
+  "药名不在引用和前文里": 3
+ },
+ "rows": [
+  {
+   "asset": "TRIKAFTA",
+   "asset_raw": "TRIKAFTA",
+   "indication": "an additional 152 rare mutations in the CFTR gene",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CA",
+   "quote": "In July, Health Canada granted approval to TRIKAFTA for an additional 152 rare mutations in the CFTR gene.",
+   "event": "approval",
+   "note": "加拿大批准TRIKAFTA用于额外152种罕见CFTR突变。"
+  },
+  {
+   "asset": "CASGEVY",
+   "asset_raw": "CASGEVY",
+   "indication": "the treatment of TDT and SCD",
+   "region": "IT",
+   "quote": "The Italian Medicines Agency approved Vertex’s request for the implementation of an early access program (EAP), for the use of CASGEVY for the treatment of TDT and SCD.",
+   "event": "other",
+   "note": "意大利药监局批准CASGEVY用于TDT和SCD的早期使用项目。"
+  },
+  {
+   "asset": "VX-522",
+   "asset_raw": "VX-522",
+   "indication": "CF",
+   "phase": "Phase 1/2",
+   "phase_raw": "Phase 1/2",
+   "quote": "Vertex completed the single ascending dose (SAD) portion of the Phase 1/2 study of VX-522 in people with CF in late 2023, and the multiple ascending dose (MAD) portion of the study is ongoing.",
+   "event": "other",
+   "note": "完成单次递增给药部分，多次递增给药进行中。"
+  },
+  {
+   "asset": "CASGEVY",
+   "asset_raw": "CASGEVY",
+   "indication": "SCD",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Vertex has completed enrollment in two global Phase 3 studies of CASGEVY in children 5 to 11 years of age with SCD or TDT and the trials are ongoing.",
+   "event": "other",
+   "note": "完成5至11岁儿童SCD三期研究入组。"
+  },
+  {
+   "asset": "CASGEVY",
+   "asset_raw": "CASGEVY",
+   "indication": "TDT",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Vertex has completed enrollment in two global Phase 3 studies of CASGEVY in children 5 to 11 years of age with SCD or TDT and the trials are ongoing.",
+   "event": "other",
+   "note": "完成5至11岁儿童TDT三期研究入组。"
+  },
+  {
+   "asset": "suzetrigine",
+   "asset_raw": "suzetrigine",
+   "indication": "painful diabetic peripheral neuropathy (DPN)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Vertex has initiated the Phase 3 pivotal program of suzetrigine in patients with painful diabetic peripheral neuropathy (DPN), a type of PNP that accounts for approximately 20% of patients suffering from PNP.",
+   "event": "start",
+   "note": "启动suzetrigine治疗DPN的三期关键性项目。"
+  },
+  {
+   "asset": "suzetrigine",
+   "asset_raw": "suzetrigine",
+   "indication": "painful lumbosacral radiculopathy (LSR)",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Vertex has completed the Phase 2 study of suzetrigine in painful lumbosacral radiculopathy (LSR), a condition representing more than 40% of patients suffering from PNP.",
+   "event": "other",
+   "note": "完成suzetrigine用于LSR的二期研究。"
+  },
+  {
+   "asset": "inaxaplin",
+   "asset_raw": "inaxaplin",
+   "indication": "AMKD",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Vertex continues to enroll and dose patients with AMKD in the Phase 3 portion of the global Phase 2/3 pivotal clinical trial of inaxaplin, in which a 45 mg once-daily dose of inaxaplin is compared to placebo, on top of standard of care.",
+   "event": "other",
+   "note": "继续在全球2/3期试验三期部分入组和给药AMKD患者。"
+  },
+  {
+   "asset": "povetacicept",
+   "asset_raw": "povetacicept",
+   "indication": "IgA nephropathy",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "RAINIER",
+   "quote": "Vertex has initiated the RAINIER study, the Phase 3 clinical trial of povetacicept in IgA nephropathy.",
+   "event": "start",
+   "note": "启动povetacicept用于IgA肾病的RAINIER三期试验。"
+  },
+  {
+   "asset": "povetacicept",
+   "asset_raw": "povetacicept",
+   "indication": "primary membranous nephropathy (pMN)",
+   "phase": "Phase 1b/2",
+   "phase_raw": "Phase 1b/2",
+   "trial": "RUBY-3",
+   "quote": "Vertex also presented emerging data on povetacicept from RUBY-3 in patients with primary membranous nephropathy (pMN) at ASN. Treatment with povetacicept 80 mg dosed subcutaneously every four weeks demonstrated a mean 62% reduction from baseline in UPCR (n=3) at 24 weeks, associated with stable renal function.",
+   "event": "readout+",
+   "note": "RUBY-3中pMN患者蛋白尿减少并部分缓解，肾功能稳定。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "vanzacaftor triple",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "US",
+   "phase": "Filing accepted",
+   "trial": "",
+   "note": "FDA已受理vanzacaftor三联疗法CF上市申请并指定PDUFA日期。",
+   "quote": "The U.S. Food and Drug Administration (FDA) has assigned the once-daily vanzacaftor triple in people with CF 6 years and older a Prescription Drug User Fee Act (PDUFA) target action date of January 2, 2025. The vanzacaftor triple was granted Priority Review by the FDA.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "vanzacaftor triple",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "已向欧盟提交vanzacaftor三联疗法CF上市申请。",
+   "quote": "Vertex has completed regulatory submissions for the vanzacaftor triple in the European Union (EU), the United Kingdom (U.K.), Canada, Australia, New Zealand and Switzerland, and reviews are underway.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "vanzacaftor triple",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "UK",
+   "phase": "",
+   "trial": "",
+   "note": "已向英国提交vanzacaftor三联疗法CF上市申请。",
+   "quote": "Vertex has completed regulatory submissions for the vanzacaftor triple in the European Union (EU), the United Kingdom (U.K.), Canada, Australia, New Zealand and Switzerland, and reviews are underway.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "vanzacaftor triple",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "CA",
+   "phase": "",
+   "trial": "",
+   "note": "已向加拿大提交vanzacaftor三联疗法CF上市申请。",
+   "quote": "Vertex has completed regulatory submissions for the vanzacaftor triple in the European Union (EU), the United Kingdom (U.K.), Canada, Australia, New Zealand and Switzerland, and reviews are underway.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "vanzacaftor triple",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "AU",
+   "phase": "",
+   "trial": "",
+   "note": "已向澳大利亚提交vanzacaftor三联疗法CF上市申请。",
+   "quote": "Vertex has completed regulatory submissions for the vanzacaftor triple in the European Union (EU), the United Kingdom (U.K.), Canada, Australia, New Zealand and Switzerland, and reviews are underway.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "vanzacaftor triple",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "NZ",
+   "phase": "",
+   "trial": "",
+   "note": "已向新西兰提交vanzacaftor三联疗法CF上市申请。",
+   "quote": "Vertex has completed regulatory submissions for the vanzacaftor triple in the European Union (EU), the United Kingdom (U.K.), Canada, Australia, New Zealand and Switzerland, and reviews are underway.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "vanzacaftor triple",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "CH",
+   "phase": "",
+   "trial": "",
+   "note": "已向瑞士提交vanzacaftor三联疗法CF上市申请。",
+   "quote": "Vertex has completed regulatory submissions for the vanzacaftor triple in the European Union (EU), the United Kingdom (U.K.), Canada, Australia, New Zealand and Switzerland, and reviews are underway.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "TRIKAFTA/KAFTRIO",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "已向FDA提交TRIKAFTA/KAFTRIO用于罕见可响应突变CF的申请。",
+   "quote": "Vertex has submitted regulatory applications to the FDA and the European Medicines Agency (EMA) for TRIKAFTA/KAFTRIO for the treatment of people with CF and rare responsive mutations.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "TRIKAFTA/KAFTRIO",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "已向EMA提交TRIKAFTA/KAFTRIO用于罕见可响应突变CF的申请。",
+   "quote": "Vertex has submitted regulatory applications to the FDA and the European Medicines Agency (EMA) for TRIKAFTA/KAFTRIO for the treatment of people with CF and rare responsive mutations.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CASGEVY",
+   "indication": "sickle cell disease (SCD)",
+   "event": "approval",
+   "region": "CH",
+   "phase": "Approved",
+   "trial": "",
+   "note": "瑞士批准CASGEVY用于≥12岁SCD患者。",
+   "quote": "Vertex received regulatory approvals for CASGEVY for the treatment of patients 12 years of age and older with SCD or TDT in Switzerland and Canada.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CASGEVY",
+   "indication": "transfusion-dependent beta thalassemia (TDT)",
+   "event": "approval",
+   "region": "CH",
+   "phase": "Approved",
+   "trial": "",
+   "note": "瑞士批准CASGEVY用于≥12岁TDT患者。",
+   "quote": "Vertex received regulatory approvals for CASGEVY for the treatment of patients 12 years of age and older with SCD or TDT in Switzerland and Canada.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CASGEVY",
+   "indication": "sickle cell disease (SCD)",
+   "event": "approval",
+   "region": "CA",
+   "phase": "Approved",
+   "trial": "",
+   "note": "加拿大批准CASGEVY用于≥12岁SCD患者。",
+   "quote": "Vertex received regulatory approvals for CASGEVY for the treatment of patients 12 years of age and older with SCD or TDT in Switzerland and Canada.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CASGEVY",
+   "indication": "transfusion-dependent beta thalassemia (TDT)",
+   "event": "approval",
+   "region": "CA",
+   "phase": "Approved",
+   "trial": "",
+   "note": "加拿大批准CASGEVY用于≥12岁TDT患者。",
+   "quote": "Vertex received regulatory approvals for CASGEVY for the treatment of patients 12 years of age and older with SCD or TDT in Switzerland and Canada.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "suzetrigine (VX-548)",
+   "indication": "moderate-to-severe acute pain",
+   "event": "filing",
+   "region": "US",
+   "phase": "Filing accepted",
+   "trial": "",
+   "note": "FDA已受理suzetrigine急性中重度疼痛上市申请并指定PDUFA日期。",
+   "quote": "The FDA has assigned a PDUFA target action date of January 30, 2025, for suzetrigine for the treatment of moderate-to-severe acute pain. Suzetrigine was granted Priority Review by the FDA.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "VX-993 oral formulation",
+   "indication": "moderate-to-severe acute pain following bunionectomy surgery",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "启动口服VX-993治疗拇囊炎术后急性疼痛II期试验。",
+   "quote": "Vertex has initiated a Phase 2 study for an oral formulation of VX-993, a next-generation selective NaV1.8 pain signal inhibitor, for the treatment of moderate-to-severe acute pain following bunionectomy surgery.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "VX-993 intravenous formulation",
+   "indication": "moderate-to-severe acute pain",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "静脉制剂VX-993一期试验持续入组给药。",
+   "quote": "Vertex continues to enroll and dose the Phase 1 trial for an intravenous formulation of VX-993.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-993 oral formulation",
+   "indication": "moderate-to-severe acute pain",
+   "event": "other",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "FDA授予口服VX-993治疗中重度急性疼痛快速通道资格。",
+   "quote": "The FDA has granted Fast Track Designation to VX-993 in moderate-to-severe acute pain in both its oral and intravenous formulations.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "VX-993 intravenous formulation",
+   "indication": "moderate-to-severe acute pain",
+   "event": "other",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "FDA授予静脉VX-993治疗中重度急性疼痛快速通道资格。",
+   "quote": "The FDA has granted Fast Track Designation to VX-993 in moderate-to-severe acute pain in both its oral and intravenous formulations.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "suzetrigine",
+   "indication": "painful diabetic peripheral neuropathy (DPN)",
+   "event": "other",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "FDA授予suzetrigine用于DPN突破性疗法资格。",
+   "quote": "The FDA has granted suzetrigine Breakthrough Therapy Designation in DPN.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-993 oral formulation",
+   "indication": "painful diabetic peripheral neuropathy (DPN)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "启动口服VX-993治疗DPN的二期试验。",
+   "quote": "Vertex has also initiated a Phase 2 study for the oral formulation of VX-993 for the treatment of DPN.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "povetacicept",
+   "indication": "IgA nephropathy",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 1b/2",
+   "trial": "RUBY-3",
+   "note": "RUBY-3中IgAN患者蛋白尿显著下降且肾功能稳定。",
+   "quote": "Vertex presented updated data on 54 patients with IgAN from the RUBY-3 Phase 1b/2 basket study of povetacicept at the American Society of Nephrology (ASN) Annual Meeting. Treatment with povetacicept 80 mg dosed subcutaneously every four weeks demonstrated a clinically meaningful decrease in proteinuria, with a mean 66% reduction from baseline in UPCR (n=8) at 48 weeks associated with stable renal function over 48 weeks as assessed by eGFR.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-670",
+   "indication": "Myotonic Dystrophy Type 1 (DM1)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "已完成VX-670在DM1患者一期/二期SAD部分。",
+   "quote": "Vertex recently completed the single ascending dose (SAD) portion of the global Phase 1/2 clinical trial for VX-670 in people with DM1.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-670",
+   "indication": "Myotonic Dystrophy Type 1 (DM1)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "已启动VX-670一期/二期研究的MAD部分。",
+   "quote": "Vertex has initiated the MAD portion of the Phase 1/2 study, in which both the safety and efficacy of VX-670 will be evaluated.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-407",
+   "indication": "Autosomal Dominant Polycystic Kidney Disease (ADPKD)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "继续在健康受试者中开展VX-407一期试验。",
+   "quote": "Vertex continues to enroll and dose its Phase 1 clinical trial in healthy volunteers for VX-407, a first-in-class small molecule corrector that targets the underlying cause of ADPKD in patients with a subset of variants in the PKD1 gene, which encodes the PC1 protein, estimated to be ~25,000 (or ~10%) of the overall patient population.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

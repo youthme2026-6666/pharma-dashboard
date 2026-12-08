@@ -1,0 +1,410 @@
+{
+ "v": 2,
+ "series": "vertex:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532025000213/ex-991_q22025.htm",
+  "title": "8-K 业绩公告（2025-08-04）",
+  "date": "2025-08-04",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:47:13Z"
+ },
+ "chars": 42535,
+ "chunks": 3,
+ "dropped": {
+  "适应证不在引用里": 26,
+  "引用不在原文里": 1
+ },
+ "rows": [
+  {
+   "asset": "ALYFTREK",
+   "asset_raw": "ALYFTREK",
+   "indication": "cystic fibrosis",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CA",
+   "quote": "In July, Vertex received approval from Health Canada for ALYFTREK for the treatment of people with CF ages 6 years and older who have at least one F508del mutation or another responsive mutation in the cystic fibrosis transmembrane conductance regulator (CFTR) gene.",
+   "event": "approval",
+   "note": "加拿大批准ALYFTREK用于6岁及以上CF患者。"
+  },
+  {
+   "asset": "VX-993",
+   "asset_raw": "VX-993",
+   "indication": "acute pain",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Vertex announced results from its Phase 2 placebo-controlled dose-ranging study evaluating the safety and efficacy of VX-993, an investigational selective NaV1.8 pain signal inhibitor, in treating acute pain after bunionectomy surgery. Treatment with VX-993 did not result in a statistically significant improvement on the primary endpoint of the time-weighted sum of the pain intensity difference from 0 to 48 hours (SPID48) compared to placebo.",
+   "event": "readout-",
+   "note": "VX-993在术后急性疼痛二期未达主要终点。"
+  },
+  {
+   "asset": "VX-993",
+   "asset_raw": "VX-993",
+   "indication": "acute pain",
+   "quote": "VX-993 was generally safe and well-tolerated. Based on these results, Vertex will not further advance VX-993 as monotherapy in acute pain.",
+   "event": "stop",
+   "note": "基于结果，将不再推进VX-993单药急性疼痛。"
+  },
+  {
+   "asset": "suzetrigine",
+   "asset_raw": "suzetrigine",
+   "indication": "diabetic peripheral neuropathy (DPN)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Vertex continues to enroll and dose patients with diabetic peripheral neuropathy (DPN) in a Phase 3 pivotal trial of suzetrigine.",
+   "event": "start",
+   "note": "正在进行suzetrigine治疗DPN的三期关键试验。"
+  },
+  {
+   "asset": "suzetrigine",
+   "asset_raw": "suzetrigine",
+   "indication": "lumbosacral radiculopathy (LSR)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "region": "US",
+   "quote": "As part of an End of Phase 2 discussion with the FDA, the Agency indicated they do not see a path to a broad PNP label at this time. As such, Vertex will not initiate a Phase 3 lumbosacral radiculopathy (LSR) study but instead will prioritize DPN as the first PNP indication and begin a second DPN Phase 3 study in the near term.",
+   "event": "stop",
+   "note": "公司决定不启动LSR三期研究。"
+  },
+  {
+   "asset": "povetacicept",
+   "asset_raw": "povetacicept",
+   "indication": "generalized myasthenia gravis (gMG)",
+   "quote": "In addition, Vertex has prioritized generalized myasthenia gravis (gMG) and warm autoimmune hemolytic anemia (wAIHA) as the next potential indications for povetacicept. Other RUBY-3 and RUBY-4 indications have been deprioritized.",
+   "event": "stop",
+   "note": "除gMG与wAIHA外其他RUBY适应症被降级优先级。"
+  },
+  {
+   "asset": "povetacicept",
+   "asset_raw": "povetacicept",
+   "indication": "warm autoimmune hemolytic anemia (wAIHA)",
+   "quote": "In addition, Vertex has prioritized generalized myasthenia gravis (gMG) and warm autoimmune hemolytic anemia (wAIHA) as the next potential indications for povetacicept. Other RUBY-3 and RUBY-4 indications have been deprioritized.",
+   "event": "stop",
+   "note": "除gMG与wAIHA外其他RUBY适应症被降级优先级。"
+  },
+  {
+   "asset": "inaxaplin",
+   "asset_raw": "inaxaplin",
+   "indication": "AMKD",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "AMPLIFIED",
+   "quote": "Vertex continues to enroll and dose patients in the AMPLIFIED Phase 2 study of inaxaplin in people with AMKD and diabetes or other co-morbidities and is on track to complete enrollment of the study by the end of 2025.",
+   "event": "other",
+   "note": "AMPLIFIED 2期试验持续入组给药。"
+  },
+  {
+   "asset": "VX-670",
+   "asset_raw": "VX-670",
+   "indication": "DM1",
+   "phase": "Phase 1/2",
+   "phase_raw": "Phase 1/2",
+   "quote": "Vertex continues to enroll and dose the MAD portion of the global Phase 1/2 clinical trial of VX-670 in people with DM1, which will assess both safety and efficacy. Vertex is on track to complete enrollment and dosing in the trial in the first half of 2026.",
+   "event": "other",
+   "note": "VX-670 1/2期试验MAD部分在持续入组给药。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "ALYFTREK",
+   "indication": "cystic fibrosis",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准ALYFTREK用于6岁及以上CF患者。",
+   "quote": "Vertex secured European Commission approval of ALYFTREK, the once-daily, next-in-class combination CFTR modulator, for the treatment of people with CF ages 6 years and older who have at least one F508del mutation or another responsive mutation in the CFTR gene.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "ALYFTREK",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "CH",
+   "phase": "",
+   "trial": "",
+   "note": "瑞士等国的ALYFTREK监管审评正在进行。",
+   "quote": "Regulatory reviews are underway for ALYFTREK in Switzerland, Australia, and New Zealand.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "ALYFTREK",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "AU",
+   "phase": "",
+   "trial": "",
+   "note": "澳大利亚等国的ALYFTREK监管审评正在进行。",
+   "quote": "Regulatory reviews are underway for ALYFTREK in Switzerland, Australia, and New Zealand.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "ALYFTREK",
+   "indication": "cystic fibrosis",
+   "event": "filing",
+   "region": "NZ",
+   "phase": "",
+   "trial": "",
+   "note": "新西兰等国的ALYFTREK监管审评正在进行。",
+   "quote": "Regulatory reviews are underway for ALYFTREK in Switzerland, Australia, and New Zealand.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "ALYFTREK",
+   "indication": "cystic fibrosis",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "已完成2-5岁儿童ALYFTREK全球三期入组。",
+   "quote": "Vertex is completing Phase 3 studies in younger age groups to expand the TRIKAFTA/KAFTRIO and ALYFTREK labels and enable earlier treatment of children with CF. Vertex recently completed enrollment in a global study of ALYFTREK in children 2 to 5 years of age.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-828",
+   "indication": "cystic fibrosis",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "VX-828健康志愿者研究按计划推进。",
+   "quote": "Vertex is on track to complete the healthy volunteer study of VX-828, the once-daily, next-generation 3.0 corrector, and advance the VX-828 combination into a CF cohort this year.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-522",
+   "indication": "cystic fibrosis",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "IDMC建议重启VX-522一期/二期研究给药。",
+   "quote": "The Independent Data Monitoring Committee (IDMC) has completed its review of VX-522, a nebulized CFTR mRNA therapy, and endorsed restart of the Phase 1/2 study. Vertex expects to resume dosing in the multiple ascending dose (MAD) portion of the study in the near term.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CASGEVY",
+   "indication": "sickle cell disease",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "已完成5-11岁SCD儿童三期入组。",
+   "quote": "Vertex has completed enrollment of children 5 to 11 years of age with SCD or TDT in two global Phase 3 studies of CASGEVY and is on track to complete dosing in the second half of 2025.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CASGEVY",
+   "indication": "transfusion-dependent beta thalassemia",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "已完成5-11岁TDT儿童三期入组。",
+   "quote": "Vertex has completed enrollment of children 5 to 11 years of age with SCD or TDT in two global Phase 3 studies of CASGEVY and is on track to complete dosing in the second half of 2025.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "suzetrigine",
+   "indication": "peripheral neuropathic pain (PNP)",
+   "event": "other",
+   "region": "US",
+   "phase": "Fast Track",
+   "trial": "",
+   "note": "FDA授予suzetrigine在PNP领域快速通道资格。",
+   "quote": "The U.S. Food and Drug Administration (FDA) has granted suzetrigine Fast Track designation in PNP and Breakthrough Therapy designation in DPN.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "suzetrigine",
+   "indication": "diabetic peripheral neuropathy (DPN)",
+   "event": "other",
+   "region": "US",
+   "phase": "Breakthrough Therapy",
+   "trial": "",
+   "note": "FDA授予suzetrigine治疗DPN突破性疗法资格。",
+   "quote": "The U.S. Food and Drug Administration (FDA) has granted suzetrigine Fast Track designation in PNP and Breakthrough Therapy designation in DPN.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "suzetrigine",
+   "indication": "diabetic peripheral neuropathy (DPN)",
+   "event": "start",
+   "region": "US",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "计划启动第二项DPN三期研究。",
+   "quote": "As such, Vertex will not initiate a Phase 3 lumbosacral radiculopathy (LSR) study but instead will prioritize DPN as the first PNP indication and begin a second DPN Phase 3 study in the near term.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-993",
+   "indication": "diabetic peripheral neuropathy (DPN)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "正在进行口服VX-993治疗DPN的二期研究。",
+   "quote": "Vertex continues to enroll and dose patients in a Phase 2 study for the oral formulation of VX-993 for the treatment of DPN.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "zimislecel",
+   "indication": "Type 1 Diabetes (T1D)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "即将完成zimislecel一期/二/三期三期部分入组给药。",
+   "quote": "Vertex is on track to complete enrollment and dosing in the Phase 3 portion of the Phase 1/2/3 global study of zimislecel in patients with T1D with severe hypoglycemic events and impaired awareness of hypoglycemia in the near term.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "zimislecel",
+   "indication": "Type 1 Diabetes (T1D)",
+   "event": "filing",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "预计2026年提交zimislecel全球注册申请。",
+   "quote": "Vertex expects global regulatory submissions for zimislecel in 2026.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "zimislecel",
+   "indication": "Type 1 Diabetes (T1D)",
+   "event": "other",
+   "region": "US",
+   "phase": "RMAT, Fast Track",
+   "trial": "",
+   "note": "FDA授予zimislecel RMAT和快速通道资格。",
+   "quote": "Zimislecel has been granted Regenerative Medicine Advanced Therapy (RMAT) and Fast Track designations from the U.S. Food and Drug Administration, Priority Medicines (PRIME) designation from the EMA, and has secured an Innovation Passport under the Innovative Licensing and Access Pathway (ILAP) from the UK Medicines and Healthcare products Regulatory Agency (MHRA).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "zimislecel",
+   "indication": "Type 1 Diabetes (T1D)",
+   "event": "other",
+   "region": "EU",
+   "phase": "PRIME",
+   "trial": "",
+   "note": "EMA授予zimislecel PRIME资格。",
+   "quote": "Zimislecel has been granted Regenerative Medicine Advanced Therapy (RMAT) and Fast Track designations from the U.S. Food and Drug Administration, Priority Medicines (PRIME) designation from the EMA, and has secured an Innovation Passport under the Innovative Licensing and Access Pathway (ILAP) from the UK Medicines and Healthcare products Regulatory Agency (MHRA).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "zimislecel",
+   "indication": "Type 1 Diabetes (T1D)",
+   "event": "other",
+   "region": "UK",
+   "phase": "ILAP",
+   "trial": "",
+   "note": "英国MHRA为zimislecel授予创新通行证。",
+   "quote": "Zimislecel has been granted Regenerative Medicine Advanced Therapy (RMAT) and Fast Track designations from the U.S. Food and Drug Administration, Priority Medicines (PRIME) designation from the EMA, and has secured an Innovation Passport under the Innovative Licensing and Access Pathway (ILAP) from the UK Medicines and Healthcare products Regulatory Agency (MHRA).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "zimislecel",
+   "indication": "Type 1 Diabetes (T1D)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "zimislecel一期/二期达到主要终点并公布阳性结果。",
+   "quote": "Vertex announced positive results from the Phase 1/2 portion of the Phase 1/2/3 clinical trial of zimislecel in an oral presentation at the American Diabetes Association 85th Scientific Sessions and simultaneously published these data in the New England Journal of Medicine...Achieved the Phase 1/2 primary endpoint of elimination of SHEs with HbA1c <7%.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "povetacicept",
+   "indication": "IgA Nephropathy (IgAN)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "RAINIER",
+   "note": "RAINIER三期试验的中期分析队列完成入组。",
+   "quote": "The global Phase 3 RAINIER trial of povetacicept in patients with IgAN completed enrollment of the interim analysis cohort in the second quarter.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "povetacicept",
+   "indication": "IgA Nephropathy (IgAN)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "RAINIER",
+   "note": "若中期结果支持，计划2026年上半年申请加速批准。",
+   "quote": "The interim analysis will be conducted once this cohort reaches 36 weeks of treatment, with the potential to file for Accelerated Approval in the U.S. in the first half of 2026, if results are supportive.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "povetacicept",
+   "indication": "IgA Nephropathy (IgAN)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "RAINIER",
+   "note": "预计今年完成RAINIER全体受试者入组。",
+   "quote": "Vertex expects to complete enrollment in the full study this year.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "povetacicept",
+   "indication": "Primary Membranous Nephropathy (pMN)",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "与FDA就pMN关键性开发方案达成一致。",
+   "quote": "Based on the strength of the Phase 2 results in the RUBY-3 study, Vertex completed its End of Phase 2 meeting with the FDA and reached agreement with the Agency on the pivotal development program in pMN.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "povetacicept",
+   "indication": "Primary Membranous Nephropathy (pMN)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2/3",
+   "trial": "",
+   "note": "计划于今年启动pMN二/三期试验。",
+   "quote": "Vertex is on track to initiate the Phase 2/3 trial of povetacicept in patients with pMN later this year.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "inaxaplin",
+   "indication": "APOL1-mediated kidney disease (AMKD)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 2/3",
+   "trial": "AMPLITUDE",
+   "note": "AMPLITUDE 2/3期试验入组按计划推进。",
+   "quote": "Vertex is on track to complete enrollment in the interim analysis cohort of the AMPLITUDE Phase 2/3 trial of inaxaplin this year. Vertex will conduct the pre-planned interim analysis once this cohort has been treated for 48 weeks, with potential to file for accelerated approval in the U.S. if the results are supportive. The study has now met its minimum target for pediatric enrollment (ages 10-17) and continues to enroll both pediatric and adult patients.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-407",
+   "indication": "Autosomal Dominant Polycystic Kidney Disease (ADPKD)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "VX-407在健康志愿者的1期研究已完成。",
+   "quote": "Vertex has completed the Phase 1 study of VX-407 in healthy volunteers.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "VX-407",
+   "indication": "Autosomal Dominant Polycystic Kidney Disease (ADPKD)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "计划尽快启动VX-407 2期概念验证研究。",
+   "quote": "Vertex is on track to initiate a Phase 2 proof-of-concept study of VX-407 in the near term in patients with a subset of variants in the PKD1 gene, which encodes the PC1 protein, estimated to be up to ~30,000 (or up to ~10%) of the overall patient population.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}
