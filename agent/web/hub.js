@@ -10,7 +10,7 @@
   const T = k => { const t = TM[k] || { zh: k, en: '' }; return `${esc(t.zh)}<span class="hb-en">${esc(t.en)}</span>`; };
   const TZ = k => (TM[k] || { zh: k }).zh;
   const KINDS = ['co', 'drug', 'tech', 'dis', 'tgt'];
-  const MOD_C = { hub_m_dash: 1, hub_m_pyr: 4, hub_m_compare: 1 };
+  const MOD_C = { hub_m_dash: 1, hub_m_pyr: 4, hub_m_pipe: 3, hub_m_compare: 1 };
   const mc = m => `var(--cds-chart-categorical-${MOD_C[m] || 1})`;
   const draw = n => document.querySelector(`[data-draw="${n}"]`);
 

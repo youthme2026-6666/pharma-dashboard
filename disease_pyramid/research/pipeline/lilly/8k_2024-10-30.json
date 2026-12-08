@@ -1,0 +1,90 @@
+{
+ "v": 2,
+ "series": "lilly:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000242/q324lillysalesandearningsp.htm",
+  "title": "8-K 业绩公告（2024-10-30）",
+  "date": "2024-10-30",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:26Z"
+ },
+ "chars": 33198,
+ "chunks": 2,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 4,
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "Ebglyss",
+   "asset_raw": "Ebglyss",
+   "indication": "moderate-to-severe atopic dermatitis",
+   "trial": "ADjoin",
+   "quote": "Positive results from the ADjoin long-term extension study for Ebglyss showing sustained disease control for up to three years in more than 80% of adults and adolescents with moderate-to-severe atopic dermatitis who responded to Ebglyss treatment;",
+   "event": "readout+",
+   "note": "ADjoin长期延伸研究显示3年内疾病控制持续。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Ebglyss",
+   "indication": "moderate-to-severe atopic dermatitis",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Ebglyss在美国获批用于中重度特应性皮炎。",
+   "quote": "U.S. Food and Drug Administration approval of Ebglyss™, a first-line biologic for the treatment of adults and children 12 years of age or older with moderate-to-severe atopic dermatitis;",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Kisunla",
+   "indication": "early symptomatic Alzheimer’s disease",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Kisunla在日本获批用于早期症状性阿尔茨海默病。",
+   "quote": "Approval of Kisunla™ in Japan for the treatment of early symptomatic Alzheimer’s disease;",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "tirzepatide (Zepbound and Mounjaro)",
+   "indication": "adults with pre-diabetes, and obesity or overweight",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "SURMOUNT-1",
+   "note": "SURMOUNT-1 176周研究达成积极3期结果。",
+   "quote": "Positive topline results from the SURMOUNT-1 176-week study of tirzepatide (Zepbound® and Mounjaro®) showing 94% reduction in the risk of developing type 2 diabetes in adults with pre-diabetes, and obesity or overweight;",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "donanemab",
+   "indication": "early symptomatic Alzheimer’s disease",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "TRAILBLAZER-ALZ 6",
+   "note": "TRAILBLAZER-ALZ 6 3期主要终点获得阳性结果。",
+   "quote": "Positive six-month Phase 3 primary endpoint data from the TRAILBLAZER-ALZ 6 trial showing that modified titration achieved similar levels of amyloid plaque removal while also reducing the incidence of ARIA-E to 14%, compared with 24% in the standard dosing regimen;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "imlunestrant",
+   "indication": "second-line ER+, HER2- metastatic breast cancer",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "EMBER-3",
+   "note": "EMBER-3 3期研究在二线ER+、HER2-转移性乳腺癌中获阳性结果。",
+   "quote": "Positive Phase 3 EMBER-3 study evaluating imlunestrant oral SERD in patients with second-line ER+, HER2- metastatic breast cancer;",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+# 公司管线（v2，见 agent/pipelines/ 和 disease_pyramid/pyramid/pipebuild.py）：
+#   每天：各公司查有没有新文件，有新的才整理成原始记录 → 整体重算 → 核对清单同步到“管线核对”issue。
+#   回补：手动运行时填 years（例如 5），按公司并行读过去几年的年报、季报、业绩公告。
+#   在“管线核对”issue 里回复处理意见：只跑重算和同步，回复会转成裁定。
+#   Secrets：SEC_USER_AGENT、OPENAI_API_KEY；Variables（可选）：OPENAI_MODEL
+name: 公司管线
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+    inputs:
+      company:
+        description: "只跑这些公司（金字塔 id，空格隔开；空 = 全部）"
+        required: false
+        default: ""
+      years:
+        description: "回补过去几年（0 = 只看最新一份）"
+        required: false
+        default: "0"
+      force:
+        description: "内容没变也重新整理"
+        type: boolean
+        default: false
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: pipelines-${{ github.event_name == 'issue_comment' && 'reply' || 'collect' }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.event_name != 'issue_comment'
+    runs-on: ubuntu-latest
+    outputs:
+      companies: ${{ steps.list.outputs.companies }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        env:
+          COMPANY: ${{ inputs.company }}
+        run: |
+          if [ -n "$COMPANY" ]; then
+            echo "companies=$(python3 -c "import json,sys;print(json.dumps(sys.argv[1].split()))" "$COMPANY")" >> "$GITHUB_OUTPUT"
+          else
+            echo "companies=$(python3 -m agent.pipelines.run --list)" >> "$GITHUB_OUTPUT"
+          fi
+
+  collect:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        company: ${{ fromJson(needs.plan.outputs.companies) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 缓存 SEC 和披露易的归档文件（不会变）
+        uses: actions/cache@v6
+        with:
+          path: agent/.cache/pipelines
+          key: pipelines-v2-${{ matrix.company }}-${{ github.run_id }}
+          restore-keys: pipelines-v2-${{ matrix.company }}-
+      - run: pip install pypdf==6.21.4
+      - name: 整理成原始记录
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          YEARS: ${{ inputs.years || '0' }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args="--company ${{ matrix.company }} --years $YEARS --max-minutes 300"
+          if [ "$FORCE" = "true" ]; then args="$args --force"; fi
+          python -m agent.pipelines.run $args
+      - name: 提交这家公司的原始记录
+        run: |
+          git config user.name "pharma-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add disease_pyramid/research/pipeline/${{ matrix.company }} state/pipelines/${{ matrix.company }}.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "没有新文件"; exit 0; fi
+          git commit -m "管线原始记录：${{ matrix.company }} $(date -u +%F)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done
+
+  build:
+    needs: [plan, collect]
+    if: always() && (github.event_name != 'issue_comment' || (contains(github.event.issue.labels.*.name, '管线核对') && github.event.comment.user.type != 'Bot'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: git pull -q --rebase || true
+      - name: 应用回复 → 重算 → 同步核对清单
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m agent.pipelines.review_issue
+      - name: 金字塔检查
+        working-directory: disease_pyramid
+        run: python pyr.py check | head -3 && python pyr.py pipeline | head -60
+      - name: 提交
+        run: |
+          git config user.name "pharma-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add disease_pyramid/data disease_pyramid/research/pipeline state/pipelines
+          if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
+          git commit -m "公司管线重算 $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

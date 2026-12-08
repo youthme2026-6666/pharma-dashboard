@@ -190,7 +190,7 @@ def build(root, out_dir, reg, updated, data_root=None):
         pages.append("pyramid/index.html")
         total += pyr["bytes"]
         features.append(PYRAMID_LINK)
-        have.add("hub_m_pyr")
+        have.update(("hub_m_pyr", "hub_m_pipe"))       # 公司管线在金字塔里（#pl-公司）
     if idx:
         try:
             doc = HB.render_hub(root, idx, glossary, updated, CURRENCY_YI, STATUS, have)

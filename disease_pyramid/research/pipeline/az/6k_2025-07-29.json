@@ -1,0 +1,510 @@
+{
+ "v": 2,
+ "series": "az:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925071432/azn-20250630x6k.htm",
+  "title": "6-K 业绩公告（2025-07-29）",
+  "date": "2025-07-29",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:21Z"
+ },
+ "chars": 180254,
+ "chunks": 11,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 8,
+  "引用不在原文里": 6
+ },
+ "rows": [
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "High-risk HER2+ early breast cancer (neoadjuvant)",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "DESTINY-Breast11",
+   "quote": "Enhertu | | DESTINY-Breast11 | | High-risk HER2+ early breast cancer (neoadjuvant) | | Primary endpoint met",
+   "event": "readout+",
+   "note": "DESTINY-Breast11三期试验达成主要终点。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "High-risk non-muscle invasive bladder cancer",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "POTOMAC",
+   "quote": "Imfinzi | | POTOMAC | | High-risk non-muscle invasive bladder cancer | | Primary endpoint met",
+   "event": "readout+",
+   "note": "POTOMAC三期试验达成主要终点。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "1L EGFRm NSCLC",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "FLAURA2",
+   "quote": "Tagrisso | | FLAURA2 | | 1L EGFRm NSCLC | | Secondary endpoint met (OS)",
+   "event": "other",
+   "note": "FLAURA2三期试验达到OS关键次要终点。"
+  },
+  {
+   "asset": "baxdrostat",
+   "asset_raw": "baxdrostat",
+   "indication": "Uncontrolled or treatment resistant hypertension",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "BaxHTN",
+   "quote": "baxdrostat | | BaxHTN | | Uncontrolled or treatment resistant hypertension | | Primary endpoint met",
+   "event": "readout+",
+   "note": "BaxHTN三期试验达成主要终点。"
+  },
+  {
+   "asset": "Breztri",
+   "asset_raw": "Breztri",
+   "indication": "Uncontrolled asthma",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "KALOS/LOGOS",
+   "quote": "Breztri | | KALOS/LOGOS | | Uncontrolled asthma | | Primary endpoint met",
+   "event": "readout+",
+   "note": "KALOS/LOGOS三期试验达成主要终点。"
+  },
+  {
+   "asset": "Fasenra",
+   "asset_raw": "Fasenra",
+   "indication": "HES",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "NATRON",
+   "quote": "Fasenra | | NATRON | | HES | | Primary endpoint met",
+   "event": "readout+",
+   "note": "NATRON三期试验达成主要终点。"
+  },
+  {
+   "asset": "Saphnelo",
+   "asset_raw": "Saphnelo",
+   "indication": "SLE (China)",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "region": "CN",
+   "trial": "AZALEA",
+   "quote": "Saphnelo | | AZALEA | | SLE (China) | | Primary endpoint met",
+   "event": "readout+",
+   "note": "AZALEA中国SLE三期试验达成主要终点。"
+  },
+  {
+   "asset": "anselamimab",
+   "asset_raw": "anselamimab",
+   "indication": "Light chain amyloidosis",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "CARES (301/2)",
+   "quote": "anselamimab | | CARES (301/2) | | Light chain amyloidosis | | Primary endpoint not met",
+   "event": "readout-",
+   "note": "CARES 301/2三期试验未达主要终点。"
+  },
+  {
+   "asset": "gefurulimab",
+   "asset_raw": "gefurulimab",
+   "indication": "Generalised myasthenia gravis",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "PREVAIL",
+   "quote": "gefurulimab | | PREVAIL | | Generalised myasthenia gravis | | Primary endpoint met",
+   "event": "readout+",
+   "note": "PREVAIL三期试验达成主要终点。"
+  },
+  {
+   "asset": "Calquence",
+   "asset_raw": "Calquence",
+   "indication": "1L CLL (fixed duration)",
+   "region": "US",
+   "trial": "AMPLIFY",
+   "quote": "Calquence | | AMPLIFY | | 1L CLL (fixed duration) | | US",
+   "event": "filing",
+   "note": "Calquence针对固定疗程1L CLL在美国申报。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "2L+ unresectable / metastatic HER2+ solid tumours",
+   "region": "JP",
+   "trial": "DESTINY-PanTumor02",
+   "quote": "Enhertu | | DESTINY-PanTumor02 | | 2L+ unresectable / metastatic HER2+ solid tumours | | JP",
+   "event": "filing",
+   "note": "Enhertu在日本申报HER2+实体瘤适应证。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "2L HER2+ gastric cancer",
+   "region": "CN",
+   "trial": "DESTINY-Gastric04",
+   "quote": "Enhertu | | DESTINY-Gastric04 | | 2L HER2+ gastric cancer | | CN, JP",
+   "event": "filing",
+   "note": "Enhertu在中国申报二线HER2+胃癌。"
+  },
+  {
+   "asset": "Enhertu",
+   "asset_raw": "Enhertu",
+   "indication": "2L HER2+ gastric cancer",
+   "region": "JP",
+   "trial": "DESTINY-Gastric04",
+   "quote": "Enhertu | | DESTINY-Gastric04 | | 2L HER2+ gastric cancer | | CN, JP",
+   "event": "filing",
+   "note": "Enhertu在日本申报二线HER2+胃癌。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "Resectable early-stage gastric and GEJ cancers",
+   "region": "US",
+   "trial": "MATTERHORN",
+   "quote": "Imfinzi | | MATTERHORN | | Resectable early-stage gastric and GEJ cancers | | US",
+   "event": "filing",
+   "note": "Imfinzi在美国申报可切除早期胃及GEJ癌。"
+  },
+  {
+   "asset": "camizestrant",
+   "asset_raw": "camizestrant",
+   "indication": "ESR1m HR+ HER2- aBC",
+   "region": "US",
+   "trial": "SERENA-6",
+   "quote": "camizestrant | | SERENA-6 | | ESR1m HR+ HER2- aBC | | US, EU, JP",
+   "event": "filing",
+   "note": "camizestrant在美国申报ESR1m HR+ HER2- aBC。"
+  },
+  {
+   "asset": "camizestrant",
+   "asset_raw": "camizestrant",
+   "indication": "ESR1m HR+ HER2- aBC",
+   "region": "EU",
+   "trial": "SERENA-6",
+   "quote": "camizestrant | | SERENA-6 | | ESR1m HR+ HER2- aBC | | US, EU, JP",
+   "event": "filing",
+   "note": "camizestrant在欧盟申报ESR1m HR+ HER2- aBC。"
+  },
+  {
+   "asset": "camizestrant",
+   "asset_raw": "camizestrant",
+   "indication": "ESR1m HR+ HER2- aBC",
+   "region": "JP",
+   "trial": "SERENA-6",
+   "quote": "camizestrant | | SERENA-6 | | ESR1m HR+ HER2- aBC | | US, EU, JP",
+   "event": "filing",
+   "note": "camizestrant在日本申报ESR1m HR+ HER2- aBC。"
+  },
+  {
+   "asset": "Calquence",
+   "asset_raw": "Calquence",
+   "indication": "previously untreated mantle cell lymphoma who are not eligible for autologous stem cell transplant",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "trial": "ECHO",
+   "quote": "Approval EU | ECHO May 2025 | ● In combination with bendamustine and rituximab for the treatment of previously untreated mantle cell lymphoma who are not eligible for autologous stem cell transplant.",
+   "event": "approval",
+   "note": "欧盟批准Calquence与BR用于特定初治MCL患者。"
+  },
+  {
+   "asset": "Calquence",
+   "asset_raw": "Calquence",
+   "indication": "relapsed or refractory mantle cell lymphoma not previously treated with a BTK inhibitor",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "trial": "ACE-LY-004",
+   "quote": "Approval EU | ACE-LY-004 May 2025 New disclosure | ● For the treatment of relapsed or refractory mantle cell lymphoma not previously treated with a BTK inhibitor.",
+   "event": "approval",
+   "note": "欧盟批准Calquence用于复发或难治性MCL。"
+  },
+  {
+   "asset": "Calquence",
+   "asset_raw": "Calquence",
+   "indication": "previously untreated chronic lymphocytic leukaemia",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "trial": "AMPLIFY",
+   "quote": "Approval EU | AMPLIFY June 2025 | ● Fixed-duration regimen of Calquence in combination with venetoclax, with or without obinutuzumab, for the treatment of previously untreated chronic lymphocytic leukaemia.",
+   "event": "approval",
+   "note": "欧盟批准Calquence固定疗程用于初治CLL。"
+  },
+  {
+   "asset": "Datroway",
+   "asset_raw": "Datroway",
+   "indication": "locally advanced or metastatic EGFRm NSCLC who have received prior EGFR-directed therapy and platinum-based chemotherapy",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "trial": "TROPION-Lung05, Tropion-Lung01",
+   "quote": "Approval US | TROPION-Lung05, Tropion-Lung01 June 2025 | ● For the treatment of locally advanced or metastatic EGFRm NSCLC who have received prior EGFR-directed therapy and platinum-based chemotherapy.",
+   "event": "approval",
+   "note": "美国批准Datroway用于预治EGFRm NSCLC。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "limited-stage small cell lung cancer whose disease has not progressed following platinum-based chemoradiation therapy",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "trial": "ADRIATIC",
+   "quote": "Approval China | ADRIATIC May 2025 New disclosure | ● For the treatment of limited-stage small cell lung cancer whose disease has not progressed following platinum-based chemoradiation therapy.",
+   "event": "approval",
+   "note": "中国批准Imfinzi用于限期小细胞肺癌。"
+  },
+  {
+   "asset": "Imfinzi",
+   "asset_raw": "Imfinzi",
+   "indication": "resectable muscle-invasive bladder cancer",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "trial": "NIAGARA",
+   "quote": "Approval Europe | NIAGARA July 2025 | ● For the treatment of resectable muscle-invasive bladder cancer in combination with gemcitabine and cisplatin as neoadjuvant treatment, followed by Imfinzi as monotherapy adjuvant treatment after radical cystectomy (surgery to remove the bladder).",
+   "event": "approval",
+   "note": "欧洲批准Imfinzi围手术期用于MIBC。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "locally advanced and unresectable EGFRm NSCLC",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "JP",
+   "trial": "LAURA",
+   "quote": "Approval Japan | LAURA May 2025 New disclosure | ● As maintenance therapy after definitive chemoradiation therapy in locally advanced and unresectable EGFRm NSCLC.",
+   "event": "approval",
+   "note": "日本批准Tagrisso放化疗后维持治疗。"
+  },
+  {
+   "asset": "Tagrisso",
+   "asset_raw": "Tagrisso",
+   "indication": "1st-line locally advanced or metastatic EGFRm NSCLC",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "FLAURA2",
+   "quote": "Phase III readout | FLAURA2 July 2025 | ● Positive high-level results from the final OS analysis of the FLAURA2 Phase III trial showed Tagrisso with the addition of pemetrexed and platinum-based chemotherapy demonstrated a statistically significant and clinically meaningful improvement in the key secondary endpoint of OS compared to Tagrisso monotherapy for patients with 1st-line locally advanced or metastatic EGFRm NSCLC.",
+   "event": "readout+",
+   "note": "FLAURA2最终OS分析结果积极。"
+  },
+  {
+   "asset": "Orpathys",
+   "asset_raw": "Orpathys",
+   "indication": "locally advanced or metastatic non-squamous EGFRm NSCLC with MET amplification who have progressed following EGFR tyrosine kinase inhibitor therapy",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "trial": "SACHI",
+   "quote": "Approval China | SACHI June 2025 New disclosure | ● In combination with Tagrisso for the treatment of patients with locally advanced or metastatic non-squamous EGFRm NSCLC with MET amplification who have progressed following EGFR tyrosine kinase inhibitor therapy.",
+   "event": "approval",
+   "note": "中国批准Orpathys联合Tagrisso用于EGFRm NSCLC。"
+  },
+  {
+   "asset": "Breztri",
+   "asset_raw": "Breztri",
+   "indication": "chronic obstructive pulmonary disease (COPD) in adults",
+   "region": "EU",
+   "trial": "NGP programme",
+   "quote": "CHMP opinion EU | NGP programme July 2025 | ● Trixeo (Breztri), already licensed for the treatment of chronic obstructive pulmonary disease (COPD) in adults, has received a positive opinion from the CHMP endorsing it for use with an innovative, next-generation propellant with near-zero global warming potential.",
+   "event": "other",
+   "note": "CHMP正面意见支持Trixeo采用新推进剂。"
+  },
+  {
+   "asset": "Saphnelo",
+   "asset_raw": "Saphnelo",
+   "indication": "moderate to severe SLE despite standard-of-care",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "AZALEA",
+   "quote": "Phase III readout | AZALEA July 2025 New disclosure | ● Positive high-level results demonstrated that Saphnelo resulted in statistically significant and clinically meaningful improvement in the primary endpoint, BICLA Response at week 52, compared to placebo, in Asian patients with moderate to severe SLE despite standard-of-care.",
+   "event": "readout+",
+   "note": "AZALEA试验达标，BICLA应答率显著提高。"
+  },
+  {
+   "asset": "IVX-A12",
+   "asset_raw": "IVX-A12",
+   "indication": "RSV/hMPV combination",
+   "phase": "Phase II",
+   "phase_raw": "Phase II",
+   "trial": "NCT06481579",
+   "quote": "The Phase II trial to characterise safety and immunogenicity in adults 60 years of age and older has completed, and IVX-A12 was shown to be well-tolerated and immunogenic. AstraZeneca has identified opportunities to further enhance the vaccine, and is now progressing the improved RSV/hMPV combination.",
+   "event": "stop",
+   "note": "II期安全性和免疫原性试验完成，公司转向改良疫苗。"
+  },
+  {
+   "asset": "anselamimab",
+   "asset_raw": "anselamimab",
+   "indication": "Mayo stages IIIa and IIIb light chain amyloidosis",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "CARES Programme",
+   "quote": "High-level results from the CARES (301/2) Phase III clinical programme showed that anselamimab did not achieve statistical significance for the primary endpoint compared to placebo in patients with Mayo stages IIIa and IIIb light chain amyloidosis.",
+   "event": "readout-",
+   "note": "CARES III期项目在轻链淀粉样变中主要终点未达统计学显著。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Calquence",
+   "indication": "1L MCL",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "ECHO",
+   "note": "Calquence在欧盟获1L MCL适应证批准。",
+   "quote": "Calquence | | ECHO | | 1L MCL | | EU",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Calquence",
+   "indication": "Relapsed/refractory MCL",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "ACE-LY-004",
+   "note": "Calquence在欧盟获复发/难治MCL批准。",
+   "quote": "Calquence | | ACE-LY-004 | | Relapsed/refractory MCL | | EU",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Calquence",
+   "indication": "1L CLL (fixed duration)",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "AMPLIFY",
+   "note": "Calquence在欧盟获固定疗程1L CLL批准。",
+   "quote": "Calquence | | AMPLIFY | | 1L CLL (fixed duration) | | EU",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Datroway",
+   "indication": "2L+ EGFRm NSCLC",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "TROPION-Lung05/ TROPION-Lung01",
+   "note": "Datroway在美国获2L+ EGFRm NSCLC批准。",
+   "quote": "Datroway | | TROPION-Lung05/ TROPION-Lung01 | | 2L+ EGFRm NSCLC | | US",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Imfinzi",
+   "indication": "Limited-stage SCLC",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "ADRIATIC",
+   "note": "Imfinzi在中国获局限期小细胞肺癌批准。",
+   "quote": "Imfinzi | | ADRIATIC | | Limited-stage SCLC | | CN",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Imfinzi",
+   "indication": "MIBC",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "NIAGARA",
+   "note": "Imfinzi在欧盟获MIBC适应证批准。",
+   "quote": "Imfinzi | | NIAGARA | | MIBC | | EU",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Tagrisso",
+   "indication": "Locally advanced/unresectable EGFRm NSCLC",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "LAURA",
+   "note": "Tagrisso在日本获局部晚期EGFRm NSCLC批准。",
+   "quote": "Tagrisso | | LAURA | | Locally advanced/unresectable EGFRm NSCLC | | JP",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Orpathys + Tagrisso",
+   "indication": "Locally advanced/metastatic 2L+ EGFRm MET+ NSCLC",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "SACHI",
+   "note": "Orpathys+Tagrisso在中国获2L+ EGFRm MET+ NSCLC批准。",
+   "quote": "Orpathys + Tagrisso | | SACHI | | Locally advanced/metastatic 2L+ EGFRm MET+ NSCLC | | CN",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Enhertu",
+   "indication": "high-risk, locally advanced HER2-positive early-stage breast cancer",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "DESTINY-Breast11",
+   "note": "DESTINY‑Breast11达标，提高新辅助pCR率。",
+   "quote": "Phase III readout | DESTINY-Breast11 May 2025 | ● Positive high-level results demonstrated that Enhertu followed by paclitaxel, trastuzumab and pertuzumab (THP) demonstrated a statistically significant and clinically meaningful improvement in pCR rate versus standard-of-care... in patients with high-risk, locally advanced HER2-positive early-stage breast cancer.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Imfinzi",
+   "indication": "high-risk non-muscle-invasive bladder cancer",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "POTOMAC",
+   "note": "POTOMAC试验显示DFS显著改善。",
+   "quote": "Phase III readout | POTOMAC May 2025 | ● Positive high-level results from the POTOMAC Phase III trial showed one year of treatment with Imfinzi plus standard-of-care BCG... demonstrated a statistically significant and clinically meaningful improvement in disease-free survival for patients with high-risk non-muscle-invasive bladder cancer compared to BCG... alone.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Imfinzi",
+   "indication": "resectable early-stage gastric and gastroesophageal junction cancers",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "MATTERHORN",
+   "note": "公布MATTERHORN数据，EFS风险降低29%。",
+   "quote": "Data presentation ASCO | MATTERHORN June 2025 | ● Positive results from the MATTERHORN Phase III trial in resectable early-stage gastric and gastroesophageal junction cancers showed perioperative treatment with Imfinzi in combination with standard-of-care FLOT... demonstrated a 29% reduction in the risk of disease progression, recurrence or death versus chemotherapy alone.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "camizestrant",
+   "indication": "1st-line treatment of patients with HR-positive, HER2-negative advanced breast cancer whose tumours have an emergent ESR1 mutation",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "SERENA-6",
+   "note": "公布SERENA‑6数据，PFS风险降低56%。",
+   "quote": "Data presentation ASCO | SERENA-6 June 2025 | ● Positive results from the SERENA-6 Phase III trial showed that camizestrant in combination with a CDK4/6 inhibitor... reduced the risk of disease progression or death by 56% compared to standard-of-care treatment... in the 1st-line treatment of patients with HR-positive, HER2-negative advanced breast cancer whose tumours have an emergent ESR1 mutation.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Airsupra",
+   "indication": "mild asthma",
+   "event": "other",
+   "region": "",
+   "phase": "Phase IIIb",
+   "trial": "BATURA",
+   "note": "公布BATURA结果，重度急性发作风险降低47%。",
+   "quote": "Data presentation ATS 2025 | BATURA May 2025 | ● Positive full results from the BATURA Phase IIIb trial of Airsupra demonstrated a 47% reduction... in the risk of severe exacerbations in mild asthma compared with albuterol alone.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Ultomiris",
+   "indication": "HSCT-TMA",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "ALXN1210-TMA-314",
+   "note": "在儿科HSCT-TMA患者的III期单臂试验公布初步结果。",
+   "quote": "Initial results from the ALXN1210-TMA-314 Phase III, single arm trial evaluating Ultomiris in paediatric patients with HSCT-TMA. Ultomiris demonstrated clinically meaningful improvements in the individual components of TMA response... and a clinically meaningful improvement in the secondary endpoint of overall survival at six months.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

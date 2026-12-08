@@ -54,7 +54,7 @@ def export(db):
     }.items() if v not in (None, '', [])} for r in db.recs['node']]
     return {
         'version': db.meta.get('version') or db.meta.get('dataVersion'),
-        'companies': [{k: r.get(k) for k in ('id', 'name', 'en', 'region', 'roleType') if r.get(k)} for r in db.recs['company']],
+        'companies': [dict({k: r.get(k) for k in ('id', 'name', 'en', 'region', 'roleType') if r.get(k)}, **_pipe(db, r['id'])) for r in db.recs['company']],
         'drugs': drugs, 'diseases': diseases, 'nodes': nodes, 'trials': trials,
         'targets': [{k: r.get(k) for k in ('id', 'sym', 'name', 'cls') if r.get(k)} for r in db.recs['target']],
         'arenas': [{k: a.get(k) for k in ('id', 'name', 'en', 'dis', 'sub', 'setting') if a.get(k)} for a in db.recs.get('arena', [])],
@@ -67,3 +67,13 @@ def export(db):
             'gaps': _names(t['gaps']), 'roletypes': _names(t['roletypes']), 'tclasses': _names(t['tclasses']),
         },
     }
+
+
+def _pipe(db, co):
+    """公司管线摘要（全景页“公司管线”一栏）：资产数、在研和已上市的条目数、III 期及以后、最近一次更新。"""
+    its = [p for p in db.recs.get('pipe', []) if p['co'] == co]
+    if not its:
+        return {}
+    live = [p for p in its if p.get('status') in ('active', 'approved')]
+    late = sum(1 for p in live if p['phase'] in ('p3', 'filed', 'approved'))
+    return {'pipe': {'a': len({p['aid'] for p in its}), 'i': len(live), 'late': late, 'last': max(p.get('last') or '' for p in its)}}

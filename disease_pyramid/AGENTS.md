@@ -43,6 +43,8 @@
 | 从适应证重新生成试验条目 | `seed-trials --reset`（只清掉 by=seed 的条目） |
 | 临床战场（同一群病人）与方案归类 | `new arena` / `new regimen` → `add arena|regimen --file` |
 | 给已有试验标覆盖格子、方案、地区、预计读出 | `tag-trials 标注.csv --by <调研者>`（一行一项试验；空格不改，写 - 清空） |
+| 公司管线（资产 × 适应证 × 阶段） | 原始记录在 `research/pipeline/<公司>/`（只增不改），由仓库根目录的 `python -m agent.pipelines.run` 每天自动写；对话里告知的：整理成表 → `pipeline-record 表.csv --co <公司> --date <日期> [--kind snapshot/update/events] [--source 链接]`。改了规则（`config/pipeline_rules.json`）或裁定后：`pipeline-build` 整体重算；看一家公司：`pipeline <公司>` |
+| 管线里的重名、改名、重复适应证 | 看 `research/pipeline/_review.md`（同步到 GitHub 的“管线核对”issue）；确认后 `add ruling --json '{"co":…,"type":"same-asset|different-asset|same-indication|different-indication|ignore-row",…}'` → `pipeline-build` |
 
 ## 每次改完要汇报的
 
@@ -57,5 +59,7 @@
 - 来源不确定的内容（例如研究僧档案里的说法），写进字段时注明“据研究僧（未外核）”，不要当成已核实事实。
 - 数字（人群占比、缺口数字）没有出处就留 `null` 或不填，不要编。
 - 交易金额、试验数值只抄公告和论文原文，不换算、不估算；没有来源链接的记录只能是 C 级。
+- 管线不直接改 data：先写原始记录，再 `pipeline-build` 重算；资产、条目、变化都由重算生成。判断不了的（是不是同一个药、同一个适应证）不要改规则硬凑，写成 ruling 并注明依据。
+- `--kind snapshot` 只用于完整清单（会把后续清单里没再列出的条目标为“未再列出”）；季报、新闻这类本期更新用 update。
 - 跨试验比较只并排展示，页面不给排名；对照组不同时页面会自动提示。
 - 试验覆盖哪些格子（cells）按入组条件标，不按亚组分析标；拿不准的（例如是否允许既往化疗）只标确定的部分，在 note 里写明“未核”。

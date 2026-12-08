@@ -40,7 +40,15 @@ def payload(db, res, issues, extra=None):
         d=withp('disease'), x=withp('catalog'), grp=db.recs['group'], s=withp('subtype'), g=withp('target'), r=withp('drug'),
         t=withp('node'), j=db.recs['journey'], u=db.recs['study'], c=db.recs['company'], y=db.recs['synergy'], ix=db.recs['indication'], dl=db.recs['deal'], tr=db.recs['trial'],
         E=E, parked=res['parked'], health=health(issues), al=db.aliases.get('ids', {}),
+        pp=[{k: r[k] for k in PIPE_KEEP if r.get(k)} for r in db.recs.get('pipe', [])],
+        pc=[{k: v for k, v in r.items() if k != 'quote'} for r in db.recs.get('pipechange', [])],
+        pa=[{k: r[k] for k in ('id', 'co', 'name', 'names', 'drug', 'mech', 'mod', 'first', 'last') if r.get(k)} for r in db.recs.get('asset', [])],
         **(extra or {}))
+
+
+# 公司管线条目交给页面的字段（其余字段如 by、checked、scope 只在维护时用）
+PIPE_KEEP = ('id', 'co', 'aid', 'asset', 'drug', 'ind', 'dis', 'phase', 'status', 'first', 'last', 'since', 'hist', 'regions', 'combos', 'trials',
+             'mech', 'mod', 'areaId', 'partner', 'src', 'conf', 'series', 'note')
 
 
 # 临床竞争页（clinical.html）2026-12 起不再生成：页面代码已从仓库删除，需要时从分支 archive/space-box-clinical 找回。

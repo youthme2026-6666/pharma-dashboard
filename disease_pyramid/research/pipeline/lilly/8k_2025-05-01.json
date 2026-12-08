@@ -1,0 +1,103 @@
+{
+ "v": 2,
+ "series": "lilly:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000129/q125lillysalesandearningsp.htm",
+  "title": "8-K 业绩公告（2025-05-01）",
+  "date": "2025-05-01",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:26Z"
+ },
+ "chars": 25166,
+ "chunks": 2,
+ "dropped": {
+  "适应证不在引用里": 2
+ },
+ "rows": [
+  {
+   "asset": "Jaypirca (pirtobrutinib)",
+   "asset_raw": "Jaypirca (pirtobrutinib)",
+   "indication": "relapsed or refractory chronic lymphocytic leukemia (CLL) previously treated with a BTK inhibitor",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "Lilly's Jaypirca (pirtobrutinib) recommended by CHMP for approval in the European Union for adults with relapsed or refractory chronic lymphocytic leukemia (CLL) previously treated with a BTK inhibitor (announcement). Jaypirca was approved in the EU subsequent to the positive CHMP opinion.",
+   "event": "approval",
+   "note": "Jaypirca获欧盟批准用于既往BTKi治疗的复发或难治CLL成人患者。"
+  },
+  {
+   "asset": "orforglipron",
+   "asset_raw": "orforglipron",
+   "indication": "Type 2 diabetes",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Pipeline progress included positive Phase 3 trial results for orforglipron (small molecule oral GLP-1 agonist) in Type 2 diabetes in the first of seven obesity and diabetes Phase 3 trials.",
+   "event": "readout+",
+   "note": "口服GLP-1药物orforglipron首个3期试验成功。"
+  },
+  {
+   "asset": "lepodisiran",
+   "asset_raw": "lepodisiran",
+   "indication": "elevated levels",
+   "quote": "Lilly's lepodisiran reduced levels of genetically inherited heart disease risk factor, lipoprotein(a), by nearly 94% from baseline at the highest tested dose in adults with elevated levels (announcement).",
+   "event": "other",
+   "note": "lepodisiran最高剂量将Lp(a)降低约94%。"
+  },
+  {
+   "asset": "baricitinib",
+   "asset_raw": "baricitinib",
+   "indication": "severe alopecia areata",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "BRAVE-AA-PEDS",
+   "quote": "Lilly's baricitinib delivered high rates of hair regrowth for adolescents with severe alopecia areata in Phase 3 BRAVE-AA-PEDS study (announcement).",
+   "event": "readout+",
+   "note": "baricitinib在BRAVE-AA-PEDS中实现高比例毛发再生。"
+  },
+  {
+   "asset": "EBGLYSS (lebrikizumab-lbkz)",
+   "asset_raw": "EBGLYSS (lebrikizumab-lbkz)",
+   "indication": "moderate-to-severe atopic dermatitis",
+   "quote": "Lilly's EBGLYSS® (lebrikizumab-lbkz) single monthly maintenance injection achieved completely clear skin at three years in half of patients with moderate-to-severe atopic dermatitis (announcement).",
+   "event": "other",
+   "note": "EBGLYSS三年单月维持治疗中半数患者皮损全清。"
+  },
+  {
+   "asset": "Omvoh (mirikizumab-mrkz)",
+   "asset_raw": "Omvoh (mirikizumab-mrkz)",
+   "indication": "Crohn's disease",
+   "quote": "Most patients on Lilly's Omvoh® (mirikizumab-mrkz) for Crohn's disease achieved sustained clinical remission and endoscopic response at two years (announcement).",
+   "event": "other",
+   "note": "大多数Crohn病患者在两年时维持缓解和内镜应答。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "donanemab",
+   "indication": "Alzheimer's disease",
+   "event": "other",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "欧洲监管机构就donanemab发布CHMP意见。",
+   "quote": "Lilly's statement about the CHMP opinion issued for donanemab (announcement).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "orforglipron",
+   "indication": "Type 2 diabetes",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "orforglipron在3期试验中显示统计学显著疗效。",
+   "quote": "Lilly's oral GLP-1, orforglipron, demonstrated statistically significant efficacy results and a safety profile consistent with injectable GLP-1 medicines in successful Phase 3 trial (announcement).",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

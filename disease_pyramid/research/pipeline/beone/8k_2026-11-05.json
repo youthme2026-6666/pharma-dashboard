@@ -1,0 +1,133 @@
+{
+ "v": 2,
+ "series": "beone:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026070469/exhibit991-q32026earningsr.htm",
+  "title": "8-K 业绩公告（2026-11-05）",
+  "date": "2026-11-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-07T17:45:03Z"
+ },
+ "chars": 37605,
+ "chunks": 3,
+ "dropped": {
+  "适应证不在引用里": 1,
+  "引用不在原文里": 3,
+  "阶段原文不在引用和前面的表头里": 1
+ },
+ "rows": [
+  {
+   "asset": "ZIIHERA (zanidatamab)",
+   "asset_raw": "ZIIHERA (zanidatamab)",
+   "indication": "first-line HER2+ gastroesophageal adenocarcinoma (GEA)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "ZIIHERA (zanidatamab) for which BeOne holds commercialization rights in select markets\n•Presented Phase 3 survival data reinforcing benefit of ZIIHERA-containing regimens in first-line HER2+ gastroesophageal adenocarcinoma (GEA) at the European Society for Medical Oncology Congress 2026 (ESMO 2026).",
+   "event": "readout+",
+   "note": "公布三期生存数据证实一线HER2+ GEA获益。"
+  },
+  {
+   "asset": "Tacabrutideg",
+   "asset_raw": "Tacabrutideg",
+   "indication": "relapsed/refractory chronic lymphocytic leukemia (CLL)",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "CaDAnCe-101",
+   "quote": "•Tacabrutideg (BTK CDAC): Pivotal Phase 2 portion of CaDAnCe-101 met its primary endpoint of overall response rate in patients with relapsed/refractory chronic lymphocytic leukemia (CLL).",
+   "event": "readout+",
+   "note": "CaDAnCe-101关键性二期达到了ORR主要终点。"
+  },
+  {
+   "asset": "BG-75202",
+   "asset_raw": "BG-75202",
+   "indication": "acute myeloid leukemia",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "•BG-75202 (KAT6 A/B inhibitor): First patient enrolled into monotherapy cohort for the Phase 1 study for the treatment of adult patients with acute myeloid leukemia.",
+   "event": "start",
+   "note": "首次受试者入组BG-75202急性髓系白血病一期单药队列。"
+  },
+  {
+   "asset": "BG-C477",
+   "asset_raw": "BG-C477",
+   "indication": "advanced or metastatic CEA-high non-small cell lung cancer whose disease has progressed following prior systemic therapy",
+   "region": "US",
+   "quote": "•BG-C477 (CEA ADC):\n◦Disclosed first clinical data at ESMO 2026.\n◦Received FDA Fast Track Designation for the treatment of patients with advanced or metastatic CEA-high non-small cell lung cancer whose disease has progressed following prior systemic therapy.",
+   "event": "other",
+   "note": "获FDA快速通道资格用于CEA高表达进展期NSCLC。"
+  },
+  {
+   "asset": "BG-C9074",
+   "asset_raw": "BG-C9074",
+   "indication": "first-line ovarian cancer in maintenance setting",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "Starstone-301",
+   "quote": "•BG-C9074 (B7-H4 ADC): Initiated Starstone-301 Phase 3 study in combination with bevacizumab for the treatment of adult patients with first-line ovarian cancer in maintenance setting.",
+   "event": "start",
+   "note": "启动Starstone-301三期，联用贝伐珠单抗维持一线卵巢癌。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "BRUKINSA",
+   "indication": "first-line mantle cell lymphoma (MCL)",
+   "event": "filing",
+   "region": "US",
+   "phase": "Phase 3",
+   "trial": "MANGROVE",
+   "note": "MANGROVE三期数据在美国获FDA优先审评。",
+   "quote": "BRUKINSA (zanubrutinib)\n•Received U.S. Food and Drug Administration (FDA) Priority Review designation for the Phase 3 MANGROVE filing.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BRUKINSA",
+   "indication": "first-line mantle cell lymphoma (MCL)",
+   "event": "filing",
+   "region": "EU",
+   "phase": "Phase 3",
+   "trial": "MANGROVE",
+   "note": "完成MANGROVE三期在欧盟的注册提交。",
+   "quote": "BRUKINSA (zanubrutinib)\n•Completed Phase 3 MANGROVE regulatory submissions in the EU and China.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "BRUKINSA",
+   "indication": "first-line mantle cell lymphoma (MCL)",
+   "event": "filing",
+   "region": "CN",
+   "phase": "Phase 3",
+   "trial": "MANGROVE",
+   "note": "完成MANGROVE三期在中国的注册提交。",
+   "quote": "BRUKINSA (zanubrutinib)\n•Completed Phase 3 MANGROVE regulatory submissions in the EU and China.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "TEVIMBRA (tislelizumab)",
+   "indication": "first-line nasopharyngeal cancer",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "日本批准用于成人一线鼻咽癌治疗。",
+   "quote": "TEVIMBRA (tislelizumab)\n•Received Japan regulatory approval for the treatment of adult patients with first-line nasopharyngeal cancer.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "TEVIMBRA-based regimen",
+   "indication": "first-line HER2+ GEA",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "美国FDA批准TEVIMBRA联合方案用于一线HER2+ GEA。",
+   "quote": "ZIIHERA (zanidatamab) for which BeOne holds commercialization rights in select markets\n•Received U.S. Food and Drug Administration (FDA) approval for TEVIMBRA-based regimen for first-line HER2+ GEA.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

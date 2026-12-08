@@ -20,7 +20,7 @@ import tempfile
 
 PYRAMID_DIR = "disease_pyramid"
 KINDS = ("co", "drug", "tech", "dis", "tgt")
-MODULES = ("hub_m_dash", "hub_m_pyr")
+MODULES = ("hub_m_dash", "hub_m_pyr", "hub_m_pipe")
 
 
 # ---------------- 读各模块的数据 ----------------
@@ -228,6 +228,11 @@ def build_index(root, reg, built, feed, fin, problems):
         ix.mod(e, "hub_m_pyr", "../pyramid/#c-%s" % pid,
                [["hub_role", nm("roletypes", c.get("roleType")), "text"], ["hub_n_drugs", len(drugs), "int"],
                 ["hub_approved", appr, "int"], ["hub_clinical", clin, "int"], ["hub_n_dis", len(x["dis"]), "int"]])
+        pp = c.get("pipe")
+        if pp:
+            ix.mod(e, "hub_m_pipe", "../pyramid/#pl-%s" % pid,
+                   [["hub_pipe_assets", pp.get("a"), "int"], ["hub_pipe_items", pp.get("i"), "int"], ["hub_pipe_late", pp.get("late"), "int"],
+                    ["hub_pipe_last", pp.get("last"), "text"]])
         for d in sorted(drugs, key=lambda d: -prank.get(d.get("phase"), -1)):
             ix.rel(e, "drug", d["id"])
         for dd in sorted(x["dis"]):

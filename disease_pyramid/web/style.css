@@ -373,3 +373,59 @@ details.more>summary::before{content:'＋ '} details.more[open]>summary::before{
 
 /* 网站版：跳到仓库全景页 */
 .lg-nav .btn.hub{text-decoration:none;margin-left:auto;border-color:rgba(111,168,255,.55);color:#9cc4ff}
+
+/* 公司管线：来自公司披露的条目、每期变化（面板与公司管线页共用） */
+.btnrow.solo{align-items:center;margin-top:8px}
+.btnrow.solo .btn.on{border-color:rgba(92,230,160,.6);color:var(--good);background:rgba(92,230,160,.08)}
+.btnrow.solo .note{margin:0}
+.chip.mini{padding:0 7px;font-size:10px;margin-left:4px;line-height:18px}
+details.ppa{border:1px solid var(--hair);border-left:2px solid var(--c);border-radius:8px;padding:5px 9px;margin:5px 0;background:rgba(148,188,226,.03)}
+details.ppa summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;min-width:0}
+details.ppa summary::-webkit-details-marker{display:none}
+details.ppa summary b{font-weight:600;color:var(--title);overflow-wrap:anywhere}
+details.ppa summary .r{margin-left:auto;font-size:11px;color:var(--c);white-space:nowrap}
+details.ppa ul{list-style:none;margin:5px 0 2px;padding:0}
+li.ppi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;padding:4px 0;border-top:1px dashed var(--hair);font-size:12px;line-height:1.45}
+li.ppi .ph{font-size:10.5px;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:0 7px;line-height:16px;white-space:nowrap;align-self:start;margin-top:1px}
+li.ppi .ind{overflow-wrap:anywhere}
+li.ppi em,li.pch em{font-style:normal;color:var(--ink-3);font-family:var(--f-num);font-size:10.5px}
+li.ppi small{grid-column:2;color:var(--ink-3);font-size:11px}
+li.ppi.off{opacity:.5}
+ul.pchs{list-style:none;margin:3px 0 10px;padding:0}
+li.pch{padding:5px 0;border-top:1px dashed var(--hair);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+li.pch .k{display:inline-block;font-size:10.5px;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:0 7px;margin-right:6px;line-height:16px}
+li.pch b{color:var(--title);font-weight:600}
+li.pch .mv{color:var(--ink-2);font-family:var(--f-num);font-size:11px}
+li.pch small{display:block;color:var(--ink-2);font-size:11.5px;margin-top:1px}
+a.src{font-size:11px;margin-left:6px;white-space:nowrap}
+.sub .r{float:right;color:var(--ink-3);letter-spacing:0}
+
+/* 公司管线页（#pl-<公司 id>）：整页，盖在三维上面 */
+.cpage{position:fixed;inset:0;z-index:40;overflow:auto;background:radial-gradient(circle at 50% 0%,#0b1626 0%,#03070e 70%),#03070e;padding:16px max(18px,env(safe-area-inset-right,0px)) 48px max(18px,env(safe-area-inset-left,0px))}
+body.cp-on{overflow:hidden}
+.cp-top{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-bottom:6px}
+.cp-top .btn.pri{text-decoration:none}
+.cp-h{display:flex;align-items:baseline;gap:8px 10px;flex-wrap:wrap;min-width:0}
+.cp-h h1{margin:0;font:900 26px/1.15 var(--f-display);color:var(--title);letter-spacing:.04em}
+.cp-h .en{color:var(--ink-3);font-size:12px}
+.cpage .kpis{grid-template-columns:repeat(4,minmax(0,1fr));max-width:880px}
+@media (max-width:640px){.cpage .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:22px;align-items:start;margin-top:6px}
+@media (max-width:960px){.cp-grid{grid-template-columns:minmax(0,1fr)}}
+.cp-side{position:sticky;top:0}
+@media (max-width:960px){.cp-side{position:static}}
+.cp-q{margin:2px 0 8px}
+.cp-q input{width:100%;max-width:440px;background:rgba(9,16,28,.84);border:1px solid var(--hair-2);border-radius:999px;padding:6px 14px;color:var(--ink);font:inherit;font-size:12.5px;outline:none}
+.cp-q input:focus{border-color:rgba(240,180,90,.6)}
+table.ppbig{min-width:640px}
+table.ppbig th{font-size:11px}
+table.ppbig td.ppcell{vertical-align:top;min-width:110px;background:rgba(148,188,226,.035);border-radius:6px;padding:4px}
+table.ppbig td.ppcell div{display:flex;flex-wrap:wrap;gap:3px}
+.ppchip{font-size:11px;line-height:1.35;border:1px solid var(--hair-2);border-left:2px solid var(--c);border-radius:4px;padding:1px 5px;text-align:left;background:rgba(148,188,226,.04);color:var(--ink)}
+.ppchip small{color:var(--ink-3);margin-left:4px;font-family:var(--f-num);font-size:10px}
+.ppchip:hover,.ppchip.on{background:rgba(240,180,90,.16);border-color:rgba(240,180,90,.6)}
+.cp-pick{margin:8px 0 4px}
+.cp-list{columns:2 300px;column-gap:12px}
+.cp-list details.ppa{break-inside:avoid;margin-top:0}
+.ppwrap{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+details.ppa summary i.al{font-style:normal;font-size:10.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}

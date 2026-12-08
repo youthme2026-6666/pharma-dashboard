@@ -1,13 +1,4 @@
-"""公司管线（pipe）与季度变化（pipechange）。
-
-- 一条管线条目 = 公司 × 资产 × 适应证（× 地区），记当前阶段、机制、领域、合作方、首次 / 最近出现的季度和来源。
-- import_pipeline：导入一家或几家公司的管线。snapshot=True 表示文件是这家公司这一期公布的完整管线
-  （大公司每季度的管线文件）：上一期有、这一期没有的条目记为“移出”。snapshot=False 用于零星更新
-  （例如用户在对话里告诉的小公司变化）：只新增或修改，移出要在 status 列写 removed。
-- 每次导入和上一期比较，变化（新进入、阶段推进、退回、移出、重新出现）记进 pipechange，页面上按季度列出。
-- 资产按通用名、代码、商品名对到已有药物；适应证按名称对到已有疾病。对不上的照样记下（管线条目不要求是金字塔里的药物）。
-外部来的每一行都要过核对：公司必须已有，阶段写法必须认识，没有来源链接的只能记 conf=C。
-"""
+"""公司管线的公共词表：阶段写法、药物形态、治疗领域、事件类型。归并逻辑在 pipebuild.py（v2：原始记录 → 名录 → 条目 → 变化 → 评估）。"""
 import datetime
 import re
 
@@ -15,7 +6,7 @@ from .indications import Resolver, low, norm, slug
 from .deals_trials import companies, find_company, sources_of
 
 PIPE_COLS = ['company', 'asset', 'code', 'inn', 'brand', 'drug', 'indication', 'disease', 'phase', 'region', 'mechanism', 'modality',
-             'area', 'partner', 'since', 'status', 'source', 'source_title', 'source_kind', 'conf', 'note']
+             'area', 'partner', 'since', 'status', 'source', 'source_title', 'source_kind', 'conf', 'note', 'event']
 PHASE_ORDER = ['preclin', 'p1', 'p2', 'p3', 'filed', 'approved']
 PIPE_PHASE = [
     ('approved', r'^(?:approved|launched|marketed|上市|已上市|获批|已获批)$|^(?:p4|phase\s*(?:4|iv)(?![0-9iv])|(?:iv|4|四)\s*期)'),
@@ -40,7 +31,9 @@ AREA_RULES = [  # (领域, 适应证或公司写的领域里出现的词)；先�
     ('rare', r'rare|hemat|haemat|hemophil|haemophil|sickle|thalass|anemia|anaemia|pnh|duchenne|fabry|gaucher|罕见|血友病|贫血|血液'),
 ]
 STATUS_SYN = {'active': ['', 'active', 'ongoing', '在研', '进行中'], 'removed': ['removed', 'discontinued', 'stopped', 'terminated', '移出', '终止', '停止', '撤出']}
-KIND_ZH = {'new': '新进入管线', 'up': '阶段推进', 'down': '阶段退回', 'removed': '移出管线', 'back': '重新出现'}
+KIND_ZH = {'new': '新进入管线', 'up': '阶段推进', 'down': '阶段退回', 'removed': '移出管线', 'back': '重新出现', 'event': '研发事件'}
+EVENTS = {'approval': '获批', 'filing': '递交上市申请', 'readout+': '读出达标', 'readout-': '读出未达标', 'start': '启动试验',
+          'stop': '终止', 'other': '其他'}
 SRC_KINDS = ('company', 'sec', 'ctgov', 'report', 'manual')
 
 
@@ -90,167 +83,5 @@ def asset_names(row):
     return list(dict.fromkeys(out))
 
 
-def asset_key(row, drug, known):
-    """同一个资产每期写法可能不同（这期只写代码，下期写“通用名（代码）”）：对到金字塔药物的用药物 id；
-    否则只要任何一个名字（通用名、代码、商品名、括号内外各部分）和这家公司已有条目相同，就沿用那个键。"""
-    if drug:
-        return drug
-    for nm in asset_names(row):
-        if low(nm) in known:
-            return known[low(nm)]
-    first = re.split(r'[()（）/,，;；]', norm(row.get('asset')) or '')[0]
-    return slug(norm(row.get('inn')) or norm(row.get('code')) or first or norm(row.get('asset')))
-
-
-def known_names(db, co):
-    out = {}
-    for p in db.recs['pipe']:
-        if p['co'] == co:
-            k = p['id'].split('.')[1]
-            for nm in asset_names(p):
-                out.setdefault(low(nm), k)
-    return out
-
-
-def item_id(co, akey, ind, region):
-    return '.'.join(x for x in (co, akey, slug(ind)[:40], slug(region) if region else '') if x)
-
-
 def _rank(p):
     return PHASE_ORDER.index(p) if p in PHASE_ORDER else -1
-
-
-def import_pipeline(db, rows, by='', as_of='', snapshot=False, force=False):
-    """返回 (报告行, 新增 ids, 更新 ids, 拒绝数)。只改内存，由调用方保存。"""
-    R, cm = Resolver(db), companies(db)
-    today = datetime.date.today().isoformat()
-    as_of = norm(as_of) or today
-    rep, new, upd, rejected = [], [], [], 0
-    seen = {}                                   # 公司 -> 这次出现的条目 id
-    changes = []
-    by_id = {p['id']: p for p in db.recs['pipe']}
-    had = {p['co'] for p in db.recs['pipe']}     # 导入前已有管线的公司；没有的是第一次导入
-    known = {}                                  # 公司 -> {资产的各个名字: 键}
-    for n, row in enumerate(rows, start=2):
-        row = {k: norm(v) for k, v in row.items()}
-        errs = []
-        co, e = find_company(db, cm, row.get('company'), False)
-        if e:
-            errs.append(e)
-        if not (row.get('asset') or row.get('inn') or row.get('code')):
-            errs.append('asset / inn / code 至少填一个')
-        ind = row.get('indication') or ''
-        if not ind:
-            errs.append('indication 为空')
-        ph = phase_of(row.get('phase'))
-        if not ph:
-            errs.append(f'阶段“{row.get("phase")}”不认识（可用：Phase 1/2/3、Registration / Filed、Approved、临床前，或 I/II/III 期）')
-        st = next((k for k, arr in STATUS_SYN.items() if low(row.get('status')) in [low(a) for a in arr]), None)
-        if st is None:
-            errs.append(f'status“{row.get("status")}”不认识（active / removed）')
-        kind = low(row.get('source_kind')) or ('manual' if not row.get('source') else 'company')
-        if kind not in SRC_KINDS:
-            errs.append(f'source_kind“{row.get("source_kind")}”不认识（可用：{" / ".join(SRC_KINDS)}）')
-        urls = sources_of({'sources': row.get('source')})
-        conf = (row.get('conf') or '').upper() or ('A' if urls and kind == 'company' else 'B' if urls else 'C')
-        if conf not in ('A', 'B', 'C'):
-            errs.append(f'conf“{row.get("conf")}”不对（A / B / C）')
-        if conf in ('A', 'B') and not urls:
-            errs.append('标为 A / B 却没有来源链接')
-        if errs:
-            rejected += 1
-            rep.append(f'第 {n} 行 拒绝：' + '；'.join(errs))
-            continue
-        region = row.get('region') or ''
-        drug = row.get('drug') if row.get('drug') and db.get('drug', row.get('drug')) else None
-        if not drug:
-            drug = R.drug(*asset_names(row))[0]
-        if co not in known:
-            known[co] = known_names(db, co)
-        akey = asset_key(row, drug, known[co])
-        for nm in asset_names(row):
-            known[co].setdefault(low(nm), akey)
-        iid = item_id(co, akey, ind, region)
-        dis = None
-        if row.get('disease'):
-            dis = R.disease(row['disease'])[0]
-        if not dis:
-            dis = R.disease(ind)[0]
-        rec = {'id': iid, 'co': co, 'asset': row.get('asset') or row.get('inn') or row.get('code'), 'code': row.get('code') or '', 'inn': row.get('inn') or '',
-               'brand': row.get('brand') or '', 'drug': drug, 'ind': ind, 'dis': dis, 'phase': ph, 'region': region, 'mech': row.get('mechanism') or '',
-               'mod': mod_of(row.get('modality')) or mod_of(row.get('mechanism')), 'area': row.get('area') or '',
-               'areaId': area_of(ind, row.get('area'), row.get('mechanism')), 'partner': row.get('partner') or '', 'since': row.get('since') or '',
-               'status': st, 'src': {'url': urls[0] if urls else '', 'title': row.get('source_title') or '', 'date': as_of, 'kind': kind},
-               'conf': conf, 'by': by, 'checked': today, 'note': row.get('note') or ''}
-        if re.search(r'/', row.get('phase') or ''):
-            rec['note'] = ('；'.join(x for x in (rec['note'], f'原文阶段：{row.get("phase")}') if x))
-        rec = {k: v for k, v in rec.items() if v not in (None, '')}
-        old = by_id.get(iid)
-        if old and old.get('conf') == 'A' and conf == 'C' and not force:     # 有来源的新消息可以更新官方条目，没来源的不行
-            rep.append(f'第 {n} 行 跳过：{iid} 已有官方来源（A），这一行没有来源（C）；确实要覆盖加 --force')
-            continue
-        if st == 'removed':
-            if old and old.get('status') != 'removed':
-                old.update(status='removed', removed=as_of, checked=today)
-                changes.append((co, iid, old, 'removed', old.get('phase'), None))
-                upd.append(iid)
-            continue
-        seen.setdefault(co, set()).add(iid)
-        if old:
-            was, back = old.get('phase'), old.get('status') == 'removed'
-            rec['first'] = old.get('first') or as_of
-            rec['last'] = as_of
-            merged = {k: v for k, v in old.items() if k != 'removed'}     # 这一行没写的字段（代码、机制、合作方…）沿用原来的
-            merged.update(rec)
-            old.clear()
-            old.update(merged)
-            if back:
-                changes.append((co, iid, old, 'back', None, ph))
-            elif was != ph:
-                changes.append((co, iid, old, 'up' if _rank(ph) > _rank(was) else 'down', was, ph))
-            upd.append(iid)
-        else:
-            rec['first'] = rec['last'] = as_of
-            db.add('pipe', rec)
-            by_id[iid] = rec
-            changes.append((co, iid, rec, 'new', None, ph))
-            new.append(iid)
-    if snapshot:
-        for co, ids in seen.items():
-            for p in db.recs['pipe']:
-                if p['co'] == co and p['id'] not in ids and p.get('status') != 'removed':
-                    p.update(status='removed', removed=as_of, checked=today)
-                    changes.append((co, p['id'], p, 'removed', p.get('phase'), None))
-                    upd.append(p['id'])
-    first_import = {co for co in seen if co not in had}
-    counts = {}
-    for co, iid, p, kind, a, b in changes:
-        if kind == 'new' and co in first_import:
-            continue                            # 第一次导入这家公司：不把整张管线记成“新进入”
-        k = f'{co}.{as_of}.{len([c for c in db.recs["pipechange"] if c["co"] == co and c["as_of"] == as_of]) + 1}'
-        db.add('pipechange', {k2: v for k2, v in {'id': k, 'co': co, 'as_of': as_of, 'pipe': iid, 'asset': p.get('asset'), 'ind': p.get('ind'),
-                                                   'kind': kind, 'from': a, 'to': b, 'src': (p.get('src') or {}).get('url', '')}.items() if v})
-        counts[kind] = counts.get(kind, 0) + 1
-    if counts:
-        rep.append('变化：' + '，'.join(f'{KIND_ZH[k]} {v}' for k, v in counts.items()))
-    if first_import:
-        rep.append('第一次导入（不记“新进入”）：' + '、'.join(sorted(first_import)))
-    matched = sum(1 for i in new + upd if (by_id.get(i) or {}).get('drug'))
-    if new or upd:
-        rep.append(f'对到已有药物 {matched} / {len(set(new + upd))} 条')
-    return rep, new, sorted(set(upd)), rejected
-
-
-def summary(db, co):
-    """一家公司的管线概况：按阶段计数、按领域计数、最近一期的变化。"""
-    items = [p for p in db.recs['pipe'] if p['co'] == co and p.get('status') != 'removed']
-    by_phase = {ph: sum(1 for p in items if p['phase'] == ph) for ph in PHASE_ORDER}
-    by_area = {}
-    for p in items:
-        by_area[p.get('areaId', 'other')] = by_area.get(p.get('areaId', 'other'), 0) + 1
-    ch = [c for c in db.recs['pipechange'] if c['co'] == co]
-    last = max((c['as_of'] for c in ch), default=None)
-    assets = len({p.get('drug') or slug(p.get('inn') or p.get('code') or p['asset']) for p in items})
-    return {'items': len(items), 'assets': assets, 'by_phase': by_phase, 'by_area': by_area,
-            'as_of': max((p.get('last', '') for p in items), default=None), 'changes_as_of': last,
-            'changes': [c for c in ch if c['as_of'] == last]}

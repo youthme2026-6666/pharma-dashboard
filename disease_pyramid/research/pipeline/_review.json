@@ -1,0 +1,2686 @@
+[
+ {
+  "id": "25e205c7",
+  "type": "alias-conflict",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan 的名字被归成一个资产，但对到多个金字塔药物：a_daiichi_datopotamab_deruxtecan_ds_10、datopotamab_deruxtecan",
+  "names": [
+   [
+    [
+     "Dato-DXd",
+     "brand"
+    ],
+    [
+     "Datroway",
+     "brand"
+    ],
+    [
+     "datopotamab deruxtecan",
+     "inn"
+    ],
+    [
+     "datopotamab deruxtecan or Dato-DXd",
+     "inn"
+    ]
+   ]
+  ],
+  "evidence": [
+   {
+    "date": "2022-02-22",
+    "series": "az:20f",
+    "quote": "datopotamab deruxtecan TROPION-Lung01 | | TROP2 targeting antibody drug conjugate | | 2L+ NSCLC without actionable genomic mutations",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1st-line NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) | | >2024",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1st-line NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) | | >2024",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   }
+  ],
+  "suggest": "如果其实是两个药，回复“不是”，我把它们分开",
+  "pair": {
+   "a": "dato-dxd",
+   "b": "datroway"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"different-asset\",\"a\":\"dato-dxd\",\"b\":\"datroway\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "28d2ff11",
+  "type": "alias-conflict",
+  "co": "cspc",
+  "aid": "cspc.anbentiamab_injection",
+  "title": "Anbentiamab injection 的名字被归成一个资产，但出现了多个通用名：anbenitamab injection、anbentiamab injection",
+  "names": [
+   [
+    [
+     "Anbenitamab injection",
+     "inn"
+    ],
+    [
+     "Anbentiamab injection",
+     "inn"
+    ],
+    [
+     "KN026",
+     "code"
+    ]
+   ]
+  ],
+  "evidence": [
+   {
+    "date": "2026-04-28",
+    "series": "cspc:hkex",
+    "quote": "In February 2026, the first site was initiated in the phase III clinical trial conducted in China of anbentiamab injection in combination with docetaxel (albumin-bound) and chemotherapy for the neoadjuvant treatment of HER2-positive breast cancer.",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf"
+   },
+   {
+    "date": "2026-04-28",
+    "series": "cspc:hkex",
+    "quote": "In April 2025, the last subject was enrolled in the phase III clinical trial conducted in China of anbentiamab injection in combination with docetaxel (albumin-bound) compared with trastuzumab and pertuzumab in combination with docetaxel injection for the first-line treatment of HER2-positive breast",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf"
+   },
+   {
+    "date": "2026-04-28",
+    "series": "cspc:hkex",
+    "quote": "In July 2025, the clinical study summary report was completed for the phase II/III clinical trial conducted in China of anbentiamab injection in combination with paclitaxel or irinotecan for the treatment of HER2-positive gastric cancer in second line and beyond (including gastroesophageal junction ",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf"
+   }
+  ],
+  "suggest": "如果其实是两个药，回复“不是”，我把它们分开",
+  "pair": {
+   "a": "anbenitamab injection",
+   "b": "anbentiamab injection"
+  },
+  "cmd": "add ruling --json '{\"co\":\"cspc\",\"type\":\"different-asset\",\"a\":\"anbenitamab injection\",\"b\":\"anbentiamab injection\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "ffa51759",
+  "type": "same-asset?",
+  "co": "az",
+  "aid": "az.alxn2050",
+  "title": "ALXN2050（最后出现 2024-02-20）可能改名成了 eculizumab（首次出现 2025-02-18）：都有“paroxysmal nocturnal haemoglobinuria”",
+  "evidence": [
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "vemircopan | | oral factor D inhibitor | | | | paroxysmal nocturnal haemoglobinuria",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Soliris (eculizumab) | | A C5 complement inhibitor for the treatment of paroxysmal nocturnal haemoglobinuria, atypical haemolytic uraemic syndrome, generalised myasthenia gravis and neuromyelitis optica spectrum disorder.",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”，不是就回复“不是”",
+  "pair": {
+   "a": "ALXN2050",
+   "b": "eculizumab"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-asset\",\"a\":\"ALXN2050\",\"b\":\"eculizumab\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "194d0af4",
+  "type": "same-asset?",
+  "co": "az",
+  "aid": "az.azd0486",
+  "title": "AZD0486（最后出现 2025-02-18）可能改名成了 surovatamig（首次出现 2026-02-24）：都有“r/r B-cell non-Hodgkin lymphoma”等 5 条适应证",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "AZD0486 | | CD19-CD3 TCE | | | | r/r B-cell non-Hodgkin lymphoma |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   },
+   {
+    "date": "2026-02-24",
+    "series": "az:20f",
+    "quote": "surovatamig | | CD19/CD3 T-cell engager | | | | r/r B-cell non-Hodgkin lymphoma |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”，不是就回复“不是”",
+  "pair": {
+   "a": "AZD0486",
+   "b": "surovatamig"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-asset\",\"a\":\"AZD0486\",\"b\":\"surovatamig\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "ed8748a1",
+  "type": "same-asset?",
+  "co": "az",
+  "aid": "az.azd0780",
+  "title": "AZD0780（最后出现 2025-02-18）可能改名成了 laroprovstat（首次出现 2026-02-24）：都有“dyslipidaemia”",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "AZD0780 | | PCSK9 | | | | dyslipidaemia |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   },
+   {
+    "date": "2026-02-24",
+    "series": "az:20f",
+    "quote": "laroprovstat AZURE | | PCSK9 inhibitor | | | | dyslipidaemia | | 2027 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”，不是就回复“不是”",
+  "pair": {
+   "a": "AZD0780",
+   "b": "laroprovstat"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-asset\",\"a\":\"AZD0780\",\"b\":\"laroprovstat\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "a4c833e9",
+  "type": "same-asset?",
+  "co": "az",
+  "aid": "az.azd2373",
+  "title": "AZD2373（最后出现 2025-02-18）可能改名成了 opemalirsen（首次出现 2026-02-24）：都有“nephropathy”",
+  "evidence": [
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "AZD2373 | | podocyte health | | | | nephropathy |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2026-02-24",
+    "series": "az:20f",
+    "quote": "opemalirsen | | podocyte health | | | | nephropathy |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”，不是就回复“不是”",
+  "pair": {
+   "a": "AZD2373",
+   "b": "opemalirsen"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-asset\",\"a\":\"AZD2373\",\"b\":\"opemalirsen\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "b9ff835f",
+  "type": "same-asset?",
+  "co": "az",
+  "aid": "az.azd4831",
+  "title": "AZD4831（最后出现 2022-02-22）可能改名成了 mitiperstat（首次出现 2023-02-21）：都有“heart failure with a preserved ejection fraction/NASH”",
+  "evidence": [
+   {
+    "date": "2022-02-22",
+    "series": "az:20f",
+    "quote": "AZD4831 | | myeloperoxidase | | heart failure with a preserved ejection fraction",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "mitiperstat | | myeloperoxidase | | | | heart failure with preserved ejection fraction/NASH",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”，不是就回复“不是”",
+  "pair": {
+   "a": "AZD4831",
+   "b": "mitiperstat"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-asset\",\"a\":\"AZD4831\",\"b\":\"mitiperstat\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "5758a3c0",
+  "type": "same-asset?",
+  "co": "az",
+  "aid": "az.medi5752",
+  "title": "MEDI5752（最后出现 2022-02-22）可能改名成了 volrustomig（首次出现 2023-02-21）：都有“advanced renal cell carcinoma”",
+  "evidence": [
+   {
+    "date": "2022-02-22",
+    "series": "az:20f",
+    "quote": "MEDI5752 + lenvatinib | | PD-1/CTLA-4 bispecific mAb + VEGF | | advanced renal cell carcinoma",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "volrustomig + lenvatinib | | PD-1/CTLA-4 bispecific mAb + VEGF | | | | advanced renal cell carcinoma",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”，不是就回复“不是”",
+  "pair": {
+   "a": "MEDI5752",
+   "b": "volrustomig"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-asset\",\"a\":\"MEDI5752\",\"b\":\"volrustomig\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "348c6a20",
+  "type": "dup-indication?",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan：“1L NSCLC PD-L1 <50% non-squamous”（未再列出）和“1L PD-L1 <50% NSQ NSCLC”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "datopotamab deruxtecan TROPION-Lung07 | | TROP2 ADC | | 1st-line NSCLC PD-L1 <50% non-squamous | | (PP) | | >2024",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2026-02-24",
+    "series": "az:20f",
+    "quote": "Datroway + pembrolizumab TROPION-Lung07 | | TROP2 TOP1i ADC + PD-1 mAb | | (PP) | | 1L PD-L1 <50% NSQ NSCLC | | H2 2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "1L NSCLC PD-L1 <50% non-squamous",
+   "b": "1L PD-L1 <50% NSQ NSCLC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"datopotamab deruxtecan\",\"a\":\"1L NSCLC PD-L1 <50% non-squamous\",\"b\":\"1L PD-L1 <50% NSQ NSCLC\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "d7949c92",
+  "type": "dup-indication?",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan：“1L NSCLC”（未再列出）和“1L EGFRm NSCLC”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1st-line NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) | | >2024",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Datroway + Tagrisso TROPION-Lung14 | | TROP2 ADC + EGFR inhibitor | | 1L EGFRm NSCLC | | (PP) | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "1L NSCLC",
+   "b": "1L EGFRm NSCLC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"datopotamab deruxtecan\",\"a\":\"1L NSCLC\",\"b\":\"1L EGFRm NSCLC\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "c5b598ad",
+  "type": "dup-indication?",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan：“1L PD-L1+ triple negative breast cancer”（未再列出）和“1L PD-L1 CPS ≥10 TNBC”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "datopotamab deruxtecan TROPION-Breast05 | | TROP2 ADC | | 1L PD-L1+ triple negative breast cancer | | (PP) | | >2025 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2026-02-24",
+    "series": "az:20f",
+    "quote": "Datroway + Imfinzi TROPION-Breast05 | | TROP2 TOP1i ADC + PD-L1 mAb | | (PP) | | 1L PD-L1 CPS ≥10 TNBC | | 2027 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "1L PD-L1+ triple negative breast cancer",
+   "b": "1L PD-L1 CPS ≥10 TNBC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"datopotamab deruxtecan\",\"a\":\"1L PD-L1+ triple negative breast cancer\",\"b\":\"1L PD-L1 CPS ≥10 TNBC\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "012d239f",
+  "type": "dup-indication?",
+  "co": "az",
+  "aid": "az.a_az_alxn1720",
+  "title": "gefurulimab：“generalized Myasthenia Gravis”（未再列出）和“generalised myasthenia gravis”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-22",
+    "series": "az:20f",
+    "quote": "ALXN1720 | | subcutaneous anti-C5 bi-specific | | generalized Myasthenia Gravis",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "gefurulimab | | humanised bispecific VHH antibody | | generalised myasthenia gravis | | | | >2024",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "gefurulimab",
+   "a": "generalized Myasthenia Gravis",
+   "b": "generalised myasthenia gravis"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"gefurulimab\",\"a\":\"generalized Myasthenia Gravis\",\"b\":\"generalised myasthenia gravis\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "d90c7e94",
+  "type": "dup-indication?",
+  "co": "az",
+  "aid": "az.a_az_medi3506",
+  "title": "tozorakimab：“COPD/atopic dermatitis/asthma/COVID-19”（未再列出）和“chronic obstructive pulmonary disease”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-22",
+    "series": "az:20f",
+    "quote": "tozorakimab | | IL33 mAb | | COPD/atopic dermatitis/asthma/COVID-19",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "tozorakimab OBERON TITANIA | | IL-33 mAb | | chronic obstructive pulmonary disease | | | | >2024",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "tozorakimab",
+   "a": "COPD/atopic dermatitis/asthma/COVID-19",
+   "b": "chronic obstructive pulmonary disease"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"tozorakimab\",\"a\":\"COPD/atopic dermatitis/asthma/COVID-19\",\"b\":\"chronic obstructive pulmonary disease\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "4f123e76",
+  "type": "dup-indication?",
+  "co": "az",
+  "aid": "az.trastuzumab_deruxtecan",
+  "title": "trastuzumab deruxtecan：“neoadjuvant HER2+ breast cancer”（已上市）和“neoadjuvant high-risk HER2+ early breast cancer”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "Enhertu DESTINY-Breast11 | | HER2 targeting ADC | | neoadjuvant HER2+ breast cancer | | (PP) | | 2024",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2026-02-24",
+    "series": "az:20f",
+    "quote": "Enhertu followed by THP DESTINY-Breast11 | | HER2 TOP1i ADC | | (PP) | | neoadjuvant high-risk HER2+ early breast cancer | | Accepted |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "trastuzumab deruxtecan",
+   "a": "neoadjuvant HER2+ breast cancer",
+   "b": "neoadjuvant high-risk HER2+ early breast cancer"
+  },
+  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"trastuzumab deruxtecan\",\"a\":\"neoadjuvant HER2+ breast cancer\",\"b\":\"neoadjuvant high-risk HER2+ early breast cancer\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "a129d401",
+  "type": "dup-indication?",
+  "co": "beone",
+  "aid": "beone.sonrotoclax",
+  "title": "Sonrotoclax：“TN CLL/SLL”（在研）和“301 TN CLL”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "beone:10k",
+    "quote": "Initial results from an ongoing Phase 1/1b study (NCT04277637) were presented at ASH 2025. Sonrotoclax plus obinutuzumab was generally well-tolerated in patients with TN CLL/SLL",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm"
+   },
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "Sonrotoclax BCL2i  301 TN CLL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Sonrotoclax",
+   "a": "TN CLL/SLL",
+   "b": "301 TN CLL"
+  },
+  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Sonrotoclax\",\"a\":\"TN CLL/SLL\",\"b\":\"301 TN CLL\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "b247f4ea",
+  "type": "dup-indication?",
+  "co": "beone",
+  "aid": "beone.a_amgen_amg_509",
+  "title": "Xaluritamig：“Prostate cancer”（在研）和“20180146 mCRPC”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "beone:10k",
+    "quote": "Xaluritamig | | | Prostate cancer | | | Phase 1 | | | Mainland China",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm"
+   },
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "Xaluritamig2 STEAP1xCD3 BiTE®  20180146 mCRPC",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Xaluritamig",
+   "a": "Prostate cancer",
+   "b": "20180146 mCRPC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Xaluritamig\",\"a\":\"Prostate cancer\",\"b\":\"20180146 mCRPC\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "784185aa",
+  "type": "dup-indication?",
+  "co": "bms",
+  "aid": "bms.a_bms_lisocabtagene_maraleucel",
+  "title": "BREYANZI：“3L+ MCL”（已上市）和“treatment of both relapsed or refractory MCL and relapsed or refractory MZL”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-11",
+    "series": "bms:10k",
+    "quote": "BREYANZI --2L+ LBCL --3L+ CLL/SLL --3L+ FL --3L+ MCL --3L+ MZL",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "bms:10q",
+    "quote": "Japan's Ministry of Health, Labour and Welfare approval of Breyanzi for the treatment of both relapsed or refractory MCL and relapsed or refractory MZL.",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "BREYANZI",
+   "a": "3L+ MCL",
+   "b": "treatment of both relapsed or refractory MCL and relapsed or refractory MZL"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"BREYANZI\",\"a\":\"3L+ MCL\",\"b\":\"treatment of both relapsed or refractory MCL and relapsed or refractory MZL\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "e44565c3",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.aj1_11095",
+  "title": "AJ1-11095：“oral, Type II JAK2 inhibitor for the treatment of myelofibrosis and polycythemia vera”（在研）和“treatment of myelofibrosis and polycythemia vera”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-08-05",
+    "series": "lilly:10q",
+    "quote": "Ajax Therapeutics, Inc. (Ajax) | | | AJ1-11095, oral, Type II JAK2 inhibitor for the treatment of myelofibrosis and polycythemia vera | | | June 2026 | | | | | | Phase 1",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000081/lly-20260630.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "lilly:10q",
+    "quote": "Ajax Therapeutics, Inc. (Ajax) | | | AJ1-11095, oral, Type II JAK2 inhibitor for the treatment of myelofibrosis and polycythemia vera | | | June 2026 | | | | | | Phase 1",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "AJ1-11095",
+   "a": "oral, Type II JAK2 inhibitor for the treatment of myelofibrosis and polycythemia vera",
+   "b": "treatment of myelofibrosis and polycythemia vera"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"AJ1-11095\",\"a\":\"oral, Type II JAK2 inhibitor for the treatment of myelofibrosis and polycythemia vera\",\"b\":\"treatment of myelofibrosis and polycythemia vera\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "25646018",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.bimagrumab",
+  "title": "Bimagrumab：“for the treatment of people living with obesity and obesity-related complications”（在研）和“a monoclonal antibody for the treatment of people living with obesity and obesity-related complications”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-11-02",
+    "series": "lilly:10q",
+    "quote": "Versanis Bio, Inc. | | | Bimagrumab, a monoclonal antibody for the treatment of people living with obesity and obesity-related complications | | | August 2023 | | | | | | Phase II",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000284/lly-20230930.htm"
+   },
+   {
+    "date": "2024-02-21",
+    "series": "lilly:10k",
+    "quote": "Versanis Bio, Inc. (Versanis) | | | Bimagrumab, a monoclonal antibody for the treatment of people living with obesity and obesity-related complications | | | August 2023 | | | | | | Phase II",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000065/lly-20231231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Bimagrumab",
+   "a": "for the treatment of people living with obesity and obesity-related complications",
+   "b": "a monoclonal antibody for the treatment of people living with obesity and obesity-related complications"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Bimagrumab\",\"a\":\"for the treatment of people living with obesity and obesity-related complications\",\"b\":\"a monoclonal antibody for the treatment of people living with obesity and obesity-related complications\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "bf36c17b",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.dc_806",
+  "title": "DC-806：“for the treatment of chronic diseases in immunology”（在研）和“an oral IL-17 inhibitor for the treatment of chronic diseases in immunology”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-11-02",
+    "series": "lilly:10q",
+    "quote": "DICE Therapeutics, Inc. | | | DC-806, an oral IL-17 inhibitor for the treatment of chronic diseases in immunology | | | August 2023 | | | | | | Phase II",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000284/lly-20230930.htm"
+   },
+   {
+    "date": "2024-02-21",
+    "series": "lilly:10k",
+    "quote": "DICE Therapeutics, Inc. (DICE) | | | DC-806, an oral IL-17 inhibitor for the treatment of chronic diseases in immunology | | | August 2023 | | | | | | Phase II",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000065/lly-20231231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "DC-806",
+   "a": "for the treatment of chronic diseases in immunology",
+   "b": "an oral IL-17 inhibitor for the treatment of chronic diseases in immunology"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"DC-806\",\"a\":\"for the treatment of chronic diseases in immunology\",\"b\":\"an oral IL-17 inhibitor for the treatment of chronic diseases in immunology\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "d8f3d7b8",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.donanemab",
+  "title": "Donanemab：“Early Alzheimer's disease”（在研）和“treatment of early symptomatic Alzheimer's disease”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-23",
+    "series": "lilly:10k",
+    "quote": "Donanemab | | | Early Alzheimer's disease | | | Submission initiated | | | Granted FDA Breakthrough Therapy designation(3). Initiated a rolling submission in the U.S. for accelerated approval in 2021. Phase III trials are ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm"
+   },
+   {
+    "date": "2025-10-30",
+    "series": "lilly:10q",
+    "quote": "The EC approved donanemab for the treatment of early symptomatic Alzheimer's disease.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Donanemab",
+   "a": "Early Alzheimer's disease",
+   "b": "treatment of early symptomatic Alzheimer's disease"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Donanemab\",\"a\":\"Early Alzheimer's disease\",\"b\":\"treatment of early symptomatic Alzheimer's disease\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "731eb937",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.etx_22",
+  "title": "ETx-22：“for the treatment of urothelial cancer”（在研）和“a Nectin-4 antibody-drug conjugate for the treatment of urothelial cancer”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-11-02",
+    "series": "lilly:10q",
+    "quote": "Emergence Therapeutics AG | | | ETx-22, a Nectin-4 antibody-drug conjugate for the treatment of urothelial cancer | | | August 2023 | | | | | | Pre-clinical",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000284/lly-20230930.htm"
+   },
+   {
+    "date": "2024-02-21",
+    "series": "lilly:10k",
+    "quote": "Emergence Therapeutics AG | | | ETx-22, a Nectin-4 antibody-drug conjugate for the treatment of urothelial cancer | | | August 2023 | | | | | | Pre-clinical",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000065/lly-20231231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "ETx-22",
+   "a": "for the treatment of urothelial cancer",
+   "b": "a Nectin-4 antibody-drug conjugate for the treatment of urothelial cancer"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"ETx-22\",\"a\":\"for the treatment of urothelial cancer\",\"b\":\"a Nectin-4 antibody-drug conjugate for the treatment of urothelial cancer\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "651055c5",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.imlunestrant",
+  "title": "Imlunestrant：“ER-positive HER2-negative metastatic breast cancer”（已上市）和“ER+, HER2-, ESR1-mutated advanced or metastatic breast cancer”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-23",
+    "series": "lilly:10k",
+    "quote": "Imlunestrant | | | ER+HER2- metastatic breast cancer | | | Phase III | | | Phase III trial is ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm"
+   },
+   {
+    "date": "2025-10-30",
+    "series": "lilly:10q",
+    "quote": "The FDA approved imlunestrant for treatment of ER+, HER2-, ESR1-mutated advanced or metastatic breast cancer.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Imlunestrant",
+   "a": "ER-positive HER2-negative metastatic breast cancer",
+   "b": "ER+, HER2-, ESR1-mutated advanced or metastatic breast cancer"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Imlunestrant\",\"a\":\"ER-positive HER2-negative metastatic breast cancer\",\"b\":\"ER+, HER2-, ESR1-mutated advanced or metastatic breast cancer\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "eec4d7f6",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.a_lilly_ly3209590",
+  "title": "Insulin Efsitora Alfa：“Type 1 and 2 diabetes”（在研）和“Type 1 and type 2 diabetes”（未再列出）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-04-27",
+    "series": "lilly:10q",
+    "quote": "Insulin Efsitora Alfa (Basal Insulin-Fc) | | | Type 1 and 2 diabetes | | | Phase III | | | Phase III trials are ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000162/lly-20230331.htm"
+   },
+   {
+    "date": "2024-02-21",
+    "series": "lilly:10k",
+    "quote": "Insulin Efsitora Alfa | | | Type 1 and type 2 diabetes | | | Phase III | | | Phase III trials are ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000065/lly-20231231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Insulin Efsitora Alfa",
+   "a": "Type 1 and 2 diabetes",
+   "b": "Type 1 and type 2 diabetes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Insulin Efsitora Alfa\",\"a\":\"Type 1 and 2 diabetes\",\"b\":\"Type 1 and type 2 diabetes\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "08ce4b41",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.a_lilly_ly3209590",
+  "title": "Insulin Efsitora Alfa：“Type 1 and 2 diabetes”（在研）和“type 2 diabetes”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-04-27",
+    "series": "lilly:10q",
+    "quote": "Insulin Efsitora Alfa (Basal Insulin-Fc) | | | Type 1 and 2 diabetes | | | Phase III | | | Phase III trials are ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000162/lly-20230331.htm"
+   },
+   {
+    "date": "2025-08-07",
+    "series": "lilly:10q",
+    "quote": "Submitted our application for insulin efsitora alfa for type 2 diabetes to the European Commission for approval.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000204/lly-20250630.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Insulin Efsitora Alfa",
+   "a": "Type 1 and 2 diabetes",
+   "b": "type 2 diabetes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Insulin Efsitora Alfa\",\"a\":\"Type 1 and 2 diabetes\",\"b\":\"type 2 diabetes\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "3126f616",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.a_lilly_ly3209590",
+  "title": "Insulin Efsitora Alfa：“Type 1 and type 2 diabetes”（未再列出）和“type 2 diabetes”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2024-02-21",
+    "series": "lilly:10k",
+    "quote": "Insulin Efsitora Alfa | | | Type 1 and type 2 diabetes | | | Phase III | | | Phase III trials are ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000065/lly-20231231.htm"
+   },
+   {
+    "date": "2025-08-07",
+    "series": "lilly:10q",
+    "quote": "Submitted our application for insulin efsitora alfa for type 2 diabetes to the European Commission for approval.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000204/lly-20250630.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Insulin Efsitora Alfa",
+   "a": "Type 1 and type 2 diabetes",
+   "b": "type 2 diabetes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Insulin Efsitora Alfa\",\"a\":\"Type 1 and type 2 diabetes\",\"b\":\"type 2 diabetes\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "94cc55f7",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.a_lilly_ly3819469",
+  "title": "Lepodisiran：“Cardiovascular disease”（未再列出）和“Atherosclerotic cardiovascular disease”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-11-02",
+    "series": "lilly:10q",
+    "quote": "Lepodisiran | | | Cardiovascular disease | | | Phase II | | | Phase II trial is ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000284/lly-20230930.htm"
+   },
+   {
+    "date": "2024-04-30",
+    "series": "lilly:10q",
+    "quote": "Lepodisiran | | | Atherosclerotic cardiovascular disease | | | Phase 3 | | | Phase 3 trial initiated in 2024.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000118/lly-20240331.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Lepodisiran",
+   "a": "Cardiovascular disease",
+   "b": "Atherosclerotic cardiovascular disease"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Lepodisiran\",\"a\":\"Cardiovascular disease\",\"b\":\"Atherosclerotic cardiovascular disease\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "ee40680b",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.morf_057",
+  "title": "MORF-057：“inhibitor of α4β7 integrin for the treatment of inflammatory bowel disease”（在研）和“for the treatment of inflammatory bowel disease”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2024-10-30",
+    "series": "lilly:10q",
+    "quote": "Morphic Holding, Inc. (Morphic) | | | MORF-057, inhibitor of α4β7 integrin for the treatment of inflammatory bowel disease | | | August 2024 | | | | | | Phase 2",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000245/lly-20240930.htm"
+   },
+   {
+    "date": "2025-10-30",
+    "series": "lilly:10q",
+    "quote": "Morphic Holding, Inc. (Morphic) | | | MORF-057, inhibitor of α4β7 integrin for the treatment of inflammatory bowel disease | | | August 2024 | | | | | | Phase 2 | | | | | | 2,548.5",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "MORF-057",
+   "a": "inhibitor of α4β7 integrin for the treatment of inflammatory bowel disease",
+   "b": "for the treatment of inflammatory bowel disease"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"MORF-057\",\"a\":\"inhibitor of α4β7 integrin for the treatment of inflammatory bowel disease\",\"b\":\"for the treatment of inflammatory bowel disease\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "f9dd65d7",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.mazisotine",
+  "title": "Mazisotine：“Chronic pain”（未再列出）和“Pain”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-23",
+    "series": "lilly:10k",
+    "quote": "SSTR4 Agonist | | | Chronic pain | | | Phase II | | | Phase II trials are ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm"
+   },
+   {
+    "date": "2022-08-04",
+    "series": "lilly:10q",
+    "quote": "SSTR4 Agonist | | | Pain | | | Phase II | | | Phase II trials are ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000196/lly-20220630.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Mazisotine",
+   "a": "Chronic pain",
+   "b": "Pain"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Mazisotine\",\"a\":\"Chronic pain\",\"b\":\"Pain\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "8e8f0dd3",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.a_lilly_ly3473329",
+  "title": "Muvalaplin：“Cardiovascular disease”（在研）和“Atherosclerotic cardiovascular disease”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-08-08",
+    "series": "lilly:10q",
+    "quote": "Muvalaplin | | | Cardiovascular disease | | | Phase II | | | Phase II trial is ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000221/lly-20230630.htm"
+   },
+   {
+    "date": "2025-10-30",
+    "series": "lilly:10q",
+    "quote": "A Phase 3 trial was initiated for muvalaplin for atherosclerotic cardiovascular disease.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Muvalaplin",
+   "a": "Cardiovascular disease",
+   "b": "Atherosclerotic cardiovascular disease"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Muvalaplin\",\"a\":\"Cardiovascular disease\",\"b\":\"Atherosclerotic cardiovascular disease\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "75b91e98",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.orn_252",
+  "title": "ORN-252：“CD19 targeting in vivo CAR-T therapy designed to treat B cell-driven autoimmune diseases”（在研）和“B cell-driven autoimmune diseases”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-08-05",
+    "series": "lilly:10q",
+    "quote": "Orna Therapeutics, Inc. (Orna) | | | ORN-252, CD19 targeting in vivo CAR-T therapy designed to treat B cell-driven autoimmune diseases | | | May 2026 | | | | | | Phase 1",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000081/lly-20260630.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "lilly:10q",
+    "quote": "Orna Therapeutics, Inc. (Orna) | | | ORN-252, CD19 targeting in vivo CAR-T therapy designed to treat B cell-driven autoimmune diseases | | | May 2026 | | | | | | Phase 1",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "ORN-252",
+   "a": "CD19 targeting in vivo CAR-T therapy designed to treat B cell-driven autoimmune diseases",
+   "b": "B cell-driven autoimmune diseases"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"ORN-252\",\"a\":\"CD19 targeting in vivo CAR-T therapy designed to treat B cell-driven autoimmune diseases\",\"b\":\"B cell-driven autoimmune diseases\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "e7d0a75a",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.orforglipron",
+  "title": "Orforglipron：“osteoarthritis pain of the knee and overweight or obesity”（在研）和“Osteoarthritis pain”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2025-10-30",
+    "series": "lilly:10q",
+    "quote": "A Phase 3 trial was initiated for orforglipron for osteoarthritis pain of the knee and overweight or obesity.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm"
+   },
+   {
+    "date": "2026-02-12",
+    "series": "lilly:10k",
+    "quote": "Osteoarthritis pain | | | Phase 3 | | | Phase 3 trial was initiated.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Orforglipron",
+   "a": "osteoarthritis pain of the knee and overweight or obesity",
+   "b": "Osteoarthritis pain"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Orforglipron\",\"a\":\"osteoarthritis pain of the knee and overweight or obesity\",\"b\":\"Osteoarthritis pain\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "fc954c8b",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.orforglipron",
+  "title": "Orforglipron：“stress urinary incontinence and overweight or obesity”（在研）和“Stress urinary incontinence”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2025-10-30",
+    "series": "lilly:10q",
+    "quote": "A Phase 3 trial was initiated for orforglipron for stress urinary incontinence and overweight or obesity.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm"
+   },
+   {
+    "date": "2026-02-12",
+    "series": "lilly:10k",
+    "quote": "Stress urinary incontinence | | | Phase 3 | | | Phase 3 trial was initiated.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Orforglipron",
+   "a": "stress urinary incontinence and overweight or obesity",
+   "b": "Stress urinary incontinence"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Orforglipron\",\"a\":\"stress urinary incontinence and overweight or obesity\",\"b\":\"Stress urinary incontinence\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "a927615d",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.r552",
+  "title": "R552：“autoimmune and inflammatory diseases”（在研）和“a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-23",
+    "series": "lilly:10k",
+    "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I |",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm"
+   },
+   {
+    "date": "2024-02-21",
+    "series": "lilly:10k",
+    "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000065/lly-20231231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "R552",
+   "a": "autoimmune and inflammatory diseases",
+   "b": "a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"R552\",\"a\":\"autoimmune and inflammatory diseases\",\"b\":\"a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "cba3ba34",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.r552",
+  "title": "R552：“autoimmune and inflammatory diseases”（在研）和“potential treatment of autoimmune and inflammatory diseases”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-23",
+    "series": "lilly:10k",
+    "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I |",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm"
+   },
+   {
+    "date": "2022-04-29",
+    "series": "lilly:10q",
+    "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000133/lly-20220331.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "R552",
+   "a": "autoimmune and inflammatory diseases",
+   "b": "potential treatment of autoimmune and inflammatory diseases"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"R552\",\"a\":\"autoimmune and inflammatory diseases\",\"b\":\"potential treatment of autoimmune and inflammatory diseases\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "095c6578",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.r552",
+  "title": "R552：“potential treatment of autoimmune and inflammatory diseases”（在研）和“a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-04-29",
+    "series": "lilly:10q",
+    "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000133/lly-20220331.htm"
+   },
+   {
+    "date": "2024-02-21",
+    "series": "lilly:10k",
+    "quote": "Rigel Pharmaceuticals, Inc. | | | R552, a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases | | | March 2021 | | | | | | Phase I",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000065/lly-20231231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "R552",
+   "a": "potential treatment of autoimmune and inflammatory diseases",
+   "b": "a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"R552\",\"a\":\"potential treatment of autoimmune and inflammatory diseases\",\"b\":\"a receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitor, for the potential treatment of autoimmune and inflammatory diseases\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "81547c77",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.a_lilly_ly3437943",
+  "title": "Retatrutide：“chronic low back pain and overweight or obesity”（在研）和“Chronic low back pain”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2025-08-07",
+    "series": "lilly:10q",
+    "quote": "A Phase 3 trial was initiated for retatrutide for chronic low back pain and overweight or obesity.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000204/lly-20250630.htm"
+   },
+   {
+    "date": "2026-02-12",
+    "series": "lilly:10k",
+    "quote": "Chronic low back pain | | | Phase 3 | | | Phase 3 trial was initiated.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Retatrutide",
+   "a": "chronic low back pain and overweight or obesity",
+   "b": "Chronic low back pain"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Retatrutide\",\"a\":\"chronic low back pain and overweight or obesity\",\"b\":\"Chronic low back pain\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "7338aa45",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.stx_478",
+  "title": "STX-478：“treatment of breast cancer and other advanced solid tumors”（在研）和“PI3Kα inhibitor for the treatment of breast cancer and other advanced solid tumors”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2025-10-30",
+    "series": "lilly:10q",
+    "quote": "Scorpion Therapeutics, Inc. (Scorpion) | | | STX-478, PI3Kα inhibitor for the treatment of breast cancer and other advanced solid tumors | | | March 2025 | | | | | | Phase 1 | | | | | | 1,412.0",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm"
+   },
+   {
+    "date": "2026-08-05",
+    "series": "lilly:10q",
+    "quote": "Scorpion Therapeutics, Inc. (Scorpion) | | | STX-478, PI3Kα inhibitor for the treatment of breast cancer and other advanced solid tumors | | | March 2025 | | | | | | Phase 1",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000081/lly-20260630.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "STX-478",
+   "a": "treatment of breast cancer and other advanced solid tumors",
+   "b": "PI3Kα inhibitor for the treatment of breast cancer and other advanced solid tumors"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"STX-478\",\"a\":\"treatment of breast cancer and other advanced solid tumors\",\"b\":\"PI3Kα inhibitor for the treatment of breast cancer and other advanced solid tumors\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "6966aeb6",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.sofetabart_mipitecan",
+  "title": "Sofetabart mipitecan：“Platinum-resistant ovarian cancer”（在研）和“platinum-sensitive ovarian cancer”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-12",
+    "series": "lilly:10k",
+    "quote": "Sofetabart mipitecan (FRα ADC)(3) | | | Platinum-resistant ovarian cancer | | | Phase 3 | | | Phase 3 trial was initiated.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm"
+   },
+   {
+    "date": "2026-04-30",
+    "series": "lilly:10q",
+    "quote": "A Phase 3 trial was initiated for sofetabart mipitecan for platinum-sensitive ovarian cancer.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000045/lly-20260331.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Sofetabart mipitecan",
+   "a": "Platinum-resistant ovarian cancer",
+   "b": "platinum-sensitive ovarian cancer"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Sofetabart mipitecan\",\"a\":\"Platinum-resistant ovarian cancer\",\"b\":\"platinum-sensitive ovarian cancer\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "3a07eee6",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.tirzepatide",
+  "title": "Tirzepatide：“Cardiovascular outcomes in type 2 diabetes”（在研）和“reduce cardiovascular risk in type 2 diabetes”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-11-02",
+    "series": "lilly:10q",
+    "quote": "Cardiovascular outcomes in type 2 diabetes | | | Phase III | | | Phase III trial is ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000284/lly-20230930.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "lilly:10q",
+    "quote": "Tirzepatide (Mounjaro) | | | The FDA approved tirzepatide to reduce cardiovascular risk in type 2 diabetes.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Tirzepatide",
+   "a": "Cardiovascular outcomes in type 2 diabetes",
+   "b": "reduce cardiovascular risk in type 2 diabetes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Tirzepatide\",\"a\":\"Cardiovascular outcomes in type 2 diabetes\",\"b\":\"reduce cardiovascular risk in type 2 diabetes\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "9902b68e",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.tirzepatide",
+  "title": "Tirzepatide：“Type 2 diabetes”（已上市）和“Cardiovascular outcomes in type 2 diabetes”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-23",
+    "series": "lilly:10k",
+    "quote": "Tirzepatide | | | Type 2 diabetes | | | Submitted | | | Submitted in the U.S. using a priority review voucher and in Europe and Japan in 2021.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm"
+   },
+   {
+    "date": "2023-11-02",
+    "series": "lilly:10q",
+    "quote": "Cardiovascular outcomes in type 2 diabetes | | | Phase III | | | Phase III trial is ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000284/lly-20230930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Tirzepatide",
+   "a": "Type 2 diabetes",
+   "b": "Cardiovascular outcomes in type 2 diabetes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Tirzepatide\",\"a\":\"Type 2 diabetes\",\"b\":\"Cardiovascular outcomes in type 2 diabetes\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "5fe6fd4e",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.tirzepatide",
+  "title": "Tirzepatide：“Type 2 diabetes”（已上市）和“Pediatric and adolescent type 2 diabetes”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-23",
+    "series": "lilly:10k",
+    "quote": "Tirzepatide | | | Type 2 diabetes | | | Submitted | | | Submitted in the U.S. using a priority review voucher and in Europe and Japan in 2021.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm"
+   },
+   {
+    "date": "2025-08-07",
+    "series": "lilly:10q",
+    "quote": "Submitted our application for tirzepatide for pediatric and adolescent type 2 diabetes to the U.S. Food and Drug Administration (FDA) and European Commission for approval.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000204/lly-20250630.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Tirzepatide",
+   "a": "Type 2 diabetes",
+   "b": "Pediatric and adolescent type 2 diabetes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Tirzepatide\",\"a\":\"Type 2 diabetes\",\"b\":\"Pediatric and adolescent type 2 diabetes\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "98170415",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.tirzepatide",
+  "title": "Tirzepatide：“Type 2 diabetes”（已上市）和“Type 1 diabetes”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-23",
+    "series": "lilly:10k",
+    "quote": "Tirzepatide | | | Type 2 diabetes | | | Submitted | | | Submitted in the U.S. using a priority review voucher and in Europe and Japan in 2021.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm"
+   },
+   {
+    "date": "2025-08-07",
+    "series": "lilly:10q",
+    "quote": "A Phase 3 trial was initiated for tirzepatide for type 1 diabetes.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000204/lly-20250630.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Tirzepatide",
+   "a": "Type 2 diabetes",
+   "b": "Type 1 diabetes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Tirzepatide\",\"a\":\"Type 2 diabetes\",\"b\":\"Type 1 diabetes\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "4c44d536",
+  "type": "dup-indication?",
+  "co": "lilly",
+  "aid": "lilly.tirzepatide",
+  "title": "Tirzepatide：“Type 2 diabetes”（已上市）和“reduce cardiovascular risk in type 2 diabetes”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-23",
+    "series": "lilly:10k",
+    "quote": "Tirzepatide | | | Type 2 diabetes | | | Submitted | | | Submitted in the U.S. using a priority review voucher and in Europe and Japan in 2021.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947822000068/lly-20211231.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "lilly:10q",
+    "quote": "Tirzepatide (Mounjaro) | | | The FDA approved tirzepatide to reduce cardiovascular risk in type 2 diabetes.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Tirzepatide",
+   "a": "Type 2 diabetes",
+   "b": "reduce cardiovascular risk in type 2 diabetes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"lilly\",\"type\":\"same-indication\",\"asset\":\"Tirzepatide\",\"a\":\"Type 2 diabetes\",\"b\":\"reduce cardiovascular risk in type 2 diabetes\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "cbbdfa89",
+  "type": "dup-indication?",
+  "co": "pfizer",
+  "aid": "pfizer.a_pfizer_enfortumab_vedotin",
+  "title": "enfortumab vedotin：“Cisplatin-eligible muscle-invasive bladder cancer”（在研）和“MIBC bladder sparing”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "pfizer:10k",
+    "quote": "Padcev (enfortumab vedotin-ejfv)(a) | | | Cisplatin-eligible muscle-invasive bladder cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm"
+   },
+   {
+    "date": "2026-11-03",
+    "series": "pfizer:10q",
+    "quote": "LATE-STAGE CLINICAL PROGRAMS FOR ADDITIONAL USES AND DOSAGE FORMS FOR IN-LINE AND IN-REGISTRATION PRODUCTS | | | Padcev (enfortumab vedotin)(a) | | | MIBC bladder sparing",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "enfortumab vedotin",
+   "a": "Cisplatin-eligible muscle-invasive bladder cancer",
+   "b": "MIBC bladder sparing"
+  },
+  "cmd": "add ruling --json '{\"co\":\"pfizer\",\"type\":\"same-indication\",\"asset\":\"enfortumab vedotin\",\"a\":\"Cisplatin-eligible muscle-invasive bladder cancer\",\"b\":\"MIBC bladder sparing\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "d8241f88",
+  "type": "dup-indication?",
+  "co": "pfizer",
+  "aid": "pfizer.ritlecitinib",
+  "title": "ritlecitinib：“Vitiligo”（在研）和“Treatment of nonsegmental vitiligo in adults”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "pfizer:10k",
+    "quote": "Litfulo (ritlecitinib) | | | Vitiligo",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm"
+   },
+   {
+    "date": "2026-11-03",
+    "series": "pfizer:10q",
+    "quote": "Litfulo (ritlecitinib) | | | Treatment of nonsegmental vitiligo in adults | | | October 2026 (EU)",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "ritlecitinib",
+   "a": "Vitiligo",
+   "b": "Treatment of nonsegmental vitiligo in adults"
+  },
+  "cmd": "add ruling --json '{\"co\":\"pfizer\",\"type\":\"same-indication\",\"asset\":\"ritlecitinib\",\"a\":\"Vitiligo\",\"b\":\"Treatment of nonsegmental vitiligo in adults\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "7d62229e",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.a_alnylam_aln_cc5",
+  "title": "Cemdisiran：“Myasthenia gravis”（在研）和“Generalized myasthenia gravis (\"gMG\")”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Cemdisiran(l) siRNA therapeutic targeting C5 | | | | | | | | | | | | –Myasthenia gravis(c)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "Cemdisiran(k) RNAi therapeutic targeting C5 | | | | | | | | | | | | –Generalized myasthenia gravis (\"gMG\")(c)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Cemdisiran",
+   "a": "Myasthenia gravis",
+   "b": "Generalized myasthenia gravis (\"gMG\")"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Cemdisiran\",\"a\":\"Myasthenia gravis\",\"b\":\"Generalized myasthenia gravis (\"gMG\")\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "97955add",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.a_alnylam_aln_cc5",
+  "title": "Cemdisiran：“Myasthenia gravis”（在研）和“gMG (U.S. and EU)”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Cemdisiran(l) siRNA therapeutic targeting C5 | | | | | | | | | | | | –Myasthenia gravis(c)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "–gMG (U.S. and EU)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Cemdisiran",
+   "a": "Myasthenia gravis",
+   "b": "gMG (U.S. and EU)"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Cemdisiran\",\"a\":\"Myasthenia gravis\",\"b\":\"gMG (U.S. and EU)\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "29b01197",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.garetosmab",
+  "title": "Garetosmab：“FOP (U.S. and EU)”（在研）和“FOP (EU)”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Garetosmab(f) (REGN2477) Antibody to Activin A | | | | | | | | | | | | –Fibrodysplasia ossificans progressiva (\"FOP\")(c)(d)(e) | | | | | | –FOP (U.S. and EU)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "Pasatru (garetosmab)(f) Antibody to Activin A | | | | | | | | | | | | | | | | | | –FOP (EU)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Garetosmab",
+   "a": "FOP (U.S. and EU)",
+   "b": "FOP (EU)"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Garetosmab\",\"a\":\"FOP (U.S. and EU)\",\"b\":\"FOP (EU)\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "a01e0bac",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.ubamatamab",
+  "title": "Ubamatamab：“Ovarian cancer”（在研）和“High-grade serous ovarian cancer”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Ubamatamab(f) (REGN4018) Bispecific antibody targeting MUC16 and CD3 | | | | | | –Ovarian cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "Ubamatamab(f) (REGN4018) Bispecific antibody targeting MUC16 and CD3 | | | | | | –High-grade serous ovarian cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Ubamatamab",
+   "a": "Ovarian cancer",
+   "b": "High-grade serous ovarian cancer"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Ubamatamab\",\"a\":\"Ovarian cancer\",\"b\":\"High-grade serous ovarian cancer\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "a4422966",
+  "type": "dup-indication?",
+  "co": "regeneron",
+  "aid": "regeneron.ubamatamab",
+  "title": "Ubamatamab：“Ovarian cancer”（在研）和“Low-grade serous ovarian cancer (potentially pivotal study)”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "regeneron:10k",
+    "quote": "Ubamatamab(f) (REGN4018) Bispecific antibody targeting MUC16 and CD3 | | | | | | –Ovarian cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm"
+   },
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "–Low-grade serous ovarian cancer (potentially pivotal study)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "Ubamatamab",
+   "a": "Ovarian cancer",
+   "b": "Low-grade serous ovarian cancer (potentially pivotal study)"
+  },
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Ubamatamab\",\"a\":\"Ovarian cancer\",\"b\":\"Low-grade serous ovarian cancer (potentially pivotal study)\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "41f407ea",
+  "type": "dup-indication?",
+  "co": "vertex",
+  "aid": "vertex.a_vertex_suzetrigine",
+  "title": "suzetrigine：“a common form of peripheral neuropathic pain”（在研）和“a form of peripheral neuropathic pain”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-13",
+    "series": "vertex:10k",
+    "quote": "We previously initiated the first Phase 3 clinical trial evaluating suzetrigine for the treatment of people with diabetic peripheral neuropathy (“DPN”), a common form of peripheral neuropathic pain, and have initiated a second Phase 3 clinical trial evaluating suzetrigine in DPN in the fourth quarte",
+    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000056/vrtx-20251231.htm"
+   },
+   {
+    "date": "2026-11-03",
+    "series": "vertex:10q",
+    "quote": "We expect to complete enrollment in both Phase 3 clinical trials evaluating suzetrigine in diabetic peripheral neuropathy, a form of peripheral neuropathic pain, by the end of 2026 and expect to share results in mid-2027.",
+    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/vrtx-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "suzetrigine",
+   "a": "a common form of peripheral neuropathic pain",
+   "b": "a form of peripheral neuropathic pain"
+  },
+  "cmd": "add ruling --json '{\"co\":\"vertex\",\"type\":\"same-indication\",\"asset\":\"suzetrigine\",\"a\":\"a common form of peripheral neuropathic pain\",\"b\":\"a form of peripheral neuropathic pain\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "d2166b4d",
+  "type": "regression",
+  "co": "az",
+  "aid": "az.tagrisso",
+  "title": "Tagrisso · 2L EGFRm osimertinib-resistant NSCLC：az:20f 的 2024-02-20 写 p3，2025-02-18 写 p2",
+  "evidence": [
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Tagrisso ORCHARD platform study | | EGFR inhibitor + multiple novel oncology therapies | | 2nd-line EGFRm osimertinib-resistant NSCLC | | (PP) Phase II LCM | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Tagrisso ORCHARD platform study | | EGFR inhibitor + multiple novel oncology therapies | | 2nd-line EGFRm osimertinib-resistant NSCLC | | (PP) Phase II LCM | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   },
+   {
+    "date": "2026-02-24",
+    "series": "az:20f",
+    "quote": "Tagrisso combinations ORCHARD | | EGFR TKI + multiple novel ONC therapies | | (PP) Phase II LCM | | 2L EGFRm osimertinib-resistant NSCLC | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "f5c64e26",
+  "type": "regression",
+  "co": "az",
+  "aid": "az.capivasertib",
+  "title": "capivasertib · 1st-line triplet in early relapse/ET resistant locally advanced (inoperable) or metastatic breast cancer：az:20f 的 2024-02-20 写 p3，2025-02-18 写 p1",
+  "evidence": [
+   {
+    "date": "2022-02-22",
+    "series": "az:20f",
+    "quote": "capivasertib + fulvestrant + palbociclib CAPItello-292 | | AKT inhibitor + fulvestrant + CDK4/6 inhibitor | | 1st-line triplet in early relapse/ET resistant locally advanced (inoperable) or metastatic breast cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "capivasertib + fulvestrant + palbociclib CAPItello-292 | | AKT inhibitor + fulvestrant + CDK4/6 inhibitor | | 1st-line triplet in early relapse/ET resistant locally advanced (inoperable) or metastatic breast cancer | | | | >2024",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Truqap (capivasertib) + Faslodex + Palbociclib CAPItello-292 | | AKT inhibitor + fulvestrant + CDK4/6 inhibitor | | 1st-line triplet in early relapse/ET resistant locally advanced (inoperable) or metastatic breast cancer | | PhIb/III | | >2025 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "932f772b",
+  "type": "regression",
+  "co": "az",
+  "aid": "az.capivasertib",
+  "title": "capivasertib · prostate cancer：az:20f 的 2024-02-20 写 p3，2025-02-18 写 p2",
+  "evidence": [
+   {
+    "date": "2022-02-22",
+    "series": "az:20f",
+    "quote": "capivasertib | | AKT inhibitor (PP) | | prostate cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "capivasertib | | AKT inhibitor | | | | prostate cancer",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Truqap (capivasertib) | | AKT inhibitor | | prostate cancer | | Phase II LCM | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "4caacd12",
+  "type": "regression",
+  "co": "az",
+  "aid": "az.a_az_ravulizumab",
+  "title": "ravulizumab · proliferative lupus nephritis：az:20f 的 2024-02-20 写 p3，2025-02-18 写 p2",
+  "evidence": [
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Ultomiris | | anti-complement C5 mAb | | proliferative lupus nephritis or immunoglobulin A nephropathy | | Phase II LCM | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Ultomiris | | anti-complement C5 mAb | | proliferative lupus nephritis | | Phase II LCM | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "a4ae454d",
+  "type": "regression",
+  "co": "az",
+  "aid": "az.tezepelumab",
+  "title": "tezepelumab · chronic obstructive pulmonary disease：az:20f 的 2024-02-20 写 p3，2025-02-18 写 p2",
+  "evidence": [
+   {
+    "date": "2022-02-22",
+    "series": "az:20f",
+    "quote": "Tezspire (tezepelumab) | | TSLP mAb | | chronic obstructive pulmonary disease | | Phase II (PP) | | | | | | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "Tezspire COURSE | | TSLP mAb | | COPD | | (PP) Phase II | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Tezspire COURSE | | TSLP mAb | | chronic obstructive pulmonary disease | | (PP) Phase II LCM | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "5f6b5733",
+  "type": "regression",
+  "co": "az",
+  "aid": "az.trastuzumab_deruxtecan",
+  "title": "trastuzumab deruxtecan · HER2 mutant tumours：az:20f 的 2024-02-20 写 p3，2025-02-18 写 p2",
+  "evidence": [
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "Enhertu DESTINY-PanTumour01 | | HER2 targeting ADC | | HER2 mutant tumours | | (PP) Phase II |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Enhertu DESTINYPanTumour01 | | HER2 targeting ADC | | HER2 mutant tumours | | (PP) Phase II LCM | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Enhertu DESTINY-PanTumour01 | | HER2 targeting ADC | | HER2 mutant tumours | | (PP) Phase II LCM | | |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "00efa11e",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.azd0486",
+  "title": "AZD0486 · follicular lymphoma（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "AZD0486 SOUNDTRACK-F1 | | CD19/CD3 next-generation bispecific T-cell engager | | follicular lymphoma | | | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "AZD0486",
+   "a": "follicular lymphoma"
+  }
+ },
+ {
+  "id": "44637df4",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.andexxa",
+  "title": "Andexxa · acute major bleed（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Andexxa | | anti-factor Xa reversal | | acute major bleed | | | | Launched |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Andexxa",
+   "a": "acute major bleed"
+  }
+ },
+ {
+  "id": "f23f115d",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.fasenra",
+  "title": "Fasenra · chronic obstructive pulmonary disease（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Fasenra RESOLUTE | | IL-5R mAb | | chronic obstructive pulmonary disease | | (PP) | | H2 2025 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Fasenra",
+   "a": "chronic obstructive pulmonary disease"
+  }
+ },
+ {
+  "id": "23159ed2",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.imfinzi_post_sbrt",
+  "title": "Imfinzi post-SBRT · Stage I/II NSCLC（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Imfinzi post-SBRT PACIFIC-4 | | PD-L1 mAb post-SBRT | | Stage I/II NSCLC | | (PP) | | 2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Imfinzi post-SBRT",
+   "a": "Stage I/II NSCLC"
+  }
+ },
+ {
+  "id": "7c3858b5",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.imfinzi",
+  "title": "Imfinzi · 1st-line hepatocellular carcinoma（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Imfinzi + Imjudo HIMALAYA | | PD-L1 mAb + CTLA-4 mAb | | 1st-line hepatocellular carcinoma | | (PP) | | Launched |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Imfinzi",
+   "a": "1st-line hepatocellular carcinoma"
+  }
+ },
+ {
+  "id": "76d204dd",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.imfinzi",
+  "title": "Imfinzi · neoadjuvant/adjuvant gastric cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Imfinzi + FLOT MATTERHORN | | PD-L1 mAb + CTx | | neoadjuvant/adjuvant gastric cancer | | (PP) | | H2 2025 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Imfinzi",
+   "a": "neoadjuvant/adjuvant gastric cancer"
+  }
+ },
+ {
+  "id": "2ae68c2e",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.lynparza",
+  "title": "Lynparza · 1st-line endometrial cancer（filed）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Lynparza + Imfinzi DUO-E | | PARP inhibitor + PD-L1 mAb | | 1st-line endometrial cancer | | (PP) | | Submitted |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Lynparza",
+   "a": "1st-line endometrial cancer"
+  }
+ },
+ {
+  "id": "f6546817",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.lynparza",
+  "title": "Lynparza · 1st-line ovarian cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Lynparza + Imfinzi + bevacizumab DUO-O | | PARP inhibitor + PD-L1 mAb + VEGF inhibitor | | 1st-line ovarian cancer | | ( PP) | | H1 2024 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Lynparza",
+   "a": "1st-line ovarian cancer"
+  }
+ },
+ {
+  "id": "de1c28d7",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.saphnelo",
+  "title": "Saphnelo · CLE（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Saphnelo LAVENDER | | type I IFN receptor mAb | | CLE | | (PP) | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Saphnelo",
+   "a": "CLE"
+  }
+ },
+ {
+  "id": "e8ed73d9",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.voydeya",
+  "title": "Voydeya · certain adults with PNH as add-on therapy to ravulizumab or eculizumab（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Voydeya17 (danicopan) | | A first-in-class oral, Factor D complement inhibitor for certain adults with PNH as add-on therapy to ravulizumab or eculizumab.",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Voydeya",
+   "a": "certain adults with PNH as add-on therapy to ravulizumab or eculizumab"
+  }
+ },
+ {
+  "id": "9c1363b2",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.asfotase_alfa",
+  "title": "asfotase alfa · patients with hypophosphatasia（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Strensiq (asfotase alfa) | | A targeted enzyme replacement therapy for patients with hypophosphatasia.",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "asfotase alfa",
+   "a": "patients with hypophosphatasia"
+  }
+ },
+ {
+  "id": "2ff21e1f",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.camizestrant",
+  "title": "camizestrant · ER+/HER2- early breast cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "camizestrant +/- abemaciclib CAMBRIA-2 | | selective estrogen receptor degrader + CDK4/6 inhibitor | | ER+/HER2- early breast cancer | | | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "camizestrant",
+   "a": "ER+/HER2- early breast cancer"
+  }
+ },
+ {
+  "id": "e98c258e",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.camizestrant",
+  "title": "camizestrant · HR+ HER2- extended adjuvant breast cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "camizestrant CAMBRIA-1 | | selective estrogen receptor degrader | | HR+ HER2- extended adjuvant breast cancer | | | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "camizestrant",
+   "a": "HR+ HER2- extended adjuvant breast cancer"
+  }
+ },
+ {
+  "id": "75a9670d",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.capivasertib",
+  "title": "capivasertib · 2nd-line and beyond in AI resistant locally advanced (inoperable) or metastatic breast cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Truqap + Faslodex CAPItello-291 | | AKT inhibitor + fulvestrant | | 2nd-line and beyond in AI resistant locally advanced (inoperable) or metastatic breast cancer | | | | Launched |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "capivasertib",
+   "a": "2nd-line and beyond in AI resistant locally advanced (inoperable) or metastatic breast cancer"
+  }
+ },
+ {
+  "id": "3e8082bd",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.capivasertib",
+  "title": "capivasertib · mCRPC prostate cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Truqap + docetaxel CAPItello-280 | | AKT inhibitor + docetaxel | | mCRPC prostate cancer | | | | 2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "capivasertib",
+   "a": "mCRPC prostate cancer"
+  }
+ },
+ {
+  "id": "653d80f0",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.ceralasertib",
+  "title": "ceralasertib · NSCLC（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "ceralasertib +Imfinzi LATIFY | | ATR inhibitor + PDL-1 mAb | | NSCLC | | | | H2 2025 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "ceralasertib",
+   "a": "NSCLC"
+  }
+ },
+ {
+  "id": "28ac9215",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan · 1L metastatic NSCLC without actionable genomic alterations and PD-L1 TPS ≥50%（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "datopotamab deruxtecan TROPION-Lung01 | | TROP2 ADC | | 2L+ NSCLC with or without actionable genomic alterations | | (PP) | | H1 2024 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "1L metastatic NSCLC without actionable genomic alterations and PD-L1 TPS ≥50%"
+  }
+ },
+ {
+  "id": "d0d20dc3",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan · 2-3L HR+ HER2- breast cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Datroway (datopotamab deruxtecan) TROPION-Breast01 | | TROP2 ADC | | 2-3L HR+ HER2- breast cancer | | (PP) | | Launched |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "2-3L HR+ HER2- breast cancer"
+  }
+ },
+ {
+  "id": "6e4b322c",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan · L NSCLC PD-L1 <50% non-squamous（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Datroway + pembrolizumab TROPION-Lung07 | | TROP2 ADC | | L NSCLC PD-L1 <50% non-squamous | | (PP) | | 2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "L NSCLC PD-L1 <50% non-squamous"
+  }
+ },
+ {
+  "id": "30638f92",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan · Stage I adenocarcinoma NSCLC who are ctDNA-positive or have high-risk pathological features（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Datroway + rilvegostomig TROPION-Lung12 | | TROP2 ADC + PD-1/TIGIT bispecific mAb | | Stage I adenocarcinoma NSCLC who are ctDNA-positive or have high-risk pathological features | | (PP) | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "Stage I adenocarcinoma NSCLC who are ctDNA-positive or have high-risk pathological features"
+  }
+ },
+ {
+  "id": "c319eb58",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan · adjuvant residual disease triple negative breast cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Datroway +/- Imfinzi TROPION-Breast03 | | TROP2 ADC +/- PD-L1 | | adjuvant residual disease triple negative breast cancer | | (PP) | | 2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "adjuvant residual disease triple negative breast cancer"
+  }
+ },
+ {
+  "id": "4168d272",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan · including TKIs and platinum-based chemotherapy（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Datroway TROPION-Lung05 | | TROP2 ADC | | advanced or metastatic NSCLC with an EGFR mutation and progressed on prior systemic therapies, including TKIs and platinum-based chemotherapy | | (PP) | | Accepted |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "including TKIs and platinum-based chemotherapy"
+  }
+ },
+ {
+  "id": "d699d3a0",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan · locally advanced or metastatic non-squamous NSCLC with high PD-L1 expression (TC ≥50%) and without actionable genomic alterations（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Datroway + rilvegostomig TROPION-Lung10 | | TROP2 ADC + PD-1/TIGIT bispecific mAb | | locally advanced or metastatic non-squamous NSCLC with high PD-L1 expression (TC ≥50%) and without actionable genomic alterations | | (PP) | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "locally advanced or metastatic non-squamous NSCLC with high PD-L1 expression (TC ≥50%) and without actionable genomic alterations"
+  }
+ },
+ {
+  "id": "06f0c2c6",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.datopotamab_deruxtecan",
+  "title": "datopotamab deruxtecan · neoadjuvant/adjuvant triple negative or HR-low/HER2-negative breast cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Datroway +/- Imfinzi TROPION-Breast04 | | TROP2 ADC +/- PD-L1 | | neoadjuvant/adjuvant triple negative or HR-low/HER2-negative breast cancer | | (PP) | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "datopotamab deruxtecan",
+   "a": "neoadjuvant/adjuvant triple negative or HR-low/HER2-negative breast cancer"
+  }
+ },
+ {
+  "id": "7aa5f2a3",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.eculizumab",
+  "title": "eculizumab · atypical haemolytic uraemic syndrome（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Soliris (eculizumab) | | A C5 complement inhibitor for the treatment of paroxysmal nocturnal haemoglobinuria, atypical haemolytic uraemic syndrome, generalised myasthenia gravis and neuromyelitis optica spectrum disorder.",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "eculizumab",
+   "a": "atypical haemolytic uraemic syndrome"
+  }
+ },
+ {
+  "id": "a237f4d8",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.eculizumab",
+  "title": "eculizumab · generalised myasthenia gravis and neuromyelitis optica spectrum disorder（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Soliris (eculizumab) | | A C5 complement inhibitor for the treatment of paroxysmal nocturnal haemoglobinuria, atypical haemolytic uraemic syndrome, generalised myasthenia gravis and neuromyelitis optica spectrum disorder.",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "eculizumab",
+   "a": "generalised myasthenia gravis and neuromyelitis optica spectrum disorder"
+  }
+ },
+ {
+  "id": "19f9b375",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.eculizumab",
+  "title": "eculizumab · paroxysmal nocturnal haemoglobinuria（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Soliris (eculizumab) | | A C5 complement inhibitor for the treatment of paroxysmal nocturnal haemoglobinuria, atypical haemolytic uraemic syndrome, generalised myasthenia gravis and neuromyelitis optica spectrum disorder.",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "eculizumab",
+   "a": "paroxysmal nocturnal haemoglobinuria"
+  }
+ },
+ {
+  "id": "9e655f78",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.a_az_ravulizumab",
+  "title": "ravulizumab · atypical haemolytic uraemic syndrome (aHUS)（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Ultomiris (ravulizumab) | | A long-acting C5 complement inhibitor for the treatment of paroxysmal nocturnal haemoglobinuria (PNH), atypical haemolytic uraemic syndrome (aHUS), generalised myasthenia gravis (gMG) and neuromyelitis optica spectrum disorder (NMOSD).",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "ravulizumab",
+   "a": "atypical haemolytic uraemic syndrome (aHUS)"
+  }
+ },
+ {
+  "id": "242c6eb6",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.a_az_ravulizumab",
+  "title": "ravulizumab · generalised myasthenia gravis (gMG) and neuromyelitis optica spectrum disorder (NMOSD)（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Ultomiris (ravulizumab) | | A long-acting C5 complement inhibitor for the treatment of paroxysmal nocturnal haemoglobinuria (PNH), atypical haemolytic uraemic syndrome (aHUS), generalised myasthenia gravis (gMG) and neuromyelitis optica spectrum disorder (NMOSD).",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "ravulizumab",
+   "a": "generalised myasthenia gravis (gMG) and neuromyelitis optica spectrum disorder (NMOSD)"
+  }
+ },
+ {
+  "id": "a4d26e9d",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.a_az_ravulizumab",
+  "title": "ravulizumab · generalised myasthenia gravis（filed）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Ultomiris | | anti-complement C5 mAb | | generalised myasthenia gravis | | | | Launched |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "ravulizumab",
+   "a": "generalised myasthenia gravis"
+  }
+ },
+ {
+  "id": "4a4e9af4",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.a_az_ravulizumab",
+  "title": "ravulizumab · paroxysmal nocturnal haemoglobinuria (PNH)（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Ultomiris (ravulizumab) | | A long-acting C5 complement inhibitor for the treatment of paroxysmal nocturnal haemoglobinuria (PNH), atypical haemolytic uraemic syndrome (aHUS), generalised myasthenia gravis (gMG) and neuromyelitis optica spectrum disorder (NMOSD).",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "ravulizumab",
+   "a": "paroxysmal nocturnal haemoglobinuria (PNH)"
+  }
+ },
+ {
+  "id": "a251cd53",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.a_az_azd2936",
+  "title": "rilvegostomig · non-squamous NSCLC 1L（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "rilvegostomig ARTEMIDE-Lung03 | | PD-1/TIGIT bispecific mAb | | non-squamous NSCLC 1L | | (PP) | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "rilvegostomig",
+   "a": "non-squamous NSCLC 1L"
+  }
+ },
+ {
+  "id": "3ff25907",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.a_az_azd2936",
+  "title": "rilvegostomig · squamous NSCLC 1L（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "rilvegostomig ARTEMIDE-Lung02 | | PD-1/TIGIT bispecific mAb | | squamous NSCLC 1L | | (PP) | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "rilvegostomig",
+   "a": "squamous NSCLC 1L"
+  }
+ },
+ {
+  "id": "e5587f5d",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.a_az_azd5305",
+  "title": "saruparib · BRCA/PALB2m HR+ve metastatic breast cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "saruparib EvoPAR-Breast01 | | PARP1Sel | | BRCA/PALB2m HR+ve metastatic breast cancer | | | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "saruparib",
+   "a": "BRCA/PALB2m HR+ve metastatic breast cancer"
+  }
+ },
+ {
+  "id": "532ff881",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.a_az_azd5305",
+  "title": "saruparib · metastatic castration-sensitive prostate cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "saruparib EvoPAR-Prostate01 | | PARP1Sel | | metastatic castration-sensitive prostate cancer | | | | >2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "saruparib",
+   "a": "metastatic castration-sensitive prostate cancer"
+  }
+ },
+ {
+  "id": "6e7951f9",
+  "type": "unlisted",
+  "co": "az",
+  "aid": "az.a_az_azd0901",
+  "title": "sonesitatug vedotin · gastric 2L+（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "AZD0901 CLARITY-Gastric01 | | CLDN18.2 MMAE ADC | | gastric 2L+ | | | | 2026 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "sonesitatug vedotin",
+   "a": "gastric 2L+"
+  }
+ },
+ {
+  "id": "b1768a21",
+  "type": "unlisted",
+  "co": "lilly",
+  "aid": "lilly.a_lilly_ly3209590",
+  "title": "Insulin Efsitora Alfa · Type 1 and type 2 diabetes（p3）在 2026-02-12 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2024-08-08",
+    "series": "lilly:10q",
+    "quote": "Insulin Efsitora Alfa | | | Type 1 and type 2 diabetes | | | Phase 3 | | | Announced in 2024 that two Phase 3 trials met primary endpoints.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000187/lly-20240630.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Insulin Efsitora Alfa",
+   "a": "Type 1 and type 2 diabetes"
+  }
+ },
+ {
+  "id": "30a18385",
+  "type": "unlisted",
+  "co": "lilly",
+  "aid": "lilly.a_lilly_ly3372993",
+  "title": "Remternetug · Early Alzheimer's disease（p3）在 2026-02-12 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2023-04-27",
+    "series": "lilly:10q",
+    "quote": "Remternetug | | | Early Alzheimer's disease | | | Phase III | | | Phase III trial is ongoing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947823000162/lly-20230331.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Remternetug",
+   "a": "Early Alzheimer's disease"
+  }
+ },
+ {
+  "id": "d32a3dc6",
+  "type": "source-conflict",
+  "co": "az",
+  "aid": "az.breztri",
+  "title": "Breztri · asthma：2025-11-06 几个来源说法不同（az:6k approved；az:6k filed）",
+  "evidence": [
+   {
+    "date": "2023-02-21",
+    "series": "az:20f",
+    "quote": "Airsupra (PT010) | | ICS/SABA | | asthma | | (PP) | | Approved",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
+   },
+   {
+    "date": "2024-02-20",
+    "series": "az:20f",
+    "quote": "Breztri/Trixeo (PT010) KALOS LOGOS | | LABA/LAMA/ICS | | asthma | | | | 2025 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm"
+   },
+   {
+    "date": "2025-02-18",
+    "series": "az:20f",
+    "quote": "Breztri/Trixeo (PT010) KALOS LOGOS | | LABA/LAMA/ICS | | asthma | | Breztri in Japan, China and the US. Trixeo in the EU. | | H1 2025 |",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm"
+   }
+  ],
+  "suggest": "以完整清单为准；需要的话忽略错的那一行",
+  "cmd": ""
+ },
+ {
+  "id": "12e178ac",
+  "type": "source-conflict",
+  "co": "regeneron",
+  "aid": "regeneron.garetosmab",
+  "title": "Garetosmab · FOP (EU)：2026-10-30 几个来源说法不同（regeneron:10q filed；regeneron:8k approved）",
+  "evidence": [
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "Pasatru (garetosmab)(f) Antibody to Activin A | | | | | | | | | | | | | | | | | | –FOP (EU)",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "以完整清单为准；需要的话忽略错的那一行",
+  "cmd": ""
+ },
+ {
+  "id": "982df4ef",
+  "type": "quality",
+  "co": "abbvie",
+  "title": "abbvie:10k 2026-02-20：原文核对丢弃了 6 / 18 行",
+  "evidence": [
+   {
+    "date": "2026-02-20",
+    "series": "abbvie:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "abb678e8",
+  "type": "quality",
+  "co": "az",
+  "title": "az:20f 2022-02-22：原文核对丢弃了 72 / 171 行",
+  "evidence": [
+   {
+    "date": "2022-02-22",
+    "series": "az:20f",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "cfcd79cc",
+  "type": "quality",
+  "co": "beone",
+  "title": "beone:10k 2026-02-26：原文核对丢弃了 27 / 73 行",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "beone:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "92aba9a6",
+  "type": "quality",
+  "co": "beone",
+  "title": "beone:pipeline-pdf 2026-12-07：原文核对丢弃了 24 / 72 行",
+  "evidence": [
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "55732a03",
+  "type": "quality",
+  "co": "bms",
+  "title": "bms:10k 2026-02-11：原文核对丢弃了 64 / 164 行",
+  "evidence": [
+   {
+    "date": "2026-02-11",
+    "series": "bms:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "440a63f6",
+  "type": "quality",
+  "co": "gilead",
+  "title": "gilead:10k 2026-02-24：原文核对丢弃了 10 / 31 行",
+  "evidence": [
+   {
+    "date": "2026-02-24",
+    "series": "gilead:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/gild-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "956f9b71",
+  "type": "quality",
+  "co": "novartis",
+  "title": "novartis:20f 2026-02-04：原文核对丢弃了 45 / 50 行",
+  "evidence": [
+   {
+    "date": "2026-02-04",
+    "series": "novartis:20f",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "a8cba971",
+  "type": "quality",
+  "co": "pfizer",
+  "title": "pfizer:10k 2026-02-26：原文核对丢弃了 25 / 53 行",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "pfizer:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "1cb827a1",
+  "type": "quality",
+  "co": "regeneron",
+  "title": "regeneron:10q 2026-10-30：原文核对丢弃了 23 / 76 行",
+  "evidence": [
+   {
+    "date": "2026-10-30",
+    "series": "regeneron:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "ef18d517",
+  "type": "quality",
+  "co": "sinobiopharm",
+  "title": "sinobiopharm:hkex 2026-04-29：原文核对丢弃了 12 / 23 行",
+  "evidence": [
+   {
+    "date": "2026-04-29",
+    "series": "sinobiopharm:hkex",
+    "quote": "",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042901036.pdf"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "96bd4e3d",
+  "type": "quality",
+  "co": "vertex",
+  "title": "vertex:10k 2026-02-13：原文核对丢弃了 18 / 28 行",
+  "evidence": [
+   {
+    "date": "2026-02-13",
+    "series": "vertex:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000056/vrtx-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ }
+]

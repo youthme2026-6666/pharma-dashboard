@@ -1,0 +1,35 @@
+{
+ "v": 2,
+ "series": "az:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495426006251/a1370k.htm",
+  "title": "6-K 业绩公告（2026-06-29）",
+  "date": "2026-06-29",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 2,
+  "at": "2026-12-07T17:21:21Z"
+ },
+ "chars": 18568,
+ "chunks": 1,
+ "dropped": {
+  "适应证不在引用里": 1
+ },
+ "rows": [],
+ "dropped_samples": [
+  {
+   "asset": "Enhertu (trastuzumab deruxtecan)",
+   "indication": "HER2-positive metastatic solid tumours",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "DESTINY-PanTumor02; DESTINY-Lung01; DESTINY-CRC02",
+   "note": "欧盟批准Enhertu单药用于既治HER2阳性不可切除或转移性实体瘤成人患者。",
+   "quote": "AstraZeneca and Daiichi Sankyo's Enhertu (trastuzumab deruxtecan) has been approved in the European Union (EU) as a monotherapy for the treatment of adult patients with unresectable or metastatic HER2-positive (immunohistochemistry [IHC] 3+) solid tumours who have received prior treatment and who have no satisfactory treatment options.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}
