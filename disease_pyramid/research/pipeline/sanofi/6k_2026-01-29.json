@@ -1,0 +1,641 @@
+{
+ "v": 2,
+ "series": "sanofi:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140426000001/pressreleaseq42025english.htm",
+  "title": "6-K 业绩公告（2026-01-29）",
+  "date": "2026-01-29",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:05:35Z"
+ },
+ "chars": 102883,
+ "chunks": 8,
+ "dropped": {
+  "适应证不在引用里": 6,
+  "阶段原文不在引用和前面的表头里": 7,
+  "引用不在原文里": 28
+ },
+ "rows": [
+  {
+   "asset": "amlitelimab",
+   "asset_raw": "amlitelimab",
+   "indication": "AD",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "COAST 2",
+   "quote": "Positive phase 3 readouts: amlitelimab program in AD (COAST 2, SHORE) and Dupixent in AFRS",
+   "event": "readout+",
+   "note": "amlitelimab在AD三期COAST 2试验中达主要终点。"
+  },
+  {
+   "asset": "amlitelimab",
+   "asset_raw": "amlitelimab",
+   "indication": "AD",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "SHORE",
+   "quote": "Positive phase 3 readouts: amlitelimab program in AD (COAST 2, SHORE) and Dupixent in AFRS",
+   "event": "readout+",
+   "note": "amlitelimab在AD三期SHORE试验中达主要终点。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "AFRS",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Positive phase 3 readouts: amlitelimab program in AD (COAST 2, SHORE) and Dupixent in AFRS\nTolebrutinib in PPMS did not meet the primary endpoint",
+   "event": "readout+",
+   "note": "Dupixent在AFRS三期试验中获得阳性结果。"
+  },
+  {
+   "asset": "Tolebrutinib",
+   "asset_raw": "Tolebrutinib",
+   "indication": "PPMS",
+   "quote": "Tolebrutinib in PPMS did not meet the primary endpoint",
+   "event": "readout-",
+   "note": "tolebrutinib在PPMS试验未达到主要终点。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "CSU",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "The European Commission (EC) approved Dupixent for the treatment of moderate-to-severe chronic spontaneous urticaria (CSU) in adult and adolescent patients 12 years and above with inadequate response to histamine-1 antihistamines and who are naive to anti-immunoglobulin-E (IgE) therapy for CSU.",
+   "event": "approval",
+   "note": "欧盟批准Dupixent用于中重度CSU治疗。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "AFRS",
+   "region": "US",
+   "quote": "The US Food and Drug Administration (FDA) accepted for priority review the supplemental biologics license application (sBLA) for Dupixent in AFRS with a target action date of February 28, 2026.",
+   "event": "filing",
+   "note": "FDA已受理Dupixent用于AFRS的优先审评补充BLA。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "AFRS",
+   "phase_raw": "priority review",
+   "region": "US",
+   "quote": "Dupixent – AFRS – priority review (US)",
+   "event": "other",
+   "note": "FDA授予Dupixent在AFRS适应症优先审评资格。"
+  },
+  {
+   "asset": "Tzield/Teizeild",
+   "asset_raw": "Tzield/Teizeild",
+   "indication": "stage 2 T1D",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "trial": "TN-10",
+   "quote": "The EC approved Teizeild to delay the onset of stage 3 type 1 diabetes (T1D) in adult and paediatric patients eight years of age and older with stage 2 T1D.",
+   "event": "approval",
+   "note": "欧盟批准Teizeild用于延缓2期T1D进展至3期。"
+  },
+  {
+   "asset": "Tzield",
+   "asset_raw": "Tzield",
+   "indication": "stage 2 T1D",
+   "region": "US",
+   "quote": "The FDA accepted for priority review the sBLA for Tzield to expand the current age indication from eight years and above, to as young as one year old and above to delay the onset of stage 3 T1D in patients diagnosed with stage 2 T1D.",
+   "event": "filing",
+   "note": "FDA已受理Tzield扩大年龄段用于2期T1D的优先审评sBLA。"
+  },
+  {
+   "asset": "Cerezyme",
+   "asset_raw": "Cerezyme",
+   "indication": "GD3",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "The FDA approved the extension of indication for Cerezyme to include systemic manifestations of Gaucher disease type 3 (GD3), building on Cerezyme’s long-standing approval for GD1.",
+   "event": "approval",
+   "note": "FDA批准Cerezyme扩展适应症至3型戈谢病系统表现。"
+  },
+  {
+   "asset": "amlitelimab",
+   "asset_raw": "amlitelimab",
+   "indication": "AFRS",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Phase 3 data readouts | | | Dupixent –AFRS – primary endpoint met amlitelimab – AD program (COAST 2, SHORE) – positive results tolebrutinib – PPMS – primary endpoint not met",
+   "event": "readout+",
+   "note": "amlitelimab在AFRS三期数据表中列为主要终点达成。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "AFRS",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "LIBERTY-AFRS-AIMS",
+   "quote": "Phase 3 data readouts | | | Dupixent –AFRS – primary endpoint met",
+   "event": "readout+",
+   "note": "摘要表中标明Dupixent在AFRS三期试验达到主要终点。"
+  },
+  {
+   "asset": "Cablivi",
+   "asset_raw": "Cablivi",
+   "indication": "aTTP",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "The FDA approved under priority review the extension of indication for Cablivi in aTTP to include the treatment of children aged 12 years and older, in combination with plasma exchange and immunosuppressive therapy.",
+   "event": "approval",
+   "note": "FDA优先审评批准Cablivi在aTTP扩展至≥12岁儿童。"
+  },
+  {
+   "asset": "Qfitlia (fitusiran)",
+   "asset_raw": "Qfitlia (fitusiran)",
+   "indication": "haemophilia",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "quote": "The NMPA in China approved Qfitlia for haemophilia. Qfitlia is the first antithrombin (AT)-lowering therapy for routine prophylaxis in people with haemophilia.",
+   "event": "approval",
+   "note": "中国NMPA批准Qfitlia用于血友病预防治疗。"
+  },
+  {
+   "asset": "tolebrutinib",
+   "asset_raw": "tolebrutinib",
+   "indication": "non-relapsing secondary progressive multiple sclerosis (nrSPMS)",
+   "region": "US",
+   "quote": "In late December, the FDA issued a complete response letter for the new drug application of tolebrutinib to treat non-relapsing secondary progressive multiple sclerosis (nrSPMS).",
+   "event": "other",
+   "note": "FDA就tolebrutinib治疗nrSPMS的新药申请发出完全回复信。"
+  },
+  {
+   "asset": "Nuvaxovid (COVID-19)",
+   "asset_raw": "Nuvaxovid (COVID-19)",
+   "indication": "COVID-19",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "Novavax completed the transfer of the US marketing authorisation for the COVID-19 vaccine, Nuvaxovid to Sanofi, enabling Sanofi to take full responsibility for commercial and regulatory activities.",
+   "event": "other",
+   "note": "Novavax已将Nuvaxovid美国上市许可转移给赛诺菲。"
+  },
+  {
+   "asset": "SP0087 (rabies)",
+   "asset_raw": "SP0087 (rabies)",
+   "indication": "prevention of rabies",
+   "region": "EU",
+   "quote": "In October 2025, the EMA accepted for review the regulatory submission of the new vero cell-based vaccine for the prevention of rabies.",
+   "event": "filing",
+   "note": "EMA已受理SP0087用于预防狂犬病的上市申请。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Qfitlia",
+   "indication": "haemophilia A and B",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Qfitlia于2025年3月在美国获批。",
+   "quote": "We launched three new medicines and vaccines: Qfitlia, Wayrilz, and Nuvaxovid, providing innovative options to patients with rare diseases and COVID-19 prevention.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wayrilz",
+   "indication": "immune thrombocytopenia",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Wayrilz于2025年8月在美国获批。",
+   "quote": "Wayrilz (immune thrombocytopenia) sales were €6 million, all in the US, following approval in August 2025.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Nuvaxovid",
+   "indication": "COVID-19 prevention",
+   "event": "approval",
+   "region": "",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Nuvaxovid在报告期内获得上市批准。",
+   "quote": "We launched three new medicines and vaccines: Qfitlia, Wayrilz, and Nuvaxovid, providing innovative options to patients with rare diseases and COVID-19 prevention.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "bronchial asthma in children aged 6 to 11 years with severe or refractory disease whose symptoms are inadequately controlled with existing therapy",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "VOYAGE",
+   "note": "日本批准Dupixent用于6至11岁重度或难治性哮喘。",
+   "quote": "The Ministry of Health, Labour and Welfare in Japan granted marketing and manufacturing authorisation for Dupixent for the treatment of bronchial asthma in children aged 6 to 11 years with severe or refractory disease whose symptoms are inadequately controlled with existing therapy.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "allergic fungal rhinosinusitis (AFRS)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "LIBERTY-AFRS-AIMS",
+   "note": "Dupixent在AFRS三期试验达到主要和次要终点。",
+   "quote": "Positive results from the pivotal LIBERTY-AFRS-AIMS phase 3 study ... with allergic fungal rhinosinusitis (AFRS) ... demonstrated significant improvements in signs and symptoms of disease across all primary and secondary endpoints... compared to placebo.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Tzield",
+   "indication": "stage 2 T1D",
+   "event": "other",
+   "region": "US",
+   "phase": "priority review",
+   "trial": "",
+   "note": "FDA授予Tzield用于2期T1D儿童的优先审评资格。",
+   "quote": "Tzield – T1D, stage 2, delay onset of stage 3 children – priority review (US)",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Cablivi",
+   "indication": "aTTP",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "",
+   "note": "中国NMPA批准Cablivi用于获得性TTP。",
+   "quote": "The National Medical Products Administration (NMPA) in China approved Cablivi for acquired thrombotic thrombocytopenic purpura, an ultra-rare blood disease.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Cablivi",
+   "indication": "aTTP children",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "美国批准Cablivi用于儿童aTTP。",
+   "quote": "Regulatory approvals | | | ... Cablivi – aTTP children (US)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Qfitlia",
+   "indication": "haemophilia",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "",
+   "note": "中国批准Qfitlia用于血友病治疗。",
+   "quote": "Regulatory approvals | | | ... Qfitlia – haemophilia (CN)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wayrilz",
+   "indication": "ITP",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准Wayrilz用于ITP。",
+   "quote": "Regulatory approvals | | | ... Wayrilz – ITP (EU)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Myqorzo",
+   "indication": "hypertrophic cardiomyopathy",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "",
+   "note": "中国批准Myqorzo用于肥厚型心肌病。",
+   "quote": "Regulatory approvals | | | ... Myqorzo – hypertrophic cardiomyopathy (CN)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Redemplo",
+   "indication": "familial chylomicronaemia syndrome",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "",
+   "note": "中国批准Redemplo用于家族性乳糜微粒血症综合征。",
+   "quote": "Regulatory approvals | | | ... Redemplo – familial chylomicronaemia syndrome (CN)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "CSU",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Dupixent在摘要表中列为CSU欧盟审批获批。",
+   "quote": "Regulatory approvals | | | Dupixent – CSU (EU)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "asthma children",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Dupixent在日本儿童哮喘适应症获批。",
+   "quote": "Regulatory approvals | | | Dupixent – asthma children (JP)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Teizeild",
+   "indication": "T1D, stage 2, delay onset of stage 3",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Teizeild在欧盟获批用于延缓2期T1D进展。",
+   "quote": "Regulatory approvals | | | ... Teizeild – T1D, stage 2, delay onset of stage 3 (EU)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "CSU children",
+   "event": "filing",
+   "region": "JP",
+   "phase": "",
+   "trial": "",
+   "note": "日本已受理Dupixent用于CSU儿童的监管申请。",
+   "quote": "Regulatory submission acceptances | | | Dupixent – CSU children (JP)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Tzield",
+   "indication": "T1D, stage 2, delay onset of stage 3 children",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "美国受理Tzield用于儿童2期T1D的优先审评申请。",
+   "quote": "Regulatory submission acceptances | | | ... Tzield – T1D, stage 2, delay onset of stage 3 children (US, priority review)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "SP0087",
+   "indication": "rabies",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "欧盟已受理SP0087狂犬病相关的上市申请。",
+   "quote": "Regulatory submission acceptances | | | ... SP0087 – rabies (EU)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "amlitelimab",
+   "indication": "AD program",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "COAST 2; SHORE",
+   "note": "amlitelimab在COAST 2和SHORE两项AD三期试验获阳性结果。",
+   "quote": "Phase 3 data readouts | | | ... amlitelimab – AD program (COAST 2, SHORE) – positive results",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "tolebrutinib",
+   "indication": "PPMS",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "tolebrutinib在PPMS三期试验未达到主要终点。",
+   "quote": "Phase 3 data readouts | | | ... tolebrutinib – PPMS – primary endpoint not met",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "amlitelimab",
+   "indication": "moderate-to-severe AD",
+   "event": "readout+",
+   "region": "US",
+   "phase": "Phase 3",
+   "trial": "SHORE",
+   "note": "SHORE研究中amlitelimab在美国估计量下达成所有主要与关键次要终点。",
+   "quote": "Specifically, in the SHORE study, amlitelimab... met all primary and key secondary endpoints compared to placebo plus TCS with or without TCI at Week 24, across both US and EU estimands.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "amlitelimab",
+   "indication": "moderate-to-severe AD",
+   "event": "readout+",
+   "region": "US",
+   "phase": "Phase 3",
+   "trial": "COAST 2",
+   "note": "COAST 2中amlitelimab在美国参考国家达成主要终点。",
+   "quote": "In the COAST 2 study, amlitelimab monotherapy dosed either Q4W or Q12W met the primary endpoint ... compared to placebo at Week 24, as assessed for the US and US reference countries.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "amlitelimab",
+   "indication": "moderate-to-severe AD",
+   "event": "readout-",
+   "region": "EU",
+   "phase": "Phase 3",
+   "trial": "COAST 2",
+   "note": "COAST 2中amlitelimab在欧盟参考国家未达统计学显著的共同主要终点。",
+   "quote": "For the EU and EU reference countries, amlitelimab dosed either Q4W or Q12W did not achieve statistical significance for the co-primary endpoints of proportion of patients achieving vIGA-AD 0/1 and EASI-75 compared to placebo.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "amlitelimab",
+   "indication": "moderate-to-severe AD",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "ATLANTIS",
+   "note": "ATLANTIS二期初步分析显示amlitelimab至52周持续改善皮损。",
+   "quote": "In addition, a preliminary analysis of the ongoing, open-label ATLANTIS phase 2 study ... indicated that amlitelimab dosed Q4W progressively improved skin clearance and disease severity beyond Week 24 to Week 52...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "duvakitug",
+   "indication": "CD",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "STARSCAPE-1",
+   "note": "duvakitug在STARSCAPE-1克罗恩病三期试验开始给首例患者给药。",
+   "quote": "Two studies will assess this potential new medicine in Crohn’s disease (CD), STARSCAPE-1 (clinical study identifier: NCT07184931) ... Four phase 3 studies of two dose regimens of duvakitug compared with placebo commenced dosing the first patient in inflammatory bowel disease.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "duvakitug",
+   "indication": "CD",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "STARSCAPE-2",
+   "note": "duvakitug在STARSCAPE-2克罗恩病三期试验开始给首例患者给药。",
+   "quote": "Two studies will assess this potential new medicine in Crohn’s disease (CD), ... STARSCAPE-2 (clinical study identifier: NCT07184944) ... commenced dosing the first patient in inflammatory bowel disease.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "duvakitug",
+   "indication": "UC",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "SUNSCAPE-1",
+   "note": "duvakitug在SUNSCAPE-1溃疡性结肠炎三期试验开始给首例患者给药。",
+   "quote": "... and two new studies in ulcerative colitis (UC), SUNSCAPE-1 (clinical study identifier: NCT07184996 and SUNSCAPE-2 (clinical study identifier: NCT07185009). Four phase 3 studies ... commenced dosing the first patient in inflammatory bowel disease.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "duvakitug",
+   "indication": "UC",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "SUNSCAPE-2",
+   "note": "duvakitug在SUNSCAPE-2溃疡性结肠炎三期试验开始给首例患者给药。",
+   "quote": "Four phase 3 studies of two dose regimens of duvakitug compared with placebo commenced dosing the first patient in inflammatory bowel disease. ... SUNSCAPE-2 (clinical study identifier: NCT07185009).",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wayrilz",
+   "indication": "IgG4-related diseases",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "RILIEF",
+   "note": "Wayrilz在RILIEF三期研究中启动针对IgG4相关疾病的试验。",
+   "quote": "Phase 3 study starts | | | ... Wayrilz – IgG4-related diseases (RILIEF)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Tzield",
+   "indication": "T1D, stage 2, delay onset of stage 3 children",
+   "event": "other",
+   "region": "US",
+   "phase": "priority review",
+   "trial": "",
+   "note": "摘要表再次确认Tzield儿童2期T1D获优先审评资格。",
+   "quote": "Regulatory designations | | | ... Tzield – T1D, stage 2, delay onset of stage 3 children – priority review (US)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "efdoralprin alfa",
+   "indication": "AATD emphysema",
+   "event": "other",
+   "region": "EU",
+   "phase": "orphan",
+   "trial": "",
+   "note": "欧盟授予efdoralprin alfa用于AATD肺气肿的孤儿药资格。",
+   "quote": "Regulatory designations | | | ... efdoralprin alfa – AATD emphysema – orphan (EU)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wayrilz (rilzabrutinib)",
+   "indication": "immune thrombocytopenia (ITP)",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "LUNA 3",
+   "note": "欧盟委员会批准Wayrilz用于难治性ITP成人患者。",
+   "quote": "The EC approved Wayrilz as a new treatment for immune thrombocytopenia (ITP) in adult patients who are refractory to other treatments. ... The approval was based on the pivotal LUNA 3 phase 3 study",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wayrilz (rilzabrutinib)",
+   "indication": "IgG4-RD",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "RILIEF",
+   "note": "Wayrilz在IgG4-RD的RILIEF三期试验开始给药。",
+   "quote": "A new phase 3 study of Wayrilz commenced dosing patients with IgG4-RD, RILIEF (clinical study identifier: NCT07190196).",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "SAR447537 (efdoralprin alfa)",
+   "indication": "alpha-1 antitrypsin deficiency (AATD)-related emphysema",
+   "event": "other",
+   "region": "EU",
+   "phase": "Phase II",
+   "trial": "ElevAATe",
+   "note": "EMA授予efdoralprin alfa治疗AATD相关肺气肿孤儿药资格。",
+   "quote": "The EMA granted orphan designation to efdoralprin alfa for the potential treatment of alpha-1 antitrypsin deficiency (AATD)-related emphysema... Efdoralprin alfa demonstrated superiority ... in the global phase 2 ElevAATe study",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "tolebrutinib",
+   "indication": "primary progressive multiple sclerosis (PPMS)",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "PERSEUS",
+   "note": "PERSEUS三期研究中tolebrutinib在PPMS未达主要终点。",
+   "quote": "Results from the PERSEUS phase 3 study ... showed that tolebrutinib did not meet its primary endpoint in delaying time to 6-month composite confirmed disability progression in participants with primary progressive multiple sclerosis (PPMS).",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "tolebrutinib",
+   "indication": "primary progressive multiple sclerosis (PPMS)",
+   "event": "stop",
+   "region": "",
+   "phase": "",
+   "trial": "PERSEUS",
+   "note": "基于PPMS试验结果，赛诺菲将不再推进该适应证申报。",
+   "quote": "Based on these results, Sanofi will not pursue regulatory submission for PPMS.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Myqorzo (aficamten)",
+   "indication": "obstructive hypertrophic cardiomyopathy (oHCM)",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "SEQUOIA-HCM",
+   "note": "中国NMPA批准Myqorzo用于阻塞性肥厚型心肌病。",
+   "quote": "The NMPA in China approved Myqorzo for the treatment of obstructive hypertrophic cardiomyopathy (oHCM). ... The approval was based on the positive pivotal SEQUOIA-HCM phase 3 study",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Redemplo (plozasiran)",
+   "indication": "familial chylomicronaemia syndrome (FCS)",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "PALISADE",
+   "note": "中国NMPA批准Redemplo用于降低FCS患者甘油三酯。",
+   "quote": "The NMPA in China approved Redemplo for the reduction of triglyceride levels, in adult patients with familial chylomicronaemia syndrome (FCS) based on dietary control. ... The approval was based on the positive pivotal PALISADE phase 3 study",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Nuvaxovid (COVID-19)",
+   "indication": "COVID-19",
+   "event": "other",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "此前Nuvaxovid在欧盟的上市许可转移已完成。",
+   "quote": "The transfer in the EU was completed in October 2025.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "SP0256",
+   "indication": "RSV",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase IIb",
+   "trial": "",
+   "note": "SP0256单一RSV疫苗的2b期研究显示高保护效力。",
+   "quote": "The phase 2b study (clinical study identifier: NCT06251024) of the RSV vaccine showed a high efficacy on several endpoints, including 75% vaccine efficacy against RSV-induced lower respiratory tract disease at a median follow-up of 5.5 months",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

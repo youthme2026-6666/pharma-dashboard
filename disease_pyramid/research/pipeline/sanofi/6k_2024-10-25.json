@@ -1,0 +1,404 @@
+{
+ "v": 2,
+ "series": "sanofi:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140424000020/pressreleaseq32024english.htm",
+  "title": "6-K 业绩公告（2024-10-25）",
+  "date": "2024-10-25",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:05:35Z"
+ },
+ "chars": 86745,
+ "chunks": 7,
+ "dropped": {
+  "引用不在原文里": 5,
+  "适应证不在引用里": 3,
+  "阶段原文不在引用和前面的表头里": 10,
+  "药名不在引用和前文里": 2
+ },
+ "rows": [
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "COPD",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "•Four regulatory approvals: Dupixent COPD (US, CN), Dupixent CRSwNP adolescents (US), and Sarclisa NDMM, TI (US)",
+   "event": "approval",
+   "note": "Dupixent在美国获批用于COPD。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "COPD",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "quote": "•Four regulatory approvals: Dupixent COPD (US, CN), Dupixent CRSwNP adolescents (US), and Sarclisa NDMM, TI (US)",
+   "event": "approval",
+   "note": "Dupixent在中国获批用于COPD。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "CRSwNP adolescents",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "•Four regulatory approvals: Dupixent COPD (US, CN), Dupixent CRSwNP adolescents (US), and Sarclisa NDMM, TI (US)",
+   "event": "approval",
+   "note": "Dupixent在美国获批用于CRSwNP青少年。"
+  },
+  {
+   "asset": "Sarclisa",
+   "asset_raw": "Sarclisa",
+   "indication": "NDMM, TI",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "•Four regulatory approvals: Dupixent COPD (US, CN), Dupixent CRSwNP adolescents (US), and Sarclisa NDMM, TI (US)",
+   "event": "approval",
+   "note": "Sarclisa在美国获批用于NDMM, TI。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "BP",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "•Four positive phase 3 data readouts: Dupixent BP, Dupixent CSU, tolebrutinib nrSPMS, and Sarclisa NDMM, TE",
+   "event": "readout+",
+   "note": "Dupixent治疗BP的三期试验获阳性结果。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "CSU",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "•Four positive phase 3 data readouts: Dupixent BP, Dupixent CSU, tolebrutinib nrSPMS, and Sarclisa NDMM, TE",
+   "event": "readout+",
+   "note": "Dupixent治疗CSU的三期试验获阳性结果。"
+  },
+  {
+   "asset": "tolebrutinib",
+   "asset_raw": "tolebrutinib",
+   "indication": "nrSPMS",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "•Four positive phase 3 data readouts: Dupixent BP, Dupixent CSU, tolebrutinib nrSPMS, and Sarclisa NDMM, TE",
+   "event": "readout+",
+   "note": "tolebrutinib治疗nrSPMS的三期试验获阳性结果。"
+  },
+  {
+   "asset": "Sarclisa",
+   "asset_raw": "Sarclisa",
+   "indication": "NDMM, TE",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "•Four positive phase 3 data readouts: Dupixent BP, Dupixent CSU, tolebrutinib nrSPMS, and Sarclisa NDMM, TE",
+   "event": "readout+",
+   "note": "Sarclisa用于NDMM, TE的三期试验获阳性结果。"
+  },
+  {
+   "asset": "fitusiran",
+   "asset_raw": "fitusiran",
+   "indication": "hemophilia A or B",
+   "region": "US",
+   "quote": "Sanofi’s collaborator Siemens Healthineers has submitted for FDA review the INNOVANCE® Antithrombin Assay as a companion diagnostic that will measure antithrombin levels in people living with hemophilia who are prescribed fitusiran, a potential antithrombin-lowering medicine for the prophylactic treatment of people with hemophilia A or B, with or without inhibitors.",
+   "event": "other",
+   "note": "合作方已向FDA递交检测作为fitusiran伴随诊断。"
+  },
+  {
+   "asset": "frexalimab",
+   "asset_raw": "frexalimab",
+   "indication": "RMS",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "NCT04879628",
+   "quote": "New efficacy and safety data at 18 months from the phase 2 open-label extension study of frexalimab (clinical study identifier: NCT04879628), for the treatment of RMS, demonstrated sustained reduction of disease activity as measured by MRI, with stable clinical surrogate endpoints.",
+   "event": "other",
+   "note": "18个月开放延长期研究显示疗效和安全性持续。"
+  },
+  {
+   "asset": "frexalimab",
+   "asset_raw": "frexalimab",
+   "indication": "RMS",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "These results were also presented at ECTRIMS 2024 and support the ongoing clinical development with two phase 3 studies in RMS and one phase 3 study in nrSPMS.",
+   "event": "other",
+   "note": "公司在RMS中开展两个三期研究。"
+  },
+  {
+   "asset": "frexalimab",
+   "asset_raw": "frexalimab",
+   "indication": "nrSPMS",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "These results were also presented at ECTRIMS 2024 and support the ongoing clinical development with two phase 3 studies in RMS and one phase 3 study in nrSPMS.",
+   "event": "other",
+   "note": "公司在nrSPMS中开展一个三期研究。"
+  },
+  {
+   "asset": "oditrasertib",
+   "asset_raw": "oditrasertib",
+   "indication": "MS",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "trial": "K2",
+   "quote": "The K2 phase 2 study (clinical study identifier: NCT05630547) evaluating safety and the efficacy of oditrasertib on serum neurofilament light chain levels in patients with MS was discontinued based on not meeting the primary and key secondary endpoints.",
+   "event": "stop",
+   "note": "K2二期MS研究因未达主要及关键终点终止。"
+  },
+  {
+   "asset": "Beyfortus (nirsevimab)",
+   "asset_raw": "Beyfortus (nirsevimab)",
+   "indication": "respiratory syncytial virus (RSV) hospitalizations",
+   "phase": "Phase 3b",
+   "phase_raw": "Phase 3b",
+   "trial": "HARMONIE",
+   "quote": "New data from the HARMONIE phase 3b study (clinical study identifier: NCT05437510) demonstrated that Beyfortus consistently reduced respiratory syncytial virus (RSV) hospitalizations by 82.7% (95% CI: 67.8% to 91.5%) through six months (180 days) with no evidence of waning protection after dosing compared to no intervention.",
+   "event": "readout+",
+   "note": "HARMONIE 3b期显示可持续降低RSV住院率。"
+  },
+  {
+   "asset": "MenQuadfi",
+   "asset_raw": "MenQuadfi",
+   "indication": "children aged six weeks to 23 months",
+   "region": "US",
+   "trial": "NCT03547271",
+   "quote": "The FDA accepted for review the supplemental biologics license application for MenQuadfi (clinical study identifier: NCT03547271) for the potential extension of the indication to include children aged six weeks to 23 months through active immunization for the prevention of invasive meningococcal disease caused by Neisseria meningitidis serogroups A, C, W, and Y.",
+   "event": "filing",
+   "note": "FDA受理MenQuadfi扩大至6周至23月龄儿童的补充许可。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Dupixent",
+   "indication": "COPD",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Dupixent在欧盟获批用于COPD。",
+   "quote": "“Dupixent is now approved as the first-ever biologic medicine to treat COPD across the EU, China, and the US allowing us to bring this innovative new treatment to hundreds of thousands of patients.”",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "tolebrutinib",
+   "indication": "secondary progressive multiple sclerosis",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "tolebrutinib在继发进展型多发性硬化获正面三期数据。",
+   "quote": "“including for tolebrutinib in secondary progressive multiple sclerosis, a disease with significant unmet medical need.”",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "CRSwNP adolescents",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准Dupixent用于12至17岁CRSwNP青少年。",
+   "quote": "•The FDA approved Dupixent as an add-on maintenance treatment for adolescent patients aged 12 to 17 years with inadequately controlled chronic rhinosinusitis with nasal polyps (CRSwNP).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "EoE children",
+   "event": "other",
+   "region": "EU",
+   "phase": "Phase III",
+   "trial": "EoE KIDS",
+   "note": "CHMP建议在EU扩大Dupixent用于EoE儿童。",
+   "quote": "•The European Medicines Agency (EMA)’s Committee for Medicinal Products for Human Use (CHMP) adopted a positive opinion recommending the expanded approval of Dupixent in the EU for eosinophilic esophagitis (EoE) in children down to one year of age.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "CSU",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "LIBERTY-CUPID Study C",
+   "note": "Dupixent在CSU三期Study C达到主要终点。",
+   "quote": "•Dupixent’s confirmatory LIBERTY-CUPID Study C phase 3 study (clinical study identifier: NCT04180488) met the primary and key secondary endpoints for the treatment of patients with uncontrolled, biologic-naïve chronic spontaneous urticaria (CSU) receiving background therapy with antihistamines.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "CPUO",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "LIBERTY-CPUO-CHIC Study A",
+   "note": "Dupixent在CPUO三期Study A未达主要终点。",
+   "quote": "•The LIBERTY-CPUO-CHIC Study A phase 3 study (clinical study identifier: NCT05263206) evaluating the use of Dupixent in adults with uncontrolled and severe chronic pruritus of unknown origin (CPUO) did not achieve statistical significance in its primary itch responder endpoint (despite favorable numerical improvements), but showed nominally significant improvements in all other itch endpoints.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "BP",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "LIBERTY-BP",
+   "note": "Dupixent在BP三期关键研究达到主要及关键次要终点。",
+   "quote": "•Dupixent’s pivotal LIBERTY-BP phase 3 study (clinical study identifier: NCT04206553) in bullous pemphigoid (BP) met the primary and all key secondary endpoints evaluating its use in adults with moderate-to-severe disease.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Rezurock",
+   "indication": "cGVHD, 3L",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "EMA已受理Rezurock用于三线cGVHD的申请。",
+   "quote": "The EMA accepted for review the regulatory submission of Rezurock for the treatment of chronic graft-versus-host disease (cGVHD), third line (3L).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "amlitelimab",
+   "indication": "moderate-to-severe asthma",
+   "event": "other",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "TIDE-Asthma",
+   "note": "amlitelimab哮喘二期TIDE研究顶线数据推迟至2025上半年。",
+   "quote": "•The amlitelimab proof-of concept TIDE-Asthma phase 2 study (clinical study identifier: NCT05421598) in moderate-to-severe asthma... Sanofi anticipates the internal data availability of top-line results for the full and completed 60-week treatment and follow-up period to move over the year-end and into H1 2025.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "amlitelimab",
+   "indication": "non-responsive celiac disease",
+   "event": "start",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "ASPIRION",
+   "note": "amlitelimab在难治性乳糜泻二期ASPIRION已开始给药。",
+   "quote": "•The ASPIRION phase 2 study (clinical study identifier: NCT06557772) assessing efficacy and safety of subcutaneous injections of amlitelimab in adults with non-responsive celiac disease has commenced dosing its first patient.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "lunsekimig",
+   "indication": "CRSwNP",
+   "event": "start",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "lunsekimig在CRSwNP二期概念验证研究已开始给药。",
+   "quote": "A proof-of-concept phase 2 study (clinical study identifier: NCT06454240) assessing efficacy and safety of lunsekimig compared with placebo in adults with CRSwNP has commenced dosing its first patient.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "ALTUVIIIO",
+   "indication": "hemophilia A",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase III",
+   "trial": "XTEND-Kids",
+   "note": "FDA已更新ALTUVIIIO说明书纳入XTEND-Kids结果。",
+   "quote": "In May, FDA updated the label for ALTUVIIIO to include the results from the XTEND-Kids phase 3 study in children with hemophilia A.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "rilzabrutinib",
+   "indication": "warm autoimmune hemolytic anemia",
+   "event": "other",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "rilzabrutinib在温自身免溶血性贫血二期取得积极结果。",
+   "quote": "During the quarter, a single-arm phase 2 study (clinical study identifier: NCT05002777) of rilzabrutinib in warm autoimmune hemolytic anemia read out positively with clinically meaningful outcomes on response rate and additional disease markers.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "losmapimod",
+   "indication": "FSHD",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "REACH",
+   "note": "losmapimod在FSHD三期REACH研究未达主要终点。",
+   "quote": "Fulcrum announced that the losmapimod REACH phase 3 study (clinical study identifier: NCT05397470) assessing efficacy and safety in adults with facioscapulohumeral muscular dystrophy (FSHD) did not meet the primary endpoint.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Cerdelga",
+   "indication": "Gaucher disease type 1 (GD1)",
+   "event": "other",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "CHMP建议扩大Cerdelga用于GD1儿科患者。",
+   "quote": "The CHMP adopted a positive opinion recommending the expanded approval of Cerdelga to include treatment of pediatric patients with Gaucher disease type 1 (GD1), who are six years and older with a minimum body weight of 15 kg...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "tolebrutinib",
+   "indication": "nrSPMS",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "HERCULES",
+   "note": "tolebrutinib在nrSPMS三期HERCULES达到主要终点。",
+   "quote": "Positive results from the HERCULES phase 3 study (clinical study identifier: NCT04411641) showed that tolebrutinib met the primary endpoint of improvement over placebo in delaying time to onset of confirmed disability progression (CDP) in people with non-relapsing secondary progressive multiple sclerosis (nrSPMS).",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "tolebrutinib",
+   "indication": "RMS",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "GEMINI 1 and 2",
+   "note": "tolebrutinib在RMS三期GEMINI 1/2未达主要终点。",
+   "quote": "Results from the GEMINI 1 and 2 phase 3 studies (clinical study identifiers: NCT04410978/NCT04410991, respectively) evaluating tolebrutinib did not meet the primary endpoint of reducing annualized relapse rate, compared to Aubagio, a standard of care treatment, in people with relapsing MS (RMS).",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Sarclisa (isatuximab) in combination with bortezomib, lenalidomide, and dexamethasone (VRd)",
+   "indication": "newly diagnosed multiple myeloma who are not eligible for autologous stem cell transplant (NDMM, TI)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "IMROZ",
+   "note": "FDA批准该方案用于自体移植不适合的NDMM一线治疗。",
+   "quote": "The FDA approved Sarclisa in combination with bortezomib, lenalidomide, and dexamethasone (VRd) as a first-line treatment option for adult patients with newly diagnosed multiple myeloma who are not eligible for autologous stem cell transplant (NDMM, TI).",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Sarclisa (isatuximab) in combination with lenalidomide, bortezomib, and dexamethasone (RVd)",
+   "indication": "NDMM, transplant-eligible (TE)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "GMMG-HD7",
+   "note": "HD7三期研究在TE NDMM中显著延长无进展生存期。",
+   "quote": "New results from the two-part, double-randomized, German-speaking Myeloma Multicenter Group (GMMG)-HD7 phase 3 study (clinical study identifier: NCT03617731) showed that Sarclisa in combination with lenalidomide, bortezomib, and dexamethasone (RVd) during induction therapy in NDMM, transplant-eligible (TE), significantly prolonged progression-free survival from first randomization, resulting in a statistically significant and clinically meaningful reduction in disease progression or death, compared to RVd induction regardless of the maintenance regimen.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Beyfortus (nirsevimab)",
+   "indication": "RSV lower respiratory tract disease in infants",
+   "event": "other",
+   "region": "US",
+   "phase": "",
+   "trial": "BEAR",
+   "note": "美国BEAR真实世界研究证实对婴儿RSV下呼吸道疾病的保护。",
+   "quote": "Beyfortus also reduced RSV lower respiratory tract disease in infants by 87.2% (95% CI: 81.7% to 91.1%), regardless of the healthcare setting (outpatient, emergency department or inpatient) compared to no RSV intervention, according to new real-world\nevidence from the Beyfortus Effectiveness Against medically attended RSV events in infants (BEAR) study following 31,900 US healthy infants in their first RSV season.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

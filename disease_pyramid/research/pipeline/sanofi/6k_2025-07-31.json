@@ -1,0 +1,735 @@
+{
+ "v": 2,
+ "series": "sanofi:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140425000020/pressreleaseq22025english.htm",
+  "title": "6-K 业绩公告（2025-07-31）",
+  "date": "2025-07-31",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:05:35Z"
+ },
+ "chars": 93310,
+ "chunks": 8,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 19,
+  "适应证不在引用里": 10
+ },
+ "rows": [
+  {
+   "asset": "itepekimab",
+   "asset_raw": "itepekimab",
+   "indication": "COPD",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "•Three phase 3 readouts, incl. itepekimab COPD (one met primary endpoint/one did not); positive SP0087 in rabies prevention",
+   "event": "readout+",
+   "note": "一项itepekimab COPD三期试验达主要终点。"
+  },
+  {
+   "asset": "itepekimab",
+   "asset_raw": "itepekimab",
+   "indication": "COPD",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "•Three phase 3 readouts, incl. itepekimab COPD (one met primary endpoint/one did not); positive SP0087 in rabies prevention",
+   "event": "readout-",
+   "note": "另一项itepekimab COPD三期试验未达主要终点。"
+  },
+  {
+   "asset": "SP0087",
+   "asset_raw": "SP0087",
+   "indication": "rabies prevention",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "•Three phase 3 readouts, incl. itepekimab COPD (one met primary endpoint/one did not); positive SP0087 in rabies prevention",
+   "event": "readout+",
+   "note": "SP0087狂犬病预防三期试验结果阳性。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "BP",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "The US Food and Drug Administration (FDA) approved Dupixent for the treatment of adult patients with bullous pemphigoid (BP).",
+   "event": "approval",
+   "note": "FDA已批准Dupixent用于治疗成人BP。"
+  },
+  {
+   "asset": "Rezurock",
+   "asset_raw": "Rezurock",
+   "indication": "first-line chronic graft-versus-host disease",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ROCKnrol-1",
+   "quote": "The ROCKnrol-1 phase 3 study (clinical study identifier: NCT06143891) evaluating Rezurock in first-line chronic graft-versus-host disease will be discontinued based on a pre-specified futility interim analysis.",
+   "event": "stop",
+   "note": "基于无效性中期分析将停止ROCKnrol-1试验。"
+  },
+  {
+   "asset": "itepekimab",
+   "asset_raw": "itepekimab",
+   "indication": "COPD",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "AERIFY-1",
+   "quote": "The AERIFY-1 phase 3 study (clinical study identifier: NCT04701983) evaluating itepekimab in former smokers with inadequately controlled COPD met the primary endpoint of a statistically significant reduction in moderate or severe acute exacerbations compared to placebo of 27% at week 52 for the once every two weeks dose schedule, a clinically meaningful benefit.",
+   "event": "readout+",
+   "note": "AERIFY-1试验达到了COPD主要终点。"
+  },
+  {
+   "asset": "riliprubart",
+   "asset_raw": "riliprubart",
+   "indication": "AMR",
+   "region": "US",
+   "quote": "The US FDA granted orphan drug designation to riliprubart for the treatment of antibody-mediated rejection (AMR) in solid organ transplantation.",
+   "event": "other",
+   "note": "FDA授予riliprubart治疗AMR的孤儿药资格。"
+  },
+  {
+   "asset": "SAR444656",
+   "asset_raw": "SAR444656",
+   "indication": "AD",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "In late June, Sanofi’s collaborator Kymera Therapeutics, Inc. announced that development would not continue of KT-474 (SAR444656). The molecule was in phase 2 development for AD (clinical study identifier: NCT06058156) and hidradenitis suppurativa (clinical study identifier: NCT06028230).",
+   "event": "stop",
+   "note": "合作方决定不再继续SAR444656在AD的开发。"
+  },
+  {
+   "asset": "SAR444656",
+   "asset_raw": "SAR444656",
+   "indication": "hidradenitis suppurativa",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "In late June, Sanofi’s collaborator Kymera Therapeutics, Inc. announced that development would not continue of KT-474 (SAR444656). The molecule was in phase 2 development for AD (clinical study identifier: NCT06058156) and hidradenitis suppurativa (clinical study identifier: NCT06028230).",
+   "event": "stop",
+   "note": "合作方决定不再继续SAR444656在化脓性汗腺炎开发。"
+  },
+  {
+   "asset": "Cerezyme",
+   "asset_raw": "Cerezyme",
+   "indication": "GD3",
+   "region": "US",
+   "quote": "The US FDA accepted for review the submission of the supplemental biologics license application (sBLA) for Cerezyme to treat patients with Gaucher disease type 3 (GD3), with no age limitation for patients with GD1 and GD3.",
+   "event": "filing",
+   "note": "FDA已受理Cerezyme治疗GD3的sBLA。"
+  },
+  {
+   "asset": "rilzabrutinib",
+   "asset_raw": "rilzabrutinib",
+   "indication": "SCD",
+   "region": "US",
+   "quote": "The US FDA granted orphan drug designation to rilzabrutinib, a novel, advanced, oral, reversible Bruton's tyrosine kinase (BTK) inhibitor that works via multi-immune modulation, to target a reduction in vaso-occlusive crises in sickle cell disease (SCD).",
+   "event": "other",
+   "note": "FDA授予rilzabrutinib治疗SCD的孤儿药资格。"
+  },
+  {
+   "asset": "rilzabrutinib",
+   "asset_raw": "rilzabrutinib",
+   "indication": "IgG4-related disease (IgG4-RD)",
+   "region": "US",
+   "quote": "In addition, the US FDA granted fast-track designation (FTD) to rilzabrutinib for the treatment of IgG4-related disease (IgG4-RD).",
+   "event": "other",
+   "note": "FDA授予rilzabrutinib治疗IgG4-RD快速通道资格。"
+  },
+  {
+   "asset": "rilzabrutinib",
+   "asset_raw": "rilzabrutinib",
+   "indication": "IgG4-RD",
+   "region": "EU",
+   "quote": "The European Medicines Agency (EMA) granted orphan designation for rilzabrutinib in IgG4-RD.",
+   "event": "other",
+   "note": "EMA授予rilzabrutinib治疗IgG4-RD的孤儿药资格。"
+  },
+  {
+   "asset": "riliprubart",
+   "asset_raw": "riliprubart",
+   "indication": "chronic inflammatory demyelinating polyneuropathy (CIDP)",
+   "region": "JP",
+   "quote": "The Ministry of Health, Labour and Welfare (MHLW) in Japan granted orphan drug designation to riliprubart for people with chronic inflammatory demyelinating polyneuropathy (CIDP).",
+   "event": "other",
+   "note": "日本MHLW授予riliprubart治疗CIDP孤儿药资格。"
+  },
+  {
+   "asset": "SAR446597",
+   "asset_raw": "SAR446597",
+   "indication": "geographic atrophy due to dry age-related macular degeneration",
+   "region": "US",
+   "quote": "The US FDA granted FTD to SAR446597, a one-time intravitreal gene therapy for the treatment of geographic atrophy due to dry age-related macular degeneration.",
+   "event": "other",
+   "note": "FDA授予SAR446597治疗干性AMD GA的快速通道资格。"
+  },
+  {
+   "asset": "SAR446523",
+   "asset_raw": "SAR446523",
+   "indication": "relapsed/refractory MM (R/R MM)",
+   "region": "US",
+   "quote": "The US FDA granted orphan drug designation to SAR446523 for the treatment of relapsed/refractory MM (R/R MM).",
+   "event": "other",
+   "note": "FDA授予SAR446523治疗R/R MM的孤儿药资格。"
+  },
+  {
+   "asset": "SP0087",
+   "asset_raw": "SP0087",
+   "indication": "rabies",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "NCT04127786",
+   "quote": "The phase 3 study (clinical study identifier: NCT04127786) of the new vero cell vaccine for the prevention of rabies read out positively on safety and immunogenicity.",
+   "event": "readout+",
+   "note": "SP0087三期狂犬病疫苗研究获得积极结果。"
+  },
+  {
+   "asset": "Rezurock",
+   "asset_raw": "Rezurock",
+   "indication": "chronic graft-versus-host disease, third line",
+   "region": "EU",
+   "quote": "Rezurock | | | chronic graft-versus-host disease, third line | | | regulatory decision (EU)",
+   "event": "other",
+   "note": "欧洲监管机构作出Rezurock相关决策。"
+  },
+  {
+   "asset": "teplizumab",
+   "asset_raw": "teplizumab",
+   "indication": "delay onset of type 1 diabetes",
+   "region": "EU",
+   "quote": "teplizumab | | | delay onset of type 1 diabetes | | | regulatory decision (EU, CN)",
+   "event": "other",
+   "note": "欧盟就teplizumab作出监管决定。"
+  },
+  {
+   "asset": "teplizumab",
+   "asset_raw": "teplizumab",
+   "indication": "delay onset of type 1 diabetes",
+   "region": "CN",
+   "quote": "teplizumab | | | delay onset of type 1 diabetes | | | regulatory decision (EU, CN)",
+   "event": "other",
+   "note": "中国就teplizumab作出监管决定。"
+  },
+  {
+   "asset": "early intervention in type 1 diabetes",
+   "asset_raw": "early intervention in type 1 diabetes",
+   "indication": "early intervention in type 1 diabetes",
+   "region": "EU",
+   "quote": "early intervention in type 1 diabetes | | | regulatory decision (EU)",
+   "event": "other",
+   "note": "欧盟就该早期干预疗法作出监管决定。"
+  },
+  {
+   "asset": "rilzabrutinib",
+   "asset_raw": "rilzabrutinib",
+   "indication": "immune thrombocytopenia (ITP)",
+   "region": "US",
+   "quote": "rilzabrutinib | | | immune thrombocytopenia (ITP) | | | regulatory decision (US, EU)",
+   "event": "other",
+   "note": "美国就rilzabrutinib在ITP作出监管决定。"
+  },
+  {
+   "asset": "rilzabrutinib",
+   "asset_raw": "rilzabrutinib",
+   "indication": "immune thrombocytopenia (ITP)",
+   "region": "EU",
+   "quote": "rilzabrutinib | | | immune thrombocytopenia (ITP) | | | regulatory decision (US, EU)",
+   "event": "other",
+   "note": "欧盟就rilzabrutinib在ITP作出监管决定。"
+  },
+  {
+   "asset": "Qfitlia",
+   "asset_raw": "Qfitlia",
+   "indication": "hemophilia A/B",
+   "region": "CN",
+   "quote": "Qfitlia | | | hemophilia A/B | | | regulatory decision (CN)",
+   "event": "other",
+   "note": "中国就Qfitlia用于甲乙型血友病作出决定。"
+  },
+  {
+   "asset": "tolebrutinib",
+   "asset_raw": "tolebrutinib",
+   "indication": "non-relapsing, secondary progressive multiple sclerosis (nrSPMS)",
+   "region": "US",
+   "quote": "tolebrutinib | | | non-relapsing, secondary progressive multiple sclerosis (nrSPMS) | | | regulatory decision (US)",
+   "event": "other",
+   "note": "美国对tolebrutinib治疗nrSPMS作出监管决定。"
+  },
+  {
+   "asset": "Sarclisa",
+   "asset_raw": "Sarclisa",
+   "indication": "subcutaneous formulation",
+   "quote": "Sarclisa | | | subcutaneous formulation | | | regulatory submission",
+   "event": "filing",
+   "note": "提交Sarclisa皮下制剂的监管申请。"
+  },
+  {
+   "asset": "SP0087",
+   "asset_raw": "SP0087",
+   "indication": "rabies",
+   "region": "US",
+   "quote": "SP0087 | | | rabies | | | regulatory submission (US, EU)",
+   "event": "filing",
+   "note": "向美国提交SP0087狂犬病疫苗申请。"
+  },
+  {
+   "asset": "SP0087",
+   "asset_raw": "SP0087",
+   "indication": "rabies",
+   "region": "EU",
+   "quote": "SP0087 | | | rabies | | | regulatory submission (US, EU)",
+   "event": "filing",
+   "note": "向欧盟提交SP0087狂犬病疫苗申请。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "BP",
+   "region": "EU",
+   "quote": "H1 2026 | | | Dupixent | | | BP | | | regulatory decision (EU, JP, CN)",
+   "event": "other",
+   "note": "欧盟就Dupixent治疗BP作出监管决定。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "BP",
+   "region": "JP",
+   "quote": "H1 2026 | | | Dupixent | | | BP | | | regulatory decision (EU, JP, CN)",
+   "event": "other",
+   "note": "日本就Dupixent治疗BP作出监管决定。"
+  },
+  {
+   "asset": "Dupixent",
+   "asset_raw": "Dupixent",
+   "indication": "BP",
+   "region": "CN",
+   "quote": "H1 2026 | | | Dupixent | | | BP | | | regulatory decision (EU, JP, CN)",
+   "event": "other",
+   "note": "中国就Dupixent治疗BP作出监管决定。"
+  },
+  {
+   "asset": "itepekimab",
+   "asset_raw": "itepekimab",
+   "indication": "COPD (subject to further analysis and regulatory discussions)",
+   "region": "JP",
+   "quote": "itepekimab | | | COPD (subject to further analysis and regulatory discussions) | | | regulatory submission (JP, CN)",
+   "event": "filing",
+   "note": "向日本提交itepekimab治疗COPD的申请。"
+  },
+  {
+   "asset": "itepekimab",
+   "asset_raw": "itepekimab",
+   "indication": "COPD (subject to further analysis and regulatory discussions)",
+   "region": "CN",
+   "quote": "itepekimab | | | COPD (subject to further analysis and regulatory discussions) | | | regulatory submission (JP, CN)",
+   "event": "filing",
+   "note": "向中国提交itepekimab治疗COPD的申请。"
+  },
+  {
+   "asset": "Cerezyme",
+   "asset_raw": "Cerezyme",
+   "indication": "GD3",
+   "region": "US",
+   "quote": "Cerezyme | | | GD3 | | | regulatory decision (US)",
+   "event": "other",
+   "note": "美国就Cerezyme治疗GD3作出监管决定。"
+  },
+  {
+   "asset": "tolebrutinib",
+   "asset_raw": "tolebrutinib",
+   "indication": "PPMS",
+   "region": "US",
+   "quote": "PPMS | | | regulatory submission (US, EU)",
+   "event": "filing",
+   "note": "向美国提交tolebrutinib治疗PPMS申请。"
+  },
+  {
+   "asset": "tolebrutinib",
+   "asset_raw": "tolebrutinib",
+   "indication": "PPMS",
+   "region": "EU",
+   "quote": "PPMS | | | regulatory submission (US, EU)",
+   "event": "filing",
+   "note": "向欧盟提交tolebrutinib治疗PPMS申请。"
+  },
+  {
+   "asset": "Fluzone HD",
+   "asset_raw": "Fluzone HD",
+   "indication": "influenza (50 years+)",
+   "region": "US",
+   "quote": "Fluzone HD | | | influenza (50 years+) | | | regulatory submission (US)",
+   "event": "filing",
+   "note": "向美国提交Fluzone HD用于50岁以上人群申请。"
+  },
+  {
+   "asset": "rilzabrutinib",
+   "asset_raw": "rilzabrutinib",
+   "indication": "ITP",
+   "region": "CN",
+   "quote": "rilzabrutinib | | | ITP | | | regulatory decision (CN)",
+   "event": "other",
+   "note": "中国就rilzabrutinib治疗ITP作出监管决定。"
+  },
+  {
+   "asset": "Nexviazyme",
+   "asset_raw": "Nexviazyme",
+   "indication": "infantile-onset Pompe disease",
+   "region": "US",
+   "quote": "Nexviazyme | | | infantile-onset Pompe disease | | | regulatory submission (US, EU)",
+   "event": "filing",
+   "note": "向美国提交Nexviazyme治疗婴儿起病庞贝病申请。"
+  },
+  {
+   "asset": "Nexviazyme",
+   "asset_raw": "Nexviazyme",
+   "indication": "infantile-onset Pompe disease",
+   "region": "EU",
+   "quote": "Nexviazyme | | | infantile-onset Pompe disease | | | regulatory submission (US, EU)",
+   "event": "filing",
+   "note": "向欧盟提交Nexviazyme治疗婴儿起病庞贝病申请。"
+  },
+  {
+   "asset": "efdoralprin alfa",
+   "asset_raw": "efdoralprin alfa",
+   "indication": "AATD emphysema",
+   "region": "US",
+   "quote": "efdoralprin alfa | | | AATD emphysema | | | regulatory submission (US)",
+   "event": "filing",
+   "note": "向美国提交efdoralprin alfa治疗AATD肺气肿申请。"
+  },
+  {
+   "asset": "Fluzone HD",
+   "asset_raw": "Fluzone HD",
+   "indication": "influenza (50 years+)",
+   "region": "EU",
+   "quote": "Fluzone HD | | | influenza (50 years+) | | | regulatory submission (EU)",
+   "event": "filing",
+   "note": "向欧盟提交Fluzone HD用于50岁以上人群申请。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Dupixent",
+   "indication": "BP",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Dupixent在美国获BP适应症批准。",
+   "quote": "Pipeline progress\n•Three regulatory approvals: Dupixent BP (US), Sarclisa NDMM, TE (EU), and MenQuadfi meningitis (US)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Sarclisa",
+   "indication": "NDMM, TE",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Sarclisa在欧盟获NDMM, TE适应症批准。",
+   "quote": "Pipeline progress\n•Three regulatory approvals: Dupixent BP (US), Sarclisa NDMM, TE (EU), and MenQuadfi meningitis (US)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "MenQuadfi",
+   "indication": "meningitis",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "MenQuadfi在美国获脑膜炎适应症批准。",
+   "quote": "Pipeline progress\n•Three regulatory approvals: Dupixent BP (US), Sarclisa NDMM, TE (EU), and MenQuadfi meningitis (US)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Dupixent",
+   "indication": "BP",
+   "event": "filing",
+   "region": "JP",
+   "phase": "",
+   "trial": "",
+   "note": "Dupixent已在日本提交BP适应症申请。",
+   "quote": "Additional regulatory applications are under review around the world, including in the EU, Japan (recently submitted), and China.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "itepekimab",
+   "indication": "COPD",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "AERIFY-2",
+   "note": "AERIFY-2试验未达到COPD主要终点。",
+   "quote": "With a reduction of only 2% at week 52, the AERIFY-2 phase 3 study (clinical study identifier: NCT04751487) did not meet the same primary endpoint.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "SAR446523",
+   "indication": "relapsed/refractory MM (R/R MM)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "NCT06630806",
+   "note": "靶向GPRC5D的SAR446523已进入一期试验。",
+   "quote": "The GPRC5D mAb recently entered phase 1 testing (clinical study identifier: NCT06630806).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Sarclisa",
+   "indication": "NDMM, TE",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "GMMG-HD7",
+   "note": "欧盟批准Sarclisa-VRd用于移植适应NDMM诱导治疗。",
+   "quote": "the European Commission approved Sarclisa in combination with bortezomib, lenalidomide, and dexamethasone (VRd) for the induction treatment of adult patients with newly diagnosed multiple myeloma (NDMM) who are eligible for autologous stem cell transplant.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "MenQuadfi",
+   "indication": "meningitis (six weeks+)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA更新MenQuadfi批准范围至6周龄以上。",
+   "quote": "The US FDA updated MenQuadfi’s approval to now include active immunization in children aged six weeks to 23 months for the prevention of invasive meningococcal disease caused by Neisseria meningitidis serogroups A, C, W, and Y.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "SP0218",
+   "indication": "yellow fever",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "NCT07002060",
+   "note": "SP0218成人黄热病三期试验已开始给首例受试者给药。",
+   "quote": "A phase 3 study in adults (clinical study identifier: NCT07002060) using the new vero cell vaccine commenced dosing the first patient.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "rilzabrutinib",
+   "indication": "immune thrombocytopenia (ITP)",
+   "event": "filing",
+   "region": "JP",
+   "phase": "",
+   "trial": "",
+   "note": "日本提交rilzabrutinib治疗ITP的申请。",
+   "quote": "regulatory submission (JP)",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "efdoralprin alfa",
+   "indication": "alpha-1 antitrypsin deficiency (AATD) emphysema",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "公布efdoralprin alfa在AATD肺气肿II期数据。",
+   "quote": "efdoralprin alfa | | | alpha-1 antitrypsin deficiency (AATD) emphysema | | | phase 2 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "tolebrutinib",
+   "indication": "primary progressive MS (PPMS)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "公布tolebrutinib在PPMS的III期数据。",
+   "quote": "primary progressive MS (PPMS) | | | phase 3 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "SAR447873",
+   "indication": "gastroenteropancreatic neuroendocrine tumors",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "公布SAR447873在GEP神经内分泌瘤最终II期数据。",
+   "quote": "SAR447873 | | | gastroenteropancreatic neuroendocrine tumors | | | phase 2 data (final)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Fluzone HD",
+   "indication": "influenza (50 years+)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "公布Fluzone HD用于50岁以上的III期数据。",
+   "quote": "Fluzone HD | | | influenza (50 years+) | | | phase 3 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "SP0230",
+   "indication": "meningitis",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "公布SP0230用于脑膜炎的II期数据。",
+   "quote": "SP0230 | | | meningitis | | | phase 2 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "SP0256",
+   "indication": "RSV (older adults)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "公布SP0256在老年RSV的II期数据。",
+   "quote": "SP0256 | | | RSV (older adults) | | | phase 2 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "amlitelimab",
+   "indication": "AD",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "获得amlitelimab治疗AD的III期完整读出。",
+   "quote": "amlitelimab | | | AD | | | phase 3 data (full readout)",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "lunsekimig",
+   "indication": "asthma",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "公布lunsekimig治疗哮喘的II期数据。",
+   "quote": "lunsekimig | | | asthma | | | phase 2 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "eclitasertib",
+   "indication": "ulcerative colitis",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "公布eclitasertib治疗溃疡性结肠炎II期数据。",
+   "quote": "eclitasertib | | | ulcerative colitis | | | phase 2 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Nexviazyme",
+   "indication": "infantile-onset Pompe disease",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "公布Nexviazyme用于婴儿起病庞贝病III期数据。",
+   "quote": "Nexviazyme | | | infantile-onset Pompe disease | | | phase 3 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "venglustat",
+   "indication": "Fabry disease",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "公布venglustat治疗法布里病III期数据。",
+   "quote": "venglustat | | | Fabry disease | | | phase 3 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "venglustat",
+   "indication": "Fabry disease",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "向美国提交venglustat治疗法布里病申请。",
+   "quote": "regulatory submission (US)",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "venglustat",
+   "indication": "GD3",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "公布venglustat治疗GD3的III期数据。",
+   "quote": "GD3 | | | phase 3 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "venglustat",
+   "indication": "GD3",
+   "event": "filing",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "提交venglustat治疗GD3的监管申请。",
+   "quote": "regulatory submission",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "tolebrutinib",
+   "indication": "non-relapsing, secondary progressive multiple sclerosis (nrSPMS)",
+   "event": "other",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "欧盟就tolebrutinib治疗nrSPMS作出监管决定。",
+   "quote": "tolebrutinib | | | nrSPMS | | | regulatory decision (EU)",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "SP0125",
+   "indication": "RSV (toddlers)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "公布SP0125在幼儿RSV的III期数据。",
+   "quote": "SP0125 | | | RSV (toddlers) | | | phase 3 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "frexalimab",
+   "indication": "systemic lupus erythematosus",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "公布frexalimab用于系统性红斑狼疮II期数据。",
+   "quote": "H2 2026 | | | frexalimab | | | systemic lupus erythematosus | | | phase 2 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "riliprubart",
+   "indication": "CIDP",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "公布riliprubart治疗CIDP的III期数据。",
+   "quote": "riliprubart | | | CIDP | | | phase 3 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "SP0218",
+   "indication": "yellow fever",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "公布SP0218黄热病疫苗III期数据。",
+   "quote": "SP0218 | | | yellow fever | | | phase 3 data",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

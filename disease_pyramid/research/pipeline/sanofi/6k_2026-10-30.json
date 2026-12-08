@@ -1,5 +1,7 @@
 {
+ "v": 2,
  "series": "sanofi:6k",
+ "kind": "events",
  "source": {
   "url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140426000009/pressreleaseq32026english.htm",
   "title": "6-K 业绩公告（2026-10-30）",
@@ -7,88 +9,115 @@
   "kind": "sec",
   "format": "html"
  },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:05:35Z"
+ },
  "chars": 89260,
  "chunks": 8,
  "dropped": {
-  "适应证不在引用里": 2,
+  "阶段原文不在引用和前面的表头里": 1,
   "引用不在原文里": 2
  },
  "rows": [
   {
-   "company": "sanofi",
    "asset": "Ayvakit",
+   "asset_raw": "Ayvakit",
    "indication": "indolent systemic mastocytosis",
    "phase": "Approved",
+   "phase_raw": "Approved",
    "region": "US",
-   "source": "https://www.sec.gov/Archives/edgar/data/1121404/000112140426000009/pressreleaseq32026english.htm",
-   "source_title": "6-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
+   "trial": "PIONEER",
    "quote": "The US FDA approved a label update for Ayvakit including a 50 mg daily dose option in adults with indolent systemic mastocytosis (ISM), for use as clinically indicated after at least six months of treatment at 25 mg daily, which remains the recommended starting dose.",
    "event": "approval",
-   "note": "美国批准Ayvakit标签更新，加入50 mg剂量。；试验：PIONEER"
+   "note": "美国批准Ayvakit在ISM中增加50mg给药选项。"
   },
   {
-   "company": "sanofi",
    "asset": "MenQuadfi",
-   "indication": "meningococcal disease",
+   "asset_raw": "MenQuadfi",
+   "indication": "invasive meningococcal disease",
    "phase": "Approved",
+   "phase_raw": "Approved",
    "region": "EU",
-   "source": "https://www.sec.gov/Archives/edgar/data/1121404/000112140426000009/pressreleaseq32026english.htm",
-   "source_title": "6-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
    "quote": "The EU approved an extension of the indication for MenQuadfi (Meningococcal Group A, C, W and Y conjugate vaccine) to include infants from six weeks of age to help protect against invasive meningococcal disease caused by Neisseria meningitidis serogroups A, C, W, and Y.",
    "event": "approval",
-   "note": "欧盟批准MenQuadfi扩展用于六周龄以上婴儿。"
+   "note": "欧盟批准MenQuadfi用于自6周龄婴儿。"
   },
   {
-   "company": "sanofi",
-   "asset": "SP0289",
-   "indication": "influenza H5 pandemic",
-   "phase": "",
+   "asset": "Teizeild",
+   "asset_raw": "Teizeild",
+   "indication": "stage 2 T1D, one to seven years",
    "region": "EU",
-   "source": "https://www.sec.gov/Archives/edgar/data/1121404/000112140426000009/pressreleaseq32026english.htm",
-   "source_title": "6-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
-   "quote": "The CHMP granted PRIME eligibility to the second generation structurally designed mRNA influenza H5 pandemic vaccine.",
-   "event": "other",
-   "note": "CHMP授予SP0289 PRIME资格用于H5大流行流感。"
+   "quote": "Regulatory submission acceptances | | | Teizeild – stage 2 T1D, one to seven years (EU)",
+   "event": "filing",
+   "note": "EMA已受理Teizeild在1-7岁2期T1D的申请。"
   },
   {
-   "company": "sanofi",
+   "asset": "Tzield/Teizeild (teplizumab)",
+   "asset_raw": "Tzield/Teizeild (teplizumab)",
+   "indication": "stage 3 type 1 diabetes (T1D)",
+   "region": "EU",
+   "quote": "The European Medicines Agency (EMA) accepted Teizeild for regulatory review to delay the onset of stage 3 type 1 diabetes (T1D) in patients aged one to seven years diagnosed with stage 2 T1D.",
+   "event": "filing",
+   "note": "EMA受理Teizeild用于延缓3期T1D发作。"
+  },
+  {
+   "asset": "Beyfortus",
+   "asset_raw": "Beyfortus",
+   "indication": "RSV, 2nd season",
+   "region": "CN",
+   "quote": "Regulatory designations | | | Beyfortus – RSV, 2nd season – priority review (CN)",
+   "event": "other",
+   "note": "中国NMPA授予Beyfortus第二季RSV适应证优先审评。"
+  },
+  {
+   "asset": "Beyfortus",
+   "asset_raw": "Beyfortus",
+   "indication": "children up to 24 months of age during their second respiratory syncytial virus (RSV) season",
+   "region": "CN",
+   "quote": "The Chinese National Medical Products Administration granted a priority review to Beyfortus for the regulatory submission to extend the indication to children up to 24 months of age during their second respiratory syncytial virus (RSV) season.",
+   "event": "other",
+   "note": "中国给予Beyfortus第二个RSV季节适应证优先审评。"
+  },
+  {
    "asset": "SP0087",
+   "asset_raw": "SP0087",
    "indication": "rabies",
-   "phase": "",
    "region": "EU",
-   "source": "https://www.sec.gov/Archives/edgar/data/1121404/000112140426000009/pressreleaseq32026english.htm",
-   "source_title": "6-K 业绩公告（2026-10-30）",
-   "source_kind": "sec",
-   "quote": "The EMA’s Committee for Medicinal Products for Human Use (CHMP) issued a positive opinion for SP0087 for pre- and post-exposure prophylaxis against rabies in all age groups.",
+   "quote": "SP0087 (rabies)\nThe EMA’s Committee for Medicinal Products for Human Use (CHMP) issued a positive opinion for SP0087 for pre- and post-exposure prophylaxis against rabies in all age groups.",
    "event": "other",
-   "note": "CHMP对SP0087用于狂犬病预防给出积极意见。"
+   "note": "CHMP对SP0087狂犬病预防给出正面意见。"
+  },
+  {
+   "asset": "SP0289",
+   "asset_raw": "SP0289",
+   "indication": "influenza H5 pandemic",
+   "region": "EU",
+   "quote": "Regulatory designations | | | Beyfortus – RSV, 2nd season – priority review (CN) SP0289 – influenza H5 pandemic – PRIME (EU)",
+   "event": "other",
+   "note": "CHMP授予SP0289 PRIME资格。"
+  },
+  {
+   "asset": "SP0289",
+   "asset_raw": "SP0289",
+   "indication": "influenza",
+   "region": "EU",
+   "quote": "The CHMP granted PRIME eligibility to the second generation structurally designed mRNA influenza H5 pandemic vaccine. This pandemic preparedness vaccine is intended for prevention of influenza in case of an officially declared pandemic.",
+   "event": "other",
+   "note": "CHMP为SP0289授予PRIME资格以应对大流行。"
   }
  ],
  "dropped_samples": [
   {
-   "asset": "Teizeild",
-   "indication": "stage 2 T1D, one to seven years",
-   "event": "filing",
+   "asset": "MenQuadfi",
+   "indication": "meningococcal disease, six weeks+",
+   "event": "approval",
    "region": "EU",
-   "phase": "",
+   "phase": "Approved",
    "trial": "",
-   "note": "EMA已受理Teizeild在1至7岁2期T1D的申请。",
-   "quote": "The European Medicines Agency (EMA) accepted Teizeild for regulatory review to delay the onset of stage 3 type 1 diabetes (T1D) in patients aged one to seven years diagnosed with stage 2 T1D.",
-   "why": "适应证不在引用里"
-  },
-  {
-   "asset": "Beyfortus",
-   "indication": "RSV, 2nd season",
-   "event": "other",
-   "region": "CN",
-   "phase": "",
-   "trial": "",
-   "note": "中国NMPA授予Beyfortus二季适应症优先审评。",
-   "quote": "The Chinese National Medical Products Administration granted a priority review to Beyfortus for the regulatory submission to extend the indication to children up to 24 months of age during their second respiratory syncytial virus (RSV) season.",
-   "why": "适应证不在引用里"
+   "note": "欧盟批准MenQuadfi扩展至自6周龄使用。",
+   "quote": "Regulatory approvals | | | Ayvakit – indolent systemic mastocytosis, 50 mg (US) MenQuadfi – meningococcal disease, six weeks+ (EU)",
+   "why": "阶段原文不在引用和前面的表头里"
   },
   {
    "asset": "lunsekimig",
@@ -97,8 +126,8 @@
    "region": "",
    "phase": "Phase 2b",
    "trial": "AIRCULES",
-   "note": "AIRCULES 2b期研究在哮喘中达到主要终点。",
-   "quote": "Lunsekimig 300 mg every four weeks (Q4W) achieved a statistically significant and clinically meaningful reduction in the annual asthma exacerbation rate over 48 weeks compared to placebo, regardless of biomarker status, meeting the study’s primary objective.",
+   "note": "AIRCULES 2b期哮喘研究达到主要终点。",
+   "quote": "The AIRCULES phase 2b dose-ranging study ... in adult patients with moderate-to-severe asthma ... Lunsekimig 300 mg every four weeks (Q4W) achieved a statistically significant and clinically meaningful reduction in the annual asthma exacerbation rate over 48 weeks compared to placebo, ... meeting the study’s primary objective.",
    "why": "引用不在原文里"
   },
   {
@@ -108,8 +137,8 @@
    "region": "",
    "phase": "Phase 2a",
    "trial": "DUET",
-   "note": "DUET 2a期CRSwNP研究所有主要和关键终点阳性。",
-   "quote": "The DUET phase 2a proof-of-concept study... Lunsekimig demonstrated statistically significant and clinically meaningful improvements across all primary and key secondary endpoints.",
+   "note": "DUET 2a期CRSwNP研究达成全部主要和关键次要终点。",
+   "quote": "The DUET phase 2a proof-of-concept study ... in adult patients with CRSwNP compared with placebo at week 24. Lunsekimig demonstrated statistically significant and clinically meaningful improvements across all primary and key secondary endpoints.",
    "why": "引用不在原文里"
   }
  ]
