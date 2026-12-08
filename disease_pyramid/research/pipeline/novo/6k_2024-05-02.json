@@ -1,0 +1,285 @@
+{
+ "v": 2,
+ "series": "novo:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828024019781/caq12024.htm",
+  "title": "6-K 业绩公告（2024-05-02）",
+  "date": "2024-05-02",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:03:15Z"
+ },
+ "chars": 110463,
+ "chunks": 7,
+ "dropped": {
+  "适应证不在引用里": 7,
+  "药名不在引用和前文里": 4,
+  "引用不在原文里": 4
+ },
+ "rows": [
+  {
+   "asset": "Wegovy®",
+   "asset_raw": "Wegovy®",
+   "indication": "cardiovascular risk reduction in people with overweight or obesity and established cardiovascular disease",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "trial": "SELECT",
+   "quote": "Further, Wegovy® was approved in the US for cardiovascular risk reduction in people with overweight or obesity and established cardiovascular disease, and Awiqli®, once-weekly insulin icodec, was recommended for EU approval.",
+   "event": "approval",
+   "note": "Wegovy在美国获批用于心血管风险降低。"
+  },
+  {
+   "asset": "Awiqli®",
+   "asset_raw": "Awiqli®, once-weekly insulin icodec",
+   "indication": "diabetes treatment",
+   "phase": "Approved",
+   "phase_raw": "Recommended for approval",
+   "region": "EU",
+   "quote": "Further raise innovation bar for diabetes treatment: –Awiqli®, once-weekly insulin icodec, recommended for approval in the EU",
+   "event": "approval",
+   "note": "Awiqli在欧盟获得上市许可建议。"
+  },
+  {
+   "asset": "once-weekly GIP/GLP-1 dual agonist",
+   "asset_raw": "once-weekly GIP/GLP-1 dual agonist",
+   "indication": "obesity",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Develop superior treatment solutions for obesity: –Approval of Wegovy® label expansion in the US based on the SELECT cardiovascular outcomes trial –Phase 2 trial initiated with once-weekly GIP/GLP-1 dual agonist",
+   "event": "start",
+   "note": "启动每周一次GIP/GLP-1双激动剂的2期肥胖试验。"
+  },
+  {
+   "asset": "Ziltivekimab",
+   "asset_raw": "Ziltivekimab",
+   "indication": "HFpEF",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Establish presence in Cardiovascular & Emerging Therapy Areas: –Phase 3 development initiated with Ziltivekimab in HFpEF",
+   "event": "start",
+   "note": "Ziltivekimab在HFpEF适应症进入3期开发。"
+  },
+  {
+   "asset": "NRLP3 inhibitor",
+   "asset_raw": "NRLP3 inhibitor",
+   "indication": "MASH",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "–Phase 1 trial initiated with a NRLP3 inhibitor in MASH",
+   "event": "start",
+   "note": "NRLP3抑制剂在MASH患者中启动1期试验。"
+  },
+  {
+   "asset": "insulin icodec",
+   "asset_raw": "insulin icodec",
+   "indication": "treatment of type 1 diabetes",
+   "region": "US",
+   "quote": "In the first quarter of 2024, the US Food and Drug Administration (FDA) informed Novo Nordisk that an advisory committee will be convened in May 2024 to discuss the new drug application for once-weekly insulin icodec. The advisory committee is expected to evaluate the benefit-risk profile of insulin icodec in the treatment of type 1 diabetes.",
+   "event": "other",
+   "note": "FDA将在顾问会审议icodec治疗1型糖尿病。"
+  },
+  {
+   "asset": "subcutaneous once-weekly dual GIP/GLP-1 agonist",
+   "asset_raw": "subcutaneous once-weekly dual GIP/GLP-1 agonist",
+   "indication": "obesity",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "In March 2024, Novo Nordisk initiated two phase 2 trials with a subcutaneous once-weekly dual GIP/GLP-1 agonist. The 36-week trials are investigating safety and efficacy of different doses of GIP/GLP-1 in approximately 300 people living with diabetes as well as in approximately 350 people with obesity.",
+   "event": "start",
+   "note": "公司启动双重GIP/GLP-1激动剂二期肥胖试验。"
+  },
+  {
+   "asset": "Ziltivekimab",
+   "asset_raw": "Ziltivekimab",
+   "indication": "HFpEF and systemic inflammation",
+   "phase": "Phase 3a",
+   "phase_raw": "Phase 3a",
+   "trial": "ATHENA",
+   "quote": "In April 2024, Novo Nordisk initiated a phase 3a, ATHENA, trial with Ziltivekimab in people with HFpEF and systemic inflammation. The 52-week trial is investigating functional outcomes and safety and is expected to enrol approximately 680 people.",
+   "event": "start",
+   "note": "公司启动Ziltivekimab用于HFpEF伴炎症的三期ATHENA试验。"
+  },
+  {
+   "asset": "NLRP3 inhibitor",
+   "asset_raw": "NLRP3 inhibitor",
+   "indication": "NLRP3 inhibitor",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Phase 1 trial with NLRP3 inhibitor initiated",
+   "event": "start",
+   "note": "已启动NLRP3抑制剂的I期临床试验。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "semaglutide 1.0 mg",
+   "indication": "kidney disease-related events",
+   "event": "readout+",
+   "region": "",
+   "phase": "FLOW outcomes trial",
+   "trial": "FLOW",
+   "note": "FLOW肾结局试验证实主要终点获阳性结果。",
+   "quote": "In the first quarter of 2024, Novo Nordisk successfully completed the FLOW kidney outcomes trial with semaglutide 1.0 mg.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "IcoSema",
+   "indication": "diabetes treatment",
+   "event": "readout+",
+   "region": "",
+   "phase": "COMBINE 2 trial",
+   "trial": "COMBINE 2",
+   "note": "IcoSema在COMBINE 2试验中成功完成。",
+   "quote": "–Semaglutide 1.0 mg demonstrated a 24% reduction in risk of kidney disease-related events in the FLOW outcomes trial –Successful completion of the COMBINE 2 trial with IcoSema",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "cardiovascular risk reduction",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "SELECT cardiovascular outcomes trial",
+   "note": "基于SELECT结果，Wegovy在美获心血管减危标签扩展。",
+   "quote": "Develop superior treatment solutions for obesity: –Approval of Wegovy® label expansion in the US based on the SELECT cardiovascular outcomes trial",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Awiqli® (once-weekly basal insulin icodec)",
+   "indication": "treatment of diabetes in adults",
+   "event": "filing",
+   "region": "EU",
+   "phase": "Recommended for approval",
+   "trial": "",
+   "note": "欧盟CHMP建议批准Awiqli用于成人糖尿病。",
+   "quote": "In March 2024, the European Medicines Agency’s Committee for Medicinal Products for Human Use (CHMP) adopted a positive opinion, recommending marketing authorisation for Awiqli® (the brand name for once-weekly basal insulin icodec) for treatment of diabetes in adults.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "IcoSema",
+   "indication": "type 2 diabetes inadequately controlled on GLP-1 treatment and in need of treatment intensification",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3a",
+   "trial": "COMBINE 2",
+   "note": "IcoSema三期COMBINE 2达主要终点。",
+   "quote": "In February 2024, Novo Nordisk successfully completed the second phase 3a trial, COMBINE 2, with IcoSema, a once-weekly combination of basal insulin icodec and semaglutide. ... The primary endpoint was met with IcoSema demonstrating superior reduction in HbA1c compared to once-weekly semaglutide 1.0 mg...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "semaglutide 1.0 mg (once-weekly injectable)",
+   "indication": "type 2 diabetes and chronic kidney disease",
+   "event": "readout+",
+   "region": "",
+   "phase": "FLOW kidney outcomes trial",
+   "trial": "FLOW",
+   "note": "FLOW肾结局试验显示肾相关事件风险降24%。",
+   "quote": "In March 2024, Novo Nordisk announced the headline results from the kidney outcomes trial FLOW. Semaglutide 1.0 mg demonstrated 24% reduction in the risk of kidney disease-related events in people with type 2 diabetes and chronic kidney disease in the FLOW trial.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "semaglutide 1.0 mg (once-weekly injectable)",
+   "indication": "type 2 diabetes and chronic kidney disease",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "FLOW",
+   "note": "公司向FDA提交FLOW结果的标签扩展申请。",
+   "quote": "In March 2024, Novo Nordisk submitted a label expansion application to the FDA.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "once-weekly subcutaneous semaglutide (higher doses 2, 8 and 16 mg)",
+   "indication": "type 2 diabetes",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "高剂量周制剂司美格鲁肽二期试验完成并观察到剂量反应。",
+   "quote": "In February 2024, Novo Nordisk successfully completed a phase 2 trial with higher doses of once-weekly subcutaneous semaglutide. ... In the trial, dose response on weight loss was observed and the higher doses of semaglutide appeared to have a safe and well-tolerated profile in line with previous semaglutide trials.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "once-weekly subcutaneous semaglutide (higher doses 2, 8 and 16 mg)",
+   "indication": "type 2 diabetes",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "公司在评估高剂量司美格鲁肽的后续开发。",
+   "quote": "Following the completion of this phase 2 trial, semaglutide in higher doses are now being evaluated for further clinical development.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CagriSema (2.4 mg semaglutide + 2.4 mg cagrilintide)",
+   "indication": "chronic kidney disease, type 2 diabetes and either overweight or obesity",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "启动CagriSema二期试验用于合并CKD的2型糖尿病等。",
+   "quote": "In April 2024, Novo Nordisk initiated a phase 2 trial with CagriSema, a once-weekly combination of 2.4 mg semaglutide and 2.4 mg cagrilintide, in chronic kidney disease. The 32-week trial is investigating efficacy and tolerability of CagriSema compared to the mono-components in approximately 620 people living with chronic kidney disease, type 2 diabetes and either overweight or obesity.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "subcutaneous once-weekly dual GIP/GLP-1 agonist",
+   "indication": "diabetes",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "公司启动双重GIP/GLP-1激动剂二期糖尿病试验。",
+   "quote": "In March 2024, Novo Nordisk initiated two phase 2 trials with a subcutaneous once-weekly dual GIP/GLP-1 agonist. The 36-week trials are investigating safety and efficacy of different doses of GIP/GLP-1 in approximately 300 people living with diabetes...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "cardiovascular risk reduction in people with overweight or obesity and established cardiovascular disease",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "SELECT",
+   "note": "Wegovy在美国获批用于心血管风险降低。",
+   "quote": "In March 2024, Wegovy® was approved in the US for cardiovascular risk reduction in people with overweight or obesity and established cardiovascular disease. The approval is based on the SELECT cardiovascular outcomes trial...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "semaglutide 2.4 mg",
+   "indication": "heart failure with preserved ejection fraction (HFpEF)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "STEP HFpEF",
+   "note": "公司于1月向美欧提交HFpEF相关补充申请。",
+   "quote": "Novo Nordisk submitted the results from the STEP HFpEF trials for regulatory review in the US and EU in January 2024.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "semaglutide 2.4 mg",
+   "indication": "heart failure with preserved ejection fraction (HFpEF)",
+   "event": "other",
+   "region": "US",
+   "phase": "",
+   "trial": "STEP HFpEF",
+   "note": "FDA授予HFpEF补充申请优先审评并将召开顾问会。",
+   "quote": "In March 2024, the FDA granted the semaglutide 2.4 mg HFpEF supplement priority review with an action date in July 2024. The FDA informed Novo Nordisk that an advisory committee will be convened to discuss the supplement.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "oral NLRP3 inhibitor",
+   "indication": "a broad range of liver, kidney and cardiometabolic diseases",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "公司启动口服NLRP3抑制剂一期试验。",
+   "quote": "In March 2024, Novo Nordisk initiated a phase 1 trial with an oral NRLP3 inhibitor, aiming for oral treatment in a broad range of liver, kidney and cardiometabolic diseases. The trial is investigating safety, tolerability, pharmacokinetics and biomarkers of the NRLP3 inhibitor.",
+   "why": "药名不在引用和前文里"
+  }
+ ]
+}

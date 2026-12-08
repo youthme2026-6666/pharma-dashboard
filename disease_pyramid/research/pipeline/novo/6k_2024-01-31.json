@@ -1,0 +1,104 @@
+{
+ "v": 2,
+ "series": "novo:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828024002630/remunerationreport_2023.htm",
+  "title": "6-K 业绩公告（2024-01-31）",
+  "date": "2024-01-31",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:03:15Z"
+ },
+ "chars": 78060,
+ "chunks": 7,
+ "dropped": {},
+ "rows": [
+  {
+   "asset": "insulin icodec",
+   "asset_raw": "insulin icodec",
+   "indication": "Diabetes care",
+   "region": "US",
+   "quote": "Diabetes care: Initiate pre-clinical development with a pre-specified drug candidate By Q4 2023 Achieved Yes Submit new drug application for insulin icodec to the FDA By Q2 2023 Achieved Yes Initiate phase 3a trial for CagriSema in Type 2 Diabetes (REIMAGINE) By Q3 2023 Achieved Yes",
+   "event": "filing",
+   "note": "公司已向FDA提交insulin icodec的新药申请。"
+  },
+  {
+   "asset": "CagriSema",
+   "asset_raw": "CagriSema",
+   "indication": "Type 2 Diabetes",
+   "phase": "Phase 3a",
+   "phase_raw": "Phase 3a",
+   "trial": "REIMAGINE",
+   "quote": "Submit new drug application for insulin icodec to the FDA By Q2 2023 Achieved Yes Initiate phase 3a trial for CagriSema in Type 2 Diabetes (REIMAGINE) By Q3 2023 Achieved Yes Obesity care: Initiate phase 1 trial for subcutaneous amycretin in Obesity By Q4 2023 Achieved Yes",
+   "event": "start",
+   "note": "公司已启动CagriSema用于2型糖尿病的IIIa期试验。"
+  },
+  {
+   "asset": "subcutaneous amycretin",
+   "asset_raw": "subcutaneous amycretin",
+   "indication": "Obesity",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Initiate phase 3a trial for CagriSema in Type 2 Diabetes (REIMAGINE) By Q3 2023 Achieved Yes Obesity care: Initiate phase 1 trial for subcutaneous amycretin in Obesity By Q4 2023 Achieved Yes Complete cardiovascular outcome trial for subcutaneous semaglutide (SELECT) By Q3 2023 Achieved Yes",
+   "event": "start",
+   "note": "公司已启动皮下注射amycretin用于肥胖的I期试验。"
+  },
+  {
+   "asset": "subcutaneous semaglutide",
+   "asset_raw": "subcutaneous semaglutide",
+   "indication": "Obesity care",
+   "trial": "SELECT",
+   "quote": "Obesity care: Initiate phase 1 trial for subcutaneous amycretin in Obesity By Q4 2023 Achieved Yes Complete cardiovascular outcome trial for subcutaneous semaglutide (SELECT) By Q3 2023 Achieved Yes Complete patient recruitment in phase 3a trial for CagriSema in Obesity (REDEFINE 1) By Q3 2023 Achieved Yes",
+   "event": "readout+",
+   "note": "皮下注射semaglutide心血管结局试验已完成。"
+  },
+  {
+   "asset": "CagriSema",
+   "asset_raw": "CagriSema",
+   "indication": "Obesity",
+   "phase": "Phase 3a",
+   "phase_raw": "Phase 3a",
+   "trial": "REDEFINE 1",
+   "quote": "Complete cardiovascular outcome trial for subcutaneous semaglutide (SELECT) By Q3 2023 Achieved Yes Complete patient recruitment in phase 3a trial for CagriSema in Obesity (REDEFINE 1) By Q3 2023 Achieved Yes Complete phase 3a trial with oral semaglutide 50 mg in Obesity (OASIS 1) By Q2 2023 Achieved Yes",
+   "event": "other",
+   "note": "CagriSema肥胖IIIa期试验REDEFINE 1入组完成。"
+  },
+  {
+   "asset": "oral semaglutide 50 mg",
+   "asset_raw": "oral semaglutide 50 mg",
+   "indication": "Obesity",
+   "phase": "Phase 3a",
+   "phase_raw": "Phase 3a",
+   "trial": "OASIS 1",
+   "quote": "Complete patient recruitment in phase 3a trial for CagriSema in Obesity (REDEFINE 1) By Q3 2023 Achieved Yes Complete phase 3a trial with oral semaglutide 50 mg in Obesity (OASIS 1) By Q2 2023 Achieved Yes Rare Disease: Complete patient recruitment in phase 3a trial for Mim8 in Haemophilia A (FRONTIER 2) By Q3 2023 Achieved Yes",
+   "event": "readout+",
+   "note": "口服semaglutide 50 mg肥胖IIIa期试验完成。"
+  },
+  {
+   "asset": "Mim8",
+   "asset_raw": "Mim8",
+   "indication": "Haemophilia A",
+   "phase": "Phase 3a",
+   "phase_raw": "Phase 3a",
+   "trial": "FRONTIER 2",
+   "quote": "Complete phase 3a trial with oral semaglutide 50 mg in Obesity (OASIS 1) By Q2 2023 Achieved Yes Rare Disease: Complete patient recruitment in phase 3a trial for Mim8 in Haemophilia A (FRONTIER 2) By Q3 2023 Achieved Yes Other serious chronic diseases: Initiate phase 1 trial for a project using the GalXC-Plus RNA platform By Q4 2023 Achieved Yes",
+   "event": "other",
+   "note": "Mim8在甲型血友病IIIa期试验FRONTIER 2入组完成。"
+  },
+  {
+   "asset": "a project using the GalXC-Plus RNA platform",
+   "asset_raw": "a project using the GalXC-Plus RNA platform",
+   "indication": "Other serious chronic diseases",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Rare Disease: Complete patient recruitment in phase 3a trial for Mim8 in Haemophilia A (FRONTIER 2) By Q3 2023 Achieved Yes Other serious chronic diseases: Initiate phase 1 trial for a project using the GalXC-Plus RNA platform By Q4 2023 Achieved Yes Total 12 out of 13",
+   "event": "start",
+   "note": "已启动使用GalXC-Plus RNA平台项目的I期试验。"
+  }
+ ],
+ "dropped_samples": []
+}

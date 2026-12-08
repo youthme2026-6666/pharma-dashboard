@@ -1,0 +1,612 @@
+{
+ "v": 2,
+ "series": "novo:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/353278/000035327826000023/caq22026.htm",
+  "title": "6-K 业绩公告（2026-08-04）",
+  "date": "2026-08-04",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:03:15Z"
+ },
+ "chars": 141108,
+ "chunks": 11,
+ "dropped": {
+  "药名不在引用和前文里": 1,
+  "阶段原文不在引用和前面的表头里": 3,
+  "引用不在原文里": 14,
+  "适应证不在引用里": 15
+ },
+ "rows": [
+  {
+   "asset": "ziltivekimab",
+   "asset_raw": "ziltivekimab",
+   "indication": "cardiovascular disease",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ZEUS",
+   "quote": "In cardiovascular disease, the ZEUS phase 3 trial with ziltivekimab did not meet the primary endpoint.",
+   "event": "readout-",
+   "note": "ZEUS 3期试验未达到主要终点。"
+  },
+  {
+   "asset": "ACSL5i",
+   "asset_raw": "ACSL5i",
+   "indication": "Obesity",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Obesity&: –ACSL5i phase 1 trial initiated",
+   "event": "start",
+   "note": "ACSL5i 启动肥胖适应症的1期临床试验。"
+  },
+  {
+   "asset": "UBT251",
+   "asset_raw": "UBT251",
+   "indication": "Diabetes",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "region": "CN",
+   "quote": "Diabetes&: –UBT251 phase 2 trial in China successfully completed",
+   "event": "readout+",
+   "note": "UBT251 在中国的糖尿病2期试验成功完成。"
+  },
+  {
+   "asset": "Etavopivat",
+   "asset_raw": "Etavopivat",
+   "indication": "Rare Disease",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "HIBISCUS",
+   "quote": "Rare Disease: –Etavopivat HIBISCUS phase 3 trial completed, successfully meeting both co-primary endpoints",
+   "event": "readout+",
+   "note": "Etavopivat HIBISCUS 3期试验成功达成共同主要终点。"
+  },
+  {
+   "asset": "monlunabant",
+   "asset_raw": "monlunabant",
+   "quote": "reported operating profit in Q2 2026 is negatively impacted by non-cash impairment charges of DKK 6.3 billion related to intangible pipeline assets, including monlunabant (DKK 4.0 billion). In reported operating profit, the non-cash impairment charges are included in the R&D cost line.",
+   "event": "stop",
+   "note": "公司对单克隆抗体项目计提重大减值，显示研发受挫或终止。"
+  },
+  {
+   "asset": "Wegovy® FlexTouch® pen",
+   "asset_raw": "Wegovy® FlexTouch® pen",
+   "indication": "obesity",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "The US FDA approved the Wegovy® FlexTouch® pen for semaglutide 2.4 mg in obesity.",
+   "event": "approval",
+   "note": "FDA批准用于肥胖的Wegovy® FlexTouch® 2.4 mg笔。"
+  },
+  {
+   "asset": "Wegovy® pill",
+   "asset_raw": "Wegovy® pill",
+   "indication": "MASH",
+   "region": "US",
+   "trial": "ESSENCE",
+   "quote": "The US FDA has accepted the filing for inclusion of MASH data for Wegovy® pill (oral semaglutide 25 mg), with expected decision in Q1 2027.",
+   "event": "filing",
+   "note": "FDA已受理Wegovy®口服MASH数据标签补充申请。"
+  },
+  {
+   "asset": "Ozempic®",
+   "asset_raw": "Ozempic®",
+   "indication": "type 2 diabetes",
+   "region": "EU",
+   "trial": "SUSTAIN OPTIMIZE",
+   "quote": "The CHMP provided a positive opinion for inclusion of SUSTAIN OPTIMIZE, which investigated once-weekly injectable semaglutide 2.0 mg as an add-on to dose reduced insulin glargine in type 2 diabetes, in the Ozempic® label in the EU.",
+   "event": "filing",
+   "note": "CHMP建议在欧盟Ozempic®标签中加入SUSTAIN OPTIMIZE数据。"
+  },
+  {
+   "asset": "Sogroya®",
+   "asset_raw": "Sogroya®",
+   "indication": "children with short stature born Small for Gestational Age (SGA) and Noonan Syndrome (NS)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "JP",
+   "trial": "REAL 8; REAL 9",
+   "quote": "Sogroya® non-replacement indications for the treatment of children with short stature born Small for Gestational Age (SGA) and Noonan Syndrome (NS) was recommended by CHMP for approval in the EU and approved in Japan.",
+   "event": "approval",
+   "note": "日本批准Sogroya®用于SGA和Noonan综合征儿童。"
+  },
+  {
+   "asset": "Sogroya®",
+   "asset_raw": "Sogroya®",
+   "indication": "children with short stature born Small for Gestational Age (SGA) and Noonan Syndrome (NS)",
+   "region": "EU",
+   "trial": "REAL 8; REAL 9",
+   "quote": "Sogroya® non-replacement indications for the treatment of children with short stature born Small for Gestational Age (SGA) and Noonan Syndrome (NS) was recommended by CHMP for approval in the EU and approved in Japan.",
+   "event": "filing",
+   "note": "CHMP已建议欧盟批准Sogroya®非替代适应证。"
+  },
+  {
+   "asset": "Sogroya®",
+   "asset_raw": "Sogroya®",
+   "indication": "Turner Syndrome (TS)",
+   "region": "EU",
+   "quote": "Novo Nordisk has submitted for regulatory approval of Turner Syndrome (TS) in the EU.",
+   "event": "filing",
+   "note": "诺和诺德已在欧盟提交Sogroya®治疗TS的申请。"
+  },
+  {
+   "asset": "Alhemo® (concizumab)",
+   "asset_raw": "Alhemo® (concizumab)",
+   "indication": "paediatric",
+   "region": "JP",
+   "quote": "Novo Nordisk submitted a paediatric label extension application to regulatory authorities in Japan for Alhemo® (concizumab).",
+   "event": "filing",
+   "note": "日本已提交Alhemo®儿科标签扩展申请。"
+  },
+  {
+   "asset": "CagriSema 2.4 mg/7.2 mg",
+   "asset_raw": "CagriSema 2.4 mg/7.2 mg",
+   "indication": "obesity with or without type 2 diabetes",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "REDEFINE high-dose",
+   "quote": "Novo Nordisk initiated a phase 3 trial for CagriSema high dose in obesity. The trial investigates efficacy and safety of CagriSema 2.4 mg/7.2 mg versus CagriSema 2.4 mg/2.4 mg and semaglutide 7.2 mg in people with obesity with or without type 2 diabetes.",
+   "event": "start",
+   "note": "启动REDEFINE高剂量3期试验评估CagriSema 2.4/7.2 mg。"
+  },
+  {
+   "asset": "Zenagamtide",
+   "asset_raw": "Zenagamtide",
+   "indication": "heart failure with preserved or mildly reduced ejection fraction and obesity",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "HF-POLARIS",
+   "quote": "Novo Nordisk initiated a phase 3 trial for zenagamtide, HF-POLARIS, investigating efficacy and safety of subcutaneous zenagamtide compared to placebo on morbidity and mortality in people with heart failure with preserved or mildly reduced ejection fraction and obesity.",
+   "event": "start",
+   "note": "启动HF-POLARIS 3期试验评估Zenagamtide在心衰和肥胖。"
+  },
+  {
+   "asset": "Zenagamtide",
+   "asset_raw": "Zenagamtide",
+   "indication": "people with overweight or obesity and T2D",
+   "phase": "Phase 3a",
+   "phase_raw": "Phase 3a",
+   "trial": "AMAZE 8",
+   "quote": "In addition, a phase 3a trial (AMAZE 8) was initiated to investigate zenagamtide versus semaglutide on change in body weight (%) in people with overweight or obesity and T2D, and with a total of two years of exposure.",
+   "event": "start",
+   "note": "启动AMAZE 8试验比较Zenagamtide与司美格鲁肽减重效果。"
+  },
+  {
+   "asset": "Triple",
+   "asset_raw": "Triple",
+   "indication": "obesity",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Novo Nordisk initiated a phase 2 trial in people living with obesity that will evaluate different dose escalation regimens of Triple for up to 39 weeks in around 230 people.",
+   "event": "start",
+   "note": "启动Triple在肥胖人群中的2期剂量探索试验。"
+  },
+  {
+   "asset": "CagriSema",
+   "asset_raw": "CagriSema",
+   "indication": "type 2 diabetes inadequately controlled with metformin with and without an SGLT2 inhibitor",
+   "trial": "REIMAGINE 4",
+   "quote": "Completion of the CagriSema open-label head-to-head REIMAGINE 4 trial •REIMAGINE 4 was an open-label head-to-head 68-week efficacy and safety trial investigating CagriSema 2.4/2.4 mg versus tirzepatide 15 mg on HbA1c and body weight in people with type 2 diabetes inadequately controlled with metformin with and without an SGLT2 inhibitor. •For the dual primary endpoints of percentage change in body weight and HbA1c, CagriSema 2.4 mg/2.4 mg demonstrated non-inferiority versus tirzepatide 15 mg for weight reduction, but not for HbA1c reduction.",
+   "event": "readout-",
+   "note": "REIMAGINE 4试验对HbA1c非劣性未达成。"
+  },
+  {
+   "asset": "UBT251",
+   "asset_raw": "UBT251",
+   "indication": "overweight or obesity and type 2 diabetes",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "UBT251 | | | Initiation of the phase 2 trial with UBT251 in type 2 diabetes •Novo Nordisk initiated a phase 2 trial in people living with overweight or obesity and type 2 diabetes. •The trial will investigate safety, tolerability and efficacy of once-weekly UBT251 for up to 40 weeks in around 300 people.",
+   "event": "start",
+   "note": "UBT251在超重或肥胖合并2型糖尿病启动二期试验。"
+  },
+  {
+   "asset": "GSI (NN1644)",
+   "asset_raw": "GSI (NN1644)",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "GSI | | | Completion of the phase 1 trial with GSI (NN1644) •The trial investigated the safety, tolerability, pharmacokinetics and pharmacodynamics of different doses of GSI. •In the trial, all multiple doses tested appeared to have a safe and well-tolerated profile.",
+   "event": "other",
+   "note": "GSI一期试验完成，多次给药耐受性良好。"
+  },
+  {
+   "asset": "NNC0497-0040",
+   "asset_raw": "NNC0497-0040",
+   "indication": "type 1 diabetes",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "NNC0497-0040 | | | Initiation of the phase 1 trial with NNC0497-0040 in type 1 diabetes •Novo Nordisk initiated a phase 1 trial investigating safety, tolerability, pharmacokinetics and pharmacodynamics of NNC0497-0040. •The trial includes 146 people in a single-ascending-dose cohort in healthy people and a multiple-ascending-dose cohort in people with type 1 diabetes.",
+   "event": "start",
+   "note": "NNC0497-0040在1型糖尿病启动一期试验。"
+  },
+  {
+   "asset": "NNC6022-0004",
+   "asset_raw": "NNC6022-0004",
+   "indication": "inflammation in a broad range of cardiometabolic diseases",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "NLRP3 inhibitor | | | Initiation of the phase 1 trial with an oral NLRP3 inhibitor, NNC6022-0004 •Novo Nordisk initiated a phase 1 trial with NNC6022-0004 aiming for an oral treatment of inflammation in a broad range of cardiometabolic diseases. •The study investigates single and multiple ascending dose to assess safety, tolerability, pharmacokinetics, food effect, and target engagement in healthy people, including one cohort of people with obesity.",
+   "event": "start",
+   "note": "口服NLRP3抑制剂NNC6022-0004启动一期试验。"
+  },
+  {
+   "asset": "Inno8",
+   "asset_raw": "Inno8",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Inno8 | | | Completion of the Inno8 phase 1 trial •The phase 1 trial with Inno8 in healthy male participants was completed. •The trial investigated safety, tolerability, pharmacokinetics and pharmacodynamics of single intravenous and multiple oral doses of Inno8 in healthy male participants. •In the trial, all doses tested appeared to have a safe and well-tolerated profile.",
+   "event": "other",
+   "note": "Inno8在健康男性受试者的一期试验完成。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Wegovy® 7.2 mg in single-dose pen",
+   "indication": "obesity",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "STEP UP",
+   "note": "基于STEP UP数据，Wegovy 7.2mg 单支笔获EMA批准。",
+   "quote": "Within obesity, Wegovy® 7.2 mg single-dose pen received EMA approval in July based on the STEP UP data providing up to 20.7% mean weight loss.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Wegovy® pill",
+   "indication": "obesity",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "OASIS 4",
+   "note": "基于OASIS 4数据，Wegovy 口服剂型获EMA批准。",
+   "quote": "Also within obesity, Wegovy® pill received EMA approval in July based on the OASIS 4 data providing up to 16.6% mean weight loss.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "UBT251",
+   "indication": "Obesity",
+   "event": "readout+",
+   "region": "CN",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "UBT251 在中国的肥胖2期试验成功完成。",
+   "quote": "Obesity&: –UBT251 phase 2 trial in China successfully completed",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Zenagamtide",
+   "indication": "Obesity",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "AMAZE",
+   "note": "Zenagamtide AMAZE 3期项目已启动。",
+   "quote": "Obesity&: –Zenagamtide AMAZE phase 3 programme initiated",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy® HD (7.2 mg injectable)",
+   "indication": "Obesity",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Wegovy HD 7.2mg 注射剂在美国获批。",
+   "quote": "Obesity&: –Wegovy® HD (7.2 mg injectable) approved in the US, UK and EU",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy® HD (7.2 mg injectable)",
+   "indication": "Obesity",
+   "event": "approval",
+   "region": "UK",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Wegovy HD 7.2mg 注射剂在英国获批。",
+   "quote": "Obesity&: –Wegovy® HD (7.2 mg injectable) approved in the US, UK and EU",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy® HD (7.2 mg injectable)",
+   "indication": "Obesity",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Wegovy HD 7.2mg 注射剂在欧盟获批。",
+   "quote": "Obesity&: –Wegovy® HD (7.2 mg injectable) approved in the US, UK and EU",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy® 7.2 mg in single-dose pen",
+   "indication": "Obesity",
+   "event": "approval",
+   "region": "UK",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Wegovy 7.2mg 单支笔在英国获批。",
+   "quote": "Obesity&: –Wegovy® 7.2 mg in single-dose pen approved in the UK in June and in the EU in July",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy® pill",
+   "indication": "Obesity",
+   "event": "approval",
+   "region": "UAE",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Wegovy 口服剂型在阿联酋获批。",
+   "quote": "Obesity&: –Wegovy® pill approved in the UAE and the UK in June and in the EU in July",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy® pill",
+   "indication": "Obesity",
+   "event": "approval",
+   "region": "UK",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Wegovy 口服剂型在英国获批。",
+   "quote": "Obesity&: –Wegovy® pill approved in the UAE and the UK in June and in the EU in July",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Awiqli®",
+   "indication": "Diabetes",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Awiqli 在美国获批用于糖尿病。",
+   "quote": "Diabetes&: –Awiqli® approved in the US",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "ziltivekimab",
+   "indication": "Diabetes",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "ZEUS",
+   "note": "ZEUS 3期心血管结局试验未达主要终点。",
+   "quote": "Diabetes&: –The ZEUS phase 3 trial with ziltivekimab did not meet the primary endpoint",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Alhemo®",
+   "indication": "Rare Disease",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "Alhemo 已在美国递交儿科适应症申请。",
+   "quote": "Rare Disease: –Alhemo® paediatric US submission",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Sogroya®",
+   "indication": "Rare Disease",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Sogroya 在日本获批用于非替代适应症。",
+   "quote": "Rare Disease: –Sogroya® positive opinion achieved in the EU and approved in Japan for non-replacement indications",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Sogroya®",
+   "indication": "Rare Disease",
+   "event": "other",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "Sogroya 在欧盟获得正面意见，待最终批准。",
+   "quote": "Rare Disease: –Sogroya® positive opinion achieved in the EU and approved in Japan for non-replacement indications",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy® 7.2 mg single-dose pen",
+   "indication": "obesity",
+   "event": "approval",
+   "region": "UK",
+   "phase": "Approved",
+   "trial": "",
+   "note": "英国批准Wegovy® 7.2 mg单剂量笔用于肥胖。",
+   "quote": "For Wegovy® 7.2 mg, the STEP UP label update was approved in the UK on 12 January, and the single-dose pen was approved in the UK on 14 April.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy® 7.2 mg single-dose pen",
+   "indication": "obesity",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准Wegovy® 7.2 mg单剂量笔。",
+   "quote": "In the EU, Wegovy® 7.2 mg in the single-dose pen received a positive CHMP opinion in May and the full EMA approval was granted on 15 July.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy® pill",
+   "indication": "obesity",
+   "event": "approval",
+   "region": "UAE",
+   "phase": "Approved",
+   "trial": "",
+   "note": "阿联酋在6月批准Wegovy® 口服制剂。",
+   "quote": "For Wegovy® pill, the approvals in UAE and the UK both occurred in June and launches have since commenced in the UAE in June and in the UK in early July.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy® pill",
+   "indication": "obesity",
+   "event": "approval",
+   "region": "UK",
+   "phase": "Approved",
+   "trial": "",
+   "note": "英国在6月批准Wegovy® 口服制剂。",
+   "quote": "For Wegovy® pill, the approvals in UAE and the UK both occurred in June and launches have since commenced in the UAE in June and in the UK in early July.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy® pill",
+   "indication": "obesity",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟在7月批准Wegovy® 口服制剂。",
+   "quote": "In May, Novo Nordisk received a positive CHMP opinion for Wegovy® pill in the EU, and the full EMA approval was obtained in July.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy® pill",
+   "indication": "treatment of excess body weight and long-term weight management",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "OASIS 4",
+   "note": "EMA批准Wegovy®口服剂用于长期体重管理。",
+   "quote": "In July, Novo Nordisk announced that the European Medicine Agency (EMA) has granted approval of Wegovy® pill under the Wegovy® brand for the treatment of excess body weight and long-term weight management.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Wegovy® 7.2 mg",
+   "indication": "people living with obesity",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "STEP UP",
+   "note": "EMA批准Wegovy® 7.2 mg单次给药装置。",
+   "quote": "In July, Novo Nordisk announced that the EMA has granted approval of Wegovy® 7.2 mg (once-weekly injectable semaglutide 7.2 mg) in a single-dose device for people living with obesity.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "obesity",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准Wegovy® 2.4 mg的mPFS给药装置。",
+   "quote": "The US FDA and EMA in EU approved the mPFS device for Wegovy® 2.4 mg.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "obesity",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "EMA批准Wegovy® 2.4 mg的mPFS给药装置。",
+   "quote": "The US FDA and EMA in EU approved the mPFS device for Wegovy® 2.4 mg.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "Metabolic Dysfunction-Associated Steatohepatitis (MASH)",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "ESSENCE",
+   "note": "日本批准Wegovy®每周2.4 mg治疗MASH。",
+   "quote": "Once-weekly semaglutide 2.4 mg in MASH has been approved by regulatory authorities in Japan and UK for the treatment of MASH (stages F2 to F3).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "Metabolic Dysfunction-Associated Steatohepatitis (MASH)",
+   "event": "approval",
+   "region": "UK",
+   "phase": "Approved",
+   "trial": "ESSENCE",
+   "note": "英国批准Wegovy®每周2.4 mg治疗MASH。",
+   "quote": "Once-weekly semaglutide 2.4 mg in MASH has been approved by regulatory authorities in Japan and UK for the treatment of MASH (stages F2 to F3).",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Ozempic®",
+   "indication": "type 2 diabetes",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准Ozempic® 0.25/0.5/1.0 mg的mPFS装置。",
+   "quote": "The US FDA and EMA in EU approved the mPFS device for Ozempic® 0.25, 0.5 and 1.0 mg doses.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Ozempic®",
+   "indication": "type 2 diabetes",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "EMA批准Ozempic® 0.25/0.5/1.0 mg的mPFS装置。",
+   "quote": "The US FDA and EMA in EU approved the mPFS device for Ozempic® 0.25, 0.5 and 1.0 mg doses.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Rybelsus®",
+   "indication": "type 2 diabetes and atherosclerotic cardiovascular disease (ASCVD) and/or chronic kidney disease",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "SOUL",
+   "note": "日本批准Rybelsus®标签更新纳入SOUL心血管结局数据。",
+   "quote": "Regulatory authorities in Japan and the China Center for Drug Evaluation (CDE) approved the label update for Rybelsus® (oral semaglutide) with SOUL cardiovascular outcomes data.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Rybelsus®",
+   "indication": "type 2 diabetes and atherosclerotic cardiovascular disease (ASCVD) and/or chronic kidney disease",
+   "event": "approval",
+   "region": "CN",
+   "phase": "Approved",
+   "trial": "SOUL",
+   "note": "中国CDE批准Rybelsus®标签更新纳入SOUL数据。",
+   "quote": "Regulatory authorities in Japan and the China Center for Drug Evaluation (CDE) approved the label update for Rybelsus® (oral semaglutide) with SOUL cardiovascular outcomes data.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Denecimig",
+   "indication": "treatment of haemophilia A",
+   "event": "filing",
+   "region": "CN",
+   "phase": "",
+   "trial": "FRONTIER",
+   "note": "Denecimig已向中国CDE提交用于血友病A。",
+   "quote": "Denecimig was submitted to the CDE for regulatory approval in China.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CagriSema 1.7 mg/1.7 mg",
+   "indication": "weight management",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "REDEFINE 9",
+   "note": "REDEFINE 9显示CagriSema 1.7/1.7 mg减重优于安慰剂。",
+   "quote": "The trial was a 68-week efficacy and safety trial investigating the effect of CagriSema 1.7 mg/1.7 mg and CagriSema 1.0 mg/1.0 mg on body weight in people with overweight or obesity. CagriSema 1.0 mg/1.0 mg and 1.7 mg/1.7 mg achieved a superior weight loss compared to placebo.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CagriSema 1.0 mg/1.0 mg",
+   "indication": "weight management",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "REDEFINE 9",
+   "note": "REDEFINE 9显示CagriSema 1.0/1.0 mg减重优于安慰剂。",
+   "quote": "The trial was a 68-week efficacy and safety trial investigating the effect of CagriSema 1.7 mg/1.7 mg and CagriSema 1.0 mg/1.0 mg on body weight in people with overweight or obesity. CagriSema 1.0 mg/1.0 mg and 1.7 mg/1.7 mg achieved a superior weight loss compared to placebo.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

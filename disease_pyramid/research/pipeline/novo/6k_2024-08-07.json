@@ -1,0 +1,475 @@
+{
+ "v": 2,
+ "series": "novo:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828024035364/caq22024.htm",
+  "title": "6-K 业绩公告（2024-08-07）",
+  "date": "2024-08-07",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:03:15Z"
+ },
+ "chars": 134555,
+ "chunks": 6,
+ "dropped": {
+  "药名不在引用和前文里": 2,
+  "引用不在原文里": 5,
+  "适应证不在引用里": 6,
+  "阶段原文不在引用和前面的表头里": 1
+ },
+ "rows": [
+  {
+   "asset": "Mim8",
+   "asset_raw": "Mim8",
+   "indication": "haemophilia A",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "FRONTIER 2",
+   "quote": "Within R&D, Novo Nordisk successfully completed the phase 3 FRONTIER 2 trial with Mim8, where once-weekly and once-monthly Mim8 demonstrated superior reduction of treated bleeding episodes compared to on-demand and prior prophylaxis treatment in people with haemophilia A.",
+   "event": "readout+",
+   "note": "Mim8在FRONTIER 2三期试验中达主要终点。"
+  },
+  {
+   "asset": "ocedurenone",
+   "asset_raw": "ocedurenone",
+   "indication": "CLARION-CKD",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "CLARION-CKD",
+   "quote": "In June 2024, Novo Nordisk announced that the ocedurenone CLARION-CKD phase 3 trial was stopped, as ocedurenone failed to meet the primary endpoint.",
+   "event": "stop",
+   "note": "因未达主要终点，CLARION-CKD三期试验被停止。"
+  },
+  {
+   "asset": "insulin icodec",
+   "asset_raw": "insulin icodec",
+   "indication": "insulin icodec",
+   "region": "US",
+   "quote": "Also within R&D, Novo Nordisk received a Complete Response Letter from the Food and Drug Administration (FDA) for insulin icodec in July.",
+   "event": "other",
+   "note": "FDA就insulin icodec向公司发出完全回应信。"
+  },
+  {
+   "asset": "Wegovy®",
+   "asset_raw": "Wegovy®",
+   "indication": "Wegovy® label",
+   "region": "EU",
+   "trial": "SELECT",
+   "quote": "In Obesity care, Novo Nordisk received a positive CHMP opinion, based on the SELECT trial, for an update of the Wegovy® label to reflect risk reduction of major adverse cardiovascular events in the EU.",
+   "event": "other",
+   "note": "基于SELECT试验，欧盟CHMP对Wegovy标签更新给出正面意见。"
+  },
+  {
+   "asset": "semaglutide 1.0 mg",
+   "asset_raw": "semaglutide 1.0 mg",
+   "indication": "kidney disease-related events",
+   "trial": "FLOW",
+   "quote": "–Semaglutide 1.0 mg demonstrated a 24% reduction in risk of kidney disease-related events in the FLOW outcomes trial",
+   "event": "readout+",
+   "note": "FLOW结局试验显示肾相关事件风险降低24%。"
+  },
+  {
+   "asset": "Awiqli®",
+   "asset_raw": "Awiqli®",
+   "indication": "Awiqli®",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "–Awiqli® approved in the EU, Japan and China",
+   "event": "approval",
+   "note": "Awiqli在欧盟获批上市。"
+  },
+  {
+   "asset": "Awiqli®",
+   "asset_raw": "Awiqli®",
+   "indication": "Awiqli®",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "JP",
+   "quote": "–Awiqli® approved in the EU, Japan and China",
+   "event": "approval",
+   "note": "Awiqli在日本获批上市。"
+  },
+  {
+   "asset": "Awiqli®",
+   "asset_raw": "Awiqli®",
+   "indication": "Awiqli®",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "quote": "–Awiqli® approved in the EU, Japan and China",
+   "event": "approval",
+   "note": "Awiqli在中国获批上市。"
+  },
+  {
+   "asset": "IcoSema",
+   "asset_raw": "IcoSema",
+   "indication": "IcoSema",
+   "phase": "Phase 3a",
+   "phase_raw": "Phase 3a",
+   "trial": "COMBINE",
+   "quote": "–Successful completion of the COMBINE phase 3a programme with IcoSema",
+   "event": "readout+",
+   "note": "IcoSema的COMBINE三期a项目成功完成。"
+  },
+  {
+   "asset": "once-weekly GIP/GLP-1 dual agonist",
+   "asset_raw": "once-weekly GIP/GLP-1 dual agonist",
+   "indication": "once-weekly GIP/GLP-1 dual agonist",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "–Phase 2 trial initiated with once-weekly GIP/GLP-1 dual agonist",
+   "event": "start",
+   "note": "启动每周一次GIP/GLP-1双激动剂的二期试验。"
+  },
+  {
+   "asset": "Wegovy®",
+   "asset_raw": "Wegovy®",
+   "indication": "Wegovy®",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "quote": "–Approval of Wegovy® in China",
+   "event": "approval",
+   "note": "Wegovy在中国获批上市。"
+  },
+  {
+   "asset": "concizumab",
+   "asset_raw": "concizumab",
+   "indication": "the treatment of haemophilia A and B with inhibitors",
+   "region": "US",
+   "quote": "–Concizumab re-submitted in the US for the treatment of haemophilia A and B with inhibitors",
+   "event": "filing",
+   "note": "concizumab在美国重新提交用于治疗抑制物性甲乙型血友病。"
+  },
+  {
+   "asset": "ziltivekimab",
+   "asset_raw": "ziltivekimab",
+   "indication": "HFpEF",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "–Phase 3 development initiated with ziltivekimab in HFpEF and AMI",
+   "event": "start",
+   "note": "启动ziltivekimab在HFpEF中的三期开发。"
+  },
+  {
+   "asset": "ziltivekimab",
+   "asset_raw": "ziltivekimab",
+   "indication": "AMI",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "–Phase 3 development initiated with ziltivekimab in HFpEF and AMI",
+   "event": "start",
+   "note": "启动ziltivekimab在AMI中的三期开发。"
+  },
+  {
+   "asset": "Awiqli®",
+   "asset_raw": "Awiqli®",
+   "indication": "insulin",
+   "region": "CA",
+   "quote": "Sales of insulin in North America Operations increased by 36% in both Danish kroner and at CER. The sales increase in the US was positively impacted by gross-to-net sales adjustments related to prior years, partially countered by a decline in volume. Novo Nordisk has a volume market share of 34.9% of the total US insulin market. Awiqli® was launched in Canada in June.",
+   "event": "other",
+   "note": "Awiqli在加拿大完成商业上市。"
+  },
+  {
+   "asset": "ocedurenone",
+   "asset_raw": "ocedurenone",
+   "quote": "Research and development costs increased by 127% measured in Danish kroner and by 126% at CER compared with 2023, driven by increased late-stage clinical trial and research activities as well as the impairment loss related to ocedurenone of DKK 5.7 billion and other impairments of intangible assets.",
+   "event": "other",
+   "note": "公司确认记录了与ocedurenone相关的减值损失。"
+  },
+  {
+   "asset": "Awiqli®",
+   "asset_raw": "Awiqli®",
+   "indication": "type 1 and type 2 diabetes",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "In May and June 2024, insulin icodec was approved in the EU and Japan under the brand name Awiqli® for the treatment of type 1 and type 2 diabetes.",
+   "event": "approval",
+   "note": "Awiqli在欧盟获批用于1型和2型糖尿病。"
+  },
+  {
+   "asset": "Awiqli®",
+   "asset_raw": "Awiqli®",
+   "indication": "type 1 and type 2 diabetes",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "JP",
+   "quote": "In May and June 2024, insulin icodec was approved in the EU and Japan under the brand name Awiqli® for the treatment of type 1 and type 2 diabetes.",
+   "event": "approval",
+   "note": "Awiqli在日本获批用于1型和2型糖尿病。"
+  },
+  {
+   "asset": "Awiqli®",
+   "asset_raw": "Awiqli®",
+   "indication": "type 2 diabetes",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "quote": "In June 2024, insulin icodec was likewise approved in China under the brand name Awiqli® for the treatment of type 2 diabetes.",
+   "event": "approval",
+   "note": "Awiqli在中国获批用于2型糖尿病。"
+  },
+  {
+   "asset": "insulin icodec",
+   "asset_raw": "insulin icodec",
+   "indication": "diabetes",
+   "region": "US",
+   "quote": "In July 2024, Novo Nordisk received a Complete Response Letter (CRL) from the US Food and Drug Administration (FDA) for insulin icodec. Insulin icodec was submitted for regulatory approval in the US for the treatment of diabetes in April 2023.",
+   "event": "other",
+   "note": "FDA就icodec发出CRL，需补充资料。"
+  },
+  {
+   "asset": "Zegalogue®",
+   "asset_raw": "Zegalogue®",
+   "indication": "severe hypoglycaemia",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "In July 2024, the European Commission granted a marketing authorisation for Zegalogue® (the brand name for dasiglucagon), for the treatment of severe hypoglycaemia in paediatric and adult patients with diabetes aged 6 and above.",
+   "event": "approval",
+   "note": "Zegalogue在欧盟获批治疗重度低血糖。"
+  },
+  {
+   "asset": "oral semaglutide 25 mg and 50 mg",
+   "asset_raw": "oral semaglutide 25 mg and 50 mg",
+   "indication": "type 2 diabetes",
+   "region": "EU",
+   "trial": "PIONEER PLUS",
+   "quote": "In July 2024, the European Medicines Agency’s Committee for Medicinal Products for Human Use (CHMP) adopted a positive opinion, recommending a label extension for the existing marketing authorisation for once-daily oral semaglutide 25 mg and 50 mg in people with type 2 diabetes, based on the results from the PIONEER PLUS trial.",
+   "event": "filing",
+   "note": "CHMP建议扩展口服semaglutide标签。"
+  },
+  {
+   "asset": "once-monthly subcutaneous dual GLP-1/GIP receptor agonist",
+   "asset_raw": "once-monthly subcutaneous dual GLP-1/GIP receptor agonist",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "In May 2024, Novo Nordisk terminated the development of a phase 1 once-monthly subcutaneous dual GLP-1/GIP receptor agonist due to portfolio considerations.",
+   "event": "stop",
+   "note": "因产品组合考虑，终止该月用双激动剂开发。"
+  },
+  {
+   "asset": "Wegovy®",
+   "asset_raw": "Wegovy®",
+   "indication": "overweight (≥BMI 27 to <BMI 30 in the presence of at least one weight-related co-morbidity) and obesity (≥BMI 30)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "quote": "In June 2024, Wegovy® was approved by the China National Medical Products Administration for the treatment of overweight (≥BMI 27 to <BMI 30 in the presence of at least one weight-related co-morbidity) and obesity (≥BMI 30).",
+   "event": "approval",
+   "note": "Wegovy在中国获批用于超重及肥胖。"
+  },
+  {
+   "asset": "Esperoct®",
+   "asset_raw": "Esperoct®",
+   "indication": "haemophilia A",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "CN",
+   "quote": "In June 2024, Esperoct® was approved by the China National Medical Products Administration for the treatment of haemophilia A in patients aged 12 years and above.",
+   "event": "approval",
+   "note": "Esperoct在中国获批用于12岁及以上甲型血友病。"
+  },
+  {
+   "asset": "concizumab",
+   "asset_raw": "concizumab",
+   "indication": "haemophilia A and B with inhibitors",
+   "region": "US",
+   "quote": "In June 2024, Novo Nordisk resubmitted concizumab for regulatory approval in the US for the treatment of haemophilia A and B with inhibitors. The resubmission follows a Complete Response Letter from the FDA in April, 2023.",
+   "event": "filing",
+   "note": "公司在收到CRL后重新向FDA递交concizumab申请。"
+  },
+  {
+   "asset": "concizumab",
+   "asset_raw": "concizumab",
+   "indication": "haemophilia A and B without inhibitors",
+   "region": "US",
+   "trial": "explorer8",
+   "quote": "In July 2024, Novo Nordisk submitted concizumab for regulatory approval in the US for the treatment of haemophilia A and B without inhibitors. The submission was based on the results from the explorer8 phase 3 trial, comparing the efficacy and safety of concizumab prophylaxis (PPX) to no prophylaxis treatment.",
+   "event": "filing",
+   "note": "公司向FDA提交concizumab用于无抑制物血友病。"
+  },
+  {
+   "asset": "ziltivekimab",
+   "asset_raw": "ziltivekimab",
+   "indication": "Acute Myocardial Infarction (AMI)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "ARTEMIS",
+   "quote": "In June 2024, Novo Nordisk initiated a randomised and placebo-controlled phase 3 cardiovascular outcomes trial. The trial, ARTEMIS, is assessing the efficacy and safety of subcutaneous ziltivekimab 15 mg in around 10,000 people with Acute Myocardial Infarction (AMI).",
+   "event": "start",
+   "note": "在AMI患者中启动ziltivekimab三期结局试验。"
+  },
+  {
+   "asset": "PDL1 and the GalXC-Plus™ platform",
+   "asset_raw": "PDL1 and the GalXC-Plus™ platform",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "In June 2024, Novo Nordisk initiated a phase 1 trial with PDL1 and the GalXC-Plus™ platform. DCR-PDL1 is an immuno-oncology target with the goal of silencing intracellular expression of PD-L1 in antigen-presenting dendritic cells.",
+   "event": "start",
+   "note": "启动基于GalXC-Plus™平台的PDL1一期试验。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "oral semaglutide 25 mg",
+   "indication": "oral semaglutide",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3b",
+   "trial": "OASIS 4",
+   "note": "25 mg口服司美格鲁肽OASIS 4三期b试验成功完成。",
+   "quote": "–Successful completion of phase 3b trial OASIS 4 with 25 mg oral semaglutide",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "Obesity care products",
+   "event": "other",
+   "region": "CA",
+   "phase": "",
+   "trial": "",
+   "note": "Wegovy在加拿大已启动商业上市。",
+   "quote": "Sales of Obesity care products in North America Operations increased by 35% in both Danish kroner and at CER to DKK 19,072 million. ... Wegovy® has more than 200,000 weekly prescriptions in total and around 35,000 weekly new-to-brand prescriptions. Wegovy® has now been launched in Canada.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "Obesity care products",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "Wegovy已在国际运营的12个国家上市。",
+   "quote": "Sales of Obesity care products in International Operations increased by 47% in both Danish kroner and at CER to DKK 5,867 million driven by increased sales in EMEA and Rest of World. ... sales of Wegovy® reached DKK 2,705 million. Wegovy® has now been launched in 12 countries in International Operations.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "oral semaglutide",
+   "indication": "type 2 diabetes",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准口服semaglutide新剂量配方变更。",
+   "quote": "In August, the EC granted a marketing authorisation of a formulation change application in the EU to introduce 1.5 mg, 4 mg and 9 mg daily doses of oral semaglutide (marketed under brand name Rybelsus®) equivalent to 3 mg, 7 mg and 14 mg doses, respectively.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Ozempic® (semaglutide 1.0 mg)",
+   "indication": "type 2 diabetes and chronic kidney disease",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "FLOW",
+   "note": "公司向EMA提交FLOW试验数据标签延伸申请。",
+   "quote": "In May 2024, Novo Nordisk submitted a label extension application to the European Medicines Agency (EMA) for regulatory approval in the EU for Ozempic® to include results from the kidney outcomes trial FLOW.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "IcoSema",
+   "indication": "type 2 diabetes",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3a",
+   "trial": "COMBINE 1",
+   "note": "COMBINE 1达主要终点，IcoSema降糖优于icodec。",
+   "quote": "In June 2024, Novo Nordisk successfully completed the third and last pivotal phase 3a trial, COMBINE 1, with once-weekly IcoSema... From a mean baseline HbA1c of 8.22%, the primary endpoint was met with IcoSema demonstrating superior reduction in HbA1c of -1.55 percentage points compared to -0.89 percentage point for insulin icodec.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "overweight or obesity and established cardiovascular disease",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "SELECT",
+   "note": "CHMP对Wegovy心血管结局标签更新给出正面意见。",
+   "quote": "In July 2024, Novo Nordisk announced that the European Medicines Agency’s (EMA) Committee for Medicinal Products for Human Use (CHMP) adopted a positive opinion for an update of the Wegovy® label to reflect data from the SELECT cardiovascular outcomes trial.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "heart failure with preserved ejection fraction",
+   "event": "other",
+   "region": "US",
+   "phase": "",
+   "trial": "STEP HFpEF",
+   "note": "公司撤回向FDA提交的STEP HFpEF结果文件。",
+   "quote": "Based on interactions with the FDA, Novo Nordisk has decided to withdraw the file and expects to resubmit the file in the beginning of 2025 with additional relevant data, including data from the once-weekly injectable semaglutide 1.0 mg kidney outcomes trial, FLOW.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Wegovy®",
+   "indication": "heart failure with preserved ejection fraction",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "STEP HFpEF",
+   "note": "STEP HFpEF结果已于1月提交欧盟审评。",
+   "quote": "In January 2024, Novo Nordisk submitted the results from the STEP HFpEF trials for regulatory review in the US and EU.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "oral semaglutide 25 mg",
+   "indication": "obesity or overweight with one or more comorbidities",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3b",
+   "trial": "OASIS 4",
+   "note": "OASIS 4完成，25mg口服semaglutide显著减重。",
+   "quote": "In June 2024, Novo Nordisk successfully completed OASIS 4, a phase 3b trial... oral semaglutide 25 mg achieved 13.6% weight loss compared to a 2.2% reduction with placebo in adults with obesity or overweight with one or more comorbidities.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "concizumab (Alhemo™)",
+   "indication": "haemophilia A and B without inhibitors",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Alhemo在日本获批用于无抑制物A/B型血友病。",
+   "quote": "In June 2024, concizumab was approved in Japan under the brand name Alhemo™ for the treatment of haemophilia A and B without inhibitors.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "ocedurenone",
+   "indication": "chronic kidney disease",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "CLARION-CKD",
+   "note": "CLARION-CKD期中分析未达主要终点。",
+   "quote": "In June 2024, Novo Nordisk announced that the CLARION-CKD phase 3 trial with ocedurenone had been stopped. Based on the interim analysis, an independent data monitoring committee concluded that the trial met the prespecified futility criteria - meaning that the trial did not meet its primary endpoint of change in systolic blood pressure from baseline to week 12.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "ocedurenone",
+   "indication": "chronic kidney disease",
+   "event": "stop",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "CLARION-CKD",
+   "note": "由于无效性，CLARION-CKD试验被停止。",
+   "quote": "In June 2024, Novo Nordisk announced that the CLARION-CKD phase 3 trial with ocedurenone had been stopped. Based on the interim analysis, an independent data monitoring committee concluded that the trial met the prespecified futility criteria...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "VAP-1i",
+   "indication": "MASH",
+   "event": "stop",
+   "region": "",
+   "phase": "Phase 1 stopped",
+   "trial": "",
+   "note": "因产品组合考虑，终止VAP-1i在MASH开发。",
+   "quote": "In June 2024, Novo Nordisk stopped the ongoing phase 1 trial after the first part of the study which evaluated safety, tolerability, pharmacokinetics and pharmacodynamics of VAP-1i. The trial has been stopped and further development of VAP-1i in MASH has been terminated due to portfolio considerations.",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "v": 2,
+ "series": "novo:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/353278/000035327826000009/novonordisk_remuneration.htm",
+  "title": "6-K 业绩公告（2026-02-04）",
+  "date": "2026-02-04",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:03:15Z"
+ },
+ "chars": 75053,
+ "chunks": 8,
+ "dropped": {
+  "药名不在引用和前文里": 1,
+  "阶段原文看不出阶段": 2
+ },
+ "rows": [
+  {
+   "asset": "Wegovy® Pill",
+   "asset_raw": "Wegovy® Pill",
+   "indication": "Wegovy® Pill",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "Within Innovation & Therapeutic Focus, the Wegovy® Pill was approved in the US, semaglutide 7.2 mg was submitted in the EU and in the US, CagriSema was submitted for regulatory approval in the US, and the closing of the Akero acquisition and its phase 3 FGF21 analogue in MASH was completed.",
+   "event": "approval",
+   "note": "美国批准了Wegovy口服制剂。"
+  },
+  {
+   "asset": "semaglutide 7.2 mg",
+   "asset_raw": "semaglutide 7.2 mg",
+   "indication": "semaglutide 7.2 mg",
+   "region": "EU",
+   "quote": "Within Innovation & Therapeutic Focus, the Wegovy® Pill was approved in the US, semaglutide 7.2 mg was submitted in the EU and in the US, CagriSema was submitted for regulatory approval in the US, and the closing of the Akero acquisition and its phase 3 FGF21 analogue in MASH was completed.",
+   "event": "filing",
+   "note": "已在欧盟提交semaglutide 7.2 mg申请。"
+  },
+  {
+   "asset": "semaglutide 7.2 mg",
+   "asset_raw": "semaglutide 7.2 mg",
+   "indication": "semaglutide 7.2 mg",
+   "region": "US",
+   "quote": "Within Innovation & Therapeutic Focus, the Wegovy® Pill was approved in the US, semaglutide 7.2 mg was submitted in the EU and in the US, CagriSema was submitted for regulatory approval in the US, and the closing of the Akero acquisition and its phase 3 FGF21 analogue in MASH was completed.",
+   "event": "filing",
+   "note": "已在美国提交semaglutide 7.2 mg申请。"
+  },
+  {
+   "asset": "CagriSema",
+   "asset_raw": "CagriSema",
+   "indication": "CagriSema",
+   "region": "US",
+   "quote": "Within Innovation & Therapeutic Focus, the Wegovy® Pill was approved in the US, semaglutide 7.2 mg was submitted in the EU and in the US, CagriSema was submitted for regulatory approval in the US, and the closing of the Akero acquisition and its phase 3 FGF21 analogue in MASH was completed.",
+   "event": "filing",
+   "note": "CagriSema已在美国递交上市申请。"
+  },
+  {
+   "asset": "oral zenagamtide (amycretin)",
+   "asset_raw": "oral zenagamtide (amycretin)",
+   "indication": "diabetes",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "In diabetes, we successfully completed the phase 2 trial with subcutaneous and oral zenagamtide (amycretin) and the phase 3 trial with CagriSema, REIMAGINE 2.",
+   "event": "readout+",
+   "note": "口服zenagamtide糖尿病II期试验完成。"
+  },
+  {
+   "asset": "CagriSema",
+   "asset_raw": "CagriSema",
+   "indication": "diabetes",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "REIMAGINE 2",
+   "quote": "In diabetes, we successfully completed the phase 2 trial with subcutaneous and oral zenagamtide (amycretin) and the phase 3 trial with CagriSema, REIMAGINE 2.",
+   "event": "readout+",
+   "note": "CagriSema糖尿病III期REIMAGINE 2完成。"
+  },
+  {
+   "asset": "Denecimig (Mim8)",
+   "asset_raw": "Denecimig (Mim8)",
+   "indication": "rare disease",
+   "region": "EU",
+   "quote": "In rare disease, Denecimig (Mim8) was submitted for regulatory approval in the EU and in the US.",
+   "event": "filing",
+   "note": "Denecimig已在欧盟提交上市申请。"
+  },
+  {
+   "asset": "Denecimig (Mim8)",
+   "asset_raw": "Denecimig (Mim8)",
+   "indication": "rare disease",
+   "region": "US",
+   "quote": "In rare disease, Denecimig (Mim8) was submitted for regulatory approval in the EU and in the US.",
+   "event": "filing",
+   "note": "Denecimig已在美国提交上市申请。"
+  },
+  {
+   "asset": "phase 3 FGF21 analogue",
+   "asset_raw": "phase 3 FGF21 analogue",
+   "indication": "MASH",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Within Innovation & Therapeutic Focus, the Wegovy® Pill was approved in the US, semaglutide 7.2 mg was submitted in the EU and in the US, CagriSema was submitted for regulatory approval in the US, and the closing of the Akero acquisition and its phase 3 FGF21 analogue in MASH was completed.",
+   "event": "other",
+   "note": "完成收购含MASH三期FGF21类似物的Akero。"
+  },
+  {
+   "asset": "CagriSema",
+   "asset_raw": "CagriSema",
+   "indication": "Type 2 Diabetes",
+   "phase": "Phase 3a",
+   "phase_raw": "Phase 3a",
+   "trial": "REIMAGINE 3",
+   "quote": "Diabetes care: Successful readout from phase 3a trial REIMAGINE 3 for CagriSema in Type 2 Diabetes By Q4 2025 Successful readout Yes",
+   "event": "readout+",
+   "note": "CagriSema在2型糖尿病的REIMAGINE 3三期试验读出成功。"
+  },
+  {
+   "asset": "oral zenagamtide (amycretin)",
+   "asset_raw": "oral zenagamtide (amycretin)",
+   "indication": "Type 2 Diabetes",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Completion of oral zenagamtide (amycretin) phase 2 dose finding study in Type 2 Diabetes By Q4 2025 Completed Yes",
+   "event": "readout+",
+   "note": "口服zenagamtide在2型糖尿病的Ⅱ期剂量探索研究完成。"
+  },
+  {
+   "asset": "oral zenagamtide (amycretin)",
+   "asset_raw": "oral zenagamtide (amycretin)",
+   "indication": "weight management",
+   "region": "US",
+   "quote": "Obesity care: First phase 3 clinical trial application (CTA) submission of oral zenagamtide (amycretin) in weight management in the US By Q4 2025 Submission completed Yes",
+   "event": "filing",
+   "note": "已在美国提交口服zenagamtide用于体重管理的首个Ⅲ期CTA。"
+  },
+  {
+   "asset": "oral semaglutide",
+   "asset_raw": "oral semaglutide",
+   "indication": "Obesity",
+   "region": "US",
+   "quote": "Submission of oral semaglutide Obesity in the US By Q1 2025 Submission completed Yes",
+   "event": "filing",
+   "note": "已在美国提交口服司美格鲁肽治疗肥胖的申请。"
+  },
+  {
+   "asset": "Mim8",
+   "asset_raw": "Mim8",
+   "region": "US",
+   "quote": "Rare Disease: Regulatory submission of Mim8 to FDA By Q4 2025 Regulatory submission completed Yes",
+   "event": "filing",
+   "note": "已向美国FDA提交Mim8的监管申请。"
+  },
+  {
+   "asset": "ziltivekimap",
+   "asset_raw": "ziltivekimap",
+   "indication": "HFpEF/HFmrEF HERMES",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "HERMES",
+   "quote": "Cardiovascular and emerging therapy areas: Recruit 4,600 patients (randomised) to the ziltivekimap phase 3 trial in HFpEF/HFmrEF HERMES By end of 2025 Recruitment completed Yes",
+   "event": "other",
+   "note": "ziltivekimap在HERMES三期心衰试验中完成4,600例随机入组。"
+  },
+  {
+   "asset": "semaglutide",
+   "asset_raw": "semaglutide",
+   "indication": "MASH indication",
+   "region": "US",
+   "quote": "Submission of semaglutide MASH indication in the US By Q1 2025 Submission completed Yes",
+   "event": "filing",
+   "note": "已在美国提交司美格鲁肽MASH适应证的申请。"
+  },
+  {
+   "asset": "SemaAD",
+   "asset_raw": "SemaAD",
+   "phase": "Phase 3a",
+   "phase_raw": "Phase 3a",
+   "trial": "EVOKE and EVOKE+",
+   "quote": "Successful readout from phase 3a trial EVOKE and EVOKE+ for SemaAD By Q4 2025 Readout not successful No",
+   "event": "readout-",
+   "note": "SemaAD在EVOKE和EVOKE+三期a试验中主要结果未达标。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "subcutaneous zenagamtide (amycretin)",
+   "indication": "diabetes",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "皮下注射zenagamtide糖尿病II期试验完成。",
+   "quote": "In diabetes, we successfully completed the phase 2 trial with subcutaneous and oral zenagamtide (amycretin) and the phase 3 trial with CagriSema, REIMAGINE 2.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "9 projects within Diabetes or Obesity",
+   "indication": "Diabetes or Obesity",
+   "event": "start",
+   "region": "",
+   "phase": "First human dose",
+   "trial": "",
+   "note": "糖尿病或肥胖领域9个项目获得首次给药或内部批准。",
+   "quote": "Achieve first human dose or internal approval to initiate first human dose trial for 9 projects within Diabetes or Obesity (with a minimum of 3 in the LEAD portfolio3) By end of 2025 Achieved Yes",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "9 projects outside of Diabetes or Obesity",
+   "indication": "outside of Diabetes or Obesity",
+   "event": "start",
+   "region": "",
+   "phase": "First human dose",
+   "trial": "",
+   "note": "9个非糖尿病或肥胖项目获得首次给药或内部批准。",
+   "quote": "Achieve first human dose or internal approval to initiate first human dose trial for 9 projects outside of Diabetes or Obesity By end of 2025 Achieved Yes",
+   "why": "阶段原文看不出阶段"
+  }
+ ]
+}
