@@ -304,7 +304,7 @@ def _continue_rewordings(d, items, seen, changes, same_ind, rules):
         same_ind[o['aid']][n['ikey']] = o['ikey']
         if n['phase'] != o['phase'] and not (o.get('_ev') and _rank(n['phase']) < _rank(o['phase'])):
             kind = 'up' if _rank(n['phase']) > _rank(o['phase']) else 'down'
-            changes.append(dict(id='%s.%s.r%d' % (d['co'], d['date'], len(changes)), co=d['co'], as_of=d['date'], kind=kind, series=d['series'],
+            changes.append(dict(id='%s.%s.w%s' % (d['co'], d['date'], hashlib.md5(oid.encode()).hexdigest()[:8]), co=d['co'], as_of=d['date'], kind=kind, series=d['series'],
                                 src=d['src'].get('url', ''), pipe=oid, aid=o['aid'], asset=o['asset'], ind=n['ind'], to=n['phase'],
                                 note='写法变了：' + o['ind'], **{'from': o['phase']}))
             o.update(phase=n['phase'], since=d['date'], status='approved' if n['phase'] == 'approved' else 'active')
