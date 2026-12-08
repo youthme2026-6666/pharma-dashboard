@@ -1,0 +1,909 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.ob{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl);max-width:1100px}
+.ob h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.ob h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.ob h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 var(--cds-gap-xs)}
+.ob p{margin:0 0 var(--cds-gap-sm);line-height:1.7}
+.ob .ob-lede{font-size:var(--cds-font-size-body);max-width:900px}
+.ob .ob-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ob-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.ob-tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ob-tile .ob-k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ob-tile .ob-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0}
+.ob-tile .ob-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+.ob-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ob-chart{position:relative;min-height:260px;width:100%}
+.ob-chart svg{display:block;width:100%;overflow:visible}
+.ob-chart svg text{font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary)}
+.ob-chart .ob-axis path,.ob-chart .ob-axis line{stroke:var(--cds-chart-axis)}
+.ob-chart .ob-grid line{stroke:var(--cds-chart-grid)}
+.ob-chart .ob-grid path{display:none}
+.ob-chart .ob-lab{fill:var(--color-fg)}
+.ob-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);max-width:280px;z-index:5;line-height:1.5}
+.ob-tip b{font-weight:var(--cds-font-weight-medium)}
+.ob-leg{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0}
+.ob-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.ob-tw{overflow-x:auto}
+.ob table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ob th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);border-bottom:1px solid var(--color-border-line);padding:6px 8px;white-space:nowrap}
+.ob td{border-bottom:1px solid var(--color-border-line);padding:6px 8px;vertical-align:top}
+.ob td.n,.ob th.n{text-align:right;white-space:nowrap}
+.ob td.w{min-width:220px;color:var(--color-fg-muted)}
+.ob a{color:inherit}
+.ob .ob-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg)}
+.ob details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.ob ul{margin:0;padding-left:1.2em;line-height:1.7}
+.ob .ob-good{color:var(--color-ok)}.ob .ob-bad{color:var(--color-bad)}
+@media print{.ob-section{break-before:page}}
+.ob-tabs{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);margin-top:var(--cds-gap-sm)}
+.ob-tabs button{font:inherit;font-size:var(--cds-font-size-body);background:none;border:0;border-bottom:2px solid transparent;color:var(--color-fg-muted);padding:var(--cds-pad-sm) var(--cds-pad-md);cursor:pointer;margin-bottom:-1px}
+.ob-tabs button.on{color:var(--color-fg);border-bottom-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.ob-tab{display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.ob-tab[hidden]{display:none}
+.ob .ob-th{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.ob-chart.ob-short{min-height:160px}
+.ob-donut{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-gap-lg)}
+.ob-chart .ob-donut svg{width:auto;flex:none}
+.ob .ob-dleg{list-style:none;padding:0;margin:0;font-size:var(--cds-font-size-caption);line-height:1.9;color:var(--color-fg)}
+.ob .ob-steps{line-height:1.8}
+.ob-section>.ob-card,.ob-section>.ob-two{margin-bottom:var(--cds-gap-lg)}
+@media print{.ob-tab{break-before:page}.ob-tabs{display:none}}
+</style>
+
+<div class="ob" lang="zh-CN">
+<header id="top">
+<h1>赛道市场规模：怎么算、和主流口径差多少</h1>
+<p class="ob-muted">五个样板赛道。金额是美元、厂家净收入（公司财报口径），除非写明“目录价”。</p>
+<nav class="ob-tabs" role="tablist" aria-label="赛道">
+<button type="button" role="tab" class="on" aria-selected="true" data-tab="overview">总览</button>
+<button type="button" role="tab" aria-selected="false" data-tab="obesity">减重</button>
+<button type="button" role="tab" aria-selected="false" data-tab="ai">自免</button>
+<button type="button" role="tab" aria-selected="false" data-tab="lc">非小细胞肺癌</button>
+<button type="button" role="tab" aria-selected="false" data-tab="bc">乳腺癌</button>
+<button type="button" role="tab" aria-selected="false" data-tab="pc">胰腺癌</button>
+</nav>
+</header>
+<section class="ob-tab" id="overview" aria-label="总览">
+<p class="ob-lede">按每个赛道的主口径，2025 年减重 <b data-draw="mk" data-source="overview" data-field="main_bn" data-row="0" data-fmt="1">—</b>、自免 <b data-draw="mk" data-source="overview" data-field="main_bn" data-row="1" data-fmt="1">—</b>、非小细胞肺癌 <b data-draw="mk" data-source="overview" data-field="main_bn" data-row="2" data-fmt="1">—</b>、乳腺癌 <b data-draw="mk" data-source="overview" data-field="main_bn" data-row="3" data-fmt="1">—</b>、胰腺癌 <b data-draw="mk" data-source="overview" data-field="main_bn" data-row="4" data-fmt="1">—</b> 十亿美元。减重和自免是“产品就是赛道”，数最硬；肺癌、乳腺癌的大药横跨多个癌种，要靠占比假设拆，区间宽；胰腺癌几乎全是仿制药，只能按病人数和药费估。</p>
+<div class="ob-card" id="ov-size">
+<h3>2025 年规模（十亿美元）</h3>
+<div class="ob-chart ob-short" data-draw="ov-bars" data-source="overview"></div>
+<p class="ob-muted">条是主口径，横线是假设区间（低–高）。</p>
+</div>
+<div class="ob-two">
+<div class="ob-card" id="ov-radar-card">
+<h3>四个维度：规模、增速、集中度、确定性</h3>
+<div class="ob-chart" data-draw="ov-radar" data-source="overview"></div>
+<p class="ob-muted">每个轴按五个赛道里的最大值折算。增速是同一批产品 2024 → 2025（胰腺癌没有，画在零）；集中度是最大单品的占比；确定性 = 1 − 区间宽度 ÷ 主口径，只看占比假设的区间，没计入的产品不在里面。</p>
+</div>
+<div class="ob-card" id="ov-co">
+<h3>谁在哪个赛道</h3>
+<div class="ob-chart" data-draw="ov-heat" data-source="cotrack"></div>
+<p class="ob-muted">2025 年，十亿美元，前十家公司。礼来四个赛道都有。</p>
+</div>
+</div>
+<h3 id="ov-h">五个赛道对照</h3>
+<div class="ob-tw"><table data-source="overview" data-row-key="track" aria-labelledby="ov-h"><thead><tr><th data-field="track">赛道</th><th data-field="how">主口径</th><th class="n" data-field="main_bn">2025</th><th class="n" data-field="low_bn">低</th><th class="n" data-field="high_bn">高</th><th class="n" data-field="growth_pct">同比 %</th><th data-field="top">最大产品</th><th class="n" data-field="top_pct">占比 %</th><th data-field="ref_who">可比参照</th><th class="n" data-field="ref_diff_pct">参照 − 我们 %</th></tr></thead><tbody data-draw="ov-tb"></tbody></table></div>
+<div class="ob-card" id="ov-how">
+<h3>怎么得到一个有参考意义的口径</h3>
+<ol class="ob-steps">
+<li><b>从审计过的数出发。</b>公司财报里的产品净收入是唯一能逐个核对的数；第三方报告大多不公开方法，只当参照，不和主口径相加。</li>
+<li><b>先说清三件事：范围、价格、年份。</b>同一个市场，目录价和净价在美国差两到三倍；“GLP-1 市场”含不含糖尿病、“自免”含不含哮喘，能差一倍。对照之前先把机构的数换到同口径。</li>
+<li><b>不拆分的地方给区间。</b>多适应证药（Keytruda、Opdivo、Imfinzi）公司不拆癌种，就把占比当假设，写出低 / 中 / 高和理由，让区间而不是一个点代表不确定。</li>
+<li><b>用第二种方法交叉验证。</b>产品加总和病人流（病例 × 用药比例 × 药费）是两条独立的路；两者差得多，说明漏了产品（仿制药、国产药）或价格假设不对。</li>
+<li><b>拿第三方的数去对财报。</b>对不上的数只能看量级。例如 Global Market Insights 说 2024 年全球非小细胞肺癌市场 <span data-draw="mk" data-source="ovnums" data-field="gmi_bn" data-row="0" data-fmt="1">—</span> 十亿美元，默沙东份额 <span data-draw="mk" data-source="ovnums" data-field="gmi_share_pct" data-row="0">—</span>% 以上，也就是约 <span data-draw="mk" data-source="ovnums" data-field="gmi_merck_bn" data-row="0" data-fmt="1">—</span> 十亿；但 Keytruda 2024 年收入 <span data-draw="mk" data-source="ovnums" data-field="ktr24_bn" data-row="0" data-fmt="1">—</span> 十亿，肺癌部分哪怕按我们的低假设也有 <span data-draw="mk" data-source="ovnums" data-field="ktr24_lung_low_bn" data-row="0" data-fmt="1">—</span> 十亿。</li>
+</ol>
+<ul class="ob-dleg ob-muted" data-draw="l-notes" data-track="全部" data-source="trk_notes"></ul>
+</div>
+</section>
+<section class="ob-tab" id="obesity" hidden aria-label="减重">
+<header id="ob-top">
+<h2 class="ob-th">减重：市场有多大、怎么算、和主流口径差多少</h2>
+<p class="ob-muted">数据截至诺和诺德、礼来 2026 年三季报。</p>
+<p class="ob-lede">2025 年减重用途的厂家净收入约 <b data-draw="k-c25" data-source="kpi" data-field="c2025" data-row="0">—</b> 十亿美元（假设区间 <span data-draw="k-c25lo" data-source="kpi" data-field="c2025_low" data-row="0">—</span>–<span data-draw="k-c25hi" data-source="kpi" data-field="c2025_high" data-row="0">—</span>），其中贴着减重品牌卖的 <b data-draw="k-a25" data-source="kpi" data-field="a2025" data-row="0">—</b>。换成目录价约 <b data-draw="k-l25" data-source="kpi" data-field="list2025" data-row="0">—</b>，IQVIA 报 <b data-draw="k-iq25" data-source="kpi" data-field="iqvia2025" data-row="0">—</b>，相差 <b data-draw="k-gap" data-source="kpi" data-field="gap_pct" data-row="0">—</b>%。主流数字之间看起来差一两倍，主要差在价格口径（美国目录价约是净价的两倍半）和范围（算不算贴着糖尿病品牌卖的部分），不是谁算错了。2030 年我们的中情景是 <b data-draw="k-s30" data-source="kpi" data-field="s2030_mid" data-row="0">—</b>，华尔街一致预期约 <b data-draw="k-cons" data-source="kpi" data-field="cons2030" data-row="0">—</b>，相差 <b data-draw="k-sdiff" data-source="kpi" data-field="s2030_diff_pct" data-row="0">—</b>%。</p>
+</header>
+
+<section class="ob-tiles" id="tiles" aria-label="关键数">
+<div class="ob-tile" id="tile-a"><div class="ob-k">A 减重品牌 · 2025</div><div class="ob-v"><span data-draw="t-a" data-source="kpi" data-field="a2025" data-row="0">—</span></div><div class="ob-s">Wegovy、Saxenda、Zepbound 的净收入，十亿美元；2026 年前三季度年化 <span data-draw="t-a26" data-source="kpi" data-field="a2026e" data-row="0">—</span></div></div>
+<div class="ob-tile" id="tile-c"><div class="ob-k">C 减重用途（主口径）· 2025</div><div class="ob-v"><span data-draw="t-c" data-source="kpi" data-field="c2025" data-row="0">—</span></div><div class="ob-s">加上 Mounjaro 美国以外、美国超适应证的减重用途；2026 年化 <span data-draw="t-c26" data-source="kpi" data-field="c2026e" data-row="0">—</span></div></div>
+<div class="ob-tile" id="tile-l"><div class="ob-k">按目录价 · 2025</div><div class="ob-v"><span data-draw="t-l" data-source="kpi" data-field="list2025" data-row="0">—</span></div><div class="ob-s">和 IQVIA 同一把尺；IQVIA 报 <span data-draw="t-iq" data-source="kpi" data-field="iqvia2025" data-row="0">—</span></div></div>
+<div class="ob-tile" id="tile-s"><div class="ob-k">2030 年 · 中情景</div><div class="ob-v"><span data-draw="t-s" data-source="kpi" data-field="s2030_mid" data-row="0">—</span></div><div class="ob-s">低 <span data-draw="t-slo" data-source="kpi" data-field="s2030_low" data-row="0">—</span> · 高 <span data-draw="t-shi" data-source="kpi" data-field="s2030_high" data-row="0">—</span>；一致预期约 <span data-draw="t-cons" data-source="kpi" data-field="cons2030" data-row="0">—</span></div></div>
+</section>
+
+<section class="ob-section" id="realized">
+<h2>1 已兑现：同一个市场，三种范围</h2>
+<p>先用最硬的数：公司财报里的产品净收入。减重药的麻烦在于同一个分子有两个品牌——司美格鲁肽在美国叫 Wegovy（减重）和 Ozempic（降糖），替尔泊肽叫 Zepbound 和 Mounjaro，而且美国以外 Mounjaro 本身就获批减重。所以先把范围摆清楚：</p>
+<ul>
+<li><b>A 减重品牌</b>：只算贴着减重适应证卖的品牌。最保守，可以逐个核对财报。</li>
+<li><b>C 减重用途</b>（主口径）：A 加美国以外 Mounjaro 的减重用途、美国 Ozempic / Mounjaro 的超适应证减重用途。这两块公司不拆分，比例是假设，所以给区间。</li>
+<li><b>B 全部肠促胰素</b>：两家所有 GLP-1 类产品，含糖尿病。很多券商和招股书说的“GLP-1 市场”是这个范围。</li>
+</ul>
+<div class="ob-card" id="byyear-card">
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>A 减重品牌</span><span><span class="ob-sw" data-c="1"></span>C 减重用途</span><span><span class="ob-sw" data-c="2"></span>B 全部肠促胰素</span></div>
+<div class="ob-chart" data-draw="c-byyear" data-source="byyear"></div>
+<p class="ob-muted">十亿美元。2026 年是前三季度乘以 4/3 的年化数。只含诺和诺德、礼来（两家占全球品牌 GLP-1 的绝大部分；国产药、其他公司没计入）。</p>
+</div>
+<div class="ob-two">
+<div class="ob-card" id="mix-reg">
+<h3>2025 年按地区</h3>
+<div class="ob-chart" data-draw="c-donut-reg" data-source="scopes"></div>
+<p class="ob-muted">减重用途，十亿美元。美国净价高、覆盖最早，所以占了大头。</p>
+</div>
+<div class="ob-card" id="mix-part">
+<h3>2025 年按产品和用途</h3>
+<div class="ob-chart" data-draw="c-donut-mix" data-source="mix2025"></div>
+<p class="ob-muted">两块“减重用途”是按假设比例从降糖品牌 Mounjaro、Ozempic 里分出来的，见第 7 部分的假设表。</p>
+</div>
+</div>
+<div class="ob-card" id="heat-card">
+<h3>按地区和年份</h3>
+<div class="ob-chart ob-short" data-draw="c-heat" data-source="regyear"></div>
+<p class="ob-muted">减重用途，十亿美元，颜色越深越大；2026 年是前三季度年化。</p>
+</div>
+<div class="ob-two">
+<div class="ob-card" id="share-card">
+<h3>两家公司的份额</h3>
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>诺和诺德</span><span><span class="ob-sw" data-c="1"></span>礼来</span></div>
+<div class="ob-chart ob-short" data-draw="c-coshare" data-source="coshare"></div>
+<p class="ob-muted">减重用途口径，按年；2026 年是前三季度。</p>
+</div>
+<div class="ob-card" id="tree-card">
+<h3>2025 年全部肠促胰素（B）按公司和产品</h3>
+<div class="ob-chart" data-draw="c-tree" data-source="prod2025"></div>
+<p class="ob-muted">面积是 2025 年收入（十亿美元），含降糖品牌。</p>
+</div>
+</div>
+<div class="ob-two">
+<div>
+<h3 id="regtab-h">C 减重用途按地区（十亿美元）</h3>
+<div class="ob-tw"><table data-source="regtab" data-row-key="region" aria-labelledby="regtab-h"><thead><tr><th data-field="region">地区</th><th class="n" data-field="y2023">2023</th><th class="n" data-field="y2024">2024</th><th class="n" data-field="y2025">2025</th><th class="n" data-field="y2026e">2026 年化</th><th class="n" data-field="share2025">2025 占比 %</th></tr></thead><tbody data-draw="tb-reg"></tbody></table></div>
+<p class="ob-muted">欧洲 = 欧洲和加拿大（诺和的 EUCAN）；2021–2022 年诺和是旧地区结构，欧洲含中东非洲。日本公司不单列，在“其他”里。礼来只披露美国和美国以外，美国以外按各地区收入比 2022 年多出的部分分摊（估算）。</p>
+</div>
+<div>
+<h3 id="prod-h">2025 年各产品（十亿美元）</h3>
+<div class="ob-tw"><table data-source="prod2025" data-row-key="product" aria-labelledby="prod-h"><thead><tr><th data-field="company">公司</th><th data-field="product">产品</th><th data-field="use">品牌</th><th class="n" data-field="us">美国</th><th class="n" data-field="exus">美国以外</th><th class="n" data-field="total">合计</th></tr></thead><tbody data-draw="tb-prod"></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="ob-section" id="bridge">
+<h2>2 对账：我们的数和 IQVIA 的 660 亿差在哪</h2>
+<p>IQVIA 说 2025 年全球减重药 660 亿美元，按<b>目录价</b>。我们从公司财报的减重品牌净收入出发，一步步换成它的口径：先补范围（Mounjaro 美国以外和美国超适应证的减重用途），再换价格（美国目录价约是净价的 2.6 倍，美国以外让利少）。每一步的金额和区间都列出来，最后剩下的就是解释不了的差额。</p>
+<div class="ob-card">
+<div class="ob-chart" data-draw="c-bridge" data-source="bridge"></div>
+<p class="ob-muted">十亿美元。横线是假设区间（低–高）。浅色是起点、小计、合计和参照，深色是加上去的部分。</p>
+</div>
+<div class="ob-tw"><table data-source="bridge" data-row-key="step" aria-label="对账步骤"><thead><tr><th data-field="step">步</th><th data-field="label">项目</th><th class="n" data-field="usd_bn">中值</th><th class="n" data-field="low">低</th><th class="n" data-field="high">高</th><th data-field="how">怎么算</th></tr></thead><tbody data-draw="tb-bridge"></tbody></table></div>
+<p>读法：价格口径是最大的一块。美国 Wegovy 目录价每月 1,349 美元、Zepbound 1,086 美元，而 2026 年三季度诺和在美国每张 Wegovy 注射剂处方只收到约 420 美元、口服片约 180 美元（收入除以处方数）。所以 IQVIA 的“目录价市场”和公司财报加总，美国部分差两到三倍，两者都没错，问的是不同的问题：目录价反映“标价上的盘子”，净价反映厂家真正收到、能算进估值的钱。</p>
+</section>
+
+<section class="ob-section" id="refs">
+<h2>3 主流口径：每家说多少，我们按同口径算多少</h2>
+<p>每个机构的数都先看它的口径（年份、范围、目录价还是净价），再拿我们同口径的数并排。差额 = 机构 − 我们，占我们的百分比。</p>
+<div class="ob-card">
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>机构的数</span><span><span class="ob-sw" data-c="1"></span>我们同口径（横线是区间）</span></div>
+<div class="ob-chart" data-draw="c-refs" data-source="refcmp"></div>
+</div>
+<div class="ob-tw"><table data-source="refcmp" data-row-key="id" aria-label="主流口径对照"><thead><tr><th data-field="who">机构</th><th data-field="pub">发布</th><th class="n" data-field="year">年份</th><th class="n" data-field="usd_bn">机构的数</th><th data-field="basis">价格口径</th><th data-field="scope">范围</th><th class="n" data-field="ours">我们</th><th class="n" data-field="diff">差 %</th><th data-field="ours_how">我们怎么算</th></tr></thead><tbody data-draw="tb-refs"></tbody></table></div>
+<p class="ob-muted">没有可比数的机构（只说远期、或范围对不上）也列在表里，留空。来源链接在“来源”一栏的数据里。</p>
+<p>几个对得上的：灼识咨询（港股招股书）说 2024 年全球 GLP-1 受体激动剂 535 亿美元，我们两家全部肠促胰素加总 528 亿，差 1%——说明它用的基本是厂家收入口径。智研咨询的 2024 年 GLP-1 减重药 147 亿美元和我们的减重品牌 144 亿也只差 2%。对不上的主要是远期预测：2030 年各家从 800 亿到 1,500 亿，差的是价格降多快、多少人用、停药多少。</p>
+<div class="ob-card" id="rev-card">
+<h3>各家怎么改预测</h3>
+<div class="ob-chart" data-draw="c-rev" data-source="revisions"></div>
+<p class="ob-muted">横轴是发布时间，纵轴是对 2030 年前后全球减重药市场的预测（十亿美元），同一家连成线。2024 年前后多数在上调，2025 年起多数下调：美国医保协议价、口服药、仿制药让价格降得比预想快。</p>
+</div>
+</section>
+
+<section class="ob-section" id="demand">
+<h2>4 需求：现在多少人在用，到 2030 年能有多少</h2>
+<p>把收入除以每人每月的净价，就是“相当于多少人全年用药”。再除以肥胖成人数，就是渗透。这样每个地区的数都能和人口、价格对上，也能和公司自己说的患者数对照。</p>
+<div class="ob-tw"><table data-source="demtab" data-row-key="region" aria-label="各地区需求"><thead><tr><th data-field="region">地区</th><th class="n" data-field="obese_m">肥胖成人（百万）</th><th class="n" data-field="rev_bn">2026 年化收入（十亿美元）</th><th class="n" data-field="price_month">每月净价（美元）</th><th class="n" data-field="patient_years_m">全年用药当量（百万人）</th><th class="n" data-field="pen_pct">渗透 %</th><th data-field="price_how">价格依据</th></tr></thead><tbody data-draw="tb-dem"></tbody></table></div>
+<div class="ob-two">
+<div class="ob-card">
+<h3 id="pen-h">渗透：全年用药当量 ÷ 肥胖成人</h3>
+<div class="ob-chart" data-draw="c-pen" data-source="demtab"></div>
+</div>
+<div class="ob-card" id="checks">
+<h3>和公司说法对照</h3>
+<ul data-draw="l-checks" data-source="checks"></ul>
+<p class="ob-muted">公司说的是“触达的人数”，一年里用过就算；我们的是“全年用药当量”，停药、断药会让它比触达人数低。两者差一到两倍是正常的。</p>
+</div>
+</div>
+<h3 id="scen-h">2030 年情景（十亿美元，减重用途净收入）</h3>
+<div class="ob-card">
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>美国</span><span><span class="ob-sw" data-c="1"></span>欧洲</span><span><span class="ob-sw" data-c="2"></span>中国</span><span><span class="ob-sw" data-c="3"></span>其他（含日本）</span><span>竖线：机构对 2030 年的预测</span></div>
+<div class="ob-chart" data-draw="c-scen" data-source="scenarios refs"></div>
+</div>
+<div class="ob-tw"><table data-source="scenarios" data-row-key="region,scenario" aria-label="2030 年情景"><thead><tr><th data-field="region">地区</th><th data-field="scenario">情景</th><th class="n" data-field="penetration">渗透</th><th class="n" data-field="price_month">每月净价</th><th class="n" data-field="patient_years_m">用药当量（百万人）</th><th class="n" data-field="usd_bn">十亿美元</th><th data-field="why">依据</th></tr></thead><tbody data-draw="tb-scen"></tbody></table></div>
+<p>我们的中情景比一致预期低，主要因为价格：美国 2026 年联邦医保和白宫协议价是每月 245 美元，口服片自费 149–299 美元，2027 年起 Wegovy、Ozempic 目录价再降到 675 美元；中国、加拿大、印度、巴西 2026 年司美格鲁肽专利到期。高情景要求美国四分之一的肥胖成人全年用药、净价维持在每月 320 美元，这是券商乐观派的世界。</p>
+</section>
+
+<section class="ob-section" id="supply">
+<h2>5 产能：2022–2024 年是供给在卡</h2>
+<p>需求再大，卖出去的量不会超过造出来的量。2022 年到 2025 年初，FDA 把 Wegovy、Ozempic、Mounjaro / Zepbound 列在短缺清单上，那几年的收入其实是产能的读数。礼来自己披露了可售剂量的增长倍数：拿它和收入的增长倍数比，两者几乎一样，说明那段时间收入跟着产能走、价格基本没动。</p>
+<div class="ob-card">
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>替尔泊肽（Mounjaro + Zepbound）</span><span><span class="ob-sw" data-c="1"></span>其他肠促胰素（Trulicity、Foundayo）</span><span>灰底：替尔泊肽在 FDA 短缺清单上</span></div>
+<div class="ob-chart" data-draw="c-lilly" data-source="supply"></div>
+<p class="ob-muted">礼来肠促胰素季度收入，百万美元。</p>
+</div>
+<div class="ob-tw"><table data-source="supply" data-row-key="period" aria-label="剂量增长与收入增长"><thead><tr><th data-field="period">期间</th><th data-field="what">礼来说的</th><th class="n" data-field="multiple">剂量倍数</th><th class="n" data-field="rev_multiple">收入倍数</th><th class="n" data-field="implied_price_multiple">反推单价倍数</th></tr></thead><tbody data-draw="tb-dose"></tbody></table></div>
+<div class="ob-two">
+<div class="ob-card">
+<h3 id="capex-h">资本开支（百万美元）</h3>
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>礼来</span><span><span class="ob-sw" data-c="1"></span>诺和诺德</span></div>
+<div class="ob-chart" data-draw="c-capex" data-source="supply"></div>
+<p class="ob-muted">2026 年是前三季度。来自看板里已核对的现金流量表。</p>
+</div>
+<div class="ob-card">
+<h3>短缺和产能事件</h3>
+<ul data-draw="l-supply" data-source="supply"></ul>
+</div>
+</div>
+<p>怎么把产能变成收入上限：多肽原料（公斤 / 年）÷ 每人每年用量 = 可供病人年，注射笔灌装是另一道上限，两者取小，再乘净价。两家都不公布公斤数和灌装产能，所以这里用“已售剂量 = 产能”的那几年校准，往后用礼来的剂量倍数和资本开支外推。2025 年起短缺解除，供给不再是约束，2026 年两家都在降价换量（礼来三季度全球实现价格降约 15%，量增 53%），这时候卡住的是价格和支付方。</p>
+</section>
+
+<section class="ob-section" id="china">
+<h2>6 中国：单独一层</h2>
+<p>中国的口径差异最大：厂家收入、医院终端价（米内网一类的数据库，按零售价）、医保谈判价是三把尺，不能混算。这里只用厂家收入：诺和诺德中国区（含港台）是公司披露，礼来中国是估算（礼来只披露中国区总收入）。国产药（信达玛仕度肽、仿制司美格鲁肽等）没有单品收入披露，暂不计入。</p>
+<div class="ob-card">
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>诺和 降糖</span><span><span class="ob-sw" data-c="1"></span>诺和 减重</span><span><span class="ob-sw" data-c="2"></span>礼来 肠促胰素（估算）</span><span>点：礼来中国区总收入（上限）</span></div>
+<div class="ob-chart" data-draw="c-china" data-source="china"></div>
+<p class="ob-muted">百万美元，2026 年是前三季度。</p>
+</div>
+<div class="ob-two">
+<div class="ob-card">
+<h3>价格和政策</h3>
+<ul data-draw="l-china" data-source="china"></ul>
+</div>
+<div class="ob-card">
+<h3 id="cnref-h">中国的参照数</h3>
+<ul data-draw="l-cnref" data-source="refs"></ul>
+<p class="ob-muted">灼识的 2024 年中国 GLP-1 13 亿美元和我们的 15 亿（诺和中国区含港台、礼来估算）接近。</p>
+</div>
+</div>
+</section>
+
+<section class="ob-section" id="method">
+<h2>7 方法、假设和价格刻度</h2>
+<details>
+<summary>三条线怎么互相约束</summary>
+<p><b>已兑现</b>（实际卖了多少）用公司财报，最硬；<b>需求</b>（想要多少）用人口 × 渗透 × 净价，能拆地区、能外推；<b>产能</b>（最多能卖多少）用剂量和资本开支。三条线取最小值决定当期能兑现多少，哪条线在卡着就说明赛道处在什么阶段：2022–2024 年是产能，2025 年以后是价格和支付。</p>
+<p>主口径选厂家净收入，因为它可核验、季度更新、直接对应公司估值。第三方的数作为参照并排放，不和主口径相加。远期只给情景区间：麦肯锡研究过 260 个药的预测，上市前一年的预测和实际峰值平均差 71%。</p>
+</details>
+<h3 id="as-h">假设</h3>
+<div class="ob-tw"><table data-source="assumptions" data-row-key="name" aria-labelledby="as-h"><thead><tr><th data-field="name">假设</th><th class="n" data-field="value">取值</th><th class="n" data-field="low">低</th><th class="n" data-field="high">高</th><th data-field="why">依据</th></tr></thead><tbody data-draw="tb-as"></tbody></table></div>
+<h3 id="pr-h">美国价格刻度（每月，美元）</h3>
+<div class="ob-tw"><table data-source="prices" data-row-key="what" aria-labelledby="pr-h"><thead><tr><th data-field="what">价格</th><th class="n" data-field="usd_month">美元 / 月</th><th class="n" data-field="ratio">净 / 毛</th><th data-field="how">怎么来的</th></tr></thead><tbody data-draw="tb-pr"></tbody></table></div>
+<p class="ob-muted">诺和美国全产品的净收入只有毛收入的三成左右，含胰岛素的大额返利，减重药的比例会高一些；这是“目录价 / 净价 ≈ 2.6”假设的一个上沿参照。</p>
+</section>
+</section>
+<section class="ob-tab" id="ai" hidden aria-label="自免">
+<header>
+<h2 class="ob-th">自免：自身免疫和炎症</h2>
+<p class="ob-muted">2025 年全年，各公司全球净收入（美元）；多适应证药只算用于本赛道的部分，占比是假设。</p>
+<p class="ob-lede">2025 年 <b data-draw="mk" data-source="trk_tiles" data-field="n" data-row="0">—</b> 个主要自免产品合计 <b data-draw="mk" data-source="trk_tiles" data-field="main_bn" data-row="0" data-fmt="1">—</b> 十亿美元，同一批产品比 2024 年 <b data-draw="mk" data-source="trk_tiles" data-field="growth_pct" data-row="0" data-fmt="sgn">—</b>%。这个赛道在新老交替：Humira、Stelara 遇到生物类似药大幅下滑，Skyrizi、Rinvoq、Dupixent 接上来。最大的是 <b data-draw="mk" data-source="trk_tiles" data-field="top" data-row="0">—</b>，占 <b data-draw="mk" data-source="trk_tiles" data-field="top_pct" data-row="0">—</b>%。</p>
+</header>
+<div class="ob-tiles">
+<div class="ob-tile" id="ai-t1"><div class="ob-k">2025 年 · 本赛道收入</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="main_bn" data-row="0" data-fmt="1">—</span></div><div class="ob-s">十亿美元；全部是单一赛道产品，按 100% 计入</div></div>
+<div class="ob-tile" id="ai-t2"><div class="ob-k">同比</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="growth_pct" data-row="0" data-fmt="sgn">—</span>%</div><div class="ob-s">同一批产品 2024 年合计 <span data-draw="mk" data-source="trk_tiles" data-field="sum24_bn" data-row="0" data-fmt="1">—</span> 十亿美元</div></div>
+<div class="ob-tile" id="ai-t3"><div class="ob-k">最大产品</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="top" data-row="0">—</span></div><div class="ob-s">占本赛道 <span data-draw="mk" data-source="trk_tiles" data-field="top_pct" data-row="0">—</span>%</div></div>
+<div class="ob-tile" id="ai-t4"><div class="ob-k">计入的产品</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="n" data-row="0">—</span> 个</div><div class="ob-s">没计入的见页尾；它们会让市场更大</div></div>
+</div>
+<div class="ob-two">
+<div class="ob-card" id="ai-mix">
+<h3>2025 年构成（按产品）</h3>
+<div class="ob-chart" data-draw="ai-donut" data-source="trk_products"></div>
+<p class="ob-muted">本赛道部分，十亿美元；前六个产品，其余合成“其他”。</p>
+</div>
+<div class="ob-card" id="ai-co">
+<h3>按公司</h3>
+<div class="ob-chart" data-draw="ai-tree" data-source="trk_products"></div>
+<p class="ob-muted">面积是本赛道 2025 年收入；同一颜色是同一家公司的产品。</p>
+</div>
+</div>
+<div class="ob-card" id="ai-chg">
+<h3>2024 → 2025，每个产品的变化</h3>
+<div class="ob-leg" aria-hidden="true"><span>空心点：2024 年</span><span><span class="ob-sw" data-c="0"></span>实心点：2025 年</span><span>浅色条：占比假设的区间（低–高）</span></div>
+<div class="ob-chart" data-draw="ai-dumb" data-source="trk_products"></div>
+<p class="ob-muted">十亿美元，本赛道部分；右边是同比变化。</p>
+</div>
+<div class="ob-card" id="ai-ref">
+<h3>主流口径对照</h3>
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>机构的数（空心：年份或范围对不上，只看量级）</span><span><span class="ob-sw" data-c="1"></span>我们同口径</span><span>虚线：我们 2025 年</span></div>
+<div class="ob-chart ob-short" data-draw="ai-refs" data-source="trk_refs trk_tiles"></div>
+</div>
+<h3 id="ai-ref-h">参照数（十亿美元）</h3>
+<div class="ob-tw"><table data-source="trk_refs" data-row-key="id" aria-labelledby="ai-ref-h"><thead><tr><th data-field="who">机构</th><th data-field="pub">发布</th><th class="n" data-field="year">年份</th><th class="n" data-field="usd_bn">机构的数</th><th class="n" data-field="ref_aligned">换到可比年份</th><th data-field="scope">范围</th><th class="n" data-field="ours">我们</th><th class="n" data-field="diff_pct">差 %</th><th data-field="ours_how">我们怎么算</th></tr></thead><tbody data-draw="ai-rtb"></tbody></table></div>
+<h3 id="ai-prod-h">产品明细（百万美元）</h3>
+<div class="ob-tw"><table data-source="trk_products" data-row-key="product" aria-labelledby="ai-prod-h"><thead><tr><th data-field="product">产品</th><th data-field="company">公司</th><th class="n" data-field="y2025">2025 全部</th><th class="n" data-field="y2024">2024 全部</th><th class="n" data-field="share">本赛道占比</th><th class="n" data-field="trk2025">本赛道 2025</th><th class="n" data-field="trk2025_low">低</th><th class="n" data-field="trk2025_high">高</th><th data-field="why">占比依据和换算</th></tr></thead><tbody data-draw="ai-tb"></tbody></table></div>
+<div class="ob-two">
+<div class="ob-card" id="ai-def"><h3>口径</h3><p><span data-draw="mk" data-source="trk_summary" data-field="def" data-row="0">—</span></p></div>
+<div class="ob-card" id="ai-gap"><h3>没计入的</h3><p><span data-draw="mk" data-source="trk_summary" data-field="gaps" data-row="0">—</span></p></div>
+</div>
+</section>
+<section class="ob-tab" id="lc" hidden aria-label="非小细胞肺癌">
+<header>
+<h2 class="ob-th">非小细胞肺癌</h2>
+<p class="ob-muted">2025 年全年，各公司全球净收入（美元）；多适应证药只算用于本赛道的部分，占比是假设。</p>
+<p class="ob-lede">2025 年非小细胞肺癌的主要品牌药约 <b data-draw="mk" data-source="trk_tiles" data-field="main_bn" data-row="1" data-fmt="1">—</b> 十亿美元（区间 <span data-draw="mk" data-source="trk_tiles" data-field="low_bn" data-row="1" data-fmt="1">—</span>–<span data-draw="mk" data-source="trk_tiles" data-field="high_bn" data-row="1" data-fmt="1">—</span>），同一批产品比 2024 年 <b data-draw="mk" data-source="trk_tiles" data-field="growth_pct" data-row="1" data-fmt="sgn">—</b>%。区间宽，是因为最大的两个药 Keytruda、Opdivo 是多适应证 PD-1，公司不拆分肺癌占多少，这一个假设就决定了大半个数。</p>
+</header>
+<div class="ob-tiles">
+<div class="ob-tile" id="lc-t1"><div class="ob-k">2025 年 · 本赛道收入</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="main_bn" data-row="1" data-fmt="1">—</span></div><div class="ob-s">十亿美元；按占比假设的区间 <span data-draw="mk" data-source="trk_tiles" data-field="low_bn" data-row="1" data-fmt="1">—</span>–<span data-draw="mk" data-source="trk_tiles" data-field="high_bn" data-row="1" data-fmt="1">—</span></div></div>
+<div class="ob-tile" id="lc-t2"><div class="ob-k">同比</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="growth_pct" data-row="1" data-fmt="sgn">—</span>%</div><div class="ob-s">同一批产品 2024 年合计 <span data-draw="mk" data-source="trk_tiles" data-field="sum24_bn" data-row="1" data-fmt="1">—</span> 十亿美元</div></div>
+<div class="ob-tile" id="lc-t3"><div class="ob-k">最大产品</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="top" data-row="1">—</span></div><div class="ob-s">占本赛道 <span data-draw="mk" data-source="trk_tiles" data-field="top_pct" data-row="1">—</span>%</div></div>
+<div class="ob-tile" id="lc-t4"><div class="ob-k">计入的产品</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="n" data-row="1">—</span> 个</div><div class="ob-s">没计入的见页尾；它们会让市场更大</div></div>
+</div>
+<div class="ob-two">
+<div class="ob-card" id="lc-mix">
+<h3>2025 年构成（按产品）</h3>
+<div class="ob-chart" data-draw="lc-donut" data-source="trk_products"></div>
+<p class="ob-muted">本赛道部分，十亿美元；前六个产品，其余合成“其他”。</p>
+</div>
+<div class="ob-card" id="lc-co">
+<h3>按公司</h3>
+<div class="ob-chart" data-draw="lc-tree" data-source="trk_products"></div>
+<p class="ob-muted">面积是本赛道 2025 年收入；同一颜色是同一家公司的产品。</p>
+</div>
+</div>
+<div class="ob-card" id="lc-chg">
+<h3>2024 → 2025，每个产品的变化</h3>
+<div class="ob-leg" aria-hidden="true"><span>空心点：2024 年</span><span><span class="ob-sw" data-c="0"></span>实心点：2025 年</span><span>浅色条：占比假设的区间（低–高）</span></div>
+<div class="ob-chart" data-draw="lc-dumb" data-source="trk_products"></div>
+<p class="ob-muted">十亿美元，本赛道部分；右边是同比变化。</p>
+</div>
+<div class="ob-card" id="lc-ref">
+<h3>主流口径对照</h3>
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>机构的数（空心：年份或范围对不上，只看量级）</span><span><span class="ob-sw" data-c="1"></span>我们同口径</span><span>虚线：我们 2025 年</span></div>
+<div class="ob-chart ob-short" data-draw="lc-refs" data-source="trk_refs trk_tiles"></div>
+</div>
+<h3 id="lc-ref-h">参照数（十亿美元）</h3>
+<div class="ob-tw"><table data-source="trk_refs" data-row-key="id" aria-labelledby="lc-ref-h"><thead><tr><th data-field="who">机构</th><th data-field="pub">发布</th><th class="n" data-field="year">年份</th><th class="n" data-field="usd_bn">机构的数</th><th class="n" data-field="ref_aligned">换到可比年份</th><th data-field="scope">范围</th><th class="n" data-field="ours">我们</th><th class="n" data-field="diff_pct">差 %</th><th data-field="ours_how">我们怎么算</th></tr></thead><tbody data-draw="lc-rtb"></tbody></table></div>
+<h3 id="lc-prod-h">产品明细（百万美元）</h3>
+<div class="ob-tw"><table data-source="trk_products" data-row-key="product" aria-labelledby="lc-prod-h"><thead><tr><th data-field="product">产品</th><th data-field="company">公司</th><th class="n" data-field="y2025">2025 全部</th><th class="n" data-field="y2024">2024 全部</th><th class="n" data-field="share">本赛道占比</th><th class="n" data-field="trk2025">本赛道 2025</th><th class="n" data-field="trk2025_low">低</th><th class="n" data-field="trk2025_high">高</th><th data-field="why">占比依据和换算</th></tr></thead><tbody data-draw="lc-tb"></tbody></table></div>
+<div class="ob-two">
+<div class="ob-card" id="lc-def"><h3>口径</h3><p><span data-draw="mk" data-source="trk_summary" data-field="def" data-row="1">—</span></p></div>
+<div class="ob-card" id="lc-gap"><h3>没计入的</h3><p><span data-draw="mk" data-source="trk_summary" data-field="gaps" data-row="1">—</span></p></div>
+</div>
+</section>
+<section class="ob-tab" id="bc" hidden aria-label="乳腺癌">
+<header>
+<h2 class="ob-th">乳腺癌</h2>
+<p class="ob-muted">2025 年全年，各公司全球净收入（美元）；多适应证药只算用于本赛道的部分，占比是假设。</p>
+<p class="ob-lede">2025 年乳腺癌主要品牌药约 <b data-draw="mk" data-source="trk_tiles" data-field="main_bn" data-row="2" data-fmt="1">—</b> 十亿美元（区间 <span data-draw="mk" data-source="trk_tiles" data-field="low_bn" data-row="2" data-fmt="1">—</span>–<span data-draw="mk" data-source="trk_tiles" data-field="high_bn" data-row="2" data-fmt="1">—</span>），同一批产品比 2024 年 <b data-draw="mk" data-source="trk_tiles" data-field="growth_pct" data-row="2" data-fmt="sgn">—</b>%。三个 CDK4/6 抑制剂和罗氏的 HER2 家族是主体；Herceptin、Perjeta 被生物类似药和皮下剂型 Phesgo 替代，ADC（Enhertu、Trodelvy）在长。</p>
+</header>
+<div class="ob-tiles">
+<div class="ob-tile" id="bc-t1"><div class="ob-k">2025 年 · 本赛道收入</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="main_bn" data-row="2" data-fmt="1">—</span></div><div class="ob-s">十亿美元；按占比假设的区间 <span data-draw="mk" data-source="trk_tiles" data-field="low_bn" data-row="2" data-fmt="1">—</span>–<span data-draw="mk" data-source="trk_tiles" data-field="high_bn" data-row="2" data-fmt="1">—</span></div></div>
+<div class="ob-tile" id="bc-t2"><div class="ob-k">同比</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="growth_pct" data-row="2" data-fmt="sgn">—</span>%</div><div class="ob-s">同一批产品 2024 年合计 <span data-draw="mk" data-source="trk_tiles" data-field="sum24_bn" data-row="2" data-fmt="1">—</span> 十亿美元</div></div>
+<div class="ob-tile" id="bc-t3"><div class="ob-k">最大产品</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="top" data-row="2">—</span></div><div class="ob-s">占本赛道 <span data-draw="mk" data-source="trk_tiles" data-field="top_pct" data-row="2">—</span>%</div></div>
+<div class="ob-tile" id="bc-t4"><div class="ob-k">计入的产品</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="n" data-row="2">—</span> 个</div><div class="ob-s">没计入的见页尾；它们会让市场更大</div></div>
+</div>
+<div class="ob-two">
+<div class="ob-card" id="bc-mix">
+<h3>2025 年构成（按产品）</h3>
+<div class="ob-chart" data-draw="bc-donut" data-source="trk_products"></div>
+<p class="ob-muted">本赛道部分，十亿美元；前六个产品，其余合成“其他”。</p>
+</div>
+<div class="ob-card" id="bc-co">
+<h3>按公司</h3>
+<div class="ob-chart" data-draw="bc-tree" data-source="trk_products"></div>
+<p class="ob-muted">面积是本赛道 2025 年收入；同一颜色是同一家公司的产品。</p>
+</div>
+</div>
+<div class="ob-card" id="bc-chg">
+<h3>2024 → 2025，每个产品的变化</h3>
+<div class="ob-leg" aria-hidden="true"><span>空心点：2024 年</span><span><span class="ob-sw" data-c="0"></span>实心点：2025 年</span><span>浅色条：占比假设的区间（低–高）</span></div>
+<div class="ob-chart" data-draw="bc-dumb" data-source="trk_products"></div>
+<p class="ob-muted">十亿美元，本赛道部分；右边是同比变化。</p>
+</div>
+<div class="ob-card" id="bc-ref">
+<h3>主流口径对照</h3>
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>机构的数（空心：年份或范围对不上，只看量级）</span><span><span class="ob-sw" data-c="1"></span>我们同口径</span><span>虚线：我们 2025 年</span></div>
+<div class="ob-chart ob-short" data-draw="bc-refs" data-source="trk_refs trk_tiles"></div>
+</div>
+<h3 id="bc-ref-h">参照数（十亿美元）</h3>
+<div class="ob-tw"><table data-source="trk_refs" data-row-key="id" aria-labelledby="bc-ref-h"><thead><tr><th data-field="who">机构</th><th data-field="pub">发布</th><th class="n" data-field="year">年份</th><th class="n" data-field="usd_bn">机构的数</th><th class="n" data-field="ref_aligned">换到可比年份</th><th data-field="scope">范围</th><th class="n" data-field="ours">我们</th><th class="n" data-field="diff_pct">差 %</th><th data-field="ours_how">我们怎么算</th></tr></thead><tbody data-draw="bc-rtb"></tbody></table></div>
+<h3 id="bc-prod-h">产品明细（百万美元）</h3>
+<div class="ob-tw"><table data-source="trk_products" data-row-key="product" aria-labelledby="bc-prod-h"><thead><tr><th data-field="product">产品</th><th data-field="company">公司</th><th class="n" data-field="y2025">2025 全部</th><th class="n" data-field="y2024">2024 全部</th><th class="n" data-field="share">本赛道占比</th><th class="n" data-field="trk2025">本赛道 2025</th><th class="n" data-field="trk2025_low">低</th><th class="n" data-field="trk2025_high">高</th><th data-field="why">占比依据和换算</th></tr></thead><tbody data-draw="bc-tb"></tbody></table></div>
+<div class="ob-two">
+<div class="ob-card" id="bc-def"><h3>口径</h3><p><span data-draw="mk" data-source="trk_summary" data-field="def" data-row="2">—</span></p></div>
+<div class="ob-card" id="bc-gap"><h3>没计入的</h3><p><span data-draw="mk" data-source="trk_summary" data-field="gaps" data-row="2">—</span></p></div>
+</div>
+</section>
+<section class="ob-tab" id="pc" hidden aria-label="胰腺癌">
+<header>
+<h2 class="ob-th">胰腺癌</h2>
+<p class="ob-muted">2025 年，美元。主口径是病人流，不是产品收入加总。</p>
+<p class="ob-lede">胰腺癌用药以仿制化疗为主，能在财报里看到的品牌药只有 <span data-draw="mk" data-source="trk_tiles" data-field="prod_bn" data-row="3" data-fmt="2">—</span> 十亿美元。所以换个方法：新发病例 × 接受药物治疗的比例 × 每人一年的药费，2025 年约 <b data-draw="mk" data-source="trk_tiles" data-field="main_bn" data-row="3" data-fmt="1">—</b> 十亿美元（区间 <span data-draw="mk" data-source="trk_tiles" data-field="low_bn" data-row="3" data-fmt="1">—</span>–<span data-draw="mk" data-source="trk_tiles" data-field="high_bn" data-row="3" data-fmt="1">—</span>）。和 Global Market Insights、Research Nester 的数在同一量级。</p>
+</header>
+<div class="ob-tiles">
+<div class="ob-tile" id="pc-t1"><div class="ob-k">2025 年 · 病人流估算</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="main_bn" data-row="3" data-fmt="1">—</span></div><div class="ob-s">十亿美元；区间 <span data-draw="mk" data-source="trk_tiles" data-field="low_bn" data-row="3" data-fmt="1">—</span>–<span data-draw="mk" data-source="trk_tiles" data-field="high_bn" data-row="3" data-fmt="1">—</span></div></div>
+<div class="ob-tile" id="pc-t2"><div class="ob-k">全球新发病例</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="cases" data-row="3" data-fmt="int">—</span></div><div class="ob-s">GLOBOCAN 2022 估计，每年</div></div>
+<div class="ob-tile" id="pc-t3"><div class="ob-k">财报里能看到的品牌药</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="prod_bn" data-row="3" data-fmt="2">—</span></div><div class="ob-s">十亿美元，只有 Abraxane 的胰腺癌部分</div></div>
+<div class="ob-tile" id="pc-t4"><div class="ob-k">计入的产品</div><div class="ob-v"><span data-draw="mk" data-source="trk_tiles" data-field="n" data-row="3">—</span> 个</div><div class="ob-s">其余是仿制药，没有单品收入</div></div>
+</div>
+<div class="ob-two">
+<div class="ob-card" id="pc-fl">
+<h3>病人流：新发病例里有多少人用药</h3>
+<div class="ob-leg" aria-hidden="true"><span>浅色：新发病例</span><span><span class="ob-sw" data-c="0"></span>接受药物治疗（中值）</span><span>右边：药费合计</span></div>
+<div class="ob-chart" data-draw="pc-flow" data-source="trk_flow"></div>
+</div>
+<div class="ob-card" id="pc-mix">
+<h3>药费按地区</h3>
+<div class="ob-chart" data-draw="pc-donut" data-source="trk_flow"></div>
+<p class="ob-muted">中值，十亿美元。美国病例只占一成多，药费却占一半以上。</p>
+</div>
+</div>
+<div class="ob-card" id="pc-ref">
+<h3>主流口径对照</h3>
+<div class="ob-leg" aria-hidden="true"><span><span class="ob-sw" data-c="0"></span>机构的数</span><span><span class="ob-sw" data-c="1"></span>我们病人流（横条是区间）</span><span>虚线：我们 2025 年、品牌药加总</span></div>
+<div class="ob-chart ob-short" data-draw="pc-refs" data-source="trk_refs trk_tiles"></div>
+<p class="ob-muted">机构的年份和我们不同（2023、2026 年），只比量级。</p>
+</div>
+<h3 id="pc-flow-h">病人流明细</h3>
+<div class="ob-tw"><table data-source="trk_flow" data-row-key="region" aria-labelledby="pc-flow-h"><thead><tr><th data-field="region">地区</th><th class="n" data-field="cases">新发病例</th><th class="n" data-field="rate_mid">用药比例</th><th class="n" data-field="treated_mid">用药人数</th><th class="n" data-field="cost_mid">每人药费（美元）</th><th class="n" data-field="usd_m_low">低</th><th class="n" data-field="usd_m_mid">中（百万美元）</th><th class="n" data-field="usd_m_high">高</th><th data-field="why">依据</th></tr></thead><tbody data-draw="pc-ftb"></tbody></table></div>
+<h3 id="pc-ref-h">参照数（十亿美元）</h3>
+<div class="ob-tw"><table data-source="trk_refs" data-row-key="id" aria-labelledby="pc-ref-h"><thead><tr><th data-field="who">机构</th><th data-field="pub">发布</th><th class="n" data-field="year">年份</th><th class="n" data-field="usd_bn">机构的数</th><th class="n" data-field="ref_aligned">换到可比年份</th><th data-field="scope">范围</th><th class="n" data-field="ours">我们</th><th class="n" data-field="diff_pct">差 %</th><th data-field="ours_how">我们怎么算</th></tr></thead><tbody data-draw="pc-rtb"></tbody></table></div>
+<div class="ob-card" id="pc-news"><h3>接下来最大的变量</h3><ul data-draw="l-notes" data-track="胰腺癌" data-source="trk_notes"></ul></div>
+<div class="ob-two">
+<div class="ob-card" id="pc-def"><h3>口径</h3><p><span data-draw="mk" data-source="trk_summary" data-field="def" data-row="3">—</span></p></div>
+<div class="ob-card" id="pc-gap"><h3>没计入的</h3><p><span data-draw="mk" data-source="trk_summary" data-field="gaps" data-row="3">—</span></p></div>
+</div>
+</section>
+</div>
+
+<script>
+document.querySelectorAll('.ob-sw').forEach(function (s) { s.style.background = dash.colors[+s.dataset.c] || dash.colors[0]; });
+
+window.OB = (function () {
+  var f1 = d3.format(',.1f'), f0 = d3.format(',.0f');
+  function st(ids) {
+    var ss = ids.map(function (i) { return dash.data(i).status; });
+    if (ss.indexOf('error') >= 0) return 'error';
+    if (ss.every(function (s) { return s === 'ok'; })) return 'ok';
+    return 'wait';
+  }
+  function hold(el, ids, text) {
+    var s = st(ids);
+    if (s === 'ok') { el.classList.remove('dash-skeleton'); return false; }
+    el.classList.toggle('dash-skeleton', s === 'wait');
+    el.replaceChildren(document.createTextNode(s === 'error' ? '读取失败' : (text || '—')));
+    return true;
+  }
+  function tip(el) {
+    var t = document.createElement('div');
+    t.className = 'ob-tip'; t.hidden = true; el.appendChild(t);
+    return {
+      show: function (lines, ev) {
+        t.replaceChildren();
+        lines.forEach(function (l, i) { var d = document.createElement('div'); if (i === 0) { var b = document.createElement('b'); b.textContent = l; d.appendChild(b); } else d.textContent = l; t.appendChild(d); });
+        t.hidden = false;
+        var r = el.getBoundingClientRect(), x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        if (x + t.offsetWidth > el.clientWidth) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide: function () { t.hidden = true; }
+    };
+  }
+  function svg(el, h) {
+    var w = Math.max(280, el.clientWidth);
+    var s = d3.select(el).append('svg').attr('viewBox', '0 0 ' + w + ' ' + h).attr('height', h).attr('role', 'img');
+    return { s: s, w: w, h: h };
+  }
+  function textW(s, words) {
+    var t = s.append('text').attr('x', -9999);
+    var m = 0;
+    words.forEach(function (w) { t.text(w); m = Math.max(m, t.node().getComputedTextLength()); });
+    t.remove();
+    return m;
+  }
+  function link(td, url, text) {
+    if (/^https?:\/\//.test(url || '')) { var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; td.appendChild(a); }
+    else td.appendChild(document.createTextNode(text));
+  }
+  function rows(el, data, cols) {
+    el.replaceChildren();
+    data.forEach(function (r) {
+      var tr = document.createElement('tr');
+      cols.forEach(function (c) {
+        var td = document.createElement('td');
+        if (c.cls) td.className = c.cls;
+        var v = typeof c.f === 'function' ? c.f(r) : r[c.k];
+        if (c.link && r[c.link]) link(td, r[c.link], v == null ? '' : String(v));
+        else td.textContent = v == null ? '' : String(v);
+        tr.appendChild(td);
+      });
+      el.appendChild(tr);
+    });
+  }
+  return { f1: f1, f0: f0, st: st, hold: hold, tip: tip, svg: svg, textW: textW, rows: rows, link: link };
+})();
+</script>
+
+<script>
+dash.calc('kpi', {
+  title: '关键数', description: '2025 年 A、C、目录价口径和 IQVIA；2030 年情景和一致预期；2026 年化',
+  inputs: ['scopes', 'bridge', 'refs', 'scenarios'],
+  fn: function (scopes, bridge, refs, scenarios) {
+    var r1 = function (x) { return Math.round(x * 10) / 10; };
+    var sum = function (y, s, k) { return d3.sum(scopes.filter(function (r) { return +r.year === y && r.scope === s; }), function (r) { return +r[k || 'usd_m'] || 0; }) / 1000; };
+    var step = function (n) { return bridge.find(function (r) { return +r.step === n; }) || {}; };
+    var ref = function (id) { return refs.find(function (r) { return r.id === id; }) || {}; };
+    var s30 = function (k) { return d3.sum(scenarios.filter(function (r) { return r.scenario === k; }), function (r) { return +r.usd_bn; }); };
+    var list = +step(7).usd_bn, iq = +ref('iqvia25').usd_bn, cons = +ref('cons').usd_bn;
+    return [{
+      a2025: r1(sum(2025, 'A')), c2025: r1(sum(2025, 'C')), c2025_low: r1(sum(2025, 'C', 'low')), c2025_high: r1(sum(2025, 'C', 'high')),
+      a2026e: r1(sum(2026, 'A', 'annualized_usd_m')), c2026e: r1(sum(2026, 'C', 'annualized_usd_m')),
+      list2025: r1(list), iqvia2025: iq, gap_pct: Math.round((iq - list) / list * 100),
+      s2030_low: r1(s30('低')), s2030_mid: r1(s30('中')), s2030_high: r1(s30('高')), cons2030: cons,
+      s2030_diff_pct: Math.round((s30('中') - cons) / cons * 100)
+    }];
+  }
+});
+dash.calc('byyear', {
+  title: '三种范围的年度收入', description: '按年汇总口径 A / C / B（十亿美元，2026 年化）', inputs: ['scopes'],
+  fn: function (scopes) {
+    var out = [];
+    [2021, 2022, 2023, 2024, 2025, 2026].forEach(function (y) {
+      ['A', 'C', 'B'].forEach(function (s) {
+        var v = d3.sum(scopes.filter(function (r) { return +r.year === y && r.scope === s; }), function (r) { return +r.annualized_usd_m; }) / 1000;
+        out.push({ year: y === 2026 ? '2026 年化' : String(y), scope: s, usd_bn: Math.round(v * 10) / 10 });
+      });
+    });
+    return out;
+  }
+});
+dash.calc('regtab', {
+  title: 'C 按地区', description: '减重用途收入按地区（十亿美元）', inputs: ['scopes'],
+  fn: function (scopes) {
+    var get = function (y, reg) { var r = scopes.find(function (x) { return +x.year === y && x.region === reg && x.scope === 'C'; }); return r ? +r.annualized_usd_m / 1000 : 0; };
+    var regs = ['美国', '欧洲', '中国', '其他'];
+    var tot25 = d3.sum(regs, function (g) { return get(2025, g); });
+    var r1 = function (x) { return Math.round(x * 10) / 10; };
+    return regs.map(function (g) { return { region: g, y2023: r1(get(2023, g)), y2024: r1(get(2024, g)), y2025: r1(get(2025, g)), y2026e: r1(get(2026, g)), share2025: Math.round(get(2025, g) / tot25 * 100) }; });
+  }
+});
+dash.calc('prod2025', {
+  title: '2025 年各产品', description: '诺和、礼来肠促胰素 2025 年美国 / 美国以外（十亿美元）', inputs: ['realized'],
+  fn: function (realized) {
+    var m = {};
+    realized.filter(function (r) { return +r.year === 2025; }).forEach(function (r) {
+      var k = r.product;
+      m[k] = m[k] || { company: r.company, product: r.product, use: r.brand_use, us: 0, exus: 0 };
+      if (r.region === '美国') m[k].us += +r.usd_m; else m[k].exus += +r.usd_m;
+    });
+    var r2 = function (x) { return Math.round(x / 100) / 10; };
+    return Object.keys(m).map(function (k) { var x = m[k]; return { company: x.company, product: x.product, use: x.use, us: r2(x.us), exus: r2(x.exus), total: r2(x.us + x.exus) }; })
+      .sort(function (a, b) { return b.total - a.total; });
+  }
+});
+dash.calc('refcmp', {
+  title: '主流口径对照', description: '机构的数、我们同口径的数和差额（%）', inputs: ['refs'],
+  fn: function (refs) {
+    return refs.map(function (r) {
+      return { id: r.id, who: r.who, pub: r.pub, year: r.year, usd_bn: r.usd_bn, basis: r.basis, scope: r.scope + (r.note ? '（' + r.note + '）' : ''),
+        ours: r.ours, ours_low: r.ours_low, ours_high: r.ours_high, diff: r.diff_pct == null ? null : Math.round(r.diff_pct * 100), ours_how: r.ours_how, src: r.src };
+    });
+  }
+});
+dash.calc('demtab', {
+  title: '各地区需求', description: '肥胖成人、收入、净价、用药当量和渗透（%）', inputs: ['demand'],
+  fn: function (demand) {
+    return demand.map(function (d) {
+      return { region: d.region, obese_m: Math.round(+d.obese_m), rev_bn: Math.round(+d.rev_2026_usd_m / 100) / 10, price_month: +d.price_month,
+        patient_years_m: Math.round(+d.patient_years_m * 10) / 10, pen_pct: Math.round(+d.penetration * 1000) / 10, price_how: d.price_how, pop_src: d.pop_src };
+    });
+  }
+});
+</script>
+
+<script>
+(function () {
+  var O = window.OB;
+  function kpiText(name, field, fmt) {
+    dash.draw(name, function (el) {
+      if (O.hold(el, ['kpi'])) return;
+      var v = dash.data('kpi').data[0][field];
+      el.textContent = fmt ? fmt(v) : String(v);
+    });
+  }
+  var one = function (v) { return d3.format('.1f')(v); };
+  var sgn = function (v) { return (v > 0 ? '+' : '') + v; };
+  [['k-c25', 'c2025'], ['k-c25lo', 'c2025_low'], ['k-c25hi', 'c2025_high'], ['k-a25', 'a2025'], ['k-l25', 'list2025'], ['k-s30', 's2030_mid'],
+   ['t-a', 'a2025'], ['t-a26', 'a2026e'], ['t-c', 'c2025'], ['t-c26', 'c2026e'], ['t-l', 'list2025'], ['t-s', 's2030_mid'], ['t-slo', 's2030_low'], ['t-shi', 's2030_high']]
+    .forEach(function (p) { kpiText(p[0], p[1], one); });
+  [['k-iq25', 'iqvia2025'], ['k-cons', 'cons2030'], ['t-iq', 'iqvia2025'], ['t-cons', 'cons2030']].forEach(function (p) { kpiText(p[0], p[1], function (v) { return String(v); }); });
+  kpiText('k-gap', 'gap_pct', sgn);
+  kpiText('k-sdiff', 's2030_diff_pct', sgn);
+
+  // 1 三种范围
+  dash.draw('c-byyear', function (el) {
+    if (O.hold(el, ['byyear'])) return;
+    el.replaceChildren();
+    var data = dash.data('byyear').data, years = Array.from(new Set(data.map(function (d) { return d.year; })));
+    var g = O.svg(el, 280), m = { t: 16, r: 8, b: 26, l: 36 }, tp = O.tip(el);
+    g.s.attr('aria-label', '2021 到 2026 年，三种范围的年度收入');
+    var x = d3.scaleBand().domain(years).range([m.l, g.w - m.r]).padding(0.25);
+    var xi = d3.scaleBand().domain(['A', 'C', 'B']).range([0, x.bandwidth()]).padding(0.08);
+    var y = d3.scaleLinear().domain([0, d3.max(data, function (d) { return d.usd_bn; }) * 1.1]).nice().range([g.h - m.b, m.t]);
+    g.s.append('g').attr('class', 'ob-grid').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickSize(-(g.w - m.l - m.r)).tickFormat(''));
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5));
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(0,' + (g.h - m.b) + ')').call(d3.axisBottom(x).tickSizeOuter(0));
+    var col = { A: dash.colors[0], C: dash.colors[1], B: dash.colors[2] }, nm = { A: 'A 减重品牌', C: 'C 减重用途', B: 'B 全部肠促胰素' };
+    g.s.append('g').selectAll('rect').data(data).join('rect')
+      .attr('x', function (d) { return x(d.year) + xi(d.scope); }).attr('width', xi.bandwidth())
+      .attr('y', function (d) { return y(d.usd_bn); }).attr('height', function (d) { return y(0) - y(d.usd_bn); })
+      .style('fill', function (d) { return col[d.scope]; })
+      .on('mousemove', function (ev, d) { tp.show([d.year + ' · ' + nm[d.scope], d.usd_bn + ' 十亿美元'], ev); }).on('mouseleave', tp.hide);
+    g.s.append('g').selectAll('text').data(data.filter(function (d) { return d.scope === 'C'; })).join('text').attr('class', 'ob-lab')
+      .attr('x', function (d) { return x(d.year) + xi('C') + xi.bandwidth() / 2; }).attr('y', function (d) { return y(d.usd_bn) - 4; })
+      .attr('text-anchor', 'middle').text(function (d) { return d.usd_bn; });
+  });
+  dash.draw('tb-reg', function (el) {
+    if (O.st(['regtab']) !== 'ok') { el.replaceChildren(); return; }
+    O.rows(el, dash.data('regtab').data, [{ k: 'region' }, { k: 'y2023', cls: 'n' }, { k: 'y2024', cls: 'n' }, { k: 'y2025', cls: 'n' }, { k: 'y2026e', cls: 'n' }, { k: 'share2025', cls: 'n' }]);
+  });
+  dash.draw('tb-prod', function (el) {
+    if (O.st(['prod2025']) !== 'ok') { el.replaceChildren(); return; }
+    O.rows(el, dash.data('prod2025').data, [{ k: 'company' }, { k: 'product' }, { k: 'use' }, { k: 'us', cls: 'n' }, { k: 'exus', cls: 'n' }, { k: 'total', cls: 'n' }]);
+  });
+
+  // 2 对账
+  dash.draw('c-bridge', function (el) {
+    if (O.hold(el, ['bridge'])) return;
+    el.replaceChildren();
+    var data = dash.data('bridge').data.slice().sort(function (a, b) { return a.step - b.step; });
+    var g = O.svg(el, data.length * 34 + 40), tp = O.tip(el);
+    g.s.attr('aria-label', '从减重品牌净收入到目录价口径的对账瀑布图');
+    var lw = Math.min(g.w * 0.42, O.textW(g.s, data.map(function (d) { return d.label; })) + 10);
+    var m = { t: 8, r: 46, b: 24, l: lw };
+    var run = 0, bars = data.map(function (d) {
+      var v = +d.usd_bn, a, b;
+      if (d.kind === '起点' || d.kind === '小计' || d.kind === '合计' || d.kind === '参照') { a = 0; b = v; if (d.kind !== '参照') run = v; }
+      else if (d.kind === '差额') { a = run; b = run + v; }
+      else { a = run; b = run + v; run = b; }
+      return { d: d, a: Math.min(a, b), b: Math.max(a, b), lo: d.low, hi: d.high };
+    });
+    var xmax = d3.max(bars, function (r) { return Math.max(r.b, +r.hi || 0); }) * 1.05;
+    var x = d3.scaleLinear().domain([0, xmax]).nice().range([m.l, g.w - m.r]);
+    var y = d3.scaleBand().domain(data.map(function (d) { return d.step; })).range([m.t, g.h - m.b]).padding(0.25);
+    g.s.append('g').attr('class', 'ob-grid').attr('transform', 'translate(0,' + (g.h - m.b) + ')').call(d3.axisBottom(x).ticks(5).tickSize(-(g.h - m.t - m.b)).tickFormat(''));
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(0,' + (g.h - m.b) + ')').call(d3.axisBottom(x).ticks(5));
+    g.s.append('g').selectAll('text').data(data).join('text').attr('x', m.l - 8).attr('y', function (d) { return y(d.step) + y.bandwidth() / 2; })
+      .attr('dy', '0.35em').attr('text-anchor', 'end').text(function (d) { return d.label; });
+    var full = { '起点': 1, '小计': 1, '合计': 1, '参照': 1 };
+    g.s.append('g').selectAll('rect').data(bars).join('rect')
+      .attr('x', function (r) { return x(r.a); }).attr('width', function (r) { return Math.max(1, x(r.b) - x(r.a)); })
+      .attr('y', function (r) { return y(r.d.step); }).attr('height', y.bandwidth())
+      .style('fill', function (r) { return r.d.kind === '参照' ? dash.colors[0] : r.d.kind === '差额' ? 'var(--cds-chart-status-critical)' : full[r.d.kind] ? 'var(--cds-chart-muted)' : dash.colors[1]; })
+      .on('mousemove', function (ev, r) { tp.show([r.d.label, '中值 ' + r.d.usd_bn + (r.d.low != null ? '（' + r.d.low + '–' + r.d.high + '）' : ''), r.d.how], ev); }).on('mouseleave', tp.hide);
+    g.s.append('g').selectAll('line').data(bars.filter(function (r) { return r.d.low != null && r.d.high != null && (r.d.kind === '小计' || r.d.kind === '合计'); })).join('line')
+      .attr('x1', function (r) { return x(+r.lo); }).attr('x2', function (r) { return x(+r.hi); })
+      .attr('y1', function (r) { return y(r.d.step) + y.bandwidth() / 2; }).attr('y2', function (r) { return y(r.d.step) + y.bandwidth() / 2; })
+      .style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
+    g.s.append('g').selectAll('text').data(bars).join('text').attr('class', 'ob-lab')
+      .attr('x', function (r) { return x(r.b) + 4; }).attr('y', function (r) { return y(r.d.step) + y.bandwidth() / 2; }).attr('dy', '0.35em')
+      .text(function (r) { return (r.d.kind === '范围' || r.d.kind === '价格' ? '+' : '') + r.d.usd_bn; });
+  });
+  dash.draw('tb-bridge', function (el) {
+    if (O.st(['bridge']) !== 'ok') { el.replaceChildren(); return; }
+    O.rows(el, dash.data('bridge').data.slice().sort(function (a, b) { return a.step - b.step; }),
+      [{ k: 'step' }, { k: 'label' }, { k: 'usd_bn', cls: 'n' }, { k: 'low', cls: 'n' }, { k: 'high', cls: 'n' }, { k: 'how', cls: 'w', link: 'src' }]);
+  });
+
+  // 3 主流口径
+  dash.draw('c-refs', function (el) {
+    if (O.hold(el, ['refcmp'])) return;
+    el.replaceChildren();
+    var data = dash.data('refcmp').data.filter(function (d) { return d.ours != null; });
+    var lab = function (d) { return d.who + ' · ' + d.year; };
+    var g = O.svg(el, data.length * 30 + 36), tp = O.tip(el);
+    g.s.attr('aria-label', '各机构的数和我们同口径的数');
+    var lw = Math.min(g.w * 0.45, O.textW(g.s, data.map(lab)) + 10), m = { t: 8, r: 54, b: 24, l: lw };
+    var x = d3.scaleLinear().domain([0, d3.max(data, function (d) { return Math.max(d.usd_bn, d.ours_high || d.ours); }) * 1.05]).nice().range([m.l, g.w - m.r]);
+    var y = d3.scaleBand().domain(data.map(function (d) { return d.id; })).range([m.t, g.h - m.b]).padding(0.3);
+    g.s.append('g').attr('class', 'ob-grid').attr('transform', 'translate(0,' + (g.h - m.b) + ')').call(d3.axisBottom(x).ticks(5).tickSize(-(g.h - m.t - m.b)).tickFormat(''));
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(0,' + (g.h - m.b) + ')').call(d3.axisBottom(x).ticks(5));
+    var cy = function (d) { return y(d.id) + y.bandwidth() / 2; };
+    g.s.append('g').selectAll('text').data(data).join('text').attr('x', m.l - 8).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end').text(lab);
+    g.s.append('g').selectAll('line').data(data.filter(function (d) { return d.ours_low != null; })).join('line')
+      .attr('x1', function (d) { return x(d.ours_low); }).attr('x2', function (d) { return x(d.ours_high); }).attr('y1', cy).attr('y2', cy)
+      .style('stroke', dash.colors[1]).style('stroke-width', 3).style('opacity', 0.5);
+    g.s.append('g').selectAll('line.ob-c').data(data).join('line').attr('class', 'ob-c')
+      .attr('x1', function (d) { return x(Math.min(d.usd_bn, d.ours)); }).attr('x2', function (d) { return x(Math.max(d.usd_bn, d.ours)); }).attr('y1', cy).attr('y2', cy)
+      .style('stroke', 'var(--cds-chart-reference)');
+    var dot = function (key, c) {
+      g.s.append('g').selectAll('circle').data(data).join('circle').attr('cx', function (d) { return x(d[key]); }).attr('cy', cy).attr('r', 5).style('fill', c)
+        .on('mousemove', function (ev, d) { tp.show([lab(d), '机构 ' + d.usd_bn + '（' + d.basis + '）', '我们 ' + d.ours + (d.ours_low != null ? '（' + d.ours_low + '–' + d.ours_high + '）' : ''), d.ours_how], ev); })
+        .on('mouseleave', tp.hide);
+    };
+    dot('ours', dash.colors[1]); dot('usd_bn', dash.colors[0]);
+    g.s.append('g').selectAll('text').data(data).join('text').attr('class', 'ob-lab').attr('x', function (d) { return x(Math.max(d.usd_bn, d.ours_high || d.ours)) + 8; })
+      .attr('y', cy).attr('dy', '0.35em').text(function (d) { return (d.diff > 0 ? '+' : '') + d.diff + '%'; });
+  });
+  dash.draw('tb-refs', function (el) {
+    if (O.st(['refcmp']) !== 'ok') { el.replaceChildren(); return; }
+    O.rows(el, dash.data('refcmp').data, [{ k: 'who', link: 'src' }, { k: 'pub' }, { k: 'year', cls: 'n' }, { k: 'usd_bn', cls: 'n' }, { k: 'basis' }, { k: 'scope', cls: 'w' },
+      { k: 'ours', cls: 'n' }, { k: 'diff', cls: 'n', f: function (r) { return r.diff == null ? '' : (r.diff > 0 ? '+' : '') + r.diff; } }, { k: 'ours_how', cls: 'w' }]);
+  });
+
+  // 4 需求
+  dash.draw('tb-dem', function (el) {
+    if (O.st(['demtab']) !== 'ok') { el.replaceChildren(); return; }
+    O.rows(el, dash.data('demtab').data, [{ k: 'region', link: 'pop_src' }, { k: 'obese_m', cls: 'n' }, { k: 'rev_bn', cls: 'n' }, { k: 'price_month', cls: 'n' }, { k: 'patient_years_m', cls: 'n' }, { k: 'pen_pct', cls: 'n' }, { k: 'price_how', cls: 'w' }]);
+  });
+  dash.draw('c-pen', function (el) {
+    if (O.hold(el, ['demtab'])) return;
+    el.replaceChildren();
+    var data = dash.data('demtab').data, g = O.svg(el, data.length * 40 + 30), tp = O.tip(el);
+    g.s.attr('aria-label', '各地区渗透');
+    var lw = O.textW(g.s, data.map(function (d) { return d.region; })) + 10, m = { t: 6, r: 44, b: 22, l: lw };
+    var x = d3.scaleLinear().domain([0, d3.max(data, function (d) { return d.pen_pct; }) * 1.1]).nice().range([m.l, g.w - m.r]);
+    var y = d3.scaleBand().domain(data.map(function (d) { return d.region; })).range([m.t, g.h - m.b]).padding(0.3);
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(0,' + (g.h - m.b) + ')').call(d3.axisBottom(x).ticks(4).tickFormat(function (v) { return v + '%'; }));
+    g.s.append('g').selectAll('text').data(data).join('text').attr('x', m.l - 8).attr('y', function (d) { return y(d.region) + y.bandwidth() / 2; }).attr('dy', '0.35em').attr('text-anchor', 'end').text(function (d) { return d.region; });
+    g.s.append('g').selectAll('rect').data(data).join('rect').attr('x', m.l).attr('y', function (d) { return y(d.region); }).attr('height', y.bandwidth())
+      .attr('width', function (d) { return x(d.pen_pct) - m.l; }).style('fill', dash.colors[0])
+      .on('mousemove', function (ev, d) { tp.show([d.region, '渗透 ' + d.pen_pct + '%', '全年用药当量 ' + d.patient_years_m + ' 百万人', '肥胖成人 ' + d.obese_m + ' 百万'], ev); }).on('mouseleave', tp.hide);
+    g.s.append('g').selectAll('text.v').data(data).join('text').attr('class', 'ob-lab').attr('x', function (d) { return x(d.pen_pct) + 4; })
+      .attr('y', function (d) { return y(d.region) + y.bandwidth() / 2; }).attr('dy', '0.35em').text(function (d) { return d.pen_pct + '%'; });
+  });
+  dash.draw('l-checks', function (el) {
+    if (O.st(['checks']) !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren();
+    dash.data('checks').data.forEach(function (c) {
+      var li = document.createElement('li');
+      O.link(li, c.src, c.who + '（' + c.date + '）：' + c.text);
+      if (c.ours) { var s = document.createElement('div'); s.className = 'ob-muted'; s.textContent = '我们的数：' + c.ours; li.appendChild(s); }
+      el.appendChild(li);
+    });
+  });
+  dash.draw('c-scen', function (el) {
+    if (O.hold(el, ['scenarios', 'refs'])) return;
+    el.replaceChildren();
+    var sc = dash.data('scenarios').data, refs = dash.data('refs').data.filter(function (r) { return +r.year === 2030 && r.cmp === 's2030'; });
+    var regs = ['美国', '欧洲', '中国', '其他（含日本）'], names = ['低', '中', '高'];
+    var g = O.svg(el, 3 * 46 + 60), tp = O.tip(el), m = { t: 22, r: 16, b: 24, l: 30 };
+    g.s.attr('aria-label', '2030 年三个情景按地区堆叠，竖线是各机构的预测');
+    var tot = function (n) { return d3.sum(sc.filter(function (r) { return r.scenario === n; }), function (r) { return r.usd_bn; }); };
+    var x = d3.scaleLinear().domain([0, Math.max(tot('高'), d3.max(refs, function (r) { return r.usd_bn; })) * 1.05]).nice().range([m.l, g.w - m.r]);
+    var y = d3.scaleBand().domain(names).range([m.t, g.h - m.b]).padding(0.3);
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(0,' + (g.h - m.b) + ')').call(d3.axisBottom(x).ticks(5));
+    g.s.append('g').selectAll('text').data(names).join('text').attr('x', m.l - 6).attr('y', function (n) { return y(n) + y.bandwidth() / 2; }).attr('dy', '0.35em').attr('text-anchor', 'end').text(function (n) { return n; });
+    names.forEach(function (n) {
+      var run = 0;
+      regs.forEach(function (rg, i) {
+        var r = sc.find(function (q) { return q.scenario === n && q.region === rg; }); if (!r) return;
+        var a = run; run += r.usd_bn;
+        g.s.append('rect').attr('x', x(a)).attr('width', Math.max(0, x(run) - x(a))).attr('y', y(n)).attr('height', y.bandwidth()).style('fill', dash.colors[i])
+          .on('mousemove', function (ev) { tp.show([n + '情景 · ' + rg, r.usd_bn + ' 十亿美元', '渗透 ' + d3.format('.1%')(r.penetration) + '，每月 ' + r.price_month + ' 美元'], ev); }).on('mouseleave', tp.hide);
+      });
+      g.s.append('text').attr('class', 'ob-lab').attr('x', x(run) + 4).attr('y', y(n) + y.bandwidth() / 2).attr('dy', '0.35em').text(d3.format('.0f')(run));
+    });
+    var uniq = {};
+    refs.forEach(function (r) { (uniq[r.usd_bn] = uniq[r.usd_bn] || []).push(r.who); });
+    Object.keys(uniq).forEach(function (v, i) {
+      var xx = x(+v);
+      g.s.append('line').attr('x1', xx).attr('x2', xx).attr('y1', m.t - 6).attr('y2', g.h - m.b).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3')
+        .on('mousemove', function (ev) { tp.show([v + ' 十亿美元', uniq[v].join('、')], ev); }).on('mouseleave', tp.hide);
+      g.s.append('text').attr('x', xx).attr('y', m.t - 9 - (i % 2) * 0).attr('text-anchor', 'middle').text(v);
+    });
+  });
+  dash.draw('tb-scen', function (el) {
+    if (O.st(['scenarios']) !== 'ok') { el.replaceChildren(); return; }
+    O.rows(el, dash.data('scenarios').data, [{ k: 'region' }, { k: 'scenario' }, { k: 'penetration', cls: 'n' }, { k: 'price_month', cls: 'n' }, { k: 'patient_years_m', cls: 'n' }, { k: 'usd_bn', cls: 'n' }, { k: 'why', cls: 'w' }]);
+  });
+
+  // 5 产能
+  dash.draw('c-lilly', function (el) {
+    if (O.hold(el, ['supply'])) return;
+    el.replaceChildren();
+    var q = dash.data('supply').data.filter(function (r) { return r.type === '季度收入'; });
+    var g = O.svg(el, 260), tp = O.tip(el), m = { t: 10, r: 8, b: 26, l: 44 };
+    g.s.attr('aria-label', '礼来肠促胰素季度收入和替尔泊肽短缺期');
+    var x = d3.scaleBand().domain(q.map(function (d) { return d.quarter; })).range([m.l, g.w - m.r]).padding(0.15);
+    var y = d3.scaleLinear().domain([0, d3.max(q, function (d) { return d.usd_m; }) * 1.08]).nice().range([g.h - m.b, m.t]);
+    var s0 = x('2022Q4'), s1 = x('2024Q4');
+    if (s0 != null && s1 != null) g.s.append('rect').attr('x', s0).attr('width', s1 + x.bandwidth() * 0.1 - s0).attr('y', m.t).attr('height', g.h - m.b - m.t).style('fill', 'var(--cds-chart-muted)').style('opacity', 0.25);
+    g.s.append('g').attr('class', 'ob-grid').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickSize(-(g.w - m.l - m.r)).tickFormat(''));
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')));
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(0,' + (g.h - m.b) + ')')
+      .call(d3.axisBottom(x).tickValues(q.map(function (d) { return d.quarter; }).filter(function (k) { return /Q1$/.test(k); })).tickFormat(function (k) { return k.slice(0, 4); }).tickSizeOuter(0));
+    var bar = g.s.append('g').selectAll('g').data(q).join('g')
+      .on('mousemove', function (ev, d) { tp.show([d.quarter, '肠促胰素 ' + O.f0(d.usd_m) + ' 百万美元', '其中替尔泊肽 ' + O.f0(d.tirzepatide_usd_m)], ev); }).on('mouseleave', tp.hide);
+    bar.append('rect').attr('x', function (d) { return x(d.quarter); }).attr('width', x.bandwidth()).attr('y', function (d) { return y(d.tirzepatide_usd_m); })
+      .attr('height', function (d) { return y(0) - y(d.tirzepatide_usd_m); }).style('fill', dash.colors[0]);
+    bar.append('rect').attr('x', function (d) { return x(d.quarter); }).attr('width', x.bandwidth()).attr('y', function (d) { return y(d.usd_m); })
+      .attr('height', function (d) { return y(d.tirzepatide_usd_m) - y(d.usd_m); }).style('fill', dash.colors[1]);
+  });
+  dash.draw('tb-dose', function (el) {
+    if (O.st(['supply']) !== 'ok') { el.replaceChildren(); return; }
+    O.rows(el, dash.data('supply').data.filter(function (r) { return r.type === '剂量'; }),
+      [{ k: 'period' }, { k: 'what', link: 'src' }, { k: 'multiple', cls: 'n' }, { k: 'rev_multiple', cls: 'n' }, { k: 'implied_price_multiple', cls: 'n' }]);
+  });
+  dash.draw('c-capex', function (el) {
+    if (O.hold(el, ['supply'])) return;
+    el.replaceChildren();
+    var d = dash.data('supply').data.filter(function (r) { return r.type === '资本开支'; });
+    var years = Array.from(new Set(d.map(function (r) { return String(r.year); }))).sort(), cos = ['礼来', '诺和诺德'];
+    var g = O.svg(el, 220), tp = O.tip(el), m = { t: 10, r: 8, b: 24, l: 44 };
+    g.s.attr('aria-label', '礼来和诺和诺德的年度资本开支');
+    var x = d3.scaleBand().domain(years).range([m.l, g.w - m.r]).padding(0.2), xi = d3.scaleBand().domain(cos).range([0, x.bandwidth()]).padding(0.08);
+    var y = d3.scaleLinear().domain([0, d3.max(d, function (r) { return r.usd_m; }) * 1.1]).nice().range([g.h - m.b, m.t]);
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')));
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(0,' + (g.h - m.b) + ')').call(d3.axisBottom(x).tickSizeOuter(0).tickFormat(function (k) { return k === '2026' ? '2026 前三季' : k; }));
+    g.s.append('g').selectAll('rect').data(d).join('rect').attr('x', function (r) { return x(String(r.year)) + xi(r.company); }).attr('width', xi.bandwidth())
+      .attr('y', function (r) { return y(r.usd_m); }).attr('height', function (r) { return y(0) - y(r.usd_m); }).style('fill', function (r) { return dash.colors[cos.indexOf(r.company)]; })
+      .on('mousemove', function (ev, r) { tp.show([r.company + ' ' + r.year + (r.period === '9M' ? ' 前三季度' : ''), O.f0(r.usd_m) + ' 百万美元' + (r.ccy === 'DKK' ? '（' + O.f0(r.local_m) + ' 百万克朗）' : '')], ev); }).on('mouseleave', tp.hide);
+  });
+  dash.draw('l-supply', function (el) {
+    if (O.st(['supply']) !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren();
+    dash.data('supply').data.filter(function (r) { return r.type === '短缺' || r.type === '说法'; }).forEach(function (r) {
+      var li = document.createElement('li');
+      if (r.type === '短缺') O.link(li, r.src, r.product + ' 在 FDA 短缺清单上：' + r.start + ' 至 ' + r.end + (r.end_note ? '（' + r.end_note + '）' : ''));
+      else O.link(li, r.src, r.company + '（' + r.date + '）：' + r.text);
+      el.appendChild(li);
+    });
+  });
+
+  // 6 中国
+  dash.draw('c-china', function (el) {
+    if (O.hold(el, ['china'])) return;
+    el.replaceChildren();
+    var c = dash.data('china').data, years = [2021, 2022, 2023, 2024, 2025, 2026];
+    var series = [['诺和诺德', '降糖'], ['诺和诺德', '减重'], ['礼来', null]];
+    var val = function (y, s) { return d3.sum(c.filter(function (r) { return r.type === '收入' && +r.year === y && r.company === s[0] && (s[1] == null || r.use === s[1]); }), function (r) { return r.usd_m; }); };
+    var tot = function (y) { var r = c.find(function (q) { return q.type === '礼来中国总收入' && +q.year === y; }); return r ? r.usd_m : null; };
+    var g = O.svg(el, 260), tp = O.tip(el), m = { t: 10, r: 8, b: 26, l: 44 };
+    g.s.attr('aria-label', '中国：诺和中国区和礼来中国的肠促胰素收入');
+    var x = d3.scaleBand().domain(years.map(String)).range([m.l, g.w - m.r]).padding(0.3);
+    var ymax = d3.max(years, function (y) { return Math.max(d3.sum(series, function (s) { return val(y, s); }), tot(y) || 0); });
+    var y = d3.scaleLinear().domain([0, ymax * 1.08]).nice().range([g.h - m.b, m.t]);
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')));
+    g.s.append('g').attr('class', 'ob-axis').attr('transform', 'translate(0,' + (g.h - m.b) + ')').call(d3.axisBottom(x).tickSizeOuter(0).tickFormat(function (k) { return k === '2026' ? '2026 前三季' : k; }));
+    years.forEach(function (yr) {
+      var run = 0;
+      series.forEach(function (s, i) {
+        var v = val(yr, s); if (!v) return;
+        var a = run; run += v;
+        g.s.append('rect').attr('x', x(String(yr))).attr('width', x.bandwidth()).attr('y', y(run)).attr('height', y(a) - y(run)).style('fill', dash.colors[i])
+          .on('mousemove', function (ev) { tp.show([yr + ' · ' + s[0] + (s[1] ? ' ' + s[1] : ' 肠促胰素（估算）'), O.f0(v) + ' 百万美元'], ev); }).on('mouseleave', tp.hide);
+      });
+      var t = tot(yr);
+      if (t) g.s.append('circle').attr('cx', x(String(yr)) + x.bandwidth() / 2).attr('cy', y(t)).attr('r', 4).style('fill', 'var(--color-fg)')
+        .on('mousemove', function (ev) { tp.show([yr + ' · 礼来中国区总收入', O.f0(t) + ' 百万美元（含所有产品）'], ev); }).on('mouseleave', tp.hide);
+    });
+  });
+  dash.draw('l-china', function (el) {
+    if (O.st(['china']) !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren();
+    dash.data('china').data.filter(function (r) { return r.type === '事件'; }).forEach(function (r) {
+      var li = document.createElement('li'); O.link(li, r.src, r.date + '：' + r.text); el.appendChild(li);
+    });
+  });
+  dash.draw('l-cnref', function (el) {
+    if (O.st(['refs']) !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren();
+    dash.data('refs').data.filter(function (r) { return r.region === '中国'; }).forEach(function (r) {
+      var li = document.createElement('li');
+      O.link(li, r.src, r.who + '（' + r.pub + '）：' + r.year + ' 年 ' + r.usd_bn + ' 十亿美元' + (r.cny_bn ? '（' + r.cny_bn + ' 十亿元）' : '') + '，' + r.scope);
+      el.appendChild(li);
+    });
+  });
+
+  // 7 方法
+  dash.draw('tb-as', function (el) {
+    if (O.st(['assumptions']) !== 'ok') { el.replaceChildren(); return; }
+    O.rows(el, dash.data('assumptions').data, [{ k: 'name' }, { k: 'value', cls: 'n' }, { k: 'low', cls: 'n' }, { k: 'high', cls: 'n' }, { k: 'why', cls: 'w' }]);
+  });
+  dash.draw('tb-pr', function (el) {
+    if (O.st(['prices']) !== 'ok') { el.replaceChildren(); return; }
+    O.rows(el, dash.data('prices').data, [{ k: 'what', link: 'src' }, { k: 'usd_month', cls: 'n' }, { k: 'ratio', cls: 'n' }, { k: 'how', cls: 'w' }]);
+  });
+})();
+</script>
+
+<script src="ob2.js"></script>
+<script src="trk.js"></script>
