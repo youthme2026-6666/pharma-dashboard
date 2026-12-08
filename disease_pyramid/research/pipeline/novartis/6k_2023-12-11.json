@@ -1,0 +1,101 @@
+{
+ "v": 2,
+ "series": "novartis:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1114448/000117184323007527/f6k_121123.htm",
+  "title": "6-K 业绩公告（2023-12-11）",
+  "date": "2023-12-11",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:35:40Z"
+ },
+ "chars": 18565,
+ "chunks": 2,
+ "dropped": {
+  "适应证不在引用里": 5
+ },
+ "rows": [
+  {
+   "asset": "iptacopan",
+   "asset_raw": "iptacopan",
+   "indication": "paroxysmal nocturnal hemoglobinuria (PNH)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "On December 5, 2023, the FDA approved iptacopan, under the brand name Fabhalta®, as the first oral monotherapy for the treatment of adults with paroxysmal nocturnal hemoglobinuria (PNH),",
+   "event": "approval",
+   "note": "FDA批准iptacopan（Fabhalta）用于成人PNH治疗。"
+  },
+  {
+   "asset": "iptacopan",
+   "asset_raw": "iptacopan",
+   "indication": "IgA nephropathy (IgAN)",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "quote": "Iptacopan demonstrated positive Phase III results in IgA nephropathy (IgAN) at the interim analysis",
+   "event": "readout+",
+   "note": "IgA肾病三期研究中期分析显示阳性结果。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "iptacopan",
+   "indication": "C3 glomerulopathy (C3G)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "APPEAR-C3G",
+   "note": "APPEAR-C3G三期试验达主要终点，蛋白尿显著降低。",
+   "quote": "Phase III APPEAR-C3G study met its primary endpoint, demonstrating superiority of iptacopan vs. placebo in proteinuria reduction at six-month analysis1; the safety profile of iptacopan was consistent with previously reported data1-3",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "iptacopan",
+   "indication": "paroxysmal nocturnal hemoglobinuria (PNH)",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "EMA正在审评iptacopan用于PNH的上市申请。",
+   "quote": "it is currently being reviewed by the EMA for the same indication16-17.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "iptacopan",
+   "indication": "C3 glomerulopathy (C3G)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "APPEAR-C3G",
+   "note": "公司计划与监管机构讨论C3G三期结果以备申报。",
+   "quote": "Novartis plans to review results with global health authorities to enable potential submissions in 2024; data will be submitted for presentation at an upcoming medical meeting",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "iptacopan",
+   "indication": "C3 glomerulopathy (C3G)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "APPEAR-C3G",
+   "note": "APPEAR-C3G试验继续开放标签期，所有患者接受iptacopan。",
+   "quote": "The APPEAR-C3G study continues for a six-month, open-label period, in which all patients receive iptacopan, including those previously receiving placebo12,15.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "iptacopan",
+   "indication": "C3 glomerulopathy (C3G)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "APPEAR-C3G",
+   "note": "C3G青少年队列的入组正在进行中。",
+   "quote": "In addition, enrollment is ongoing in a separate cohort of adolescent patients with C3G12,15.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

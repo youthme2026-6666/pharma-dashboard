@@ -1,0 +1,237 @@
+{
+ "v": 2,
+ "series": "novartis:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036824000017/a240423-99_2.htm",
+  "title": "6-K 业绩公告（2024-04-23）",
+  "date": "2024-04-23",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:35:40Z"
+ },
+ "chars": 113801,
+ "chunks": 7,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 12,
+  "引用不在原文里": 3
+ },
+ "rows": [
+  {
+   "asset": "Fabhalta",
+   "asset_raw": "Fabhalta",
+   "indication": "Paroxysmal nocturnal hemoglobinuria",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "Fabhalta | | Paroxysmal nocturnal hemoglobinuria | | Approved | | Q2 2023 | | Q3 2023 | | – CHMP positive opinion",
+   "event": "approval",
+   "note": "Fabhalta在美国获批用于阵发性夜间血红蛋白尿。"
+  },
+  {
+   "asset": "Fabhalta",
+   "asset_raw": "Fabhalta",
+   "indication": "Paroxysmal nocturnal hemoglobinuria",
+   "region": "EU",
+   "quote": "Fabhalta | | Paroxysmal nocturnal hemoglobinuria | | Approved | | Q2 2023 | | Q3 2023 | | – CHMP positive opinion",
+   "event": "filing",
+   "note": "Fabhalta在欧盟已完成阵发性夜间血红蛋白尿申报。"
+  },
+  {
+   "asset": "Fabhalta",
+   "asset_raw": "Fabhalta",
+   "indication": "Paroxysmal nocturnal hemoglobinuria",
+   "region": "JP",
+   "quote": "Fabhalta | | Paroxysmal nocturnal hemoglobinuria | | Approved | | Q2 2023 | | Q3 2023 | | – CHMP positive opinion",
+   "event": "filing",
+   "note": "Fabhalta在日本已完成阵发性夜间血红蛋白尿申报。"
+  },
+  {
+   "asset": "Fabhalta",
+   "asset_raw": "Fabhalta",
+   "indication": "IgA nephropathy",
+   "region": "US",
+   "quote": "Fabhalta | | IgA nephropathy | | Q1 2024 | | | | | | – US submission, priority review granted",
+   "event": "filing",
+   "note": "Fabhalta在美国提交IgA肾病上市申请并获优先审评。"
+  },
+  {
+   "asset": "Coartem",
+   "asset_raw": "Coartem",
+   "indication": "Malaria (<5kg patients)",
+   "quote": "Coartem | | Malaria (<5kg patients) | | | | | | | | – Submission using MAGHP procedure in Switzerland to facilitate rapid approvals in developing countries",
+   "event": "filing",
+   "note": "Coartem通过瑞士MAGHP程序提交以促进发展中国家审批。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Xolair",
+   "indication": "Food allergy",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Xolair在美国获批用于治疗食物过敏。",
+   "quote": "Selected Innovative Medicines approvals\nProduct | | Active ingredient/ Descriptor | | Indication | | Region\nXolair | | omalizumab | | Food allergy | | US",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Kisqali",
+   "indication": "Hormone receptor-positive / human epidermal growth factor receptor 2-negative early breast cancer (adjuvant)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "Kisqali在美国已递交辅助治疗早期乳腺癌申请。",
+   "quote": "Selected Innovative Medicines projects awaiting regulatory decisions\nProduct | | Indication | | US | | EU | | Japan | | News update\nKisqali | | Hormone receptor-positive / human epidermal growth factor receptor 2-negative early breast cancer (adjuvant) | | Q4 2023 | | Q3 2023",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Kisqali",
+   "indication": "Hormone receptor-positive / human epidermal growth factor receptor 2-negative early breast cancer (adjuvant)",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "",
+   "note": "Kisqali在欧盟已递交辅助治疗早期乳腺癌申请。",
+   "quote": "Selected Innovative Medicines projects awaiting regulatory decisions\nProduct | | Indication | | US | | EU | | Japan | | News update\nKisqali | | Hormone receptor-positive / human epidermal growth factor receptor 2-negative early breast cancer (adjuvant) | | Q4 2023 | | Q3 2023",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "KLU156 (ganaplacide + lumefantrine)",
+   "indication": "Malaria, uncomplicated",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "美国FDA授予KLU156用于非复杂疟疾的孤儿药资格和快速通道资格。",
+   "quote": "KLU156 (ganaplacide + lumefantrine) | | Malaria, uncomplicated | | 2026 | | 3 | | – FDA Orphan Drug designation – FDA Fast Track designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "LNA043",
+   "indication": "Osteoarthritis",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "美国FDA授予LNA043治疗骨关节炎快速通道资格。",
+   "quote": "LNA043 | | Osteoarthritis | | ≥2027 | | 2 | | – FDA Fast Track designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "indication": "C3 glomerulopathy",
+   "event": "other",
+   "region": "EU",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "欧盟授予LNP023治疗C3肾小球病孤儿药和PRIME资格。",
+   "quote": "LNP023 (iptacopan) | | C3 glomerulopathy | | 2024 | | 3 | | – EU Orphan Drug designation – EU PRIME designation – FDA Rare Pediatric designation – China Breakthrough Therapy designation – FDA Breakthrough Therapy designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "indication": "C3 glomerulopathy",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "美国FDA授予LNP023治疗C3肾小球病罕见儿科和突破性治疗资格。",
+   "quote": "LNP023 (iptacopan) | | C3 glomerulopathy | | 2024 | | 3 | | – EU Orphan Drug designation – EU PRIME designation – FDA Rare Pediatric designation – China Breakthrough Therapy designation – FDA Breakthrough Therapy designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "indication": "C3 glomerulopathy",
+   "event": "other",
+   "region": "CN",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "中国授予LNP023治疗C3肾小球病突破性治疗资格。",
+   "quote": "LNP023 (iptacopan) | | C3 glomerulopathy | | 2024 | | 3 | | – EU Orphan Drug designation – EU PRIME designation – FDA Rare Pediatric designation – China Breakthrough Therapy designation – FDA Breakthrough Therapy designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "LOU064 (remibrutinib)",
+   "indication": "Chronic spontaneous urticaria",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "REMIX-1 and -2",
+   "note": "REMIX-1和REMIX-2 52周结果与先前数据一致，支持疗效。",
+   "quote": "LOU064 (remibrutinib) | | Chronic spontaneous urticaria | | 2024 | | 3 | | – Ph3 REMIX-1 and -2 52-week readout consistent with previously reported data",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "TQJ230 (pelacarsen)",
+   "indication": "Secondary prevention of cardiovascular events in patients with elevated levels of lipoprotein(a)",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "美国FDA授予TQJ230用于继发心血管预防的快速通道资格。",
+   "quote": "TQJ230 (pelacarsen) | | Secondary prevention of cardiovascular events in patients with elevated levels of lipoprotein(a) | | 2025 | | 3 | | – FDA Fast Track designation – China Breakthrough Therapy designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "TQJ230 (pelacarsen)",
+   "indication": "Secondary prevention of cardiovascular events in patients with elevated levels of lipoprotein(a)",
+   "event": "other",
+   "region": "CN",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "中国授予TQJ230用于继发心血管预防突破性治疗资格。",
+   "quote": "TQJ230 (pelacarsen) | | Secondary prevention of cardiovascular events in patients with elevated levels of lipoprotein(a) | | 2025 | | 3 | | – FDA Fast Track designation – China Breakthrough Therapy designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "VAY736 (ianalumab)",
+   "indication": "Auto-immune hepatitis",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "美国FDA授予ianalumab治疗自身免疫性肝炎快速通道资格。",
+   "quote": "VAY736 (ianalumab) | | Auto-immune hepatitis | | ≥2027 | | 2 | | – FDA Fast Track designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "VAY736 (ianalumab)",
+   "indication": "Sjögren’s syndrome",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "美国FDA授予ianalumab治疗干燥综合征快速通道资格。",
+   "quote": "VAY736 (ianalumab) | | Sjögren’s syndrome | | 2026 | | 3 | | – FDA Fast Track designation",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Vijoyce",
+   "indication": "Lymphatic malformations",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "Vijoyce在美国获淋巴畸形孤儿药资格。",
+   "quote": "Vijoyce | | Lymphatic malformations | | ≥2027 | | 3 | | – US, EU Orphan Drug designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Vijoyce",
+   "indication": "Lymphatic malformations",
+   "event": "other",
+   "region": "EU",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "Vijoyce在欧盟获淋巴畸形孤儿药资格。",
+   "quote": "Vijoyce | | Lymphatic malformations | | ≥2027 | | 3 | | – US, EU Orphan Drug designation",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

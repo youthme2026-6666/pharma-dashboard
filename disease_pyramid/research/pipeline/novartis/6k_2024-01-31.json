@@ -1,0 +1,385 @@
+{
+ "v": 2,
+ "series": "novartis:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1114448/000137036824000007/a240131-99_2.htm",
+  "title": "6-K 业绩公告（2024-01-31）",
+  "date": "2024-01-31",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:35:40Z"
+ },
+ "chars": 203895,
+ "chunks": 13,
+ "dropped": {
+  "引用不在原文里": 11,
+  "阶段原文不在引用和前面的表头里": 5,
+  "阶段原文看不出阶段": 9,
+  "适应证不在引用里": 2
+ },
+ "rows": [
+  {
+   "asset": "Pluvicto",
+   "asset_raw": "Pluvicto",
+   "indication": "prostate-specific membrane antigen (PSMA)-positive metastatic castration-resistant prostate cancer (mCRPC) after treatment with androgen receptor pathway inhibitor (ARPI) therapy",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "PSMAfore",
+   "quote": "Data from the Phase III PSMAfore trial was presented at ESMO. Pluvicto met its primary endpoint with a clinically meaningful and statistically significant benefit in radiographic progression-free survival (rPFS) in patients with prostate-specific membrane antigen (PSMA)-positive metastatic castration-resistant prostate cancer (mCRPC) after treatment with androgen receptor pathway inhibitor (ARPI) therapy, compared to a change in ARPI.",
+   "event": "readout+",
+   "note": "PSMAfore三期试验达主要终点，rPFS获显著获益。"
+  },
+  {
+   "asset": "Lutathera",
+   "asset_raw": "Lutathera",
+   "indication": "first line setting",
+   "phase": "Phase III",
+   "phase_raw": "Phase III",
+   "trial": "NETTER-2",
+   "quote": "The Phase III NETTER-2 trial with Lutathera met its primary endpoint, showing Lutathera is the first radioligand therapy (RLT) to demonstrate clinically meaningful benefit in a first line setting.",
+   "event": "readout+",
+   "note": "NETTER-2三期试验达主要终点，显示一线治疗获益。"
+  },
+  {
+   "asset": "Scemblix",
+   "asset_raw": "Scemblix",
+   "indication": "newly diagnosed Ph+CML-CP patients",
+   "trial": "ASC4FIRST",
+   "quote": "In January 2024, Novartis announced that the ASC4FIRST trial met both primary endpoints, with clinically meaningful and statistically significant results vs. standard-of-care TKIs in newly diagnosed Ph+CML-CP patients while demonstrating a favorable safety and tolerability profile.",
+   "event": "readout+",
+   "note": "ASC4FIRST试验在新诊断Ph+CML-CP中达到双主要终点。"
+  },
+  {
+   "asset": "Kisqali",
+   "asset_raw": "Kisqali",
+   "indication": "Hormone receptor-positive / human epidermal growth factor receptor 2-negative early breast cancer (adjuvant)",
+   "region": "EU",
+   "quote": "Kisqali | | Hormone receptor-positive / human epidermal growth factor receptor 2-negative early breast cancer (adjuvant) | | Q4 2023 | | Q3 2023 | | | | – US filing",
+   "event": "filing",
+   "note": "Kisqali已在欧盟提交辅助治疗早期乳腺癌申请。"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "asset_raw": "LNP023 (iptacopan)",
+   "indication": "Paroxysmal nocturnal hemoglobinuria",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "LNP023 (iptacopan) | | Paroxysmal nocturnal hemoglobinuria | | Approved | | Q2 2023 | | Q3 2023 | | – US approval",
+   "event": "approval",
+   "note": "iptacopan在美国获批用于PNH。"
+  },
+  {
+   "asset": "Xolair",
+   "asset_raw": "Xolair",
+   "indication": "Food allergy",
+   "region": "US",
+   "quote": "Xolair | | Food allergy | | Q4 2023 | | | | | | – Genentech submission",
+   "event": "filing",
+   "note": "Xolair在美国已提交食物过敏适应症申请。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Kisqali",
+   "indication": "early breast cancer",
+   "event": "filing",
+   "region": "EU",
+   "phase": "",
+   "trial": "NATALEE",
+   "note": "向EMA提交Kisqali用于早期乳腺癌的上市申请。",
+   "quote": "Positive, statistically significant interim and final efficacy results of the iDFS analysis of the early breast cancer pivotal Phase III trial NATALEE were presented at ASCO and SABCS 2023. ... Submissions for approval in early breast cancer were completed in August to EMA and in December to the FDA.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Kisqali",
+   "indication": "early breast cancer",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "NATALEE",
+   "note": "向FDA提交Kisqali用于早期乳腺癌的上市申请。",
+   "quote": "Positive, statistically significant interim and final efficacy results of the iDFS analysis of the early breast cancer pivotal Phase III trial NATALEE were presented at ASCO and SABCS 2023. ... Submissions for approval in early breast cancer were completed in August to EMA and in December to the FDA.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Fabhalta",
+   "indication": "Paroxysmal nocturnal hemoglobinuria",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Fabhalta在美国获批治疗PNH。",
+   "quote": "Selected Innovative Medicines approvals\nProduct | | Active ingredient/ Descriptor | | Indication | | Region\nFabhalta | | iptacopan | | Paroxysmal nocturnal hemoglobinuria | | US",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Cosentyx",
+   "indication": "Hidradenitis suppurativa",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Cosentyx在美国获批用于化脓性汗腺炎。",
+   "quote": "Selected Innovative Medicines approvals\nProduct | | Active ingredient/ Descriptor | | Indication | | Region\nCosentyx | | secukinumab | | Hidradenitis suppurativa | | US",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Kisqali",
+   "indication": "Hormone receptor-positive / human epidermal growth factor receptor 2-negative early breast cancer (adjuvant)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "Kisqali已在美国提交辅助治疗早期乳腺癌申请。",
+   "quote": "Kisqali | | Hormone receptor-positive / human epidermal growth factor receptor 2-negative early breast cancer (adjuvant) | | US | | EU | | Japan | | News update\n... | | Q4 2023 | | Q3 2023 | | | | – US filing",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Coartem",
+   "indication": "Malaria, uncomplicated (<5 kg patients)",
+   "event": "filing",
+   "region": "CH",
+   "phase": "3",
+   "trial": "",
+   "note": "Coartem将通过瑞士MAGHP程序进行申报。",
+   "quote": "Coartem | | Malaria, uncomplicated (<5 kg patients) | | 2024 | | 3 | | – Submission will use the MAGHP procedure in Switzerland to facilitate rapid approvals in the developing countries who are included in the MAGHP procedure",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "EXV811 (atrasentan)",
+   "indication": "IgA nephropathy",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "ALIGN",
+   "note": "ALIGN三期试验在IgA肾病中达到主要终点。",
+   "quote": "EXV811 (atrasentan) | | IgA nephropathy | | 2024 | | 3 | | – Ph3 ALIGN met its primary endpoint",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "KLU156 (ganaplacide + lumefantrine)",
+   "indication": "Malaria, uncomplicated",
+   "event": "other",
+   "region": "US",
+   "phase": "3",
+   "trial": "",
+   "note": "KLU156获FDA罕见病和快速通道资格。",
+   "quote": "KLU156 (ganaplacide + lumefantrine) | | Malaria, uncomplicated | | 2026 | | 3 | | – FDA Orphan Drug designation – FDA Fast Track designation",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "LNA043",
+   "indication": "Osteoarthritis",
+   "event": "other",
+   "region": "US",
+   "phase": "2",
+   "trial": "",
+   "note": "LNA043获FDA快速通道资格。",
+   "quote": "LNA043 | | Osteoarthritis | | ≥2027 | | 2 | | – FDA Fast Track designation",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "indication": "IgA nephropathy",
+   "event": "other",
+   "region": "EU",
+   "phase": "3",
+   "trial": "APPLAUSE-IgAN",
+   "note": "iptacopan在EU获孤儿药资格且APPLAUSE-IgAN达主要终点。",
+   "quote": "LNP023 (iptacopan) | | IgA nephropathy | | 2024 | | 3 | | – EU Orphan Drug designation – Ph3 APPLAUSE-IgAN met its primary endpoint",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "indication": "IgA nephropathy",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "APPLAUSE-IgAN",
+   "note": "APPLAUSE-IgAN三期试验达到主要终点。",
+   "quote": "LNP023 (iptacopan) | | IgA nephropathy | | 2024 | | 3 | | – EU Orphan Drug designation – Ph3 APPLAUSE-IgAN met its primary endpoint",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "indication": "C3 glomerulopathy",
+   "event": "other",
+   "region": "EU",
+   "phase": "3",
+   "trial": "APPEAR-C3G",
+   "note": "iptacopan在EU获孤儿药及PRIME等多项资格。",
+   "quote": "LNP023 (iptacopan) | | C3 glomerulopathy | | 2024 | | 3 | | – EU Orphan Drug designation – EU PRIME designation – FDA Rare Pediatric designation – China Breakthrough Therapy designation – FDA Breakthrough Therapy designation – Ph3 APPEAR-C3G study met its primary endpoint",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "indication": "C3 glomerulopathy",
+   "event": "other",
+   "region": "US",
+   "phase": "3",
+   "trial": "APPEAR-C3G",
+   "note": "iptacopan在C3肾小球病中获FDA多项资格。",
+   "quote": "LNP023 (iptacopan) | | C3 glomerulopathy | | 2024 | | 3 | | – EU Orphan Drug designation – EU PRIME designation – FDA Rare Pediatric designation – China Breakthrough Therapy designation – FDA Breakthrough Therapy designation – Ph3 APPEAR-C3G study met its primary endpoint",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "indication": "C3 glomerulopathy",
+   "event": "other",
+   "region": "CN",
+   "phase": "3",
+   "trial": "APPEAR-C3G",
+   "note": "iptacopan在中国获突破性治疗资格。",
+   "quote": "LNP023 (iptacopan) | | C3 glomerulopathy | | 2024 | | 3 | | – EU Orphan Drug designation – EU PRIME designation – FDA Rare Pediatric designation – China Breakthrough Therapy designation – FDA Breakthrough Therapy designation – Ph3 APPEAR-C3G study met its primary endpoint",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "LNP023 (iptacopan)",
+   "indication": "C3 glomerulopathy",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "APPEAR-C3G",
+   "note": "APPEAR-C3G三期研究达到主要终点。",
+   "quote": "LNP023 (iptacopan) | | C3 glomerulopathy | | 2024 | | 3 | | – EU Orphan Drug designation – EU PRIME designation – FDA Rare Pediatric designation – China Breakthrough Therapy designation – FDA Breakthrough Therapy designation – Ph3 APPEAR-C3G study met its primary endpoint",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "LOU064 (remibrutinib)",
+   "indication": "Sjögren's syndrome",
+   "event": "stop",
+   "region": "",
+   "phase": "2",
+   "trial": "",
+   "note": "remibrutinib在干燥综合征适应症将不再推进。",
+   "quote": "LOU064 (remibrutinib) | | Sjögren's syndrome | | | | 2 | | – Further development will not be pursued to prioritize other key programs in portfolio",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "MBG453 (sabatolimab)",
+   "indication": "Myelodysplastic syndrome",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "STIMULUS MDS2",
+   "note": "STIMULUS MDS2三期试验未达主要终点。",
+   "quote": "MBG453 (sabatolimab) | | Myelodysplastic syndrome | | | | 3 | | – Ph3 STIMULUS MDS2 did not meet primary endpoint; Program discontinued to prioritize other key programs in portfolio",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "MBG453 (sabatolimab)",
+   "indication": "Myelodysplastic syndrome",
+   "event": "stop",
+   "region": "",
+   "phase": "Program discontinued",
+   "trial": "STIMULUS MDS2",
+   "note": "因优先级调整，sabatolimab骨髓增生异常综合征项目终止。",
+   "quote": "MBG453 (sabatolimab) | | Myelodysplastic syndrome | | | | 3 | | – Ph3 STIMULUS MDS2 did not meet primary endpoint; Program discontinued to prioritize other key programs in portfolio",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "Pluvicto",
+   "indication": "Metastatic hormone sensitive prostate cancer",
+   "event": "other",
+   "region": "",
+   "phase": "3",
+   "trial": "",
+   "note": "Pluvicto在mHSPC项目为事件驱动终点试验。",
+   "quote": "Pluvicto | | Metastatic hormone sensitive prostate cancer | | 2025 | | 3 | | – Event driven trial endpoint",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Scemblix",
+   "indication": "1L Chronic myeloid leukemia",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "ASC4FIRST",
+   "note": "ASC4FIRST三期试验在一线CML中达到两个主要终点。",
+   "quote": "Scemblix | | 1L Chronic myeloid leukemia | | 2024 | | 3 | | – Ph3 ASC4FIRST met both primary endpoints",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "TQJ230 (pelacarsen)",
+   "indication": "Secondary prevention of cardiovascular events in patients with elevated levels of lipoprotein(a)",
+   "event": "other",
+   "region": "US",
+   "phase": "3",
+   "trial": "",
+   "note": "pelacarsen在美国获FDA快速通道资格。",
+   "quote": "TQJ230 (pelacarsen) | | Secondary prevention of cardiovascular events in patients with elevated levels of lipoprotein(a) | | 2025 | | 3 | | – FDA Fast Track designation – China Breakthrough Therapy designation",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "TQJ230 (pelacarsen)",
+   "indication": "Secondary prevention of cardiovascular events in patients with elevated levels of lipoprotein(a)",
+   "event": "other",
+   "region": "CN",
+   "phase": "3",
+   "trial": "",
+   "note": "pelacarsen在中国获突破性治疗资格。",
+   "quote": "TQJ230 (pelacarsen) | | Secondary prevention of cardiovascular events in patients with elevated levels of lipoprotein(a) | | 2025 | | 3 | | – FDA Fast Track designation – China Breakthrough Therapy designation",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "VAY736 (ianalumab)",
+   "indication": "Sjogren’s syndrome",
+   "event": "other",
+   "region": "US",
+   "phase": "3",
+   "trial": "",
+   "note": "ianalumab在干燥综合征中获FDA快速通道资格。",
+   "quote": "VAY736 (ianalumab) | | Sjögren’s syndrome | | 2026 | | 3 | | – FDA Fast Track designation",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "Vijoyce",
+   "indication": "Lymphatic malformations",
+   "event": "other",
+   "region": "US",
+   "phase": "3",
+   "trial": "EPIK-L1",
+   "note": "Vijoyce在US、EU获孤儿药资格且EPIK-L1三期在招募。",
+   "quote": "Vijoyce | | Lymphatic malformations | | ≥2027 | | 3 | | – US, EU Orphan Drug designation granted – Ph3 Study EPIK-L1 recruiting",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "Vijoyce",
+   "indication": "Lymphatic malformations",
+   "event": "other",
+   "region": "EU",
+   "phase": "3",
+   "trial": "EPIK-L1",
+   "note": "Vijoyce在US、EU获孤儿药资格且EPIK-L1三期在招募。",
+   "quote": "Vijoyce | | Lymphatic malformations | | ≥2027 | | 3 | | – US, EU Orphan Drug designation granted – Ph3 Study EPIK-L1 recruiting",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "Lucentis",
+   "indication": "Age-related macular degeneration (AMD), diabetic macular edema (DME), retinal vein occlusion (RVO)",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "Lucentis在2023年被重新归类为成熟品牌。",
+   "quote": "2 In the first quarter of 2023 Lucentis was reclassified from other promoted brands to established brands and Gilenya was reclassified from neuroscience to established brands.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Gilenya",
+   "indication": "Relapsing multiple sclerosis (RMS)",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "Gilenya在2023年被重新归类为成熟品牌。",
+   "quote": "2 In the first quarter of 2023 Lucentis was reclassified from other promoted brands to established brands and Gilenya was reclassified from neuroscience to established brands.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

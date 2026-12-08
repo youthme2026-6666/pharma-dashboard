@@ -1,0 +1,231 @@
+{
+ "v": 2,
+ "series": "novartis:6k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000012/nvs-20260630-99_2.htm",
+  "title": "6-K 业绩公告（2026-07-21）",
+  "date": "2026-07-21",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T00:35:40Z"
+ },
+ "chars": 220357,
+ "chunks": 6,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 10,
+  "引用不在原文里": 3
+ },
+ "rows": [
+  {
+   "asset": "Rhapsido",
+   "asset_raw": "Rhapsido",
+   "indication": "CSU",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "Germany",
+   "quote": "Ex-US, sales were driven by early launch uptake in China, with recent launches in Germany, Austria and the UAE following Q2 approvals in CSU.",
+   "event": "approval",
+   "note": "Rhapsido在德国获批用于CSU并已开始上市。"
+  },
+  {
+   "asset": "Rhapsido",
+   "asset_raw": "Rhapsido",
+   "indication": "CSU",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "Austria",
+   "quote": "Ex-US, sales were driven by early launch uptake in China, with recent launches in Germany, Austria and the UAE following Q2 approvals in CSU.",
+   "event": "approval",
+   "note": "Rhapsido在奥地利获批用于CSU并已开始上市。"
+  },
+  {
+   "asset": "Rhapsido",
+   "asset_raw": "Rhapsido",
+   "indication": "CSU",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "UAE",
+   "quote": "Ex-US, sales were driven by early launch uptake in China, with recent launches in Germany, Austria and the UAE following Q2 approvals in CSU.",
+   "event": "approval",
+   "note": "Rhapsido在阿联酋获批用于CSU并已开始上市。"
+  },
+  {
+   "asset": "Fabhalta",
+   "asset_raw": "Fabhalta",
+   "indication": "IgA nephropathy",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "Fabhalta | | IgA nephropathy | | Approved | | | | Q1 2026 | | – US traditional approval – PhIII data presented at ERA",
+   "event": "approval",
+   "note": "Fabhalta在美国获得IgA肾病传统批准。"
+  },
+  {
+   "asset": "KPE179 (del-zota)",
+   "asset_raw": "KPE179 (del-zota)",
+   "indication": "Duchenne muscular dystrophy",
+   "region": "US",
+   "quote": "KPE179 (del-zota) | | Duchenne muscular dystrophy | | Q2 2026 | | | | | | – US submission for accelerated approval",
+   "event": "filing",
+   "note": "KPE179在美国提交DMD加速批准申请。"
+  },
+  {
+   "asset": "KLU156 (ganaplacide + lumefantrine)",
+   "asset_raw": "KLU156 (ganaplacide + lumefantrine)",
+   "indication": "Malaria, uncomplicated",
+   "region": "CH",
+   "quote": "KLU156 (ganaplacide + lumefantrine) | | Malaria, uncomplicated | | 2026 | | 3 | | – CH submission",
+   "event": "filing",
+   "note": "KLU156已在瑞士提交用于非重症疟疾。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Cosentyx",
+   "indication": "Ankylosing spondylitis, juvenile",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Cosentyx在美国获少年强直性脊柱炎适应证批准。",
+   "quote": "Cosentyx | | secukinumab | | Ankylosing spondylitis, juvenile | | US",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Fabhalta",
+   "indication": "IgA nephropathy",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Fabhalta在美国获IgA肾病适应证批准。",
+   "quote": "Fabhalta | | iptacopan | | IgA nephropathy | | US",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Itvisma (OAV101)",
+   "indication": "Spinal muscular atrophy (IT formulation)",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Itvisma在欧盟获鞘内用SMA适应证批准。",
+   "quote": "Itvisma (OAV101) | | intrathecal onasemnogene abeparvovec | | Spinal muscular atrophy (IT formulation) | | EU",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Rhapsido",
+   "indication": "Chronic spontaneous urticaria",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Rhapsido在欧盟获慢性自发性荨麻疹批准。",
+   "quote": "Rhapsido | | remibrutinib | | Chronic spontaneous urticaria | | EU, JP",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Rhapsido",
+   "indication": "Chronic spontaneous urticaria",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Rhapsido在日本获慢性自发性荨麻疹批准。",
+   "quote": "Rhapsido | | remibrutinib | | Chronic spontaneous urticaria | | EU, JP",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "Cosentyx",
+   "indication": "Hidradenitis suppurativa, pediatrics aged 12+",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "Cosentyx在美国获12岁以上HS儿科适应证批准。",
+   "quote": "Cosentyx | | Hidradenitis suppurativa, pediatrics aged 12+ | | Approved | | Q1 2026",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "VAY736 (ianalumab)",
+   "indication": "Systemic lupus erythematosus",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "VAY736系统性红斑狼疮加速申报时间提前。",
+   "quote": "VAY736 (ianalumab) | | Systemic lupus erythematosus | | 2027 | | 3 | | – Accelerated submission to 2027 from 2028 – PhII data presented at EULAR",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "VAY736 (ianalumab)",
+   "indication": "Warm autoimmune hemolytic anemia",
+   "event": "readout-",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "VAYHIA",
+   "note": "VAY736治疗温抗体自身免疫性溶血性贫血III期主要终点未达成。",
+   "quote": "| | Warm autoimmune hemolytic anemia | | 2027 | | 3 | | – PhIII VAYHIA study did not meet primary endpoint",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "VHB937 (lifonebart)",
+   "indication": "Amyotrophic lateral sclerosis",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "VHB937治疗ALS获FDA快速通道资格。",
+   "quote": "VHB937 (lifonebart) | | Amyotrophic lateral sclerosis | | ≥2029 | | 2 | | – FDA fast track designation granted",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "YTB323",
+   "indication": "Myositis",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase II",
+   "trial": "",
+   "note": "YTB323治疗肌炎获FDA授予RMAT资格。",
+   "quote": "| | Myositis | | ≥2029 | | 2 | | – PhII data presented at EULAR – RMAT designation granted by FDA",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "DAK539 (pelabresib)",
+   "indication": "Myelofibrosis",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "MANIFEST-3",
+   "note": "DAK539用于骨髓纤维化的MANIFEST-3 III期已首例入组。",
+   "quote": "DAK539 (pelabresib) | | Myelofibrosis | | 2026 | | 3 | | – PhIII MANIFEST-3 study achieved FPFV – PhII MANIFEST-2 data presented at EHA",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "DWH213 (del-brax)",
+   "indication": "Facioscapulohumeral muscular dystrophy",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase I/II",
+   "trial": "",
+   "note": "DWH213在FSHD的I/II期生物标志物队列达主要和次要终点。",
+   "quote": "DWH213 (del-brax) | | Facioscapulohumeral muscular dystrophy | | 2028 | | 3 | | – PhI/II biomarker cohort met primary and secondary endpoints",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "NIO752",
+   "indication": "Progressive supranuclear palsy",
+   "event": "start",
+   "region": "",
+   "phase": "Phase III",
+   "trial": "",
+   "note": "NIO752治疗进行性核上性麻痹的III期试验已首例入组。",
+   "quote": "NIO752 | | Progressive supranuclear palsy | | ≥2029 | | 3 | | – PhIII achieved FPFV",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}
