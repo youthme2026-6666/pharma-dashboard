@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "series": "beone:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130822000139/bgne-20220630.htm",
+  "title": "10-Q（截至 2022-06-30）",
+  "date": "2022-08-08",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:08:22Z"
+ },
+ "chars": 601445,
+ "chunks": 14,
+ "dropped": {
+  "适应证不在引用里": 2,
+  "阶段原文看不出阶段": 2
+ },
+ "rows": [
+  {
+   "asset": "tislelizumab",
+   "asset_raw": "tislelizumab",
+   "indication": "first-line treatment for patients with recurrent or metastatic nasopharyngeal cancer (NPC)",
+   "phase": "Approved",
+   "phase_raw": "approved",
+   "region": "China",
+   "quote": "On June 10, 2022, we announced that the NMPA approved our anti-PD-1 antibody, tislelizumab, in combination with chemotherapy as a first-line treatment for patients with recurrent or metastatic nasopharyngeal cancer (NPC).",
+   "mechanism": "anti-PD-1 antibody"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "tislelizumab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "cancers",
+   "phase": "",
+   "region": "U.S. and some other jurisdictions",
+   "mechanism": "antibodies",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "We are aware of patents in the U.S. and some other jurisdictions with claims covering certain antibodies that are relevant to tislelizumab for which patents are expected to expire in 2023 or 2024;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BRUKINSA®",
+   "code": "",
+   "inn": "",
+   "brand": "BRUKINSA®",
+   "indication": "cancers",
+   "phase": "",
+   "region": "U.S.",
+   "mechanism": "irreversible BTK inhibitors",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "complexes of irreversible BTK inhibitors that are relevant to BRUKINSA® for which the patent is expected to expire in 2027;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "pamiparib",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "certain cancers",
+   "phase": "",
+   "region": "",
+   "mechanism": "PARP inhibitors",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "the use of PARP inhibitors to treat certain cancers that are relevant to pamiparib for which patents are expected to expire between 2027 and 2031;",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "ociperlimab in combination with tislelizumab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "cancers",
+   "phase": "",
+   "region": "",
+   "mechanism": "TIGIT antagonist in combination with PD-1 binding antagonist",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "the use of TIGIT antagonist in combination with PD-1 binding antagonist to treat cancers that are relevant to the use of ociperlimab in combination with tislelizumab for which patents are expected to expire in 2034.",
+   "why": "阶段原文看不出阶段"
+  }
+ ]
+}

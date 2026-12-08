@@ -1,0 +1,132 @@
+{
+ "v": 2,
+ "series": "beone:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026052877/exhibit991-q22026earningsr.htm",
+  "title": "8-K 业绩公告（2026-08-05）",
+  "date": "2026-08-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:08:22Z"
+ },
+ "chars": 36796,
+ "chunks": 3,
+ "dropped": {
+  "药名不在引用和前文里": 3,
+  "阶段原文不在引用和前面的表头里": 2
+ },
+ "rows": [
+  {
+   "asset": "BRUKINSA (zanubrutinib)",
+   "asset_raw": "BRUKINSA (zanubrutinib)",
+   "indication": "treatment-naïve chronic lymphocytic leukemia (CLL)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "SEQUOIA",
+   "quote": "Reported long-term 78-month follow-up data from the Phase 3 SEQUOIA study, which continue to demonstrate sustained PFS benefit for the treatment of adult patients with treatment-naïve chronic lymphocytic leukemia (CLL), at the American Society of Clinical Oncology (ASCO) and European Hematology Association (EHA) annual meetings.",
+   "event": "other",
+   "note": "公布SEQUOIA三期随访数据，显示持续PFS获益。"
+  },
+  {
+   "asset": "Tacabrutideg (BTK CDAC)",
+   "asset_raw": "Tacabrutideg (BTK CDAC)",
+   "indication": "post-BTKi R/R CLL",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "region": "CN",
+   "trial": "CaDAnCe-303 (BGB-16673-303)",
+   "quote": "Tacabrutideg (BTK CDAC): Achieved last patient enrolled for Phase 3 CaDAnCe-303 (China-only) study (BGB-16673-303) in post-BTKi R/R CLL.",
+   "event": "other",
+   "note": "中国CaDAnCe-303三期试验已完成最后一例受试者入组。"
+  },
+  {
+   "asset": "BG-75202 (KAT6 A/B inhibitor)",
+   "asset_raw": "BG-75202 (KAT6 A/B inhibitor)",
+   "indication": "acute myeloid leukemia",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "BG-75202 (KAT6 A/B inhibitor): Achieved first patient enrolled into monotherapy cohort for Phase 1 study for the treatment of adult patients with acute myeloid leukemia.",
+   "event": "start",
+   "note": "启动成人急性髓系白血病一期单药队列，完成首例入组。"
+  },
+  {
+   "asset": "BGB-58067 (MTA-cooperative PRMT5 inhibitor)",
+   "asset_raw": "BGB-58067 (MTA-cooperative PRMT5 inhibitor)",
+   "indication": "pancreatic ductal adenocarcinoma",
+   "region": "US",
+   "quote": "BGB-58067 (MTA-cooperative PRMT5 inhibitor): Received U.S. FDA Orphan Drug Designation for the treatment of adult patients with pancreatic ductal adenocarcinoma.",
+   "event": "other",
+   "note": "获FDA罕见病药物资格，用于胰腺导管腺癌治疗。"
+  },
+  {
+   "asset": "BON-110 (PD-1xVEGF-AxCTLA-4 trispecific antibody)",
+   "asset_raw": "BON-110 (PD-1xVEGF-AxCTLA-4 trispecific antibody)",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "BON-110 (PD-1xVEGF-AxCTLA-4 trispecific antibody)*: Initiated first-in-human study.",
+   "event": "start",
+   "note": "已启动BON-110首次人体临床研究。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "BRUKINSA (zanubrutinib) + rituximab",
+   "indication": "previously untreated mantle cell lymphoma (MCL)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "MANGROVE",
+   "note": "MANGROVE三期试验达到主要终点，PFS优于对照。",
+   "quote": "Achieved positive topline results from the Phase 3 MANGROVE study in combination with rituximab demonstrating unprecedented progression-free survival (PFS) superiority versus bendamustine plus rituximab in adult patients with previously untreated mantle cell lymphoma (MCL).",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "BEQALZI (sonrotoclax)",
+   "indication": "relapsed or refractory (R/R) MCL",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA加速批准用于复发或难治性MCL成人患者。",
+   "quote": "Received U.S. Food and Drug Administration (FDA) accelerated approval for the treatment of adult patients with relapsed or refractory (R/R) MCL, after at least two lines of systemic therapy, including a BTK inhibitor.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "TEVIMBRA (tislelizumab)",
+   "indication": "first-line gastric cancer",
+   "event": "approval",
+   "region": "JP",
+   "phase": "Approved",
+   "trial": "",
+   "note": "在日本获批用于成人一线胃癌治疗。",
+   "quote": "Achieved Japan regulatory approval for the treatment of adult patients with first-line gastric cancer.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "ZIIHERA (zanidatamab) + chemotherapy ± TEVIMBRA",
+   "indication": "advanced/metastatic HER2+ gastroesophageal adenocarcinoma (GEA)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "HERIZON-GEA-01",
+   "note": "公布HERIZON-GEA-01三期完整结果并发表于NEJM。",
+   "quote": "Announced New England Journal of Medicine publication of full results from the Phase 3 HERIZON-GEA-01 study plus chemotherapy, with and without TEVIMBRA, versus trastuzumab plus chemotherapy as first-line treatment for advanced/metastatic HER2+ gastroesophageal adenocarcinoma (GEA).",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "BGB-43395 (CDK4 inhibitor) + letrozole",
+   "indication": "first-line HR-positive, HER2-negative metastatic breast cancer",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "启动与来曲唑联合用于一线HR阳性HER2阴性转移性乳腺癌三期试验。",
+   "quote": "BGB-43395 (CDK4 inhibitor): Initiated Phase 3 study in combination with letrozole for the treatment of adult patients with first-line HR-positive, HER2-negative metastatic breast cancer.",
+   "why": "药名不在引用和前文里"
+  }
+ ]
+}

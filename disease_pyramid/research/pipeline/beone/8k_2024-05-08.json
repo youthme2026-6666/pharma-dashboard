@@ -1,0 +1,188 @@
+{
+ "v": 2,
+ "series": "beone:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130824000049/exhibit991-q12024earningsr.htm",
+  "title": "8-K 业绩公告（2024-05-08）",
+  "date": "2024-05-08",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:08:22Z"
+ },
+ "chars": 21021,
+ "chunks": 2,
+ "dropped": {
+  "阶段原文看不出阶段": 1,
+  "药名不在引用和前文里": 1,
+  "适应证不在引用里": 3
+ },
+ "rows": [
+  {
+   "asset": "BRUKINSA",
+   "asset_raw": "BRUKINSA",
+   "indication": "R/R follicular lymphoma",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "Received U.S. Food and Drug Administration (FDA) approval for the treatment of adult patients with R/R follicular lymphoma, in combination with the anti-CD20 monoclonal antibody obinutuzumab, after two or more lines of systemic therapy.",
+   "event": "approval",
+   "note": "FDA批准BRUKINSA联合奥比妥珠单抗治疗R/R FL。"
+  },
+  {
+   "asset": "TEVIMBRA",
+   "asset_raw": "TEVIMBRA",
+   "indication": "non-small cell lung cancer (NSCLC)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "EU",
+   "quote": "Announced European Commission approval as a treatment for non-small cell lung cancer (NSCLC) across three indications, including first- and second-line use;",
+   "event": "approval",
+   "note": "欧盟委员会批准TEVIMBRA用于NSCLC三项适应证。"
+  },
+  {
+   "asset": "TEVIMBRA",
+   "asset_raw": "TEVIMBRA",
+   "indication": "second-line esophageal squamous cell carcinoma (ESCC)",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "Received FDA approval for the treatment of second-line esophageal squamous cell carcinoma (ESCC) after prior chemotherapy;",
+   "event": "approval",
+   "note": "FDA批准TEVIMBRA用于二线ESCC治疗。"
+  },
+  {
+   "asset": "TEVIMBRA",
+   "asset_raw": "TEVIMBRA",
+   "indication": "first-line gastric or gastroesophageal junction cancers",
+   "region": "US",
+   "quote": "Received FDA acceptance of BLA for the treatment of first-line gastric or gastroesophageal junction cancers; and",
+   "event": "filing",
+   "note": "FDA已受理TEVIMBRA一线胃或GEJ癌BLA。"
+  },
+  {
+   "asset": "tislelizumab",
+   "asset_raw": "tislelizumab",
+   "indication": "first-line unresectable, recurrent, locally advanced, or metastatic ESCC",
+   "region": "US",
+   "quote": "The pending FDA approval for tislelizumab in first-line unresectable, recurrent, locally advanced, or metastatic ESCC with a target PDUFA action date of July 2024 may be deferred on account of a potential delay in scheduling clinical site inspections.",
+   "event": "other",
+   "note": "FDA对一线ESCC适应证的审批可能被推迟。"
+  },
+  {
+   "asset": "sonrotoclax",
+   "asset_raw": "sonrotoclax",
+   "indication": "R/R MCL",
+   "phase": "Filed",
+   "phase_raw": "Registrational",
+   "quote": "Continued enrollment in R/R MCL and WM with registrational intent as well as Phase 3 in TN CLL in combination with BRUKINSA; more than 850 patients enrolled to date across the program.",
+   "event": "other",
+   "note": "继续在R/R MCL项目中入组，具注册意向。"
+  },
+  {
+   "asset": "sonrotoclax",
+   "asset_raw": "sonrotoclax",
+   "indication": "WM",
+   "phase": "Filed",
+   "phase_raw": "Registrational",
+   "quote": "Continued enrollment in R/R MCL and WM with registrational intent as well as Phase 3 in TN CLL in combination with BRUKINSA; more than 850 patients enrolled to date across the program.",
+   "event": "other",
+   "note": "继续在WM项目中入组，具注册意向。"
+  },
+  {
+   "asset": "BGB-16673",
+   "asset_raw": "BGB-16673",
+   "indication": "R/R MCL",
+   "quote": "Initiated expansion cohorts in R/R MCL (potential registrational intent) and R/R CLL; more than 220 patients enrolled to date across the program; and",
+   "event": "start",
+   "note": "启动R/R MCL扩展队列，具潜在注册意向。"
+  },
+  {
+   "asset": "BGB-16673",
+   "asset_raw": "BGB-16673",
+   "indication": "R/R CLL",
+   "quote": "Initiated expansion cohorts in R/R MCL (potential registrational intent) and R/R CLL; more than 220 patients enrolled to date across the program; and",
+   "event": "start",
+   "note": "启动R/R CLL扩展队列。"
+  },
+  {
+   "asset": "ociperlimab",
+   "asset_raw": "ociperlimab",
+   "indication": "first-line PD-L1 high NSCLC",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Enrolled last subject in a Phase 3 clinical trial for ociperlimab (anti-TIGIT) for first-line PD-L1 high NSCLC;",
+   "event": "other",
+   "note": "一线PD-L1高NSCLC三期试验完成最后一例入组。"
+  },
+  {
+   "asset": "zanidatamab",
+   "asset_raw": "zanidatamab",
+   "indication": "second-line biliary tract cancer",
+   "region": "CN",
+   "quote": "Plan to submit a BLA with the NMPA for zanidatamab for the treatment of second-line biliary tract cancer; and",
+   "event": "filing",
+   "note": "计划向中国NMPA递交二线胆道癌BLA。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "sonrotoclax",
+   "indication": "R/R mantle cell lymphoma (MCL)",
+   "event": "other",
+   "region": "US",
+   "phase": "Fast Track",
+   "trial": "",
+   "note": "FDA授予sonrotoclax治疗R/R MCL快速通道资格。",
+   "quote": "Received FDA fast track designation for R/R mantle cell lymphoma (MCL);and",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "sonrotoclax + BRUKINSA",
+   "indication": "TN CLL",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "在TN CLL的三期联合研究持续入组。",
+   "quote": "Continued enrollment in R/R MCL and WM with registrational intent as well as Phase 3 in TN CLL in combination with BRUKINSA; more than 850 patients enrolled to date across the program.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "BGB-43395",
+   "indication": "Breast Cancer",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "单药进入第4剂量水平，并开始与氟维司群联用给药。",
+   "quote": "BGB-43395 (CDK4 inhibitor): Initiated fourth dose level of monotherapy, which is in the efficacious dose range with no dose limiting toxicities observed; and initiated dosing of combination with fulvestrant just over four months from first monotherapy dose.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BG-68501",
+   "indication": "Breast Cancer",
+   "event": "other",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "单药一线人体研究进入第二剂量水平。",
+   "quote": "BG-68501 (CDK2 inhibitor): Initiated second dose level of monotherapy in first-in-human study, with clinical pharmacokinetics as expected and no dose limiting toxicities observed.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BG-C9074",
+   "indication": "Breast Cancer",
+   "event": "start",
+   "region": "AU",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "在澳大利亚启动全球首次人体一期试验并完成首例给药。",
+   "quote": "BG-C9074 (B7H4 ADC): First patient dosed in Australia in global first-in-human Phase 1 study.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

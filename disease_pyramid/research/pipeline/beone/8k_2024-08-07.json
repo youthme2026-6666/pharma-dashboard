@@ -1,0 +1,179 @@
+{
+ "v": 2,
+ "series": "beone:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130824000097/exhibit991-q22024earningsr.htm",
+  "title": "8-K 业绩公告（2024-08-07）",
+  "date": "2024-08-07",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:08:22Z"
+ },
+ "chars": 26357,
+ "chunks": 3,
+ "dropped": {
+  "药名不在引用和前文里": 2,
+  "适应证不在引用里": 6
+ },
+ "rows": [
+  {
+   "asset": "BRUKINSA in combination with venetoclax",
+   "asset_raw": "BRUKINSA in combination with venetoclax",
+   "indication": "treatment-naïve (TN) patients with high-risk CLL and/or small lymphocytic lymphoma (SLL) with del(17p) and/or TP53 mutation",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "SEQUOIA",
+   "quote": "Presented data from Arm D of the Phase 3 SEQUOIA trial evaluating BRUKINSA in combination with venetoclax in treatment-naïve (TN) patients with high-risk CLL and/or small lymphocytic lymphoma (SLL) with del(17p) and/or TP53 mutation as an oral presentation at the European Hematology Association (EHA) 2024 Hybrid Congress; preliminary data demonstrated an overall response rate of 100% in 65 response-evaluable patients and a rate of complete response (CR) plus CR with incomplete hematopoietic recovery (CRi) of 48%; and",
+   "event": "other",
+   "note": "公布SEQUOIA研究D队列的积极试验数据。"
+  },
+  {
+   "asset": "TEVIMBRA plus chemotherapy",
+   "asset_raw": "TEVIMBRA plus chemotherapy",
+   "indication": "advanced or metastatic esophageal squamous cell carcinoma (ESCC)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "RATIONALE-306",
+   "quote": "Presented new data from the Phase 3 RATIONALE-306 study evaluating TEVIMBRA plus chemotherapy in patients with advanced or metastatic esophageal squamous cell carcinoma (ESCC) at ASCO; and",
+   "event": "other",
+   "note": "公布RATIONALE-306三期研究的新数据。"
+  },
+  {
+   "asset": "tislelizumab",
+   "asset_raw": "tislelizumab",
+   "indication": "first-line unresectable, recurrent, locally advanced, or metastatic ESCC",
+   "region": "US",
+   "quote": "Received an update that the U.S. Food and Drug Administration (FDA) has deferred approval for tislelizumab in first-line unresectable, recurrent, locally advanced, or metastatic ESCC with a target PDUFA action date of July 2024 on account of a delay in scheduling clinical site inspections.",
+   "event": "other",
+   "note": "FDA因现场核查延迟推迟该适应证审批。"
+  },
+  {
+   "asset": "BGB-16673 (BTK CDAC)",
+   "asset_raw": "BGB-16673 (BTK CDAC)",
+   "indication": "R/R MCL",
+   "quote": "More than 300 patients enrolled to date across the program; continued to enroll potentially registration enabling expansion cohorts in R/R MCL and R/R CLL; and",
+   "event": "other",
+   "note": "继续在复发难治MCL扩展队列中入组。"
+  },
+  {
+   "asset": "BGB-16673 (BTK CDAC)",
+   "asset_raw": "BGB-16673 (BTK CDAC)",
+   "indication": "R/R CLL",
+   "quote": "More than 300 patients enrolled to date across the program; continued to enroll potentially registration enabling expansion cohorts in R/R MCL and R/R CLL; and",
+   "event": "other",
+   "note": "继续在复发难治CLL扩展队列中入组。"
+  },
+  {
+   "asset": "BGB-16673 (BTK CDAC)",
+   "asset_raw": "BGB-16673 (BTK CDAC)",
+   "indication": "R/R CLL/SLL",
+   "quote": "At EHA 2024, presented data highlighting promising preliminary efficacy and safety in patients with R/R CLL/SLL; anticipating first subject enrolled in Phase 3 program in fourth quarter of 2024 or first quarter of 2025.",
+   "event": "other",
+   "note": "在EHA 2024展示复发难治CLL/SLL初步疗效和安全性数据。"
+  },
+  {
+   "asset": "zanidatamab",
+   "asset_raw": "zanidatamab",
+   "indication": "second-line biliary tract cancer",
+   "phase_raw": "BLA accepted",
+   "region": "CN",
+   "quote": "BLA accepted by the NMPA for zanidatamab for the treatment of second-line biliary tract cancer; and",
+   "event": "filing",
+   "note": "中国NMPA已受理治疗二线胆道癌的BLA。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "BGB-16673 (BTK CDAC)",
+   "indication": "R/R CLL",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "计划在2024年四季度或2025年一季度启动三期入组。",
+   "quote": "Anticipating first subjects enrolled in Phase 3 programs in R/R CLL and R/R MCL in the fourth quarter of 2024 or first quarter of 2025.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "BGB-16673 (BTK CDAC)",
+   "indication": "R/R MCL",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "计划在2024年四季度或2025年一季度启动三期入组。",
+   "quote": "Anticipating first subjects enrolled in Phase 3 programs in R/R CLL and R/R MCL in the fourth quarter of 2024 or first quarter of 2025.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "BGB-C354 (B7H3 ADC)",
+   "indication": "Solid Tumors",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "已在实体瘤一期研究中启动剂量递增。",
+   "quote": "BGB-C354 (B7H3 ADC): Initiated dose escalation for the Company’s first internally developed ADC;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BGB-R046 (IL-15 prodrug)",
+   "indication": "Solid Tumors",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "已在实体瘤一期研究中启动剂量递增。",
+   "quote": "BGB-R046 (IL-15 prodrug): Initiated dose escalation; this is a cytokine prodrug, leveraging protease-dependent release of active IL-15 in the tumor microenvironment and eliciting anti-tumor activity by promoting T and natural killer (NK) cell expansion; and",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BGB-43395 (CDK4 inhibitor)",
+   "indication": "Breast and Gynecologic Cancers",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "在乳腺和妇科癌一期试验中继续剂量递增。",
+   "quote": "BGB-43395 (CDK4 inhibitor): Continued dose escalation in monotherapy and in combination with fulvestrant and letrozole in the anticipated efficacious dose range with no dose limiting toxicities observed; more than 60 patients enrolled to date across the program; potential to share first readout of Phase 1 data in the fourth quarter of 2024; and",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BG-68501 (CDK2 inhibitor)",
+   "indication": "Breast and Gynecologic Cancers",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "在一期单药试验中继续剂量递增。",
+   "quote": "BG-68501 (CDK2 inhibitor) and BG-C9074 (B7H4 ADC): Continued monotherapy dose escalation, with pharmacokinetics as expected and no dose limiting toxicities observed.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BG-C9074 (B7H4 ADC)",
+   "indication": "Breast and Gynecologic Cancers",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "在一期单药试验中继续剂量递增。",
+   "quote": "BG-68501 (CDK2 inhibitor) and BG-C9074 (B7H4 ADC): Continued monotherapy dose escalation, with pharmacokinetics as expected and no dose limiting toxicities observed.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BGB-43035 (IRAK4 CDAC)",
+   "indication": "Immunology & Inflammation",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "已启动IRAK4靶向降解剂的临床开发。",
+   "quote": "Initiated clinical development of BGB-43035 (IRAK4 CDAC) with potential to induce deeper and faster IRAK4 degradation with stronger cytokine inhibition than competitors; this is the second targeted degrader from the Company’s proprietary CDAC platform.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

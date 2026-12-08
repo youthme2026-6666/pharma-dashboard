@@ -1,0 +1,66 @@
+{
+ "v": 2,
+ "series": "beone:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130824000051/bgne-20240331.htm",
+  "title": "10-Q（截至 2024-03-31）",
+  "date": "2024-05-08",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:08:22Z"
+ },
+ "chars": 444915,
+ "chunks": 11,
+ "dropped": {
+  "适应证不在引用里": 2
+ },
+ "rows": [
+  {
+   "asset": "TEVIMBRA (tislelizumab-jsgr)",
+   "asset_raw": "TEVIMBRA (tislelizumab-jsgr)",
+   "indication": "unresectable or metastatic esophageal squamous cell carcinoma (“ESCC”) after prior systemic chemotherapy that did not include a PD-(L)1 inhibitor",
+   "phase": "Approved",
+   "phase_raw": "approved",
+   "region": "U.S.",
+   "quote": "On March 14, 2024, we announced that the U.S. Food and Drug Administration (“FDA”) approved TEVIMBRA (tislelizumab-jsgr) as monotherapy for the treatment of adult patients with unresectable or metastatic esophageal squamous cell carcinoma (“ESCC”) after prior systemic chemotherapy that did not include a PD-(L)1 inhibitor.",
+   "inn": "tislelizumab-jsgr",
+   "brand": "TEVIMBRA"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "sonrotoclax",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "hematologic malignancies",
+   "phase": "late-stage",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "Rapidly advancing late-stage hematology pipeline; sonrotoclax in development both as a monotherapy and in combination with backbone therapy BRUKINSA; pivotal program initiated for BTK CDAC;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BTK CDAC",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "hematologic malignancies",
+   "phase": "pivotal program initiated",
+   "region": "",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "Rapidly advancing late-stage hematology pipeline; sonrotoclax in development both as a monotherapy and in combination with backbone therapy BRUKINSA; pivotal program initiated for BTK CDAC;",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "v": 2,
+ "series": "beone:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130822000209/bgne-20220930.htm",
+  "title": "10-Q（截至 2022-09-30）",
+  "date": "2022-11-09",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:08:22Z"
+ },
+ "chars": 621030,
+ "chunks": 13,
+ "dropped": {
+  "药名不在引用和前文里": 1,
+  "没有适应证": 1
+ },
+ "rows": [
+  {
+   "asset": "BRUKINSA®",
+   "asset_raw": "BRUKINSA®",
+   "indication": "treatment of adult patients with MZL who have received at least one prior anti-CD20-based therapy",
+   "phase": "Approved",
+   "phase_raw": "positive opinion recommending approval",
+   "region": "EU",
+   "quote": "On September 19, 2022, we announced that the CHMP of the EMA issued a positive opinion recommending approval of BRUKINSA® for the treatment of adult patients with MZL who have received at least one prior anti-CD20-based therapy.",
+   "brand": "BRUKINSA®"
+  },
+  {
+   "asset": "tislelizumab",
+   "asset_raw": "tislelizumab",
+   "indication": "first-line treatment in patients with unresectable hepatocellular carcinoma",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "RATIONALE 301",
+   "quote": "Results from the Phase 3 RATIONALE 301 trial of tislelizumab versus sorafenib as first-line treatment in patients with unresectable hepatocellular carcinoma were accepted as a late-breaking abstract (LBA36) and presented at an oral session.",
+   "mechanism": "PD-1 antibody"
+  },
+  {
+   "asset": "tislelizumab",
+   "asset_raw": "tislelizumab",
+   "indication": "first-line treatment in adult patients with unresectable hepatocellular carcinoma (HCC)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "RATIONALE 301",
+   "quote": "On August 9, 2022, we announced that global Phase 3 RATIONALE 301 trial with tislelizumab met its primary endpoint of non-inferior Overall Survival (OS) versus sorafenib as a first-line treatment in adult patients with unresectable hepatocellular carcinoma (HCC)."
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "tislelizumab in combination with chemotherapy",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "first-line treatment in patients with unresectable locally advanced, recurrent or metastatic esophageal squamous cell carcinoma (ESCC)",
+   "phase": "supplemental biologics license application (sBLA)",
+   "region": "China",
+   "mechanism": "",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "On August 23, 2022, we announced that the Center for Drug Evaluation (CDE) of the China National Medical Products Administration (NMPA) accepted a supplemental biologics license application (sBLA) for tislelizumab in combination with\nTable of Contents\nchemotherapy as first-line treatment in patients with unresectable locally advanced, recurrent or metastatic esophageal squamous cell carcinoma (ESCC).",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "ABRAXANE®",
+   "code": "",
+   "inn": "",
+   "brand": "ABRAXANE®",
+   "indication": "",
+   "phase": "suspended",
+   "region": "China",
+   "mechanism": "",
+   "partner": "BMS",
+   "trial": "",
+   "status": "discontinued",
+   "quote": "on March 25, 2020, the NMPA suspended the importation, sales and use of ABRAXANE® in China supplied to us by BMS, and the drug was subsequently recalled by BMS and is not currently available for sale in China.",
+   "why": "没有适应证"
+  }
+ ]
+}

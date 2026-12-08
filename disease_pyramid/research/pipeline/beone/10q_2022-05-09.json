@@ -1,0 +1,143 @@
+{
+ "v": 2,
+ "series": "beone:10q",
+ "kind": "update",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130822000071/bgne-20220331.htm",
+  "title": "10-Q（截至 2022-03-31）",
+  "date": "2022-05-09",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:08:22Z"
+ },
+ "chars": 533526,
+ "chunks": 15,
+ "dropped": {
+  "引用不在原文里": 3,
+  "适应证不在引用里": 1,
+  "没有适应证": 1,
+  "阶段原文看不出阶段": 2
+ },
+ "rows": [
+  {
+   "asset": "tislelizumab",
+   "asset_raw": "tislelizumab",
+   "indication": "advanced unresectable or metastatic microsatellite instability-high (MSI-H) or mismatch repair deficient (dMMR) solid tumors, including patients with advanced colorectal cancer (CRC) who had been treated with fluoropyrimidine, oxaliplatin and irinotecan; and other advanced solid tumors who develop disease progression after prior treatment and have no satisfactory alternative treatment options",
+   "phase": "Approved",
+   "phase_raw": "conditional approval",
+   "region": "China",
+   "quote": "On March 11, 2022, we announced that the NMPA granted conditional approval to BeiGene's anti-PD-1 antibody, tislelizumab, for the treatment of adult patients with advanced unresectable or metastatic microsatellite instability-high (MSI-H) or mismatch repair deficient (dMMR) solid tumors, including patients with advanced colorectal cancer (CRC) who had been treated with fluoropyrimidine, oxaliplatin and irinotecan; and other advanced solid tumors who develop disease progression after prior treatment and have no satisfactory alternative treatment options.",
+   "mechanism": "anti-PD-1 antibody"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "tislelizumab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "locally advanced or metastatic NSCLC after prior chemotherapy in adults",
+   "phase": "marketing authorization applications (MAA)",
+   "region": "Europe",
+   "mechanism": "",
+   "partner": "Novartis",
+   "trial": "",
+   "status": "active",
+   "quote": "...and for patients with non-small cell lung cancers (NSCLC) including as monotherapy for the treatment of locally advanced or metastatic NSCLC after prior chemotherapy in adults;...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "tislelizumab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "first-line treatment of locally advanced or metastatic squamous NSCLC in adults",
+   "phase": "marketing authorization applications (MAA)",
+   "region": "Europe",
+   "mechanism": "",
+   "partner": "Novartis",
+   "trial": "",
+   "status": "active",
+   "quote": "...in combination with carboplatin and either paclitaxel or nab-paclitaxel for the first-line treatment of locally advanced or metastatic squamous NSCLC in adults;...",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "tislelizumab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "first-line treatment of locally advanced or metastatic non-squamous NSCLC in adults whose tumors have no EGFR or ALK positive mutations",
+   "phase": "marketing authorization applications (MAA)",
+   "region": "Europe",
+   "mechanism": "",
+   "partner": "Novartis",
+   "trial": "",
+   "status": "active",
+   "quote": "...and in combination with pemetrexed and platinum-containing chemotherapy for the first-line treatment of locally advanced or metastatic non-squamous NSCLC in adults whose tumors have no EGFR or ALK positive mutations.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "tislelizumab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "cancers",
+   "phase": "",
+   "region": "U.S. and some other jurisdictions",
+   "mechanism": "antibodies",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "We are aware of patents in the U.S. and some other jurisdictions with claims covering certain antibodies that are relevant to tislelizumab for which patents are expected to expire in 2023 or 2024;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BRUKINSA®",
+   "code": "",
+   "inn": "",
+   "brand": "BRUKINSA®",
+   "indication": "",
+   "phase": "",
+   "region": "",
+   "mechanism": "irreversible BTK inhibitors",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "complexes of irreversible BTK inhibitors that are relevant to BRUKINSA® for which the patent is expected to expire in 2027;",
+   "why": "没有适应证"
+  },
+  {
+   "asset": "pamiparib",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "certain cancers",
+   "phase": "",
+   "region": "",
+   "mechanism": "PARP inhibitors",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "the use of PARP inhibitors to treat certain cancers that are relevant to pamiparib for which patents are expected to expire between 2027 and 2031;",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "ociperlimab in combination with tislelizumab",
+   "code": "",
+   "inn": "",
+   "brand": "",
+   "indication": "cancers",
+   "phase": "",
+   "region": "",
+   "mechanism": "TIGIT antagonist in combination with PD-1 binding antagonist",
+   "partner": "",
+   "trial": "",
+   "status": "active",
+   "quote": "the use of TIGIT antagonist in combination with PD-1 binding antagonist to treat cancers that are relevant to the use of ociperlimab in combination with tislelizumab for which patents are expected to expire in 2034.",
+   "why": "阶段原文看不出阶段"
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "v": 2,
+ "series": "beone:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130825000029/exhibit991-q42024earningsr.htm",
+  "title": "8-K 业绩公告（2025-02-27）",
+  "date": "2025-02-27",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-08T01:08:22Z"
+ },
+ "chars": 35738,
+ "chunks": 4,
+ "dropped": {
+  "药名不在引用和前文里": 4,
+  "适应证不在引用里": 5,
+  "阶段原文不在引用和前面的表头里": 4,
+  "阶段原文看不出阶段": 3
+ },
+ "rows": [
+  {
+   "asset": "sonrotoclax",
+   "asset_raw": "sonrotoclax",
+   "indication": "TN CLL",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "CELESTIAL",
+   "quote": "Completed enrollment in Phase 3 CELESTIAL study in TN CLL;",
+   "event": "other",
+   "note": "完成CELESTIAL三期TN CLL试验入组。"
+  },
+  {
+   "asset": "sonrotoclax",
+   "asset_raw": "sonrotoclax",
+   "indication": "Waldenström’s macroglobulinemia",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Continued enrollment in global Phase 2 trial in Waldenström’s macroglobulinemia.",
+   "event": "other",
+   "note": "继续在全球II期华氏巨球蛋白血症试验中入组。"
+  },
+  {
+   "asset": "BGB-16673",
+   "asset_raw": "BGB-16673",
+   "indication": "R/R CLL",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Continued to enroll potentially registration enabling R/R CLL Phase 2 study with data readout expected in 2026;",
+   "event": "other",
+   "note": "继续在潜在注册性R/R CLL II期研究中入组。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "TEVIMBRA (tislelizumab) + platinum and fluoropyrimidine-based chemotherapy",
+   "indication": "unresectable or metastatic HER2-negative gastric or gastroesophageal junction adenocarcinoma",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA批准该联合方案一线治疗特定胃/GEJ癌。",
+   "quote": "Received U.S. Food and Drug Administration (FDA) approval in combination with platinum and fluoropyrimidine-based chemotherapy for the first-line treatment of unresectable or metastatic HER2-negative gastric or gastroesophageal junction adenocarcinoma in adults whose tumors express PD-L1 (≥1);",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "TEVIMBRA (tislelizumab) + chemotherapy",
+   "indication": "esophageal squamous cell carcinoma",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准替雷利珠单抗联合化疗一线治疗食管癌。",
+   "quote": "Received European Commission (EC) approval in combination with chemotherapy for the first-line treatment of esophageal squamous cell carcinoma and gastric or gastroesophageal junction adenocarcinoma.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "TEVIMBRA (tislelizumab) + chemotherapy",
+   "indication": "gastric or gastroesophageal junction adenocarcinoma",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "欧盟批准替雷利珠单抗联合化疗一线治疗胃/GEJ癌。",
+   "quote": "Received European Commission (EC) approval in combination with chemotherapy for the first-line treatment of esophageal squamous cell carcinoma and gastric or gastroesophageal junction adenocarcinoma.",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "sonrotoclax",
+   "indication": "treatment-naïve (TN) CLL",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 1/1b",
+   "trial": "",
+   "note": "一期1/1b研究中，与BRUKINSA联用TN CLL无进展事件。",
+   "quote": "At ASH, presented data from the 320 mg expansion cohort of a Phase 1/1b study at a median follow-up of 1.5 years demonstrating no progression in patients with TN CLL in combination with BRUKINSA;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BG-60366",
+   "indication": "Lung Cancer",
+   "event": "start",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "EGFR CDAC BG-60366于2024年第四季度首次进入临床。",
+   "quote": "BG-60366 (EGFR CDAC): entered into the clinic in the fourth quarter of 2024; differentiated degrader mechanism to completely abolish EGFR signaling; highly potent across osimertinib-sensitive and resistant EGFR mutations; strong preclinical efficacy data with oral and daily dosing;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BG-89894",
+   "indication": "Lung Cancer",
+   "event": "start",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "MAT2A抑制剂BG-89894在2024年第四季度启动剂量递增。",
+   "quote": "BG-89894 (MAT2A inhibitor): entered dose escalation in fourth quarter of 2024; potential best-in-class characteristics with superior potency and brain penetration; strong synergy between PRMT5i and MAT2Ai in preclinical models;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BGB-58067",
+   "indication": "Lung Cancer",
+   "event": "start",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "PRMT5抑制剂BGB-58067于2025年1月初进入临床。",
+   "quote": "BGB-58067 (MTA-cooperative PRMT5 inhibitor): entered into the clinic in the beginning of January 2025; best-in-class potential with high potency, selectivity, and brain penetrability;",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BG-T187",
+   "indication": "Lung Cancer",
+   "event": "start",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "三特异性抗体BG-T187在2024年第四季度启动剂量递增。",
+   "quote": "BG-T187 (EGFR x MET trispecific antibody): initiated dose escalation in fourth quarter of 2024; differentiated MET biparatopic design with optimal MET inhibitory activity to pursue best-in-class opportunity.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BGB-43395",
+   "indication": "second-line HR+/HER2- metastatic breast cancer",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3 planned",
+   "trial": "",
+   "note": "计划开展用于二线HR+/HER2-转移性乳腺癌的III期试验。",
+   "quote": "planning underway for Phase 3 trial in second-line HR+/HER2- metastatic breast cancer in combination with endocrine therapy ; and",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "BGB-43395",
+   "indication": "",
+   "event": "start",
+   "region": "",
+   "phase": "早期临床剂量递增",
+   "trial": "",
+   "note": "单药及与氟维司群和来曲唑联合的剂量递增持续进行。",
+   "quote": "BGB-43395 (CDK4 inhibitor): continued dose escalation in monotherapy and in combination with fulvestrant and letrozole in the anticipated efficacious dose range; more than 180 patients enrolled to date and proof-of-concept expected in the first half of 2025;",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "BG-68501",
+   "indication": "",
+   "event": "start",
+   "region": "",
+   "phase": "早期临床剂量递增",
+   "trial": "",
+   "note": "BG-68501单药剂量递增持续进行。",
+   "quote": "BG-68501 (CDK2 inhibitor) and BG-C9074 (B7H4 ADC): continued monotherapy dose escalation; more than 50 patients and more than 70 patients enrolled to date, respectively.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "BG-C9074",
+   "indication": "",
+   "event": "start",
+   "region": "",
+   "phase": "早期临床剂量递增",
+   "trial": "",
+   "note": "BG-C9074单药剂量递增持续进行。",
+   "quote": "BG-68501 (CDK2 inhibitor) and BG-C9074 (B7H4 ADC): continued monotherapy dose escalation; more than 50 patients and more than 70 patients enrolled to date, respectively.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "zanidatamab in combination with tislelizumab and chemotherapy",
+   "indication": "first-line HER2-positive gastroesophageal adenocarcinoma",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "预计2025年下半年公布一线HER2阳性胃食管腺癌III期PFS结果。",
+   "quote": "Zanidatamab (HER2 bispecific antibody) in combination with tislelizumab and chemotherapy: anticipate primary PFS data readout from Phase 3 study in first-line HER2-positive gastroesophageal adenocarcinoma in the second half of 2025; and",
+   "why": "药名不在引用和前文里"
+  },
+  {
+   "asset": "BGB-53038",
+   "indication": "",
+   "event": "start",
+   "region": "",
+   "phase": "临床",
+   "trial": "",
+   "note": "BGB-53038在2024年第四季度推进进入临床。",
+   "quote": "NMEs advanced into the clinic in the fourth quarter of 2024:\n•BGB-53038 (panKRAS inhibitor): highly potent and selective with broad activity against KRAS mutations in multiple tumor types; limits toxicity by sparing other RAS proteins; KRAS mutations are present in 19 percent of cancers; and",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "BG-C137",
+   "indication": "",
+   "event": "start",
+   "region": "",
+   "phase": "临床",
+   "trial": "",
+   "note": "BG-C137在2024年第四季度推进进入临床。",
+   "quote": "•BG-C137 (FGFR2b ADC): potential first-in-class ADC for a validated target in upper gastrointestinal and breast cancers; potential superior efficacy compared to leading monoclonal antibody in both high- and medium-expression models.",
+   "why": "阶段原文看不出阶段"
+  },
+  {
+   "asset": "BGB-45035",
+   "indication": "",
+   "event": "start",
+   "region": "",
+   "phase": "SAD/MAD剂量递增",
+   "trial": "",
+   "note": "BGB-45035正在SAD和MAD队列中进行剂量递增。",
+   "quote": "BGB-45035 (IRAK4 CDAC): currently in dose escalation in both SAD and MAD cohorts with more than 130 subjects enrolled; potent and selective degrader that targets both kinase and scaffold functions of IRAK4 for complete target degradation; Phase 2 study planned in 2025; proof-of-concept for tissue IRAK4 degradation in the second half of 2025.",
+   "why": "阶段原文看不出阶段"
+  }
+ ]
+}
