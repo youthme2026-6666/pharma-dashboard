@@ -1,0 +1,80 @@
+{
+ "_说明": "自免、非小细胞肺癌、乳腺癌、胰腺癌四个赛道的第一版输入。产品收入是公司披露的全球净收入（百万美元）；多适应证药乘“本赛道占比”（公司不披露，是假设，给区间）。每个数带来源。胰腺癌以仿制化疗为主，产品加总不能代表市场，另用病人流估算。",
+ "fx": {"EUR": 0.886, "CHF": 0.831, "note": "2025 年平均汇率（每美元兑多少外币），同 Drug Discovery & Development《Pharma 50》所用；2024 年的数按同一汇率换算（固定汇率）", "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+ "tracks": {
+  "自免": {"title": "自身免疫和炎症（I&I）", "def": "银屑病、银屑病关节炎、类风湿关节炎、强直性脊柱炎、炎症性肠病、特应性皮炎、化脓性汗腺炎等；Dupixent 含哮喘、COPD 等 2 型炎症。多发性硬化不算。",
+   "gaps": "没计入：Entyvio（武田，财年口径，约 60 亿美元量级）、Simponi、Xeljanz、Kevzara、Sotyktu、Adbry、Nemluvio、生物类似药和国产药。"},
+  "非小细胞肺癌": {"title": "非小细胞肺癌（NSCLC）", "def": "只算用于非小细胞肺癌的部分：单一适应证药（Tagrisso、Alecensa、Lorbrena）全算；PD-(L)1 等多适应证药乘肺癌占比。",
+   "gaps": "没计入：Rybrevant / Lazcluze、Libtayo、Datroway、Enhertu 的肺癌部分、Lumakras / Krazati、Avastin 和化疗仿制药、国产 PD-1 和 EGFR-TKI。"},
+  "乳腺癌": {"title": "乳腺癌", "def": "CDK4/6 抑制剂、HER2 药物（Perjeta、Phesgo、Kadcyla、Herceptin、Enhertu）、Trop-2 ADC，加上 Keytruda 的三阴性乳腺癌部分。",
+   "gaps": "没计入：Lynparza、Truqap、Orserdu、Datroway、Itovebi、Inluriyo、芳香化酶抑制剂等内分泌仿制药、化疗、国产药（吡咯替尼、达尔西利等）；Enhertu 只算阿斯利康入账的部分（第一三共另有入账）。"},
+  "胰腺癌": {"title": "胰腺癌", "def": "胰腺癌用药以吉西他滨、白蛋白紫杉醇、FOLFIRINOX 等化疗为主，大多是仿制药，产品收入加总只能看到很小一块。所以主口径用病人流：新发病例 × 接受药物治疗的比例 × 每人一年的药费。",
+   "gaps": "2026-08 FDA 批准 Revolution Medicines 的泛 RAS 抑制剂 daraxonrasib（经治胰腺导管腺癌，每月约 3.98 万美元），2026 年收入还很少，是未来几年最大的变量。"}
+ },
+ "products": [
+  {"track": "自免", "product": "Dupixent", "company": "赛诺菲 / 再生元", "y2025": 17736, "y2024": 14754, "share": [1, 1, 1], "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/", "note": "赛诺菲报 157.14 亿欧元"},
+  {"track": "自免", "product": "Skyrizi", "company": "艾伯维", "y2025": 17562, "y2024": 11718, "share": [1, 1, 1], "src": "看板 data/abbv/segments.csv（已核对）"},
+  {"track": "自免", "product": "Rinvoq", "company": "艾伯维", "y2025": 8304, "y2024": 5971, "share": [1, 1, 1], "src": "看板 data/abbv/segments.csv（已核对）"},
+  {"track": "自免", "product": "Cosentyx", "company": "诺华", "y2025": 6668, "y2024": 6141, "share": [1, 1, 1], "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "自免", "product": "Stelara", "company": "强生", "y2025": 6078, "y2024": 10361, "share": [1, 1, 1], "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/", "note": "生物类似药上市后下滑"},
+  {"track": "自免", "product": "Tremfya", "company": "强生", "y2025": 5155, "y2024": 3670, "share": [1, 1, 1], "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "自免", "product": "Humira", "company": "艾伯维", "y2025": 4540, "y2024": 8993, "share": [1, 1, 1], "src": "看板 data/abbv/segments.csv（已核对）"},
+  {"track": "自免", "product": "Orencia", "company": "百时美施贵宝", "y2025": 3705, "y2024": 3682, "share": [1, 1, 1], "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "自免", "product": "Taltz", "company": "礼来", "y2025": 3563, "y2024": 3260, "share": [1, 1, 1], "src": "看板 data/lly/product_revenue.csv（已核对）"},
+  {"track": "自免", "product": "Actemra", "company": "罗氏", "local2025": 2470, "ccy": "CHF", "growth": -0.02, "share": [1, 1, 1], "src": "https://www.roche.com/media/releases/med-cor-2026-01-29"},
+  {"track": "自免", "product": "Bimzelx", "company": "优时比", "local2025": 2230, "local2024": 607, "ccy": "EUR", "share": [1, 1, 1], "src": "https://www.fiercepharma.com/pharma/ucbs-fast-growing-powerhouse-bimzelx-crosses-blockbuster-sales-threshold-back-heavy-hitting"},
+  {"track": "自免", "product": "Otezla", "company": "安进", "y2025": 2265, "y2024": 2126, "share": [1, 1, 1], "src": "看板 data/amgn/segments.csv（已核对）"},
+  {"track": "自免", "product": "Enbrel", "company": "安进", "y2025": 2226, "y2024": 3316, "share": [1, 1, 1], "src": "看板 data/amgn/segments.csv（已核对）", "note": "只含美国和加拿大（其他地区由辉瑞销售）"},
+  {"track": "自免", "product": "Olumiant", "company": "礼来", "y2025": 1011, "y2024": 958, "share": [1, 1, 1], "src": "看板 data/lly/product_revenue.csv（已核对）"},
+  {"track": "自免", "product": "Ebglyss", "company": "礼来", "y2025": 408, "y2024": 43, "share": [1, 1, 1], "src": "看板 data/lly/product_revenue.csv（已核对）"},
+  {"track": "自免", "product": "Omvoh", "company": "礼来", "y2025": 265, "y2024": 132, "share": [1, 1, 1], "src": "看板 data/lly/product_revenue.csv（已核对）"},
+
+  {"track": "非小细胞肺癌", "product": "Keytruda（肺癌部分）", "company": "默沙东", "y2025": 31680, "y2024": 29482, "share": [0.3, 0.4, 0.5], "why": "肺癌是 Keytruda 最大的适应证（一线晚期 2016 年起、早期围手术期 2023 年起），公司不拆分；按 30–50% 估", "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "非小细胞肺癌", "product": "Opdivo（肺癌部分）", "company": "百时美施贵宝", "y2025": 10049, "y2024": 9304, "share": [0.15, 0.25, 0.35], "why": "肺癌、黑色素瘤、肾癌、胃肠道肿瘤分摊；公司不拆分", "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "非小细胞肺癌", "product": "Tagrisso", "company": "阿斯利康", "y2025": 7254, "y2024": 6580, "share": [1, 1, 1], "why": "只用于 EGFR 突变 NSCLC", "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "非小细胞肺癌", "product": "Imfinzi（肺癌部分）", "company": "阿斯利康", "y2025": 6063, "y2024": 4717, "share": [0.35, 0.45, 0.55], "why": "III 期 NSCLC 巩固治疗起家，后来加了小细胞肺癌、胆道、肝癌、膀胱、胃癌", "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "非小细胞肺癌", "product": "Tecentriq（肺癌部分）", "company": "罗氏", "local2025": 3566, "ccy": "CHF", "growth": 0.03, "share": [0.35, 0.45, 0.55], "why": "NSCLC、小细胞肺癌、肝癌", "src": "https://www.roche.com/media/releases/med-cor-2026-01-29"},
+  {"track": "非小细胞肺癌", "product": "Alecensa", "company": "罗氏", "local2025": 1562, "ccy": "CHF", "growth": 0.06, "share": [1, 1, 1], "why": "只用于 ALK 阳性 NSCLC", "src": "https://www.roche.com/media/releases/med-cor-2026-01-29"},
+  {"track": "非小细胞肺癌", "product": "Lorbrena", "company": "辉瑞", "y2025": 1020, "growth": 0.40, "share": [1, 1, 1], "why": "只用于 ALK 阳性 NSCLC", "src": "https://www.nasdaq.com/articles/pfizer-targets-long-term-oncology-growth-amid-competitive-pressure"},
+  {"track": "非小细胞肺癌", "product": "Yervoy（肺癌部分）", "company": "百时美施贵宝", "y2025": 2900, "y2024": 2530, "share": [0.05, 0.1, 0.15], "why": "和 Opdivo 联用的一线 NSCLC 是一小部分", "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "非小细胞肺癌", "product": "Retevmo（肺癌部分）", "company": "礼来", "y2025": 456, "y2024": 364, "share": [0.6, 0.7, 0.8], "why": "RET 融合 NSCLC 为主，另有甲状腺癌", "src": "看板 data/lly/product_revenue.csv（已核对）"},
+  {"track": "非小细胞肺癌", "product": "Cyramza（肺癌部分）", "company": "礼来", "y2025": 987, "y2024": 973, "share": [0.1, 0.2, 0.3], "why": "胃癌为主，另有二线 NSCLC、结直肠癌、肝癌", "src": "看板 data/lly/product_revenue.csv（已核对）"},
+
+  {"track": "乳腺癌", "product": "Verzenio", "company": "礼来", "y2025": 5723, "y2024": 5307, "share": [1, 1, 1], "src": "看板 data/lly/product_revenue.csv（已核对）"},
+  {"track": "乳腺癌", "product": "Kisqali", "company": "诺华", "y2025": 4783, "y2024": 3033, "share": [1, 1, 1], "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "乳腺癌", "product": "Ibrance", "company": "辉瑞", "y2025": 4122, "y2024": 4367, "share": [1, 1, 1], "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+  {"track": "乳腺癌", "product": "Perjeta", "company": "罗氏", "local2025": 2968, "ccy": "CHF", "growth": -0.13, "share": [1, 1, 1], "src": "https://www.roche.com/media/releases/med-cor-2026-01-29"},
+  {"track": "乳腺癌", "product": "Phesgo", "company": "罗氏", "local2025": 2441, "ccy": "CHF", "growth": 0.48, "share": [1, 1, 1], "src": "https://www.roche.com/media/releases/med-cor-2026-01-29"},
+  {"track": "乳腺癌", "product": "Kadcyla", "company": "罗氏", "local2025": 2025, "ccy": "CHF", "growth": 0.07, "share": [1, 1, 1], "src": "https://www.roche.com/media/releases/med-cor-2026-01-29"},
+  {"track": "乳腺癌", "product": "Herceptin（乳腺癌部分）", "company": "罗氏", "local2025": 1028, "ccy": "CHF", "growth": -0.22, "share": [0.8, 0.85, 0.9], "why": "另有胃癌", "src": "https://www.roche.com/media/releases/med-cor-2026-01-29"},
+  {"track": "乳腺癌", "product": "Enhertu（乳腺癌部分）", "company": "阿斯利康", "y2025": 2780, "growth": 0.40, "share": [0.65, 0.75, 0.85], "why": "HER2 阳性和 HER2 低表达乳腺癌为主，另有胃癌、肺癌；只算阿斯利康入账的部分", "src": "https://finance.yahoo.com/news/astrazeneca-bets-continued-oncology-demand-170219792.html"},
+  {"track": "乳腺癌", "product": "Trodelvy（乳腺癌部分）", "company": "吉利德", "y2025": 1398, "y2024": 1316, "share": [0.85, 0.9, 0.95], "why": "三阴性和 HR+ 乳腺癌为主", "src": "看板 data/gild/segments.csv（已核对）"},
+  {"track": "乳腺癌", "product": "Keytruda（三阴性乳腺癌部分）", "company": "默沙东", "y2025": 31680, "y2024": 29482, "share": [0.03, 0.05, 0.07], "why": "早期和晚期三阴性乳腺癌；公司不拆分", "src": "https://www.drugdiscoverytrends.com/pharma-50-the-50-best-selling-drugs-of-fy2025/"},
+
+  {"track": "胰腺癌", "product": "Abraxane（胰腺癌部分）", "company": "百时美施贵宝", "y2025": 379, "share": [0.25, 0.35, 0.45], "why": "乳腺癌、NSCLC、胰腺癌三个适应证；2025 年是前三季度 284 百万美元年化", "src": "看板 data/bmy/segments.csv（已核对，前三季度 284）"}
+ ],
+ "flow": {
+  "_说明": "胰腺癌病人流（2025 年，按 GLOBOCAN 2022 的新发病例）。接受药物治疗的比例和每人药费是假设：美国以白蛋白紫杉醇 + 吉西他滨、FOLFIRINOX、NALIRIFOX 为主；其他地区以仿制化疗为主、价格低得多。",
+  "cases_src": "https://www.wcrf.org/preventing-cancer/cancer-statistics/pancreatic-cancer-statistics/",
+  "rows": [
+   {"region": "美国", "cases": 60127, "treated": [0.6, 0.7, 0.8], "cost": [35000, 45000, 55000], "why": "美国晚期为主，多数接受一线化疗、约一半进入二线；品牌药 + 仿制药 + 支持治疗；SEER 估计 2025 年新发 67,440 例，这里统一用 GLOBOCAN"},
+   {"region": "中国", "cases": 118672, "treated": [0.35, 0.45, 0.55], "cost": [3000, 4000, 6000], "why": "仿制化疗为主，集采后价格很低"},
+   {"region": "日本", "cases": 47627, "treated": [0.55, 0.65, 0.75], "cost": [10000, 15000, 20000], "why": "医保覆盖，药价介于美国和中国之间"},
+   {"region": "其他（含欧洲）", "cases": 284566, "treated": [0.3, 0.4, 0.5], "cost": [4000, 6000, 8000], "why": "全球 510,992 例减去美、中、日；欧洲价格高、其他地区低，这里取一个平均"}
+  ],
+  "new_drug": {"text": "daraxonrasib（泛 RAS 抑制剂）2026-08 获 FDA 批准用于经治胰腺导管腺癌，每月约 3.98 万美元，中位总生存期从 6.7 个月延长到 13.2 个月", "src": "https://news.ifeng.com/c/8w4YuyC1zLW"}
+ },
+ "refs": [
+  {"track": "自免", "who": "弗若斯特沙利文（转述）", "pub": "2024", "year": 2030, "usd_bn": 176, "basis": "未说明", "scope": "全球自身免疫性疾病药物，2022–2030 年复合增速 3.6%", "src": "https://www.thepaper.cn/newsDetail_forward_30167356", "cmp": "back2025", "cagr": 0.036},
+  {"track": "自免", "who": "港股招股书草拟本（2025-11）", "pub": "2025-11", "year": 2024, "usd_bn": 9.2, "cny_bn": 66.5, "basis": "未说明", "scope": "中国自身免疫及炎症疾病药物", "region": "中国", "src": "https://www1.hkexnews.hk/app/sehk/2025/107910/a127776/sehk25113000066_c.pdf", "cmp": null},
+  {"track": "自免", "who": "港股招股书草拟本（2026-02）", "pub": "2026-02", "year": 2024, "usd_bn": 68.8, "basis": "未说明", "scope": "全球过敏性疾病药物（和自免有重叠：Dupixent、Xolair 都算在里面）", "src": "https://www1.hkexnews.hk/app/sehk/2026/108250/a130578/sehk26022500951_c.pdf", "cmp": null},
+  {"track": "非小细胞肺癌", "who": "Global Market Insights", "pub": "2025-09", "year": 2024, "usd_bn": 20.2, "basis": "未说明", "scope": "全球非小细胞肺癌市场（默沙东份额 16% 以上）", "src": "https://www.gminsights.com/zh/industry-analysis/non-small-cell-lung-cancer-market", "cmp": "y2024", "top_share": 0.16, "top_who": "默沙东"},
+  {"track": "非小细胞肺癌", "who": "头豹研究院", "pub": "2024-05", "year": 2023, "usd_bn": 14.1, "cny_bn": 100.2, "basis": "未说明", "scope": "中国非小细胞肺癌靶向治疗市场", "region": "中国", "src": "https://pdf.dfcfw.com/pdf/H3_AP202405301634956072_1.pdf", "cmp": null},
+  {"track": "非小细胞肺癌", "who": "弗若斯特沙利文（港股招股书）", "pub": "2024-07", "year": 2023, "usd_bn": 2.0, "cny_bn": 14.5, "basis": "未说明", "scope": "中国 EGFR-TKI 市场（NSCLC 靶向药的主体）", "region": "中国", "src": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0820/11329099/sehk24072901452_c.pdf", "cmp": null},
+  {"track": "乳腺癌", "who": "弗若斯特沙利文（西南证券转述）", "pub": "2024-07", "year": 2021, "usd_bn": 34.5, "basis": "未说明", "scope": "全球乳腺癌药物", "src": "https://pdf.dfcfw.com/pdf/H3_AP202407051637599764_1.pdf", "cmp": null},
+  {"track": "乳腺癌", "who": "Global Market Insights", "pub": "2025", "year": 2021, "usd_bn": 23.9, "basis": "未说明", "scope": "全球乳腺癌治疗市场（2023 年 290 亿）", "src": "https://www.gminsights.com/zh/industry-analysis/breast-cancer-therapeutics-market", "cmp": null},
+  {"track": "乳腺癌", "who": "Global Market Insights", "pub": "2025", "year": 2023, "usd_bn": 29.0, "basis": "未说明", "scope": "全球乳腺癌治疗市场", "src": "https://www.gminsights.com/zh/industry-analysis/breast-cancer-therapeutics-market", "cmp": null},
+  {"track": "胰腺癌", "who": "Global Market Insights", "pub": "2024-06", "year": 2023, "usd_bn": 3.0, "basis": "未说明", "scope": "全球胰腺癌治疗市场（2032 年 92 亿）", "src": "https://www.gminsights.com/zh/industry-analysis/pancreatic-cancer-treatment-market", "cmp": "flow"},
+  {"track": "胰腺癌", "who": "Research Nester", "pub": "2025-09", "year": 2026, "usd_bn": 3.69, "basis": "未说明", "scope": "全球胰腺癌市场（2035 年 120.5 亿）", "src": "https://www.researchnester.com/cn/reports/pancreatic-cancer-market/5299", "cmp": "flow"}
+ ]
+}

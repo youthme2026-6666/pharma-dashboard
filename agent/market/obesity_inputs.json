@@ -1,0 +1,935 @@
+{
+ "_说明": "减重赛道的手工录入数（每个数都带来源）。看板已核对的数据（礼来产品收入、地区收入、资本开支）不在这里，由 agent/market/obesity.py 从 data/ 读。改这里的数要同时改来源；agent/tests/test_market.py 会核对各地区之和等于合计。",
+ "fx_dkk_per_usd": {
+  "2021": {
+   "v": 6.29,
+   "src": "https://www.sec.gov/Archives/edgar/data/353278/000162828022001621/caq42021.htm",
+   "note": "诺和诺德 2021 年报公告汇率表（每 100 美元 629 丹麦克朗）"
+  },
+  "2022": {
+   "v": 7.0786,
+   "src": "https://www.federalreserve.gov/releases/g5a/current/default.htm",
+   "note": "美联储 G.5A 年平均汇率"
+  },
+  "2023": {
+   "v": 6.89,
+   "src": "https://www.federalreserve.gov/releases/g5a/current/default.htm",
+   "note": "美联储 G.5A 年平均汇率"
+  },
+  "2024": {
+   "v": 6.8955,
+   "src": "https://www.federalreserve.gov/releases/g5a/current/default.htm",
+   "note": "美联储 G.5A 年平均汇率"
+  },
+  "2025": {
+   "v": 6.6137,
+   "src": "https://www.federalreserve.gov/releases/g5a/current/default.htm",
+   "note": "美联储 G.5A 年平均汇率"
+  },
+  "2026": {
+   "v": 6.43,
+   "src": "https://via.ritzau.dk/files/90446/15268956/599137/en",
+   "note": "诺和诺德 2026 前三季度报告汇率表（每 100 美元 643 丹麦克朗）"
+  }
+ },
+ "fx_cny_per_usd": {
+  "2025": {
+   "v": 7.1875,
+   "src": "https://www.federalreserve.gov/releases/g5a/current/default.htm"
+  }
+ },
+ "novo": {
+  "_说明": "诺和诺德按产品 × 地区的销售额，百万丹麦克朗。2021–2022 年是旧地区结构（北美 / 欧洲中东非洲 / 中国 / 其他），只有按治疗领域的地区数；2023 年起是新结构（美国 / 欧洲和加拿大 / 新兴市场 / 亚太 / 中国），有按产品的地区数。2026 年是前三季度，按公司的“调整后”口径（不含一季度美国 340B 返利准备冲回 268 亿克朗）。",
+  "old": {
+   "2021": {
+    "src": "https://www.sec.gov/Archives/edgar/data/353278/000162828022001621/caq42021.htm",
+    "obesity": {
+     "us": 4912,
+     "nao": 5283,
+     "emea": 1809,
+     "china": 61,
+     "row": 1247,
+     "total": 8400
+    },
+    "glp1": {
+     "us": 35442,
+     "nao": 37491,
+     "emea": 10209,
+     "china": 1847,
+     "row": 4050,
+     "total": 53597
+    },
+    "products": {
+     "Wegovy": 1386,
+     "Saxenda": 7014,
+     "Ozempic": 33705,
+     "Rybelsus": 4838,
+     "Victoza": 15054
+    }
+   },
+   "2022": {
+    "src": "https://www.sec.gov/Archives/edgar/data/353278/000162828023001872/caq42022.htm",
+    "obesity": {
+     "us": 10502,
+     "nao": 10978,
+     "emea": 3615,
+     "china": 133,
+     "row": 2138,
+     "total": 16864
+    },
+    "glp1": {
+     "us": 53167,
+     "nao": 57175,
+     "emea": 14855,
+     "china": 3737,
+     "row": 7604,
+     "total": 83371
+    },
+    "products": {
+     "Wegovy": 6188,
+     "Saxenda": 10676,
+     "Ozempic": 59750,
+     "Rybelsus": 11299,
+     "Victoza": 12322
+    }
+   }
+  },
+  "new": {
+   "2023": {
+    "period": "FY",
+    "src": "https://filings.xbrl.org/549300DAQ1CVT6CXN342/2025-12-31/ESEF/DK/0/NOVO-2025-12-31-1-en/reports/NOVO-2025-12-31-1-en.xhtml",
+    "src_note": "2025 年报附注 2.2 分部信息（含 2023 比较数）",
+    "rows": {
+     "Ozempic": [
+      63010,
+      17917,
+      7102,
+      2868,
+      4821,
+      95718
+     ],
+     "Rybelsus": [
+      11060,
+      3968,
+      1375,
+      2216,
+      131,
+      18750
+     ],
+     "Victoza": [
+      3613,
+      2059,
+      1137,
+      599,
+      1256,
+      8664
+     ],
+     "Wegovy": [
+      29430,
+      1799,
+      114,
+      0,
+      0,
+      31343
+     ],
+     "Saxenda": [
+      3306,
+      3124,
+      2587,
+      1126,
+      146,
+      10289
+     ]
+    }
+   },
+   "2024": {
+    "period": "FY",
+    "src": "https://filings.xbrl.org/549300DAQ1CVT6CXN342/2025-12-31/ESEF/DK/0/NOVO-2025-12-31-1-en/reports/NOVO-2025-12-31-1-en.xhtml",
+    "src_note": "2025 年报附注 2.2 分部信息（含 2024 比较数）",
+    "rows": {
+     "Ozempic": [
+      84201,
+      19819,
+      7448,
+      3112,
+      5762,
+      120342
+     ],
+     "Rybelsus": [
+      10795,
+      6783,
+      2182,
+      3030,
+      511,
+      23301
+     ],
+     "Victoza": [
+      1699,
+      1169,
+      1264,
+      375,
+      975,
+      5482
+     ],
+     "Wegovy": [
+      45770,
+      7705,
+      2677,
+      1858,
+      196,
+      58206
+     ],
+     "Saxenda": [
+      777,
+      2796,
+      2195,
+      1070,
+      102,
+      6940
+     ]
+    }
+   },
+   "2025": {
+    "period": "FY",
+    "src": "https://filings.xbrl.org/549300DAQ1CVT6CXN342/2025-12-31/ESEF/DK/0/NOVO-2025-12-31-1-en/reports/NOVO-2025-12-31-1-en.xhtml",
+    "src_note": "2025 年报附注 2.2 分部信息",
+    "rows": {
+     "Ozempic": [
+      88467,
+      22774,
+      7235,
+      3214,
+      5399,
+      127089
+     ],
+     "Rybelsus": [
+      8833,
+      7065,
+      2061,
+      3514,
+      620,
+      22093
+     ],
+     "Victoza": [
+      471,
+      694,
+      1050,
+      204,
+      601,
+      3020
+     ],
+     "Wegovy": [
+      51015,
+      15383,
+      6100,
+      5812,
+      796,
+      79106
+     ],
+     "Saxenda": [
+      268,
+      1444,
+      1238,
+      263,
+      28,
+      3241
+     ]
+    }
+   },
+   "2026": {
+    "period": "9M",
+    "src": "https://via.ritzau.dk/files/90446/15268956/599137/en",
+    "src_note": "2026 前三季度财报附录 5（调整后销售额）",
+    "rows": {
+     "Ozempic": [
+      57473,
+      20854,
+      4093,
+      2503,
+      3983,
+      88906
+     ],
+     "Rybelsus": [
+      5966,
+      4377,
+      2021,
+      2327,
+      47,
+      14738
+     ],
+     "Victoza": [
+      -80,
+      171,
+      132,
+      47,
+      350,
+      620
+     ],
+     "Wegovy": [
+      30195,
+      16359,
+      5726,
+      4769,
+      1077,
+      58126
+     ],
+     "Wegovy pill": [
+      9575,
+      1094,
+      199,
+      0,
+      0,
+      10868
+     ],
+     "Saxenda": [
+      72,
+      510,
+      588,
+      46,
+      0,
+      1216
+     ]
+    }
+   }
+  },
+  "new_cols": [
+   "us",
+   "eucan",
+   "em",
+   "apac",
+   "china",
+   "total"
+  ],
+  "q3_2026": {
+   "src": "https://via.ritzau.dk/files/90446/15268956/599137/en",
+   "wegovy_inj_us_dkk_m": 11066,
+   "wegovy_inj_us_rx_m": 4.1,
+   "wegovy_pill_us_dkk_m": 4178,
+   "wegovy_pill_us_rx_m": 3.6,
+   "obesity_patients_m": 5.6,
+   "obesity_patients_m_year_ago": 3.2
+  },
+  "gross_to_net": {
+   "_说明": "全公司口径（含胰岛素等），百万丹麦克朗。美国让利 = 美国的返利、折扣、退货合计。",
+   "2021": {
+    "gross": 340180,
+    "net": 140800,
+    "us_adj": 187212,
+    "us_net": 63009,
+    "src": "https://www.sec.gov/Archives/edgar/data/353278/000162828024002635/R9.htm"
+   },
+   "2022": {
+    "gross": 455692,
+    "net": 176954,
+    "us_adj": 260533,
+    "us_net": 84656,
+    "src": "https://www.sec.gov/Archives/edgar/data/353278/000162828024002635/R9.htm"
+   },
+   "2023": {
+    "gross": 608645,
+    "net": 232261,
+    "us_adj": 357928,
+    "us_net": 127534,
+    "src": "https://www.sec.gov/Archives/edgar/data/353278/000162828024002635/R9.htm"
+   },
+   "2024": {
+    "gross": 680563,
+    "net": 290403,
+    "us_adj": 367039,
+    "us_net": 167402,
+    "src": "https://filings.xbrl.org/549300DAQ1CVT6CXN342/2025-12-31/ESEF/DK/0/NOVO-2025-12-31-1-en/reports/NOVO-2025-12-31-1-en.xhtml"
+   },
+   "2025": {
+    "gross": 729423,
+    "net": 309064,
+    "us_adj": 394631,
+    "us_net": 173166,
+    "src": "https://filings.xbrl.org/549300DAQ1CVT6CXN342/2025-12-31/ESEF/DK/0/NOVO-2025-12-31-1-en/reports/NOVO-2025-12-31-1-en.xhtml"
+   }
+  }
+ },
+ "prices_us": [
+  {
+   "what": "Wegovy 目录价（WAC）",
+   "usd_month": 1349.02,
+   "src": "https://www.healthaffairs.org/newsletters/time-for-a-drug-price-reporting-standard"
+  },
+  {
+   "what": "Zepbound 目录价（WAC）",
+   "usd_month": 1086.37,
+   "src": "https://www.newbeauty.com/view/glp-costs-explained"
+  },
+  {
+   "what": "Ozempic 目录价（WAC）",
+   "usd_month": 1027.51,
+   "src": "https://ro.co/weight-loss/how-much-does-semaglutide-cost/"
+  },
+  {
+   "what": "Wegovy 美国平均净价（2024，HHS 估计，医保和商保）",
+   "usd_month": 649,
+   "src": "https://benefitspro.com/2024/12/02/ozempics-price-has-fallen-33-since-2021-hhs"
+  },
+  {
+   "what": "Zepbound 商保平均净价（券商估计）",
+   "usd_month": 475,
+   "low": 450,
+   "high": 500,
+   "src": "https://www.biopharmadive.com/news/lilly-novo-trump-obesity-drug-pricing-deal-zepbound-wegovy/804905/"
+  },
+  {
+   "what": "Wegovy 自费价（2025-11 起）",
+   "usd_month": 349,
+   "src": "https://www.fiercepharma.com/marketing/novo-unveils-newly-reduced-self-pay-prices-wegovy-ozempic-after-white-house-deal"
+  },
+  {
+   "what": "Zepbound 自费价（2025-12 起，按剂量）",
+   "usd_month": 374,
+   "low": 299,
+   "high": 449,
+   "src": "https://www.fiercepharma.com/marketing/novo-unveils-newly-reduced-self-pay-prices-wegovy-ozempic-after-white-house-deal"
+  },
+  {
+   "what": "Wegovy 口服片自费价（按剂量）",
+   "usd_month": 224,
+   "low": 149,
+   "high": 299,
+   "src": "https://ro.co/weight-loss/wegovy-pill-cost/"
+  },
+  {
+   "what": "联邦医保与白宫协议价（Zepbound / Wegovy）",
+   "usd_month": 245,
+   "src": "https://www.biopharmadive.com/news/lilly-novo-trump-obesity-drug-pricing-deal-zepbound-wegovy/804905/"
+  }
+ ],
+ "statements": [
+  {
+   "who": "礼来 CFO",
+   "date": "2026-10-29",
+   "text": "美国大约每 10 个患者里触达 1 个；美国以外每 100 个里约 2 个",
+   "us_share": 0.1,
+   "exus_share": 0.02,
+   "src": "https://pl.linkedin.com/in/bocianmaciej",
+   "src2": "https://singjupost.com/eli-lilly-lly-q3-2026-earnings-call-transcript/"
+  },
+  {
+   "who": "诺和诺德",
+   "date": "2026-11-04",
+   "text": "截至 2026-09-30 触达 560 万肥胖患者（一年前 320 万）",
+   "src": "https://via.ritzau.dk/files/90446/15268956/599137/en"
+  },
+  {
+   "who": "礼来",
+   "date": "2026-10-29",
+   "text": "联邦医保 GLP-1 过渡计划（7 月 1 日起）已有超过 50 万人用礼来的药",
+   "src": "https://singjupost.com/eli-lilly-lly-q3-2026-earnings-call-transcript/"
+  }
+ ],
+ "population": {
+  "_说明": "成人人口（百万）和肥胖患病率。肥胖按各地标准：美国、欧洲、日本 BMI≥30，中国 BMI≥28（中国标准）。这些是需求模型的起点，误差在 ±10% 量级。",
+  "美国": {
+   "adults_m": 262,
+   "rate": 0.403,
+   "rate_src": "https://www.cdc.gov/nchs/products/databriefs/db508.htm",
+   "rate_note": "NHANES 2021-08 至 2023-08，20 岁及以上",
+   "adults_note": "美国人口普查局成人人口约 2.62 亿（2023）"
+  },
+  "欧洲": {
+   "adults_m": 500,
+   "rate": 0.23,
+   "rate_src": "https://www.who.int/europe/publications/i/item/9789289057738",
+   "rate_note": "WHO 欧洲区域肥胖报告 2022：成人肥胖约 23%（超重加肥胖 59%）",
+   "adults_note": "欧盟 27 国、英国、瑞士、挪威、加拿大等（对应诺和的“欧洲和加拿大”），成人约 5 亿，约数"
+  },
+  "中国": {
+   "adults_m": 1100,
+   "rate": 0.164,
+   "rate_src": "https://www.sixthtone.com/news/1006625/half-of-chinas-population-is-overweight%2C-new-report-says",
+   "rate_note": "《中国居民营养与慢性病状况报告（2020 年）》，BMI≥28",
+   "adults_note": "18 岁及以上约 11 亿，约数"
+  },
+  "日本": {
+   "adults_m": 105,
+   "rate": 0.045,
+   "rate_src": "https://www.who.int/News-Room/Fact-Sheets/Detail/Obesity-and-Overweight",
+   "rate_note": "BMI≥30 约 4–5%（日本按 BMI≥25 算“肥满”约四分之一，但用药条件更严）；约数，待核",
+   "adults_note": "约 1.05 亿成人"
+  },
+  "全球": {
+   "obese_m": 890,
+   "src": "https://www.who.int/News-Room/Fact-Sheets/Detail/Obesity-and-Overweight",
+   "note": "WHO：2022 年全球 8.9 亿成人肥胖"
+  }
+ },
+ "price_month_2026": {
+  "_说明": "2026 年每位患者每月的厂家净收入（美元），用来把收入折成“相当于多少人全年用药”。美国用诺和披露的处方数反推；其他地区是估计。",
+  "美国": {
+   "v": 380,
+   "low": 330,
+   "high": 430,
+   "how": "诺和 2026Q3 美国 Wegovy 注射剂每张处方约 420 美元、口服片约 180 美元（收入 ÷ 处方数）；礼来 Zepbound 商保净价约 450–500、自费 299–449、联邦医保 245；按口服约占三成加权"
+  },
+  "欧洲": {
+   "v": 230,
+   "low": 180,
+   "high": 280,
+   "how": "欧洲以自费为主，Wegovy / Mounjaro 月费约 200–300 欧元；美国以外的价格比美国低约七成（高盛）"
+  },
+  "中国": {
+   "v": 100,
+   "low": 70,
+   "high": 140,
+   "how": "2025 年底进口药降价“近乎腰斩”，替尔泊肽降糖适应证进医保后月费不到 400 元；减重自费价更高；2026 年司美格鲁肽仿制药上市"
+  },
+  "其他": {
+   "v": 120,
+   "low": 80,
+   "high": 160,
+   "how": "新兴市场和亚太；加拿大、印度、巴西、土耳其 2026 年司美格鲁肽专利到期"
+  }
+ },
+ "assumptions": {
+  "mounjaro_exus_obesity_share": {
+   "v": 0.5,
+   "low": 0.35,
+   "high": 0.65,
+   "why": "美国以外 Mounjaro 同时获批降糖和体重管理（例如欧盟、英国、中国），礼来不拆分；假设一半用于减重。没有公开拆分，按区间看敏感度。"
+  },
+  "us_offlabel_share": {
+   "v": 0.1,
+   "low": 0.05,
+   "high": 0.15,
+   "why": "美国 Ozempic、Mounjaro 有超适应证减重使用；假设一成。没有公开数字。"
+  },
+  "us_list_to_net": {
+   "v": 2.6,
+   "low": 2.3,
+   "high": 3.0,
+   "why": "2025 年美国 Wegovy 目录价 1,349、Zepbound 1,086 美元 / 月，净价约 450–650 美元 / 月（HHS、券商估计），比值约 2.1–3.0；IQVIA 2024 年全美处方药目录价 / 净价为 2.24 倍"
+  },
+  "exus_list_to_net": {
+   "v": 1.1,
+   "low": 1.05,
+   "high": 1.2,
+   "why": "美国以外让利少；诺和 2023 年美国以外的返利折扣约占美国以外毛销售的 15%（全产品口径）"
+  }
+ },
+ "scenarios_2030": {
+  "_说明": "2030 年情景：相当于全年用药的人数占肥胖成人的比例（渗透）和每月净价。起点是 2026 年由收入反推的数（见需求表）。",
+  "美国": {
+   "pen": [
+    0.12,
+    0.18,
+    0.25
+   ],
+   "price": [
+    220,
+    260,
+    320
+   ],
+   "why": "2026 年约 9–10%（礼来 CFO：每 10 个患者触达 1 个）；联邦医保 2026-07 起覆盖、口服药放量推高渗透；协议价 245、口服 149–299 和 2027 年目录价下调压低净价"
+  },
+  "欧洲": {
+   "pen": [
+    0.03,
+    0.05,
+    0.08
+   ],
+   "price": [
+    150,
+    180,
+    220
+   ],
+   "why": "以自费为主，医保覆盖有限；高盛假设美国以外峰值渗透 8%"
+  },
+  "中国": {
+   "pen": [
+    0.015,
+    0.03,
+    0.05
+   ],
+   "price": [
+    50,
+    70,
+    90
+   ],
+   "why": "仿制药和医保把价格压到很低；减重适应证不进医保，自费为主"
+  },
+  "其他": {
+   "pen": [
+    0.008,
+    0.015,
+    0.03
+   ],
+   "price": [
+    60,
+    80,
+    100
+   ],
+   "why": "新兴市场仿制药为主、价格低；日本在这一组（公司不单列）"
+  }
+ },
+ "refs": [
+  {
+   "id": "iqvia25",
+   "who": "IQVIA ForecastLink",
+   "pub": "2026-04",
+   "year": 2025,
+   "usd_bn": 66,
+   "basis": "目录价",
+   "scope": "全球“减重药”，未说明是否含糖尿病品牌",
+   "src": "https://www.iqvia.com/locations/emea/blogs/2026/04/the-outlook-for-obesity-from-2026-to-2030",
+   "cmp": "list2025"
+  },
+  {
+   "id": "iqvia26",
+   "who": "IQVIA ForecastLink",
+   "pub": "2026-04",
+   "year": 2026,
+   "usd_bn": 92,
+   "basis": "目录价",
+   "scope": "全球“减重药”",
+   "src": "https://www.iqvia.com/locations/emea/blogs/2026/04/the-outlook-for-obesity-from-2026-to-2030",
+   "cmp": "list2026",
+   "note": "2026 年美国净价降得比目录价快（口服片每张处方净收入约 180 美元，目录价 1,349），目录价 / 净价的比值高于 2.6，这一条对照偏粗"
+  },
+  {
+   "id": "iqvia34",
+   "who": "IQVIA（路透转述）",
+   "pub": "2026-02",
+   "year": 2034,
+   "usd_bn": 130,
+   "basis": "未说明",
+   "scope": "全球减重市场，从 2028 年推迟到 2034 年",
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "cmp": null
+  },
+  {
+   "id": "gs25",
+   "who": "高盛",
+   "pub": "2025-05",
+   "year": 2030,
+   "usd_bn": 95,
+   "basis": "净价",
+   "scope": "全球减重药（注射 GLP-1 为主），前值 1,300 亿",
+   "src": "https://www.goldmansachs.com/insights/articles/the-anti-obesity-drug-market-may-prove-smaller-than-expected",
+   "cmp": "s2030",
+   "assume": "美国净价每年降 7%；美国以外价格比美国低约七成、峰值渗透 8%；约一半患者停药；口服约占 25%"
+  },
+  {
+   "id": "gs26",
+   "who": "高盛（路透转述）",
+   "pub": "2026-02",
+   "year": 2030,
+   "usd_bn": 105,
+   "basis": "净价",
+   "scope": "全球减重药",
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "cmp": "s2030"
+  },
+  {
+   "id": "jef",
+   "who": "Jefferies",
+   "pub": "2026-01",
+   "year": 2030,
+   "usd_bn": 80,
+   "basis": "净价",
+   "scope": "全球减重药峰值（下调约 20%）",
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "cmp": "s2030",
+   "note": "原文是峰值，未给年份；放在 2030 年对照"
+  },
+  {
+   "id": "hsbc",
+   "who": "汇丰",
+   "pub": "2026-02",
+   "year": 2030,
+   "usd_bn": 120,
+   "basis": "净价",
+   "scope": "全球减重药，2030 年底前超过",
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "cmp": "s2030"
+  },
+  {
+   "id": "ms",
+   "who": "晨星（Morningstar）",
+   "pub": "2026-02",
+   "year": 2030,
+   "usd_bn": 100,
+   "basis": "净价",
+   "scope": "全球减重药“超过 1,000 亿”",
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "cmp": "s2030"
+  },
+  {
+   "id": "cons",
+   "who": "华尔街一致预期（路透）",
+   "pub": "2026-02",
+   "year": 2030,
+   "usd_bn": 100,
+   "basis": "净价",
+   "scope": "全球减重药，比早先 1,500 亿低约三成",
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "cmp": "s2030"
+  },
+  {
+   "id": "pfe",
+   "who": "辉瑞 CEO",
+   "pub": "2026-01",
+   "year": 2030,
+   "usd_bn": 150,
+   "basis": "未说明",
+   "scope": "全球减重药每年",
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "cmp": "s2030"
+  },
+  {
+   "id": "cic24",
+   "who": "灼识咨询（港股招股书草拟本）",
+   "pub": "2026-04",
+   "year": 2024,
+   "usd_bn": 53.5,
+   "basis": "未说明",
+   "scope": "全球 GLP-1 受体激动剂（含糖尿病）",
+   "src": "https://www.hkexnews.hk/app/sehk/2026/108464/a132266/sehk26042404143_c.pdf",
+   "cmp": "b2024"
+  },
+  {
+   "id": "cic24cn",
+   "who": "灼识咨询（港股招股书草拟本）",
+   "pub": "2026-04",
+   "year": 2024,
+   "usd_bn": 1.3,
+   "basis": "未说明",
+   "scope": "中国 GLP-1 受体激动剂（含糖尿病）",
+   "region": "中国",
+   "src": "https://www.hkexnews.hk/app/sehk/2026/108464/a132266/sehk26042404143_c.pdf",
+   "cmp": "b2024cn"
+  },
+  {
+   "id": "cic35cn",
+   "who": "灼识咨询（港股招股书草拟本）",
+   "pub": "2026-04",
+   "year": 2035,
+   "usd_bn": 29.6,
+   "basis": "未说明",
+   "scope": "中国 GLP-1 受体激动剂（含糖尿病）",
+   "region": "中国",
+   "src": "https://www.hkexnews.hk/app/sehk/2026/108464/a132266/sehk26042404143_c.pdf",
+   "cmp": null
+  },
+  {
+   "id": "zy24",
+   "who": "智研咨询",
+   "pub": "2025",
+   "year": 2024,
+   "usd_bn": 14.7,
+   "basis": "未说明",
+   "scope": "全球 GLP-1 减重药（另有其他减重药 23 亿）",
+   "src": "https://www.chyxx.com/industry/1245885.html",
+   "cmp": "a2024"
+  },
+  {
+   "id": "lek30cn",
+   "who": "L.E.K.（转述分析师）",
+   "pub": "2025",
+   "year": 2030,
+   "usd_bn": 14,
+   "basis": "未说明",
+   "scope": "中国 GLP-1（约 1,000 亿元）",
+   "region": "中国",
+   "src": "https://www.lek.com/zh-hans/insights/healthcare/ruhetupozhongzhongjingzhengzhishengzhongguoglp-1shichang",
+   "cmp": "s2030cn_b"
+  },
+  {
+   "id": "cnpsec26",
+   "who": "中邮证券",
+   "pub": "2024-06",
+   "year": 2026,
+   "usd_bn": 1.7,
+   "cny_bn": 12.2,
+   "basis": "未说明",
+   "scope": "中国治疗肥胖的 GLP-1RA（降糖另有 159 亿元）",
+   "region": "中国",
+   "src": "https://pdf.dfcfw.com/pdf/H3_AP202406061635696477_1.pdf",
+   "cmp": null
+  }
+ ],
+ "supply": {
+  "shortage": [
+   {
+    "product": "Wegovy",
+    "start": "2022-03",
+    "end": "2025-02-21",
+    "src": "https://www.fda.gov/media/185526/download"
+   },
+   {
+    "product": "Ozempic",
+    "start": "2022-08",
+    "end": "2025-02-21",
+    "src": "https://www.fda.gov/media/185526/download"
+   },
+   {
+    "product": "Mounjaro / Zepbound",
+    "start": "2022-12-15",
+    "end": "2024-10-02",
+    "end_note": "2024-12-19 复核确认",
+    "src": "https://fda.gov/media/184606/download"
+   }
+  ],
+  "dose_growth": [
+   {
+    "company": "礼来",
+    "what": "可售肠促胰素剂量",
+    "period": "2024 下半年 vs 2023 下半年",
+    "multiple": 1.5,
+    "src": "https://www.fool.com/earnings/call-transcripts/2026/01/22/eli-lilly-lly-q4-2024-earnings-call-transcript/"
+   },
+   {
+    "company": "礼来",
+    "what": "可售肠促胰素剂量（计划）",
+    "period": "2025 上半年 vs 2024 上半年",
+    "multiple": 1.6,
+    "src": "https://www.pharmamanufacturing.com/industry-news/news/55266575/eli-lillys-23b-investment-in-manufacturing-capacity-is-paying-off-ceo"
+   },
+   {
+    "company": "礼来",
+    "what": "肠促胰素剂量（已达成）",
+    "period": "2025 全年 vs 2024 全年",
+    "multiple": 1.8,
+    "src": "https://www.aol.com/articles/eli-lilly-lly-q4-2025-163557268.html"
+   }
+  ],
+  "statements": [
+   {
+    "company": "礼来",
+    "date": "2026-02",
+    "text": "2020 年以来制造投入超过 550 亿美元；威斯康星、北卡新厂投产",
+    "src": "https://www.aol.com/articles/eli-lilly-lly-q4-2025-163557268.html"
+   },
+   {
+    "company": "诺和诺德",
+    "date": "2026-11",
+    "text": "三季度为“缩小生产网络”计提 41 亿克朗减值；计划 2027 年中前把口服 Wegovy 推到 20 多个国家",
+    "src": "https://chemxplore.com/news/novo-nordisk-raises-full-year-outlook"
+   },
+   {
+    "company": "礼来",
+    "date": "2026-10",
+    "text": "2026 年三季度美国价格同比降 7%，全球实现价格降约 15%，量增 53%",
+    "src": "https://pl.linkedin.com/in/bocianmaciej"
+   }
+  ]
+ },
+ "china": {
+  "events": [
+   {
+    "date": "2025 年底",
+    "text": "替尔泊肽降糖适应证进国家医保，降价约八成，最低月费从约 1,500 元降到不到 400 元；减重适应证不进医保",
+    "src": "https://www.lanjinger.com/d/1794035069527317006"
+   },
+   {
+    "date": "2025 年底",
+    "text": "诺和、礼来主动降价，实际成交价比半年前近乎腰斩",
+    "src": "https://www.sfccn.com/2026/8-5/1MMDE1MjZfMjIwMDE1Mg.html"
+   },
+   {
+    "date": "2026-03",
+    "text": "司美格鲁肽中国化合物专利到期；约十家企业报产仿制药，年初起陆续获批",
+    "src": "https://pdf.dfcfw.com/pdf/H3_AP202602041819774404_1.pdf"
+   },
+   {
+    "date": "2026 上半年",
+    "text": "礼来中国收入 16.35 亿美元、同比增 78%，主要来自替尔泊肽",
+    "src": "https://www.lanjinger.com/d/1794035069527317006"
+   },
+   {
+    "date": "2026 上半年",
+    "text": "信达生物产品收入 82 亿元（玛仕度肽是主要增长来源之一，未单独披露）",
+    "src": "https://finance.eastmoney.com/a/202608253853374486.html"
+   },
+   {
+    "date": "2026-03",
+    "text": "辉瑞与先为达合作的埃诺格鲁肽获批上市",
+    "src": "https://www.sfccn.com/2026/8-5/1MMDE1MjZfMjIwMDE1Mg.html"
+   }
+  ]
+ },
+ "revisions": [
+  {
+   "who": "高盛",
+   "t": 2024.5,
+   "pub": "2024",
+   "target": "2030",
+   "usd_bn": 130,
+   "src": "https://www.goldmansachs.com/insights/articles/the-anti-obesity-drug-market-may-prove-smaller-than-expected",
+   "note": "2025-05 文章里说的“前值”"
+  },
+  {
+   "who": "高盛",
+   "t": 2025.4,
+   "pub": "2025-05",
+   "target": "2030",
+   "usd_bn": 95,
+   "src": "https://www.goldmansachs.com/insights/articles/the-anti-obesity-drug-market-may-prove-smaller-than-expected"
+  },
+  {
+   "who": "高盛",
+   "t": 2026.1,
+   "pub": "2026-02",
+   "target": "2030",
+   "usd_bn": 105,
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "note": "路透转述"
+  },
+  {
+   "who": "摩根士丹利",
+   "t": 2023.5,
+   "pub": "2023",
+   "target": "2030",
+   "usd_bn": 77,
+   "src": "https://morganstanley.com/ideas/obesity-drugs-market-expanded-opportunity"
+  },
+  {
+   "who": "摩根士丹利",
+   "t": 2024.5,
+   "pub": "2024",
+   "target": "2030",
+   "usd_bn": 105,
+   "src": "https://morganstanley.com/ideas/obesity-drugs-market-expanded-opportunity"
+  },
+  {
+   "who": "Jefferies",
+   "t": 2023.5,
+   "pub": "2023",
+   "target": "2030 年代初",
+   "usd_bn": 100,
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "note": "原文“超过 1,000 亿”"
+  },
+  {
+   "who": "Jefferies",
+   "t": 2026.0,
+   "pub": "2026-01",
+   "target": "峰值",
+   "usd_bn": 80,
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html"
+  },
+  {
+   "who": "华尔街一致预期",
+   "t": 2024.5,
+   "pub": "早先",
+   "target": "2030 年代初",
+   "usd_bn": 150,
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html",
+   "note": "路透：早先 1,500 亿甚至 2,000 亿"
+  },
+  {
+   "who": "华尔街一致预期",
+   "t": 2026.1,
+   "pub": "2026-02",
+   "target": "2030",
+   "usd_bn": 100,
+   "src": "https://www.aol.com/articles/analysis-obesity-market-sales-potential-110742804.html"
+  }
+ ]
+}
