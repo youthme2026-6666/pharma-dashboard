@@ -1,4 +1,4 @@
-# 导航走查：点遍顶栏、事件、结果页、日历面板、筛选，检查每一步都能回去、没有报错。
+# 导航走查：点遍顶栏、事件、结果页、日历面板、公司页、筛选，检查每一步都能回去、没有报错。
 # 用法：在包根目录 python3 cat.py build 之后，python3 tests/walk_nav.py（需要 playwright + chromium）
 import asyncio, sys, os
 from playwright.async_api import async_playwright
@@ -20,8 +20,8 @@ async def main():
         await pg.goto(URL); await pg.wait_for_timeout(500)
         nav = lambda v: pg.click(f'.nav button[data-view="{v}"]')
         hidden = lambda sel: pg.evaluate(f"(() => {{ const n = document.querySelector('{sel}'); return !n || n.hidden || getComputedStyle(n).display === 'none'; }})()")
-        # 1. 顶栏四个页面来回切，后退能回到上一个页面
-        for v in ['cal', 'res', 'about', 'six']:
+        # 1. 顶栏五个页面来回切，后退能回到上一个页面
+        for v in ['cal', 'res', 'co', 'about', 'six']:
             await nav(v); await pg.wait_for_timeout(120)
             check(not await hidden(f'#{v}v'), f'页面 {v} 没显示')
             check(await pg.evaluate(f"document.querySelector('.nav button[data-view=\"{v}\"]').getAttribute('aria-pressed')") == 'true', f'顶栏没高亮 {v}')
@@ -92,6 +92,44 @@ async def main():
         await pg.click('#calbar .addme'); await pg.wait_for_timeout(150)
         await pg.click('#card .calside > .x'); await pg.wait_for_timeout(150)
         check(await pg.evaluate("!document.querySelector('#card .fld')"), '加日程表单 × 关不掉')
+        # 6b. 公司页：点一行 → 右侧面板 → × 关；再点 → Esc 关；地址带 /c-代码，直接打开也能用；面板里的揭晓能回到时间带
+        await nav('co'); await pg.wait_for_timeout(250)
+        n = await pg.evaluate("document.querySelectorAll('#cov button.cotr').length")
+        check(n >= 20, f'公司页只有 {n} 行')
+        check(await pg.evaluate("!!document.querySelector('#cov svg.cochart .corow')"), '公司页没有“跑道 vs 揭晓”图')
+        for how in ['x', 'esc', 'nav']:
+            await pg.click('#cov button.cotr'); await pg.wait_for_timeout(200)
+            check(not await hidden('#card') and await pg.evaluate("!!document.querySelector('#card .copanel')"), '公司页点一行后右侧面板没出现')
+            check('/c-' in pg.url, '公司页选中后地址里没有 /c-代码')
+            if how == 'x': await pg.click('#card .vz > .x')
+            elif how == 'esc': await pg.keyboard.press('Escape')
+            else: await nav('co')
+            await pg.wait_for_timeout(200)
+            check(await hidden('#card'), f'公司面板用 {how} 关不掉')
+        await pg.click('#cov svg.cochart .corow'); await pg.wait_for_timeout(200)
+        check(await pg.evaluate("!!document.querySelector('#card .copanel')"), '点图里的一行没打开公司面板')
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(150)
+        await pg.goto(URL + '#companies/c-smmt'); await pg.wait_for_timeout(350)
+        check(not await hidden('#cov') and await pg.evaluate("!!document.querySelector('#card .copanel')"), '直接打开 #companies/c-smmt 失败')
+        crow = await pg.query_selector('#card .copanel .crow')
+        if crow:
+            await crow.click(); await pg.wait_for_timeout(250)
+            check(not await hidden('#sixv') and not await hidden('#card'), '公司面板里点揭晓没回到时间带并打开它')
+            await pg.go_back(); await pg.wait_for_timeout(250)
+            check(not await hidden('#cov'), '从公司面板跳到时间带后，后退回不到公司页')
+        # 事件面板里“直接相关公司的钱” → 公司页
+        await nav('six'); await pg.wait_for_timeout(150)
+        ok = await pg.evaluate("(() => { const e = window.__cat.firstFunded && window.__cat.firstFunded(); if (!e) return false; window.__cat.select(e); return true; })()")
+        if ok:
+            await pg.wait_for_timeout(200)
+            await pg.evaluate("document.querySelectorAll('#card details').forEach(d => d.open = true)"); await pg.wait_for_timeout(100)
+            fl = await pg.query_selector('#card .cofl')
+            check(fl is not None, '事件面板里没有“直接相关公司的钱”')
+            if fl:
+                await fl.click(); await pg.wait_for_timeout(250)
+                check(not await hidden('#cov') and await pg.evaluate("!!document.querySelector('#card .copanel')"), '从事件面板点公司没打开公司页')
+                await pg.go_back(); await pg.wait_for_timeout(250)
+                check(not await hidden('#sixv'), '从事件面板到公司页后，后退回不到时间带')
         # 7. 旧地址：#chat #panorama #space #focus #note #list #timeline #agenda 都回到时间带
         for h in ['chat', 'panorama', 'space', 'focus', 'note', 'list', 'timeline', 'agenda']:
             await pg.goto(URL + '#' + h); await pg.wait_for_timeout(250)
@@ -110,4 +148,4 @@ async def main():
 asyncio.run(main())
 if problems:
     print('走查发现 %d 个问题：' % len(problems)); [print(' -', x) for x in problems]; sys.exit(1)
-print('走查通过：四个页面、右侧面板、结果页、日历面板、旧地址都能回去，没有报错。')
+print('走查通过：五个页面、右侧面板、结果页、日历面板、公司页、旧地址都能回去，没有报错。')

@@ -250,3 +250,23 @@ class CtGov(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Funding(unittest.TestCase):
+    """资金层快照：pull-funding 只留页面要的字段；快照太旧、代码不在股票清单里时 build 提醒。"""
+    def test_snapshot_and_checks(self):
+        cx = cat.Ctx()
+        if not cx.funding:
+            self.skipTest("没有资金层快照")
+        f = cat.funding_of(cx)
+        self.assertTrue(f["companies"])
+        for c in f["companies"]:
+            self.assertIn(c["id"], cx.tickers, c["id"])
+            self.assertNotIn("fin_tags", c.get("metrics") or {})
+            self.assertLessEqual(len((c.get("market_data") or {}).get("weekly") or []), 60)
+            if c.get("risk"):
+                self.assertIn(c["risk"], ("紧", "留意", "宽", "自给"))
+        old = dict(cx.funding, asof=(cx.today - dt.timedelta(days=cat.FUNDING_STALE_DAYS + 5)).isoformat())
+        cx.funding, cx.issues = old, []
+        cat.funding_of(cx)
+        self.assertTrue(any(i["id"] == "funding" and i["level"] == "warn" for i in cx.issues))

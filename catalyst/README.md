@@ -42,6 +42,7 @@ python3 cat.py happen <id> --date 2027-01-15 --res pos --text "原文" --src htt
 python3 cat.py sync ctgov                    # 需联网：登记主要完成日 → 没有公司指引的读出窗口
 python3 cat.py pull-pyramid clinical.html index.html
 python3 cat.py pull-dashboard ../pharma-dashboard
+python3 cat.py pull-funding ../agent/funding/out/funding.json   # 资金层：现金跑道、融资、市值（“公司”页）
 python3 cat.py judge-brief / import-precedents out.json --by Claude    # 先例
 python3 cat.py digest-brief / import-digest out.json --by Claude      # 读法
 python3 cat.py results-brief -n 5 / import-results new.json           # 结果页

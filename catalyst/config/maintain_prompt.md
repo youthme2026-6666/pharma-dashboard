@@ -2,7 +2,7 @@
 
 每次运行（建议每天一次，在 GitHub Actions 同步之后）只做下面几步，做完把页面重新发布。不推送通知。
 
-1. 取最新：`git pull`（pharma-dashboard 仓库的 catalyst/）。登记号快照由 Actions 每天更新，build 会自动把“主要完成日 + 1~4 个月”变成没有公司指引的读出窗口（C 级，标“登记”）。
+1. 取最新：`git pull`（pharma-dashboard 仓库的 catalyst/）。登记号快照由 Actions 每天更新，build 会自动把“主要完成日 + 1~4 个月”变成没有公司指引的读出窗口（C 级，标“登记”）。资金层快照 `cat.py pull-funding ../agent/funding/out/funding.json`（Actions 每天也会拉）；build 提醒“资金层快照已经 N 天没更新”时先查 funding 工作流。
 2. 过期待核：`python3 cat.py ls` 里窗口已过、还没结果的临床事件（页面上琥珀色“过期待核”）。逐个查公司公告 / 监管官网：
    - 有结果 → `cat.py happen <id> --date … --res pos|neg|mixed --text "<原文>" --src <链接>`
    - 推迟 → `cat.py set-window <id> --win … --by "<出处>" --src <链接>`

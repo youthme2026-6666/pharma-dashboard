@@ -430,6 +430,38 @@ details.full>summary{cursor:pointer;color:var(--ink-3);font-size:12.5px;padding:
 .rli .fl{font-size:12px;padding:2px 8px}
 .aboutv{padding:16px 24px 40px;max-width:980px}
 .aboutv table{margin-bottom:12px}
+/* 公司页 */
+.cov{padding:0 0 30px}
+.cowrap{padding:4px 16px 0}
+.coh{margin:14px 0 6px;font:600 13px/1.4 var(--f-body);color:var(--ink)} .coh small{font-weight:400;color:var(--ink-3);margin-left:10px;font-size:12px}
+.colegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2);margin:0 0 6px}
+.colegend span{display:inline-flex;align-items:center;gap:6px} .colegend .sw{width:16px;height:9px;border-radius:2px;opacity:.6;display:inline-block}
+.colegend .sw.hatch{background:repeating-linear-gradient(45deg,rgba(148,188,226,.06) 0 3px,rgba(148,188,226,.3) 3px 4.5px);opacity:1}
+.cochartbox{overflow-x:auto}
+.cochart{display:block}
+.cochart .coax{fill:var(--ink-3);font:11px var(--f-num)}
+.cochart .cogrid{stroke:var(--hair);stroke-width:1} .cochart .cotoday{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:3 3}
+.cochart .cohit{fill:transparent} .cochart .corow{cursor:pointer;outline:none} .cochart .corow:hover .cohit,.cochart .corow:focus .cohit{fill:rgba(148,188,226,.06)} .cochart .corow.on .cohit{fill:rgba(240,180,90,.10)}
+.cochart .cocode{fill:var(--ink);font:500 12px var(--f-num)} .cochart .coname{fill:var(--ink-2);font:12px var(--f-body)} .cochart .corisk{fill:var(--ink-2);font:12px var(--f-body)}
+.cochart .cona{fill:var(--ink-3);font:11.5px var(--f-body)} .cochart .conaline{stroke:var(--hair-2);stroke-dasharray:3 4} .cochart .coval{fill:var(--ink-2);font:12px var(--f-num)} .cochart .coover{fill:var(--ink);font:700 14px var(--f-num)}
+.cochart .coqt{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:2 2} .cochart .coguide{fill:none;stroke:var(--gold);stroke-width:1.6}
+.cochart .cowin{stroke:var(--ink-2);stroke-width:2;stroke-opacity:.55;stroke-linecap:round} .cochart .coev{cursor:pointer} .cochart .coev:hover .codot{stroke:var(--ink)}
+.cotab{display:flex;flex-direction:column;margin-bottom:8px;overflow-x:auto} .cotab > .cotr{min-width:1120px}
+.cotr{display:grid;grid-template-columns:minmax(150px,1.4fr) 62px minmax(110px,1fr) minmax(150px,1.2fr) minmax(110px,1fr) minmax(90px,.8fr) minmax(170px,1.6fr) 70px minmax(90px,.8fr) 66px;gap:10px;align-items:start;text-align:left;padding:7px 4px;border-bottom:1px solid var(--hair);font-size:12.5px;color:var(--ink)}
+.cotr.coth{font-size:12px;color:var(--ink-3)} button.cotr:hover{background:rgba(148,188,226,.05)} button.cotr[aria-pressed=true]{background:rgba(240,180,90,.10)}
+.cotr .num{font-family:var(--f-num);font-size:12px} .cotr i{display:block;font-style:normal;font-size:11px;color:var(--ink-3)} .cotr i.bad,.cofund i.bad{color:#ffb0bb}
+.cotr .cn b{margin-right:4px} .cotr .ev{color:var(--ink-2)}
+.corules{max-width:980px}
+.copanel .cohead{display:flex;gap:8px;align-items:baseline;margin:8px 0;color:var(--ink-2);font-size:12.5px}
+.coalert{margin:8px 0;padding:8px 10px;border:1px solid rgba(255,107,127,.45);border-radius:8px;background:rgba(255,107,127,.07);font-size:12.5px;color:var(--ink)} .coalert q,.coquote q{color:var(--ink-2)}
+.cokv{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:10px 0}
+.cokv .k{font-size:11.5px;color:var(--ink-3)} .cokv .v{font:600 16px/1.3 var(--f-num);color:var(--ink)} .cokv .s{font-size:11px;color:var(--ink-3)}
+.coquote{font-size:12.5px;margin:4px 0 8px} .coflags{margin:6px 0;padding-left:18px;color:var(--ink-2);font-size:12px}
+.cobars{display:block;margin:2px 0 4px} .cobars .coax{fill:var(--ink-3);font:10.5px var(--f-num)} .cobars .coval{fill:var(--ink-2);font:11px var(--f-num)} .cobars .cozero{stroke:var(--axis);stroke-width:1}
+.coevs{font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.cofund{display:flex;flex-direction:column;gap:4px}
+.cofl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;text-align:left;padding:4px 8px;border-radius:7px;background:var(--panel);border:1px solid var(--hair);font-size:12px;color:var(--ink-2)} .cofl:hover{border-color:var(--hair-2)} .cofl b{color:var(--ink)} .cofl i{font-style:normal;font-size:11.5px}
+@media (max-width: 900px){ .cotr{grid-template-columns:1.4fr .6fr 1fr 1fr;} .cotr > span:nth-child(n+5){display:none} }
 @media (max-width: 900px){ .cx.has-sel .main{grid-template-columns:1fr} .cx.has-sel .card{position:fixed;left:0;right:0;bottom:0;max-height:78vh;z-index:30;box-shadow:0 -10px 30px rgba(0,0,0,.5)} }
 </style>
 </head>
@@ -438,7 +470,7 @@ details.full>summary{cursor:pointer;color:var(--ink-3);font-size:12.5px;padding:
   <header class="top">
     <div class="brand"><h1>催化剂</h1><p id="sub"></p></div>
     <nav class="nav" aria-label="页面">
-      <button data-view="six" aria-pressed="true">时间带</button><button data-view="cal" aria-pressed="false">日历</button><button data-view="res" aria-pressed="false">结果</button><button data-view="about" aria-pressed="false">说明</button>
+      <button data-view="six" aria-pressed="true">时间带</button><button data-view="cal" aria-pressed="false">日历</button><button data-view="res" aria-pressed="false">结果</button><button data-view="co" aria-pressed="false">公司</button><button data-view="about" aria-pressed="false">说明</button>
     </nav>
     <div class="sp"></div>
     <span class="asof" id="asof"></span>
@@ -448,6 +480,7 @@ details.full>summary{cursor:pointer;color:var(--ink-3);font-size:12.5px;padding:
       <div class="sixv" id="sixv" hidden><div class="mbar" id="sixbar"></div><div class="sixtl" id="sixtl"></div><div class="sixls" id="sixls"></div></div>
       <div class="calv" id="calv" hidden><div class="mbar" id="calbar"></div><div class="calstrip" id="calstrip"></div><div class="calgrid" id="calgrid"></div></div>
       <div class="resv" id="resv" hidden></div>
+      <div class="cov" id="cov" hidden></div>
       <div class="src aboutv" id="aboutv" hidden></div>
     </section>
     <aside class="card" id="card" aria-live="polite"></aside>
@@ -490,7 +523,7 @@ const RES = { pos: ['✓', 'var(--good)', '达到 / 利好'], approved: ['✓', 
 const WK = '日一二三四五六';
 
 // ---------- 状态
-const S = { view: 'six', sel: null, tk: null };
+const S = { view: 'six', sel: null, tk: null, co: null };
 // 地址：#calendar / #results / #about 是页面；/e-事件 是选中的事件；/r-试验 是打开的结果页（可以用浏览器后退关掉）
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const EVSLUG = new Map(), TKSLUG = new Map();
@@ -1713,33 +1746,34 @@ for (const e of EV) { EVSLUG.set(slug(e.id), e.id); if (e.cid) EVSLUG.set(slug(e
 for (const t of DATA.tickers) TKSLUG.set(slug(t.id), t.id);
 
 // ---------- 导航：四个页面。规则：页面之间用顶栏切；右侧面板和结果页都有 ×，Esc 关，浏览器后退也能关
-const VIEWS = [['six', '时间带'], ['cal', '日历'], ['res', '结果'], ['about', '说明']];
-const VHASH = { six: '', cal: 'calendar', res: 'results', about: 'about' };
+const VIEWS = [['six', '时间带'], ['cal', '日历'], ['res', '结果'], ['co', '公司'], ['about', '说明']];
+const VHASH = { six: '', cal: 'calendar', res: 'results', co: 'companies', about: 'about' };
 function parseHash(){
-  const o = { view: 'six', sel: null, r: null };
+  const o = { view: 'six', sel: null, r: null, co: null };
   for (const p of decodeURIComponent(location.hash.slice(1)).split('/')) {
-    if (p === 'calendar') o.view = 'cal'; else if (p === 'results') o.view = 'res'; else if (p === 'about' || p === 'sources') o.view = 'about';
+    if (p === 'calendar') o.view = 'cal'; else if (p === 'results') o.view = 'res'; else if (p === 'companies') o.view = 'co'; else if (p === 'about' || p === 'sources') o.view = 'about';
+    else if (p.startsWith('c-') && COSLUG.has(p.slice(2))) o.co = COSLUG.get(p.slice(2));
     else if (p.startsWith('e-') && EVSLUG.has(p.slice(2))) o.sel = EVSLUG.get(p.slice(2));
     else if (p.startsWith('r-') && RESULTS[p.slice(2)]) o.r = p.slice(2);
   }
   return o;
 }
-const hashFor = () => [VHASH[S.view], S.sel && ['six', 'cal'].includes(S.view) ? 'e-' + slug(S.sel) : ''].filter(Boolean).join('/');
+const hashFor = () => [VHASH[S.view], S.sel && ['six', 'cal'].includes(S.view) ? 'e-' + slug(S.sel) : '', S.co && S.view === 'co' ? 'c-' + slug(S.co) : ''].filter(Boolean).join('/');
 function writeHash(push){
   if (RP.key) return;
   const h = hashFor(); if (decodeURIComponent(location.hash.slice(1)) === h) return;
   const url = h ? '#' + h : location.pathname + location.search;
   try { if (push) history.pushState(null, '', url); else history.replaceState(null, '', url); } catch (err) {}
 }
-function readHash(){ const o = parseHash(); S.view = o.view; S.sel = o.sel; S.openR = o.r; }
+function readHash(){ const o = parseHash(); S.view = o.view; S.sel = o.sel; S.openR = o.r; S.co = o.view === 'co' ? o.co : null; }
 function applyView(){
   for (const [k] of VIEWS) { const n = $('#' + k + 'v'); if (n) n.hidden = S.view !== k; }
   for (const b of document.querySelectorAll('.nav button')) b.setAttribute('aria-pressed', b.dataset.view === S.view);
-  if (!['six', 'cal'].includes(S.view)) { $('#app').classList.remove('has-sel'); $('#card').innerHTML = ''; }
+  if (!['six', 'cal', 'co'].includes(S.view)) { $('#app').classList.remove('has-sel'); $('#card').innerHTML = ''; }
 }
-function setView(v, push = true){ if (RP.key) { RP.key = null; RP.pushed = false; $('#rp').hidden = true; } S.view = v; if (!['six', 'cal'].includes(v)) S.sel = null; applyView(); writeHash(push); render(); const st = $('#stage'); if (st) st.scrollTop = 0; }
+function setView(v, push = true){ if (RP.key) { RP.key = null; RP.pushed = false; $('#rp').hidden = true; } S.view = v; if (!['six', 'cal'].includes(v)) S.sel = null; if (v !== 'co') S.co = null; applyView(); writeHash(push); render(); const st = $('#stage'); if (st) st.scrollTop = 0; }
 function render(){
-  if (S.view === 'six') renderSix(); else if (S.view === 'cal') renderCal(); else if (S.view === 'res') renderResList(); else renderAbout();
+  if (S.view === 'six') renderSix(); else if (S.view === 'cal') renderCal(); else if (S.view === 'res') renderResList(); else if (S.view === 'co') renderCo(); else renderAbout();
   renderCard();
 }
 function renderCard(){
@@ -1751,6 +1785,7 @@ function renderCard(){
     return;
   }
   if (S.view === 'six') return renderVisual();
+  if (S.view === 'co' && S.co) return coPanel();
   $('#app').classList.remove('has-sel'); $('#card').innerHTML = '';
 }
 // 选中一个事件：在时间带或日历里打开右侧面板；在“结果 / 说明”页里选中会回到时间带
@@ -1776,15 +1811,17 @@ addEventListener('hashchange', () => {
   const o = parseHash();
   if (o.r) { if (RP.key !== o.r) { RP.key = o.r; RP.pushed = false; renderResult(); } return; }
   if (RP.key) { RP.key = null; RP.pushed = false; $('#rp').hidden = true; }
-  if (o.view !== S.view || o.sel !== S.sel) { S.view = o.view; S.sel = o.sel; applyView(); render(); }
+  const oco = o.view === 'co' ? o.co : null;
+  if (o.view !== S.view || o.sel !== S.sel || oco !== S.co) { S.view = o.view; S.sel = o.sel; S.co = oco; applyView(); render(); }
 });
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Escape' || (ev.target.closest && ev.target.closest('input,textarea,select'))) return;
   if (RP.key) { closeResult(); return; }
   if (S.view === 'cal' && (CAL.form || CAL.conf || CAL.mine || CAL.day) && !S.sel) { CAL.form = null; CAL.conf = null; CAL.mine = null; CAL.day = null; renderCal(); renderCard(); return; }
+  if (S.view === 'co' && S.co) { selectCo(null); return; }
   if (S.sel) select(null);
 });
-addEventListener('resize', () => { if (S.view === 'six') renderSix(); });
+addEventListener('resize', () => { if (S.view === 'six') renderSix(); else if (S.view === 'co') renderCo(); });
 
 // ---------- 结果：所有已揭晓的试验，一行一个，点开就是结果页
 const RL = { q: '', f: 'all' };
@@ -1827,23 +1864,356 @@ function renderResList(){
   fill();
 }
 
+// ---------- 公司：每家公司手里的钱够用多久，下一次揭晓在什么时候（数据：资金层快照 DATA.funding）
+const FD = DATA.funding || null;
+const FTODAY = FD && FD.asof ? pd(FD.asof) : TODAY;     // 跑道月数按资金层的日期算，和分级说明一致
+const FCO = new Map(((FD && FD.companies) || []).map(c => [c.id, c]));
+const COSLUG = new Map(DATA.tickers.map(t => [slug(t.id), t.id]));
+const RISKC = { '紧': ['var(--bad)', 0], '留意': ['var(--warn)', 1], '宽': ['var(--good)', 2], '自给': ['var(--ink-3)', 3] };
+const CO = { f: 'all', q: '' };
+const CCY = { USD: '美元', CNY: '元', HKD: '港元' };
+const FAR = new Date('2100-01-01T00:00:00');
+const KEYK = ['readout', 'interim', 'decision', 'filing'];
+function money(v, ccy){
+  if (v == null || isNaN(v)) return '—';
+  const u = CCY[ccy] || ccy || '', a = Math.abs(v), s = v < 0 ? '−' : '';
+  if (a >= 100) return s + (a / 100).toFixed(a >= 1000 ? 1 : 2) + ' 亿' + u;
+  return s + Math.round(a * 100).toLocaleString() + ' 万' + u;
+}
+function burnPair(m){
+  if (m.burn_q == null) return '—';
+  const a = m.burn_q > 0 ? m.burn_q : null, b = m.burn_4q > 0 ? m.burn_4q : null, u = CCY[m.currency] || m.currency || '';
+  if ((a == null || a < 100) && (b == null || b < 100)) return `${a == null ? '不烧钱' : Math.round(a * 100).toLocaleString()} / ${b == null ? '不烧钱' : Math.round(b * 100).toLocaleString()} 万${u}`;
+  return `${a == null ? '不烧钱' : money(a, m.currency)} / ${b == null ? '不烧钱' : money(b, m.currency)}`;
+}
+const monTxt = m => m == null ? '—' : m > 120 ? '10 年以上' : Math.round(m) + ' 个月';
+const pct = v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+function coEvents(id){
+  return EV.filter(e => !e.past && KEYK.includes(e.kind) && (e.ex || []).some(x => x.t === id && (x.k === 'own' || x.k === 'partner')))
+    .sort((a, b) => (a._s || FAR) - (b._s || FAR));
+}
+// 有效跑道终点：近四季（没有就近一季）；公司指引更长时取指引（“申报后至少 12 个月”只是会计下限，不算）
+function coRun(f){
+  const rw = (f && f.runway) || {}, q = rw.q || {}, y = rw['4q'] || {};
+  const self = !!(y.self_funded && (q.self_funded || !rw.q)) || (!rw['4q'] && q.self_funded);
+  const base = y.end ? y : (q.end ? q : null);
+  let end = base ? pd(base.end) : null, how = base === y ? '近四季' : '近一季';
+  const g = ((f && f.guidance) || []).find(x => x.until && x.until.kind !== '12m');
+  const gEnd = g ? pd(g.until.e) : null;
+  if (gEnd && (!end || gEnd > end) && !self) { end = gEnd; how = '公司指引'; }
+  return { self, end, how, qEnd: q.end ? pd(q.end) : null, yEnd: y.end ? pd(y.end) : null, gEnd, g, months: end ? days(FTODAY, end) / 30.4375 : null };
+}
+// 下一次揭晓和跑道的关系
+// 看接下来三年内这家公司自己的读出 / 审批：有没有哪一次落在钱用完之后（e = 第一次这样的揭晓；next = 下一次揭晓）
+function coVs(f, evs){
+  const r = coRun(f), next = evs.find(x => x._s), lim = new Date(TODAY.getFullYear() + 3, TODAY.getMonth(), TODAY.getDate());
+  const o = (k, t, e) => ({ k, t, e: e || next, next });
+  if (!f || !f.risk) return o('na', '资金待接入');
+  if (!next) return o('none', '近期没有登记的揭晓');
+  if (r.self) return o('self', '经营现金流为正');
+  if (!r.end) return o('na', '没有跑道数');
+  const near = evs.filter(x => x._s && x._s <= lim);
+  const after = near.find(x => x._s > r.end);
+  if (after) return o('after', after === next ? '下一次揭晓就在跑道终点之后' : '跑道终点之后还有揭晓', after);
+  const cross = near.find(x => (x._e || x._s) > r.end);
+  if (cross) return o('cross', '有揭晓窗口跨过跑道终点', cross);
+  return o('in', '三年内登记的揭晓都在跑道内');
+}
+const VSC = { after: 'var(--bad)', cross: 'var(--warn)' };
+function coRows(){
+  const out = [];
+  for (const t of DATA.tickers) {
+    const f = FCO.get(t.id); if (!f) continue;
+    const evs = coEvents(t.id), r = coRun(f), vs = coVs(f, evs);
+    out.push({ id: t.id, t, f, evs, r, vs });
+  }
+  const rk = x => x.f.risk ? RISKC[x.f.risk][1] : 9;
+  return out.sort((a, b) => rk(a) - rk(b) || ((a.r.end || FAR) - (b.r.end || FAR)) || a.id.localeCompare(b.id));
+}
+function coPass(x){
+  if (CO.q) { const q = CO.q.toLowerCase(); if (![x.id, x.t.name, x.t.en, x.t.codes].some(s => String(s || '').toLowerCase().includes(q))) return false; }
+  if (CO.f === 'all') return true;
+  if (CO.f === 'vs') return x.vs.k === 'after' || x.vs.k === 'cross';
+  if (CO.f === 'na') return !x.f.risk;
+  return x.f.risk === CO.f;
+}
+function riskPill(risk){
+  if (!risk) return el('span', { class: 'pill' }, '待接入');
+  const p = el('span', { class: 'pill corisk' }); p.innerHTML = `<i class="dot" style="background:${RISKC[risk][0]}"></i>${esc(risk)}`; return p;
+}
+function coTipRow(ev, x){
+  const tip = $('#tip'), f = x.f, m = f.metrics || {};
+  tip.innerHTML = '';
+  tip.append(el('b', null, `${x.t.name} · ${x.id}`));
+  tip.append(el('div', { class: 'm' }, f.risk ? `${f.risk}：${f.risk_why || ''}` : (f.note || '资金数据待接入')));
+  if (m.liquidity != null) tip.append(el('div', null, `可用资金 ${money(m.liquidity, m.currency)}（${m.asof}）`));
+  if (x.r.self) tip.append(el('div', null, '经营现金流为正，不按跑道算'));
+  else if (x.r.end) tip.append(el('div', null, `跑道到 ${fmtD(x.r.end).slice(0, 7)}（${x.r.how}，从今天起约 ${monTxt(x.r.months)}）`));
+  if (x.vs.next) tip.append(el('div', null, `下一次揭晓：${labelOf(x.vs.next)} · ${fmtWin(x.vs.next)}`));
+  if (x.vs.k === 'after' || x.vs.k === 'cross') tip.append(el('div', { class: 'tq', style: 'color:#ffb0bb' }, `${x.vs.t}：${labelOf(x.vs.e)} · ${fmtWin(x.vs.e)}`));
+  tip.hidden = false;
+  tip.style.left = Math.min(ev.clientX + 14, innerWidth - 360) + 'px'; tip.style.top = Math.min(ev.clientY + 14, innerHeight - 150) + 'px';
+}
+function coChart(rows, host){
+  const W = Math.max(760, (host.clientWidth || 1100) - 34), L = 236, R = 92, rowH = 30, top = 36;
+  const t0 = TODAY, t1 = new Date(TODAY.getFullYear() + 3, TODAY.getMonth(), TODAY.getDate());
+  const X = d => L + (Math.min(Math.max(d, t0), t1) - t0) / (t1 - t0) * (W - L - R);
+  const H = top + rows.length * rowH + 8;
+  const s = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: 'cochart', role: 'img', 'aria-label': '每家公司的现金跑道和下一次揭晓' });
+  const defs = sv('defs', {}), pat = sv('pattern', { id: 'coself', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+  pat.append(sv('rect', { width: 6, height: 6, fill: 'rgba(148,188,226,.06)' }), sv('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: 'rgba(148,188,226,.28)', 'stroke-width': 1.5 }));
+  defs.append(pat); s.append(defs);
+  for (let k = 0; k <= 36; k += 6) {
+    const d = new Date(t0.getFullYear(), t0.getMonth() + k, k ? 1 : t0.getDate()), x = X(d);
+    s.append(sv('line', { x1: x, x2: x, y1: top - 8, y2: H - 4, class: k ? 'cogrid' : 'cotoday' }));
+    const tx = sv('text', { x, y: top - 14, 'text-anchor': 'middle', class: 'coax' }); tx.textContent = k ? fmtD(d).slice(0, 7) : '今天'; s.append(tx);
+  }
+  { const tx = sv('text', { x: 8, y: top - 14, class: 'coax' }); tx.textContent = '公司 · 分级'; s.append(tx); }
+  { const tx = sv('text', { x: W - 4, y: top - 14, 'text-anchor': 'end', class: 'coax' }); tx.textContent = '从今天起'; s.append(tx); }
+  rows.forEach((x, i) => {
+    const y = top + i * rowH + rowH / 2, f = x.f;
+    const g = sv('g', { class: 'corow' + (S.co === x.id ? ' on' : ''), 'data-co': x.id, tabindex: 0, role: 'button', 'aria-label': `${x.t.name} ${f.risk || '待接入'}` });
+    g.append(sv('rect', { x: 0, y: y - rowH / 2, width: W, height: rowH, class: 'cohit' }));
+    const c1 = sv('text', { x: 8, y: y + 4, class: 'cocode' }); c1.textContent = x.id; g.append(c1);
+    const c2 = sv('text', { x: 86, y: y + 4, class: 'coname' }); c2.textContent = x.t.name.length > 7 ? x.t.name.slice(0, 7) + '…' : x.t.name; g.append(c2);
+    if (f.risk) {
+      g.append(sv('circle', { cx: L - 46, cy: y, r: 4, fill: RISKC[f.risk][0] }));
+      const c3 = sv('text', { x: L - 38, y: y + 4, class: 'corisk' }); c3.textContent = f.risk; g.append(c3);
+    }
+    const right = sv('text', { x: W - 4, y: y + 4, 'text-anchor': 'end', class: 'coval' });
+    if (!f.risk) {
+      g.append(sv('line', { x1: X(t0), x2: X(t1), y1: y, y2: y, class: 'conaline' }));
+      const tx = sv('text', { x: X(t1) - 6, y: y - 5, 'text-anchor': 'end', class: 'cona' }); tx.textContent = f.note || '资金数据待接入'; g.append(tx); right.textContent = '待接入';
+    } else if (x.r.self) {
+      g.append(sv('rect', { x: X(t0), y: y - 6, width: X(t1) - X(t0), height: 12, rx: 3, fill: 'url(#coself)' }));
+      right.textContent = '自给';
+    } else if (x.r.end) {
+      const xe = X(x.r.end), over = x.r.end > t1;
+      g.append(sv('rect', { x: X(t0), y: y - 6, width: Math.max(2, xe - X(t0)), height: 12, rx: 3, fill: RISKC[f.risk][0], 'fill-opacity': 0.38, stroke: RISKC[f.risk][0], 'stroke-opacity': 0.8 }));
+      if (over) { const a = sv('text', { x: xe - 2, y: y + 4, 'text-anchor': 'end', class: 'coover' }); a.textContent = '›'; g.append(a); }
+      if (x.r.how === '公司指引' && x.r.yEnd) g.append(sv('line', { x1: X(x.r.yEnd), x2: X(x.r.yEnd), y1: y - 8, y2: y + 8, class: 'coqt' }));
+      if (x.r.qEnd && x.r.how !== '公司指引' && Math.abs(x.r.qEnd - x.r.end) > 60 * DAY) g.append(sv('line', { x1: X(x.r.qEnd), x2: X(x.r.qEnd), y1: y - 8, y2: y + 8, class: 'coqt' }));
+      right.textContent = monTxt(x.r.months);
+    } else right.textContent = '—';
+    if (x.r.gEnd && f.risk && !x.r.self) { const gx = X(x.r.gEnd); g.append(sv('path', { d: `M${gx} ${y - 7}l5 7l-5 7l-5 -7z`, class: 'coguide' })); }
+    g.append(right);
+    for (const e of x.evs.filter(e => e._s && e._s <= t1).slice(0, 8)) {
+      const a = X(e._s), b = X(e._e || e._s), m = (a + b) / 2, bad = !x.r.self && x.r.end && f.risk ? (e._s > x.r.end ? VSC.after : (e._e || e._s) > x.r.end ? VSC.cross : null) : null;
+      const eg = sv('g', { class: 'coev', 'data-ev': e.id });
+      if (b - a > 2) eg.append(sv('line', { x1: a, x2: b, y1: y, y2: y, class: 'cowin' }));
+      eg.append(sv('circle', { cx: m, cy: y, r: 5, class: 'codot', stroke: bad || 'var(--bg)', 'stroke-width': bad ? 2.5 : 2, fill: catColor((KIND[e.kind] || {}).cat) }));
+      g.append(eg);
+    }
+    s.append(g);
+  });
+  s.addEventListener('mousemove', ev => {
+    const e = ev.target.closest('[data-ev]'); if (e) return mapTip(ev, e.dataset.ev);
+    const r = ev.target.closest('[data-co]'); if (r) { const x = rows.find(z => z.id === r.dataset.co); if (x) return coTipRow(ev, x); }
+    $('#tip').hidden = true;
+  });
+  s.addEventListener('mouseleave', () => { $('#tip').hidden = true; });
+  s.addEventListener('click', ev => {
+    const e = ev.target.closest('[data-ev]'); if (e) { $('#tip').hidden = true; return select(e.dataset.ev); }
+    const r = ev.target.closest('[data-co]'); if (r) selectCo(r.dataset.co);
+  });
+  s.addEventListener('keydown', ev => { const r = ev.target.closest('[data-co]'); if (r && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); selectCo(r.dataset.co); } });
+  return s;
+}
+function renderCo(){
+  const host = $('#cov'); host.innerHTML = '';
+  $('#app').classList.toggle('has-sel', !!S.co);     // 先定好右侧面板占不占位，图的宽度才对
+  { const sb = $('#sub'); if (sb) sb.textContent = '公司 · 钱够用多久，下一次揭晓在什么时候'; }
+  if (!FD) { host.append(el('p', { class: 'note', style: 'padding:16px' }, '这一版没有资金层快照（cat.py pull-funding）。')); return; }
+  const all = coRows();
+  const n = k => all.filter(x => k === 'vs' ? (x.vs.k === 'after' || x.vs.k === 'cross') : k === 'na' ? !x.f.risk : x.f.risk === k).length;
+  const bar = el('div', { class: 'mbar', id: 'cobar' });
+  const seg = el('div', { class: 'seg' });
+  for (const [k, nm] of [['all', `全部 ${all.length}`], ['紧', `紧 ${n('紧')}`], ['留意', `留意 ${n('留意')}`], ['宽', `宽 ${n('宽')}`], ['自给', `自给 ${n('自给')}`], ['vs', `有揭晓在跑道之后 ${n('vs')}`], ['na', `待接入 ${n('na')}`]])
+    seg.append(el('button', { 'aria-pressed': CO.f === k, onclick: () => { CO.f = k; renderCo(); } }, nm));
+  const q = el('input', { class: 'sixq', type: 'search', value: CO.q, placeholder: '筛：代码 / 公司', 'aria-label': '筛选公司' });
+  q.addEventListener('input', () => { CO.q = q.value.trim(); fill(); });
+  bar.append(seg, q, el('span', { class: 'note' }, `资金数据截至 ${FD.asof} · 报表日各家不同，见表格`));
+  host.append(bar);
+  const wrap = el('div', { class: 'cowrap' }); host.append(wrap);
+  const lg = el('div', { class: 'colegend' });
+  lg.innerHTML = '<span><i class="sw" style="background:var(--bad)"></i>紧 &lt;12 个月</span><span><i class="sw" style="background:var(--warn)"></i>留意 12–24</span><span><i class="sw" style="background:var(--good)"></i>宽 &gt;24</span><span><i class="sw hatch"></i>自给</span>'
+    + '<span><svg width="14" height="14"><path d="M7 1l5 6l-5 6l-5 -6z" fill="none" stroke="var(--gold)" stroke-width="1.5"/></svg>公司指引</span><span><svg width="10" height="14"><line x1="5" x2="5" y1="1" y2="13" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="2 2"/></svg>另一种算法的终点</span>'
+    + '<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--ink-2)"/></svg>接下来的读出 / 审批（颜色同时间带）</span><span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--ink-2)" stroke="var(--bad)" stroke-width="2.5"/></svg>揭晓在跑道终点之后（红圈；窗口跨过终点为黄圈）</span>';
+  const chartBox = el('div', { class: 'cochartbox' });
+  const tbl = el('div', { class: 'cotab' });
+  wrap.append(el('h3', { class: 'coh' }, '跑道 vs 下一次揭晓', el('small', null, '条 = 从今天到钱用完（按近四季平均消耗；公司指引更长时取指引）；点一行看这家公司，点圆点打开那次揭晓')), lg, chartBox,
+    el('h3', { class: 'coh' }, '明细', el('small', null, '金额按各家报表币种；市值按行情币种')), tbl,
+    el('h3', { class: 'coh' }, '口径'), coRules());
+  CO.fill = fill;
+  function fill(){
+    const rows = all.filter(coPass);
+    chartBox.innerHTML = ''; chartBox.append(rows.length ? coChart(rows, wrap) : el('p', { class: 'note' }, '没有符合条件的公司'));
+    tbl.innerHTML = '';
+    const hd = el('div', { class: 'cotr coth' });
+    for (const h of ['公司', '分级', '可用资金', '月消耗 近一季 / 近四季', '跑道', '公司指引', '下一次揭晓', '一年稀释', '市值', '现金 / 市值']) hd.append(el('span', null, h));
+    tbl.append(hd);
+    for (const x of rows) {
+      const f = x.f, m = f.metrics || {}, md = f.market_data || {};
+      const r = el('button', { class: 'cotr', 'aria-pressed': S.co === x.id, 'data-co': x.id, onclick: () => selectCo(x.id) });
+      const g = (f.guidance || []).find(z => z.until);
+      r.append(el('span', { class: 'cn' }, el('b', { class: 'mono' }, x.id), ' ', x.t.name),
+        el('span', null, riskPill(f.risk)),
+        el('span', { class: 'num' }, m.liquidity != null ? money(m.liquidity, m.currency) : '—', m.asof ? el('i', null, m.asof) : null),
+        el('span', { class: 'num' }, burnPair(m)),
+        el('span', { class: 'num' }, x.r.self ? '自给' : x.r.end ? `${monTxt(x.r.months)}` : '—', x.r.end && !x.r.self ? el('i', null, `到 ${fmtD(x.r.end).slice(0, 7)} · ${x.r.how}`) : null),
+        el('span', null, g ? (g.until.kind === '12m' ? '只说了“至少 12 个月”' : g.until.label) : '—'),
+        el('span', { class: 'ev' }, x.vs.next ? `${labelOf(x.vs.next)} · ${compactWin(x.vs.next)}` : '—', x.vs.k === 'after' || x.vs.k === 'cross' ? el('i', { class: 'bad' }, `${x.vs.t}：${labelOf(x.vs.e)} · ${compactWin(x.vs.e)}`) : null),
+        el('span', { class: 'num' }, pct(f.dilution_1y)),
+        el('span', { class: 'num' }, md.mcap != null ? money(md.mcap, md.ccy) : '—'),
+        el('span', { class: 'num' }, md.cash_to_mcap != null ? md.cash_to_mcap.toFixed(0) + '%' : '—'));
+      tbl.append(r);
+    }
+  }
+  fill();
+}
+function coRules(){
+  const box = el('div', { class: 'src corules' });
+  const t = el('table'); t.innerHTML = '<tr><th>指标</th><th>怎么算</th><th>从哪来</th></tr>' + (FD.metrics || []).map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.how)}</td><td>${esc(m.src || '')}</td></tr>`).join('');
+  box.append(t);
+  const ul = el('ul'); for (const r of FD.risk_rules || []) ul.append(el('li', null, r)); box.append(el('p', { class: 'note' }, '分级规则：'), ul);
+  if ((FD.sources || []).length) {
+    const t2 = el('table'); t2.innerHTML = '<tr><th>来源</th><th>给什么</th><th>频率</th><th>可信度</th></tr>' + FD.sources.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.gives)}</td><td>${esc(x.freq || '')}</td><td>${esc(x.grade || '')}</td></tr>`).join('');
+    box.append(t2);
+  }
+  const fx = FD.fx || {};
+  if (fx.usdcny && fx.usdcny.rate) box.append(el('p', { class: 'note' }, `汇率（${fx.usdcny.source || ''} ${fx.usdcny.date || ''}）：1 美元 = ${fx.usdcny.rate} 元 = ${(fx.usdhkd || {}).rate || '—'} 港元`));
+  return box;
+}
+// 小图：季末可用资金（柱）、单季经营现金流（正负柱，零线居中）
+function coBars(series, key, ccy, signed){
+  const pts = series.filter(p => p[key] != null); if (pts.length < 2) return null;
+  const W = 380, H = 80, L = 4, R = 4, T = 14, B = 16;
+  const vals = pts.map(p => p[key]), hi = Math.max(0, ...vals), lo = Math.min(0, ...vals), span = (hi - lo) || 1;
+  const s = sv('svg', { width: '100%', viewBox: `0 0 ${W} ${H}`, class: 'cobars', role: 'img' });
+  const bw = (W - L - R) / pts.length, zero = T + (H - T - B) * hi / span;
+  const sc = v => (H - T - B) * Math.abs(v) / span;
+  s.append(sv('line', { x1: L, x2: W - R, y1: zero, y2: zero, class: 'cozero' }));
+  pts.forEach((p, i) => {
+    const v = p[key], h = Math.max(1, sc(v)), x = L + i * bw + 2;
+    const r = sv('rect', { x, width: Math.max(2, bw - 4), y: v >= 0 ? zero - h : zero, height: h, rx: 2, fill: signed ? (v >= 0 ? 'var(--good)' : 'var(--bad)') : 'var(--ink-2)', 'fill-opacity': i === pts.length - 1 ? 0.9 : 0.5 });
+    const tt = sv('title', {}); tt.textContent = `${p.fp}（${p.end}）：${money(v, ccy)}`; r.append(tt); s.append(r);
+    if (i === 0 || i === pts.length - 1) { const tx = sv('text', { x: x + (bw - 4) / 2, y: H - 3, 'text-anchor': 'middle', class: 'coax' }); tx.textContent = p.fp; s.append(tx); }
+  });
+  const last = pts[pts.length - 1], lx = sv('text', { x: W - R, y: 10, 'text-anchor': 'end', class: 'coval' }); lx.textContent = '最近 ' + money(last[key], ccy); s.append(lx);
+  return s;
+}
+function coSpark(weekly, ccy){
+  if (!weekly || weekly.length < 8) return null;
+  const W = 380, H = 70, T = 12, B = 14, v = weekly.map(w => w[1]), lo = Math.min(...v), hi = Math.max(...v);
+  const X = i => 4 + i / (weekly.length - 1) * (W - 8), Y = p => T + (hi - p) / ((hi - lo) || 1) * (H - T - B);
+  const s = sv('svg', { width: '100%', viewBox: `0 0 ${W} ${H}`, class: 'cobars', role: 'img' });
+  s.append(sv('path', { d: weekly.map((w, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(w[1]).toFixed(1)).join(''), fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2 }));
+  for (const [i, a] of [[0, 'start'], [weekly.length - 1, 'end']]) { const tx = sv('text', { x: X(i), y: H - 2, 'text-anchor': a, class: 'coax' }); tx.textContent = weekly[i][0]; s.append(tx); }
+  const tx = sv('text', { x: 4, y: 10, class: 'coval' }); tx.textContent = `最近 ${weekly[weekly.length - 1][1]}（${CCY[ccy] || ccy}）· 区间 ${lo}–${hi}`; s.append(tx);
+  return s;
+}
+function coPanel(){
+  const c = $('#card'); c.innerHTML = ''; $('#app').classList.add('has-sel');
+  const f = FCO.get(S.co), t = TK.get(S.co) || { name: S.co };
+  const box = el('div', { class: 'vz copanel' }); c.append(box);
+  box.append(el('button', { class: 'x', 'aria-label': '关闭', title: '关闭（Esc）', onclick: () => selectCo(null) }, '×'));
+  box.append(el('h2', null, t.name), el('div', { class: 'note' }, [t.codes || S.co, t.en].filter(Boolean).join(' · ')));
+  if (!f) { box.append(el('p', { class: 'note' }, '资金层还没有这家公司。')); return; }
+  const m = f.metrics || {}, md = f.market_data || {}, r = coRun(f), evs = coEvents(S.co), vs = coVs(f, evs);
+  const head = el('div', { class: 'cohead' }, riskPill(f.risk), el('span', null, f.risk_why || f.note || ''));
+  box.append(head);
+  if (vs.k === 'after' || vs.k === 'cross') box.append(el('div', { class: 'coalert' }, `${vs.t}：${labelOf(vs.e)} ${(KIND[vs.e.kind] || {}).name || ''}（${fmtWin(vs.e)}），钱按${r.how}算到 ${fmtD(r.end).slice(0, 7)}。在那之前很可能要再融资（增发、借款或授权），或者削减开支。`));
+  for (const d of f.doubt || []) box.append(el('div', { class: 'coalert' }, '持续经营存疑（', d.form, ' ', d.date, '）：', el('q', null, d.text), ' ', el('a', { href: d.url, target: '_blank', rel: 'noopener' }, '原文')));
+  for (const d of f.doubt_past || []) box.append(el('div', { class: 'note' }, `更早一份 ${d.form}（${d.date}）写过“持续经营存疑”，最新一份没有再写。`, el('a', { href: d.url, target: '_blank', rel: 'noopener' }, ' 原文')));
+  if (f.risk) {
+    const kv = el('div', { class: 'cokv' });
+    const cell = (k, v, s) => kv.append(el('div', null, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v), s ? el('div', { class: 's' }, s) : null));
+    cell('可用资金', money(m.liquidity, m.currency), `${m.asof} · 现金 ${money(m.cash, m.currency)}${m.sti ? ' + 短期投资 ' + money(m.sti, m.currency) : ''}${m.lti ? ' + 长期投资 ' + money(m.lti, m.currency) : ''}`);
+    cell('月消耗', m.burn_4q > 0 ? money(m.burn_4q, m.currency) : '不烧钱', `近四季平均；近一季 ${m.burn_q > 0 ? money(m.burn_q, m.currency) : '不烧钱'}${m.half_yearly ? '（半年报）' : ''}`);
+    cell('跑道', r.self ? '自给' : monTxt(r.months), r.self ? '经营现金流为正' : r.end ? `到 ${fmtD(r.end)} · 按${r.how}` : '');
+    cell('有息债务', money(m.debt, m.currency), m.debt_note || (m.debt ? '资产负债表借款' : '资产负债表上没有借款'));
+    box.append(kv);
+  }
+  const gs = f.guidance || [];
+  if (gs.length) {
+    box.append(el('div', { class: 'sec' }, '公司自己说钱够用到'));
+    for (const g of gs) box.append(el('div', { class: 'coquote' }, el('b', null, g.until ? g.until.label : '原话'), '　', el('q', null, g.text), ' ', el('a', { href: g.url, target: '_blank', rel: 'noopener' }, `${g.form} ${g.date}`)));
+  }
+  if ((f.flags || []).length) { const ul = el('ul', { class: 'coflags' }); for (const x of f.flags) ul.append(el('li', null, x)); box.append(ul); }
+  const ser = m.series || [];
+  if (ser.length) {
+    const per = m.half_yearly ? '半年' : '季';
+    const a = coBars(ser, 'liq', m.currency, false), b = coBars(ser, 'cfo', m.currency, true);
+    if (a) box.append(el('div', { class: 'sec' }, `${per}末可用资金`), a);
+    if (b) box.append(el('div', { class: 'sec' }, `单${per}经营现金流`, el('small', null, '负 = 消耗')), b);
+  }
+  box.append(el('div', { class: 'sec' }, '融资'));
+  const kv2 = el('div', { class: 'cokv' });
+  const cell2 = (k, v, s) => kv2.append(el('div', null, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v), s ? el('div', { class: 's' }, s) : null));
+  cell2('近四季股权融资', m.equity_in_4q == null ? '—' : money(m.equity_in_4q, m.currency), '现金流量表：发行股票所得');
+  cell2('近四季借款所得', m.debt_in_4q == null ? '—' : money(m.debt_in_4q, m.currency), '可转债、贷款');
+  cell2('一年稀释', pct(f.dilution_1y), m.shares_m ? `股本 ${m.shares_m.toFixed(1)} 百万股` : '');
+  box.append(kv2);
+  const fe = f.events || [];
+  if (fe.length) {
+    const ul = el('div', { class: 'coevs' });
+    for (const e of fe.slice(0, 10)) ul.append(el('div', null, el('span', { class: 'mono' }, e.date), ' ', el('b', null, e.form), ' ', e.what || e.type || '', ' ', e.url ? el('a', { href: e.url, target: '_blank', rel: 'noopener' }, '原文') : null));
+    box.append(el('details', null, el('summary', null, `融资相关申报（近 3 年 ${fe.length} 份，最近的在前）`), ul));
+  }
+  box.append(el('div', { class: 'sec' }, '市场'));
+  const kv3 = el('div', { class: 'cokv' });
+  const cell3 = (k, v, s) => kv3.append(el('div', null, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v), s ? el('div', { class: 's' }, s) : null));
+  cell3('市值', money(md.mcap, md.ccy), md.price_date ? `${md.price_date} · ${md.mcap_how || ''}` : (md.error || ''));
+  cell3('企业价值', md.ev == null ? '—' : money(md.ev, m.currency), '市值 + 债务 − 可用资金（报表币种）');
+  cell3('现金 / 市值', md.cash_to_mcap == null ? '—' : md.cash_to_mcap.toFixed(0) + '%', md.cash_to_mcap > 80 ? '市场几乎只给现金估值' : '');
+  cell3('近一年股价', pct(md.chg_1y), md.ev_to_rev ? `企业价值 / 近四季收入 ${md.ev_to_rev}` : '');
+  box.append(kv3);
+  const sp = coSpark(md.weekly, md.ccy); if (sp) box.append(sp);
+  box.append(el('div', { class: 'sec' }, '接下来要揭晓', el('small', null, '点开回到时间带')));
+  if (evs.length) for (const e of evs.slice(0, 8)) box.append(evRow(e)); else box.append(el('div', { class: 'note' }, '没有登记这家公司自己的读出或审批。'));
+  box.append(el('div', { class: 'note' }, `数据：${f.source_kind || ''}${m.source ? ' · ' + m.source : ''} · 行情 ${md.source || ''} · 资金层 ${FD.asof}`));
+}
+function selectCo(id){
+  const was = !!S.co; S.co = id; writeHash();
+  if (was !== !!id) { $('#app').classList.toggle('has-sel', !!id); if (CO.fill) CO.fill(); }
+  for (const n of document.querySelectorAll('#cov [data-co]')) { if (n.classList.contains('cotr')) n.setAttribute('aria-pressed', n.dataset.co === id); else n.classList.toggle('on', n.dataset.co === id); }
+  renderCard();
+}
+function openCo(id){ if (RP.key) { RP.key = null; RP.pushed = false; $('#rp').hidden = true; } S.view = 'co'; S.sel = null; S.co = id; applyView(); writeHash(true); render(); }
+// 事件右侧面板：直接相关的公司，各一行资金情况
+function coFundLines(e){
+  const xs = (e.ex || []).filter(x => (x.k === 'own' || x.k === 'partner') && FCO.has(x.t) && FCO.get(x.t).risk);
+  if (!xs.length) return null;
+  const box = el('div', { class: 'cofund' });
+  for (const x of xs.slice(0, 4)) {
+    const f = FCO.get(x.t), r = coRun(f), m = f.metrics || {};
+    const after = !r.self && r.end && e._s && e._s > r.end, cross = !r.self && r.end && !after && (e._e || e._s) && (e._e || e._s) > r.end;
+    const b = el('button', { class: 'cofl', onclick: () => openCo(x.t), title: '看这家公司的资金' });
+    b.append(riskPill(f.risk), el('b', { class: 'mono' }, x.t), el('span', null, r.self ? '经营现金流为正' : `可用资金 ${money(m.liquidity, m.currency)} · 跑道到 ${r.end ? fmtD(r.end).slice(0, 7) : '—'}`),
+      after ? el('i', { class: 'bad' }, '这次揭晓在跑道之后') : cross ? el('i', { class: 'bad' }, '窗口跨过跑道终点') : null);
+    box.append(b);
+  }
+  return box;
+}
+
 // ---------- 说明：这是什么、数据到哪天、怎么维护、口径
 function renderAbout(){
   const s = $('#aboutv'); s.innerHTML = '';
   const H = (t, x) => s.append(el(t, null, x));
   const sb = $('#sub'); if (sb) sb.textContent = '说明';
-  H('h2', '四个页面');
+  H('h2', '五个页面');
   const ul = el('ul');
   for (const t of ['时间带：接下来 3 / 6 / 12 个月会揭晓什么。一行一个药，可以按领域、疾病、公司、机制分组；点一行看右侧详情，下方是同一群病人的成绩对比和获批 / 排队情况。',
     '日历：按月看。临床读出、审批与政策、行业会议、公司事件、我的日程五层可开关；只有时间窗的事件单独放在格子上方。',
     '结果：所有已揭晓的试验。每个试验一页，第一屏是成没成、每个主要终点是否显著、原文里写得小的不利信息。',
+    '公司：每家公司手里的钱够用多久（现金跑道、融资、市值），和它下一次读出或审批是否落在钱用完之前。点一行看这家公司。',
     '说明：就是这一页。'] ) ul.append(el('li', null, t));
   s.append(ul);
   s.append(el('p', null, '怎么回去：页面之间用顶栏切；右侧面板和结果页右上角都有 ×，按 Esc 或浏览器后退也能关。'));
   H('h2', '数据状态');
   const R = Object.values(RESULTS), M = DATA.meta;
   const t0 = el('table');
-  for (const [k, v] of [['数据截至', M.asof], ['构建时间', M.built], ['事件', `${EV.length} 个（未来 ${EV.filter(e => !e.past).length} 个）`], ['公司', `${DATA.tickers.length} 家`], ['结果页', `${R.length} 个（逐项核对 ${R.filter(r => !r.auto).length}，自动整理 ${R.filter(r => r.auto).length}）`], ['行业会议', `${(DATA.conf || []).length} 个`], ['读法', `${EV.filter(e => e.dg).length} 条`]]) t0.append(el('tr', null, el('th', null, k), el('td', null, v)));
+  for (const [k, v] of [['数据截至', M.asof], ['构建时间', M.built], ['事件', `${EV.length} 个（未来 ${EV.filter(e => !e.past).length} 个）`], ['公司', `${DATA.tickers.length} 家`], ['结果页', `${R.length} 个（逐项核对 ${R.filter(r => !r.auto).length}，自动整理 ${R.filter(r => r.auto).length}）`], ['行业会议', `${(DATA.conf || []).length} 个`], ['读法', `${EV.filter(e => e.dg).length} 条`], ['资金层', FD ? `截至 ${FD.asof}，${FD.companies.filter(c => c.risk).length} 家有数（共 ${FD.companies.length} 家）` : '没有快照']]) t0.append(el('tr', null, el('th', null, k), el('td', null, v)));
   s.append(t0);
   H('h2', '怎么维护');
   const ul2 = el('ul');
@@ -1854,6 +2224,7 @@ function renderAbout(){
   const t2 = el('table'); t2.innerHTML = '<tr><th>依据</th><th>说明</th></tr>' + Object.entries(BASIS).map(([k, v]) => `<tr><td>${esc(v.name)}</td><td>${esc(v.desc)}</td></tr>`).join(''); s.append(t2);
   H('h2', '推算规则');
   const t3 = el('table'); t3.innerHTML = '<tr><th>规则</th><th>月数</th><th>理由</th></tr>' + Object.entries(DATA.rules.lags).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="mono">${v.min}–${v.max}</td><td>${esc(v.why)}</td></tr>`).join(''); s.append(t3);
+  if (FD) { H('h2', '资金口径'); s.append(coRules()); }
   H('h2', '数据源');
   const t4 = el('table'); t4.innerHTML = '<tr><th>来源</th><th>给什么</th><th>频率</th><th>状态</th></tr>' + DATA.sources.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.gives)}</td><td>${esc(x.freq || '')}</td><td>${esc(x.status || '')}</td></tr>`).join(''); s.append(t4);
   const iss = DATA.issues || [];
@@ -1901,6 +2272,7 @@ function detailFold(e){
       for (const x of xs.slice(0, 14)) g.append(tkChip(x));
       box.append(g);
     }
+    const fl = coFundLines(e); if (fl) box.append(el('div', { class: 'exg' }, el('div', { class: 'h' }, '直接相关公司的钱（点开看公司页）'), fl));
   }
   const srcs = (e.src || []).filter(s => s.u || s.n);
   if (srcs.length) {
@@ -1918,11 +2290,12 @@ async function initLive(){
   if (!window.claude || !window.claude.use) return;
   try { const db = await window.claude.use('db'); if (db) { FB.db = db; db.doc('profile/watch').onSnapshot(d => { if (d.exists && Array.isArray((d.data() || {}).drugs)) { WL.drugs = d.data().drugs; try { localStorage.setItem('cat-watch', JSON.stringify(WL)); } catch (err) {} if (S.view === 'six') renderSix(); } }, () => {}); } } catch (err) {}
 }
-window.__cat = { get cal(){ return CAL; }, parseG, renderCal, select: id => select(id), setView: v => setView(v), openResult: k => openResult(k) };
+window.__cat = { get cal(){ return CAL; }, parseG, renderCal, select: id => select(id), setView: v => setView(v), openResult: k => openResult(k),
+  firstFunded: () => { const e = EV.find(e => !e.past && (e.ex || []).some(x => (x.k === 'own' || x.k === 'partner') && FCO.has(x.t) && FCO.get(x.t).risk)); return e ? e.id : null; } };
 
 readHash();
 $('#asof').textContent = '截至 ' + DATA.meta.asof;
-for (const b of document.querySelectorAll('.nav button')) b.addEventListener('click', () => { if (S.view !== b.dataset.view) setView(b.dataset.view); else if (S.sel || RP.key) { closeResult(); select(null); } });
+for (const b of document.querySelectorAll('.nav button')) b.addEventListener('click', () => { if (S.view !== b.dataset.view) setView(b.dataset.view); else if (S.co) selectCo(null); else if (S.sel || RP.key) { closeResult(); select(null); } });
 applyView(); render();
 if (S.openR) openResult(S.openR);
 initLive();

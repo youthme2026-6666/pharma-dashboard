@@ -24,6 +24,8 @@ jobs:
         run: python3 cat.py sync ctgov
       - name: 公司数据（同仓库的 agent 维护的 100 家）
         run: python3 cat.py pull-dashboard .. || true
+      - name: 资金层（同仓库 agent/funding 每个交易日生成：现金跑道、融资、市值）
+        run: python3 cat.py pull-funding ../agent/funding/out/funding.json || true
       - name: 重建
         run: python3 cat.py build && python3 -m unittest discover -s tests -t . 
       - name: 有变化才提交
@@ -31,11 +33,12 @@ jobs:
           git config user.name "catalyst-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           changed=0
-          for f in data/_ctgov_snapshot.json data/tickers.json; do
+          for f in data/_ctgov_snapshot.json data/tickers.json data/_funding.json; do
             if [ -e "$f" ] && [ -n "$(git status --porcelain -- "$f")" ]; then changed=1; fi
           done
-          if [ "$changed" != 1 ]; then echo "登记号和公司清单都没有变化，不提交"; exit 0; fi
-          git add data/_ctgov_snapshot.json data/tickers.json dist/site dist/catalysts.html dist/catalysts.ics
+          if [ "$changed" != 1 ]; then echo "登记号、公司清单和资金层都没有变化，不提交"; exit 0; fi
+          git add data/_ctgov_snapshot.json data/tickers.json dist/site
+          if [ -e data/_funding.json ]; then git add data/_funding.json; fi dist/catalysts.html dist/catalysts.ics
           if [ -e dist/ctgov_changes.json ]; then git add dist/ctgov_changes.json; fi
           git commit -m "催化剂：登记号每日同步 $(date -u +%F)"
           git pull --rebase origin main
