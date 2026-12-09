@@ -36,17 +36,59 @@ def load_cfg(root):
         return json.load(f)
 
 
+SHRINK_FILES = ("income", "balance", "cashflow")
+KEY_COLS = {"income": ("fiscal_year", "fiscal_period"), "cashflow": ("fiscal_year", "fiscal_period"), "balance": ("period_end",)}
+META_COLS = {"fiscal_year", "fiscal_period", "period_start", "period_end", "months", "currency", "unit", "basis", "source"}
+
+
+CORE_COLS = {"revenue", "cost_of_sales", "gross_profit", "operating_income", "net_income", "net_income_parent",
+             "total_assets", "total_liabilities", "total_equity", "cash_and_sti", "cfo"}
+
+
+def shrinkage(before, after):
+    """三张报表里：以前有的期间这次没有了，或以前有数的核心格子（营收、成本、利润、总资产、现金、经营现金流……）这次变空了。
+    返回 (必须挡住的说明, 只提醒的说明)：其他格子变空只提醒，不挡新数据。"""
+    out, soft = [], []
+    for n in SHRINK_FILES:
+        key = KEY_COLS[n]
+        old = {tuple(str(r.get(k) or "") for k in key): r for r in before.get(n) or []}
+        new = {tuple(str(r.get(k) or "") for k in key): r for r in after.get(n) or []}
+        gone = sorted(k for k in old if k not in new)
+        if gone:
+            out.append("%s 少了 %d 期（%s）" % (n, len(gone), "、".join(" ".join(k) for k in gone[:4])))
+        hard, light = [], []
+        for k in old.keys() & new.keys():
+            for c, v in old[k].items():
+                if c in META_COLS or v in (None, ""):
+                    continue
+                if new[k].get(c) in (None, ""):
+                    (hard if c in CORE_COLS else light).append("%s %s" % (" ".join(k), c))
+        if hard:
+            out.append("%s 有 %d 个核心格子由有数变空（%s）" % (n, len(hard), "、".join(sorted(hard)[:4])))
+        if light:
+            soft.append("%s 有 %d 个格子由有数变空（%s）" % (n, len(light), "、".join(sorted(light)[:4])))
+    return out, soft
+
+
 def apply(co, res, ctx):
     """把适配器返回的统一格式行写入 data/<公司>/；统一格式核对不过就不写。"""
     if not res.ok or not res.rows:
         return
     d = ctx.data_dir(co["id"])
     st = UnifiedStore(d)
+    before = {n: [dict(r) for r in st.rows[n]] for n in SHRINK_FILES}
     for name, rows in res.rows.items():
         (st.replace if res.replace else st.upsert)(name, rows)
     probs = st.problems()
     if probs:
         res.error("统一格式核对没通过，本次不写入", "；".join(probs[:8]))
+        return
+    lost, soft = shrinkage(before, st.rows)
+    if soft:
+        res.warnings.append("和上次相比：" + "；".join(soft[:4]))
+    if lost:
+        # 以前有的期间没了、以前有数的格子变空：多半是这次取数出了问题（网络、提取规则改版），不是公司改了报表
+        res.error("和上次相比少了数据，本次不写入（请检查取数）", "；".join(lost[:8]))
         return
     changed = st.save()
     latest = st.latest("income")

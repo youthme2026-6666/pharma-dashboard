@@ -26,7 +26,7 @@ from . import sec_xbrl as X
 from .base import Result
 
 FIRST_YEAR = 2021                 # 从 2021 财年开始补数据
-EXTRACT_VERSION = 5               # 收入构成提取规则的版本；改了提取规则就加 1，旧申报会重新下载、重新拆
+EXTRACT_VERSION = 6               # 收入构成提取规则的版本；改了提取规则就加 1，旧申报会重新下载、重新拆
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SEG_FILE = "sec_segments.json"
 LLY = {"id": "lly", "cik": "0000059478", "ticker": "LLY"}
@@ -656,6 +656,9 @@ class Run:
             if u.get("revenue") is not None:
                 stmt_rev[(u["start"], u["end"])] = u["revenue"]
         n = 0
+        # “companyfacts 里有没有这份申报 / 这个数”要拿纯 companyfacts 比，不能拿已经补进旧提取结果的 self.f 比：
+        # 否则重新拆（提取规则改版）时，以前补进来的数会被当成 companyfacts 已有而不再补，数据就丢了（2026-12-09 Alnylam、赛默飞、查尔斯河）
+        base = F.Facts(self._cf) if hasattr(self, "_cf") else self.f
         for fl in filings:
             old = done.get(fl["accn"])
             if old and old.get("v") == EXTRACT_VERSION:
@@ -665,12 +668,12 @@ class Run:
                         [OP_TAG, start, end, val, "money"] for (start, end), val in sorted(op.items())]
                 continue
             ext, plain = extract_filing(self.sec, self.info["cik"], fl, stmt_rev, exclude)
-            missing = fl["accn"] not in self.f.filings
+            missing = fl["accn"] not in base.filings
             extra = []
             for tag, periods in plain.items():
                 for (start, end), (val, kind) in periods.items():
                     if missing or tag.startswith(("ext:", "calc:")) or (tag in ("CostOfGoodsAndServicesSold", "CostOfRevenue") and
-                                   not any(r[1] == fl["accn"] for r in self.f.by_tag.get(tag, {}).get((start, end), []))):
+                                   not any(r[1] == fl["accn"] for r in base.by_tag.get(tag, {}).get((start, end), []))):
                         extra.append([tag, start, end, val, kind])
             if missing:
                 self.res.notes.append(("数据说明", ["companyfacts 里没有 %s %s（%s），已用这份申报的 XBRL 实例补上" % (

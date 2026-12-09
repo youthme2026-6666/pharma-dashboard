@@ -199,3 +199,25 @@ class TestBudget(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestShrinkage(unittest.TestCase):
+    """写入前和上次比：期间没了、核心格子变空要挡住；其他格子变空只提醒（2026-12-09 重新拆申报时丢了数据）。"""
+
+    def test_rules(self):
+        from agent.core.run import shrinkage
+        old = {"income": [{"fiscal_year": "2026", "fiscal_period": "Q1", "revenue": "1167.2", "eps_diluted": "1.5"},
+                          {"fiscal_year": "2026", "fiscal_period": "Q2", "revenue": "1290.9", "eps_diluted": "1.2"}],
+               "balance": [{"period_end": "2026-03-31", "total_assets": "5129.5"}], "cashflow": []}
+        same = {k: [dict(r) for r in v] for k, v in old.items()}
+        self.assertEqual(shrinkage(old, same), ([], []))
+        lost = {"income": [{"fiscal_year": "2026", "fiscal_period": "Q1", "revenue": "", "eps_diluted": "1.5"},
+                           {"fiscal_year": "2026", "fiscal_period": "Q2", "revenue": "1290.9", "eps_diluted": ""}],
+                "balance": [], "cashflow": []}
+        hard, soft = shrinkage(old, lost)
+        self.assertTrue(any("balance 少了 1 期" in x for x in hard))
+        self.assertTrue(any("核心格子" in x and "revenue" in x for x in hard))
+        self.assertTrue(any("eps_diluted" in x for x in soft))
+        grown = {k: [dict(r) for r in v] for k, v in old.items()}
+        grown["income"].append({"fiscal_year": "2026", "fiscal_period": "Q3", "revenue": "1458.1"})
+        self.assertEqual(shrinkage(old, grown), ([], []))
