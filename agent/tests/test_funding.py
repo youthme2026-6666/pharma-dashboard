@@ -80,3 +80,20 @@ class Dash(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Quarters(unittest.TestCase):
+    def test_fill_from_financing(self):
+        cf = [{"period_end": "2024-12-31", "cfo": -48.7, "months": 3}]
+        fin = [{"end": "2024-12-31", "fp": "Q4", "cfo": -48.0}, {"end": "2026-09-30", "fp": "Q3", "cfo": -120.0, "accn": ["a", "b"]}]
+        q = B._quarters_cfo(cf, fin)
+        self.assertEqual([r["period_end"] for r in q], ["2024-12-31", "2026-09-30"])
+        self.assertEqual(q[0]["cfo"], -48.7)          # 构建器有的季度用构建器的
+        self.assertEqual(q[1]["cfo"], -120.0)
+
+    def test_floor_guidance_not_used(self):
+        import datetime as dt
+        g = [{"until": {"s": "2027-11-01", "e": "2027-11-30", "kind": "12m", "label": "x"}}]
+        rw = {"4q": {"months": 9, "left": 8}, "q": {"months": 20, "left": 19}}
+        self.assertEqual(B.risk({}, rw, [], g, dt.date(2026, 12, 9))[0], "紧")
+

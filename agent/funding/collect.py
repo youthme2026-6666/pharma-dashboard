@@ -129,7 +129,8 @@ def _equity(facts, key, accn):
 
 
 def cash_flow_extra(facts, cal):
-    """单季（和全年）的融资现金流、股权 / 债务融资所得、研发费用。期间和申报跟经营现金流一致。"""
+    """单季（和全年）的经营现金流、融资现金流、股权 / 债务融资所得、研发费用。期间和申报跟经营现金流一致。
+    经营现金流也在这里另算一遍：看板的报表构建器对个别公司会停在较早的年份（例如 Summit 只到 2024 年），资金层不能用旧的消耗。"""
     cfo_tags = F.CASHFLOW_MAP[0][1]
     rows, used_tags = [], set()
     for fy in cal:
@@ -142,7 +143,7 @@ def cash_flow_extra(facts, cal):
             if r is None:
                 continue
             accn = r[2]
-            v = {"_accn": accn, "_end": per[p][1], "_start": per[p][0]}
+            v = {"_accn": accn, "_end": per[p][1], "_start": per[p][0], "cfo": r[0] / 1e6}
             for k, tags in CF_TAGS.items():
                 x = _pick_in(facts, tags, per[p], accn)
                 v[k] = x[0] if x else (0.0 if k == "debt_in" else None)
@@ -158,7 +159,7 @@ def cash_flow_extra(facts, cal):
             a, b = vals[cur], (vals[prev] if prev else None)
             row = {"fy": fy[0], "fp": q, "start": a["_start"] if b is None else F._next_day(b["_end"]), "end": a["_end"],
                    "accn": [a["_accn"]] + ([b["_accn"]] if b else []), "derived": b is not None}
-            for k in ("cff", "debt_in", "equity_in", "rnd"):
+            for k in ("cfo", "cff", "debt_in", "equity_in", "rnd"):
                 x, y = a.get(k), (b.get(k) if b else 0.0)
                 row[k] = round(x - y, 3) if x is not None and y is not None else None
             rows.append(row)
