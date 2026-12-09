@@ -33,7 +33,8 @@ class TestRegistry(unittest.TestCase):
         reg = RG.load(ROOT)
         self.assertEqual(RG.problems(reg), [])
         self.assertEqual(RG.get(reg, "lly")["status"], "active")
-        self.assertEqual(len(reg["companies"]), 77)
+        self.assertEqual(len(reg["companies"]), 85)
+        self.assertEqual(len([c for c in reg["companies"] if c["batch"] == 4]), 8)       # 2026-12-09：催化剂关注的美股中小型生物科技
         self.assertEqual(len([c for c in reg["companies"] if c["batch"] == 1]), 29)
         self.assertEqual(RG.ticker(RG.get(reg, "hengrui")), "600276 / 01276.HK")
 

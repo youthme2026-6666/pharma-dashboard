@@ -53,3 +53,13 @@ class FundsPage(unittest.TestCase):
         self.assertEqual((e["id"], e["sec_ticker"], e["quote"]), ("JNJ", "JNJ", "jnj.us"))
         ids = [c["id"] for c in U.load()]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_match(self):
+        common = {"by_id": {"SMMT": {"id": "SMMT", "dash": None}, "JNJ": {"id": "JNJ", "dash": "jnj"}, "0853.HK": {"id": "0853.HK", "dash": None}}}
+        smmt = {"id": "smmt", "listings": [{"exchange": "NASDAQ", "code": "SMMT"}]}
+        self.assertEqual(FD.match(smmt, {}, common)["id"], "SMMT")
+        mp = {"id": "microport", "listings": [{"exchange": "HKEX", "code": "00853"}]}
+        self.assertEqual(FD.match(mp, {}, common)["id"], "0853.HK")
+        other = {"id": "jnj2", "listings": [{"exchange": "NYSE", "code": "JNJ"}]}
+        self.assertIsNone(FD.match(other, {}, common))          # 已经登记给别的看板 id 的不借用
+

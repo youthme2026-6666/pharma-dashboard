@@ -25,8 +25,24 @@ def load_funding(root):
     with open(path, encoding="utf-8") as f:
         doc = json.load(f)
     by_dash = {c["dash"]: c for c in doc.get("companies", []) if c.get("dash")}
-    common = {"asof": doc.get("asof"), "thresholds": doc.get("thresholds") or {}, "fx": doc.get("fx") or {}}
+    common = {"asof": doc.get("asof"), "thresholds": doc.get("thresholds") or {}, "fx": doc.get("fx") or {},
+              "by_id": {c["id"]: c for c in doc.get("companies", [])}}
     return by_dash, common
+
+
+def match(co, by_dash, common):
+    """看板公司 → 资金层条目：先按看板 id；资金层还没登记看板 id 时（刚接入的公司），按上市代码对（美股代码、0853.HK、603259.SH）。"""
+    if co["id"] in by_dash:
+        return by_dash[co["id"]]
+    by_id = common.get("by_id") or {}
+    for l in co.get("listings") or []:
+        ex, code = l.get("exchange"), str(l.get("code") or "")
+        key = code.upper() if ex in ("NYSE", "NASDAQ") else "%s.HK" % code.lstrip("0").zfill(4) if ex == "HKEX" else \
+            "%s.%s" % (code, {"SSE": "SH", "SZSE": "SZ"}.get(ex, ""))
+        f = by_id.get(key)
+        if f and not f.get("dash"):
+            return f
+    return None
 
 
 def _num(v):

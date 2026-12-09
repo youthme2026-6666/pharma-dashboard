@@ -149,7 +149,7 @@ def build(root, out_dir, reg, updated, data_root=None):
             continue
         try:
             hub = ("../../hub/#" + hub_keys[co["id"]]) if co["id"] in hub_keys else None
-            funds = FD.page_rows(src, funding.get(co["id"]), funding_common)
+            funds = FD.page_rows(src, FD.match(co, funding, funding_common), funding_common)
             if co["source"] == "lilly_deep":
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary, hub=hub, funds=funds)
             else:
