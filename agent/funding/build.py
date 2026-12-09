@@ -196,14 +196,15 @@ def sec_metrics(sec):
     debt4 = sum(r.get("debt_in") or 0 for r in fin4) if fin4 else None
     eq_unknown = [("%s %s" % (r.get("fy"), r.get("fp"))) for r in fin4 if r.get("equity_in") is None]
     eq_proxy = [("%s %s" % (r.get("fy"), r.get("fp"))) for r in fin4 if r.get("equity_proxy")]
-    # 近四季融资活动现金流净额比认出的股权 + 借款所得还多：多出来的多半是用公司自定义科目申报的增发（companyfacts 里没有）
+    # 还在消耗现金的公司：近四季融资活动现金流净额比认出的股权 + 借款所得还多一截，多出来的是用别的科目（多半是公司自定义科目，
+    # companyfacts 里没有）申报的增发或借款。自给的大公司不提示（发债、商业票据多，这一项不是看点）
     cff4 = sum(_f(r.get("cff")) or 0 for r in fin4) if fin4 and all(r.get("cff") is not None for r in fin4) else None
     eq_missing = None
-    if cff4 is not None and not eq_unknown:
+    if cff4 is not None and not eq_unknown and cfo4 is not None and cfo4 < 0:
         gap = cff4 - (eq4 or 0) - (debt4 or 0)
         if gap > max(50.0, 0.1 * (liq or 0)):
-            eq_missing = "近四季融资活动现金流净额 %.0f 百万，比认出的股权融资 %.0f + 借款 %.0f 多 %.0f：可能有用公司自定义科目申报的增发没认出，近四季股权融资偏少，看原文" % (
-                cff4, eq4 or 0, debt4 or 0, gap)
+            eq_missing = ("近四季融资活动现金流净额 %.0f 百万，比认出的股权融资 %.0f + 借款 %.0f 多 %.0f：有融资流入没认出"
+                          "（增发或借款用了别的科目），近四季股权融资可能偏少，看原文" % (cff4, eq4 or 0, debt4 or 0, gap))
     rnd4 = sum(r.get("rnd") or 0 for r in fin4) if len(fin4) == 4 and all(r.get("rnd") is not None for r in fin4) else None
     inc = [r for r in sec.get("income") or [] if str(r.get("months")) == "3"]
     inc = sorted(inc, key=lambda r: r["period_end"])[-4:]
@@ -242,7 +243,8 @@ def sec_metrics(sec):
         "equity_in_4q": r1(eq4), "debt_in_4q": r1(debt4), "rnd_4q": r1(rnd4), "revenue_4q": r1(rev4),
         "shares_m": sh_now, "shares_m_1y": sh_then, "cover_shares": cover or None, "series": series,
         "equity_note": ("股权融资所得比融资活动现金流还多，请看原文核对（%s）" % "；".join(bad_eq[-3:])) if bad_eq else None,
-        "equity_gaps": ([("%s 的股权融资所得认不出（年初至今的科目前后不一致，或只有累计数），近四季股权融资不给合计" % "、".join(eq_unknown))] if eq_unknown else []) +
+        "equity_gaps": ([("%s 的股权融资所得认不出（年初至今的科目前后不一致，或只有累计数），近四季股权融资不给合计" % "、".join(eq_unknown))]
+                        if eq_unknown and cfo4 is not None and cfo4 < 0 else []) +
                        ([("%s 的股权融资按融资活动现金流净额计（申报里没有能用的增发所得科目，这几期没有借款）" % "、".join(eq_proxy))] if eq_proxy else []) +
                        ([eq_missing] if eq_missing else []),
         "fin_tags": sec.get("financing_tags") or [], "cfo_stale": cfo_stale, "cfo_last": last["period_end"] if last else None,
