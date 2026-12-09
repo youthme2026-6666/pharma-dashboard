@@ -208,7 +208,9 @@ def sec_metrics(sec):
     return {
         "asof": b["period_end"], "source": b.get("source"), "currency": sec.get("currency", "USD"),
         "cash": r1(cash), "sti": r1(sti), "sti_note": sti_note, "lti": r1(lti), "lti_tag": b.get("lti_tag"), "liquidity": r1(liq),
-        "debt": r1(_f(b.get("total_debt")) or 0.0), "burn_q": r1(burn_q), "burn_4q": r1(burn_4q),
+        "debt": r1(_f(b.get("total_debt")) if _f(b.get("total_debt")) is not None else (_f(b.get("debt_alt")) or 0.0)),
+        "debt_note": ("债务取自 %s" % " + ".join(b.get("debt_alt_tags") or [])) if _f(b.get("total_debt")) is None and _f(b.get("debt_alt")) else None,
+        "burn_q": r1(burn_q), "burn_4q": r1(burn_4q),
         "burn_q_period": last["period_end"] if last else None, "cfo_4q": r1(cfo4),
         "equity_in_4q": r1(eq4), "debt_in_4q": r1(debt4), "rnd_4q": r1(rnd4), "revenue_4q": r1(rev4),
         "shares_m": sh_now, "shares_m_1y": sh_then, "cover_shares": cover or None, "series": series,
@@ -252,6 +254,13 @@ def sec_texts(sec):
         g = parse_guidance(s, latest["date"])
         guide.append({"text": s, "url": latest["url"], "form": latest["form"], "date": latest["date"], "until": g})
     guide.sort(key=lambda g: (g["until"] is None, (g["until"] or {}).get("kind") == "12m"))
+    seen, uniq = set(), []
+    for g in guide:
+        k = (g["until"] or {}).get("label") or g["text"][:80]
+        if k not in seen:
+            seen.add(k)
+            uniq.append(g)
+    guide = uniq
     for s in doubt_flag(latest.get("doubt")):
         doubt.append({"text": s, "url": latest["url"], "form": latest["form"], "date": latest["date"]})
     for t in texts[1:]:
@@ -349,15 +358,21 @@ def market(price, fx, m, co):
         out["price"] = _f(qf[3])
         t = qf[30] or ""
         out["price_date"] = "%s-%s-%s" % (t[:4], t[4:6], t[6:8]) if re.match(r"^\d{8}", t) else t[:10].replace("/", "-")
-    if us:
-        cover = (m or {}).get("cover_shares") or {}
-        shares = cover.get("shares_m") or (m or {}).get("shares_m")
-        if shares and out.get("price") is not None:
-            mcap = out["price"] * shares
-            out["mcap_how"] = "现价 × 封面流通股数（%s）" % (cover.get("date") or (m or {}).get("asof"))
-    elif qf and len(qf) > 45 and _f(qf[45]):
-        mcap = _f(qf[45]) * 100.0     # 腾讯行情第 45 项：总市值（亿元 / 亿港元）→ 百万
+    # 腾讯行情第 45 项：总市值，单位亿（A 股亿元、港股亿港元、美股亿美元；美股存托凭证已按 ADS 折算）→ 百万
+    if qf and len(qf) > 45 and _f(qf[45]):
+        mcap = _f(qf[45]) * 100.0
         out["mcap_how"] = "行情总市值"
+    if us and out.get("price") is not None:
+        # 美股再用“现价 × 10-Q / 10-K 封面流通股数”核一遍；封面超过一年的不用；存托凭证封面是普通股数，比不上，不核
+        cover = (m or {}).get("cover_shares") or {}
+        fresh = cover.get("date") and (dt.date.today() - _date(cover["date"])).days <= 370
+        if fresh and cover.get("shares_m"):
+            alt = out["price"] * cover["shares_m"]
+            if mcap is None:
+                mcap, out["mcap_how"] = alt, "现价 × 封面流通股数（%s）" % cover["date"]
+            elif not co.get("ads_ratio"):
+                gap = abs(alt / mcap - 1) * 100
+                out["mcap_check"] = {"alt": r1(alt), "gap_pct": r1(gap), "cover_date": cover["date"]}
     if mcap is not None:
         out["mcap"] = r1(mcap)
         rate = to_report_ccy(quote_ccy, (m or {}).get("currency") or quote_ccy, fx)
@@ -430,6 +445,15 @@ def risk(m, rw, doubt, guide, today):
     return "宽", "按%s，从今天起 24 个月以上" % how
 
 
+def slowdown(rw):
+    """近一季比近四季平均省很多（跑道长一半以上）：可能是一次性收入（里程碑、授权费），也可能真的在收缩。只提示，不改分级。"""
+    q, y = ((rw or {}).get("q") or {}), ((rw or {}).get("4q") or {})
+    if y.get("months") and (q.get("self_funded") or (q.get("months") and q["months"] > y["months"] * 1.5)):
+        return "近一季消耗明显放缓：按近一季算%s，按近四季 %.0f 个月（分级按近四季）" % (
+            "已不烧钱" if q.get("self_funded") else " %.0f 个月" % q["months"], y["months"])
+    return None
+
+
 def speedup(rw):
     q, f = (rw or {}).get("q") or {}, (rw or {}).get("4q") or {}
     if q.get("months") and f.get("months") and q["months"] < 0.7 * f["months"]:
@@ -476,12 +500,15 @@ def build(today=None):
         dil = None
         if m and m.get("shares_m") and m.get("shares_m_1y"):
             dil = r1((m["shares_m"] / m["shares_m_1y"] - 1) * 100)
-        delisted = [e for e in events if e["type"] in ("退市", "收购")]
+        delisted = [e for e in events if e["type"] == "退市"]
+        tender = [e for e in events if e["type"] == "收购"]
         rows.append({"id": co["id"], "name": co["name"], "en": co.get("en"), "group": co["group"], "market": co["market"],
                      "source_kind": src_kind, "note": note, "metrics": m, "runway": rw, "guidance": guide, "doubt": doubt,
                      "doubt_past": doubt_past,
                      "risk": tag, "risk_why": why, "dilution_1y": dil, "events": events[:40], "market_data": mk,
-                     "flags": (["近 3 年有退市 / 收购相关申报"] if delisted else []) + ([speedup(rw)] if speedup(rw) else []) +
+                     "flags": (["近 3 年有退市 / 注销登记申报（可能只涉及某一类证券，看原文）"] if delisted else []) +
+                              (["近 3 年有收购要约 / 合并相关申报（可能是它收购别人，看原文）"] if tender else []) +
+                              ([speedup(rw)] if speedup(rw) else []) + ([slowdown(rw)] if slowdown(rw) else []) +
                               (["SEC 数据有提醒：" + "；".join(sec.get("warnings")[:2])] if sec.get("warnings") else [])})
     doc = {"asof": today.isoformat(), "metrics": METRICS, "risk_rules": RISK_RULES, "fx": fx, "companies": rows}
     os.makedirs(OUT, exist_ok=True)

@@ -40,10 +40,14 @@ LTI_TAGS = ["LongTermInvestments", "MarketableSecuritiesNoncurrent", "AvailableF
             "DebtSecuritiesAvailableForSaleExcludingAccruedInterestNoncurrent", "HeldToMaturitySecuritiesNoncurrent",
             "DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLossNoncurrent", "LongTermMarketableSecurities"]
 # 看板的短期投资科目之外，资金层再找这些（看板没取到短期投资时用；同一份申报里取第一个有值的）
-STI_EXTRA = ["AvailableForSaleSecuritiesDebtSecuritiesCurrent", "DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent",
+STI_EXTRA = ["DebtSecuritiesCurrent", "AvailableForSaleSecuritiesDebtSecuritiesCurrent", "DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent",
              "AvailableForSaleSecuritiesCurrent", "HeldToMaturitySecuritiesCurrent",
              "DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLossCurrent", "MarketableSecuritiesCurrent",
              "ShortTermInvestments", "OtherShortTermInvestments", "AvailableForSaleSecurities", "MarketableSecurities"]
+# 看板没取到总债务时，资金层按组合找（同一份申报；一组里有几个加几个，取第一组有值的）
+DEBT_SETS = [["SecuredDebtCurrent", "SecuredLongTermDebt"], ["LongTermDebtCurrent", "LongTermDebtNoncurrent"],
+             ["ConvertibleNotesPayableCurrent", "ConvertibleNotesPayable"], ["ConvertibleDebtCurrent", "ConvertibleDebtNoncurrent"],
+             ["DebtCurrent", "LongTermDebtNoncurrent"], ["NotesPayableCurrent", "NotesPayable"], ["LongTermDebt"]]
 SHARES_TAGS = ["CommonStockSharesOutstanding"]
 CF_TAGS = {
     "cff": ["NetCashProvidedByUsedInFinancingActivities", "NetCashProvidedByUsedInFinancingActivitiesContinuingOperations"],
@@ -172,7 +176,14 @@ def balance_extra(facts, ends):
         lti = _pick_in(facts, LTI_TAGS, (None, end), accn)
         sti = _pick_in(facts, STI_EXTRA, (None, end), accn)
         sh = facts.pick(SHARES_TAGS, (None, end), "latest", accn)
-        out[end] = {"lti": round(lti[0], 3) if lti else None, "lti_tag": lti[1] if lti else None,
+        debt, debt_tags = None, []
+        for group in DEBT_SETS:
+            got = [(t, _pick_in(facts, [t], (None, end), accn)) for t in group]
+            got = [(t, x) for t, x in got if x and x[0] is not None]
+            if got:
+                debt, debt_tags = round(sum(x[0] for _, x in got), 3), [t for t, _ in got]
+                break
+        out[end] = {"debt_alt": debt, "debt_alt_tags": debt_tags, "lti": round(lti[0], 3) if lti else None, "lti_tag": lti[1] if lti else None,
                     "sti_alt": round(sti[0], 3) if sti else None, "sti_alt_tag": sti[1] if sti else None,
                     "shares_m": round(sh[0] / 1e6, 3) if sh and sh[1] else None}
     return out
