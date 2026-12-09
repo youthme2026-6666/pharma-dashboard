@@ -567,7 +567,7 @@ def build(today=None):
             m = dash_metrics(co["dash"])
             events = sec_events(sec) if sec.get("filings") else []
             src_kind = "财务看板（%s）" % ("SEC 20-F" if sec.get("kind") == "20-F" else "港交所 / 巨潮定期报告")
-            note = sec.get("note")
+            note = sec.get("note") or (sec.get("error") if not m else None)
         else:
             src_kind = "待接入"
             note = sec.get("error") or "不在财务看板里，港股 / A 股报表还没接入"
