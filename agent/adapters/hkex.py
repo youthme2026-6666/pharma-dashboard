@@ -122,7 +122,12 @@ def discover(company, ctx, http, state, res):
     sid = stock_id(company, ctx, http, state, res)
     fye = company.get("fiscal_year_end_month", 12)
     since, until = "%d0101" % P.FIRST_YEAR, (ctx.today + dt.timedelta(days=1)).strftime("%Y%m%d")
-    items = search(http, sid, since, until, title="results") + search(http, sid, since, until, searchType="1", t1code="40000")
+    items = []
+    for kw in ({"title": "results"}, {"searchType": "1", "t1code": "40000"}):
+        got = search(http, sid, since, until, **kw)
+        if len(got) >= 100:          # 披露易一次最多返回 100 条：到了上限说明可能有没列出的公告
+            res.warnings.append("披露易查询结果有 100 条（上限），可能还有没列出的业绩公告或报告，请检查")
+        items += got
     docs, seen, notices = {}, set(), []
     for it in items:
         link = it.get("FILE_LINK") or ""

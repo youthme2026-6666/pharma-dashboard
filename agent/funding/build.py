@@ -391,6 +391,18 @@ def dash_metrics(dash_id):
 
 
 # ---------------- 行情 ----------------
+STALE_DAYS = 14          # 日线最后一天比报价日期早这么多天：停牌或已退市（长假最多休市 9 天左右）
+
+
+def stale_flag(mk):
+    st = (mk or {}).get("stale")
+    if not st:
+        return []
+    if st.get("quote") is not None:
+        return ["行情停在 %s（之后没有成交，可能已退市或被收购）；现在的报价 %s 和最后收盘价对不上，不算市值" % (st["last_trade"], st["quote"])]
+    return ["停牌或停止交易：最后成交 %s，价格和市值按那天的收盘价" % st["last_trade"]]
+
+
 def market(price, fx, m, co):
     out = {"source": price.get("source"), "symbol": price.get("symbol")}
     if price.get("error"):
@@ -424,6 +436,17 @@ def market(price, fx, m, co):
     if qf and len(qf) > 45 and _f(qf[45]):
         mcap = _f(qf[45]) * 100.0
         out["mcap_how"] = "行情总市值"
+    # 日线停在两周以前：停牌或已退市。停牌股的报价照样带当天日期（微创医疗 2026-09-01 起停牌），价格和日期改用最后一个交易日；
+    # 报价和最后收盘价差 5% 以上（Arcellx 被收购退市后，代码上的报价是 0.069）说明报价不是这家公司的，不算市值
+    if hist and out.get("price_date") and (_date(out["price_date"]) - _date(hist[-1][0])).days > STALE_DAYS:
+        quote = out.get("price")
+        out["stale"] = {"last_trade": hist[-1][0], "quote_date": out["price_date"]}
+        out["price"], out["price_date"] = hist[-1][1], hist[-1][0]
+        if quote and hist[-1][1] and abs(quote / hist[-1][1] - 1) > 0.05:
+            out["stale"]["quote"] = quote
+            mcap = None
+            out.pop("mcap_how", None)
+            us = False                 # 也不用封面股数核
     if us and out.get("price") is not None:
         # 美股再用“现价 × 10-Q / 10-K 封面流通股数”核一遍；封面超过一年的不用；存托凭证封面是普通股数，比不上，不核
         cover = (m or {}).get("cover_shares") or {}
@@ -608,7 +631,8 @@ def build(today=None):
                      "source_kind": src_kind, "note": note, "metrics": m, "runway": rw, "guidance": guide, "doubt": doubt,
                      "doubt_past": doubt_past,
                      "risk": tag, "risk_why": why, "dilution_1y": dil, "events": events[:40], "market_data": mk,
-                     "flags": (["近 3 年有退市 / 注销登记申报（可能只涉及某一类证券，看原文）"] if delisted else []) +
+                     "flags": stale_flag(mk) +
+                              (["近 3 年有退市 / 注销登记申报（可能只涉及某一类证券，看原文）"] if delisted else []) +
                               (["近 3 年有收购要约 / 合并相关申报（可能是它收购别人，看原文）"] if tender else []) +
                               ([speedup(rw, half)] if speedup(rw, half) else []) + ([slowdown(rw, half)] if slowdown(rw, half) else []) +
                               (["经营现金流只取到 %s，比资产负债表旧，消耗和跑道仅供参考" % m["cfo_last"]] if m and m.get("cfo_stale") else []) +

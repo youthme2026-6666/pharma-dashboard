@@ -835,5 +835,48 @@ class TestCompanySpecificLines(unittest.TestCase):
         self.assertFalse(A.plausible("receivables", {"receivables": 50, "total_current_assets": 40}))
 
 
+class TestGrossProfitNotOnStatement(unittest.TestCase):
+    """IQVIA：利润表上没有毛利行，2021–2024 的 10-Q 把分部利润合计标成 GrossProfit（和 营收 − 营业成本 对不上）。"""
+
+    def facts(self):
+        def fact(val, start="2026-01-01", end="2026-03-31", accn="q-1", form="10-Q", filed="2026-05-01"):
+            return {"start": start, "end": end, "val": val, "accn": accn, "fy": 2026, "fp": "Q1", "form": form, "filed": filed}
+        cf = {"cik": 1, "entityName": "X", "facts": {"us-gaap": {
+            "Revenues": {"label": "", "units": {"USD": [fact(13000e6, "2025-01-01", "2025-12-31", "k-1", "10-K", "2026-02-01"),
+                                                       fact(3348e6)]}},
+            "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization": {"label": "", "units": {"USD": [fact(2293e6)]}},
+            "GrossProfit": {"label": "", "units": {"USD": [fact(731e6)]}},
+        }}}
+        return F.Facts(cf)
+
+    def test_unverified_mismatch_is_still_an_error(self):
+        from agent.core import schema as S
+        built = F.build_statements(self.facts(), 2021)
+        q1 = row(F.split_tol(built.rows)[0]["income"], "2026", "Q1")
+        self.assertEqual(q1["gross_profit"], 731.0)
+        self.assertEqual(built.mapper.gp_mismatch, {"q-1"})
+        self.assertTrue(S.problems("income", [q1]))                   # 没核对过就照样报错
+
+    def test_verified_not_on_statement(self):
+        built = F.build_statements(self.facts(), 2021, gp_off={"q-1"})
+        q1 = row(F.split_tol(built.rows)[0]["income"], "2026", "Q1")
+        self.assertEqual((q1["cost_of_sales"], q1["gross_profit"]), (2293.0, 1055.0))
+        self.assertIn("毛利 = 营收 − 营业成本", q1["source"])
+        self.assertTrue(any("利润表上没有毛利这一行" in n and "2026 Q1" in n for n in built.notes))
+        self.assertFalse(built.mapper.gp_mismatch)
+
+    def test_calc_linkbase_role(self):
+        stmt = "http://www.x.com/role/CONDENSEDCONSOLIDATEDSTATEMENTSOFINCOME"
+        seg = "http://www.x.com/role/SegmentInformationSummaryOfOperatingResultsDetails"
+        no_gp = {stmt: {"us-gaap:OperatingIncomeLoss": [("us-gaap:Revenues", 1.0), ("us-gaap:CostsAndExpenses", -1.0)]},
+                 seg: {"us-gaap:OperatingIncomeLoss": [("us-gaap:GrossProfit", 1.0)]}}
+        self.assertIs(X.gross_profit_on_statement(no_gp), False)      # 附注明细里的 GrossProfit 不算
+        has_gp = {stmt: {"us-gaap:GrossProfit": [("us-gaap:Revenues", 1.0), ("us-gaap:CostOfRevenue", -1.0)],
+                         "us-gaap:OperatingIncomeLoss": [("us-gaap:GrossProfit", 1.0)]}}
+        self.assertIs(X.gross_profit_on_statement(has_gp), True)
+        self.assertIsNone(X.gross_profit_on_statement({seg: no_gp[seg]}))   # 认不出利润表：不下结论
+        self.assertIsNone(X.gross_profit_on_statement({}))
+
+
 if __name__ == "__main__":
     unittest.main()
