@@ -97,3 +97,22 @@ class Quarters(unittest.TestCase):
         rw = {"4q": {"months": 9, "left": 8}, "q": {"months": 20, "left": 19}}
         self.assertEqual(B.risk({}, rw, [], g, dt.date(2026, 12, 9))[0], "紧")
 
+
+class Post(unittest.TestCase):
+    def test_after_quarter(self):
+        s = ["Subsequent to the quarter ended September 30, 2026, the Company received gross proceeds of $2.0 billion from AstraZeneca.",
+             "In October 2026, we received gross proceeds of $2.0 billion in connection with the closing of the AstraZeneca Equity Investment.",
+             "We may receive up to $500.0 million in milestone payments upon achievement of certain regulatory events.",
+             "In March 2026, we received net proceeds of $150.0 million from our public offering."]
+        p = B.parse_post(s, dt.date(2026, 9, 30))
+        self.assertEqual(p["amount"], 2000.0)
+        self.assertTrue(p["gross"])
+
+    def test_dated_and_old(self):
+        s = ["On October 5, 2026, the Company completed the closing and received $75.5 million.",
+             "On June 2, 2026, the Company completed an offering and received net proceeds of $90.0 million."]
+        self.assertEqual(B.parse_post(s, dt.date(2026, 9, 30))["amount"], 75.5)
+        self.assertIsNone(B.parse_post(s[1:], dt.date(2026, 9, 30)))
+        self.assertEqual(B.parse_post(["In October 2026, we received gross proceeds of $2.0 billion in connection with the closing."],
+                                      dt.date(2026, 9, 30))["amount"], 2000.0)
+
