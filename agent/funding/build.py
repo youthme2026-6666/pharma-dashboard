@@ -150,9 +150,14 @@ def doubt_flag(sentences):
 
 
 # ---------------- 一家公司：美股（SEC） ----------------
-def _quarters_cfo(cashflow):
-    q = [r for r in cashflow if str(r.get("months")) == "3" and _f(r.get("cfo")) is not None]
-    return sorted(q, key=lambda r: r["period_end"])
+def _quarters_cfo(cashflow, financing=None):
+    """单季经营现金流：先用看板报表构建器的；构建器缺的季度（常见于它停在较早年份），用资金层按原始申报相减的补上。"""
+    q = {r["period_end"]: dict(r) for r in cashflow if str(r.get("months")) == "3" and _f(r.get("cfo")) is not None}
+    for f in financing or []:
+        if f.get("fp") in ("Q1", "Q2", "Q3", "Q4") and _f(f.get("cfo")) is not None and f["end"] not in q:
+            q[f["end"]] = {"period_end": f["end"], "cfo": f["cfo"], "months": 3, "fiscal_year": f.get("fy"), "fiscal_period": f["fp"],
+                           "source": "资金层：SEC 原始申报 %s" % " − ".join(f.get("accn") or [])}
+    return [q[k] for k in sorted(q)]
 
 
 def sec_metrics(sec):
@@ -169,7 +174,7 @@ def sec_metrics(sec):
         base = (cash or 0) + sti
         sti_note = "短期投资取自 %s" % b.get("sti_alt_tag")
     liq = base + (lti or 0)
-    q = _quarters_cfo(sec.get("cashflow") or [])
+    q = _quarters_cfo(sec.get("cashflow") or [], sec.get("financing") or [])
     last = q[-1] if q else None
     last4 = q[-4:] if len(q) >= 4 else []
     burn_q = -_f(last["cfo"]) / 3 if last and _f(last["cfo"]) < 0 else (0.0 if last else None)
@@ -182,7 +187,9 @@ def sec_metrics(sec):
     rnd4 = sum(r.get("rnd") or 0 for r in fin4) if len(fin4) == 4 and all(r.get("rnd") is not None for r in fin4) else None
     inc = [r for r in sec.get("income") or [] if str(r.get("months")) == "3"]
     inc = sorted(inc, key=lambda r: r["period_end"])[-4:]
-    rev4 = sum(_f(r.get("revenue")) or 0 for r in inc) if len(inc) == 4 else None
+    rev4 = sum(_f(r.get("revenue")) or 0 for r in inc) if len(inc) == 4 and inc[-1]["period_end"] == b["period_end"] else None
+    # 经营现金流比资产负债表旧一个季度以上：消耗是旧的，跑道不可信
+    cfo_stale = bool(last) and (_date(b["period_end"]) - _date(last["period_end"])).days > 100
     # 稀释：资产负债表股本，取一年前（± 45 天）的一期
     sh_now, sh_then = _f(b.get("shares_m")), None
     d0 = _date(b["period_end"])
@@ -214,7 +221,7 @@ def sec_metrics(sec):
         "burn_q_period": last["period_end"] if last else None, "cfo_4q": r1(cfo4),
         "equity_in_4q": r1(eq4), "debt_in_4q": r1(debt4), "rnd_4q": r1(rnd4), "revenue_4q": r1(rev4),
         "shares_m": sh_now, "shares_m_1y": sh_then, "cover_shares": cover or None, "series": series,
-        "fin_tags": sec.get("financing_tags") or [],
+        "fin_tags": sec.get("financing_tags") or [], "cfo_stale": cfo_stale, "cfo_last": last["period_end"] if last else None,
     }
 
 
@@ -432,7 +439,7 @@ def risk(m, rw, doubt, guide, today):
     left = base.get("left") if base.get("left") is not None else q.get("left")
     how = "近四季平均" if f.get("left") is not None else "近一季"
     for g in guide or []:
-        if g.get("until"):
+        if g.get("until") and g["until"].get("kind") != "12m":   # “申报后至少 12 个月”只是会计下限，不拿来放宽
             gl = (_date(g["until"]["e"]) - today).days / 30.4375
             if left is None or gl > left:      # 公司指引比我们算的长时取指引（公司知道已签的合作款、计划中的削减）
                 left, how = gl, "公司指引"
@@ -518,6 +525,7 @@ def build(today=None):
                      "flags": (["近 3 年有退市 / 注销登记申报（可能只涉及某一类证券，看原文）"] if delisted else []) +
                               (["近 3 年有收购要约 / 合并相关申报（可能是它收购别人，看原文）"] if tender else []) +
                               ([speedup(rw)] if speedup(rw) else []) + ([slowdown(rw)] if slowdown(rw) else []) +
+                              (["经营现金流只取到 %s，比资产负债表旧，消耗和跑道仅供参考" % m["cfo_last"]] if m and m.get("cfo_stale") else []) +
                               (["SEC 数据有提醒：" + "；".join(sec.get("warnings")[:2])] if sec.get("warnings") else [])})
     doc = {"asof": today.isoformat(), "metrics": METRICS, "risk_rules": RISK_RULES, "sources": SOURCES, "fx": fx, "companies": rows}
     os.makedirs(OUT, exist_ok=True)
