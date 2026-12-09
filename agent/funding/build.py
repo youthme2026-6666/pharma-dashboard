@@ -444,7 +444,10 @@ def market(price, fx, m, co):
 def to_report_ccy(src, dst, fx):
     if src == dst:
         return 1.0
-    r = {k: (v or {}).get("rate") for k, v in (fx or {}).items()}
+    per = ((fx or {}).get("per_usd") or {}).get("rates") or {}
+    if per.get(src) and per.get(dst):           # 欧洲央行的所有币种：src → 美元 → dst
+        return per[dst] / per[src]
+    r = {k: (v or {}).get("rate") for k, v in (fx or {}).items() if k != "per_usd"}
     usdcny, usdhkd = r.get("usdcny"), r.get("usdhkd")
     table = {("HKD", "CNY"): usdcny / usdhkd if usdcny and usdhkd else None,
              ("HKD", "USD"): 1 / usdhkd if usdhkd else None,
@@ -472,6 +475,9 @@ def runway(m, today):
     return out
 
 
+TIGHT_MONTHS, WATCH_MONTHS = 12, 24     # 分级的两个门槛（页面上的说明文字从输出里读，不写死）
+
+
 def risk(m, rw, doubt, guide, today):
     """标签：紧 / 留意 / 宽 / 自给（规则见 RISK_RULES，页面上原样显示）。按近四季平均分档；公司指引更长时取指引；
     近一季比近四季明显快（跑道短三成以上）另加提醒。"""
@@ -492,28 +498,34 @@ def risk(m, rw, doubt, guide, today):
                 left, how = gl, "公司指引"
     if left is None:
         return "自给", "近四季经营现金流为正" if f.get("self_funded") else "没有数"
-    if left < 12:
-        return "紧", "按%s，从今天起不到 12 个月" % how
-    if left < 24:
-        return "留意", "按%s，从今天起 12–24 个月" % how
-    return "宽", "按%s，从今天起 24 个月以上" % how
+    if left < TIGHT_MONTHS:
+        return "紧", "按%s，从今天起不到 %d 个月" % (how, TIGHT_MONTHS)
+    if left < WATCH_MONTHS:
+        return "留意", "按%s，从今天起 %d–%d 个月" % (how, TIGHT_MONTHS, WATCH_MONTHS)
+    return "宽", "按%s，从今天起 %d 个月以上" % (how, WATCH_MONTHS)
 
 
-def slowdown(rw):
+def slowdown(rw, half=False):
     """近一季比近四季平均省很多（跑道长一半以上）：可能是一次性收入（里程碑、授权费），也可能真的在收缩。只提示，不改分级。"""
     q, y = ((rw or {}).get("q") or {}), ((rw or {}).get("4q") or {})
+    a, b = _per(half)
     if y.get("months") and (q.get("self_funded") or (q.get("months") and q["months"] > y["months"] * 1.5)):
-        return "近一季消耗明显放缓：按近一季算%s，按近四季 %.0f 个月（分级按近四季）" % (
-            "已不烧钱" if q.get("self_funded") else " %.0f 个月" % q["months"], y["months"])
+        return "%s消耗明显放缓：按%s算%s，按%s %.0f 个月（分级按%s）" % (
+            a, a, "已不烧钱" if q.get("self_funded") else " %.0f 个月" % q["months"], b, y["months"], b)
     return None
 
 
-def speedup(rw):
+def _per(half):
+    return ("近半年", "近两个半年") if half else ("近一季", "近四季")
+
+
+def speedup(rw, half=False):
     q, f = (rw or {}).get("q") or {}, (rw or {}).get("4q") or {}
+    a, b = _per(half)
     if q.get("months") and f.get("months") and q["months"] < 0.7 * f["months"]:
-        return "近一季消耗明显加快：按近一季算 %.0f 个月，按近四季 %.0f 个月" % (q["months"], f["months"])
+        return "%s消耗明显加快：按%s算 %.0f 个月，按%s %.0f 个月" % (a, a, q["months"], b, f["months"])
     if q.get("months") and f.get("self_funded"):
-        return "近一季转为净流出"
+        return "%s转为净流出" % a
     return None
 
 
@@ -537,8 +549,8 @@ RISK_RULES = ["按近四季平均消耗算从今天起还能撑多久（只有�
 
 def build(today=None):
     today = today or dt.date.today()
-    with open(os.path.join(HERE, "universe.json"), encoding="utf-8") as f:
-        uni = json.load(f)["companies"]
+    from .universe import load as load_universe
+    uni = load_universe(ROOT)
     fx_path = os.path.join(RAW, "_fx.json")
     fx = json.load(open(fx_path, encoding="utf-8")).get("fx") if os.path.exists(fx_path) else {}
     rows = []
@@ -566,12 +578,14 @@ def build(today=None):
         elif co.get("dash"):
             m = dash_metrics(co["dash"])
             events = sec_events(sec) if sec.get("filings") else []
-            src_kind = "财务看板（%s）" % ("SEC 20-F" if sec.get("kind") == "20-F" else "港交所 / 巨潮定期报告")
+            src_kind = "财务看板（%s）" % ("SEC 20-F" if sec.get("kind") == "20-F" else "SEC 定期报告" if co["market"] == "us"
+                                         else "港交所 / 巨潮定期报告")
             note = sec.get("note") or (sec.get("error") if not m else None)
         else:
             src_kind = "待接入"
             note = sec.get("error") or "不在财务看板里，港股 / A 股报表还没接入"
         rw = runway(m, today)
+        half = bool(m and m.get("half_yearly"))
         tag, why = risk(m, rw, doubt, guide, today)
         if m and m.get("post") and tag:
             why += "（可用资金含报表日后到账的 %s 百万%s，见 %s 原话）" % (m["post"]["amount"], "，毛额" if m["post"]["gross"] else "", m["post"]["form"])
@@ -582,19 +596,20 @@ def build(today=None):
             dil = r1((m["shares_m"] / m["shares_m_1y"] - 1) * 100)
         delisted = [e for e in events if e["type"] == "退市"]
         tender = [e for e in events if e["type"] == "收购"]
-        rows.append({"id": co["id"], "name": co["name"], "en": co.get("en"), "group": co["group"], "market": co["market"],
+        rows.append({"id": co["id"], "name": co["name"], "en": co.get("en"), "group": co["group"], "market": co["market"], "dash": co.get("dash"),
                      "source_kind": src_kind, "note": note, "metrics": m, "runway": rw, "guidance": guide, "doubt": doubt,
                      "doubt_past": doubt_past,
                      "risk": tag, "risk_why": why, "dilution_1y": dil, "events": events[:40], "market_data": mk,
                      "flags": (["近 3 年有退市 / 注销登记申报（可能只涉及某一类证券，看原文）"] if delisted else []) +
                               (["近 3 年有收购要约 / 合并相关申报（可能是它收购别人，看原文）"] if tender else []) +
-                              ([speedup(rw)] if speedup(rw) else []) + ([slowdown(rw)] if slowdown(rw) else []) +
+                              ([speedup(rw, half)] if speedup(rw, half) else []) + ([slowdown(rw, half)] if slowdown(rw, half) else []) +
                               (["经营现金流只取到 %s，比资产负债表旧，消耗和跑道仅供参考" % m["cfo_last"]] if m and m.get("cfo_stale") else []) +
-                              (["报表日后签了协议、报告里没说钱已到账（不计入可用资金）：%s" % x["text"][:220] for x in (m or {}).get("signed_after") or []]) +
+                              (["报表日后签了协议、报告里没说钱已到账（不计入可用资金）：%s" % (x["text"][:220] + ("…" if len(x["text"]) > 220 else "")) for x in (m or {}).get("signed_after") or []]) +
                               (["报表日（%s）之后有融资相关申报（%s），报告里没找到已到账的金额：可用资金可能已经变多，跑道按报表日算可能偏短" % (
                                   m["asof"], "、".join("%s %s" % (e["date"], e["form"]) for e in post_fin[:3]))] if post_fin and m and not m.get("post") else []) +
                               (["SEC 数据有提醒：" + "；".join(sec.get("warnings")[:2])] if sec.get("warnings") else [])})
-    doc = {"asof": today.isoformat(), "metrics": METRICS, "risk_rules": RISK_RULES, "sources": SOURCES, "fx": fx, "companies": rows}
+    doc = {"asof": today.isoformat(), "metrics": METRICS, "risk_rules": RISK_RULES, "sources": SOURCES, "fx": fx,
+           "thresholds": {"tight": TIGHT_MONTHS, "watch": WATCH_MONTHS}, "companies": rows}
     os.makedirs(OUT, exist_ok=True)
     text = json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     with open(os.path.join(OUT, "funding.json"), "w", encoding="utf-8") as f:

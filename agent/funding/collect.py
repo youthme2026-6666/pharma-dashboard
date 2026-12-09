@@ -69,8 +69,8 @@ POST_RE = re.compile(r"(gross|net|aggregate)\s+(cash\s+)?proceeds\s+(of\s+)?(app
 
 
 def load_universe():
-    with open(os.path.join(HERE, "universe.json"), encoding="utf-8") as f:
-        return json.load(f)["companies"]
+    from .universe import load
+    return load(ROOT)
 
 
 def _write(path, obj):
@@ -234,7 +234,10 @@ def sec_company(sec, co, tickers_json):
     if kind != "10-K":
         out["note"] = "不是 10-K / 10-Q 申报人（%s），财务数从财务看板取" % (kind or "近 3 年没有定期报告")
         return out
-    cf = sec.json("https://data.sec.gov/api/xbrl/companyfacts/CIK%s.json" % cik, ttl=0)
+    # companyfacts 动辄十几 MB：最近 10 天有新的 10-Q / 10-K 才每天重下，否则一周一次（大药企的文件很大，不必天天下）
+    last_periodic = max([f["date"] for f in filings if f["form"] in ("10-Q", "10-K", "10-Q/A", "10-K/A")] or ["1900-01-01"])
+    fresh = (dt.date.today() - dt.date.fromisoformat(last_periodic)).days <= 10
+    cf = sec.json("https://data.sec.gov/api/xbrl/companyfacts/CIK%s.json" % cik, ttl=0 if fresh else 6 * 86400)
     facts = F.Facts(cf)
     built = F.build_statements(facts, first_year=FIRST_YEAR)
     out["currency"] = facts.currency
@@ -352,7 +355,11 @@ def fx_rates():
         return {"error": "欧洲央行汇率格式不认识"}
     usd = float(rate["USD"])
     src = {"date": day.group(1), "source": "欧洲央行参考汇率", "url": url}
-    return {"usdcny": dict(src, rate=round(float(rate["CNY"]) / usd, 5)), "usdhkd": dict(src, rate=round(float(rate["HKD"]) / usd, 5))}
+    # 1 美元合多少该币种（欧元按 1 / 欧元兑美元）；页面和市值换算用
+    per_usd = {c: round(float(v) / usd, 6) for c, v in rate.items()}
+    per_usd["EUR"], per_usd["USD"] = round(1 / usd, 6), 1.0
+    return {"usdcny": dict(src, rate=round(float(rate["CNY"]) / usd, 5)), "usdhkd": dict(src, rate=round(float(rate["HKD"]) / usd, 5)),
+            "per_usd": dict(src, rates=per_usd)}
 
 
 def main(argv=None):

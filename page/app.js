@@ -1446,3 +1446,353 @@ dash.draw('erows', (tb) => {
     return tr;
   }));
 });
+
+// ---------- 现金流量 ----------
+// 这几块的数据集只在独立网页里有（agent/core/funds.py）；没有时只显示“—”，不触发计算。
+const hasRaw = (id) => dash.data(id).status === 'ok';
+const CF_SERIES = [['cfo', 0], ['fcf', 2]];
+const cfRow = (p) => (hasRaw('cash_flow') ? (rowsOf('cf') || []).find((r) => r.period === p) : null);
+// 小公司的金额常常不到 10 亿：少于 10 亿时多留一位小数，免得都显示成 0.x
+const fYs = (v) => (Math.abs(v) < 10 ? LOC.format(',.2f')(v) : fYi(v));
+const yiOrDash = (m) => (m == null ? '—' : fYs(m / 100));
+const tickFmt = (ticks) => (d3.max(ticks.map(Math.abs)) < 10 ? LOC.format(',.1f') : fInt);
+dash.draw('cfnum', (el) => {
+  if (!hasRaw('cash_flow')) return el.replaceChildren(document.createTextNode('—'));
+  const k = el.dataset.k, p = selPer(), r = cfRow(p), v = r ? r[k] : null;
+  if (v == null) return el.replaceChildren(document.createTextNode('—'));
+  el.replaceChildren(markEl('span', 'cf', k, whereOf({ period: p }), k === 'fcf_margin' ? fPct(v) : fYs(v / 100)));
+});
+dash.draw('cfdelta', (el) => {
+  if (!hasRaw('cash_flow')) return el.replaceChildren(document.createTextNode('—'));
+  const k = el.dataset.k, p = selPer(), r = cfRow(p), v = r ? r[k + '_yoy'] : null;
+  if (v == null) return el.replaceChildren(document.createTextNode('—'));
+  const s = markEl('span', 'cf', k + '_yoy', whereOf({ period: p }), fSPct(v));
+  if (k !== 'capex') s.className = v >= 0 ? 'ly-up' : 'ly-down';
+  el.replaceChildren(s);
+});
+dash.draw('cflegend', (el) => {
+  if (!hasRaw('cash_flow')) return el.replaceChildren();
+  el.replaceChildren(...CF_SERIES.map(([k, ci]) => {
+    const it = make('span', 'ly-leg'), sw = make('span', 'ly-sw');
+    sw.style.background = color(ci);
+    it.append(sw, withEn(make('span', null, (GLOSS && GLOSS.terms[k] && GLOSS.terms[k].zh) || k), enOf('terms', k)));
+    return it;
+  }));
+});
+dash.draw('cfchart', (el) => {
+  if (!hasRaw('cash_flow') || !guard(el, ['cf'], 'chart')) return;
+  const yearly = isYear(selPer());
+  const rows = rowsOf('cf').filter((r) => r.kind === (yearly ? 'y' : 'q')).slice(yearly ? -8 : -16);
+  el.replaceChildren();
+  if (!rows.length) return;
+  const W = Math.max(320, el.clientWidth || 600), H = 230, bottom = H - 24, topY = 12;
+  const vals = rows.flatMap((r) => CF_SERIES.map(([k]) => r[k]).filter((v) => v != null).map((v) => v / 100));
+  const y = d3.scaleLinear([Math.min(0, d3.min(vals) || 0), Math.max(0, d3.max(vals) || 1)], [bottom, topY]).nice(5);
+  const svg = svgIn(el, W, H);
+  const ticks = y.ticks(5), tf = tickFmt(ticks);
+  const leftW = Math.ceil(textWidth(svg, ticks.map((t) => tf(t)), 'ly-tick')) + 12;
+  const periods = rows.map((r) => r.period);
+  const x = d3.scaleBand(periods, [leftW, W - 8]).paddingInner(0.25).paddingOuter(0.1);
+  const xi = d3.scaleBand(CF_SERIES.map((d) => d[0]), [0, x.bandwidth()]).padding(0.08);
+  const g = svg.append('g');
+  g.append('g').selectAll('line').data(ticks).join('line').attr('x1', leftW).attr('x2', W - 8).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
+  g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => tf(t));
+  if (yearly) markYear(g, x, selPer(), topY - 4, bottom);
+  else markPeriod(g, x, selPer(), topY - 4, bottom);
+  CF_SERIES.forEach(([k, ci]) => {
+    g.append('g').style('fill', color(ci)).selectAll('rect').data(rows.filter((r) => r[k] != null)).join('rect')
+      .attr('x', (r) => x(r.period) + xi(k)).attr('width', xi.bandwidth())
+      .attr('y', (r) => y(Math.max(0, r[k] / 100))).attr('height', (r) => Math.max(1, Math.abs(y(r[k] / 100) - y(0)))).attr('rx', 2);
+  });
+  g.append('line').attr('x1', leftW).attr('x2', W - 8).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--color-fg-muted)');
+  const lab = g.append('g').attr('class', 'ly-tick');
+  if (yearly) lab.selectAll('text').data(periods).join('text').attr('x', (p) => x(p) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(yearTick);
+  else periods.forEach((p, i) => { if (i === 0 || p.slice(0, 4) !== periods[i - 1].slice(0, 4)) lab.append('text').attr('x', x(p)).attr('y', H - 6).text(p.slice(0, 4)); });
+  const tip = makeTip(el), step = x.step(), off = (step - x.bandwidth()) / 2;
+  g.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.period) - off).attr('width', step).attr('y', 0).attr('height', bottom).attr('fill', 'transparent').style('cursor', 'pointer')
+    .on('pointerenter pointermove', (event, r) => {
+      const [px, py] = d3.pointer(event, el);
+      showTip(tip, el, px, py, (t) => {
+        tipHead(t, yearly ? yearTip(r.period) : perName(r.period));
+        [['cfo', 0], ['capex', null], ['fcf', 2], ['dividends_paid', null], ['buybacks', null], ['equity_in', null], ['debt_in', null]].forEach(([k, ci]) => {
+          if (r[k] == null) return;
+          const tk = { equity_in: 'equity_raised', debt_in: 'debt_raised' }[k] || k;
+          tipLine(t, ci == null ? null : color(ci), zhEn(GLOSS && GLOSS.terms[tk] ? GLOSS.terms[tk].zh : tk, enOf('terms', tk)), `${fYs(r[k] / 100)} 亿`);
+        });
+      });
+    })
+    .on('click', (event, r) => pickPer(r.period));
+  svg.on('pointerleave', () => { tip.hidden = true; });
+});
+dash.draw('cftable', (el) => {
+  if (!hasRaw('cash_flow') || !guard(el, ['cf'], 'table')) return;
+  const yearly = isYear(selPer()), sel = selPer();
+  const rows = rowsOf('cf').filter((r) => r.kind === (yearly ? 'y' : 'q')).slice(-8);
+  const lines = [['cfo', '经营现金流'], ['capex', '资本开支'], ['fcf', '自由现金流'], ['dividends_paid', '分红'], ['buybacks', '回购'], ['equity_in', '股权融资'], ['debt_in', '借款所得']]
+    .filter(([k]) => rows.some((r) => r[k] != null));
+  const termKey = { equity_in: 'equity_raised', debt_in: 'debt_raised' };
+  const thead = document.createElement('thead'), hr = document.createElement('tr');
+  hr.append(make('th', null, '百万'));
+  rows.forEach((r) => {
+    const th = make('th', r.period === sel ? 'ly-on' : null, yearly ? yearTick(r.period) : qTick(r.period));
+    hr.append(th);
+  });
+  thead.append(hr);
+  const tbody = document.createElement('tbody');
+  lines.forEach(([k, zh]) => {
+    const tr = document.createElement('tr');
+    tr.append(withEn(make('td', null, zh), enOf('terms', termKey[k] || k)));
+    rows.forEach((r) => tr.append(make('td', r.period === sel ? 'ly-on' : null, r[k] == null ? '—' : fInt(r[k]))));
+    tbody.append(tr);
+  });
+  el.replaceChildren(thead, tbody);
+});
+
+// ---------- 现金与资金 ----------
+const FUND_TIER = { 紧: 'var(--color-bad)', 留意: 'var(--cds-chart-categorical-4)', 宽: 'var(--color-ok)', 自给: 'var(--cds-chart-muted)' };
+const fund = () => (hasRaw('funding') ? (rowsOf('funding') || [])[0] || null : null);
+const fNum1 = LOC.format(',.1f');
+const monthsTxt = (m) => (m == null ? '—' : m > 120 ? '120+' : fInt(m));
+const link = (href, text) => {
+  const a = make('a', null, text);
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+};
+const fundEff = (f) => {
+  // 跑道终点：近四季（没有就近一季）；公司指引更长时取指引（“申报后至少 12 个月”这类会计下限不算，kind = 12m）
+  const base = f.runway_4q_end || f.runway_q_end;
+  let end = base, how = f.runway_4q_end ? (f.half ? '按近两个半年平均' : '按近四季平均') : (f.half ? '按近半年' : '按近一季');
+  if (f.guide_end && f.guide_kind !== '12m' && (!end || f.guide_end > end)) { end = f.guide_end; how = '按公司指引'; }
+  return { end, how };
+};
+dash.draw('fdtake', (el) => {
+  const f = fund();
+  if (!f) return el.replaceChildren(document.createTextNode('—'));
+  const parts = [];
+  if (f.liquidity != null) parts.push(`可用资金 ${fYs(f.liquidity / 100)} 亿${CUR}（截至 ${f.asof}）`);
+  const e = fundEff(f);
+  if (f.self_funded) parts.push('经营现金流为正');
+  else if (e.end) {
+    const mo = days(f.funding_asof, e.end) / 30.4375;
+    parts.push(mo > 120 ? `${e.how}可支撑 10 年以上` : `${e.how}从今天起约 ${monthsTxt(mo)} 个月（到 ${e.end.slice(0, 7)}）`);
+  }
+  if (f.risk) parts.push(`分级：${f.risk}`);
+  el.replaceChildren(document.createTextNode(parts.join('，') || '—'));
+});
+dash.draw('fdasof', (el) => {
+  const f = fund();
+  el.replaceChildren(document.createTextNode(f ? `报表截至 ${f.asof} · ${f.source_kind || ''} · 资金层 ${f.funding_asof}` : '—'));
+});
+dash.draw('fdrules', (el) => {
+  const f = fund();
+  if (!f || f.tier_tight == null) return el.replaceChildren();
+  el.replaceChildren(document.createTextNode(`分级按从今天起还能撑多久：紧 不到 ${f.tier_tight} 个月或有“持续经营存疑”的原话，留意 ${f.tier_tight}–${f.tier_watch} 个月，宽 ${f.tier_watch} 个月以上，自给 = 经营现金流为正。`));
+});
+dash.draw('fdnum', (el) => {
+  const f = fund(), k = el.dataset.k;
+  if (!f) return el.replaceChildren(document.createTextNode('—'));
+  let t = '—';
+  if (k === 'liquidity' || k === 'net_cash') t = yiOrDash(f[k]);
+  else if (k === 'burn_4q') t = f.burn_4q == null ? '—' : f.burn_4q > 0 ? fNum1(f.burn_4q) : '0';
+  else if (k === 'runway') t = f.self_funded ? '自给' : monthsTxt(fundEff(f).end ? days(f.funding_asof, fundEff(f).end) / 30.4375 : null);
+  else if (k === 'dilution_1y') t = f.dilution_1y == null ? '—' : `${f.dilution_1y > 0 ? '+' : ''}${fNum1(f.dilution_1y)}%`;
+  el.replaceChildren(markEl('span', 'funding', k, whereOf({ id: f.id }), t));
+});
+const days = (a, b) => Math.round((new Date(`${b}T00:00:00`) - new Date(`${a}T00:00:00`)) / 864e5);
+dash.draw('fdunit', (el) => {
+  const f = fund();
+  el.replaceChildren(document.createTextNode(f && !f.self_funded ? '个月' : ''));
+});
+dash.draw('fdsub', (el) => {
+  const f = fund(), k = el.dataset.k;
+  if (!f) return el.replaceChildren(document.createTextNode('—'));
+  let t = '';
+  if (k === 'liquidity') {
+    const bits = [`现金 ${yiOrDash(f.cash)}`];
+    if (f.sti) bits.push(`短期投资 ${yiOrDash(f.sti)}`);
+    if (f.lti) bits.push(`长期投资 ${yiOrDash(f.lti)}`);
+    if (f.post_amount) bits.push(`报表日后到账 ${yiOrDash(f.post_amount)}`);
+    t = bits.join(' + ');
+  } else if (k === 'burn_4q') t = `${f.half ? '近两个半年' : '近四季'}平均；近${f.half ? '半年' : '一季'} ${f.burn_q == null ? '—' : f.burn_q > 0 ? fNum1(f.burn_q) : '0'}`;
+  else if (k === 'runway') {
+    const e = fundEff(f);
+    t = f.self_funded ? '经营现金流为正，不按跑道算' : e.end ? `到 ${e.end.slice(0, 7)} · ${e.how}` : '';
+  } else if (k === 'risk') t = f.risk_why || '';
+  else if (k === 'net_cash') t = `有息负债 ${yiOrDash(f.debt)}${f.debt_note ? '（' + f.debt_note + '）' : ''}`;
+  else if (k === 'dilution_1y') t = f.equity_in_4q == null ? '' : `近四季股权融资 ${yiOrDash(f.equity_in_4q)} 亿 · 借款 ${yiOrDash(f.debt_in_4q)} 亿`;
+  el.replaceChildren(document.createTextNode(t || '—'));
+});
+dash.draw('fdtier', (el) => {
+  const f = fund();
+  if (!f || !f.risk) return el.replaceChildren(document.createTextNode('—'));
+  const p = make('span', 'ly-pill ly-fundtier'), sw = make('span', 'ly-sw');
+  sw.style.background = FUND_TIER[f.risk] || 'var(--cds-chart-muted)';
+  p.append(sw, document.createTextNode(f.risk));
+  el.replaceChildren(p);
+});
+dash.draw('fdlegend', (el) => {
+  const f = fund();
+  if (!f) return el.replaceChildren();
+  const items = [];
+  const leg = (bg, txt, line) => {
+    const it = make('span', 'ly-leg'), sw = make('span', line ? 'ly-sw ly-sw-line' : 'ly-sw');
+    sw.style.background = bg;
+    it.append(sw, document.createTextNode(txt));
+    items.push(it);
+  };
+  leg(color(0), `${f.half ? '半年' : '季'}末可用资金`);
+  if (!f.self_funded && f.burn_4q > 0) leg('var(--color-fg-muted)', `${f.half ? '按近两个半年' : '按近四季'}平均消耗往后推（虚线）`, true);
+  if (f.guide_end && f.guide_kind !== '12m') leg('var(--cds-chart-categorical-4)', `公司指引：${f.guide_label}`, true);
+  el.replaceChildren(...items);
+});
+dash.draw('fdchart', (el) => {
+  const f = fund();
+  el.replaceChildren();
+  if (!f || !hasRaw('funding_series')) return;
+  const ser = (rowsOf('funding_series') || []).filter((r) => r.liq != null).map((r) => ({ d: new Date(`${r.end}T00:00:00`), v: Number(r.liq) / 100, period: r.period, end: r.end, cfo: r.cfo == null ? null : Number(r.cfo) }));
+  if (!ser.length) return;
+  const last = ser[ser.length - 1], start = f.liquidity != null ? f.liquidity / 100 : last.v;
+  const proj = [];
+  if (!f.self_funded && f.burn_4q > 0) {
+    // 从报表日（含报表日后到账的钱）按近四季平均月消耗往后推，到 0 或三年为止
+    const t0 = last.d, monthsLeft = (f.liquidity / f.burn_4q), cap = Math.min(monthsLeft, 36);
+    for (let m = 0; m <= Math.ceil(cap); m += 1) {
+      const mm = Math.min(m, monthsLeft);
+      proj.push({ d: new Date(t0.getFullYear(), t0.getMonth() + mm, t0.getDate()), v: Math.max(0, start - (f.burn_4q * mm) / 100) });
+      if (mm >= monthsLeft) break;
+    }
+  }
+  const gEnd = f.guide_end && f.guide_kind !== '12m' ? new Date(`${f.guide_end}T00:00:00`) : null;
+  const W = Math.max(320, el.clientWidth || 600), H = 240, bottom = H - 24, topY = 12;
+  const svg = svgIn(el, W, H);
+  const xMax = d3.max([last.d, proj.length ? proj[proj.length - 1].d : null, gEnd].filter(Boolean));
+  const yMax = d3.max(ser.map((s) => s.v).concat([start])) || 1;
+  const y = d3.scaleLinear([0, yMax], [bottom, topY]).nice(5);
+  const ticks = y.ticks(5), tf = tickFmt(ticks);
+  const leftW = Math.ceil(textWidth(svg, ticks.map((t) => tf(t)), 'ly-tick')) + 12;
+  const x = d3.scaleTime([d3.timeMonth.offset(ser[0].d, -2), d3.timeMonth.offset(xMax, 2)], [leftW, W - 10]);
+  const g = svg.append('g');
+  g.append('g').selectAll('line').data(ticks).join('line').attr('x1', leftW).attr('x2', W - 10).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
+  g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => tf(t));
+  const bw = Math.max(4, Math.min(26, ((W - leftW) / Math.max(12, ser.length + proj.length / 3)) * 0.6));
+  g.append('g').style('fill', color(0)).selectAll('rect').data(ser).join('rect').attr('x', (s) => x(s.d) - bw / 2).attr('width', bw).attr('y', (s) => y(s.v)).attr('height', (s) => Math.max(1, bottom - y(s.v))).attr('rx', 2)
+    .attr('fill-opacity', (s, i) => (i === ser.length - 1 ? 1 : 0.6));
+  if (f.post_amount) g.append('rect').attr('x', x(last.d) - bw / 2).attr('width', bw).attr('y', y(start)).attr('height', Math.max(1, y(last.v) - y(start))).style('fill', color(0)).attr('fill-opacity', 0.3).attr('rx', 2);
+  if (proj.length) g.append('path').attr('d', d3.line().x((p) => x(p.d)).y((p) => y(p.v))(proj)).style('fill', 'none').style('stroke', 'var(--color-fg-muted)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+  const today = new Date(`${f.funding_asof}T00:00:00`);
+  g.append('line').attr('x1', x(today)).attr('x2', x(today)).attr('y1', topY).attr('y2', bottom).style('stroke', 'var(--color-fg)').attr('stroke-opacity', 0.35).attr('stroke-dasharray', '2 3');
+  g.append('text').attr('class', 'ly-tick').attr('x', x(today) + 4).attr('y', topY + 8).text('今天');
+  if (gEnd) {
+    g.append('line').attr('x1', x(gEnd)).attr('x2', x(gEnd)).attr('y1', topY).attr('y2', bottom).style('stroke', 'var(--cds-chart-categorical-4)').attr('stroke-width', 2);
+    g.append('text').attr('class', 'ly-tick').attr('x', x(gEnd) - 4).attr('y', topY + 8).attr('text-anchor', 'end').text('公司指引');
+  }
+  if (proj.length && proj[proj.length - 1].v === 0) {
+    const pe = proj[proj.length - 1].d;
+    g.append('circle').attr('cx', x(pe)).attr('cy', y(0)).attr('r', 4).style('fill', 'var(--color-bad)');
+    g.append('text').attr('class', 'ly-tick').attr('x', x(pe)).attr('y', y(0) - 8).attr('text-anchor', 'middle').text(d3.timeFormat('%Y-%m')(pe));
+  }
+  const yrs = d3.timeYear.range(d3.timeYear.ceil(x.domain()[0]), x.domain()[1]);
+  g.append('g').attr('class', 'ly-tick').selectAll('text').data(yrs).join('text').attr('x', (d) => x(d)).attr('y', H - 6).attr('text-anchor', 'middle').text((d) => d.getFullYear());
+  const tip = makeTip(el);
+  g.append('g').selectAll('rect').data(ser).join('rect').attr('x', (s) => x(s.d) - Math.max(bw, 12) / 2).attr('width', Math.max(bw, 12)).attr('y', 0).attr('height', bottom).attr('fill', 'transparent')
+    .on('pointerenter pointermove', (event, s) => {
+      const [px, py] = d3.pointer(event, el);
+      showTip(tip, el, px, py, (t) => {
+        tipHead(t, `${s.period}（${s.end}）`);
+        tipLine(t, color(0), zhEn('可用资金', enOf('terms', 'liquidity')), `${fYs(s.v)} 亿`);
+        if (s.cfo != null) tipLine(t, null, zhEn('经营现金流', enOf('terms', 'cfo')), `${fYs(s.cfo / 100)} 亿`);
+        if (s === last && f.post_amount) tipLine(t, null, zhEn('报表日后到账', enOf('terms', 'post_period_proceeds')), `${fYs(f.post_amount / 100)} 亿`);
+      });
+    });
+  svg.on('pointerleave', () => { tip.hidden = true; });
+});
+dash.draw('fdtext', (el) => {
+  const f = fund();
+  if (!f) return el.replaceChildren();
+  const out = [];
+  const para = (cls, ...kids) => {
+    const p = make('p', cls);
+    p.append(...kids);
+    out.push(p);
+  };
+  if (f.doubt_text) para('ly-fundwarn', make('b', null, '持续经营存疑 '), make('span', 'ly-en', enOf('terms', 'going_concern')), '：', make('q', null, f.doubt_text), ' ', link(f.doubt_url, f.doubt_form || '原文'));
+  else if (f.doubt_past_form) para(null, `更早一份 ${f.doubt_past_form} 写过“持续经营存疑”，最新一份没有再写。`, link(f.doubt_past_url, '原文'));
+  if (f.guide_text) para(null, make('b', null, `公司指引${f.guide_label ? ' · ' + f.guide_label : ''}`), ' ', make('span', 'ly-en', enOf('terms', 'company_guidance')), '：', make('q', null, f.guide_text), ' ', link(f.guide_url, f.guide_form || '原文'));
+  if (f.post_text) para(null, make('b', null, `报表日后到账 ${yiOrDash(f.post_amount)} 亿${CUR}${f.post_gross ? '（毛额）' : ''}，已计入可用资金`), '：', make('q', null, f.post_text), ' ', link(f.post_url, f.post_form || '原文'));
+  if (f.flags) {
+    const ul = make('ul', 'ly-fundflags');
+    f.flags.split(' | ').forEach((x) => ul.append(make('li', null, x)));
+    out.push(ul);
+  }
+  el.replaceChildren(...out);
+});
+dash.draw('fdevents', (tb) => {
+  const rows = hasRaw('funding_events') ? rowsOf('funding_events') || [] : [];
+  if (!rows.length) {
+    const tr = document.createElement('tr'), td = make('td', 'ly-muted', '没有记录（港股、A 股和 20-F 公司暂不读取融资申报）。');
+    td.colSpan = 3;
+    tr.append(td);
+    return tb.replaceChildren(tr);
+  }
+  tb.replaceChildren(...rows.map((e) => {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.append(e.url ? link(e.url, e.what || e.form) : document.createTextNode(e.what || ''));
+    tr.append(make('td', null, e.date), make('td', null, e.form), td);
+    return tr;
+  }));
+});
+
+// ---------- 股价与估值 ----------
+const CCY_ZH = { USD: '美元', CNY: '元', HKD: '港元', EUR: '欧元', GBP: '英镑', CHF: '瑞士法郎', DKK: '丹麦克朗', JPY: '日元' };
+dash.draw('mkasof', (el) => {
+  const f = fund();
+  el.replaceChildren(document.createTextNode(f && f.price_date ? `行情 ${f.price_date} · ${f.quote_source || ''}` : '—'));
+});
+dash.draw('mknum', (el) => {
+  const f = fund(), k = el.dataset.k;
+  if (!f || f[k] == null) return el.replaceChildren(document.createTextNode('—'));
+  const v = Number(f[k]);
+  const t = k === 'mcap' || k === 'ev' ? fYs(v / 100) : k === 'ev_to_rev' ? fRatio(v) : k === 'cash_to_mcap' ? `${fInt(v)}%` : k === 'chg_1y' ? `${v > 0 ? '+' : ''}${fNum1(v)}%` : fRatio(v);
+  const s = markEl('span', 'funding', k, whereOf({ id: f.id }), t);
+  if (k === 'chg_1y') s.className = v >= 0 ? 'ly-up' : 'ly-down';
+  el.replaceChildren(s);
+});
+dash.draw('mkunit', (el) => {
+  const f = fund(), k = el.dataset.k;
+  const c = f ? CCY_ZH[f.mcap_ccy] || f.mcap_ccy || '' : '';
+  el.replaceChildren(document.createTextNode(!f ? '' : k === 'mcap' ? `亿${c}` : c));
+});
+dash.draw('pxchart', (el) => {
+  el.replaceChildren();
+  if (!hasRaw('price_weekly')) return;
+  const rows = (rowsOf('price_weekly') || []).map((r) => ({ d: new Date(`${r.date}T00:00:00`), v: Number(r.close), date: r.date })).filter((r) => Number.isFinite(r.v));
+  if (rows.length < 4) return;
+  const f = fund(), c = f ? CCY_ZH[f.mcap_ccy] || '' : '';
+  const W = Math.max(320, el.clientWidth || 600), H = 200, bottom = H - 22, topY = 10;
+  const svg = svgIn(el, W, H);
+  const y = d3.scaleLinear(d3.extent(rows, (r) => r.v), [bottom, topY]).nice(4);
+  const ticks = y.ticks(4), pf = d3.max(ticks) >= 10 ? fInt : fRatio;
+  const leftW = Math.ceil(textWidth(svg, ticks.map((t) => pf(t)), 'ly-tick')) + 12;
+  const x = d3.scaleTime(d3.extent(rows, (r) => r.d), [leftW, W - 10]);
+  const g = svg.append('g');
+  g.append('g').selectAll('line').data(ticks).join('line').attr('x1', leftW).attr('x2', W - 10).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
+  g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => pf(t));
+  g.append('path').attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r.v))(rows)).style('fill', 'none').style('stroke', color(0)).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+  g.append('g').attr('class', 'ly-tick').selectAll('text').data(x.ticks(6)).join('text').attr('x', (d) => x(d)).attr('y', H - 5).attr('text-anchor', 'middle').text(d3.timeFormat('%Y-%m'));
+  const tip = makeTip(el), dot = g.append('circle').attr('r', 4).style('fill', color(0)).attr('visibility', 'hidden');
+  const cross = g.append('line').attr('y1', topY).attr('y2', bottom).style('stroke', 'var(--color-fg-muted)').attr('visibility', 'hidden');
+  const bis = d3.bisector((r) => r.d).center;
+  g.append('rect').attr('x', leftW).attr('width', W - 10 - leftW).attr('y', 0).attr('height', bottom).attr('fill', 'transparent')
+    .on('pointermove', (event) => {
+      const [px, py] = d3.pointer(event, el), r = rows[bis(rows, x.invert(d3.pointer(event)[0]))];
+      cross.attr('x1', x(r.d)).attr('x2', x(r.d)).attr('visibility', 'visible');
+      dot.attr('cx', x(r.d)).attr('cy', y(r.v)).attr('visibility', 'visible');
+      showTip(tip, el, px, py, (t) => {
+        tipHead(t, `${r.date} 那一周收盘`);
+        tipLine(t, color(0), zhEn('股价', enOf('terms', 'share_price')), `${fRatio(r.v)} ${c}`);
+      });
+    });
+  svg.on('pointerleave', () => { tip.hidden = true; cross.attr('visibility', 'hidden'); dot.attr('visibility', 'hidden'); });
+});
