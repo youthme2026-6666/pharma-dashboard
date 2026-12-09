@@ -14,9 +14,11 @@
     python3 cat.py sync ctgov       读 ClinicalTrials.gov 主要完成日，变化写进 dist/ctgov_changes.json 待确认
     python3 cat.py pull-pyramid clinical.html index.html   用金字塔新发布的页面刷新快照
     python3 cat.py pull-dashboard ../pharma-dashboard       复制财务看板各公司的事件文件
+    python3 cat.py pull-funding ../pharma-dashboard/agent/funding/out/funding.json
+                                    用资金层的新输出刷新快照（现金跑道、融资、市值）
 
 数据：data/curated.json（人工核对）、data/_pyramid_*.json（疾病金字塔快照）、
-data/_dashboard_*_events.json（财务看板快照）、data/tickers.json、data/mech.json、
+data/_dashboard_*_events.json（财务看板快照）、data/_funding.json（资金层快照）、data/tickers.json、data/mech.json、
 data/calendar.json、data/sources.json、config/rules.json。
 """
 import argparse
@@ -152,6 +154,8 @@ class Ctx:
             if m:
                 self.dash[m.group(1)] = load("data/" + fn)
         self.issues = []
+        # 资金层快照（pharma-dashboard 的 agent/funding 每个交易日生成；没有就不显示“公司”页的资金部分）
+        self.funding = load("data/_funding.json") if os.path.exists(D("data/_funding.json")) else None
 
         # 公司 → 股票
         self.co2t = {}
@@ -1257,6 +1261,7 @@ def to_json(cx, ev):
         "judge": {"prompt": open(D("config/judge_prompt.md"), encoding="utf-8").read(), "types": cx.cfg["precedent"]["types"],
                   "limits": cx.cfg["precedent"]["limits"], "pick_max": cx.cfg["precedent"]["pick_max"]},
         "issues": cx.issues,
+        "funding": funding_of(cx),
         "events": evs,
     }
     extra_dis = {"crc": "结直肠癌", "mm": "多发性骨髓瘤", "htn": "高血压", "epilepsy": "癫痫", "et": "特发性震颤", "copd": "慢阻肺", "psoriasis": "银屑病",
@@ -1265,6 +1270,50 @@ def to_json(cx, ev):
         if k in used_dis:
             out["dis"].setdefault(k, v)
     return out
+
+
+FUNDING_STALE_DAYS = 10
+
+
+def funding_of(cx):
+    """资金层快照 → 页面用的结构；只留“公司”页和右侧面板要用的字段。快照太旧时记一条提醒。"""
+    f = cx.funding
+    if not f:
+        cx.issue("info", "funding", "没有资金层快照：公司页只显示事件，不显示现金跑道。用 cat.py pull-funding 拉一次")
+        return None
+    age = (cx.today - d(f["asof"])).days
+    if age > FUNDING_STALE_DAYS:
+        cx.issue("warn", "funding", "资金层快照是 %s 的，已经 %d 天没更新" % (f["asof"], age))
+    known = set(cx.tickers)
+    for c in f["companies"]:
+        if c["id"] not in known:
+            cx.issue("warn", "funding", "资金层里的 %s 不在股票清单里" % c["id"])
+    return f
+
+
+def cmd_pull_funding(args):
+    with open(args.path, encoding="utf-8") as fh:
+        f = json.load(fh)
+    keep_c = ("id", "name", "en", "group", "market", "source_kind", "note", "risk", "risk_why", "runway", "guidance", "doubt",
+              "doubt_past", "dilution_1y", "flags")
+    out = {k: f[k] for k in ("asof", "metrics", "risk_rules", "fx") if k in f}
+    out["sources"] = f.get("sources") or []
+    out["companies"] = []
+    for c in f["companies"]:
+        o = {k: c.get(k) for k in keep_c}
+        m = dict(c.get("metrics") or {}) if c.get("metrics") else None
+        if m:
+            m.pop("fin_tags", None)
+        o["metrics"] = m
+        md = dict(c.get("market_data") or {})
+        if md.get("weekly"):
+            md["weekly"] = md["weekly"][-60:]
+        o["market_data"] = md
+        o["events"] = (c.get("events") or [])[:15]
+        out["companies"].append(o)
+    save("data/_funding.json", out, indent=None)
+    n = len([c for c in out["companies"] if c.get("risk")])
+    print("已更新资金层快照：%d 家公司，其中 %d 家有资金数据（截至 %s）" % (len(out["companies"]), n, out["asof"]))
 
 
 def cmd_build(args):
@@ -1785,6 +1834,8 @@ def main():
     q.add_argument("index", help="金字塔发布的 index.html")
     q = sp.add_parser("pull-dashboard")
     q.add_argument("repo", help="pharma-dashboard 仓库根目录")
+    q = sp.add_parser("pull-funding", help="用资金层输出刷新快照")
+    q.add_argument("path", help="pharma-dashboard/agent/funding/out/funding.json")
     q = sp.add_parser("ls")
     q.add_argument("--ticker")
     q.add_argument("--days", type=int)
@@ -1833,7 +1884,7 @@ def main():
     a = p.parse_args()
     fn = {"build": cmd_build, "check": cmd_check, "ls": cmd_ls, "show": cmd_show, "set-window": cmd_set_window,
           "happen": cmd_happen, "brief": cmd_brief, "ics": cmd_ics, "sync": cmd_sync,
-          "pull-pyramid": cmd_pull_pyramid, "pull-dashboard": cmd_pull_dashboard,
+          "pull-pyramid": cmd_pull_pyramid, "pull-dashboard": cmd_pull_dashboard, "pull-funding": cmd_pull_funding,
           "judge-brief": cmd_judge_brief, "digest-brief": cmd_digest_brief, "sync-registry": cmd_sync_registry, "results-brief": cmd_results_brief, "import-results": cmd_import_results, "import-digest": cmd_import_digest, "import-precedents": cmd_import_precedents}[a.cmd]
     sys.exit(fn(a) or 0)
 

@@ -86,13 +86,14 @@
 |---|---|---|
 | 疾病金字塔（试验、结果、战场、药物、靶点、交易） | 已接入 | `cat.py pull-pyramid clinical.html index.html` 从发布的页面抽数据块 |
 | 财务看板重大事件 | 已接入 | `cat.py pull-dashboard ../pharma-dashboard` |
+| 资金层（现金跑道、融资申报、市值；仓库 `agent/funding`，每个交易日） | 已接入 | `cat.py pull-funding ../agent/funding/out/funding.json` → `data/_funding.json`；快照超过 10 天 build 提醒 |
 | ClinicalTrials.gov API v2 | 待首跑 | `cat.py sync ctgov`：主要完成日 / 状态变化写进 dist/ctgov_changes.json 待确认（离线测试通过，需在能联网的环境首跑） |
 | 公司公告与业绩材料 | 人工 | `cat.py brief` 出任务书 → 联网核对 → `set-window`（旧窗口进预告史）/ `happen`（记结果与股价） |
 | EMA CHMP 会期 | 已接入 | 2027 全年会期来自 EMA 官方 PDF |
 | 国家医保局、CMS IRA、学术会议 | 已接入（人工） | 官方日期写入；下一轮按历史同期推，官方方案发布后改正 |
 | FDA 专家会 / 批准记录、NMPA / CDE、股价、期权隐含波动 | 计划中 | 见 data/sources.json |
 
-每次更新：`pull-pyramid` / `pull-dashboard` → `sync ctgov` → `brief` → `set-window` / `happen` → `build`（0 错误才发布）→ 发布 dist/site/。另有 `cat.py ics` 导出确定到日 / 周的事件，可订阅进日历。
+每次更新：`pull-pyramid` / `pull-dashboard` / `pull-funding` → `sync ctgov` → `brief` → `set-window` / `happen` → `build`（0 错误才发布）→ 发布 dist/site/。另有 `cat.py ics` 导出确定到日 / 周的事件，可订阅进日历。
 
 ## 8. 口径与注意
 
