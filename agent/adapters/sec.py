@@ -26,7 +26,7 @@ from . import sec_xbrl as X
 from .base import Result
 
 FIRST_YEAR = 2021                 # 从 2021 财年开始补数据
-EXTRACT_VERSION = 5               # 收入构成提取规则的版本；改了提取规则就加 1，旧申报会重新下载、重新拆
+EXTRACT_VERSION = 6               # 收入构成提取规则的版本；改了提取规则就加 1，旧申报会重新下载、重新拆
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SEG_FILE = "sec_segments.json"
 LLY = {"id": "lly", "cik": "0000059478", "ticker": "LLY"}
@@ -173,11 +173,11 @@ def filing_files(sec, cik, accn):
 OP_TAG = "calc:OperatingIncomeLoss"      # 从计算链接库推算的营业利润（sec_facts 的 operating_calc）
 
 
-def operating_extra(sec, folder, cal_name, inst, labels):
+def operating_extra(calc, inst, labels):
     """原文没单列营业利润时用的推算数。返回 ({(start, end): 值（元）}, 营业外科目)。"""
-    if not cal_name:
+    if not calc:
         return {}, []
-    return X.operating_from_calc(inst, X.parse_calculations(sec.get(folder + cal_name)), labels)
+    return X.operating_from_calc(inst, calc, labels)
 
 
 def extract_operating(sec, cik, accn):
@@ -187,7 +187,15 @@ def extract_operating(sec, cik, accn):
         return {}, []
     inst = X.Instance(sec.get(folder + inst_name))
     labels = X.parse_labels(sec.get(folder + lab_name)) if lab_name else {}
-    return operating_extra(sec, folder, cal_name, inst, labels)
+    return operating_extra(X.parse_calculations(sec.get(folder + cal_name)), inst, labels)
+
+
+def extract_gross_profit_line(sec, cik, accn):
+    """已经拆过的旧申报：只看计算链接库里利润表上有没有毛利这一行（True / False / None 认不出）。"""
+    folder, _, _, _, cal_name = filing_files(sec, cik, accn)
+    if not cal_name:
+        return None
+    return X.gross_profit_on_statement(X.parse_calculations(sec.get(folder + cal_name)))
 
 
 def _period_end(inst, filing):
@@ -216,7 +224,9 @@ def extract_filing(sec, cik, filing, statement_revenue, exclude):
                    for m in b["members"]]]
             for fam, b in axes.items()}
     plain = X.plain_facts(inst)
-    op, out["op"] = operating_extra(sec, folder, cal_name, inst, labels)
+    calc = X.parse_calculations(sec.get(folder + cal_name)) if cal_name else {}
+    op, out["op"] = operating_extra(calc, inst, labels)
+    out["gp_is"] = X.gross_profit_on_statement(calc) if calc else None
     if op:
         plain[OP_TAG] = {k: (v, "money") for k, v in op.items()}
     out["ext_labels"] = {tag: X.best_label(labels, tag[4:]) for tag in plain if tag.startswith("ext:")}
@@ -646,8 +656,9 @@ class Run:
                 self.f.add_instance(accn, ext.get("form", ""), ext.get("filed", ""), extra)
         return self.f
 
-    def segments(self, filings, built, need_op=False):
-        """处理还没拆过（或提取规则改过）的申报；need_op（有期间没有营业利润）时，旧申报没补算过营业利润的补算。
+    def segments(self, filings, built, need_op=False, gp_check=()):
+        """处理还没拆过（或提取规则改过）的申报；need_op（有期间没有营业利润）时，旧申报没补算过营业利润的补算；
+        gp_check（毛利 ≠ 营收 − 营业成本的申报）里的旧申报没看过利润表上有没有毛利行的，补看计算链接库。
         返回本次新处理的申报数。"""
         done = self.seg.setdefault("filings", {})
         exclude = {k: set(v) for k, v in (self.state.get("segment_exclude") or {}).items()}
@@ -656,6 +667,9 @@ class Run:
             if u.get("revenue") is not None:
                 stmt_rev[(u["start"], u["end"])] = u["revenue"]
         n = 0
+        # “companyfacts 里有没有这份申报 / 这个数”要拿纯 companyfacts 比，不能拿已经补进旧提取结果的 self.f 比：
+        # 否则重新拆（提取规则改版）时，以前补进来的数会被当成 companyfacts 已有而不再补，数据就丢了（2026-12-09 Alnylam、赛默飞、查尔斯河）
+        base = F.Facts(self._cf) if hasattr(self, "_cf") else self.f
         for fl in filings:
             old = done.get(fl["accn"])
             if old and old.get("v") == EXTRACT_VERSION:
@@ -663,14 +677,16 @@ class Run:
                     op, old["op"] = extract_operating(self.sec, self.info["cik"], fl["accn"])
                     old["extra"] = [e for e in old.get("extra") or [] if e[0] != OP_TAG] + [
                         [OP_TAG, start, end, val, "money"] for (start, end), val in sorted(op.items())]
+                if fl["accn"] in gp_check and "gp_is" not in old:
+                    old["gp_is"] = extract_gross_profit_line(self.sec, self.info["cik"], fl["accn"])
                 continue
             ext, plain = extract_filing(self.sec, self.info["cik"], fl, stmt_rev, exclude)
-            missing = fl["accn"] not in self.f.filings
+            missing = fl["accn"] not in base.filings
             extra = []
             for tag, periods in plain.items():
                 for (start, end), (val, kind) in periods.items():
                     if missing or tag.startswith(("ext:", "calc:")) or (tag in ("CostOfGoodsAndServicesSold", "CostOfRevenue") and
-                                   not any(r[1] == fl["accn"] for r in self.f.by_tag.get(tag, {}).get((start, end), []))):
+                                   not any(r[1] == fl["accn"] for r in base.by_tag.get(tag, {}).get((start, end), []))):
                         extra.append([tag, start, end, val, kind])
             if missing:
                 self.res.notes.append(("数据说明", ["companyfacts 里没有 %s %s（%s），已用这份申报的 XBRL 实例补上" % (
@@ -812,7 +828,7 @@ class Run:
             if pick not in cands:
                 continue
             trial = dict(mapping, **{field: [pick]})
-            b2 = F.build_statements(facts, FIRST_YEAR, trial)
+            b2 = self.statements(facts, trial)
             r2, _ = F.split_tol(b2.rows)
             filled = sum(1 for r in r2[stmt] if r.get(field) is not None) - sum(1 for r in rs if r.get(field) is not None)
             from ..core import schema as S
@@ -827,6 +843,13 @@ class Run:
                 self.res.warnings.append("%s 想用自定义科目 %s（“%s”），但核对没通过（%s），不采用" % (
                     field, pick[4:], labels[pick], "数值不合理 %d 期" % len(bad) if bad else ("；".join(probs[:2]) or "没补上新数")))
         return changed
+
+    def gp_off(self):
+        """计算链接库核对过利润表上没有毛利这一行的申报。"""
+        return {a for a, ext in (self.seg.get("filings") or {}).items() if ext.get("gp_is") is False}
+
+    def statements(self, facts, mapping=None):
+        return F.build_statements(facts, FIRST_YEAR, self.state.get("mapping") if mapping is None else mapping, self.gp_off())
 
     def save(self):
         self.ctx.save_state(self.cid, self.state)
@@ -844,7 +867,7 @@ def build(company, ctx, sec, res, write_state=True, force=False):
         res.error("近三年没有 10-K/10-Q 或 20-F 申报，无法确定数据来源")
         return None
     facts = run.facts()
-    built = F.build_statements(facts, FIRST_YEAR, run.state.get("mapping"))
+    built = run.statements(facts)
     first_start = built.calendar[0][1] if built.calendar else "%d-01-01" % FIRST_YEAR
     filings = periodic_filings(run.subs, facts, first_start)
     known = set((run.seg.get("filings") or {}))
@@ -858,14 +881,15 @@ def build(company, ctx, sec, res, write_state=True, force=False):
             run.save()
         return None
     need_op = any(r.get("operating_income") is None and r.get("pretax_income") is not None for r in built.rows["income"])
-    n = run.segments(filings, built, need_op)
+    gp_check = set(built.mapper.gp_mismatch)
+    n = run.segments(filings, built, need_op, gp_check)
     if run.resolve_pending():
-        n += run.segments(filings, built, need_op)
-    if any(ext.get("extra") for ext in run.seg["filings"].values()):
+        n += run.segments(filings, built, need_op, gp_check)
+    if any(ext.get("extra") for ext in run.seg["filings"].values()) or run.gp_off():
         facts = run.facts(refresh=False)
-        built = F.build_statements(facts, FIRST_YEAR, run.state.get("mapping"))
+        built = run.statements(facts)
     if run.map_extensions(facts, built):
-        built = F.build_statements(facts, FIRST_YEAR, run.state.get("mapping"))
+        built = run.statements(facts)
     rows, tols = F.split_tol(built.rows)
     seg_rows, seg_notes, seg_probs = build_segments(built, run.seg, facts.currency)
     seg_rows = run.label_members(seg_rows)

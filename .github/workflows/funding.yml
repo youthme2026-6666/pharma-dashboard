@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write      # 提交后触发一次网站生成（定时任务常被 GitHub 推迟几个小时，不能指望它排在看板更新之前）
 
 concurrency:
   group: funding-${{ github.ref }}
@@ -58,3 +59,11 @@ jobs:
           if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
           git commit -m "资金层更新 $(date -u +%F)"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+        id: commit
+
+      - name: 重新生成网站（公司页用上新的资金数据）
+        if: steps.commit.outputs.pushed == '1' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update.yml --ref main -f mode=site -f company=""

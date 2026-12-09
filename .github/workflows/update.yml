@@ -93,7 +93,7 @@ jobs:
             # 资金层工作流（funding.yml）也会往 main 提交（只改 agent/funding/），和这里的 data/ state/ 不冲突：被拒时先变基再推
             for i in 1 2 3; do
               git push && break
-              git pull --rebase origin main || exit 1
+              git pull --rebase origin "$GITHUB_REF_NAME" || exit 1      # 在开发分支上试运行时变基到那个分支
             done
           fi
 
@@ -124,6 +124,17 @@ jobs:
             gh issue comment "$num" --body-file "$body"
           else
             gh issue create --title "看板自动维护需要处理（$(date -u +%F)）" --label dashboard-bot --body-file "$body"
+          fi
+
+      - name: 全部公司都通过时关掉自动维护的 issue
+        # 只看 main 上不限公司的完整维护（定时或手动 auto）；只跑几家、只生成网页的运行不算
+        if: success() && github.ref == 'refs/heads/main' && (inputs.mode || 'auto') == 'auto' && !inputs.company
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --label dashboard-bot --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "这次完整维护全部通过，问题已解决：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
 
   deploy:

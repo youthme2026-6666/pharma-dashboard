@@ -78,8 +78,6 @@ class Dash(unittest.TestCase):
         self.assertEqual(B.to_report_ccy("USD", "USD", fx), 1.0)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class Quarters(unittest.TestCase):
@@ -170,3 +168,34 @@ class ProgramSizeEquity(unittest.TestCase):
         self.assertEqual(next(r for r in rows if r["fp"] == "Q1")["equity_in"], 522.0)
         self.assertFalse(notes)
 
+class StaleQuote(unittest.TestCase):
+    """停牌（微创医疗）和退市后报价串号（Arcellx）。"""
+
+    def price(self, quote, date):
+        qf = [""] * 50
+        qf[3], qf[30], qf[45] = str(quote), date.replace("-", "") + "161000", "116.48"
+        hist = [["2026-08-27", 6.3], ["2026-08-28", 6.24], ["2026-08-31", 6.075]]
+        return {"source": "腾讯行情", "symbol": "hk00853", "history": hist, "quote_fields": qf}
+
+    def test_suspended(self):
+        co = {"market": "hk", "quote": "hk00853"}
+        mk = B.market(self.price(6.075, "2026-12-09"), {}, None, co)
+        self.assertEqual((mk["price"], mk["price_date"]), (6.075, "2026-08-31"))
+        self.assertEqual(mk["mcap"], 11648.0)
+        self.assertIn("停牌", B.stale_flag(mk)[0])
+
+    def test_quote_not_this_company(self):
+        co = {"market": "hk", "quote": "hk00853"}
+        mk = B.market(self.price(0.069, "2026-11-30"), {}, None, co)
+        self.assertNotIn("mcap", mk)
+        self.assertIn("不算市值", B.stale_flag(mk)[0])
+
+    def test_fresh(self):
+        co = {"market": "hk", "quote": "hk00853"}
+        mk = B.market(self.price(6.1, "2026-09-03"), {}, None, co)
+        self.assertNotIn("stale", mk)
+        self.assertEqual(mk["price_date"], "2026-09-03")
+        self.assertEqual(B.stale_flag(mk), [])
+
+if __name__ == "__main__":
+    unittest.main()

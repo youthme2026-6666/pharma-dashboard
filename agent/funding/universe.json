@@ -1,5 +1,6 @@
 {
- "_说明": "资金层的公司范围：先取催化剂页里中小型生物科技和中国创新药（6 个分组，44 家）。加公司时加一行：id 用催化剂页的股票 id；sec_ticker 有值就按 SEC 申报取数（含在美国申报的港股公司），否则用财务看板（dash）的报表；quote 是行情代码（美股 stooq，港股 / A 股腾讯行情）。",
+ "_说明": "资金层的公司范围：先取催化剂页里中小型生物科技和中国创新药（6 个分组，43 家；ACLX 被收购后移除）。加公司时加一行：id 用催化剂页的股票 id；sec_ticker 有值就按 SEC 申报取数（含在美国申报的港股公司），否则用财务看板（dash）的报表；quote 是行情代码（美股 stooq，港股 / A 股腾讯行情）。",
+ "_移除": ["ACLX Arcellx：2026-04-28 吉利德完成收购，股票退市（公司清单里也已标为 removed）"],
  "companies": [
   {
    "id": "SMMT",
@@ -10,16 +11,6 @@
    "market": "us",
    "quote": "smmt.us",
    "sec_ticker": "SMMT"
-  },
-  {
-   "id": "ACLX",
-   "name": "Arcellx",
-   "en": "Arcellx",
-   "group": "us_bio",
-   "dash": "aclx",
-   "market": "us",
-   "quote": "aclx.us",
-   "sec_ticker": "ACLX"
   },
   {
    "id": "VKTX",

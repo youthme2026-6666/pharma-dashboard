@@ -127,6 +127,7 @@ class Mapper(F.Mapper):
             self.all[field] = extra + list(tags)
         self.used = {}
         self.no_revenue = not any(self.f.by_tag.get(t) for t in self.all["revenue"])
+        self.gp_off, self.gp_mismatch = set(), set()     # 只有美国准则申报用得上（见 sec_facts.income_values）
 
 
 def calendar(facts, m, first_year):

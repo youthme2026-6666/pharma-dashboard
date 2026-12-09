@@ -652,6 +652,27 @@ def operating_from_calc(inst, calc, labels):
     return out, sorted(nonop)
 
 
+# 利润表本身的角色：角色名不像附注明细（…Details、…Tables、Policies、Parenthetical、分部、附表），计算关系里有营业利润、税前利润或成本费用合计
+NOT_STATEMENT_ROLE = re.compile(r"details?|tables?|polic|narrative|parenthetical|segment|schedule|disclosure", re.I)
+INCOME_STATEMENT_ANCHORS = {"us-gaap:OperatingIncomeLoss", "us-gaap:CostsAndExpenses"} | set(PRETAX_CONCEPTS)
+
+
+def gross_profit_on_statement(calc):
+    """计算链接库 -> 利润表上有没有毛利（us-gaap:GrossProfit）这一行：True / False；认不出利润表时为 None。"""
+    found = None
+    for role, tree in calc.items():
+        name = role.rstrip("/").rsplit("/", 1)[-1]
+        if NOT_STATEMENT_ROLE.search(name):
+            continue
+        nodes = set(tree) | {c for kids in tree.values() for c, _ in kids}
+        if not nodes & INCOME_STATEMENT_ANCHORS:
+            continue
+        if "us-gaap:GrossProfit" in nodes:
+            return True
+        found = False
+    return found
+
+
 def _calc_below(tree, c, seen=None):
     """计算关系里 c 下面的所有科目。"""
     seen = set() if seen is None else seen

@@ -19,6 +19,8 @@ us-gaap 标准科目，每个数带期间、申报编号（accn）和申报日�
   没单列合并净利润时，净利润 = 归母净利润 + 少数股东损益；只列了合并净利润（ProfitLoss）时，归母净利润 = 净利润 − 少数股东损益；列了毛利、没单列营业成本时，营业成本 = 营收 − 毛利；
   没有少数股东权益时，归母权益 = 权益合计。
 - 原文列了毛利、但第一个候选的营业成本让 营收 − 营业成本 ≠ 毛利 时，在同一份申报里换用能让等式成立的候选科目（营业成本有含/不含摊销两种科目的公司）。
+  换了也对不上、而这份申报的计算链接库核对过利润表上根本没有毛利这一行时（GrossProfit 是附注里的数，例如 IQVIA 的分部利润合计），
+  不用这个数，毛利 = 营收 − 营业成本，出处注明；计算链接库认不出利润表、或利润表上有毛利行时照样报错。
 - 营收不全的年份（研发阶段公司早年列过合作收入、后来不再列）：按净利润所在的期间建行，营收留空。
 - 夹层权益：负债和权益合计 − 负债 − 权益 的差额恰好等于申报里列出的夹层权益科目（一项或几项之和；含公司自定义的夹层权益科目，可能为负）时填入 temporary_equity；否则留空，资产负债表不平照样报错。
 - 公司自定义科目（不在 companyfacts 里）：从每份申报的 XBRL 实例补进来（键 “ext:前缀:本地名”），经核对的覆盖映射才会用到。
@@ -311,6 +313,8 @@ class Mapper:
         self.used = {}
         self.no_revenue = not any(self.f.by_tag.get(t) for t in self.all["revenue"])
         self.ni_fallback = False     # 这个财年按净利润的期间建行（营收不全的年份，见 build_statements）
+        self.gp_off = set()          # 核对过“利润表上没有毛利这一行”的申报（计算链接库，见 sec_xbrl.gross_profit_on_statement）
+        self.gp_mismatch = set()     # 毛利 ≠ 营收 − 营业成本、换营业成本科目也对不上的申报
 
     def get(self, field, key, vintage, accn=None):
         r = self.f.pick(self.all[field], key, vintage, accn)
@@ -362,6 +366,14 @@ def income_values(m, key, vintage, accn=None):
                 u = m.used.setdefault("cost_of_sales", {})
                 u[r[1]] = u.get(r[1], 0) + 1
                 break
+    rev, cos, gp = out["revenue"], out["cost_of_sales"], out["gross_profit"]
+    if None not in (rev, cos, gp) and abs(rev.v - cos.v - gp.v) > total_tol(rev, cos, gp):
+        if accn in m.gp_off:
+            # 利润表上没有毛利这一行，申报里的 GrossProfit 是附注里的数（IQVIA 把分部利润合计标成 GrossProfit）：
+            # 不用它，毛利按利润表上的 营收 − 营业成本
+            out["gross_profit"], out["_gp_calc"] = None, True
+        else:
+            m.gp_mismatch.add(accn)
     if out["gross_profit"] is None and out["revenue"] is not None and out["cost_of_sales"] is not None:
         out["gross_profit"] = out["revenue"] - out["cost_of_sales"]
     if out["cost_of_sales"] is None and out["revenue"] is not None and out["gross_profit"] is not None:
@@ -500,6 +512,8 @@ def _merge(primary, secondary):
                 row["_filled"] = secondary[p]["_accn"]
                 if k == "operating_income" and secondary[p].get("_op_calc"):
                     row["_op_calc"] = True
+                if k == "gross_profit" and secondary[p].get("_gp_calc"):
+                    row["_gp_calc"] = True
         out[p] = row
     return out
 
@@ -544,6 +558,7 @@ def _q1_from_half(vals, orig, filings):
         a, b = h1.get(f), q2.get(f)
         new[f] = a - b if a is not None and b is not None else None
     new["_op_calc"] = bool(h1.get("_op_calc") or q2.get("_op_calc"))
+    new["_gp_calc"] = bool(h1.get("_gp_calc") or q2.get("_gp_calc"))
     new["_accn"], new["_q1_from"] = h1["_accn"], (h1["_accn"], q2["_accn"])
     out = dict(vals)
     out["Q1"] = new
@@ -580,12 +595,13 @@ class Built:
         self.rows, self.notes, self.warns, self.errors, self.used, self.calendar, self.mapper = {}, [], [], [], {}, [], None
 
 
-def build_statements(facts, first_year=2021, overrides=None):
-    """companyfacts -> Built。"""
+def build_statements(facts, first_year=2021, overrides=None, gp_off=None):
+    """companyfacts -> Built。gp_off：核对过利润表上没有毛利这一行的申报（accn）。"""
     m = Mapper(facts, overrides)
+    m.gp_off = set(gp_off or ())
     cur = facts.currency
     income, cashflow, notes, warns, errors = [], [], [], [], []
-    vintage_used, after_tax_rows, used, op_calc_rows = {}, [], {}, []
+    vintage_used, after_tax_rows, used, op_calc_rows = {}, [], {}, {"op": [], "gp": []}
     cal = fiscal_calendar(facts, first_year)
     rev_anchor, ni_anchor = m.anchor_tags("income_fallback" if m.no_revenue else "income"), m.anchor_tags("income_fallback")
     for fy in cal:
@@ -658,6 +674,7 @@ def build_statements(facts, first_year=2021, overrides=None):
                     a, b = fyv.get(field), nine.get(field)
                     q4[field] = a - b if a is not None and b is not None else None
                 q4["_op_calc"] = bool(fyv.get("_op_calc") or nine.get("_op_calc"))
+                q4["_gp_calc"] = bool(fyv.get("_gp_calc") or nine.get("_gp_calc"))
                 for field in ("_discontinued", "_equity_method"):     # 税后项目只在第四季度出现时，前三季度没有这一行
                     a, b = fyv.get(field), nine.get(field)
                     q4[field] = a - b if a is not None and b is not None else a
@@ -713,9 +730,12 @@ def build_statements(facts, first_year=2021, overrides=None):
         notes.append("%s 财年的数后来被重述过，用最新申报（含重述）的一套数" % "、".join(later))
     if first:
         notes.append("%s 财年在年中有重述、最新申报的季度和年初至今对不上，用首次申报的一套数" % "、".join(first))
-    if op_calc_rows:
+    if op_calc_rows["op"]:
         notes.append("原文没单列营业利润的 %d 期，营业利润为推算：税前利润 − 申报计算链接库里税前利润的营业外组成项（利息收支、"
-                     "其他（收益）费用净额等），每期都核对过组成项之和 = 税前利润" % len(op_calc_rows))
+                     "其他（收益）费用净额等），每期都核对过组成项之和 = 税前利润" % len(op_calc_rows["op"]))
+    if op_calc_rows["gp"]:
+        notes.append("利润表上没有毛利这一行（申报里标成 GrossProfit 的数在附注里、和 营收 − 营业成本 对不上，计算链接库核对过）的 %d 期，"
+                     "毛利 = 营收 − 营业成本：%s" % (len(op_calc_rows["gp"]), "、".join(op_calc_rows["gp"])))
     if after_tax_rows:
         notes.append("净利润含终止经营或税后列示的权益法投资损益、不等于“税前利润 − 所得税”的期间，所得税留空：%s" % "、".join(after_tax_rows))
     b = Built()
@@ -734,7 +754,11 @@ def _fill_income(row, vals, after_tax_rows, errors, op_calc_rows=None):
     if vals.get("_op_calc") and row.get("operating_income") is not None:
         row["source"] += "；营业利润为推算（税前利润 − 营业外项目）"
         if op_calc_rows is not None:
-            op_calc_rows.append("%s %s" % (row["fiscal_year"], row["fiscal_period"]))
+            op_calc_rows["op"].append("%s %s" % (row["fiscal_year"], row["fiscal_period"]))
+    if vals.get("_gp_calc") and row.get("gross_profit") is not None:
+        row["source"] += "；毛利 = 营收 − 营业成本（利润表上没有毛利行）"
+        if op_calc_rows is not None:
+            op_calc_rows["gp"].append("%s %s" % (row["fiscal_year"], row["fiscal_period"]))
     pt, tax, ni = vals.get("pretax_income"), vals.get("income_tax"), vals.get("net_income")
     if None in (pt, tax, ni):
         return row
