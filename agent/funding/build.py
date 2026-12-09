@@ -89,7 +89,10 @@ def r1(x, n=1):
 
 
 # ---------------- 指引原话 → 时间窗 ----------------
+MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 GUIDE_RX = [
+    (re.compile(r"\b(into|through|until)\s+(at\s+least\s+)?(January|February|March|April|May|June|July|August|September|October|"
+                r"November|December)\s+(\d{1,2},\s+)?(20\d\d)", re.I), "md"),
     (re.compile(r"\b(into|through|until|to)\s+(the\s+)?(first|second|third|fourth)\s+quarter\s+of\s+(20\d\d)", re.I), "q"),
     (re.compile(r"\b(into|through|until|to)\s+(the\s+)?(first|second)\s+half\s+of\s+(20\d\d)", re.I), "h"),
     (re.compile(r"\b(into|through|until|to)\s+(the\s+)?(end\s+of\s+)?(20\d\d)\b", re.I), "y"),
@@ -104,7 +107,13 @@ def parse_guidance(sentence, filed):
         m = rx.search(sentence)
         if not m:
             continue
-        if kind == "q":
+        if kind == "md":
+            y, mo = int(m.group(5)), MONTH_NAMES.index(m.group(3).lower()) + 1
+            day = int(m.group(4).strip(" ,")) if m.group(4) else _month_end(y, mo).day
+            e = dt.date(y, mo, day)
+            s = e if m.group(1).lower() != "into" else dt.date(y, mo, 1)
+            lab = "到 %s" % e.isoformat() if m.group(1).lower() != "into" else "%d 年 %d 月内" % (y, mo)
+        elif kind == "q":
             y, (a, b) = int(m.group(4)), MONTHS[m.group(3).lower()]
             s, e, lab = dt.date(y, a, 1), _month_end(y, b), "%d 年第%s季度" % (y, "一二三四"[(a - 1) // 3])
         elif kind == "qq":
@@ -128,13 +137,14 @@ def parse_guidance(sentence, filed):
 
 
 def doubt_flag(sentences):
-    """“持续经营存疑”：原话说“引起 / 存在重大疑虑”、且没说“已消除 / 不存在”才标。"""
+    """“持续经营存疑”：原话明确说“这些情况引起 / 存在重大疑虑”才标；“评估是否存在”的套话、否定句、“已消除”都不算。"""
     hits = []
     for s in sentences or []:
         low = s.lower()
-        if re.search(r"(no|not)\s+(raise\s+)?substantial\s+doubt|alleviat|does not raise|did not raise|not\s+exist", low):
+        if re.search(r"\b(no|not)\b[^.]{0,40}substantial\s+doubt|alleviat|whether\s+there\s+(are|is)|evaluat|assess", low):
             continue
-        if re.search(r"raise[sd]?\s+substantial\s+doubt|there\s+is\s+substantial\s+doubt|substantial\s+doubt\s+(exists|about)", low):
+        if re.search(r"(conditions|factors|events|these|this)[^.]{0,60}raise[sd]?\s+substantial\s+doubt|there\s+is\s+substantial\s+doubt|"
+                     r"substantial\s+doubt\s+exists|has\s+raised\s+substantial\s+doubt", low):
             hits.append(s)
     return hits
 
@@ -153,6 +163,11 @@ def sec_metrics(sec):
     cash, sti, lti = _f(b.get("cash")), _f(b.get("short_term_investments")), _f(b.get("lti"))
     cs = _f(b.get("cash_and_sti"))
     base = cs if cs is not None else (cash or 0) + (sti or 0)
+    sti_note = None
+    if sti is None and _f(b.get("sti_alt")):       # 看板的短期投资科目没取到：用资金层另找的科目（同一份申报）
+        sti = _f(b["sti_alt"])
+        base = (cash or 0) + sti
+        sti_note = "短期投资取自 %s" % b.get("sti_alt_tag")
     liq = base + (lti or 0)
     q = _quarters_cfo(sec.get("cashflow") or [])
     last = q[-1] if q else None
@@ -186,11 +201,13 @@ def sec_metrics(sec):
         if bb:
             c2 = _f(bb.get("cash_and_sti"))
             l = (c2 if c2 is not None else (_f(bb.get("cash")) or 0) + (_f(bb.get("short_term_investments")) or 0)) + (_f(bb.get("lti")) or 0)
+            if _f(bb.get("short_term_investments")) is None and _f(bb.get("sti_alt")):
+                l += _f(bb["sti_alt"])
         series.append({"end": r["period_end"], "fp": "%s%s" % (r["fiscal_year"], r["fiscal_period"]), "cfo": r1(_f(r["cfo"])),
                        "liq": r1(l), "equity_in": r1(f.get("equity_in")), "debt_in": r1(f.get("debt_in")), "rnd": r1(f.get("rnd"))})
     return {
         "asof": b["period_end"], "source": b.get("source"), "currency": sec.get("currency", "USD"),
-        "cash": r1(cash), "sti": r1(sti), "lti": r1(lti), "lti_tag": b.get("lti_tag"), "liquidity": r1(liq),
+        "cash": r1(cash), "sti": r1(sti), "sti_note": sti_note, "lti": r1(lti), "lti_tag": b.get("lti_tag"), "liquidity": r1(liq),
         "debt": r1(_f(b.get("total_debt")) or 0.0), "burn_q": r1(burn_q), "burn_4q": r1(burn_4q),
         "burn_q_period": last["period_end"] if last else None, "cfo_4q": r1(cfo4),
         "equity_in_4q": r1(eq4), "debt_in_4q": r1(debt4), "rnd_4q": r1(rnd4), "revenue_4q": r1(rev4),
@@ -218,22 +235,29 @@ def sec_events(sec):
     return sorted(out, key=lambda e: e["date"], reverse=True)
 
 
+FUND_CTX = re.compile(r"\bfund\w*\b[^.]{0,160}\b(operat\w*|plans?|requirements?|expenditures?|needs|activities|expenses)", re.I)
+NOT_RUNWAY = re.compile(r"tax\s+withholding|vesting", re.I)
+
+
 def sec_texts(sec):
-    guide, doubt = [], []
-    for t in sec.get("texts") or []:
-        for s in t.get("runway") or []:
-            g = parse_guidance(s, t["date"])
-            guide.append({"text": s, "url": t["url"], "form": t["form"], "date": t["date"], "until": g})
-        for s in doubt_flag(t.get("doubt")):
-            doubt.append({"text": s, "url": t["url"], "form": t["form"], "date": t["date"]})
-    # 只留最新一份报告里的说法（旧报告的原话只在最新报告没说时补）
-    if guide:
-        latest = max(g["date"] for g in guide)
-        guide = [g for g in guide if g["date"] == latest] or guide
-    if doubt:
-        latest = max(g["date"] for g in doubt)
-        doubt = [g for g in doubt if g["date"] == latest]
-    return guide[:3], doubt[:2]
+    """公司指引和“持续经营存疑”：只看最新一份定期报告（10-Q / 10-K）。上一份报告有、最新一份没有的存疑，记为历史。"""
+    texts = sorted([t for t in sec.get("texts") or [] if not t.get("error")], key=lambda t: t["date"], reverse=True)
+    guide, doubt, past = [], [], []
+    if not texts:
+        return guide, doubt, past
+    latest = texts[0]
+    for s in latest.get("runway") or []:
+        if NOT_RUNWAY.search(s) or not FUND_CTX.search(s):
+            continue
+        g = parse_guidance(s, latest["date"])
+        guide.append({"text": s, "url": latest["url"], "form": latest["form"], "date": latest["date"], "until": g})
+    guide.sort(key=lambda g: (g["until"] is None, (g["until"] or {}).get("kind") == "12m"))
+    for s in doubt_flag(latest.get("doubt")):
+        doubt.append({"text": s, "url": latest["url"], "form": latest["form"], "date": latest["date"]})
+    for t in texts[1:]:
+        for s in doubt_flag(t.get("doubt"))[:1]:
+            past.append({"text": s, "url": t["url"], "form": t["form"], "date": t["date"]})
+    return guide[:3], doubt[:2], past[:1]
 
 
 # ---------------- 一家公司：港股 / A 股（财务看板） ----------------
@@ -317,26 +341,23 @@ def market(price, fx, m, co):
                 wk.append([d, c])
         out["weekly"] = wk[-110:]
     qf = price.get("quote_fields")
-    quote_ccy = co.get("quote_ccy") or ("USD" if (co.get("quote") or "").endswith(".us") else ("HKD" if co["market"] == "hk" else "CNY"))
+    us = (co.get("quote") or "").endswith(".us")
+    quote_ccy = co.get("quote_ccy") or ("USD" if us else ("HKD" if co["market"] == "hk" else "CNY"))
     out["ccy"] = quote_ccy
     mcap = None
-    if qf and len(qf) > 45:
-        p = _f(qf[3])
-        if p:
-            out["price"] = p
-            out["price_date"] = (qf[30] or "")[:10].replace("/", "-") if len(qf) > 30 else None
-            if out["price_date"] and re.match(r"^\d{8}", qf[30] or ""):
-                out["price_date"] = "%s-%s-%s" % (qf[30][:4], qf[30][4:6], qf[30][6:8])
-        # 腾讯行情：A 股第 45 项是总市值（亿元）；港股第 45 项（亿港元），见 README 的字段说明
-        tot = _f(qf[45])
-        if tot:
-            mcap = tot * 100.0   # 亿 → 百万
-            out["mcap_how"] = "行情总市值"
-    elif m and out.get("price") is not None:
-        cover = (m.get("cover_shares") or {}).get("shares_m") or m.get("shares_m")
-        if cover:
-            mcap = out["price"] * cover
-            out["mcap_how"] = "收盘价 × 封面股数（%s）" % ((m.get("cover_shares") or {}).get("date") or m.get("asof"))
+    if qf and len(qf) > 30 and _f(qf[3]):
+        out["price"] = _f(qf[3])
+        t = qf[30] or ""
+        out["price_date"] = "%s-%s-%s" % (t[:4], t[4:6], t[6:8]) if re.match(r"^\d{8}", t) else t[:10].replace("/", "-")
+    if us:
+        cover = (m or {}).get("cover_shares") or {}
+        shares = cover.get("shares_m") or (m or {}).get("shares_m")
+        if shares and out.get("price") is not None:
+            mcap = out["price"] * shares
+            out["mcap_how"] = "现价 × 封面流通股数（%s）" % (cover.get("date") or (m or {}).get("asof"))
+    elif qf and len(qf) > 45 and _f(qf[45]):
+        mcap = _f(qf[45]) * 100.0     # 腾讯行情第 45 项：总市值（亿元 / 亿港元）→ 百万
+        out["mcap_how"] = "行情总市值"
     if mcap is not None:
         out["mcap"] = r1(mcap)
         rate = to_report_ccy(quote_ccy, (m or {}).get("currency") or quote_ccy, fx)
@@ -435,11 +456,11 @@ def build(today=None):
         path = os.path.join(RAW, co["id"].replace(".", "_") + ".json")
         raw = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
         sec = raw.get("sec") or {}
-        m, events, guide, doubt, note = None, [], [], [], None
+        m, events, guide, doubt, doubt_past, note = None, [], [], [], [], None
         if co.get("sec_ticker") and sec.get("kind") == "10-K" and not sec.get("error"):
             m = sec_metrics(sec)
             events = sec_events(sec)
-            guide, doubt = sec_texts(sec)
+            guide, doubt, doubt_past = sec_texts(sec)
             src_kind = "SEC 10-Q / 10-K"
         elif co.get("dash"):
             m = dash_metrics(co["dash"])
@@ -458,6 +479,7 @@ def build(today=None):
         delisted = [e for e in events if e["type"] in ("退市", "收购")]
         rows.append({"id": co["id"], "name": co["name"], "en": co.get("en"), "group": co["group"], "market": co["market"],
                      "source_kind": src_kind, "note": note, "metrics": m, "runway": rw, "guidance": guide, "doubt": doubt,
+                     "doubt_past": doubt_past,
                      "risk": tag, "risk_why": why, "dilution_1y": dil, "events": events[:40], "market_data": mk,
                      "flags": (["近 3 年有退市 / 收购相关申报"] if delisted else []) + ([speedup(rw)] if speedup(rw) else []) +
                               (["SEC 数据有提醒：" + "；".join(sec.get("warnings")[:2])] if sec.get("warnings") else [])})

@@ -21,6 +21,10 @@ class Guidance(unittest.TestCase):
         g = B.parse_guidance("sufficient to fund our operating plan through 2027", "2026-11-05")
         self.assertEqual(g["e"], "2027-12-31")
 
+    def test_month_day(self):
+        g = B.parse_guidance("sufficient to fund our operations through at least December 31, 2027, which is", "2026-11-05")
+        self.assertEqual(g["e"], "2027-12-31")
+
     def test_twelve_months(self):
         g = B.parse_guidance("sufficient to fund operations for at least the next 12 months", "2026-11-05")
         self.assertEqual(g["kind"], "12m")
@@ -28,7 +32,9 @@ class Guidance(unittest.TestCase):
     def test_doubt(self):
         bad = "These conditions raise substantial doubt about our ability to continue as a going concern."
         ok = "Management's plans alleviate the substantial doubt about the Company's ability to continue."
-        self.assertEqual(B.doubt_flag([bad, ok]), [bad])
+        boiler = ("In accordance with ASU 2014-15, the Company has evaluated whether there are conditions and events that raise "
+                  "substantial doubt about the Company's ability to continue as a going concern within one year")
+        self.assertEqual(B.doubt_flag([bad, ok, boiler]), [bad])
 
 
 class Text(unittest.TestCase):
