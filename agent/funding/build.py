@@ -463,6 +463,15 @@ def speedup(rw):
     return None
 
 
+SOURCES = [
+    {"name": "SEC XBRL 财务数据（companyfacts）", "gives": "美股公司的现金、投资、债务、经营现金流、融资所得、股数", "freq": "每个交易日", "grade": "A"},
+    {"name": "SEC 申报清单与正文（submissions、10-Q / 10-K）", "gives": "融资相关申报（424B、S-3、8-K 1.01 / 2.03 / 3.02）、公司的资金够用到何时、持续经营存疑原话", "freq": "每个交易日", "grade": "A"},
+    {"name": "财务看板（本仓库 data/）", "gives": "港股、A 股和 20-F 公司的现金与经营现金流（季报或半年报）", "freq": "随看板更新", "grade": "A"},
+    {"name": "腾讯行情（qt.gtimg.cn、web.ifzq.gtimg.cn）", "gives": "现价、总市值、日线收盘价", "freq": "每个交易日", "grade": "C（免费行情，未逐笔核对；美股市值已用封面股数核对）"},
+    {"name": "欧洲央行参考汇率", "gives": "美元兑人民币、港元（换算市值到报表币种）", "freq": "每个交易日", "grade": "A"},
+]
+
+
 RISK_RULES = ["按近四季平均消耗算从今天起还能撑多久（只有半年报的公司用最近两个半年）；公司自己的指引更长时取指引",
               "紧：不到 12 个月，或定期报告里有“持续经营存疑”的原话", "留意：12–24 个月", "宽：24 个月以上",
               "自给：经营现金流为正，不消耗现金", "近一季比近四季跑道短三成以上，另标“消耗加快”",
@@ -510,7 +519,7 @@ def build(today=None):
                               (["近 3 年有收购要约 / 合并相关申报（可能是它收购别人，看原文）"] if tender else []) +
                               ([speedup(rw)] if speedup(rw) else []) + ([slowdown(rw)] if slowdown(rw) else []) +
                               (["SEC 数据有提醒：" + "；".join(sec.get("warnings")[:2])] if sec.get("warnings") else [])})
-    doc = {"asof": today.isoformat(), "metrics": METRICS, "risk_rules": RISK_RULES, "fx": fx, "companies": rows}
+    doc = {"asof": today.isoformat(), "metrics": METRICS, "risk_rules": RISK_RULES, "sources": SOURCES, "fx": fx, "companies": rows}
     os.makedirs(OUT, exist_ok=True)
     text = json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     with open(os.path.join(OUT, "funding.json"), "w", encoding="utf-8") as f:
