@@ -248,6 +248,31 @@ FUND_CTX = re.compile(r"\bfund\w*\b[^.]{0,160}\b(operat\w*|plans?|requirements?|
 NOT_RUNWAY = re.compile(r"tax\s+withholding|vesting", re.I)
 
 
+MONTH_RX = r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(20\d\d)"
+AFTER_RX = re.compile(r"subsequent(ly)?\s+to|after\s+(the\s+)?(quarter|period|year|balance\s+sheet\s+date)|since\s+(the\s+)?(quarter|period)\s+end", re.I)
+DONE_RX = re.compile(r"\b(received|closed|completed|consummated|raised)\b", re.I)
+IFFY_RX = re.compile(r"\b(expect|anticipat|may\s+receive|would\s+receive|could\s+receive|eligible|potential|up\s+to|upon\s+achievement|milestone|if\s+)", re.I)
+
+
+def parse_post(sentences, bal_date):
+    """最新一份定期报告里“报表日之后已经到账”的钱：句子要说“之后”（或写的日期在报表日之后）、要说已到账 / 已完成、
+    不能是“可能 / 最多 / 里程碑”这类还没发生的；同一笔钱常被提好几次，只取金额最大的一句，不相加。"""
+    best = None
+    for s in sentences or []:
+        dates = [dt.date(int(y), MONTH_NAMES.index(mo.lower()) + 1, int(d)) for mo, d, y in re.findall(MONTH_RX, s)]
+        months = [_month_end(int(y), MONTH_NAMES.index(mo.lower()) + 1) for mo, y in re.findall(MONTH_RX.split(r"\s+(\d{1,2})")[0] + r"\s+(20\d\d)", s)]
+        later = [d for d in dates if d > bal_date] + [d for d in months if d > bal_date]
+        if not (AFTER_RX.search(s) or later) or not DONE_RX.search(s) or IFFY_RX.search(s):
+            continue
+        amts = re.findall(r"\$\s?([\d,]+(?:\.\d+)?)\s*(million|billion)", s, re.I)
+        if not amts:
+            continue
+        v = max(float(a.replace(",", "")) * (1000 if u.lower() == "billion" else 1) for a, u in amts)
+        if best is None or v > best["amount"]:
+            best = {"amount": r1(v), "text": s, "gross": bool(re.search(r"gross", s, re.I)), "date": (max(later).isoformat() if later else None)}
+    return best
+
+
 def sec_texts(sec):
     """公司指引和“持续经营存疑”：只看最新一份定期报告（10-Q / 10-K）。上一份报告有、最新一份没有的存疑，记为历史。"""
     texts = sorted([t for t in sec.get("texts") or [] if not t.get("error")], key=lambda t: t["date"], reverse=True)
@@ -479,10 +504,13 @@ SOURCES = [
 ]
 
 
+RISK_RULES_POST = "最新一份 10-Q / 10-K 里写明报表日之后已经到账的融资（增发、合作方入股、借款）计入可用资金，页面显示原话；只写了“预计 / 最多 / 里程碑”的不算"
 RISK_RULES = ["按近四季平均消耗算从今天起还能撑多久（只有半年报的公司用最近两个半年）；公司自己的指引更长时取指引",
               "紧：不到 12 个月，或定期报告里有“持续经营存疑”的原话", "留意：12–24 个月", "宽：24 个月以上",
               "自给：经营现金流为正，不消耗现金", "近一季比近四季跑道短三成以上，另标“消耗加快”",
-              "催化剂页另外标出：下一个三期读出或审批决定落在跑道终点之后（钱可能撑不到揭晓）"]
+              "近一季比近四季跑道长一半以上，另标“消耗放缓”（可能是一次性收入），分级仍按近四季",
+              RISK_RULES_POST,
+              "催化剂“公司”页另外标出：三年内登记的这家公司自己的读出 / 审批落在跑道终点之后（红圈）或窗口跨过终点（黄圈）"]
 
 
 def build(today=None):
@@ -502,6 +530,14 @@ def build(today=None):
             events = sec_events(sec)
             guide, doubt, doubt_past = sec_texts(sec)
             src_kind = "SEC 10-Q / 10-K"
+            latest = sorted([t for t in sec.get("texts") or [] if not t.get("error")], key=lambda t: t["date"])
+            if m and latest:
+                pp = parse_post(latest[-1].get("post"), _date(m["asof"]))
+                if pp:
+                    pp.update(url=latest[-1]["url"], form=latest[-1]["form"], report_date=latest[-1]["date"])
+                    m["post"] = pp
+                    m["liquidity_book"] = m["liquidity"]
+                    m["liquidity"] = r1(m["liquidity"] + pp["amount"])
         elif co.get("dash"):
             m = dash_metrics(co["dash"])
             events = sec_events(sec) if sec.get("filings") else []
@@ -512,6 +548,9 @@ def build(today=None):
             note = sec.get("error") or "不在财务看板里，港股 / A 股报表还没接入"
         rw = runway(m, today)
         tag, why = risk(m, rw, doubt, guide, today)
+        if m and m.get("post") and tag:
+            why += "（可用资金含报表日后到账的 %s 百万%s，见 %s 原话）" % (m["post"]["amount"], "，毛额" if m["post"]["gross"] else "", m["post"]["form"])
+        post_fin = [e for e in events if m and e["date"] > m["asof"] and (e["type"] == "发行" or re.search(r"3\.02|2\.03", e.get("what") or ""))]
         mk = market(raw.get("price") or {}, fx, m, co) if raw.get("price") else {}
         dil = None
         if m and m.get("shares_m") and m.get("shares_m_1y"):
@@ -526,6 +565,8 @@ def build(today=None):
                               (["近 3 年有收购要约 / 合并相关申报（可能是它收购别人，看原文）"] if tender else []) +
                               ([speedup(rw)] if speedup(rw) else []) + ([slowdown(rw)] if slowdown(rw) else []) +
                               (["经营现金流只取到 %s，比资产负债表旧，消耗和跑道仅供参考" % m["cfo_last"]] if m and m.get("cfo_stale") else []) +
+                              (["报表日（%s）之后有融资相关申报（%s），报告里没找到已到账的金额：可用资金可能已经变多，跑道按报表日算可能偏短" % (
+                                  m["asof"], "、".join("%s %s" % (e["date"], e["form"]) for e in post_fin[:3]))] if post_fin and m and not m.get("post") else []) +
                               (["SEC 数据有提醒：" + "；".join(sec.get("warnings")[:2])] if sec.get("warnings") else [])})
     doc = {"asof": today.isoformat(), "metrics": METRICS, "risk_rules": RISK_RULES, "sources": SOURCES, "fx": fx, "companies": rows}
     os.makedirs(OUT, exist_ok=True)

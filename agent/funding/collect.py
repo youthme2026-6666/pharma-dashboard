@@ -63,6 +63,9 @@ RUNWAY_RE = re.compile(r"(sufficient|enough|adequate)\s+to\s+(fund|meet|support|
                        r"(\b20[2-4]\d\b|next\s+(twelve|12)\s+months|at\s+least\s+the\s+next)", re.I)
 RUNWAY_RE2 = re.compile(r"cash\s+runway[^.;]{0,200}?\b20[2-4]\d\b", re.I)
 DOUBT_RE = re.compile(r"substantial\s+doubt", re.I)
+# 报表日之后到账的钱（候选句；build 里再按“之后 / 已到账 / 有金额”筛）
+POST_RE = re.compile(r"(gross|net|aggregate)\s+(cash\s+)?proceeds\s+(of\s+)?(approximately\s+)?\$\s?[\d,.]+\s*(million|billion)|"
+                     r"received[^.;]{0,100}?\$\s?[\d,.]+\s*(million|billion)", re.I)
 
 
 def load_universe():
@@ -273,7 +276,8 @@ def sec_company(sec, co, tickers_json):
             continue
         texts.append({"form": f["form"], "date": f["date"], "url": f["url"],
                       "runway": sentences_with(body, RUNWAY_RE) or sentences_with(body, RUNWAY_RE2),
-                      "doubt": sentences_with(body, DOUBT_RE, limit=3)})
+                      "doubt": sentences_with(body, DOUBT_RE, limit=3),
+                      "post": sentences_with(body, POST_RE, limit=14, width=600)})
     out["texts"] = texts
     return out
 
