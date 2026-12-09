@@ -1,0 +1,60 @@
+# 资金层：每天采集中小型生物科技和中国创新药的现金、消耗、融资、股本和行情，算出现金跑道等指标（agent/funding）。
+# 采集要联网（SEC、行情），只能在这里跑；算指标不联网，本地也能跑。
+name: 资金层
+
+on:
+  schedule:
+    - cron: "41 14 * * 1-5"   # 工作日 14:41 UTC：财务看板更新（13:23）之后，美股开盘前后
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "只采这些公司（universe.json 里的 id，空格分隔；留空为全部）"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: funding-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  funding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 缓存从 SEC 下载的文件
+        uses: actions/cache@v6
+        with:
+          path: agent/.cache
+          key: funding-sec-v1-${{ github.run_id }}
+          restore-keys: funding-sec-v1-
+
+      - name: 单元测试（资金层）
+        run: python -m unittest agent.tests.test_funding -v
+
+      - name: 采集
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then python -m agent.funding.collect --only $ONLY; else python -m agent.funding.collect; fi
+
+      - name: 算指标
+        run: python -m agent.funding.build
+
+      - name: 提交
+        run: |
+          git config user.name "pharma-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add agent/funding/raw agent/funding/out
+          if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
+          git commit -m "资金层更新 $(date -u +%F)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done

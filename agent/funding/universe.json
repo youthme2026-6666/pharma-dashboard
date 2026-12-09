@@ -1,0 +1,429 @@
+{
+ "_说明": "资金层的公司范围：先取催化剂页里中小型生物科技和中国创新药（6 个分组，44 家）。加公司时加一行：id 用催化剂页的股票 id；sec_ticker 有值就按 SEC 申报取数（含在美国申报的港股公司），否则用财务看板（dash）的报表；quote 是行情代码（美股 stooq，港股 / A 股腾讯行情）。",
+ "companies": [
+  {
+   "id": "SMMT",
+   "name": "Summit",
+   "en": "Summit Therapeutics",
+   "group": "us_bio",
+   "dash": null,
+   "market": "us",
+   "quote": "smmt.us",
+   "sec_ticker": "SMMT"
+  },
+  {
+   "id": "ACLX",
+   "name": "Arcellx",
+   "en": "Arcellx",
+   "group": "us_bio",
+   "dash": "aclx",
+   "market": "us",
+   "quote": "aclx.us",
+   "sec_ticker": "ACLX"
+  },
+  {
+   "id": "VKTX",
+   "name": "Viking",
+   "en": "Viking Therapeutics",
+   "group": "us_bio",
+   "dash": null,
+   "market": "us",
+   "quote": "vktx.us",
+   "sec_ticker": "VKTX"
+  },
+  {
+   "id": "EXEL",
+   "name": "Exelixis",
+   "en": "Exelixis",
+   "group": "us_bio",
+   "dash": null,
+   "market": "us",
+   "quote": "exel.us",
+   "sec_ticker": "EXEL"
+  },
+  {
+   "id": "PRAX",
+   "name": "Praxis",
+   "en": "Praxis Precision Medicines",
+   "group": "us_bio",
+   "dash": null,
+   "market": "us",
+   "quote": "prax.us",
+   "sec_ticker": "PRAX"
+  },
+  {
+   "id": "MLYS",
+   "name": "Mineralys",
+   "en": "Mineralys Therapeutics",
+   "group": "us_bio",
+   "dash": null,
+   "market": "us",
+   "quote": "mlys.us",
+   "sec_ticker": "MLYS"
+  },
+  {
+   "id": "CGEM",
+   "name": "Cullinan",
+   "en": "Cullinan Therapeutics",
+   "group": "us_bio",
+   "dash": null,
+   "market": "us",
+   "quote": "cgem.us",
+   "sec_ticker": "CGEM"
+  },
+  {
+   "id": "DYN",
+   "name": "Dyne",
+   "en": "Dyne Therapeutics",
+   "group": "us_bio",
+   "dash": null,
+   "market": "us",
+   "quote": "dyn.us",
+   "sec_ticker": "DYN"
+  },
+  {
+   "id": "SRPT",
+   "name": "Sarepta",
+   "en": "Sarepta Therapeutics",
+   "group": "us_bio",
+   "dash": "srpt",
+   "market": "us",
+   "quote": "srpt.us",
+   "sec_ticker": "SRPT"
+  },
+  {
+   "id": "BBIO",
+   "name": "BridgeBio",
+   "en": "BridgeBio Pharma",
+   "group": "us_bio",
+   "dash": null,
+   "market": "us",
+   "quote": "bbio.us",
+   "sec_ticker": "BBIO"
+  },
+  {
+   "id": "BMRN",
+   "name": "BioMarin",
+   "en": "BioMarin",
+   "group": "us_bio",
+   "dash": "bmrn",
+   "market": "us",
+   "quote": "bmrn.us",
+   "sec_ticker": "BMRN"
+  },
+  {
+   "id": "LEGN",
+   "name": "传奇生物",
+   "en": "Legend Biotech",
+   "group": "us_bio",
+   "dash": "legn",
+   "market": "us",
+   "quote": "legn.us",
+   "sec_ticker": "LEGN"
+  },
+  {
+   "id": "9926.HK",
+   "name": "康方生物",
+   "en": "Akeso",
+   "group": "cn",
+   "dash": "akeso",
+   "market": "hk",
+   "quote": "hk09926"
+  },
+  {
+   "id": "6990.HK",
+   "name": "科伦博泰",
+   "en": "Kelun-Biotech",
+   "group": "cn",
+   "dash": "kelunbio",
+   "market": "hk",
+   "quote": "hk06990"
+  },
+  {
+   "id": "1801.HK",
+   "name": "信达生物",
+   "en": "Innovent",
+   "group": "cn",
+   "dash": "innovent",
+   "market": "hk",
+   "quote": "hk01801"
+  },
+  {
+   "id": "600276.SH",
+   "name": "恒瑞医药",
+   "en": "Hengrui",
+   "group": "cn",
+   "dash": "hengrui",
+   "market": "sh",
+   "quote": "sh600276"
+  },
+  {
+   "id": "6160.HK",
+   "name": "百济神州",
+   "en": "BeOne Medicines",
+   "group": "cn",
+   "dash": "beone",
+   "market": "hk",
+   "quote": "onc.us",
+   "sec_ticker": "ONC",
+   "note": "港股主上市，财务按美股 SEC 申报（ONC）",
+   "quote_ccy": "USD"
+  },
+  {
+   "id": "1530.HK",
+   "name": "三生制药",
+   "en": "3SBio",
+   "group": "cn",
+   "dash": "3sbio",
+   "market": "hk",
+   "quote": "hk01530"
+  },
+  {
+   "id": "688506.SH",
+   "name": "百利天恒",
+   "en": "Biokin",
+   "group": "cn",
+   "dash": null,
+   "market": "sh",
+   "quote": "sh688506"
+  },
+  {
+   "id": "0013.HK",
+   "name": "和黄医药",
+   "en": "HUTCHMED",
+   "group": "cn",
+   "dash": "hutchmed",
+   "market": "hk",
+   "quote": "hk00013",
+   "sec_ticker": "HCM",
+   "note": "港股主上市，财务按美股 SEC 申报（HCM）"
+  },
+  {
+   "id": "ZLAB",
+   "name": "再鼎医药",
+   "en": "Zai Lab",
+   "group": "cn",
+   "dash": "zlab",
+   "market": "us",
+   "quote": "zlab.us",
+   "sec_ticker": "ZLAB"
+  },
+  {
+   "id": "688578.SH",
+   "name": "艾力斯",
+   "en": "Allist",
+   "group": "cn",
+   "dash": null,
+   "market": "sh",
+   "quote": "sh688578"
+  },
+  {
+   "id": "688192.SH",
+   "name": "迪哲医药",
+   "en": "Dizal",
+   "group": "cn",
+   "dash": null,
+   "market": "sh",
+   "quote": "sh688192"
+  },
+  {
+   "id": "688180.SH",
+   "name": "君实生物",
+   "en": "Junshi",
+   "group": "cn",
+   "dash": "junshi",
+   "market": "sh",
+   "quote": "sh688180"
+  },
+  {
+   "id": "3692.HK",
+   "name": "翰森制药",
+   "en": "Hansoh",
+   "group": "cn",
+   "dash": "hansoh",
+   "market": "hk",
+   "quote": "hk03692"
+  },
+  {
+   "id": "1093.HK",
+   "name": "石药集团",
+   "en": "CSPC",
+   "group": "cn",
+   "dash": "cspc",
+   "market": "hk",
+   "quote": "hk01093"
+  },
+  {
+   "id": "300558.SZ",
+   "name": "贝达药业",
+   "en": "Betta",
+   "group": "cn",
+   "dash": null,
+   "market": "sz",
+   "quote": "sz300558"
+  },
+  {
+   "id": "2696.HK",
+   "name": "复宏汉霖",
+   "en": "Henlius",
+   "group": "cn",
+   "dash": null,
+   "market": "hk",
+   "quote": "hk02696"
+  },
+  {
+   "id": "600196.SH",
+   "name": "复星医药",
+   "en": "Fosun Pharma",
+   "group": "cn",
+   "dash": "fosun",
+   "market": "sh",
+   "quote": "sh600196"
+  },
+  {
+   "id": "MRNA",
+   "name": "Moderna",
+   "en": "Moderna",
+   "group": "rna",
+   "dash": "mrna",
+   "market": "us",
+   "quote": "mrna.us",
+   "sec_ticker": "MRNA"
+  },
+  {
+   "id": "ALNY",
+   "name": "Alnylam",
+   "en": "Alnylam Pharmaceuticals",
+   "group": "rna",
+   "dash": "alny",
+   "market": "us",
+   "quote": "alny.us",
+   "sec_ticker": "ALNY"
+  },
+  {
+   "id": "IONS",
+   "name": "Ionis",
+   "en": "Ionis Pharmaceuticals",
+   "group": "rna",
+   "dash": "ions",
+   "market": "us",
+   "quote": "ions.us",
+   "sec_ticker": "IONS"
+  },
+  {
+   "id": "ARWR",
+   "name": "Arrowhead",
+   "en": "Arrowhead Pharmaceuticals",
+   "group": "rna",
+   "dash": "arwr",
+   "market": "us",
+   "quote": "arwr.us",
+   "sec_ticker": "ARWR"
+  },
+  {
+   "id": "CRSP",
+   "name": "CRISPR Therapeutics",
+   "en": "CRISPR Therapeutics",
+   "group": "cell_therapy",
+   "dash": "crsp",
+   "market": "us",
+   "quote": "crsp.us",
+   "sec_ticker": "CRSP"
+  },
+  {
+   "id": "RARE",
+   "name": "Ultragenyx",
+   "en": "Ultragenyx Pharmaceutical",
+   "group": "gene_rare",
+   "dash": "rare",
+   "market": "us",
+   "quote": "rare.us",
+   "sec_ticker": "RARE"
+  },
+  {
+   "id": "NTLA",
+   "name": "Intellia",
+   "en": "Intellia Therapeutics",
+   "group": "gene_rare",
+   "dash": "ntla",
+   "market": "us",
+   "quote": "ntla.us",
+   "sec_ticker": "NTLA"
+  },
+  {
+   "id": "BEAM",
+   "name": "Beam",
+   "en": "Beam Therapeutics",
+   "group": "gene_rare",
+   "dash": "beam",
+   "market": "us",
+   "quote": "beam.us",
+   "sec_ticker": "BEAM"
+  },
+  {
+   "id": "KRYS",
+   "name": "Krystal",
+   "en": "Krystal Biotech",
+   "group": "gene_rare",
+   "dash": "krys",
+   "market": "us",
+   "quote": "krys.us",
+   "sec_ticker": "KRYS"
+  },
+  {
+   "id": "INSM",
+   "name": "Insmed",
+   "en": "Insmed",
+   "group": "gene_rare",
+   "dash": "insm",
+   "market": "us",
+   "quote": "insm.us",
+   "sec_ticker": "INSM"
+  },
+  {
+   "id": "1177.HK",
+   "name": "中国生物制药",
+   "en": "Sino Biopharmaceutical",
+   "group": "china_innovative",
+   "dash": "sinobiopharm",
+   "market": "hk",
+   "quote": "hk01177"
+  },
+  {
+   "id": "9606.HK",
+   "name": "映恩生物",
+   "en": "Duality Biotherapeutics",
+   "group": "china_innovative",
+   "dash": "duality",
+   "market": "hk",
+   "quote": "hk09606"
+  },
+  {
+   "id": "9995.HK",
+   "name": "荣昌生物",
+   "en": "RemeGen",
+   "group": "china_innovative",
+   "dash": "remegen",
+   "market": "hk",
+   "quote": "hk09995"
+  },
+  {
+   "id": "000661.SZ",
+   "name": "长春高新",
+   "en": "Changchun High-Tech Industry",
+   "group": "china_innovative",
+   "dash": "changchun",
+   "market": "sz",
+   "quote": "sz000661"
+  },
+  {
+   "id": "300122.SZ",
+   "name": "智飞生物",
+   "en": "Chongqing Zhifei Biological Products",
+   "group": "china_innovative",
+   "dash": "zhifei",
+   "market": "sz",
+   "quote": "sz300122"
+  }
+ ]
+}
