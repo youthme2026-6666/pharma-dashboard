@@ -182,7 +182,14 @@ def sec_metrics(sec):
     burn_q = -_f(last["cfo"]) / 3 if last and _f(last["cfo"]) < 0 else (0.0 if last else None)
     cfo4 = sum(_f(r["cfo"]) for r in last4) if last4 else None
     burn_4q = -cfo4 / 12 if cfo4 is not None and cfo4 < 0 else (0.0 if cfo4 is not None else None)
-    fin = sorted(sec.get("financing") or [], key=lambda r: r["end"])
+    fin, bad_eq = [], []
+    for r in sorted(sec.get("financing") or [], key=lambda r: r["end"]):
+        eq, cff = _f(r.get("equity_in")), _f(r.get("cff"))
+        if eq is not None and cff is not None and cff > 0 and eq > cff + 100:
+            # 净流入的季度里，股权融资所得比整个融资活动现金流还多一亿以上：可能科目标错了单位或期间（Praxis 2026Q1：24 亿 vs 6.1 亿），
+            # 也可能同时还了债。数照用，只提示看原文（大药企回购、分红时融资现金流为负，不在这条里）
+            bad_eq.append("%s %s：股权融资 %.0f、融资活动现金流 %.0f" % (r.get("fy"), r.get("fp"), eq, cff))
+        fin.append(r)
     fin4 = fin[-4:]
     eq4 = sum(r.get("equity_in") or 0 for r in fin4) if fin4 else None
     debt4 = sum(r.get("debt_in") or 0 for r in fin4) if fin4 else None
@@ -223,6 +230,7 @@ def sec_metrics(sec):
         "burn_q_period": last["period_end"] if last else None, "cfo_4q": r1(cfo4),
         "equity_in_4q": r1(eq4), "debt_in_4q": r1(debt4), "rnd_4q": r1(rnd4), "revenue_4q": r1(rev4),
         "shares_m": sh_now, "shares_m_1y": sh_then, "cover_shares": cover or None, "series": series,
+        "equity_note": ("股权融资所得比融资活动现金流还多，请看原文核对（%s）" % "；".join(bad_eq[-3:])) if bad_eq else None,
         "fin_tags": sec.get("financing_tags") or [], "cfo_stale": cfo_stale, "cfo_last": last["period_end"] if last else None,
     }
 
@@ -604,6 +612,7 @@ def build(today=None):
                               (["近 3 年有收购要约 / 合并相关申报（可能是它收购别人，看原文）"] if tender else []) +
                               ([speedup(rw, half)] if speedup(rw, half) else []) + ([slowdown(rw, half)] if slowdown(rw, half) else []) +
                               (["经营现金流只取到 %s，比资产负债表旧，消耗和跑道仅供参考" % m["cfo_last"]] if m and m.get("cfo_stale") else []) +
+                              ([m["equity_note"]] if m and m.get("equity_note") else []) +
                               (["报表日后签了协议、报告里没说钱已到账（不计入可用资金）：%s" % (x["text"][:220] + ("…" if len(x["text"]) > 220 else "")) for x in (m or {}).get("signed_after") or []]) +
                               (["报表日（%s）之后有融资相关申报（%s），报告里没找到已到账的金额：可用资金可能已经变多，跑道按报表日算可能偏短" % (
                                   m["asof"], "、".join("%s %s" % (e["date"], e["form"]) for e in post_fin[:3]))] if post_fin and m and not m.get("post") else []) +

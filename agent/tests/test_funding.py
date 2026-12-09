@@ -130,3 +130,16 @@ class Post(unittest.TestCase):
              "In October 2026, we entered into a definitive agreement to sell the PRV for a sales price of $210 million."]
         self.assertEqual(len(B.parse_signed(s, dt.date(2026, 9, 30))), 1)
 
+
+class EquityCheck(unittest.TestCase):
+    def test_equity_bigger_than_financing(self):
+        sec = {"balance": [{"period_end": "2026-03-31", "cash": 100.0, "short_term_investments": 0.0, "total_debt": None}],
+               "cashflow": [{"period_end": "2026-03-31", "months": 3, "cfo": -50.0, "fiscal_year": "2026", "fiscal_period": "Q1"}],
+               "financing": [{"end": "2026-03-31", "fy": 2026, "fp": "Q1", "cff": 609.4, "equity_in": 2400.0, "debt_in": 0.0},
+                             {"end": "2025-12-31", "fy": 2025, "fp": "Q4", "cff": 300.0, "equity_in": 290.0, "debt_in": 0.0}]}
+        m = B.sec_metrics(sec)
+        self.assertEqual(m["equity_in_4q"], 2690.0)          # 数照用，只提示
+        self.assertIn("2026 Q1", m["equity_note"])
+        sec["financing"][0]["cff"] = -1361.0                 # 回购、分红多的季度融资现金流为负：不提示
+        self.assertIsNone(B.sec_metrics(sec)["equity_note"])
+
