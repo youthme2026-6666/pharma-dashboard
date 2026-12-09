@@ -725,6 +725,26 @@ class TestRoundedCashTotal(unittest.TestCase):
         self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1300.5)
 
 
+class TestEquityWithMinority(unittest.TestCase):
+    """BridgeBio：只标了归母权益（StockholdersEquity）和少数股东权益（MinorityInterest，为负），没标含少数股东的合计。"""
+
+    def facts(self, with_mi=True):
+        def fact(val):
+            return {"end": "2022-06-30", "val": val, "accn": "a-1", "fy": 2022, "fp": "Q2", "form": "10-Q", "filed": "2022-08-05"}
+        tags = {"Assets": 862.2e6, "Liabilities": 1877.2e6, "StockholdersEquity": -1013.5e6, "LiabilitiesAndStockholdersEquity": 862.2e6}
+        if with_mi:
+            tags["MinorityInterest"] = -1.5e6
+        cf = {"cik": 1, "entityName": "X", "facts": {"us-gaap": {t: {"label": "", "units": {"USD": [fact(v)]}} for t, v in tags.items()}}}
+        return F.Facts(cf)
+
+    def test_total_equity_adds_minority(self):
+        b = F.balance_values(F.Mapper(self.facts(), None), "2022-06-30", "latest")
+        self.assertAlmostEqual(b["total_equity"].v, -1015.0)
+        self.assertAlmostEqual(b["equity_parent"].v, -1013.5)
+        b = F.balance_values(F.Mapper(self.facts(False), None), "2022-06-30", "latest")
+        self.assertAlmostEqual(b["total_equity"].v, -1013.5)          # 没有少数股东权益：合计 = 归母
+
+
 class TestCompanySpecificLines(unittest.TestCase):
     """公司自定义科目：经核对的映射才用；推算的恒等关系。"""
 

@@ -19,6 +19,7 @@ us-gaap 标准科目，每个数带期间、申报编号（accn）和申报日�
   没单列合并净利润时，净利润 = 归母净利润 + 少数股东损益；列了毛利、没单列营业成本时，营业成本 = 营收 − 毛利；
   没有少数股东权益时，归母权益 = 权益合计。
 - 原文列了毛利、但第一个候选的营业成本让 营收 − 营业成本 ≠ 毛利 时，在同一份申报里换用能让等式成立的候选科目（营业成本有含/不含摊销两种科目的公司）。
+- 权益合计：优先取含少数股东权益的合计科目；没有时用归母权益 + 同一份申报的少数股东权益（MinorityInterest）。
 - 夹层权益：负债和权益合计 − 负债 − 权益 的差额恰好等于申报里列出的夹层权益科目（一项或几项之和）时填入 temporary_equity；否则留空，资产负债表不平照样报错。
 - 公司自定义科目（不在 companyfacts 里）：从每份申报的 XBRL 实例补进来（键 “ext:前缀:本地名”），经核对的覆盖映射才会用到。
 - 净利润 ≠ 税前利润 − 所得税、差额恰好是原文列出的税后项目（终止经营损益、税后列示的权益法投资损益）时：净利润照原文，
@@ -390,7 +391,13 @@ def balance_values(m, end, vintage):
     out = {field: m.get(field, key, vintage, accn) for field in BALANCE_FIELDS}
     le = m.get("liabilities_and_equity", key, vintage, accn)
     if out["total_equity"] is None and out["equity_parent"] is not None:
-        out["total_equity"] = out["equity_parent"]
+        # 没有“含少数股东权益的权益合计”科目时：权益合计 = 归母权益 + 同一份申报里的少数股东权益（MinorityInterest，可能为负）；
+        # 没有少数股东权益就等于归母权益。对不对仍由“资产 = 负债 + 夹层 + 权益”核对把关（BridgeBio 的少数股东权益为负）
+        mi = m.f.pick(["MinorityInterest"], key, vintage, accn)
+        if mi is not None and mi[2] == accn:
+            out["total_equity"] = out["equity_parent"] + Value(mi[0] / 1e6, [mi[2]], [rounding_unit(mi[0])])
+        else:
+            out["total_equity"] = out["equity_parent"]
     if out["equity_parent"] is None and out["total_equity"] is not None and m.f.pick(["MinorityInterest"], key, vintage, accn) is None:
         out["equity_parent"] = out["total_equity"]       # 这份申报没有少数股东权益：归母权益 = 权益合计
     cs, c0, st = out["cash_and_sti"], out["cash"], out["short_term_investments"]
