@@ -2128,11 +2128,12 @@ function coPanel(){
   if (f.risk) {
     const kv = el('div', { class: 'cokv' });
     const cell = (k, v, s) => kv.append(el('div', null, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v), s ? el('div', { class: 's' }, s) : null));
-    cell('可用资金', money(m.liquidity, m.currency), `${m.asof} · 现金 ${money(m.cash, m.currency)}${m.sti ? ' + 短期投资 ' + money(m.sti, m.currency) : ''}${m.lti ? ' + 长期投资 ' + money(m.lti, m.currency) : ''}`);
+    cell('可用资金', money(m.liquidity, m.currency), `${m.asof} · 现金 ${money(m.cash, m.currency)}${m.sti ? ' + 短期投资 ' + money(m.sti, m.currency) : ''}${m.lti ? ' + 长期投资 ' + money(m.lti, m.currency) : ''}${m.post ? ' + 报表日后到账 ' + money(m.post.amount, m.currency) : ''}`);
     cell('月消耗', m.burn_4q > 0 ? money(m.burn_4q, m.currency) : '不烧钱', `近四季平均；近一季 ${m.burn_q > 0 ? money(m.burn_q, m.currency) : '不烧钱'}${m.half_yearly ? '（半年报）' : ''}`);
     cell('跑道', r.self ? '自给' : monTxt(r.months), r.self ? '经营现金流为正' : r.end ? `到 ${fmtD(r.end)} · 按${r.how}` : '');
-    cell('有息债务', money(m.debt, m.currency), m.debt_note || (m.debt ? '资产负债表借款' : '资产负债表上没有借款'));
+    cell('有息债务', money(m.debt, m.currency), (m.debt_note || (m.debt ? '资产负债表借款' : '资产负债表上没有借款')) + '；不含出售未来特许权的负债');
     box.append(kv);
+    if (m.post) box.append(el('div', { class: 'coquote' }, el('b', null, `报表日后到账 ${money(m.post.amount, m.currency)}${m.post.gross ? '（毛额）' : ''}，已计入`), '　', el('q', null, m.post.text), ' ', el('a', { href: m.post.url, target: '_blank', rel: 'noopener' }, `${m.post.form} ${m.post.report_date || ''}`)));
   }
   const gs = f.guidance || [];
   if (gs.length) {
