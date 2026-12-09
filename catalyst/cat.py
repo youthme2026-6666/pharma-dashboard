@@ -1299,7 +1299,12 @@ def cmd_pull_funding(args):
     out = {k: f[k] for k in ("asof", "metrics", "risk_rules", "fx") if k in f}
     out["sources"] = f.get("sources") or []
     out["companies"] = []
+    known = {t["id"] for t in load("data/tickers.json")["tickers"]}
+    skipped = 0
     for c in f["companies"]:
+        if c["id"] not in known:          # 资金层也覆盖看板上的器械、供应链等公司；催化剂只留股票清单里有的
+            skipped += 1
+            continue
         o = {k: c.get(k) for k in keep_c}
         m = dict(c.get("metrics") or {}) if c.get("metrics") else None
         if m:
@@ -1313,7 +1318,7 @@ def cmd_pull_funding(args):
         out["companies"].append(o)
     save("data/_funding.json", out, indent=None)
     n = len([c for c in out["companies"] if c.get("risk")])
-    print("已更新资金层快照：%d 家公司，其中 %d 家有资金数据（截至 %s）" % (len(out["companies"]), n, out["asof"]))
+    print("已更新资金层快照：%d 家公司，其中 %d 家有资金数据（截至 %s；不在股票清单里的 %d 家没收）" % (len(out["companies"]), n, out["asof"], skipped))
 
 
 def cmd_build(args):
