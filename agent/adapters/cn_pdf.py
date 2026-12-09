@@ -711,7 +711,8 @@ def resolve_columns(st, layout):
         if not e or e[1] - e[0] < 4:
             continue
         hits = []
-        for key in {re.sub(r"\s+", "", row.get("own") or "")[:4], re.sub(r"\s+", "", row["label"])[:4]} - {""}:
+        keys = [re.sub(r"\s+", "", row.get("own") or "")[:4], re.sub(r"\s+", "", row["label"])[:4]]
+        for key in [k for i, k in enumerate(keys) if k and k not in keys[:i]]:     # 固定顺序（以前是集合，顺序随运行变）
             hits = [v[0][1] for v in (_value_ends(l) for l in norm(layout.get(row["page"], "")).splitlines()
                                       if key in re.sub(r"\s+", "", l)) if len(v) == 1 and v[0][0] == row["cur"]]
             if len(hits) == 1:

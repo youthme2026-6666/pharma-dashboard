@@ -455,13 +455,21 @@ def member_renames(filings):
     out = {}
     for axis, ren in found.items():
         ren = {a: b for a, b in ren.items() if (axis, a) not in bad}
-        for a in list(ren):
-            b, hops = ren[a], 0
-            while b in ren and hops < 10:
-                b, hops = ren[b], hops + 1
-            ren[a] = b
-        if ren:
-            out[axis] = ren
+        final = {}
+        for a in sorted(ren):
+            path, b = [a], ren[a]
+            while b in ren and b not in path and len(path) < 10:
+                path.append(b)
+                b = ren[b]
+            if b in path or b in ren:
+                # 改名绕成了圈（史赛克把 OtherOrthopaedics 改成 OrthopaedicsandSpine/OtherOrthopaedics 又改回去）：
+                # 接到圈里最近还在用的名字（从最新的申报往前找）；以前按集合的顺序处理，每次运行结果来回变
+                cyc = sorted(set(path + [b]))
+                b = next((m for d in reversed(names) for m in cyc if m in d.get(axis, set())), cyc[0])
+            final[a] = b
+        final = {a: b for a, b in final.items() if a != b}
+        if final:
+            out[axis] = final
     return out
 
 
@@ -470,7 +478,7 @@ def apply_renames(seg_rows, renames):
     merged = []
     for axis, ren in renames.items():
         rows = [r for r in seg_rows if r["axis"] == axis]
-        for b in set(ren.values()):
+        for b in sorted(set(ren.values())):
             olds = sorted(a for a, t in ren.items() if t == b)
             fam = [r for r in rows if r["member"] in olds or r["member"] == b]
             periods = [(r["fiscal_year"], r["fiscal_period"]) for r in fam]
