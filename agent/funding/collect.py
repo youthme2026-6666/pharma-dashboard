@@ -56,6 +56,8 @@ CF_TAGS = {
     "rnd": ["ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost", "ResearchAndDevelopmentExpense"],
 }
 EQUITY_TOTAL = ["ProceedsFromIssuanceOrSaleOfEquity"]
+CFF_PROXY = "NetCashProvidedByUsedInFinancingActivities（代替股权融资）"
+UNKNOWN = "（认不出）"
 EQUITY_PARTS = ["ProceedsFromIssuanceOfCommonStock", "ProceedsFromIssuanceOfPreferredStockAndPreferenceStock",
                 "ProceedsFromIssuanceOfWarrants", "ProceedsFromIssuanceInitialPublicOffering", "ProceedsFromIssuanceOfPrivatePlacement"]
 
@@ -158,11 +160,27 @@ def cash_flow_extra(facts, cal):
             vals[p] = v
         # 股权融资合计科目是整亿的数、又比同期整个融资活动现金流还多一亿以上（Praxis：2025 年全年 18 亿、2026 年各期 24 亿，
         # 融资现金流只有几亿）：这是申报里把发行额度标成了现金流，不是实际所得；这一期改用分项科目（普通股、优先股、认股权证……）
+        # Praxis 的这个数其实是附注里“自成立以来累计募资”（10-Q 原话：raised $2.4 billion in aggregate），实际的增发所得用的是公司自定义科目。
+        # 分项科目也没有、这期又没有借款时，改用融资活动现金流净额（增发所得 − 限制性股票代扣税 + 期权行权；Praxis 2026 年前三季度
+        # 增发 621.2、融资现金流 614.9）；同一财年里其他没有股权科目、也没借款的期间一起改，单季相减才是同一口径
+        swapped = False
         for p, x in vals.items():
             e, c = x["equity_in"], x.get("cff")
             if x["_eq_tags"] == EQUITY_TOTAL[:1] and e >= 500 and abs(e / 100 - round(e / 100)) < 1e-9 and c is not None and e > c + 100:
                 x["equity_in"], x["_eq_tags"] = _equity(facts, x["_key"], x["_accn"], total=False)
-                notes.append("%s 财年 %s：股权融资合计科目是 %.0f 百万（比融资现金流 %.0f 还多，像发行额度），改用分项科目" % (fy[0], p, e, c))
+                how = "改用分项科目"
+                if not x["_eq_tags"]:
+                    if x.get("debt_in") == 0:
+                        x["equity_in"], x["_eq_tags"], swapped = c, [CFF_PROXY], True
+                        how = "分项科目也没有、这期没有借款，改用融资活动现金流净额"
+                    else:
+                        x["equity_in"], x["_eq_tags"] = None, [UNKNOWN]
+                        how = "分项科目也没有、这期有借款，股权融资所得认不出"
+                notes.append("%s 财年 %s：股权融资合计科目是 %.0f 百万（比融资现金流 %.0f 还多，像发行额度或累计数），%s" % (fy[0], p, e, c, how))
+        if swapped:
+            for p, x in vals.items():
+                if not x["_eq_tags"] and x.get("debt_in") == 0 and x.get("cff") is not None:
+                    x["equity_in"], x["_eq_tags"] = x["cff"], [CFF_PROXY]
         for q, prev, cur in (("Q1", None, "Q1"), ("Q2", "Q1", "H1"), ("Q3", "H1", "9M"), ("Q4", "9M", "FY")):
             if cur not in vals or (prev and prev not in vals):
                 continue
@@ -172,6 +190,15 @@ def cash_flow_extra(facts, cal):
             for k in ("cfo", "cff", "debt_in", "equity_in", "rnd"):
                 x, y = a.get(k), (b.get(k) if b else 0.0)
                 row[k] = round(x - y, 3) if x is not None and y is not None else None
+            # 年初至今的两期一期有股权科目、一期没有（Intellia：全年报了增发所得，前三季度的 10-Q 用别的科目）：相减出来的单季
+            # 可能是全年的数。单季现金流说得通（不超过这一季融资活动现金流）才用，否则认不出
+            if b is not None and bool(a["_eq_tags"]) != bool(b["_eq_tags"]) and row["equity_in"] is not None:
+                if row["cff"] is None or row["equity_in"] > row["cff"] + 1:
+                    row["equity_in"] = None
+            if UNKNOWN in a["_eq_tags"] or (b is not None and UNKNOWN in b["_eq_tags"]):
+                row["equity_in"] = None
+            if CFF_PROXY in a["_eq_tags"]:
+                row["equity_proxy"] = True
             rows.append(row)
     return rows, sorted(used_tags), notes
 

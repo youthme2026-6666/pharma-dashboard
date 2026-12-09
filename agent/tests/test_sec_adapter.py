@@ -721,8 +721,10 @@ class TestRoundedCashTotal(unittest.TestCase):
         self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1150.337)
         m = F.Mapper(self.facts(1150.337e6), None)          # 报表上的合计数照用
         self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1150.337)
-        m = F.Mapper(self.facts(1300.5e6), None)            # 不是整亿：可能含别的项目，以公司标的为准
-        self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1300.5)
+        m = F.Mapper(self.facts(1160.5e6), None)            # 不是整亿、也不超过流动资产合计：可能含别的项目，以公司标的为准
+        self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1160.5)
+        m = F.Mapper(self.facts(1300.5e6), None)            # 比流动资产合计（1175.5）还大：不是流动资产里的数
+        self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1150.337)
 
 
 class TestRevenueStops(unittest.TestCase):
@@ -833,6 +835,23 @@ class TestCompanySpecificLines(unittest.TestCase):
         self.assertFalse(A.plausible("cost_of_sales", {"cost_of_sales": 140, "revenue": 100}))
         self.assertFalse(A.plausible("rnd", {"rnd": -3}))
         self.assertFalse(A.plausible("receivables", {"receivables": 50, "total_current_assets": 40}))
+        # Cullinan：“长期投资及应收利息”207.9 被当成应收账款，现金及短期投资 + 它 > 流动资产合计
+        self.assertFalse(A.plausible("receivables", {"receivables": 207.9, "cash_and_sti": 399.0, "total_current_assets": 414.7}))
+        self.assertTrue(A.plausible("receivables", {"receivables": 10.0, "cash_and_sti": 399.0, "total_current_assets": 414.7}))
+        self.assertTrue(A.EXT_FIELD_EXCLUDE["receivables"].search("Long-term investments and interest receivable"))
+        self.assertFalse(A.EXT_FIELD_EXCLUDE["receivables"].search("Accounts receivable, net"))
+
+    def test_cash_and_sti_bigger_than_current_assets(self):
+        """Praxis 2025-12-31：CashCashEquivalentsAndShortTermInvestments 926.1 含长期有价证券，比流动资产合计 610.9 还大。"""
+        def fact(val):
+            return {"end": "2025-12-31", "val": val * 1e6, "accn": "k-1", "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-20"}
+        cf = {"cik": 1, "entityName": "X", "facts": {"us-gaap": {t: {"label": "", "units": {"USD": [fact(v)]}} for t, v in {
+            "CashAndCashEquivalentsAtCarryingValue": 357.329, "ShortTermInvestments": 242.002,
+            "CashCashEquivalentsAndShortTermInvestments": 926.1, "AssetsCurrent": 610.911, "Assets": 937.907,
+            "LiabilitiesCurrent": 59.771, "Liabilities": 59.771, "StockholdersEquity": 878.136,
+            "LiabilitiesAndStockholdersEquity": 937.907}.items()}}}
+        b = F.balance_values(F.Mapper(F.Facts(cf), None), "2025-12-31", "latest")
+        self.assertAlmostEqual(b["cash_and_sti"].v, 599.331)
 
 
 class TestGrossProfitNotOnStatement(unittest.TestCase):

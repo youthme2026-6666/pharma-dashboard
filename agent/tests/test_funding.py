@@ -168,6 +168,64 @@ class ProgramSizeEquity(unittest.TestCase):
         self.assertEqual(next(r for r in rows if r["fp"] == "Q1")["equity_in"], 522.0)
         self.assertFalse(notes)
 
+class EquityNotRecognized(unittest.TestCase):
+    """股权融资所得认不出时不能当成 0（Praxis 用自定义科目申报增发；Intellia 年初至今前后科目不一致）。"""
+
+    def facts(self, tags):
+        from agent.adapters import sec_facts as F
+        return F.Facts({"cik": 1, "entityName": "X", "facts": {"us-gaap": {t: {"label": "", "units": {"USD": v}} for t, v in tags.items()}}})
+
+    def fact(self, start, end, val, accn, form="10-Q"):
+        return {"start": start, "end": end, "val": val * 1e6, "accn": accn, "fy": 2026, "fp": "Q1", "form": form, "filed": end}
+
+    def test_cumulative_total_uses_financing_cash_flow(self):
+        per = [("2025-01-01", "2025-09-30", "a", "10-Q"), ("2025-01-01", "2025-12-31", "b", "10-K"),
+               ("2026-01-01", "2026-03-31", "c", "10-Q")]
+        f = self.facts({
+            "NetCashProvidedByUsedInOperatingActivities": [self.fact(s, e, -200, a, fm) for s, e, a, fm in per],
+            "NetCashProvidedByUsedInFinancingActivities": [self.fact(s, e, v, a, fm) for (s, e, a, fm), v in zip(per, (89.7, 702.2, 609.4))],
+            "ProceedsFromIssuanceOrSaleOfEquity": [self.fact(s, e, v, a, fm) for (s, e, a, fm), v in zip(per[1:], (1800, 2400))],
+        })
+        rows, _, notes = C.cash_flow_extra(f, [(2025, "2025-01-01", "2025-12-31"), (2026, "2026-01-01", None)])
+        q4 = next(r for r in rows if r["fy"] == 2025 and r["fp"] == "Q4")
+        q1 = next(r for r in rows if r["fy"] == 2026 and r["fp"] == "Q1")
+        self.assertAlmostEqual(q4["equity_in"], 612.5)          # 全年和九个月都按融资现金流：同一口径相减
+        self.assertEqual(q1["equity_in"], 609.4)
+        self.assertTrue(q1.get("equity_proxy"))
+        self.assertTrue(any("融资活动现金流净额" in n for n in notes))
+
+    def test_mixed_tags_across_ytd(self):
+        per = [("2024-01-01", "2024-09-30", "a", "10-Q"), ("2024-01-01", "2024-12-31", "b", "10-K")]
+        f = self.facts({
+            "NetCashProvidedByUsedInOperatingActivities": [self.fact(s, e, -300, a, fm) for s, e, a, fm in per],
+            "NetCashProvidedByUsedInFinancingActivities": [self.fact(s, e, v, a, fm) for (s, e, a, fm), v in zip(per, (180.0, 182.0))],
+            "ProceedsFromIssuanceOfCommonStock": [self.fact("2024-01-01", "2024-12-31", 177, "b", "10-K")],
+        })
+        rows, _, _ = C.cash_flow_extra(f, [(2024, "2024-01-01", "2024-12-31")])
+        q4 = next(r for r in rows if r["fp"] == "Q4")
+        self.assertIsNone(q4["equity_in"])                      # 全年 177 − 九个月“没有科目” ≠ 第四季度增发
+        f = self.facts({
+            "NetCashProvidedByUsedInOperatingActivities": [self.fact(s, e, -300, a, fm) for s, e, a, fm in per],
+            "NetCashProvidedByUsedInFinancingActivities": [self.fact(s, e, v, a, fm) for (s, e, a, fm), v in zip(per, (2.0, 179.0))],
+            "ProceedsFromIssuanceOfCommonStock": [self.fact("2024-01-01", "2024-12-31", 177, "b", "10-K")],
+        })
+        rows, _, _ = C.cash_flow_extra(f, [(2024, "2024-01-01", "2024-12-31")])
+        self.assertEqual(next(r for r in rows if r["fp"] == "Q4")["equity_in"], 177.0)   # 第四季度真增发：现金流说得通
+
+    def test_unexplained_financing_inflow_flag(self):
+        sec = {"balance": [{"period_end": "2026-09-30", "cash": 300, "short_term_investments": 0}],
+               "cashflow": [{"fiscal_year": "2026", "fiscal_period": q, "period_end": e, "months": 3, "cfo": -50}
+                            for q, e in (("Q4", "2025-12-31"), ("Q1", "2026-03-31"), ("Q2", "2026-06-30"), ("Q3", "2026-09-30"))],
+               "financing": [{"fy": 2026, "fp": q, "end": e, "cff": c, "equity_in": 0.0, "debt_in": 0.0, "cfo": -50}
+                             for q, e, c in (("Q4", "2025-12-31", 1), ("Q1", "2026-03-31", 400), ("Q2", "2026-06-30", 2), ("Q3", "2026-09-30", 1))]}
+        m = B.sec_metrics(sec)
+        self.assertTrue(any("没认出" in g for g in m["equity_gaps"]))
+        sec["financing"][1]["equity_in"] = None
+        m = B.sec_metrics(sec)
+        self.assertIsNone(m["equity_in_4q"])
+        self.assertTrue(any("认不出" in g for g in m["equity_gaps"]))
+
+
 class StaleQuote(unittest.TestCase):
     """停牌（微创医疗）和退市后报价串号（Arcellx）。"""
 

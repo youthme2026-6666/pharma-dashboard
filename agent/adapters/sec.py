@@ -595,6 +595,10 @@ EXT_FIELDS = {
     "capex": ("cashflow", r"property|equipment|capital expenditure", "资本开支（购建固定资产）"),
 }
 EXT_EXCLUDE = re.compile(r"\btotal\b|income tax|deferred|percentage|per share", re.I)
+# 只对某个字段排除的标签：应收账款是流动资产，“长期投资及应收利息”这类不算（Cullinan）；资本开支要现金流量表里的数，
+# “计入应付账款的购建固定资产”这类非现金披露不算
+EXT_FIELD_EXCLUDE = {"receivables": re.compile(r"long-?term|non-?current|investment", re.I),
+                     "capex": re.compile(r"included in|accrued|unpaid|non-?cash", re.I)}
 
 
 def plausible(field, row):
@@ -609,7 +613,13 @@ def plausible(field, row):
     if field == "acquired_iprd":
         return v >= 0
     if field == "receivables":
-        return 0 <= v <= (row.get("total_current_assets") or float("inf"))
+        tca = row.get("total_current_assets")
+        if not 0 <= v <= (tca if tca is not None else float("inf")):
+            return False
+        cash = row.get("cash_and_sti")
+        if tca is not None and cash is not None:     # 现金及短期投资 + 应收 + 存货 不能超过流动资产合计（和网页的核对同一容差）
+            return cash + v + (row.get("inventories") or 0) <= tca + max(2.0, abs(tca) * 0.001)
+        return True
     return True
 
 
@@ -804,12 +814,25 @@ class Run:
         tried = self.state.setdefault("mapping_tried", {})
         rows, _ = F.split_tol(built.rows)
         changed = False
+        # 以前记下的映射每次都按现在的核对再看一遍：说不通了就不再用（Cullinan 的应收账款曾被映射到“长期投资及应收利息”）
+        for field in [f for f in list(mapping) if f in EXT_FIELDS]:
+            stmt, _, _ = EXT_FIELDS[field]
+            bad = [r for r in rows[stmt] if not plausible(field, r)]
+            labs = [labels.get(t, "") for t in mapping[field]]
+            ex = EXT_FIELD_EXCLUDE.get(field)
+            if bad or (ex and any(ex.search(l) for l in labs)):
+                self.res.warnings.append("%s 以前映射到公司自定义科目 %s（“%s”），按现在的核对说不通（%s），不再使用" % (
+                    field, "、".join(t[4:] for t in mapping[field]), "、".join(labs),
+                    "数值不合理 %d 期" % len(bad) if bad else "标签不是这一项"))
+                del mapping[field]
+                changed = True
         for field, (stmt, kw, desc) in EXT_FIELDS.items():
             rs = rows[stmt]
             if field in mapping or not rs or sum(1 for r in rs if r.get(field) is None) * 2 < len(rs):
                 continue
+            ex = EXT_FIELD_EXCLUDE.get(field)
             cands = sorted(t for t, lab in labels.items() if t in facts.by_tag and re.search(kw, lab, re.I)
-                           and not EXT_EXCLUDE.search(lab))
+                           and not EXT_EXCLUDE.search(lab) and not (ex and ex.search(lab)))
             sig = ",".join(cands)
             if not cands or tried.get(field) == sig:
                 continue
