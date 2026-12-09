@@ -373,6 +373,15 @@ class TestMemberRenames(unittest.TestCase):
         self.assertEqual(ren["WainusRoyalties"], "WainuaRoyalties")
         self.assertNotIn("Pifeltro", ren)              # 数碰巧一样、名字完全不同：不是改名
 
+    def test_rename_cycle_is_stable(self):
+        """史赛克：OtherOrthopaedics → OrthopaedicsandSpine/OtherOrthopaedics → 又改回去。接到最近还在用的名字，每次运行都一样。"""
+        per = "2024-01-01|2024-03-31"
+        fl = {"a": self.filing("2024-05-01", per, [("OtherOrthopaedics", "Other Orthopaedics", 97.0)]),
+              "b": self.filing("2025-05-01", per, [("OrthopaedicsandSpine/OtherOrthopaedics", "Other Orthopaedics", 97.0)]),
+              "c": self.filing("2026-05-01", per, [("OtherOrthopaedics", "Other Orthopaedics", 97.0)])}
+        got = A.member_renames(fl)
+        self.assertEqual(got.get("product"), {"OrthopaedicsandSpine/OtherOrthopaedics": "OtherOrthopaedics"})
+
     def test_apply_renames(self):
         rows = [{"fiscal_year": "2022", "fiscal_period": "FY", "period_end": "2022-12-31", "axis": "product",
                  "member": "EplontersenJointDevelopmentRevenue", "name_en": "Eplontersen Joint Development Revenue", "group": ""},
