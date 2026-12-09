@@ -90,7 +90,11 @@ jobs:
             echo "数据没有变化"
           else
             git commit -m "数据自动更新 $(date -u +%F)"
-            git push
+            # 资金层工作流（funding.yml）也会往 main 提交（只改 agent/funding/），和这里的 data/ state/ 不冲突：被拒时先变基再推
+            for i in 1 2 3; do
+              git push && break
+              git pull --rebase origin main || exit 1
+            done
           fi
 
       - name: 检查网页是否生成
