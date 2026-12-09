@@ -159,7 +159,12 @@
     "chg_1y": 37.1,
     "ev": 19796.2,
     "mcap": 20426.0,
-    "mcap_how": "现价 × 封面流通股数（2026-10-30）",
+    "mcap_check": {
+     "alt": 20426.0,
+     "cover_date": "2026-10-30",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 20426.0,
     "price": 25.54,
     "price_date": "2026-12-08",
@@ -623,6 +628,7 @@
     "currency": "USD",
     "debt": 0.0,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 788.5,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -784,8 +790,10 @@
    "market_data": {
     "ccy": "USD",
     "chg_1y": 80.6,
+    "mcap": 4.0,
+    "mcap_how": "行情总市值",
     "price": 0.069,
-    "price_date": "2026-11-27",
+    "price_date": "2026-11-30",
     "source": "腾讯行情",
     "symbol": "usACLX",
     "weekly": [
@@ -1340,7 +1348,12 @@
     "chg_1y": -18.6,
     "ev": 2981.9,
     "mcap": 3941.7,
-    "mcap_how": "现价 × 封面流通股数（2026-10-15）",
+    "mcap_check": {
+     "alt": 3941.7,
+     "cover_date": "2026-10-15",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 3941.7,
     "price": 30.91,
     "price_date": "2026-12-08",
@@ -1804,6 +1817,7 @@
     "currency": "USD",
     "debt": 0.0,
     "debt_in_4q": 251.0,
+    "debt_note": null,
     "equity_in_4q": 297.3,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -1976,7 +1990,12 @@
     "ev": 15356.4,
     "ev_to_rev": 6.15,
     "mcap": 16756.2,
-    "mcap_how": "现价 × 封面流通股数（2026-10-19）",
+    "mcap_check": {
+     "alt": 16756.2,
+     "cover_date": "2026-10-19",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 16756.2,
     "price": 68.67,
     "price_date": "2026-12-08",
@@ -2440,6 +2459,7 @@
     "currency": "USD",
     "debt": 0.0,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -2701,18 +2721,6 @@
       "s": "2028-01-01"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000089/prax-20260930.htm"
-    },
-    {
-     "date": "2026-11-09",
-     "form": "10-Q",
-     "text": "We are unable to estimate the exact amount of our working capital requirements, but based on our current operating plan, we believe that our cash, cash equivalents, and marketable securities as of September 30, 2026 will be sufficient to fund our operating expenditures and capital expenditure requirements into 2028.",
-     "until": {
-      "e": "2028-12-31",
-      "kind": "y",
-      "label": "2028 年内",
-      "s": "2028-01-01"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000089/prax-20260930.htm"
     }
    ],
    "id": "PRAX",
@@ -2721,10 +2729,15 @@
     "cash_to_mcap": 12.4,
     "ccy": "USD",
     "chg_1y": 36.9,
-    "ev": 9084.2,
-    "mcap": 10370.2,
-    "mcap_how": "现价 × 封面流通股数（2026-11-04）",
-    "mcap_rc": 10370.2,
+    "ev": 9084.0,
+    "mcap": 10370.0,
+    "mcap_check": {
+     "alt": 10370.2,
+     "cover_date": "2026-11-04",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
+    "mcap_rc": 10370.0,
     "price": 371.0,
     "price_date": "2026-12-08",
     "source": "腾讯行情",
@@ -3187,6 +3200,7 @@
     "currency": "USD",
     "debt": 0.0,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 4200.0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -3429,12 +3443,17 @@
    "id": "MLYS",
    "market": "us",
    "market_data": {
-    "cash_to_mcap": 8.4,
+    "cash_to_mcap": 52.1,
     "ccy": "USD",
     "chg_1y": -64.5,
-    "ev": 1098.6,
+    "ev": 673.5,
     "mcap": 1199.9,
-    "mcap_how": "现价 × 封面流通股数（2026-10-29）",
+    "mcap_check": {
+     "alt": 1199.9,
+     "cover_date": "2026-10-29",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 1199.9,
     "price": 13.55,
     "price_date": "2026-12-08",
@@ -3896,8 +3915,9 @@
      "shares_m": 88.557
     },
     "currency": "USD",
-    "debt": 0.0,
+    "debt": 98.3,
     "debt_in_4q": 97.5,
+    "debt_note": "债务取自 SecuredDebtCurrent + SecuredLongTermDebt",
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -3907,7 +3927,7 @@
      "ProceedsFromIssuanceOfSeniorLongTermDebt",
      "ResearchAndDevelopmentExpense"
     ],
-    "liquidity": 101.3,
+    "liquidity": 624.7,
     "lti": null,
     "lti_tag": null,
     "revenue_4q": 0,
@@ -3919,7 +3939,7 @@
       "end": "2023-12-31",
       "equity_in": 0.0,
       "fp": "2023Q4",
-      "liq": 51.8,
+      "liq": 239.0,
       "rnd": 23.7
      },
      {
@@ -3955,7 +3975,7 @@
       "end": "2024-12-31",
       "equity_in": 0.0,
       "fp": "2024Q4",
-      "liq": 114.1,
+      "liq": 198.2,
       "rnd": 44.6
      },
      {
@@ -3964,7 +3984,7 @@
       "end": "2025-03-31",
       "equity_in": 0.0,
       "fp": "2025Q1",
-      "liq": 165.0,
+      "liq": 343.0,
       "rnd": 37.9
      },
      {
@@ -3973,7 +3993,7 @@
       "end": "2025-06-30",
       "equity_in": 0.0,
       "fp": "2025Q2",
-      "liq": 101.8,
+      "liq": 324.9,
       "rnd": 38.3
      },
      {
@@ -3982,7 +4002,7 @@
       "end": "2025-09-30",
       "equity_in": 0.0,
       "fp": "2025Q3",
-      "liq": 217.6,
+      "liq": 593.6,
       "rnd": 31.4
      },
      {
@@ -3991,7 +4011,7 @@
       "end": "2025-12-31",
       "equity_in": 0.0,
       "fp": "2025Q4",
-      "liq": 172.9,
+      "liq": 656.6,
       "rnd": 24.4
      },
      {
@@ -4000,7 +4020,7 @@
       "end": "2026-03-31",
       "equity_in": 0.0,
       "fp": "2026Q1",
-      "liq": 112.8,
+      "liq": 646.1,
       "rnd": 24.4
      },
      {
@@ -4009,7 +4029,7 @@
       "end": "2026-06-30",
       "equity_in": 0.0,
       "fp": "2026Q2",
-      "liq": 138.3,
+      "liq": 661.4,
       "rnd": 221.4
      },
      {
@@ -4018,30 +4038,30 @@
       "end": "2026-09-30",
       "equity_in": 0.0,
       "fp": "2026Q3",
-      "liq": 101.3,
+      "liq": 624.7,
       "rnd": 22.7
      }
     ],
     "shares_m": 88.53,
     "shares_m_1y": 78.969,
     "source": "SEC 10-Q 0001933414-26-000144",
-    "sti": null,
-    "sti_note": null
+    "sti": 523.4,
+    "sti_note": "短期投资取自 DebtSecuritiesCurrent"
    },
    "name": "Mineralys",
    "note": null,
-   "risk": "紧",
-   "risk_why": "按近四季平均，从今天起不到 12 个月",
+   "risk": "宽",
+   "risk_why": "按近四季平均，从今天起 24 个月以上",
    "runway": {
     "4q": {
-     "end": "2027-05-29",
-     "left": 5.6,
-     "months": 7.9
+     "end": "2030-10-24",
+     "left": 46.5,
+     "months": 48.8
     },
     "q": {
-     "end": "2027-05-02",
-     "left": 4.7,
-     "months": 7.0
+     "end": "2030-05-12",
+     "left": 41.1,
+     "months": 43.4
     }
    },
    "source_kind": "SEC 10-Q / 10-K"
@@ -4105,7 +4125,12 @@
     "chg_1y": -19.1,
     "ev": 341.6,
     "mcap": 653.1,
-    "mcap_how": "现价 × 封面流通股数（2026-11-04）",
+    "mcap_check": {
+     "alt": 653.1,
+     "cover_date": "2026-11-04",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 653.1,
     "price": 10.06,
     "price_date": "2026-12-08",
@@ -4569,6 +4594,7 @@
     "currency": "USD",
     "debt": 0.0,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -4798,9 +4824,14 @@
     "cash_to_mcap": 34.5,
     "ccy": "USD",
     "chg_1y": -21.0,
-    "ev": 2150.5,
+    "ev": 2350.5,
     "mcap": 3284.9,
-    "mcap_how": "现价 × 封面流通股数（2026-10-30）",
+    "mcap_check": {
+     "alt": 3284.9,
+     "cover_date": "2026-10-30",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 3284.9,
     "price": 17.53,
     "price_date": "2026-12-08",
@@ -5262,8 +5293,9 @@
      "shares_m": 187.387
     },
     "currency": "USD",
-    "debt": 0.0,
+    "debt": 200.0,
     "debt_in_4q": 98.9,
+    "debt_note": "债务取自 LongTermDebt",
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -5494,30 +5526,6 @@
       "s": "2027-11-05"
      },
      "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312526449721/srpt-20260930.htm"
-    },
-    {
-     "date": "2026-11-05",
-     "form": "10-Q",
-     "text": "We believe that our balance of cash, cash equivalents and investments, along with cash inflows from operations and availability under our Revolving Credit Facility (defined below), is sufficient to fund our current operational plan for at least the next twelve months.",
-     "until": {
-      "e": "2027-11-05",
-      "kind": "12m",
-      "label": "申报后至少 12 个月（只是会计上的持续经营下限）",
-      "s": "2027-11-05"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312526449721/srpt-20260930.htm"
-    },
-    {
-     "date": "2026-11-05",
-     "form": "10-Q",
-     "text": "We believe that existing cash and cash equivalents and investments, along with future cash generated from operations and availability under our Revolving Credit Facility will be sufficient to fund these requirements and the capital requirements of our operations for the next 12 months.",
-     "until": {
-      "e": "2027-11-05",
-      "kind": "12m",
-      "label": "申报后至少 12 个月（只是会计上的持续经营下限）",
-      "s": "2027-11-05"
-     },
-     "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312526449721/srpt-20260930.htm"
     }
    ],
    "id": "SRPT",
@@ -5529,7 +5537,12 @@
     "ev": 715.7,
     "ev_to_rev": 0.37,
     "mcap": 1545.3,
-    "mcap_how": "现价 × 封面流通股数（2026-11-02）",
+    "mcap_check": {
+     "alt": 1545.3,
+     "cover_date": "2026-11-02",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 1545.3,
     "price": 14.41,
     "price_date": "2026-12-08",
@@ -5993,6 +6006,7 @@
     "currency": "USD",
     "debt": 158.0,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -6250,6 +6264,7 @@
     }
    ],
    "flags": [
+    "近一季消耗明显放缓：按近一季算 105 个月，按近四季 50 个月（分级按近四季）",
     "SEC 数据有提醒：2022-06-30 资产负债表：资产 862.2 ≠ 负债 1877.2 + 权益 -1013.5；2022-09-30 资产负债表：资产 728.7 ≠ 负债 1859.1 + 权益 -1128.0"
    ],
    "group": "us_bio",
@@ -6273,10 +6288,15 @@
     "cash_to_mcap": 8.9,
     "ccy": "USD",
     "chg_1y": 19.4,
-    "ev": 15722.4,
-    "ev_to_rev": 16.63,
+    "ev": 18352.5,
+    "ev_to_rev": 19.41,
     "mcap": 17261.3,
-    "mcap_how": "现价 × 封面流通股数（2026-10-22）",
+    "mcap_check": {
+     "alt": 17261.3,
+     "cover_date": "2026-10-22",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 17261.3,
     "price": 88.61,
     "price_date": "2026-12-08",
@@ -6738,8 +6758,9 @@
      "shares_m": 194.801
     },
     "currency": "USD",
-    "debt": 0.0,
+    "debt": 2630.1,
     "debt_in_4q": 0,
+    "debt_note": "债务取自 LongTermDebt",
     "equity_in_4q": 933.9,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -6980,7 +7001,7 @@
     }
    ],
    "flags": [
-    "近 3 年有退市 / 收购相关申报"
+    "近 3 年有收购要约 / 合并相关申报（可能是它收购别人，看原文）"
    ],
    "group": "us_bio",
    "guidance": [],
@@ -6993,7 +7014,12 @@
     "ev": 15971.7,
     "ev_to_rev": 4.37,
     "mcap": 12534.0,
-    "mcap_how": "现价 × 封面流通股数（2026-10-26）",
+    "mcap_check": {
+     "alt": 12534.0,
+     "cover_date": "2026-10-26",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 12534.0,
     "price": 64.71,
     "price_date": "2026-12-08",
@@ -7457,6 +7483,7 @@
     "currency": "USD",
     "debt": 4173.7,
     "debt_in_4q": 3650.0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -7635,8 +7662,14 @@
    "id": "LEGN",
    "market": "us",
    "market_data": {
+    "cash_to_mcap": 14.1,
     "ccy": "USD",
     "chg_1y": -35.4,
+    "ev": 2857.6,
+    "ev_to_rev": 2.78,
+    "mcap": 3274.2,
+    "mcap_how": "行情总市值",
+    "mcap_rc": 3274.2,
     "price": 16.88,
     "price_date": "2026-12-08",
     "source": "腾讯行情",
@@ -8240,7 +8273,9 @@
    "doubt_past": [],
    "en": "Akeso",
    "events": [],
-   "flags": [],
+   "flags": [
+    "近一季消耗明显放缓：按近一季算已不烧钱，按近四季 256 个月（分级按近四季）"
+   ],
    "group": "cn",
    "guidance": [],
    "id": "9926.HK",
@@ -10642,14 +10677,14 @@
    "id": "6160.HK",
    "market": "hk",
    "market_data": {
-    "cash_to_mcap": 0.9,
+    "cash_to_mcap": 11.4,
     "ccy": "USD",
     "chg_1y": 37.4,
-    "ev": 661736.5,
-    "ev_to_rev": 100.16,
-    "mcap": 666381.2,
-    "mcap_how": "现价 × 封面流通股数（2026-10-30）",
-    "mcap_rc": 666381.2,
+    "ev": 46615.4,
+    "ev_to_rev": 7.06,
+    "mcap": 51260.1,
+    "mcap_how": "行情总市值",
+    "mcap_rc": 51260.1,
     "price": 448.76,
     "price_date": "2026-12-08",
     "source": "腾讯行情",
@@ -11112,6 +11147,7 @@
     "currency": "USD",
     "debt": 1201.8,
     "debt_in_4q": 850.6,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -12977,14 +13013,14 @@
    "id": "ZLAB",
    "market": "us",
    "market_data": {
-    "cash_to_mcap": 25.1,
+    "cash_to_mcap": 19.8,
     "ccy": "USD",
     "chg_1y": 32.2,
-    "ev": 1923.4,
-    "ev_to_rev": 4.35,
-    "mcap": 2230.7,
-    "mcap_how": "现价 × 封面流通股数（2021-02-26）",
-    "mcap_rc": 2230.7,
+    "ev": 2512.9,
+    "ev_to_rev": 5.69,
+    "mcap": 2820.2,
+    "mcap_how": "行情总市值",
+    "mcap_rc": 2820.2,
     "price": 25.18,
     "price_date": "2026-12-08",
     "source": "腾讯行情",
@@ -13447,6 +13483,7 @@
     "currency": "USD",
     "debt": 252.4,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -14540,7 +14577,9 @@
    "doubt_past": [],
    "en": "Junshi",
    "events": [],
-   "flags": [],
+   "flags": [
+    "近一季消耗明显放缓：按近一季算已不烧钱，按近四季 4855 个月（分级按近四季）"
+   ],
    "group": "cn",
    "guidance": [],
    "id": "688180.SH",
@@ -17914,7 +17953,12 @@
     "ev": 95882.1,
     "ev_to_rev": 37.97,
     "mcap": 103858.1,
-    "mcap_how": "现价 × 封面流通股数（2026-10-30）",
+    "mcap_check": {
+     "alt": 103858.1,
+     "cover_date": "2026-10-30",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 103858.1,
     "price": 256.68,
     "price_date": "2026-12-08",
@@ -18378,6 +18422,7 @@
     "currency": "USD",
     "debt": 0.0,
     "debt_in_4q": 3000.0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -18553,11 +18598,16 @@
     "cash_to_mcap": 15.0,
     "ccy": "USD",
     "chg_1y": -58.6,
-    "ev": 20924.9,
+    "ev": 20924.8,
     "ev_to_rev": 4.11,
-    "mcap": 23861.1,
-    "mcap_how": "现价 × 封面流通股数（2026-10-23）",
-    "mcap_rc": 23861.1,
+    "mcap": 23861.0,
+    "mcap_check": {
+     "alt": 23861.1,
+     "cover_date": "2026-10-23",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
+    "mcap_rc": 23861.0,
     "price": 178.15,
     "price_date": "2026-12-08",
     "source": "腾讯行情",
@@ -19020,6 +19070,7 @@
     "currency": "USD",
     "debt": 651.1,
     "debt_in_4q": 645.7,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -19238,7 +19289,12 @@
     "ev": 2385.0,
     "ev_to_rev": 2.48,
     "mcap": 4829.8,
-    "mcap_how": "现价 × 封面流通股数（2026-11-03）",
+    "mcap_check": {
+     "alt": 4829.8,
+     "cover_date": "2026-11-03",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 4829.8,
     "price": 29.0,
     "price_date": "2026-12-08",
@@ -19702,6 +19758,7 @@
     "currency": "USD",
     "debt": 0.0,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -19960,7 +20017,12 @@
     "ev": 6233.8,
     "ev_to_rev": 13.83,
     "mcap": 6743.3,
-    "mcap_how": "现价 × 封面流通股数（2026-11-05）",
+    "mcap_check": {
+     "alt": 6743.3,
+     "cover_date": "2026-11-05",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 6743.3,
     "price": 47.7,
     "price_date": "2026-12-08",
@@ -20424,6 +20486,7 @@
     "currency": "USD",
     "debt": 683.5,
     "debt_in_4q": 700.0,
+    "debt_note": null,
     "equity_in_4q": 100.0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -20645,10 +20708,15 @@
     "cash_to_mcap": 51.6,
     "ccy": "USD",
     "chg_1y": -20.8,
-    "ev": 2132.1,
-    "ev_to_rev": 84.61,
+    "ev": 2719.0,
+    "ev_to_rev": 107.9,
     "mcap": 4408.7,
-    "mcap_how": "现价 × 封面流通股数（2026-10-30）",
+    "mcap_check": {
+     "alt": 4408.7,
+     "cover_date": "2026-10-30",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 4408.7,
     "price": 45.45,
     "price_date": "2026-12-08",
@@ -21110,8 +21178,9 @@
      "shares_m": 97.001
     },
     "currency": "USD",
-    "debt": 0.0,
+    "debt": 586.9,
     "debt_in_4q": 0,
+    "debt_note": "债务取自 LongTermDebt",
     "equity_in_4q": 110.8,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -21327,7 +21396,9 @@
      "what": "发行登记（储架或首次）"
     }
    ],
-   "flags": [],
+   "flags": [
+    "近一季消耗明显放缓：按近一季算 28 个月，按近四季 11 个月（分级按近四季）"
+   ],
    "group": "gene_rare",
    "guidance": [
     {
@@ -21352,7 +21423,12 @@
     "ev": 1496.8,
     "ev_to_rev": 2.05,
     "mcap": 1897.8,
-    "mcap_how": "现价 × 封面流通股数（2026-10-29）",
+    "mcap_check": {
+     "alt": 1897.8,
+     "cover_date": "2026-10-29",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 1897.8,
     "price": 18.62,
     "price_date": "2026-12-08",
@@ -21816,6 +21892,7 @@
     "currency": "USD",
     "debt": 0.0,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -22063,7 +22140,12 @@
     "ev": 922.8,
     "ev_to_rev": 17.44,
     "mcap": 1463.9,
-    "mcap_how": "现价 × 封面流通股数（2026-10-30）",
+    "mcap_check": {
+     "alt": 1463.9,
+     "cover_date": "2026-10-30",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 1463.9,
     "price": 10.43,
     "price_date": "2026-12-08",
@@ -22527,6 +22609,7 @@
     "currency": "USD",
     "debt": 73.7,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 128.2,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -22753,7 +22836,12 @@
     "ev": 1899.5,
     "ev_to_rev": 12.96,
     "mcap": 2843.0,
-    "mcap_how": "现价 × 封面流通股数（2026-10-27）",
+    "mcap_check": {
+     "alt": 2843.0,
+     "cover_date": "2026-10-27",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 2843.0,
     "price": 27.47,
     "price_date": "2026-12-08",
@@ -23217,6 +23305,7 @@
     "currency": "USD",
     "debt": 100.4,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -23381,7 +23470,12 @@
     "ev": 9349.5,
     "ev_to_rev": 19.89,
     "mcap": 10543.7,
-    "mcap_how": "现价 × 封面流通股数（2026-10-28）",
+    "mcap_check": {
+     "alt": 10543.7,
+     "cover_date": "2026-10-28",
+     "gap_pct": 0.0
+    },
+    "mcap_how": "行情总市值",
     "mcap_rc": 10543.7,
     "price": 355.81,
     "price_date": "2026-12-08",
@@ -23845,6 +23939,7 @@
     "currency": "USD",
     "debt": 0.0,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
@@ -24058,7 +24153,9 @@
      "what": "发行招股书补充（增发、按市价增发或债券）"
     }
    ],
-   "flags": [],
+   "flags": [
+    "近一季消耗明显放缓：按近一季算 94 个月，按近四季 23 个月（分级按近四季）"
+   ],
    "group": "gene_rare",
    "guidance": [],
    "id": "INSM",
@@ -24067,11 +24164,16 @@
     "cash_to_mcap": 3.1,
     "ccy": "USD",
     "chg_1y": -13.1,
-    "ev": 36872.0,
-    "ev_to_rev": 24.26,
-    "mcap": 37463.5,
-    "mcap_how": "现价 × 封面流通股数（2026-10-23）",
-    "mcap_rc": 37463.5,
+    "ev": 36935.3,
+    "ev_to_rev": 24.3,
+    "mcap": 37526.8,
+    "mcap_check": {
+     "alt": 37463.5,
+     "cover_date": "2026-10-23",
+     "gap_pct": 0.2
+    },
+    "mcap_how": "行情总市值",
+    "mcap_rc": 37526.8,
     "price": 170.77,
     "price_date": "2026-12-08",
     "source": "腾讯行情",
@@ -24534,6 +24636,7 @@
     "currency": "USD",
     "debt": 555.1,
     "debt_in_4q": 0,
+    "debt_note": null,
     "equity_in_4q": 0,
     "fin_tags": [
      "NetCashProvidedByUsedInFinancingActivities",
