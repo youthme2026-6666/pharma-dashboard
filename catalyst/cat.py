@@ -1790,8 +1790,10 @@ def cmd_sync_registry(args):
     norm = lambda x: re.sub(r"[^a-z0-9]", "", (x or "").lower())
     cats = {c["id"]: c["zh"] for c in reg.get("categories", [])}
     tk["categories"] = [{"id": k, "name": v} for k, v in cats.items()]
-    gmap = {"us_pharma": "big_pharma_us", "eu_jp": "big_pharma_eu", "us_bio": "us_bio", "cn": "china_innovative"}
-    if "us_bio" not in cats:
+    # 看板 2026-12 起有“美国中小型生物科技”（biotech_us）方向：催化剂原来的 us_bio 组并进去，不再单列
+    us_bio = "biotech_us" if "biotech_us" in cats else "us_bio"
+    gmap = {"us_pharma": "big_pharma_us", "eu_jp": "big_pharma_eu", "us_bio": us_bio, "cn": "china_innovative"}
+    if us_bio == "us_bio":
         tk["categories"].insert(5, {"id": "us_bio", "name": "美股生物科技"})
     for c in tk["categories"]:
         if c["id"] == "big_pharma_eu":
