@@ -389,3 +389,46 @@ dash.calc('event_counts', {
     return [{ type: '全部', n: events.length }, ...[...m.entries()].map(([type, n]) => ({ type, n }))];
   },
 });
+
+dash.calc('cf', {
+  title: '现金流量',
+  description: '由现金流量表（cash_flow）算出每期和每年的经营现金流、资本开支、自由现金流（经营现金流 − 资本开支）、分红、回购，美股另有股权融资和借款所得；金额单位百万。年度为当年各期之和（当年未满一年时为年初至今，同比只与上年相同期数之和比较）。自由现金流率 = 自由现金流 ÷ 同期营收（营收取自利润表）。',
+  inputs: ['cash_flow', 'income_statement'],
+  fn: (cash_flow, income_statement) => {
+    const num = (v) => (v === '' || v == null ? null : Number(v));
+    const KEYS = ['cfo', 'capex', 'fcf', 'dividends_paid', 'buybacks', 'equity_in', 'debt_in'];
+    const rev = new Map(income_statement.map((r) => [r.quarter, num(r.revenue)]));
+    const per = [...cash_flow].sort((a, b) => (a.quarter < b.quarter ? -1 : 1)).map((r) => {
+      const o = { period: r.quarter, kind: 'q', period_end: r.period_end, revenue: rev.has(r.quarter) ? rev.get(r.quarter) : null };
+      KEYS.forEach((k) => { o[k] = num(r[k]); });
+      return o;
+    });
+    const sum = (rows, k) => (rows.length && rows.every((r) => r[k] != null) ? rows.reduce((a, r) => a + r[k], 0) : null);
+    const years = [...new Set(per.map((r) => r.period.slice(0, 4)))].sort();
+    const byYear = new Map(years.map((y) => [y, per.filter((r) => r.period.startsWith(y))]));
+    const yearRows = years.map((y) => {
+      const rows = byYear.get(y);
+      const o = { period: y, kind: 'y', period_end: rows[rows.length - 1].period_end, n: rows.length, revenue: sum(rows, 'revenue') };
+      KEYS.forEach((k) => { o[k] = sum(rows, k); });
+      return o;
+    });
+    const out = per.concat(yearRows);
+    const by = new Map(out.map((r) => [r.period, r]));
+    const growth = (a, b) => (a == null || b == null || b <= 0 ? null : Math.round((a / b - 1) * 10000) / 10000);
+    out.forEach((r) => {
+      let p = null;
+      if (r.kind === 'q') p = by.get(String(Number(r.period.slice(0, 4)) - 1) + r.period.slice(4));
+      else {
+        const prev = byYear.get(String(Number(r.period) - 1));
+        if (prev && prev.length >= r.n) {
+          p = { revenue: sum(prev.slice(0, r.n), 'revenue') };
+          KEYS.forEach((k) => { p[k] = sum(prev.slice(0, r.n), k); });
+        }
+      }
+      ['cfo', 'capex', 'fcf'].forEach((k) => { r[k + '_yoy'] = p ? growth(r[k], p[k]) : null; });
+      r.raised = r.equity_in == null && r.debt_in == null ? null : (r.equity_in || 0) + (r.debt_in || 0);
+      r.fcf_margin = r.fcf == null || !r.revenue ? null : Math.round((r.fcf / r.revenue) * 10000) / 10000;
+    });
+    return out;
+  },
+});

@@ -1,14 +1,14 @@
-# 资金层：每天采集中小型生物科技和中国创新药的现金、消耗、融资、股本和行情，算出现金跑道等指标（agent/funding）。
+# 资金层：每天采集看板上所有公司和催化剂关注的中小型生物科技的现金、消耗、融资、股本和行情，算出现金跑道等指标（agent/funding）。
 # 采集要联网（SEC、行情），只能在这里跑；算指标不联网，本地也能跑。
 name: 资金层
 
 on:
   schedule:
-    - cron: "41 14 * * 1-5"   # 工作日 14:41 UTC：财务看板更新（13:23）之后，美股开盘前后
+    - cron: "47 12 * * 1-5"   # 工作日 12:47 UTC：赶在财务看板每天 13:23 生成网站之前，公司页上的资金数据当天就能用上
   workflow_dispatch:
     inputs:
       only:
-        description: "只采这些公司（universe.json 里的 id，空格分隔；留空为全部）"
+        description: "只采这些公司（资金层 id，如 SMMT、9926.HK、JNJ，空格分隔；留空为全部）"
         type: string
         default: ""
 
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   funding:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60   # 看板全部公司 + 催化剂关注的公司，约 90 家；大药企的 SEC 文件第一次要下载
     steps:
       - uses: actions/checkout@v7
 

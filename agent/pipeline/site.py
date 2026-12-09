@@ -47,10 +47,11 @@ def _wrap(code, name):
     return "(function () {\n" + code + "\n}).call(this);\n//# sourceURL=" + name + "\n"
 
 
-def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None, company=None, hub=None):
+def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None, company=None, hub=None, funds=None):
     """home：首页的相对地址（多公司网站里显示“返回全部公司”）；hub：这家公司在全景页的地址（显示“在整个项目里看”）；
     glossary：中英术语表（agent/glossary.json），页面据此显示英文；
-    company：其他公司的页面内容（见 agent/core/pagedata.py），不传时生成礼来页面。"""
+    company：其他公司的页面内容（见 agent/core/pagedata.py），不传时生成礼来页面；
+    funds：现金流量、资金层和行情的数据集（见 agent/core/funds.py）；不传时这几块整块不出现。"""
     page_dir, web_dir = os.path.join(root, "page"), os.path.join(root, "agent", "web")
     data_dir = data_dir or os.path.join(root, "data", "lly")
     with open(os.path.join(page_dir, "index.html"), encoding="utf-8") as f:
@@ -75,6 +76,11 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
             fn = n + (".json" if n == "events" else ".csv")
             shutil.copy(os.path.join(data_dir, fn), os.path.join(out_dir, "data", fn))
         links = " · ".join('<a href="data/%s">%s</a>' % (n + (".json" if n == "events" else ".csv"), html.escape(t)) for n, t in FILES.items())
+    from ..core.funds import drops as fund_drops
+    from ..core.pagedata import apply_subs as _subs
+    if funds:
+        rows.update({k: [{c: _cell(v) for c, v in r.items()} for r in vs] for k, vs in funds.items()})
+    body = _subs(body, fund_drops(funds or {}))
     quarters = [r["quarter"] for r in rows["income_statement"]]
     latest = latest or (max(quarters) if quarters else "—")
     updated = updated or dt.date.today().isoformat()

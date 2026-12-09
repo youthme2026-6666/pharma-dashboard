@@ -165,6 +165,25 @@
   .ly-notes-sub { margin-top: var(--cds-gap-md); color: var(--color-fg); }
   .ly-notes ul { padding-left: 1.2rem; margin-top: var(--cds-gap-xs); }
   @media (max-width: 40rem) { .ly-notes dl { grid-template-columns: minmax(0, 1fr); } .ly-mixrow { grid-template-columns: 0.65rem minmax(0, 1fr) 3.6rem 3.4rem 3.6rem; } .ly-srow { grid-template-columns: minmax(0, 1fr) 5rem 3.8rem 4rem; } }
+  /* 现金流量、现金与资金、股价与估值 */
+  .ly-take-fund { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.65; }
+  .ly-chart-cf { min-height: 230px; }
+  .ly-chart-fund { min-height: 240px; }
+  .ly-chart-px { min-height: 200px; }
+  .ly-fundtier { --ly-pill: var(--color-border-line); }
+  .ly-fundtier .ly-sw { border-radius: 50%; }
+  .ly-fundtext { display: grid; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); line-height: 1.65; color: var(--color-fg); }
+  .ly-fundtext q { color: var(--color-fg-muted); }
+  .ly-fundtext a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 2px; }
+  .ly-fundwarn { border-left: 3px solid var(--color-bad); padding-left: var(--cds-pad-sm); }
+  .ly-fundflags { margin: 0; padding-left: 1.1rem; color: var(--color-fg-muted); }
+  .ly-cftable { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .ly-cftable th, .ly-cftable td { padding: 4px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+  .ly-cftable th:first-child, .ly-cftable td:first-child { text-align: left; }
+  .ly-cftable thead th { color: var(--color-fg-muted); font-weight: 400; }
+  .ly-cftable td.ly-on, .ly-cftable th.ly-on { background: var(--color-bg); }
+  .ly-cfbox { overflow-x: auto; }
+  .ly-fundev summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 </style>
 
 <div class="ly-page" lang="zh-CN">
@@ -173,6 +192,7 @@
       <p class="ly-eyebrow" data-co="eyebrow">Eli Lilly and Company · NYSE: LLY · 季度财务，金额为美元</p>
       <h1 class="ly-title" data-co="title">礼来财务看板 <span class="ly-en">Eli Lilly Financial Dashboard</span></h1>
       <p class="ly-take"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，营收 <b data-draw="kpinum" data-k="revenue_yi">—</b> 亿美元，同比 <b data-draw="kpidelta" data-k="revenue_yoy">—</b><span data-co="focus">；替尔泊肽（Mounjaro 和 Zepbound）占总营收的 <b data-draw="mixnum" data-k="tirz_share">—</b></span>，营业利润率 <b data-draw="kpinum" data-k="op_margin">—</b>。</p>
+      <p class="ly-take ly-take-fund" data-co="fund-take">资金 <span class="ly-en">Funding</span>：<span data-draw="fdtake" data-source="funding">—</span></p>
     </div>
     <div class="ly-head-ctrl">
       <span class="ly-ctrl-label" id="ly-per-label">查看期间</span>
@@ -325,6 +345,62 @@
     </article>
   </section>
 
+  <article class="ly-card" id="cashflow" data-co="cashflow">
+    <div class="ly-card-head">
+      <h2 class="ly-card-title">现金流量 <span class="ly-en">Cash flow</span></h2>
+      <span class="ly-card-note"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span></span>
+    </div>
+    <p class="ly-card-note">经营现金流、资本开支、自由现金流（经营现金流减资本开支）、分红和回购取自现金流量表，单位亿美元；单季由年初至今相减得出，年度视图为全年（当年为年初至今）。美股公司另列股权融资和借款所得（资金层按 SEC 申报算出）。点击柱子把整页切换到该期间。</p>
+    <div class="ly-bskpis">
+      <div class="ly-bskpi"><p class="ly-kpi-label">经营现金流 <span class="ly-en">Cash flow from operations</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="cfo">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="cfdelta" data-k="cfo">—</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">资本开支 <span class="ly-en">Capital expenditures</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="capex">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="cfdelta" data-k="capex">—</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">自由现金流 <span class="ly-en">Free cash flow</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="fcf">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">占营收 <span data-draw="cfnum" data-k="fcf_margin">—</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">分红 <span class="ly-en">Dividends paid</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="dividends_paid">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">回购 <span class="ly-en">Share repurchases</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="buybacks">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">股权融资 + 借款所得 <span class="ly-en">Equity and debt raised</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="raised">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
+    </div>
+    <div class="ly-legend" data-draw="cflegend" data-source="cf"></div>
+    <div class="ly-chart ly-chart-cf" data-draw="cfchart" data-source="cf"></div>
+    <div class="ly-cfbox"><table class="ly-cftable" data-draw="cftable" data-source="cf"></table></div>
+  </article>
+
+  <article class="ly-card" id="funds" data-co="funds">
+    <div class="ly-card-head">
+      <h2 class="ly-card-title">现金与资金 <span class="ly-en">Cash and funding</span></h2>
+      <span class="ly-card-note" data-draw="fdasof" data-source="funding">—</span>
+    </div>
+    <p class="ly-card-note">可用资金 = 现金及等价物 + 短期投资 + 长期有价证券（不含受限现金）；最新定期报告写明报表日后已到账的融资另加，并附原话。月消耗是经营活动现金净流出，按近四季平均（只有半年报的公司按最近两个半年）。现金跑道 = 可用资金 ÷ 月消耗，从报表日算起；公司在定期报告里说的“资金足够支撑到……”更长时取公司指引。净现金 = 可用资金 − 有息负债（不含出售未来特许权的负债）。<span data-draw="fdrules" data-source="funding">—</span></p>
+    <div class="ly-bskpis">
+      <div class="ly-bskpi"><p class="ly-kpi-label">可用资金 <span class="ly-en">Available liquidity</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="liquidity">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="liquidity">—</p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">月消耗 <span class="ly-en">Monthly cash burn</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="burn_4q">—</span><span class="ly-kpi-unit">百万美元 / 月</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="burn_4q">—</p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">现金跑道 <span class="ly-en">Cash runway</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="runway">—</span><span class="ly-kpi-unit" data-draw="fdunit" data-k="runway">—</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="runway">—</p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">资金分级 <span class="ly-en">Funding tier</span></p><p class="ly-kpi-value" data-draw="fdtier" data-source="funding">—</p><p class="ly-kpi-delta" data-draw="fdsub" data-k="risk">—</p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">净现金 <span class="ly-en">Net cash</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="net_cash">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="net_cash">—</p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">一年稀释 <span class="ly-en">Share dilution (1 year)</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="dilution_1y">—</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="dilution_1y">—</p></div>
+    </div>
+    <div class="ly-legend" data-draw="fdlegend" data-source="funding"></div>
+    <div class="ly-chart ly-chart-fund" data-draw="fdchart" data-source="funding funding_series"></div>
+    <div class="ly-fundtext" data-draw="fdtext" data-source="funding"></div>
+    <details class="ly-fundev"><summary>融资相关申报 <span class="ly-en">Financing-related filings</span></summary><div class="ly-tablebox"><table class="ly-etable" data-source="funding_events"><thead><tr><th>日期 <span class="ly-en">Date</span></th><th>表格 <span class="ly-en">Form</span></th><th>内容 <span class="ly-en">What</span></th></tr></thead><tbody data-draw="fdevents"></tbody></table></div></details>
+  </article>
+
+  <article class="ly-card" id="market" data-co="market">
+    <div class="ly-card-head">
+      <h2 class="ly-card-title">股价与估值 <span class="ly-en">Share price and valuation</span></h2>
+      <span class="ly-card-note" data-draw="mkasof" data-source="funding">—</span>
+    </div>
+    <p class="ly-card-note">市值取行情里的总市值（免费第三方行情，可信度 C 级；美股已用 10-Q / 10-K 封面上的流通股数核对）。企业价值 = 市值 + 有息负债 − 可用资金，按欧洲央行参考汇率换成报表币种。现金 / 市值越高，说明市场给业务本身的估值越低。</p>
+    <div class="ly-bskpis">
+      <div class="ly-bskpi"><p class="ly-kpi-label">市值 <span class="ly-en">Market capitalization</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="mcap">—</span><span class="ly-kpi-unit" data-draw="mkunit" data-k="mcap">—</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">企业价值 <span class="ly-en">Enterprise value</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="ev">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">企业价值 / 近四季收入 <span class="ly-en">EV / revenue (TTM)</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="ev_to_rev">—</span><span class="ly-kpi-unit">倍</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">现金 / 市值 <span class="ly-en">Cash to market cap</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="cash_to_mcap">—</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">近一年股价 <span class="ly-en">Share price, 1-year change</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="chg_1y">—</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">股价 <span class="ly-en">Share price</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="price">—</span><span class="ly-kpi-unit" data-draw="mkunit" data-k="price">—</span></p></div>
+    </div>
+    <div class="ly-chart ly-chart-px" data-draw="pxchart" data-source="price_weekly"></div>
+  </article>
+
   <article class="ly-card" id="growth" data-co="growth">
     <div class="ly-card-head">
       <h2 class="ly-card-title">增长从哪里来 <span class="ly-en">Price, FX and volume</span></h2>
@@ -436,13 +512,15 @@
       <dt>一次性收入</dt><dd>部分季度包含出售产品权益或里程碑款带来的一次性收入，见关键事件里的“业绩说明”。</dd>
       <dt>年度口径</dt><dd>利润表和价格、汇率、销量拆分用礼来公布的全年数字，当年未满四个季度时用年初至今的数字，只与上年相同月数比较；分产品收入按季度加总。</dd>
       <dt>资产负债表</dt><dd>取自礼来每季度 10-Q 和每年 10-K 的合并资产负债表（个别季度的转换文件缺表时取同一份申报的 XBRL 数据）。科目归为固定的几大类，各类“其他”由合计数减去已列项目得出。</dd>
+      <dt data-co="fund-dt">现金与资金</dt><dd data-co="fund-dd">资金层（仓库 agent/funding，每个工作日）按 SEC 的 XBRL 财务数据和申报正文计算：可用资金、月消耗、现金跑道、公司指引原话、持续经营存疑、融资申报和股本变化。港股、A 股和 20-F 公司的现金与经营现金流取自本看板已核对的报表。分级规则见“现金与资金”卡片。</dd>
+      <dt data-co="mk-dt">股价与估值</dt><dd data-co="mk-dd">行情取自腾讯行情（免费第三方，C 级），美股市值用 10-Q / 10-K 封面上的流通股数核对；汇率为欧洲央行参考汇率。</dd>
       <dt>自动更新</dt><dd>礼来的财务数据表无法自动下载，所以从 <span data-draw="secfrom" data-source="product_p">—</span> 起，新季度改由程序从礼来向美国证监会（SEC）提交的 10-Q、10-K 和 8-K 业绩新闻稿读取，逐项核对通过后才写入。SEC 只单列少数大产品，其余并入各领域的“(combined)”项；新闻稿里的重点产品单独列出，但只有合计、没有美国与国际的拆分；地区只分美国、美国以外和全球；第四季度的价格、汇率、销量拆分从新闻稿正文读取，读不出时只给合计增速。关键事件由 GPT 检索礼来官网新闻稿，经规则核对后收录。</dd>
     </dl>
     <p class="ly-notes-sub">尚未包含</p>
     <ul>
-      <li>现金流量表</li>
+      <li data-co="miss-cf">现金流量表</li>
       <li>研发管线进展</li>
-      <li>股价与估值</li>
+      <li data-co="miss-mk">股价与估值</li>
     </ul>
   </details>
 </div>

@@ -19,6 +19,7 @@ from . import registry as RG
 from . import hub as HB
 from . import pages as PG
 from .pagedata import company_page
+from . import funds as FD
 from .store import UnifiedStore
 
 CURRENCY_YI = {"USD": "亿美元", "CNY": "亿元", "HKD": "亿港元", "EUR": "亿欧元", "GBP": "亿英镑", "DKK": "亿丹麦克朗", "CHF": "亿瑞士法郎", "JPY": "亿日元"}
@@ -126,6 +127,11 @@ def build(root, out_dir, reg, updated, data_root=None):
     os.makedirs(out_dir)
     glossary = load_glossary(root)
     pages, total, problems, linked = [], 0, [], set()
+    try:
+        funding, funding_common = FD.load_funding(root)
+    except Exception as ex:  # noqa: BLE001 — 资金层读不到只影响公司页的资金两块
+        problems.append("资金层输出读不到，公司页不显示现金与资金、股价与估值：%s" % ex)
+        funding, funding_common = {}, {}
     # 全景页的键要在公司页面之前算好（公司页顶部有“在整个项目里看”）；全景页出错不影响其他页面
     feed = HB.pyramid_feed(root)
     try:
@@ -143,12 +149,13 @@ def build(root, out_dir, reg, updated, data_root=None):
             continue
         try:
             hub = ("../../hub/#" + hub_keys[co["id"]]) if co["id"] in hub_keys else None
+            funds = FD.page_rows(src, funding.get(co["id"]), funding_common)
             if co["source"] == "lilly_deep":
-                info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary, hub=hub)
+                info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary, hub=hub, funds=funds)
             else:
                 page = company_page(src, co, glossary)
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
-                                       company=page, hub=hub)
+                                       company=page, hub=hub, funds=funds)
                 problems += ["%s：%s" % (co["id"], w) for w in page.get("warnings", [])]
         except Exception as ex:  # noqa: BLE001 — 一家公司的页面出错不影响其他公司
             if os.path.isdir(page_dir):
