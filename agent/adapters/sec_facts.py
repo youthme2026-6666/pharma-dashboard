@@ -16,11 +16,11 @@ us-gaap 标准科目，每个数带期间、申报编号（accn）和申报日�
 - 推算（都是原文列出的数之间的恒等关系）：没单列毛利时，毛利 = 营收 − 营业成本；没单列营业利润、但列了营业外收支合计时，
   营业利润 = 税前利润 − 营业外收支合计；营业外收支也没合计时，按申报的计算链接库：营业利润 = 税前利润 − 它的营业外组成项
   （利息收支、其他（收益）费用净额等；每期核对组成项之和 = 税前利润，出处列注明“营业利润为推算”）；没单列总负债时，总负债 = 负债和权益合计 − 权益合计；销售费用和管理费用分列时 SG&A 为两者之和；
-  没单列合并净利润时，净利润 = 归母净利润 + 少数股东损益；列了毛利、没单列营业成本时，营业成本 = 营收 − 毛利；
+  没单列合并净利润时，净利润 = 归母净利润 + 少数股东损益；只列了合并净利润（ProfitLoss）时，归母净利润 = 净利润 − 少数股东损益；列了毛利、没单列营业成本时，营业成本 = 营收 − 毛利；
   没有少数股东权益时，归母权益 = 权益合计。
 - 原文列了毛利、但第一个候选的营业成本让 营收 − 营业成本 ≠ 毛利 时，在同一份申报里换用能让等式成立的候选科目（营业成本有含/不含摊销两种科目的公司）。
 - 营收不全的年份（研发阶段公司早年列过合作收入、后来不再列）：按净利润所在的期间建行，营收留空。
-- 夹层权益：负债和权益合计 − 负债 − 权益 的差额恰好等于申报里列出的夹层权益科目（一项或几项之和）时填入 temporary_equity；否则留空，资产负债表不平照样报错。
+- 夹层权益：负债和权益合计 − 负债 − 权益 的差额恰好等于申报里列出的夹层权益科目（一项或几项之和；含公司自定义的夹层权益科目，可能为负）时填入 temporary_equity；否则留空，资产负债表不平照样报错。
 - 公司自定义科目（不在 companyfacts 里）：从每份申报的 XBRL 实例补进来（键 “ext:前缀:本地名”），经核对的覆盖映射才会用到。
 - 净利润 ≠ 税前利润 − 所得税、差额恰好是原文列出的税后项目（终止经营损益、税后列示的权益法投资损益）时：净利润照原文，
   所得税留空（统一格式没有放税后项目的列，留空表示这一期不能用“税前 − 所得税”核对），并在报告里列出；差额解释不了就判为错误。
@@ -28,6 +28,7 @@ us-gaap 标准科目，每个数带期间、申报编号（accn）和申报日�
   （能整除它的最大单位：100 万、10 万、1 万、1000、1 元），参与计算的数各算一次。
 """
 import datetime as dt
+import re
 
 FORMS = ("10-K", "10-Q", "10-K/A", "10-Q/A", "10-KT", "10-QT")
 
@@ -98,6 +99,7 @@ ADDITIVE_INCOME = ["revenue", "cost_of_sales", "gross_profit", "rnd", "sga", "ac
 BALANCE_FIELDS = [f for f, _ in BALANCE_MAP]
 # 夹层权益（temporary equity）：在资产负债表上列在负债和权益之间。不同公司用不同科目，有的同时列好几项，
 # 所以不按候选顺序取一个，而是：负债和权益合计 − 负债 − 权益 的差额，恰好等于这份申报里列出的某一项、或几项之和时才采用。
+TEMP_EXT_RX = re.compile(r"Redeemable.*(Noncontrolling|NonControlling|MinorityInterest|Preferred|Convertible)|TemporaryEquity|Mezzanine")
 TEMP_EQUITY_TAGS = ["TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests",
                     "TemporaryEquityCarryingAmountAttributableToParent", "RedeemableNoncontrollingInterestEquityCarryingAmount",
                     "RedeemableNoncontrollingInterestEquityPreferredCarryingAmount",
@@ -320,7 +322,8 @@ class Mapper:
         return Value(v, [r[2]], [rounding_unit(r[0], r[4])])
 
     def anchor_tags(self, kind):
-        return {"income": self.all["revenue"], "income_fallback": self.all["net_income_parent"],
+        # 没有营收时按净利润找期间：归母净利润，没有就用含少数股东的净利润（Cullinan 2026 年起只标 ProfitLoss）
+        return {"income": self.all["revenue"], "income_fallback": self.all["net_income_parent"] + self.all["net_income"],
                 "cashflow": self.all["cfo"], "balance": self.all["total_assets"]}[kind]
 
     def anchor_accn(self, kind, key, vintage, accn=None):
@@ -329,7 +332,7 @@ class Mapper:
         for a in ([accn, None] if accn else [None]):
             r = self.f.pick(self.all[field], key, vintage, a)
             if r is None and kind == "income" and (self.no_revenue or self.ni_fallback):   # 没有收入的公司 / 年份才按净利润找申报
-                r = self.f.pick(self.all["net_income_parent"], key, vintage, a)
+                r = self.f.pick(self.all["net_income_parent"] + self.all["net_income"], key, vintage, a)
             if r is not None:
                 return r[2]
         return None
@@ -370,6 +373,8 @@ def income_values(m, key, vintage, accn=None):
         out["_op_calc"] = True
     if out["net_income"] is None and out["net_income_parent"] is not None:
         out["net_income"] = out["net_income_parent"] + aux["nci"] if aux["nci"] is not None else out["net_income_parent"]
+    if out["net_income_parent"] is None and out["net_income"] is not None:     # 只标了含少数股东的净利润（ProfitLoss）
+        out["net_income_parent"] = out["net_income"] - aux["nci"] if aux["nci"] is not None else out["net_income"]
     out["_discontinued"], out["_equity_method"] = aux["discontinued"], aux["equity_method"]
     out["_accn"] = accn
     return out
@@ -409,7 +414,9 @@ def balance_values(m, end, vintage):
     tl, te = out["total_liabilities"], out["total_equity"]
     if None not in (le, tl, te) and abs(le.v - tl.v - te.v) > total_tol(le, tl, te):
         found = []
-        for tag in TEMP_EQUITY_TAGS:
+        # 标准科目之外，再看公司自定义的夹层权益科目（XBRL 实例补进来的 “ext:”）；只有加上之后恰好配平才采用
+        ext = sorted(t for t in m.f.by_tag if t.startswith("ext:") and TEMP_EXT_RX.search(t.rsplit(":", 1)[-1]))
+        for tag in TEMP_EQUITY_TAGS + ext:
             r = m.f.pick([tag], key, vintage, accn)
             if r is not None and r[2] == accn and round(r[0]) not in [round(x.v * 1e6) for x in found]:   # 同一个数用两个科目列出时只算一次
                 found.append(Value(r[0] / 1e6, [r[2]], [rounding_unit(r[0])]))
