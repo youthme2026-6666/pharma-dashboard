@@ -613,6 +613,7 @@ def build(today=None):
                               ([speedup(rw, half)] if speedup(rw, half) else []) + ([slowdown(rw, half)] if slowdown(rw, half) else []) +
                               (["经营现金流只取到 %s，比资产负债表旧，消耗和跑道仅供参考" % m["cfo_last"]] if m and m.get("cfo_stale") else []) +
                               ([m["equity_note"]] if m and m.get("equity_note") else []) +
+                              (sec.get("financing_notes") or [])[-1:] +
                               (["报表日后签了协议、报告里没说钱已到账（不计入可用资金）：%s" % (x["text"][:220] + ("…" if len(x["text"]) > 220 else "")) for x in (m or {}).get("signed_after") or []]) +
                               (["报表日（%s）之后有融资相关申报（%s），报告里没找到已到账的金额：可用资金可能已经变多，跑道按报表日算可能偏短" % (
                                   m["asof"], "、".join("%s %s" % (e["date"], e["form"]) for e in post_fin[:3]))] if post_fin and m and not m.get("post") else []) +

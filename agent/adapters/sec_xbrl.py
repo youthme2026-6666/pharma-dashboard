@@ -529,12 +529,13 @@ def _groups_from_children(sel, mem, children, labels):
 
 
 EXT_CONCEPT = re.compile(r"Cost|Research|Development|InProcess|Iprd|IPRD|Acquired|Receivable|PropertyPlant|CapitalExpenditure|"
-                         r"Selling|Marketing|GeneralAndAdministrative", re.I)
+                         r"Selling|Marketing|GeneralAndAdministrative|"
+                         r"Redeemable|TemporaryEquity|Mezzanine", re.I)     # 后三个：夹层权益的公司自定义科目（BridgeBio 早年的可赎回少数股东权益）
 
 
 def plain_facts(inst):
     """不带维度的 us-gaap 数（companyfacts 漏了某份申报时用来补）+ 只按“产品/服务”标准成员拆开、没有合计的营业成本之和
-    + 公司自定义科目里可能对应利润表、应收账款、资本开支的不带维度的数（键为 “ext:前缀:本地名”，companyfacts 里没有它们）。
+    + 公司自定义科目里可能对应利润表、应收账款、资本开支、夹层权益的不带维度的数（键为 “ext:前缀:本地名”，companyfacts 里没有它们）。
     返回 {科目: {(start, end): (值, 单位种类)}}。"""
     out = {}
     split = {}

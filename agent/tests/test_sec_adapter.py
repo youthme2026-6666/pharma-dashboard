@@ -762,6 +762,46 @@ class TestRevenueStops(unittest.TestCase):
         self.assertTrue(any("没有列营收" in n for n in built.notes))
 
 
+class TestProfitLossOnly(unittest.TestCase):
+    """Cullinan 2026 年的 10-Q 只标 ProfitLoss（没有 NetIncomeLoss，也没有营收）：照样建行，归母净利润 = 净利润。"""
+
+    def test_rows(self):
+        def fact(start, end, val, accn, form, filed):
+            return {"start": start, "end": end, "val": val * 1e6, "accn": accn, "fy": 2026, "fp": "Q1", "form": form, "filed": filed}
+        ni = [fact("2025-01-01", "2025-12-31", -219.9, "k-25", "10-K", "2026-03-10")]
+        pl = [fact("2026-01-01", "2026-03-31", -49.661, "q1", "10-Q", "2026-05-07"),
+              fact("2026-04-01", "2026-06-30", -53.704, "q2", "10-Q", "2026-08-06"),
+              fact("2026-01-01", "2026-06-30", -103.365, "q2", "10-Q", "2026-08-06"),
+              fact("2026-07-01", "2026-09-30", -49.388, "q3", "10-Q", "2026-11-10"),
+              fact("2026-01-01", "2026-09-30", -152.753, "q3", "10-Q", "2026-11-10")]
+        f = F.Facts({"cik": 1, "entityName": "X", "facts": {"us-gaap": {"NetIncomeLoss": {"label": "", "units": {"USD": ni}},
+                                                                         "ProfitLoss": {"label": "", "units": {"USD": pl}}}}})
+        inc = F.split_tol(F.build_statements(f, 2025).rows)[0]["income"]
+        q3 = row(inc, "2026", "Q3")
+        self.assertIsNotNone(q3)
+        self.assertEqual((q3["net_income"], q3["net_income_parent"]), (-49.388, -49.388))
+
+
+class TestCustomTemporaryEquity(unittest.TestCase):
+    """BridgeBio 早年的 10-Q：可赎回可转换少数股东权益（夹层，可能为负）用公司自定义科目，资产负债表要加上它才配平。"""
+
+    def facts(self, mezz):
+        def fact(val):
+            return {"end": "2025-06-30", "val": val, "accn": "a-1", "fy": 2025, "fp": "Q2", "form": "10-Q", "filed": "2025-08-05"}
+        tags = {"Assets": 1080.190e6, "Liabilities": 2858.609e6, "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": -1777.974e6,
+                "LiabilitiesAndStockholdersEquity": 1080.190e6}
+        f = F.Facts({"cik": 1, "entityName": "X", "facts": {"us-gaap": {t: {"label": "", "units": {"USD": [fact(v)]}} for t, v in tags.items()}}})
+        f.add_instance("a-1", "10-Q", "2025-08-05", {"ext:bbio:RedeemableConvertibleNoncontrollingInterests": {(None, "2025-06-30"): (mezz, "money")},
+                                                     "ext:bbio:ReceivableFromCollaboration": {(None, "2025-06-30"): (-0.445e6, "money")}})
+        return f
+
+    def test_custom_mezzanine(self):
+        b = F.balance_values(F.Mapper(self.facts(-0.445e6), None), "2025-06-30", "latest")
+        self.assertAlmostEqual(b["temporary_equity"].v, -0.445)
+        b = F.balance_values(F.Mapper(self.facts(-9.0e6), None), "2025-06-30", "latest")
+        self.assertIsNone(b["temporary_equity"])          # 配不平就不采用（名字不像夹层权益的科目也不会被拿来凑数）
+
+
 class TestCompanySpecificLines(unittest.TestCase):
     """公司自定义科目：经核对的映射才用；推算的恒等关系。"""
 

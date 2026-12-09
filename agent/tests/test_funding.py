@@ -143,3 +143,25 @@ class EquityCheck(unittest.TestCase):
         sec["financing"][0]["cff"] = -1361.0                 # 回购、分红多的季度融资现金流为负：不提示
         self.assertIsNone(B.sec_metrics(sec)["equity_note"])
 
+
+class ProgramSizeEquity(unittest.TestCase):
+    """Praxis：ProceedsFromIssuanceOrSaleOfEquity 在一季、半年、九个月都是 24 亿（像发行额度），改用分项科目。"""
+
+    def test_swap_to_parts(self):
+        from agent.adapters import sec_facts as F
+
+        def fact(start, end, val, accn, form="10-Q", filed="2026-05-07"):
+            return {"start": start, "end": end, "val": val * 1e6, "accn": accn, "fy": 2026, "fp": "Q1", "form": form, "filed": filed}
+        per = [("2026-01-01", "2026-03-31", "q1"), ("2026-01-01", "2026-06-30", "q2"), ("2026-01-01", "2026-09-30", "q3")]
+        tags = {
+            "NetCashProvidedByUsedInOperatingActivities": [fact(a, b, -80 * (i + 1), c) for i, (a, b, c) in enumerate(per)],
+            "NetCashProvidedByUsedInFinancingActivities": [fact(a, b, v, c) for (a, b, c), v in zip(per, (609.4, 614.0, 615.0))],
+            "ProceedsFromIssuanceOrSaleOfEquity": [fact(a, b, 2400, c) for a, b, c in per],
+            "ProceedsFromIssuanceOfCommonStock": [fact(a, b, v, c) for (a, b, c), v in zip(per, (600.0, 600.0, 600.0))],
+        }
+        f = F.Facts({"cik": 1, "entityName": "X", "facts": {"us-gaap": {t: {"label": "", "units": {"USD": v}} for t, v in tags.items()}}})
+        rows, _, notes = C.cash_flow_extra(f, [(2026, "2026-01-01", None)])
+        q1 = next(r for r in rows if r["fp"] == "Q1")
+        self.assertEqual(q1["equity_in"], 600.0)
+        self.assertTrue(notes)
+

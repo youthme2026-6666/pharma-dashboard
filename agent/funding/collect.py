@@ -118,8 +118,8 @@ def _pick_in(facts, tags, key, accn):
     return r[0] / 1e6, r[1]
 
 
-def _equity(facts, key, accn):
-    tot = _pick_in(facts, EQUITY_TOTAL, key, accn)
+def _equity(facts, key, accn, total=True):
+    tot = _pick_in(facts, EQUITY_TOTAL, key, accn) if total else None
     if tot:
         return tot[0], [tot[1]]
     vals, tags = 0.0, []
@@ -135,7 +135,7 @@ def cash_flow_extra(facts, cal):
     """单季（和全年）的经营现金流、融资现金流、股权 / 债务融资所得、研发费用。期间和申报跟经营现金流一致。
     经营现金流也在这里另算一遍：看板的报表构建器对个别公司会停在较早的年份（例如 Summit 只到 2024 年），资金层不能用旧的消耗。"""
     cfo_tags = F.CASHFLOW_MAP[0][1]
-    rows, used_tags = [], set()
+    rows, used_tags, notes = [], set(), []
     for fy in cal:
         per = F.year_periods(facts, cfo_tags, fy)
         vals = {}
@@ -153,9 +153,21 @@ def cash_flow_extra(facts, cal):
                 if x:
                     used_tags.add(x[1])
             eq, tg = _equity(facts, per[p], accn)
-            v["equity_in"] = eq
+            v["equity_in"], v["_eq_tags"], v["_key"] = eq, tg, per[p]
             used_tags.update(tg)
             vals[p] = v
+        # 股权融资合计科目在一季、半年、九个月都是同一个整亿的数（Praxis：12 亿、24 亿），而融资现金流各期不同：
+        # 这是申报里把发行额度标成了现金流，不是实际所得；这一年改用分项科目（普通股、优先股、认股权证……）
+        ytd = [vals[p] for p in ("Q1", "H1", "9M") if p in vals]
+        if len(ytd) >= 2 and all(x["_eq_tags"] == EQUITY_TOTAL[:1] for x in ytd):
+            eqs = {round(x["equity_in"], 3) for x in ytd}
+            cffs = {round(x["cff"], 1) for x in ytd if x.get("cff") is not None}
+            e = next(iter(eqs))
+            if len(eqs) == 1 and e >= 500 and abs(e / 100 - round(e / 100)) < 1e-9 and len(cffs) > 1:
+                for p, x in vals.items():
+                    if x["_eq_tags"] == EQUITY_TOTAL[:1]:
+                        x["equity_in"], x["_eq_tags"] = _equity(facts, x["_key"], x["_accn"], total=False)
+                notes.append("%s 财年：股权融资合计科目各期都是 %.0f 百万（像发行额度），改用分项科目" % (fy[0], e))
         for q, prev, cur in (("Q1", None, "Q1"), ("Q2", "Q1", "H1"), ("Q3", "H1", "9M"), ("Q4", "9M", "FY")):
             if cur not in vals or (prev and prev not in vals):
                 continue
@@ -166,7 +178,7 @@ def cash_flow_extra(facts, cal):
                 x, y = a.get(k), (b.get(k) if b else 0.0)
                 row[k] = round(x - y, 3) if x is not None and y is not None else None
             rows.append(row)
-    return rows, sorted(used_tags)
+    return rows, sorted(used_tags), notes
 
 
 def balance_extra(facts, ends):
@@ -252,7 +264,8 @@ def sec_company(sec, co, tickers_json):
     out["cashflow"] = [{k: r.get(k) for k in keep_c} for r in built.rows["cashflow"]]
     keep_i = ("fiscal_year", "fiscal_period", "period_end", "months", "revenue", "rnd", "net_income_parent", "shares_diluted")
     out["income"] = [{k: r.get(k) for k in keep_i} for r in built.rows["income"]]
-    extra, tags = cash_flow_extra(facts, built.calendar)
+    extra, tags, fin_notes = cash_flow_extra(facts, built.calendar)
+    out["financing_notes"] = fin_notes
     out["financing"] = extra
     out["financing_tags"] = tags
     out["cover_shares"] = cover_shares(cf)
