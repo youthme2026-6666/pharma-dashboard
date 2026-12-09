@@ -109,10 +109,24 @@ class Post(unittest.TestCase):
         self.assertTrue(p["gross"])
 
     def test_dated_and_old(self):
-        s = ["On October 5, 2026, the Company completed the closing and received $75.5 million.",
+        s = ["On October 5, 2026, the Company completed the closing and received proceeds of $75.5 million.",
              "On June 2, 2026, the Company completed an offering and received net proceeds of $90.0 million."]
         self.assertEqual(B.parse_post(s, dt.date(2026, 9, 30))["amount"], 75.5)
         self.assertIsNone(B.parse_post(s[1:], dt.date(2026, 9, 30)))
         self.assertEqual(B.parse_post(["In October 2026, we received gross proceeds of $2.0 billion in connection with the closing."],
                                       dt.date(2026, 9, 30))["amount"], 2000.0)
+
+    def test_not_money_in(self):
+        bad = ["Subsequent Events Sale of Priority Review Vouchers In October 2026, the Company entered into agreements to sell the PRVs "
+               "received upon FDA approval of X and Y for $ 210 million and $ 203 million, respectively.",
+               "In the event that OrbiMed has not received aggregate Revenue Interest Payments of at least $ 150.0 million on or prior to "
+               "March 31, 2028, the Company must make a one-time payment."]
+        self.assertIsNone(B.parse_post(bad, dt.date(2026, 9, 30)))
+        ok = ["The private placement closed on October 27, 2026, and the Company received gross proceeds of approximately $ 250.0 million."]
+        self.assertEqual(B.parse_post(ok, dt.date(2026, 9, 30))["amount"], 250.0)
+
+    def test_signed_dedupe(self):
+        s = ["In October 2026, the Company entered into agreements to sell the PRVs for $ 210 million and $ 203 million, respectively.",
+             "In October 2026, we entered into a definitive agreement to sell the PRV for a sales price of $210 million."]
+        self.assertEqual(len(B.parse_signed(s, dt.date(2026, 9, 30))), 1)
 

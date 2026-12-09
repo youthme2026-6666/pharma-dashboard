@@ -250,8 +250,11 @@ NOT_RUNWAY = re.compile(r"tax\s+withholding|vesting", re.I)
 
 MONTH_RX = r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(20\d\d)"
 AFTER_RX = re.compile(r"subsequent(ly)?\s+to|after\s+(the\s+)?(quarter|period|year|balance\s+sheet\s+date)|since\s+(the\s+)?(quarter|period)\s+end", re.I)
-DONE_RX = re.compile(r"\b(received|closed|completed|consummated|raised)\b", re.I)
-IFFY_RX = re.compile(r"\b(expect|anticipat|may\s+receive|would\s+receive|could\s+receive|eligible|potential|up\s+to|upon\s+achievement|milestone|if\s+)", re.I)
+# 要说的是“钱已经到账”：收到款项 / 完成交割并拿到募资；只说“签了协议”的不算（例如出售优先审评券，交割前钱还没到）
+DONE_RX = re.compile(r"\b(received|raised)\s+(aggregate\s+|total\s+|approximately\s+)?(gross\s+|net\s+)?(cash\s+)?(proceeds|payments?|consideration|funding)\b|"
+                     r"proceeds[^.;]{0,40}\b(were|was)\s+received|\b(closed|completed|consummated)\b[^.;]{0,200}\b(gross|net)\s+proceeds", re.I)
+IFFY_RX = re.compile(r"\b(expect|anticipat|may\s+receive|would\s+receive|could\s+receive|eligible|potential|up\s+to|upon\s+achievement|milestone|"
+                     r"if\s+|in\s+the\s+event|has\s+not|have\s+not|unless|entered\s+into)", re.I)
 
 
 def parse_post(sentences, bal_date):
@@ -271,6 +274,23 @@ def parse_post(sentences, bal_date):
         if best is None or v > best["amount"]:
             best = {"amount": r1(v), "text": s, "gross": bool(re.search(r"gross", s, re.I)), "date": (max(later).isoformat() if later else None)}
     return best
+
+
+SIGNED_RX = re.compile(r"\b(entered\s+into|agreed\s+to\s+sell|signed)\b", re.I)
+
+
+def parse_signed(sentences, bal_date):
+    """报表日之后签了、但没说钱已到账的交易（出售优先审评券、授权、融资协议）：只提示，不计入可用资金。"""
+    out, seen = [], set()
+    for s in sentences or []:
+        dates = [dt.date(int(y), MONTH_NAMES.index(mo.lower()) + 1, int(d)) for mo, d, y in re.findall(MONTH_RX, s)]
+        months = [_month_end(int(y), MONTH_NAMES.index(mo.lower()) + 1) for mo, y in re.findall(MONTH_RX.split(r"\s+(\d{1,2})")[0] + r"\s+(20\d\d)", s)]
+        later = [d for d in dates + months if d > bal_date]
+        amts = {a.replace(",", "") for a, _ in re.findall(r"\$\s?([\d,]+(?:\.\d+)?)\s*(million|billion)", s, re.I)}
+        if (AFTER_RX.search(s) or later) and SIGNED_RX.search(s) and not DONE_RX.search(s) and amts and not (amts & seen):
+            out.append(s)          # 同一笔交易常被提好几次：金额重复的句子跳过
+            seen |= amts
+    return out[:2]
 
 
 def sec_texts(sec):
@@ -532,6 +552,9 @@ def build(today=None):
             src_kind = "SEC 10-Q / 10-K"
             latest = sorted([t for t in sec.get("texts") or [] if not t.get("error")], key=lambda t: t["date"])
             if m and latest:
+                signed = parse_signed(latest[-1].get("post"), _date(m["asof"]))
+                if signed:
+                    m["signed_after"] = [{"text": x, "url": latest[-1]["url"], "form": latest[-1]["form"]} for x in signed]
                 pp = parse_post(latest[-1].get("post"), _date(m["asof"]))
                 if pp:
                     pp.update(url=latest[-1]["url"], form=latest[-1]["form"], report_date=latest[-1]["date"])
@@ -565,6 +588,7 @@ def build(today=None):
                               (["近 3 年有收购要约 / 合并相关申报（可能是它收购别人，看原文）"] if tender else []) +
                               ([speedup(rw)] if speedup(rw) else []) + ([slowdown(rw)] if slowdown(rw) else []) +
                               (["经营现金流只取到 %s，比资产负债表旧，消耗和跑道仅供参考" % m["cfo_last"]] if m and m.get("cfo_stale") else []) +
+                              (["报表日后签了协议、报告里没说钱已到账（不计入可用资金）：%s" % x["text"][:220] for x in (m or {}).get("signed_after") or []]) +
                               (["报表日（%s）之后有融资相关申报（%s），报告里没找到已到账的金额：可用资金可能已经变多，跑道按报表日算可能偏短" % (
                                   m["asof"], "、".join("%s %s" % (e["date"], e["form"]) for e in post_fin[:3]))] if post_fin and m and not m.get("post") else []) +
                               (["SEC 数据有提醒：" + "；".join(sec.get("warnings")[:2])] if sec.get("warnings") else [])})
