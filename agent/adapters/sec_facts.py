@@ -587,7 +587,8 @@ def build_statements(facts, first_year=2021, overrides=None):
         per = year_periods(facts, anchor, fy)
         if not m.no_revenue:
             per_ni = year_periods(facts, ni_anchor, fy)
-            if set(per_ni) - set(per):
+            # 只看建行用到的期间（三个单季和全年）；净利润另有第四季度、年初至今等期间不算营收不全（Illumina）
+            if {k for k in ("Q1", "Q2", "Q3", "FY") if k in per_ni and k not in per}:
                 # 营收不全：研发阶段的公司早年列过合作收入、后来不再列营收（Summit 2025 年起、Cullinan 2023 年起）。
                 # 这一年按净利润所在的期间建行，没列营收的期间营收留空；否则整年（连同现金流量表）都会缺
                 anchor, per, m.ni_fallback = ni_anchor, per_ni, True
