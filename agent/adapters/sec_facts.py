@@ -412,11 +412,13 @@ def balance_values(m, end, vintage):
         out["total_equity"] = out["equity_parent"]
     if out["equity_parent"] is None and out["total_equity"] is not None and m.f.pick(["MinorityInterest"], key, vintage, accn) is None:
         out["equity_parent"] = out["total_equity"]       # 这份申报没有少数股东权益：归母权益 = 权益合计
-    cs, c0, st = out["cash_and_sti"], out["cash"], out["short_term_investments"]
-    if cs is not None and c0 is not None and st is not None and abs(cs.v - c0.v - st.v) > total_tol(cs, c0, st) \
-            and abs(cs.v) >= 100 and abs(cs.v / 100 - round(cs.v / 100)) < 1e-9:
-        # 按 1 亿取整、又和“现金 + 短期投资”对不上：这是正文里“约 12 亿美元现金及有价证券”的说法（常含长期有价证券），
-        # 不是报表数（Beam：12 亿 vs 2.82 + 8.68 亿）；用报表里的现金 + 短期投资
+    cs, c0, st, tca = out["cash_and_sti"], out["cash"], out["short_term_investments"], out["total_current_assets"]
+    if cs is not None and c0 is not None and st is not None and abs(cs.v - c0.v - st.v) > total_tol(cs, c0, st) and (
+            (abs(cs.v) >= 100 and abs(cs.v / 100 - round(cs.v / 100)) < 1e-9)
+            or (tca is not None and cs.v > tca.v + total_tol(cs, tca))):
+        # 和“现金 + 短期投资”对不上，而且要么按 1 亿取整（正文里“约 12 亿美元现金及有价证券”的说法，Beam：12 亿 vs 2.82 + 8.68 亿），
+        # 要么比流动资产合计还大（含长期有价证券的“现金及有价证券”，Praxis 2025-12-31：926.1 > 流动资产 610.9）：
+        # 不是流动资产里的数，用报表里的现金 + 短期投资
         out["cash_and_sti"] = c0 + st
     if out["cash_and_sti"] is None and out["cash"] is not None:     # 这份申报没列短期投资时，现金及短期投资 = 现金
         out["cash_and_sti"] = out["cash"] + out["short_term_investments"] if out["short_term_investments"] is not None else out["cash"]
