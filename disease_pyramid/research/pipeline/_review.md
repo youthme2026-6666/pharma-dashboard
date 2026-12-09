@@ -1,8 +1,8 @@
 # 管线核对清单
 
-共 467 份原始文件、1333 个资产、2808 条资产 × 适应证（在研 1253、已上市 556、未再列出 966、已终止 33）。
+共 471 份原始文件、1333 个资产、2808 条资产 × 适应证（在研 1233、已上市 557、未再列出 985、已终止 33）。
 
-待确认：别名冲突 8；疑似同一资产 12；疑似重复适应证 239；阶段倒退 58；未再列出 145；来源说法不一 8；读取质量 107
+待确认：别名冲突 8；疑似同一资产 12；疑似重复适应证 236；阶段倒退 59；未再列出 155；来源说法不一 8；读取质量 109
 
 回复方式：在这个 issue 下评论，一行一条，写编号加处理意见，例如“a1b2c3d4 合并”“e5f6a7b8 不是”“0c1d2e3f 终止”。“合并 / 是同一个”“不是 / 分开 / 保持”会自动转成裁定并重算；其他意见我看到后处理。
 
@@ -90,41 +90,29 @@
   - 2022-10-28 vertex:10q：“We are evaluating the use of a non-viral ex vivo CRISPR gene-editing therapy, exagamglogene autotemcel, or exa-cel, formerly known as CTX001, for the treatment of sickle cell disease, or SCD, and tran” [原文](https://www.sec.gov/Archives/edgar/data/875320/000087532022000038/vrtx-20220930.htm)
   - 建议：是同一个就回复“合并”，不是就回复“不是”
 
-## 疑似重复适应证（239，先列最近的 15 条）
+## 疑似重复适应证（236，先列最近的 15 条）
 
 - [ ] `a9def0d6` **DB1312：“301 1L Maintenance OC”（未再列出）和“1L Maintenance OC”（在研）可能是同一个适应证**
   - 2026-12-07 beone:pipeline-pdf：“BG-C9074 B7-H4 ADC  301 1L Maintenance OC” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 2026-12-08 beone:pipeline-pdf：“BG-C9074 B7-H4 ADC  301 1L Maintenance OC” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `12db6a8c` **Sonrotoclax：“R/R CLL/SLL”（未再列出）和“R/R CLL”（在研）可能是同一个适应证**
-  - 2023-02-27 beone:10k：“BGB-11417 | | | monotherapy | | | | | | R/R MCL, R/R CLL/SLL” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000165130823000036/bgne-20221231.htm)
-  - 2026-12-08 beone:pipeline-pdf：“ 303 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
-  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `1d1b5f41` **Sonrotoclax：“TN CLL/SLL”（在研）和“TN CLL (vs. AV)”（在研）可能是同一个适应证**
+- [ ] `1d1b5f41` **Sonrotoclax：“TN CLL/SLL”（在研）和“TN CLL (vs. AV)”（未再列出）可能是同一个适应证**
   - 2026-02-26 beone:10k：“Initial results from an ongoing Phase 1/1b study (NCT04277637) were presented at ASH 2025. Sonrotoclax plus obinutuzumab was generally well-tolerated in patients with TN CLL/SLL” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 2026-12-08 beone:pipeline-pdf：“ 304 TN CLL (vs. AV)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `379c8090` **Sonrotoclax：“t(11;14)-positive R/R MM”（在研）和“R/R MM t(11;14)”（在研）可能是同一个适应证**
+- [ ] `379c8090` **Sonrotoclax：“t(11;14)-positive R/R MM”（在研）和“R/R MM t(11;14)”（未再列出）可能是同一个适应证**
   - 2026-02-26 beone:10k：“Initial results from an ongoing Phase 1b/2 study with sonrotoclax (NCT04973605) as monotherapy and in various combinations with carfilzomib and dexamethasone in patients with t(11;14)-positive R/R MM” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 2026-12-08 beone:pipeline-pdf：“ 105 R/R MM t(11;14)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `422cbf5f` **Tacabrutideg：“101 R/R CLL”（未再列出）和“R/R CLL (vs. Pirto)”（在研）可能是同一个适应证**
-  - 2026-12-07 beone:pipeline-pdf：“Tacabrutideg BTK CDAC  101 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
-  - 2026-12-08 beone:pipeline-pdf：“ 304 R/R CLL (vs. Pirto)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
-  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `f5f4b759` **Tacabrutideg：“303 R/R CLL”（未再列出）和“R/R CLL (vs. Pirto)”（在研）可能是同一个适应证**
-  - 2026-12-07 beone:pipeline-pdf：“Tacabrutideg BTK CDAC  303 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
-  - 2026-12-08 beone:pipeline-pdf：“ 304 R/R CLL (vs. Pirto)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
-  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `66561be6` **Tacabrutideg：“adults with chronic spontaneous urticaria”（在研）和“Chr. spontaneous urticaria”（在研）可能是同一个适应证**
+- [ ] `66561be6` **Tacabrutideg：“adults with chronic spontaneous urticaria”（在研）和“Chr. spontaneous urticaria”（未再列出）可能是同一个适应证**
   - 2026-02-26 beone:10k：“BGB-16673 is being evaluated in a Phase 1 clinical trial (NCT07005713) in adults with chronic spontaneous urticaria.” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 2026-12-08 beone:pipeline-pdf：“ 107 Chr. spontaneous urticaria” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `e9eefa4a` **Tacabrutideg：“later lines of CLL”（在研）和“R/R CLL (vs. Pirto)”（在研）可能是同一个适应证**
+- [ ] `e9eefa4a` **Tacabrutideg：“later lines of CLL”（在研）和“R/R CLL (vs. Pirto)”（未再列出）可能是同一个适应证**
   - 2026-02-26 beone:10k：“enrollment is ongoing in three Phase 3 studies (NCT06846671, NCT06970743, NCT06973187) designed to support filings in later lines of CLL” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 2026-12-08 beone:pipeline-pdf：“ 304 R/R CLL (vs. Pirto)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `6b5d7a3a` **Sonrotoclax：“R/R MCL”（在研）和“201 R/R MCL (EU)”（未再列出）可能是同一个适应证**
+- [ ] `6b5d7a3a` **Sonrotoclax：“R/R MCL (EU)”（在研）和“201 R/R MCL (EU)”（未再列出）可能是同一个适应证**
   - 2023-02-27 beone:10k：“BGB-11417 | | | monotherapy | | | | | | R/R MCL, R/R CLL/SLL” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000165130823000036/bgne-20221231.htm)
   - 2026-12-07 beone:pipeline-pdf：“Sonrotoclax BCL2i  201 R/R MCL (EU)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
@@ -152,9 +140,25 @@
   - 2026-02-26 beone:10k：“In October 2025, we achieved first subject enrolled in CaDAnCe-304, our head-to-head study versus pirtobrutinib in R/R CLL.” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 2026-12-07 beone:pipeline-pdf：“Tacabrutideg BTK CDAC  101 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
+- [ ] `2d2640a7` **Tacabrutideg：“R/R CLL”（在研）和“303 R/R CLL”（未再列出）可能是同一个适应证**
+  - 2026-02-26 beone:10k：“In October 2025, we achieved first subject enrolled in CaDAnCe-304, our head-to-head study versus pirtobrutinib in R/R CLL.” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
+  - 2026-12-07 beone:pipeline-pdf：“Tacabrutideg BTK CDAC  303 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
+- [ ] `b8a07e43` **Tacabrutideg：“later lines of CLL”（在研）和“101 R/R CLL”（未再列出）可能是同一个适应证**
+  - 2026-02-26 beone:10k：“enrollment is ongoing in three Phase 3 studies (NCT06846671, NCT06970743, NCT06973187) designed to support filings in later lines of CLL” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
+  - 2026-12-07 beone:pipeline-pdf：“Tacabrutideg BTK CDAC  101 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
+- [ ] `e612c126` **Tacabrutideg：“later lines of CLL”（在研）和“303 R/R CLL”（未再列出）可能是同一个适应证**
+  - 2026-02-26 beone:10k：“enrollment is ongoing in three Phase 3 studies (NCT06846671, NCT06970743, NCT06973187) designed to support filings in later lines of CLL” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
+  - 2026-12-07 beone:pipeline-pdf：“Tacabrutideg BTK CDAC  303 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
 
-## 阶段倒退（58，先列最近的 15 条）
+## 阶段倒退（59，先列最近的 15 条）
 
+- [ ] `534dbb78` **Tarlatamab · 2L+ SCLC SubQ：beone:pipeline-pdf 的 2026-12-08 写 p3，2026-12-09 写 p1**
+  - 2026-12-07 beone:pipeline-pdf：“Tarlatamab2 DLL3 x CD3 BiTE®  DeLLphi-308 2L+ SCLC SubQ” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 2026-12-08 beone:pipeline-pdf：“ DeLLphi-315 2L ES-SCLC SubQ” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
 - [ ] `611c7cb0` **tislelizumab · 1L ESCC (Q2W/Q4W)：beone:pipeline-pdf 的 2026-12-07 写 filed，2026-12-08 写 p2**
   - 2026-12-07 beone:pipeline-pdf：“Tislelizumab PD-1 mAb  216 1L ESCC (Q2W/Q4W)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 2026-12-08 beone:pipeline-pdf：“Tislelizumab PD-1 mAb  216 1L ESCC (Q2W/Q4W)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
@@ -211,13 +215,33 @@
   - 2023-11-02 regeneron:10q：“EYLEA HD (aflibercept) 8 mg(a) | | | | | | | | | | | | | | | | | | –RVO” [原文](https://www.sec.gov/Archives/edgar/data/872589/000180422023000031/regn-20230930.htm)
   - 2025-04-29 regeneron:10q：“EYLEA HD (aflibercept) 8 mg(a) | | | | | | | | | | | | –RVO” [原文](https://www.sec.gov/Archives/edgar/data/872589/000180422025000022/regn-20250331.htm)
   - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
-- [ ] `1e42151d` **cemiplimab · Neoadjuvant CSCC：regeneron:10q 的 2023-11-02 写 p3，2025-04-29 写 p2**
-  - 2023-11-02 regeneron:10q：“Libtayo (cemiplimab)(g) Antibody to PD-1 | | | | | | | | | | | | –Neoadjuvant CSCC” [原文](https://www.sec.gov/Archives/edgar/data/872589/000180422023000031/regn-20230930.htm)
-  - 2025-04-29 regeneron:10q：“Libtayo (cemiplimab)(g) Antibody to PD-1 | | | | | | –Neoadjuvant CSCC” [原文](https://www.sec.gov/Archives/edgar/data/872589/000180422025000022/regn-20250331.htm)
-  - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
 
-## 未再列出（145，先列最近的 15 条）
+## 未再列出（155，先列最近的 15 条）
 
+- [ ] `31e02083` **Sonrotoclax · Dose ramp-up（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
+  - 2026-12-08 beone:pipeline-pdf：“ 108 Dose ramp-up” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
+- [ ] `b62858d6` **Sonrotoclax · R/R CLL（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
+  - 2026-12-08 beone:pipeline-pdf：“ 303 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
+- [ ] `ae00d0e4` **Sonrotoclax · TN CLL (vs. AV)（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
+  - 2026-12-08 beone:pipeline-pdf：“ 304 TN CLL (vs. AV)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
+- [ ] `602bec7d` **Tacabrutideg · R/R CLL (vs. Pirto)（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
+  - 2026-12-08 beone:pipeline-pdf：“ 304 R/R CLL (vs. Pirto)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
+- [ ] `21081786` **Tarlatamab · 1L ES-SCLC Ind+MTx（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
+  - 2026-12-08 beone:pipeline-pdf：“ DeLLphi-312 1L ES-SCLC Ind+MTx” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
+- [ ] `c88e89e4` **Tarlatamab · LS-SCLC（filed）在 2026-12-09 的清单里不见了，没看到终止的说法**
+  - 2026-12-08 beone:pipeline-pdf：“ DeLLphi-306 LS-SCLC” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
+- [ ] `d7cfca17` **zanubrutinib · TN MCL (CN, U.S.)（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
+  - 2026-12-08 beone:pipeline-pdf：“ 306 TN MCL (CN, U.S.)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
+- [ ] `9a0af6e6` **zanubrutinib · pMN（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
+  - 2026-12-08 beone:pipeline-pdf：“ 309 pMN” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
 - [ ] `648d769f` **BGB-43395 · 302 1L HR+/HER2- BC（p3）在 2026-12-08 的清单里不见了，没看到终止的说法**
   - 2026-12-07 beone:pipeline-pdf：“BGB-43395 CDK4i  302 1L HR+/HER2- BC” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
@@ -233,35 +257,11 @@
 - [ ] `82969b63` **tislelizumab · ZW25-301 1L HER2+ GEA (CN)（p3）在 2026-12-08 的清单里不见了，没看到终止的说法**
   - 2026-12-07 beone:pipeline-pdf：“Tislelizumab PD-1 mAb  ZW25-301 1L HER2+ GEA (CN)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
+- [ ] `e6b8ea82` **Sonrotoclax · R/R WM（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
+  - 2026-02-26 beone:10k：“A Phase 2 study of sonrotoclax as monotherapy and in combinations with zanubrutinib in patients with R/R WM (NCT05952037)” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
 - [ ] `3a73f8e2` **Sacituzumab govitecan-hziy · previously treated metastatic NSCLC（p3）在 2026-02-24 的清单里不见了，没看到终止的说法**
   - 2025-08-07 gilead:10q：“In January 2024, we received data from our Phase 3 EVOKE-01 study of Trodelvy evaluating SG indicating that the study did not meet its primary endpoint of overall survival in previously treated metast” [原文](https://www.sec.gov/Archives/edgar/data/882095/000088209525000032/gild-20250630.htm)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `fdd9d3b9` **TQB3616 · HR-positive and HER2-negative advanced breast cancer previously treated with endocrine therapy（p3）在 2026-04-29 的清单里不见了，没看到终止的说法**
-  - 2025-04-29 sinobiopharm:hkex：“the latest data of Phase III study of TQB3616 combined with fulvestrant for HR-positive and HER2-negative advanced breast cancer previously treated with endocrine therapy” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042902680.pdf)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `85eeaae7` **TQC2731 · chronic obstructive pulmonary disease（p3）在 2026-04-29 的清单里不见了，没看到终止的说法**
-  - 2025-04-29 sinobiopharm:hkex：“TQC2731 (TSLP monoclonal antibody) is a humanized monoclonal antibody targeting TSLP, currently undergoing Phase III clinical trials in China. Its indications include severe asthma, chronic rhinosinus” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042902680.pdf)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `c07c41b3` **Ammuxetine hydrochloride enteric tablets · depression（p3）在 2026-04-28 的清单里不见了，没看到终止的说法**
-  - 2025-04-28 cspc:hkex：“In February 2025, the phase III clinical trial of a controlled sertraline for the treatment of depression was initiated in China.” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042803182.pdf)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `66dc62a5` **Anbenitamab repodatecan · or fallopian tube cancers treated with second-line or beyond therapies（p3）在 2026-04-28 的清单里不见了，没看到终止的说法**
-  - 2025-04-28 cspc:hkex：“In December 2024, the phase III clinical trial for a controlled investigator-selected chemotherapy for the treatment of patients with platinum-resistant recurrent epithelial ovarian, primary peritonea” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042803182.pdf)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `773bc456` **Anbenitamab repodatecan · patients with platinum-resistant recurrent epithelial ovarian（p3）在 2026-04-28 的清单里不见了，没看到终止的说法**
-  - 2025-04-28 cspc:hkex：“In December 2024, the phase III clinical trial for a controlled investigator-selected chemotherapy for the treatment of patients with platinum-resistant recurrent epithelial ovarian, primary peritonea” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042803182.pdf)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `4b75d35a` **Anbenitamab repodatecan · primary peritoneal cancer（p3）在 2026-04-28 的清单里不见了，没看到终止的说法**
-  - 2025-04-28 cspc:hkex：“In December 2024, the phase III clinical trial for a controlled investigator-selected chemotherapy for the treatment of patients with platinum-resistant recurrent epithelial ovarian, primary peritonea” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042803182.pdf)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `025b1358` **Aprepitant injection · prevention of nausea and vomiting after surgery（p3）在 2026-04-28 的清单里不见了，没看到终止的说法**
-  - 2025-04-28 cspc:hkex：“In November 2024, subject enrollment of the phase III clinical trial for prevention of nausea and vomiting after surgery initiated in China was completed.” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042803182.pdf)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `de55e628` **DP303c · HER2-positive advanced breast cancer in second-line and beyond（p3）在 2026-04-28 的清单里不见了，没看到终止的说法**
-  - 2025-04-28 cspc:hkex：“In February 2024, the phase III clinical trial for the treatment of HER2-positive advanced breast cancer in second-line and beyond was initiated in China.” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042803182.pdf)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `4d4f1277` **Daunorubicin cytarabine liposome for injection · high-risk secondary AML in the elderly patients who have not been previously treated（p3）在 2026-04-28 的清单里不见了，没看到终止的说法**
-  - 2025-04-28 cspc:hkex：“In February 2024, the phase III clinical trial for the treatment of high-risk secondary AML in the elderly patients who have not been previously treated was initiated in China.” [原文](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042803182.pdf)
   - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
 
 ## 来源说法不一（8）
@@ -296,8 +296,14 @@
   - 2023-02-21 az:20f：“Airsupra (PT010) | | ICS/SABA | | asthma | | (PP) | | Approved” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm)
   - 建议：以完整清单为准；需要的话忽略错的那一行
 
-## 读取质量（107，先列最近的 15 条）
+## 读取质量（109，先列最近的 15 条）
 
+- [ ] `fe030a52` **beone:pipeline-pdf 2026-12-09：原文核对丢弃了 24 / 68 行**
+  - [beone:pipeline-pdf 2026-12-09](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
+- [ ] `fe030a52` **beone:pipeline-pdf 2026-12-09：行数从上一份的 95 条降到 44 条**
+  - [beone:pipeline-pdf 2026-12-09](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
+  - 建议：检查这份文件的抽取（换了格式、表格没读全）
 - [ ] `92aba9a6` **beone:pipeline-pdf 2026-12-07：原文核对丢弃了 24 / 72 行**
   - [beone:pipeline-pdf 2026-12-07](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：检查这份文件的抽取（换了格式、表格没读全）
@@ -337,11 +343,5 @@
 - [ ] `a8cba971` **pfizer:10k 2026-02-26：行数从上一份的 33 条降到 12 条，没有用它判断“未再列出”**
   - [pfizer:10k 2026-02-26](https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm)
   - 建议：检查这份文件的抽取（换了格式、表格没读全）
-- [ ] `982df4ef` **abbvie:10k 2026-02-20：原文核对丢弃了 7 / 17 行**
-  - [abbvie:10k 2026-02-20](https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm)
-  - 建议：检查这份文件的抽取（换了格式、表格没读全）
-- [ ] `96bd4e3d` **vertex:10k 2026-02-13：原文核对丢弃了 13 / 25 行**
-  - [vertex:10k 2026-02-13](https://www.sec.gov/Archives/edgar/data/875320/000087532026000056/vrtx-20251231.htm)
-  - 建议：检查这份文件的抽取（换了格式、表格没读全）
 
-还有 489 条没列出，见仓库里的 disease_pyramid/research/pipeline/_review.json。
+还有 499 条没列出，见仓库里的 disease_pyramid/research/pipeline/_review.json。

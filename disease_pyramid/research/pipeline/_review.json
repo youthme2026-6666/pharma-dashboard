@@ -1937,39 +1937,11 @@
   "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"DB1312\",\"a\":\"301 1L Maintenance OC\",\"b\":\"1L Maintenance OC\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "12db6a8c",
-  "type": "dup-indication?",
-  "co": "beone",
-  "aid": "beone.sonrotoclax",
-  "title": "Sonrotoclax：“R/R CLL/SLL”（未再列出）和“R/R CLL”（在研）可能是同一个适应证",
-  "evidence": [
-   {
-    "date": "2023-02-27",
-    "series": "beone:10k",
-    "quote": "BGB-11417 | | | monotherapy | | | | | | R/R MCL, R/R CLL/SLL",
-    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130823000036/bgne-20221231.htm"
-   },
-   {
-    "date": "2026-12-08",
-    "series": "beone:pipeline-pdf",
-    "quote": " 303 R/R CLL",
-    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
-   }
-  ],
-  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
-  "pair": {
-   "asset": "Sonrotoclax",
-   "a": "R/R CLL/SLL",
-   "b": "R/R CLL"
-  },
-  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Sonrotoclax\",\"a\":\"R/R CLL/SLL\",\"b\":\"R/R CLL\",\"by\":\"<确认人>\"}'"
- },
- {
   "id": "6b5d7a3a",
   "type": "dup-indication?",
   "co": "beone",
   "aid": "beone.sonrotoclax",
-  "title": "Sonrotoclax：“R/R MCL”（在研）和“201 R/R MCL (EU)”（未再列出）可能是同一个适应证",
+  "title": "Sonrotoclax：“R/R MCL (EU)”（在研）和“201 R/R MCL (EU)”（未再列出）可能是同一个适应证",
   "evidence": [
    {
     "date": "2023-02-27",
@@ -1987,10 +1959,10 @@
   "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
   "pair": {
    "asset": "Sonrotoclax",
-   "a": "R/R MCL",
+   "a": "R/R MCL (EU)",
    "b": "201 R/R MCL (EU)"
   },
-  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Sonrotoclax\",\"a\":\"R/R MCL\",\"b\":\"201 R/R MCL (EU)\",\"by\":\"<确认人>\"}'"
+  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Sonrotoclax\",\"a\":\"R/R MCL (EU)\",\"b\":\"201 R/R MCL (EU)\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "4c0aad25",
@@ -2025,7 +1997,7 @@
   "type": "dup-indication?",
   "co": "beone",
   "aid": "beone.sonrotoclax",
-  "title": "Sonrotoclax：“TN CLL/SLL”（在研）和“TN CLL (vs. AV)”（在研）可能是同一个适应证",
+  "title": "Sonrotoclax：“TN CLL/SLL”（在研）和“TN CLL (vs. AV)”（未再列出）可能是同一个适应证",
   "evidence": [
    {
     "date": "2026-02-26",
@@ -2109,7 +2081,7 @@
   "type": "dup-indication?",
   "co": "beone",
   "aid": "beone.sonrotoclax",
-  "title": "Sonrotoclax：“t(11;14)-positive R/R MM”（在研）和“R/R MM t(11;14)”（在研）可能是同一个适应证",
+  "title": "Sonrotoclax：“t(11;14)-positive R/R MM”（在研）和“R/R MM t(11;14)”（未再列出）可能是同一个适应证",
   "evidence": [
    {
     "date": "2026-02-26",
@@ -2131,62 +2103,6 @@
    "b": "R/R MM t(11;14)"
   },
   "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Sonrotoclax\",\"a\":\"t(11;14)-positive R/R MM\",\"b\":\"R/R MM t(11;14)\",\"by\":\"<确认人>\"}'"
- },
- {
-  "id": "422cbf5f",
-  "type": "dup-indication?",
-  "co": "beone",
-  "aid": "beone.tacabrutideg",
-  "title": "Tacabrutideg：“101 R/R CLL”（未再列出）和“R/R CLL (vs. Pirto)”（在研）可能是同一个适应证",
-  "evidence": [
-   {
-    "date": "2026-12-07",
-    "series": "beone:pipeline-pdf",
-    "quote": "Tacabrutideg BTK CDAC  101 R/R CLL",
-    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
-   },
-   {
-    "date": "2026-12-08",
-    "series": "beone:pipeline-pdf",
-    "quote": " 304 R/R CLL (vs. Pirto)",
-    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
-   }
-  ],
-  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
-  "pair": {
-   "asset": "Tacabrutideg",
-   "a": "101 R/R CLL",
-   "b": "R/R CLL (vs. Pirto)"
-  },
-  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Tacabrutideg\",\"a\":\"101 R/R CLL\",\"b\":\"R/R CLL (vs. Pirto)\",\"by\":\"<确认人>\"}'"
- },
- {
-  "id": "f5f4b759",
-  "type": "dup-indication?",
-  "co": "beone",
-  "aid": "beone.tacabrutideg",
-  "title": "Tacabrutideg：“303 R/R CLL”（未再列出）和“R/R CLL (vs. Pirto)”（在研）可能是同一个适应证",
-  "evidence": [
-   {
-    "date": "2026-12-07",
-    "series": "beone:pipeline-pdf",
-    "quote": "Tacabrutideg BTK CDAC  303 R/R CLL",
-    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
-   },
-   {
-    "date": "2026-12-08",
-    "series": "beone:pipeline-pdf",
-    "quote": " 304 R/R CLL (vs. Pirto)",
-    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
-   }
-  ],
-  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
-  "pair": {
-   "asset": "Tacabrutideg",
-   "a": "303 R/R CLL",
-   "b": "R/R CLL (vs. Pirto)"
-  },
-  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Tacabrutideg\",\"a\":\"303 R/R CLL\",\"b\":\"R/R CLL (vs. Pirto)\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "34048443",
@@ -2333,7 +2249,7 @@
   "type": "dup-indication?",
   "co": "beone",
   "aid": "beone.tacabrutideg",
-  "title": "Tacabrutideg：“adults with chronic spontaneous urticaria”（在研）和“Chr. spontaneous urticaria”（在研）可能是同一个适应证",
+  "title": "Tacabrutideg：“adults with chronic spontaneous urticaria”（在研）和“Chr. spontaneous urticaria”（未再列出）可能是同一个适应证",
   "evidence": [
    {
     "date": "2026-02-26",
@@ -2417,7 +2333,7 @@
   "type": "dup-indication?",
   "co": "beone",
   "aid": "beone.tacabrutideg",
-  "title": "Tacabrutideg：“later lines of CLL”（在研）和“R/R CLL (vs. Pirto)”（在研）可能是同一个适应证",
+  "title": "Tacabrutideg：“later lines of CLL”（在研）和“R/R CLL (vs. Pirto)”（未再列出）可能是同一个适应证",
   "evidence": [
    {
     "date": "2026-02-26",
@@ -7683,7 +7599,7 @@
   "type": "regression",
   "co": "beone",
   "aid": "beone.sonrotoclax",
-  "title": "Sonrotoclax · R/R MCL：beone:10k 的 2024-02-26 写 filed，2025-02-27 写 p2",
+  "title": "Sonrotoclax · R/R MCL (EU)：beone:10k 的 2024-02-26 写 filed，2025-02-27 写 p2",
   "evidence": [
    {
     "date": "2023-02-27",
@@ -7737,6 +7653,35 @@
   "cmd": ""
  },
  {
+  "id": "534dbb78",
+  "type": "regression",
+  "co": "beone",
+  "aid": "beone.tarlatamab",
+  "title": "Tarlatamab · 2L+ SCLC SubQ：beone:pipeline-pdf 的 2026-12-08 写 p3，2026-12-09 写 p1",
+  "evidence": [
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "Tarlatamab2 DLL3 x CD3 BiTE®  DeLLphi-308 2L+ SCLC SubQ",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": " DeLLphi-315 2L ES-SCLC SubQ",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-09",
+    "series": "beone:pipeline-pdf",
+    "quote": "Tarlatamab2 DLL3 x CD3 BiTE®  DeLLphi-308 2L+ SCLC SubQ",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
   "id": "611c7cb0",
   "type": "regression",
   "co": "beone",
@@ -7751,6 +7696,12 @@
    },
    {
     "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": "Tislelizumab PD-1 mAb  216 1L ESCC (Q2W/Q4W)",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-09",
     "series": "beone:pipeline-pdf",
     "quote": "Tislelizumab PD-1 mAb  216 1L ESCC (Q2W/Q4W)",
     "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
@@ -7774,6 +7725,12 @@
    },
    {
     "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": "Tislelizumab PD-1 mAb  310 1L UC",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-09",
     "series": "beone:pipeline-pdf",
     "quote": "Tislelizumab PD-1 mAb  310 1L UC",
     "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
@@ -10164,6 +10121,90 @@
   }
  },
  {
+  "id": "31e02083",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.sonrotoclax",
+  "title": "Sonrotoclax · Dose ramp-up（p3）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": " 108 Dose ramp-up",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Sonrotoclax",
+   "a": "Dose ramp-up"
+  }
+ },
+ {
+  "id": "b62858d6",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.sonrotoclax",
+  "title": "Sonrotoclax · R/R CLL（p3）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": " 303 R/R CLL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Sonrotoclax",
+   "a": "R/R CLL"
+  }
+ },
+ {
+  "id": "e6b8ea82",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.sonrotoclax",
+  "title": "Sonrotoclax · R/R WM（p3）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "beone:10k",
+    "quote": "A Phase 2 study of sonrotoclax as monotherapy and in combinations with zanubrutinib in patients with R/R WM (NCT05952037)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Sonrotoclax",
+   "a": "R/R WM"
+  }
+ },
+ {
+  "id": "ae00d0e4",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.sonrotoclax",
+  "title": "Sonrotoclax · TN CLL (vs. AV)（p3）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": " 304 TN CLL (vs. AV)",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Sonrotoclax",
+   "a": "TN CLL (vs. AV)"
+  }
+ },
+ {
   "id": "0254f1bd",
   "type": "unlisted",
   "co": "beone",
@@ -10203,6 +10244,69 @@
   "pair": {
    "asset": "Tacabrutideg",
    "a": "303 R/R CLL"
+  }
+ },
+ {
+  "id": "602bec7d",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.tacabrutideg",
+  "title": "Tacabrutideg · R/R CLL (vs. Pirto)（p3）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": " 304 R/R CLL (vs. Pirto)",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Tacabrutideg",
+   "a": "R/R CLL (vs. Pirto)"
+  }
+ },
+ {
+  "id": "21081786",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.tarlatamab",
+  "title": "Tarlatamab · 1L ES-SCLC Ind+MTx（p3）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": " DeLLphi-312 1L ES-SCLC Ind+MTx",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Tarlatamab",
+   "a": "1L ES-SCLC Ind+MTx"
+  }
+ },
+ {
+  "id": "c88e89e4",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.tarlatamab",
+  "title": "Tarlatamab · LS-SCLC（filed）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": " DeLLphi-306 LS-SCLC",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "Tarlatamab",
+   "a": "LS-SCLC"
   }
  },
  {
@@ -10395,6 +10499,48 @@
   }
  },
  {
+  "id": "b343e9a5",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.zanubrutinib",
+  "title": "zanubrutinib · R/R MZL (JP)（p3）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2024-02-26",
+    "series": "beone:10k",
+    "quote": "U.S.: CLL/SLL, R/R MCL1, WM & R/R MZL1; China: R/R MCL2, R/R CLL/SLL, TN CLL/SLL, R/R WM & TN WM; EU3: WM, R/R MZL, R/R CLL/SLL, R/R FL | | | BTK inhibitor | | | Approved in more than 65 markets, incl. U.S., China, EU, and other markets",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130824000014/bgne-20231231.htm"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "zanubrutinib",
+   "a": "R/R MZL (JP)"
+  }
+ },
+ {
+  "id": "d7cfca17",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.zanubrutinib",
+  "title": "zanubrutinib · TN MCL (CN, U.S.)（p3）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": " 306 TN MCL (CN, U.S.)",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "zanubrutinib",
+   "a": "TN MCL (CN, U.S.)"
+  }
+ },
+ {
   "id": "4e1d1b34",
   "type": "unlisted",
   "co": "beone",
@@ -10413,6 +10559,27 @@
   "pair": {
    "asset": "zanubrutinib",
    "a": "Waldenström’s Macroglobulinemia (WM)"
+  }
+ },
+ {
+  "id": "9a0af6e6",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.zanubrutinib",
+  "title": "zanubrutinib · pMN（p3）在 2026-12-09 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": " 309 pMN",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "zanubrutinib",
+   "a": "pMN"
   }
  },
  {
@@ -12533,6 +12700,38 @@
   "evidence": [
    {
     "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "fe030a52",
+  "type": "quality",
+  "co": "beone",
+  "title": "beone:pipeline-pdf 2026-12-09：原文核对丢弃了 24 / 68 行",
+  "evidence": [
+   {
+    "date": "2026-12-09",
+    "series": "beone:pipeline-pdf",
+    "quote": "",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "fe030a52",
+  "type": "quality",
+  "co": "beone",
+  "title": "beone:pipeline-pdf 2026-12-09：行数从上一份的 95 条降到 44 条",
+  "evidence": [
+   {
+    "date": "2026-12-09",
     "series": "beone:pipeline-pdf",
     "quote": "",
     "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
