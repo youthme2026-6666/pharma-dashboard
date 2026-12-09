@@ -1,0 +1,477 @@
+"""资金层指标（不联网）：raw/<id>.json + 财务看板报表 → out/funding.json。
+
+口径（每个数都写明从哪来、怎么算；见 METRICS）
+- 可用资金 = 现金及等价物 + 短期投资 + 长期有价证券（不含受限现金）。港股 / A 股只有现金和短期投资（看板没有长期投资这一项）。
+- 消耗 = 经营活动现金净流出（经营现金流为负的部分）。两种：近一季（美股单季；港股 / A 股最近半年 ÷ 2）和近四季平均。
+- 现金跑道（月）= 可用资金 ÷ 月消耗；跑道终点 = 报表日 + 跑道。经营现金流为正时不算跑道，记“经营现金流为正”。
+- 公司指引：10-Q / 10-K 里“现金足够支撑到……”的原话，按原话换成时间窗（into 2028 → 2028 年内；into the second half of 2027 → 2027 下半年）。
+- 净现金 = 可用资金 − 有息债务（含可转债）。
+- 融资：近四季股权融资所得（增发、ATM、私募、认股权证）、债务融资所得；申报清单里的发行文件（424B）、储架登记（S-3 等）、8-K 事项。
+- 稀释：期末股本比一年前多百分之几。
+- 市值 = 收盘价 × 封面股数（美股）；港股 / A 股用行情里的总市值。企业价值 = 市值 + 债务 − 可用资金（换成同一币种）。
+运行：python -m agent.funding.build
+"""
+import csv
+import datetime as dt
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RAW = os.path.join(HERE, "raw")
+OUT = os.path.join(HERE, "out")
+
+METRICS = [
+    {"key": "liquidity", "name": "可用资金", "how": "现金及等价物 + 短期投资 + 长期有价证券，不含受限现金；港股 / A 股只有现金和短期投资",
+     "src": "美股：10-Q / 10-K 资产负债表（SEC XBRL）；港股 / A 股：财务看板里已核对的中报、年报"},
+    {"key": "burn", "name": "月消耗", "how": "经营活动现金净流出 ÷ 月数。近一季：美股最近一个季度；港股 / A 股最近一个半年。近四季：最近四个季度（或最近两个半年）",
+     "src": "现金流量表（年初至今累计，单季 = 相邻两期相减）"},
+    {"key": "runway", "name": "现金跑道", "how": "可用资金 ÷ 月消耗；终点 = 报表日 + 跑道。按近一季和近四季各算一个，经营现金流为正时不算",
+     "src": "上面两项"},
+    {"key": "guidance", "name": "公司指引", "how": "定期报告里“现金足够支撑到……”的原话，换成时间窗；原话优先于我们算的跑道",
+     "src": "最近一份 10-Q / 10-K 正文"},
+    {"key": "net_cash", "name": "净现金", "how": "可用资金 − 有息债务（含可转债）", "src": "资产负债表"},
+    {"key": "financing", "name": "近四季融资", "how": "股权融资所得（增发、按市价增发、私募、认股权证）和债务融资所得，取自现金流量表的融资活动",
+     "src": "现金流量表；发行文件（424B）、储架登记（S-3 等）的日期取自 SEC 申报清单"},
+    {"key": "dilution", "name": "一年稀释", "how": "期末股本 ÷ 一年前期末股本 − 1", "src": "资产负债表股本或封面股数"},
+    {"key": "mcap", "name": "市值", "how": "美股：最近收盘价 × 封面流通股数；港股 / A 股：行情里的总市值", "src": "行情（stooq、腾讯行情，第三方，C 级）"},
+    {"key": "ev", "name": "企业价值", "how": "市值 + 有息债务 − 可用资金，换成报表币种；为负 = 市值低于账上净现金", "src": "上面几项，汇率取 stooq"},
+    {"key": "cash_to_mcap", "name": "现金 / 市值", "how": "可用资金 ÷ 市值（同一币种）", "src": "上面几项"},
+]
+
+FORM_KIND = [
+    (("424B4", "424B5", "424B7", "424B1", "424B2"), "发行", "发行招股书补充（增发、按市价增发或债券）"),
+    (("S-3", "S-3ASR", "F-3", "F-3ASR", "S-1", "F-1"), "储架登记", "发行登记（储架或首次）"),
+    (("25", "25-NSE", "15-12B", "15-12G"), "退市", "退市或注销登记"),
+    (("SC TO-T", "DEFM14A"), "收购", "收购要约或并购表决"),
+]
+ITEMS = {"1.01": "重大协议", "2.03": "新增债务", "3.02": "非公开发行股份", "2.05": "裁员 / 重组", "2.06": "资产减值",
+         "1.03": "破产", "3.01": "上市地位警告", "5.02": "高管变动", "8.01": "其他事项", "7.01": "公开披露", "2.02": "业绩"}
+KEEP_ITEMS = ("1.01", "2.03", "3.02", "2.05", "2.06", "1.03", "3.01")
+
+MONTHS = {"first": (1, 3), "second": (4, 6), "third": (7, 9), "fourth": (10, 12)}
+HALVES = {"first": (1, 6), "second": (7, 12)}
+
+
+# ---------------- 工具 ----------------
+def _f(x):
+    if x in (None, ""):
+        return None
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def _date(s):
+    return dt.date.fromisoformat(s[:10])
+
+
+def add_months(d, m):
+    days = int(round(m * 30.4375))
+    return d + dt.timedelta(days=days)
+
+
+def _month_end(y, m):
+    return (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
+
+
+def read_csv(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def r1(x, n=1):
+    return None if x is None else round(x, n)
+
+
+# ---------------- 指引原话 → 时间窗 ----------------
+GUIDE_RX = [
+    (re.compile(r"\b(into|through|until|to)\s+(the\s+)?(first|second|third|fourth)\s+quarter\s+of\s+(20\d\d)", re.I), "q"),
+    (re.compile(r"\b(into|through|until|to)\s+(the\s+)?(first|second)\s+half\s+of\s+(20\d\d)", re.I), "h"),
+    (re.compile(r"\b(into|through|until|to)\s+(the\s+)?(end\s+of\s+)?(20\d\d)\b", re.I), "y"),
+    (re.compile(r"\b(into|through)\s+(Q[1-4])\s+(20\d\d)", re.I), "qq"),
+    (re.compile(r"(next\s+(twelve|12)\s+months|at\s+least\s+(the\s+next\s+)?(twelve|12)\s+months)", re.I), "12m"),
+]
+
+
+def parse_guidance(sentence, filed):
+    """原话 → {"s","e","label"}。into 2028 = 2028 年内；through 2028 = 到 2028 年底；at least the next 12 months = 申报日后 12 个月。"""
+    for rx, kind in GUIDE_RX:
+        m = rx.search(sentence)
+        if not m:
+            continue
+        if kind == "q":
+            y, (a, b) = int(m.group(4)), MONTHS[m.group(3).lower()]
+            s, e, lab = dt.date(y, a, 1), _month_end(y, b), "%d 年第%s季度" % (y, "一二三四"[(a - 1) // 3])
+        elif kind == "qq":
+            y, q = int(m.group(3)), int(m.group(2)[1])
+            s, e, lab = dt.date(y, 3 * q - 2, 1), _month_end(y, 3 * q), "%d 年第%s季度" % (y, "一二三四"[q - 1])
+        elif kind == "h":
+            y, (a, b) = int(m.group(4)), HALVES[m.group(3).lower()]
+            s, e, lab = dt.date(y, a, 1), _month_end(y, b), "%d 年%s半年" % (y, "上" if a == 1 else "下")
+        elif kind == "y":
+            y = int(m.group(4))
+            if m.group(1).lower() in ("through", "until") or m.group(3):
+                s, e, lab = dt.date(y, 12, 1), dt.date(y, 12, 31), "到 %d 年底" % y
+            else:
+                s, e, lab = dt.date(y, 1, 1), dt.date(y, 12, 31), "%d 年内" % y
+        else:
+            d = _date(filed)
+            s = e = add_months(d, 12)
+            lab = "申报后至少 12 个月（只是会计上的持续经营下限）"
+        return {"s": s.isoformat(), "e": e.isoformat(), "label": lab, "kind": kind}
+    return None
+
+
+def doubt_flag(sentences):
+    """“持续经营存疑”：原话说“引起 / 存在重大疑虑”、且没说“已消除 / 不存在”才标。"""
+    hits = []
+    for s in sentences or []:
+        low = s.lower()
+        if re.search(r"(no|not)\s+(raise\s+)?substantial\s+doubt|alleviat|does not raise|did not raise|not\s+exist", low):
+            continue
+        if re.search(r"raise[sd]?\s+substantial\s+doubt|there\s+is\s+substantial\s+doubt|substantial\s+doubt\s+(exists|about)", low):
+            hits.append(s)
+    return hits
+
+
+# ---------------- 一家公司：美股（SEC） ----------------
+def _quarters_cfo(cashflow):
+    q = [r for r in cashflow if str(r.get("months")) == "3" and _f(r.get("cfo")) is not None]
+    return sorted(q, key=lambda r: r["period_end"])
+
+
+def sec_metrics(sec):
+    bal = sorted([r for r in sec.get("balance") or [] if r.get("period_end")], key=lambda r: r["period_end"])
+    if not bal:
+        return None
+    b = bal[-1]
+    cash, sti, lti = _f(b.get("cash")), _f(b.get("short_term_investments")), _f(b.get("lti"))
+    cs = _f(b.get("cash_and_sti"))
+    base = cs if cs is not None else (cash or 0) + (sti or 0)
+    liq = base + (lti or 0)
+    q = _quarters_cfo(sec.get("cashflow") or [])
+    last = q[-1] if q else None
+    last4 = q[-4:] if len(q) >= 4 else []
+    burn_q = -_f(last["cfo"]) / 3 if last and _f(last["cfo"]) < 0 else (0.0 if last else None)
+    cfo4 = sum(_f(r["cfo"]) for r in last4) if last4 else None
+    burn_4q = -cfo4 / 12 if cfo4 is not None and cfo4 < 0 else (0.0 if cfo4 is not None else None)
+    fin = sorted(sec.get("financing") or [], key=lambda r: r["end"])
+    fin4 = fin[-4:]
+    eq4 = sum(r.get("equity_in") or 0 for r in fin4) if fin4 else None
+    debt4 = sum(r.get("debt_in") or 0 for r in fin4) if fin4 else None
+    rnd4 = sum(r.get("rnd") or 0 for r in fin4) if len(fin4) == 4 and all(r.get("rnd") is not None for r in fin4) else None
+    inc = [r for r in sec.get("income") or [] if str(r.get("months")) == "3"]
+    inc = sorted(inc, key=lambda r: r["period_end"])[-4:]
+    rev4 = sum(_f(r.get("revenue")) or 0 for r in inc) if len(inc) == 4 else None
+    # 稀释：资产负债表股本，取一年前（± 45 天）的一期
+    sh_now, sh_then = _f(b.get("shares_m")), None
+    d0 = _date(b["period_end"])
+    for r in bal:
+        if r.get("shares_m") and abs((_date(r["period_end"]) - (d0 - dt.timedelta(days=365))).days) <= 45:
+            sh_then = _f(r["shares_m"])
+    cover = sec.get("cover_shares") or {}
+    if sh_now is None and cover.get("shares_m"):
+        sh_now = cover["shares_m"]
+    series = []
+    fin_by_end = {r["end"]: r for r in fin}
+    for r in q[-12:]:
+        bb = next((x for x in bal if x["period_end"] == r["period_end"]), None)
+        f = fin_by_end.get(r["period_end"], {})
+        l = None
+        if bb:
+            c2 = _f(bb.get("cash_and_sti"))
+            l = (c2 if c2 is not None else (_f(bb.get("cash")) or 0) + (_f(bb.get("short_term_investments")) or 0)) + (_f(bb.get("lti")) or 0)
+        series.append({"end": r["period_end"], "fp": "%s%s" % (r["fiscal_year"], r["fiscal_period"]), "cfo": r1(_f(r["cfo"])),
+                       "liq": r1(l), "equity_in": r1(f.get("equity_in")), "debt_in": r1(f.get("debt_in")), "rnd": r1(f.get("rnd"))})
+    return {
+        "asof": b["period_end"], "source": b.get("source"), "currency": sec.get("currency", "USD"),
+        "cash": r1(cash), "sti": r1(sti), "lti": r1(lti), "lti_tag": b.get("lti_tag"), "liquidity": r1(liq),
+        "debt": r1(_f(b.get("total_debt")) or 0.0), "burn_q": r1(burn_q), "burn_4q": r1(burn_4q),
+        "burn_q_period": last["period_end"] if last else None, "cfo_4q": r1(cfo4),
+        "equity_in_4q": r1(eq4), "debt_in_4q": r1(debt4), "rnd_4q": r1(rnd4), "revenue_4q": r1(rev4),
+        "shares_m": sh_now, "shares_m_1y": sh_then, "cover_shares": cover or None, "series": series,
+        "fin_tags": sec.get("financing_tags") or [],
+    }
+
+
+def sec_events(sec):
+    out = []
+    for f in sec.get("filings") or []:
+        kind = None
+        for forms, k, desc in FORM_KIND:
+            if f["form"] in forms:
+                kind = (k, desc)
+        items = [i.strip() for i in (f.get("items") or "").split(",") if i.strip()]
+        if f["form"] == "8-K":
+            keep = [i for i in items if i in KEEP_ITEMS]
+            if not keep:
+                continue
+            kind = ("8-K", "；".join("%s %s" % (i, ITEMS.get(i, "")) for i in keep))
+        if not kind:
+            continue
+        out.append({"date": f["date"], "form": f["form"], "type": kind[0], "what": kind[1], "url": f["url"]})
+    return sorted(out, key=lambda e: e["date"], reverse=True)
+
+
+def sec_texts(sec):
+    guide, doubt = [], []
+    for t in sec.get("texts") or []:
+        for s in t.get("runway") or []:
+            g = parse_guidance(s, t["date"])
+            guide.append({"text": s, "url": t["url"], "form": t["form"], "date": t["date"], "until": g})
+        for s in doubt_flag(t.get("doubt")):
+            doubt.append({"text": s, "url": t["url"], "form": t["form"], "date": t["date"]})
+    # 只留最新一份报告里的说法（旧报告的原话只在最新报告没说时补）
+    if guide:
+        latest = max(g["date"] for g in guide)
+        guide = [g for g in guide if g["date"] == latest] or guide
+    if doubt:
+        latest = max(g["date"] for g in doubt)
+        doubt = [g for g in doubt if g["date"] == latest]
+    return guide[:3], doubt[:2]
+
+
+# ---------------- 一家公司：港股 / A 股（财务看板） ----------------
+def dash_metrics(dash_id):
+    d = os.path.join(ROOT, "data", dash_id)
+    bal = sorted(read_csv(os.path.join(d, "balance.csv")), key=lambda r: r["period_end"])
+    cf = sorted(read_csv(os.path.join(d, "cashflow.csv")), key=lambda r: r["period_end"])
+    if not bal:
+        return None
+    b = bal[-1]
+    cash, sti = _f(b.get("cash")), _f(b.get("short_term_investments"))
+    cs = _f(b.get("cash_and_sti"))
+    liq = cs if cs is not None else (cash or 0) + (sti or 0)
+    # 单期：优先 3 个月，没有就用半年（H1、H2 = FY − H1）
+    q = [r for r in cf if r.get("months") == "3" and _f(r.get("cfo")) is not None]
+    halves = []
+    by_year = {}
+    for r in cf:
+        by_year.setdefault(r["fiscal_year"], {})[r["fiscal_period"]] = r
+    for y in sorted(by_year):
+        h1, fy = by_year[y].get("H1"), by_year[y].get("FY")
+        if h1 and _f(h1.get("cfo")) is not None:
+            halves.append({"period_end": h1["period_end"], "cfo": _f(h1["cfo"]), "label": "%sH1" % y})
+            if fy and _f(fy.get("cfo")) is not None:
+                halves.append({"period_end": fy["period_end"], "cfo": _f(fy["cfo"]) - _f(h1["cfo"]), "label": "%sH2" % y})
+    halves.sort(key=lambda r: r["period_end"])
+    use_q = q and q[-1]["period_end"] >= (halves[-1]["period_end"] if halves else "")
+    if use_q:
+        last = q[-1]
+        burn_q = -_f(last["cfo"]) / 3 if _f(last["cfo"]) < 0 else 0.0
+        last4 = q[-4:] if len(q) >= 4 else []
+        cfo4 = sum(_f(r["cfo"]) for r in last4) if last4 else None
+        per = last["period_end"]
+    elif halves:
+        last = halves[-1]
+        burn_q = -last["cfo"] / 6 if last["cfo"] < 0 else 0.0
+        cfo4 = halves[-1]["cfo"] + halves[-2]["cfo"] if len(halves) >= 2 else None
+        per = last["period_end"]
+    else:
+        burn_q, cfo4, per = None, None, None
+    burn_4q = (-cfo4 / 12 if cfo4 < 0 else 0.0) if cfo4 is not None else None
+    series = []
+    pts = q[-12:] if use_q else halves[-8:]
+    for r in pts:
+        bb = next((x for x in bal if x["period_end"] == r["period_end"]), None)
+        l = None
+        if bb:
+            c2 = _f(bb.get("cash_and_sti"))
+            l = c2 if c2 is not None else (_f(bb.get("cash")) or 0) + (_f(bb.get("short_term_investments")) or 0)
+        series.append({"end": r["period_end"], "fp": r.get("label") or "%s%s" % (r.get("fiscal_year"), r.get("fiscal_period")),
+                       "cfo": r1(_f(r["cfo"])), "liq": r1(l), "equity_in": None, "debt_in": None, "rnd": None})
+    inc = read_csv(os.path.join(d, "income.csv"))
+    fy = sorted([r for r in inc if r.get("fiscal_period") == "FY"], key=lambda r: r["period_end"])
+    rev = _f(fy[-1].get("revenue")) if fy else None
+    return {"asof": b["period_end"], "source": b.get("source"), "currency": b.get("currency") or "CNY",
+            "cash": r1(cash), "sti": r1(sti), "lti": None, "liquidity": r1(liq), "debt": r1(_f(b.get("total_debt")) or 0.0),
+            "burn_q": r1(burn_q), "burn_4q": r1(burn_4q), "burn_q_period": per, "cfo_4q": r1(cfo4),
+            "equity_in_4q": None, "debt_in_4q": None, "rnd_4q": None, "revenue_4q": r1(rev), "revenue_is_fy": True,
+            "shares_m": None, "shares_m_1y": None, "series": series, "half_yearly": not use_q}
+
+
+# ---------------- 行情 ----------------
+def market(price, fx, m, co):
+    out = {"source": price.get("source"), "symbol": price.get("symbol")}
+    if price.get("error"):
+        out["error"] = price["error"]
+    hist = price.get("history") or []
+    if hist:
+        out["price"], out["price_date"] = hist[-1][1], hist[-1][0]
+        yago = (_date(hist[-1][0]) - dt.timedelta(days=365)).isoformat()
+        old = [h for h in hist if h[0] <= yago]
+        if old:
+            out["chg_1y"] = r1((hist[-1][1] / old[-1][1] - 1) * 100)
+        wk, seen = [], set()
+        for d, c in hist:
+            k = _date(d).isocalendar()[:2]
+            if k in seen:
+                wk[-1] = [d, c]
+            else:
+                seen.add(k)
+                wk.append([d, c])
+        out["weekly"] = wk[-110:]
+    qf = price.get("quote_fields")
+    quote_ccy = co.get("quote_ccy") or ("USD" if (co.get("quote") or "").endswith(".us") else ("HKD" if co["market"] == "hk" else "CNY"))
+    out["ccy"] = quote_ccy
+    mcap = None
+    if qf and len(qf) > 45:
+        p = _f(qf[3])
+        if p:
+            out["price"] = p
+            out["price_date"] = (qf[30] or "")[:10].replace("/", "-") if len(qf) > 30 else None
+            if out["price_date"] and re.match(r"^\d{8}", qf[30] or ""):
+                out["price_date"] = "%s-%s-%s" % (qf[30][:4], qf[30][4:6], qf[30][6:8])
+        # 腾讯行情：A 股第 45 项是总市值（亿元）；港股第 45 项（亿港元），见 README 的字段说明
+        tot = _f(qf[45])
+        if tot:
+            mcap = tot * 100.0   # 亿 → 百万
+            out["mcap_how"] = "行情总市值"
+    elif m and out.get("price") is not None:
+        cover = (m.get("cover_shares") or {}).get("shares_m") or m.get("shares_m")
+        if cover:
+            mcap = out["price"] * cover
+            out["mcap_how"] = "收盘价 × 封面股数（%s）" % ((m.get("cover_shares") or {}).get("date") or m.get("asof"))
+    if mcap is not None:
+        out["mcap"] = r1(mcap)
+        rate = to_report_ccy(quote_ccy, (m or {}).get("currency") or quote_ccy, fx)
+        if rate is not None and m:
+            mc = mcap * rate
+            out["mcap_rc"] = r1(mc)
+            out["ev"] = r1(mc + (m.get("debt") or 0) - (m.get("liquidity") or 0))
+            if m.get("liquidity") is not None and mc:
+                out["cash_to_mcap"] = r1(m["liquidity"] / mc * 100)
+            if m.get("revenue_4q"):
+                out["ev_to_rev"] = r1(out["ev"] / m["revenue_4q"], 2) if m["revenue_4q"] > 0 else None
+    return out
+
+
+def to_report_ccy(src, dst, fx):
+    if src == dst:
+        return 1.0
+    r = {k: (v or {}).get("rate") for k, v in (fx or {}).items()}
+    usdcny, usdhkd = r.get("usdcny"), r.get("usdhkd")
+    table = {("HKD", "CNY"): usdcny / usdhkd if usdcny and usdhkd else None,
+             ("HKD", "USD"): 1 / usdhkd if usdhkd else None,
+             ("USD", "CNY"): usdcny, ("CNY", "USD"): 1 / usdcny if usdcny else None,
+             ("CNY", "HKD"): usdhkd / usdcny if usdcny and usdhkd else None, ("USD", "HKD"): usdhkd}
+    return table.get((src, dst))
+
+
+# ---------------- 组装 ----------------
+def runway(m, today):
+    out = {}
+    if not m or m.get("liquidity") is None:
+        return out
+    asof = _date(m["asof"])
+    for k in ("q", "4q"):
+        burn = m.get("burn_" + k)
+        if burn is None:
+            continue
+        if burn <= 0:
+            out[k] = {"months": None, "self_funded": True}
+            continue
+        months = m["liquidity"] / burn
+        end = add_months(asof, months)
+        out[k] = {"months": r1(months), "end": end.isoformat(), "left": r1((end - today).days / 30.4375)}
+    return out
+
+
+def risk(m, rw, doubt, guide, today):
+    """标签：紧 / 留意 / 宽 / 自给（规则见 RISK_RULES，页面上原样显示）。按近四季平均分档；公司指引更长时取指引；
+    近一季比近四季明显快（跑道短三成以上）另加提醒。"""
+    if doubt:
+        return "紧", "定期报告里有“持续经营存疑”的原话"
+    if not rw:
+        return None, "没有数"
+    q, f = rw.get("q") or {}, rw.get("4q") or {}
+    base = f if f else q
+    if base.get("self_funded") and (q.get("self_funded") or not q):
+        return "自给", "近一季和近四季经营现金流都为正"
+    left = base.get("left") if base.get("left") is not None else q.get("left")
+    how = "近四季平均" if f.get("left") is not None else "近一季"
+    for g in guide or []:
+        if g.get("until"):
+            gl = (_date(g["until"]["e"]) - today).days / 30.4375
+            if left is None or gl > left:      # 公司指引比我们算的长时取指引（公司知道已签的合作款、计划中的削减）
+                left, how = gl, "公司指引"
+    if left is None:
+        return "自给", "近四季经营现金流为正" if f.get("self_funded") else "没有数"
+    if left < 12:
+        return "紧", "按%s，从今天起不到 12 个月" % how
+    if left < 24:
+        return "留意", "按%s，从今天起 12–24 个月" % how
+    return "宽", "按%s，从今天起 24 个月以上" % how
+
+
+def speedup(rw):
+    q, f = (rw or {}).get("q") or {}, (rw or {}).get("4q") or {}
+    if q.get("months") and f.get("months") and q["months"] < 0.7 * f["months"]:
+        return "近一季消耗明显加快：按近一季算 %.0f 个月，按近四季 %.0f 个月" % (q["months"], f["months"])
+    if q.get("months") and f.get("self_funded"):
+        return "近一季转为净流出"
+    return None
+
+
+RISK_RULES = ["按近四季平均消耗算从今天起还能撑多久（只有半年报的公司用最近两个半年）；公司自己的指引更长时取指引",
+              "紧：不到 12 个月，或定期报告里有“持续经营存疑”的原话", "留意：12–24 个月", "宽：24 个月以上",
+              "自给：经营现金流为正，不消耗现金", "近一季比近四季跑道短三成以上，另标“消耗加快”",
+              "催化剂页另外标出：下一个三期读出或审批决定落在跑道终点之后（钱可能撑不到揭晓）"]
+
+
+def build(today=None):
+    today = today or dt.date.today()
+    with open(os.path.join(HERE, "universe.json"), encoding="utf-8") as f:
+        uni = json.load(f)["companies"]
+    fx_path = os.path.join(RAW, "_fx.json")
+    fx = json.load(open(fx_path, encoding="utf-8")).get("fx") if os.path.exists(fx_path) else {}
+    rows = []
+    for co in uni:
+        path = os.path.join(RAW, co["id"].replace(".", "_") + ".json")
+        raw = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+        sec = raw.get("sec") or {}
+        m, events, guide, doubt, note = None, [], [], [], None
+        if co.get("sec_ticker") and sec.get("kind") == "10-K" and not sec.get("error"):
+            m = sec_metrics(sec)
+            events = sec_events(sec)
+            guide, doubt = sec_texts(sec)
+            src_kind = "SEC 10-Q / 10-K"
+        elif co.get("dash"):
+            m = dash_metrics(co["dash"])
+            events = sec_events(sec) if sec.get("filings") else []
+            src_kind = "财务看板（%s）" % ("SEC 20-F" if sec.get("kind") == "20-F" else "港交所 / 巨潮定期报告")
+            note = sec.get("note")
+        else:
+            src_kind = "待接入"
+            note = sec.get("error") or "不在财务看板里，港股 / A 股报表还没接入"
+        rw = runway(m, today)
+        tag, why = risk(m, rw, doubt, guide, today)
+        mk = market(raw.get("price") or {}, fx, m, co) if raw.get("price") else {}
+        dil = None
+        if m and m.get("shares_m") and m.get("shares_m_1y"):
+            dil = r1((m["shares_m"] / m["shares_m_1y"] - 1) * 100)
+        delisted = [e for e in events if e["type"] in ("退市", "收购")]
+        rows.append({"id": co["id"], "name": co["name"], "en": co.get("en"), "group": co["group"], "market": co["market"],
+                     "source_kind": src_kind, "note": note, "metrics": m, "runway": rw, "guidance": guide, "doubt": doubt,
+                     "risk": tag, "risk_why": why, "dilution_1y": dil, "events": events[:40], "market_data": mk,
+                     "flags": (["近 3 年有退市 / 收购相关申报"] if delisted else []) + ([speedup(rw)] if speedup(rw) else []) +
+                              (["SEC 数据有提醒：" + "；".join(sec.get("warnings")[:2])] if sec.get("warnings") else [])})
+    doc = {"asof": today.isoformat(), "metrics": METRICS, "risk_rules": RISK_RULES, "fx": fx, "companies": rows}
+    os.makedirs(OUT, exist_ok=True)
+    text = json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    with open(os.path.join(OUT, "funding.json"), "w", encoding="utf-8") as f:
+        f.write(text)
+    return doc
+
+
+if __name__ == "__main__":
+    d = build()
+    for c in d["companies"]:
+        m = c["metrics"] or {}
+        print("%-10s %-6s liq=%s burn_q=%s rw=%s risk=%s mcap=%s" % (c["id"], c["source_kind"][:6], m.get("liquidity"), m.get("burn_q"),
+              {k: v.get("months") for k, v in (c["runway"] or {}).items()}, c["risk"], (c["market_data"] or {}).get("mcap")))

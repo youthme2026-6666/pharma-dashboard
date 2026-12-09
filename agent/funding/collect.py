@@ -1,0 +1,347 @@
+"""资金层采集（要联网，在 GitHub Actions 里跑）：每家公司一份原始记录 agent/funding/raw/<id>.json。
+
+美股（universe.json 里有 sec_ticker 的公司，含在美国申报的港股公司）
+- companyfacts（SEC XBRL）：现金、短期投资、债务、经营现金流沿用财务看板的解析（sec_facts.build_statements），
+  另取资金层要的：长期有价证券、融资活动现金流、股权融资所得、债务融资所得、期末股本、封面股数（dei）。
+  现金流量表是年初至今累计，单季 = 相邻两期相减（同一份申报里取数）。
+- 申报清单（submissions）：近 3 年的 424B（发行招股书补充）、S-3 / S-1 / F-3（发行登记）、8-K（带事项编号）、10-Q / 10-K、
+  25 / 15（退市、注销登记）。
+- 最近一份 10-Q / 10-K 正文：找“现金够用到哪年”的原话（sufficient to fund ... into 2028）和“持续经营存疑”（substantial doubt）。
+行情（免费、第三方，C 级）：美股 stooq 日线，港股 / A 股腾讯行情。被拒绝（403 等）就跳过、记提醒，不绕开。
+
+港股 / A 股（没有 sec_ticker）：不在这里采，build 直接读财务看板 data/<dash>/ 里已核对的报表。
+运行：python -m agent.funding.collect [--only ID ...]
+"""
+import csv
+import datetime as dt
+import html as htmllib
+import io
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+from ..adapters import sec_facts as F
+from ..pipeline.sec import SEC, SecError
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RAW = os.path.join(HERE, "raw")
+TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+FIRST_YEAR = 2022
+KEEP_FORMS = ("424B1", "424B2", "424B3", "424B4", "424B5", "424B7", "S-1", "S-1/A", "S-3", "S-3ASR", "S-3/A", "F-1", "F-3",
+              "F-3ASR", "8-K", "6-K", "10-Q", "10-K", "20-F", "25", "25-NSE", "15-12B", "15-12G", "SC TO-T", "DEFM14A")
+
+# 资金层另取的科目（同一份申报里按顺序取第一个有值的；equity 例外，见 _equity）
+LTI_TAGS = ["LongTermInvestments", "MarketableSecuritiesNoncurrent", "AvailableForSaleSecuritiesDebtSecuritiesNoncurrent",
+            "HeldToMaturitySecuritiesNoncurrent", "LongTermMarketableSecurities"]
+SHARES_TAGS = ["CommonStockSharesOutstanding"]
+CF_TAGS = {
+    "cff": ["NetCashProvidedByUsedInFinancingActivities", "NetCashProvidedByUsedInFinancingActivitiesContinuingOperations"],
+    "debt_in": ["ProceedsFromConvertibleDebt", "ProceedsFromIssuanceOfLongTermDebt", "ProceedsFromIssuanceOfSeniorLongTermDebt",
+                "ProceedsFromIssuanceOfDebt", "ProceedsFromNotesPayable", "ProceedsFromLongTermLinesOfCredit"],
+    "rnd": ["ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost", "ResearchAndDevelopmentExpense"],
+}
+EQUITY_TOTAL = ["ProceedsFromIssuanceOrSaleOfEquity"]
+EQUITY_PARTS = ["ProceedsFromIssuanceOfCommonStock", "ProceedsFromIssuanceOfPreferredStockAndPreferenceStock",
+                "ProceedsFromIssuanceOfWarrants", "ProceedsFromIssuanceInitialPublicOffering", "ProceedsFromIssuanceOfPrivatePlacement"]
+
+RUNWAY_RE = re.compile(r"(sufficient|enough|adequate)\s+to\s+(fund|meet|support|finance|satisfy)[^.;]{0,260}?"
+                       r"(\b20[2-4]\d\b|next\s+(twelve|12)\s+months|at\s+least\s+the\s+next)", re.I)
+RUNWAY_RE2 = re.compile(r"cash\s+runway[^.;]{0,200}?\b20[2-4]\d\b", re.I)
+DOUBT_RE = re.compile(r"substantial\s+doubt", re.I)
+
+
+def load_universe():
+    with open(os.path.join(HERE, "universe.json"), encoding="utf-8") as f:
+        return json.load(f)["companies"]
+
+
+def _write(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    text = json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
+    old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+    if old != text:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+        return True
+    return False
+
+
+# ---------------- 文本 ----------------
+def plain_text(doc):
+    doc = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", doc)
+    doc = re.sub(r"(?is)<ix:header>.*?</ix:header>", " ", doc)
+    doc = re.sub(r"<[^>]+>", " ", doc)
+    doc = htmllib.unescape(doc).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", doc)
+
+
+def sentences_with(text, rx, limit=4, width=520):
+    out = []
+    for m in rx.finditer(text):
+        a = text.rfind(". ", 0, m.start())
+        a = 0 if a < 0 else a + 2
+        b = text.find(". ", m.end())
+        b = len(text) if b < 0 else b + 1
+        s = text[a:b].strip()
+        if len(s) > width:
+            s = s[:width] + "…"
+        if s not in out:
+            out.append(s)
+        if len(out) >= limit:
+            break
+    return out
+
+
+# ---------------- companyfacts ----------------
+def _pick_in(facts, tags, key, accn):
+    r = facts.pick(tags, key, "latest", accn)
+    if r is None or r[2] != accn:
+        return None
+    return r[0] / 1e6, r[1]
+
+
+def _equity(facts, key, accn):
+    tot = _pick_in(facts, EQUITY_TOTAL, key, accn)
+    if tot:
+        return tot[0], [tot[1]]
+    vals, tags = 0.0, []
+    for t in EQUITY_PARTS:
+        r = _pick_in(facts, [t], key, accn)
+        if r:
+            vals += r[0]
+            tags.append(t)
+    return (vals, tags) if tags else (0.0, [])
+
+
+def cash_flow_extra(facts, cal):
+    """单季（和全年）的融资现金流、股权 / 债务融资所得、研发费用。期间和申报跟经营现金流一致。"""
+    cfo_tags = F.CASHFLOW_MAP[0][1]
+    rows, used_tags = [], set()
+    for fy in cal:
+        per = F.year_periods(facts, cfo_tags, fy)
+        vals = {}
+        for p in ("Q1", "H1", "9M", "FY"):
+            if p not in per:
+                continue
+            r = facts.pick(cfo_tags, per[p], "latest")
+            if r is None:
+                continue
+            accn = r[2]
+            v = {"_accn": accn, "_end": per[p][1], "_start": per[p][0]}
+            for k, tags in CF_TAGS.items():
+                x = _pick_in(facts, tags, per[p], accn)
+                v[k] = x[0] if x else (0.0 if k == "debt_in" else None)
+                if x:
+                    used_tags.add(x[1])
+            eq, tg = _equity(facts, per[p], accn)
+            v["equity_in"] = eq
+            used_tags.update(tg)
+            vals[p] = v
+        for q, prev, cur in (("Q1", None, "Q1"), ("Q2", "Q1", "H1"), ("Q3", "H1", "9M"), ("Q4", "9M", "FY")):
+            if cur not in vals or (prev and prev not in vals):
+                continue
+            a, b = vals[cur], (vals[prev] if prev else None)
+            row = {"fy": fy[0], "fp": q, "start": a["_start"] if b is None else F._next_day(b["_end"]), "end": a["_end"],
+                   "accn": [a["_accn"]] + ([b["_accn"]] if b else []), "derived": b is not None}
+            for k in ("cff", "debt_in", "equity_in", "rnd"):
+                x, y = a.get(k), (b.get(k) if b else 0.0)
+                row[k] = round(x - y, 3) if x is not None and y is not None else None
+            rows.append(row)
+    return rows, sorted(used_tags)
+
+
+def balance_extra(facts, ends):
+    out = {}
+    anchor = F.BALANCE_MAP[[f for f, _ in F.BALANCE_MAP].index("total_assets")][1]
+    for end in ends:
+        r = facts.pick(anchor, (None, end), "latest")
+        if r is None:
+            continue
+        accn = r[2]
+        lti = _pick_in(facts, LTI_TAGS, (None, end), accn)
+        sh = facts.pick(SHARES_TAGS, (None, end), "latest", accn)
+        out[end] = {"lti": round(lti[0], 3) if lti else None, "lti_tag": lti[1] if lti else None,
+                    "shares_m": round(sh[0] / 1e6, 3) if sh and sh[1] else None}
+    return out
+
+
+def cover_shares(companyfacts):
+    """封面上的流通股数（dei:EntityCommonStockSharesOutstanding），取最近一期；多个类别同一天的相加。"""
+    g = ((companyfacts.get("facts") or {}).get("dei") or {}).get("EntityCommonStockSharesOutstanding") or {}
+    by_end = {}
+    for f in (g.get("units") or {}).get("shares", []):
+        if f.get("form") not in F.FORMS:
+            continue
+        by_end.setdefault((f["end"], f.get("accn")), 0.0)
+        by_end[(f["end"], f.get("accn"))] += float(f["val"])
+    if not by_end:
+        return None
+    (end, accn), v = max(by_end.items(), key=lambda kv: kv[0][0])
+    return {"date": end, "accn": accn, "shares_m": round(v / 1e6, 3)}
+
+
+def sec_company(sec, co, tickers_json):
+    t = co["sec_ticker"].upper()
+    found = [v for v in tickers_json.values() if str(v.get("ticker", "")).upper() == t]
+    if not found:
+        return {"error": "SEC 代码清单里查不到 %s（可能已退市或被收购）" % t}
+    cik = "%010d" % int(found[0]["cik_str"])
+    subs = sec.json("https://data.sec.gov/submissions/CIK%s.json" % cik, ttl=0)
+    rec = subs.get("filings", {}).get("recent", {})
+    since = (dt.date.today() - dt.timedelta(days=3 * 366)).isoformat()
+    filings = []
+    for i, form in enumerate(rec.get("form") or []):
+        d = rec["filingDate"][i]
+        if d < since or form not in KEEP_FORMS:
+            continue
+        accn = rec["accessionNumber"][i]
+        doc = rec.get("primaryDocument", [""] * (i + 1))[i]
+        filings.append({"form": form, "date": d, "accn": accn, "items": (rec.get("items") or [""] * (i + 1))[i] or "",
+                        "desc": (rec.get("primaryDocDescription") or [""] * (i + 1))[i] or "",
+                        "url": "https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (int(cik), accn.replace("-", ""), doc)})
+    forms = {f["form"] for f in filings}
+    kind = "10-K" if forms & {"10-Q", "10-K"} else ("20-F" if forms & {"20-F", "6-K"} else None)
+    out = {"cik": cik, "sec_name": subs.get("name"), "kind": kind, "filings": filings,
+           "fiscal_year_end": subs.get("fiscalYearEnd")}
+    if kind != "10-K":
+        out["note"] = "不是 10-K / 10-Q 申报人（%s），财务数从财务看板取" % (kind or "近 3 年没有定期报告")
+        return out
+    cf = sec.json("https://data.sec.gov/api/xbrl/companyfacts/CIK%s.json" % cik, ttl=0)
+    facts = F.Facts(cf)
+    built = F.build_statements(facts, first_year=FIRST_YEAR)
+    out["currency"] = facts.currency
+    keep_b = ("fiscal_year", "fiscal_period", "period_end", "cash", "short_term_investments", "cash_and_sti", "total_debt",
+              "total_assets", "total_equity", "source")
+    bal = [{k: r.get(k) for k in keep_b} for r in built.rows["balance"]]
+    ext = balance_extra(facts, [r["period_end"] for r in bal])
+    for r in bal:
+        r.update(ext.get(r["period_end"], {}))
+    out["balance"] = bal
+    keep_c = ("fiscal_year", "fiscal_period", "period_start", "period_end", "months", "cfo", "capex", "source")
+    out["cashflow"] = [{k: r.get(k) for k in keep_c} for r in built.rows["cashflow"]]
+    keep_i = ("fiscal_year", "fiscal_period", "period_end", "months", "revenue", "rnd", "net_income_parent", "shares_diluted")
+    out["income"] = [{k: r.get(k) for k in keep_i} for r in built.rows["income"]]
+    extra, tags = cash_flow_extra(facts, built.calendar)
+    out["financing"] = extra
+    out["financing_tags"] = tags
+    out["cover_shares"] = cover_shares(cf)
+    out["warnings"] = built.warns[:5] + built.errors[:5]
+    # 最近一份定期报告的原话
+    periodic = [f for f in filings if f["form"] in ("10-Q", "10-K")]
+    texts = []
+    for f in sorted(periodic, key=lambda f: f["date"], reverse=True)[:2]:
+        try:
+            body = plain_text(sec.text(f["url"], ttl=None))
+        except Exception as e:  # noqa: BLE001 —— 正文读不到不影响数字
+            texts.append({"form": f["form"], "date": f["date"], "url": f["url"], "error": str(e)[:200]})
+            continue
+        texts.append({"form": f["form"], "date": f["date"], "url": f["url"],
+                      "runway": sentences_with(body, RUNWAY_RE) or sentences_with(body, RUNWAY_RE2),
+                      "doubt": sentences_with(body, DOUBT_RE, limit=3)})
+    out["texts"] = texts
+    return out
+
+
+# ---------------- 行情 ----------------
+def _http(url, timeout=20, headers=None):
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": "Mozilla/5.0 (pharma-dashboard funding layer; daily)"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def stooq_history(symbol, years=3):
+    raw = _http("https://stooq.com/q/d/l/?s=%s&i=d" % symbol).decode("utf-8", "replace")
+    if not raw.startswith("Date"):
+        raise RuntimeError("stooq 没有返回数据：%s" % raw[:80])
+    since = (dt.date.today() - dt.timedelta(days=years * 366)).isoformat()
+    rows = [r for r in csv.DictReader(io.StringIO(raw)) if r.get("Date", "") >= since and r.get("Close")]
+    return [[r["Date"], round(float(r["Close"]), 4)] for r in rows]
+
+
+def tencent_quote(symbol):
+    raw = _http("https://qt.gtimg.cn/q=%s" % symbol).decode("gbk", "replace")
+    m = re.search(r'="([^"]*)"', raw)
+    if not m or "~" not in m.group(1):
+        raise RuntimeError("腾讯行情没有返回数据：%s" % raw[:80])
+    return m.group(1).split("~")
+
+
+def tencent_history(symbol, n=760):
+    raw = _http("https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=%s,day,,,%d,qfq" % (symbol, n)).decode("utf-8", "replace")
+    d = json.loads(raw).get("data", {}).get(symbol, {})
+    k = d.get("qfqday") or d.get("day") or []
+    return [[r[0], round(float(r[2]), 4)] for r in k if len(r) > 2]
+
+
+def prices(co):
+    q = co["quote"]
+    out = {"symbol": q, "fetched": dt.date.today().isoformat()}
+    try:
+        if q.endswith(".us"):
+            out["source"] = "stooq"
+            out["history"] = stooq_history(q)
+        else:
+            out["source"] = "腾讯行情"
+            out["quote_fields"] = tencent_quote(q)
+            try:
+                out["history"] = tencent_history(q)
+            except Exception as e:  # noqa: BLE001
+                out["history_error"] = str(e)[:200]
+    except (urllib.error.HTTPError, urllib.error.URLError, RuntimeError, ValueError) as e:
+        out["error"] = str(e)[:200]
+    return out
+
+
+def fx_rates():
+    """汇率（stooq 日线，取最近一天）：把港币行情换成报表币种算企业价值。"""
+    out = {}
+    for pair in ("usdcny", "usdhkd"):
+        try:
+            h = stooq_history(pair, years=1)
+            if h:
+                out[pair] = {"date": h[-1][0], "rate": h[-1][1], "source": "stooq"}
+        except (urllib.error.HTTPError, urllib.error.URLError, RuntimeError, ValueError) as e:
+            out[pair] = {"error": str(e)[:200]}
+    return out
+
+
+def main(argv=None):
+    argv = argv if argv is not None else sys.argv[1:]
+    only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
+    sec = SEC(cache_dir=os.path.join(ROOT, "agent", ".cache", "sec"), min_interval=0.25, retries=4)
+    tickers_json = None
+    changed, report = 0, []
+    for co in load_universe():
+        if only and co["id"] not in only:
+            continue
+        rec = {"id": co["id"], "collected": dt.date.today().isoformat()}
+        if co.get("sec_ticker"):
+            try:
+                if tickers_json is None:
+                    tickers_json = sec.json(TICKERS_URL, ttl=86400)
+                rec["sec"] = sec_company(sec, co, tickers_json)
+            except (SecError, urllib.error.URLError, ValueError, KeyError) as e:
+                rec["sec"] = {"error": str(e)[:300]}
+        rec["price"] = prices(co)
+        path = os.path.join(RAW, co["id"].replace(".", "_") + ".json")
+        old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
+        if old:
+            rec["collected"] = old.get("collected") if {k: v for k, v in old.items() if k != "collected"} == \
+                {k: v for k, v in rec.items() if k != "collected"} else rec["collected"]
+        changed += _write(path, rec)
+        s = rec.get("sec") or {}
+        report.append("%-10s sec=%s bal=%d fin=%d text=%s price=%s" % (
+            co["id"], s.get("error") or s.get("kind") or "-", len(s.get("balance") or []), len(s.get("financing") or []),
+            sum(len(t.get("runway") or []) for t in s.get("texts") or []), rec["price"].get("error") or len(rec["price"].get("history") or [])))
+    if not only:
+        changed += _write(os.path.join(RAW, "_fx.json"), {"fx": fx_rates()})
+    print("\n".join(report))
+    print("changed", changed)
+
+
+if __name__ == "__main__":
+    main()
