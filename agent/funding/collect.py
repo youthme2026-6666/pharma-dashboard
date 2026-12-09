@@ -7,7 +7,8 @@
 - 申报清单（submissions）：近 3 年的 424B（发行招股书补充）、S-3 / S-1 / F-3（发行登记）、8-K（带事项编号）、10-Q / 10-K、
   25 / 15（退市、注销登记）。
 - 最近一份 10-Q / 10-K 正文：找“现金够用到哪年”的原话（sufficient to fund ... into 2028）和“持续经营存疑”（substantial doubt）。
-行情（免费、第三方，C 级）：美股 stooq 日线，港股 / A 股腾讯行情。被拒绝（403 等）就跳过、记提醒，不绕开。
+行情（免费、第三方，C 级）：腾讯行情（美股、港股、A 股的现价、总市值、日线）；汇率用欧洲央行参考汇率。
+被拒绝（403、验证页等）就跳过、记提醒，不绕开（stooq 返回验证页，已不用）。
 
 港股 / A 股（没有 sec_ticker）：不在这里采，build 直接读财务看板 data/<dash>/ 里已核对的报表。
 运行：python -m agent.funding.collect [--only ID ...]
@@ -36,7 +37,13 @@ KEEP_FORMS = ("424B1", "424B2", "424B3", "424B4", "424B5", "424B7", "S-1", "S-1/
 
 # 资金层另取的科目（同一份申报里按顺序取第一个有值的；equity 例外，见 _equity）
 LTI_TAGS = ["LongTermInvestments", "MarketableSecuritiesNoncurrent", "AvailableForSaleSecuritiesDebtSecuritiesNoncurrent",
-            "HeldToMaturitySecuritiesNoncurrent", "LongTermMarketableSecurities"]
+            "DebtSecuritiesAvailableForSaleExcludingAccruedInterestNoncurrent", "HeldToMaturitySecuritiesNoncurrent",
+            "DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLossNoncurrent", "LongTermMarketableSecurities"]
+# 看板的短期投资科目之外，资金层再找这些（看板没取到短期投资时用；同一份申报里取第一个有值的）
+STI_EXTRA = ["AvailableForSaleSecuritiesDebtSecuritiesCurrent", "DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent",
+             "AvailableForSaleSecuritiesCurrent", "HeldToMaturitySecuritiesCurrent",
+             "DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLossCurrent", "MarketableSecuritiesCurrent",
+             "ShortTermInvestments", "OtherShortTermInvestments", "AvailableForSaleSecurities", "MarketableSecurities"]
 SHARES_TAGS = ["CommonStockSharesOutstanding"]
 CF_TAGS = {
     "cff": ["NetCashProvidedByUsedInFinancingActivities", "NetCashProvidedByUsedInFinancingActivitiesContinuingOperations"],
@@ -163,8 +170,10 @@ def balance_extra(facts, ends):
             continue
         accn = r[2]
         lti = _pick_in(facts, LTI_TAGS, (None, end), accn)
+        sti = _pick_in(facts, STI_EXTRA, (None, end), accn)
         sh = facts.pick(SHARES_TAGS, (None, end), "latest", accn)
         out[end] = {"lti": round(lti[0], 3) if lti else None, "lti_tag": lti[1] if lti else None,
+                    "sti_alt": round(sti[0], 3) if sti else None, "sti_alt_tag": sti[1] if sti else None,
                     "shares_m": round(sh[0] / 1e6, 3) if sh and sh[1] else None}
     return out
 
@@ -230,6 +239,17 @@ def sec_company(sec, co, tickers_json):
     out["financing_tags"] = tags
     out["cover_shares"] = cover_shares(cf)
     out["warnings"] = built.warns[:5] + built.errors[:5]
+    # 最近一期资产负债表在同一份申报里的全部金额科目（> 0），核对“可用资金”漏没漏科目用
+    if bal:
+        end = bal[-1]["period_end"]
+        anchor = facts.pick(["Assets"], (None, end), "latest")
+        if anchor:
+            dump = {}
+            for tag, periods in facts.by_tag.items():
+                for rec in periods.get((None, end), []):
+                    if rec[1] == anchor[2] and rec[5] == "money" and rec[3] > 0:
+                        dump[tag] = round(rec[3] / 1e6, 3)
+            out["bal_dump"] = dict(sorted(dump.items(), key=lambda kv: -kv[1])[:60])
     # 最近一份定期报告的原话
     periodic = [f for f in filings if f["form"] in ("10-Q", "10-K")]
     texts = []
@@ -278,35 +298,45 @@ def tencent_history(symbol, n=760):
 
 
 def prices(co):
+    """腾讯行情（免费、第三方）：现价、总市值和日线。美股代码写成 usXXXX，日线要带交易所后缀（.OQ 纳斯达克 / .N 纽交所）。"""
     q = co["quote"]
-    out = {"symbol": q, "fetched": dt.date.today().isoformat()}
+    sym = "us" + q[:-3].upper() if q.endswith(".us") else q
+    out = {"symbol": sym, "fetched": dt.date.today().isoformat(), "source": "腾讯行情"}
     try:
-        if q.endswith(".us"):
-            out["source"] = "stooq"
-            out["history"] = stooq_history(q)
-        else:
-            out["source"] = "腾讯行情"
-            out["quote_fields"] = tencent_quote(q)
-            try:
-                out["history"] = tencent_history(q)
-            except Exception as e:  # noqa: BLE001
-                out["history_error"] = str(e)[:200]
+        out["quote_fields"] = tencent_quote(sym)
     except (urllib.error.HTTPError, urllib.error.URLError, RuntimeError, ValueError) as e:
         out["error"] = str(e)[:200]
+        return out
+    tries = [sym] if not sym.startswith("us") else [sym + ".OQ", sym + ".N", sym + ".AM", sym]
+    if sym.startswith("us") and len(out["quote_fields"]) > 2 and "." in out["quote_fields"][2]:
+        tries.insert(0, "us" + out["quote_fields"][2])
+    for t in tries:
+        try:
+            h = tencent_history(t)
+        except Exception as e:  # noqa: BLE001
+            out["history_error"] = str(e)[:200]
+            continue
+        if h:
+            out["history"], out["history_symbol"] = h, t
+            out.pop("history_error", None)
+            break
     return out
 
 
 def fx_rates():
-    """汇率（stooq 日线，取最近一天）：把港币行情换成报表币种算企业价值。"""
-    out = {}
-    for pair in ("usdcny", "usdhkd"):
-        try:
-            h = stooq_history(pair, years=1)
-            if h:
-                out[pair] = {"date": h[-1][0], "rate": h[-1][1], "source": "stooq"}
-        except (urllib.error.HTTPError, urllib.error.URLError, RuntimeError, ValueError) as e:
-            out[pair] = {"error": str(e)[:200]}
-    return out
+    """汇率：欧洲央行每日参考汇率（官方、免费，以欧元计价），换算成 美元兑人民币、美元兑港币。"""
+    url = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+    try:
+        raw = _http(url).decode("utf-8", "replace")
+    except (urllib.error.HTTPError, urllib.error.URLError) as e:
+        return {"error": str(e)[:200]}
+    day = re.search(r"time=['\"](\d{4}-\d\d-\d\d)['\"]", raw)
+    rate = dict(re.findall(r"currency=['\"]([A-Z]{3})['\"]\s+rate=['\"]([\d.]+)['\"]", raw))
+    if not day or not {"USD", "CNY", "HKD"} <= set(rate):
+        return {"error": "欧洲央行汇率格式不认识"}
+    usd = float(rate["USD"])
+    src = {"date": day.group(1), "source": "欧洲央行参考汇率", "url": url}
+    return {"usdcny": dict(src, rate=round(float(rate["CNY"]) / usd, 5)), "usdhkd": dict(src, rate=round(float(rate["HKD"]) / usd, 5))}
 
 
 def main(argv=None):
