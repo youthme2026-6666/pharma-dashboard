@@ -156,18 +156,13 @@ def cash_flow_extra(facts, cal):
             v["equity_in"], v["_eq_tags"], v["_key"] = eq, tg, per[p]
             used_tags.update(tg)
             vals[p] = v
-        # 股权融资合计科目在一季、半年、九个月都是同一个整亿的数（Praxis：12 亿、24 亿），而融资现金流各期不同：
-        # 这是申报里把发行额度标成了现金流，不是实际所得；这一年改用分项科目（普通股、优先股、认股权证……）
-        ytd = [vals[p] for p in ("Q1", "H1", "9M") if p in vals]
-        if len(ytd) >= 2 and all(x["_eq_tags"] == EQUITY_TOTAL[:1] for x in ytd):
-            eqs = {round(x["equity_in"], 3) for x in ytd}
-            cffs = {round(x["cff"], 1) for x in ytd if x.get("cff") is not None}
-            e = next(iter(eqs))
-            if len(eqs) == 1 and e >= 500 and abs(e / 100 - round(e / 100)) < 1e-9 and len(cffs) > 1:
-                for p, x in vals.items():
-                    if x["_eq_tags"] == EQUITY_TOTAL[:1]:
-                        x["equity_in"], x["_eq_tags"] = _equity(facts, x["_key"], x["_accn"], total=False)
-                notes.append("%s 财年：股权融资合计科目各期都是 %.0f 百万（像发行额度），改用分项科目" % (fy[0], e))
+        # 股权融资合计科目是整亿的数、又比同期整个融资活动现金流还多一亿以上（Praxis：2025 年全年 18 亿、2026 年各期 24 亿，
+        # 融资现金流只有几亿）：这是申报里把发行额度标成了现金流，不是实际所得；这一期改用分项科目（普通股、优先股、认股权证……）
+        for p, x in vals.items():
+            e, c = x["equity_in"], x.get("cff")
+            if x["_eq_tags"] == EQUITY_TOTAL[:1] and e >= 500 and abs(e / 100 - round(e / 100)) < 1e-9 and c is not None and e > c + 100:
+                x["equity_in"], x["_eq_tags"] = _equity(facts, x["_key"], x["_accn"], total=False)
+                notes.append("%s 财年 %s：股权融资合计科目是 %.0f 百万（比融资现金流 %.0f 还多，像发行额度），改用分项科目" % (fy[0], p, e, c))
         for q, prev, cur in (("Q1", None, "Q1"), ("Q2", "Q1", "H1"), ("Q3", "H1", "9M"), ("Q4", "9M", "FY")):
             if cur not in vals or (prev and prev not in vals):
                 continue

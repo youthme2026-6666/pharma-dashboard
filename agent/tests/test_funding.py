@@ -164,4 +164,9 @@ class ProgramSizeEquity(unittest.TestCase):
         q1 = next(r for r in rows if r["fp"] == "Q1")
         self.assertEqual(q1["equity_in"], 600.0)
         self.assertTrue(notes)
+        tags["ProceedsFromIssuanceOrSaleOfEquity"] = [fact(a, b, v, c) for (a, b, c), v in zip(per, (522.0, 522.0, 522.0))]   # 不是整亿：照用
+        f = F.Facts({"cik": 1, "entityName": "X", "facts": {"us-gaap": {t: {"label": "", "units": {"USD": v}} for t, v in tags.items()}}})
+        rows, _, notes = C.cash_flow_extra(f, [(2026, "2026-01-01", None)])
+        self.assertEqual(next(r for r in rows if r["fp"] == "Q1")["equity_in"], 522.0)
+        self.assertFalse(notes)
 
