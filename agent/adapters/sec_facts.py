@@ -19,6 +19,7 @@ us-gaap 标准科目，每个数带期间、申报编号（accn）和申报日�
   没单列合并净利润时，净利润 = 归母净利润 + 少数股东损益；列了毛利、没单列营业成本时，营业成本 = 营收 − 毛利；
   没有少数股东权益时，归母权益 = 权益合计。
 - 原文列了毛利、但第一个候选的营业成本让 营收 − 营业成本 ≠ 毛利 时，在同一份申报里换用能让等式成立的候选科目（营业成本有含/不含摊销两种科目的公司）。
+- 营收不全的年份（研发阶段公司早年列过合作收入、后来不再列）：按净利润所在的期间建行，营收留空。
 - 夹层权益：负债和权益合计 − 负债 − 权益 的差额恰好等于申报里列出的夹层权益科目（一项或几项之和）时填入 temporary_equity；否则留空，资产负债表不平照样报错。
 - 公司自定义科目（不在 companyfacts 里）：从每份申报的 XBRL 实例补进来（键 “ext:前缀:本地名”），经核对的覆盖映射才会用到。
 - 净利润 ≠ 税前利润 − 所得税、差额恰好是原文列出的税后项目（终止经营损益、税后列示的权益法投资损益）时：净利润照原文，
@@ -307,6 +308,7 @@ class Mapper:
             self.all[field] = extra + list(tags)
         self.used = {}
         self.no_revenue = not any(self.f.by_tag.get(t) for t in self.all["revenue"])
+        self.ni_fallback = False     # 这个财年按净利润的期间建行（营收不全的年份，见 build_statements）
 
     def get(self, field, key, vintage, accn=None):
         r = self.f.pick(self.all[field], key, vintage, accn)
@@ -326,7 +328,7 @@ class Mapper:
         field = {"income": "revenue", "cashflow": "cfo", "balance": "total_assets"}[kind]
         for a in ([accn, None] if accn else [None]):
             r = self.f.pick(self.all[field], key, vintage, a)
-            if r is None and kind == "income" and self.no_revenue:      # 没有收入的公司（研发阶段）才按净利润找申报
+            if r is None and kind == "income" and (self.no_revenue or self.ni_fallback):   # 没有收入的公司 / 年份才按净利润找申报
                 r = self.f.pick(self.all["net_income_parent"], key, vintage, a)
             if r is not None:
                 return r[2]
@@ -554,7 +556,7 @@ def _year_values(m, per, vintage):
         accn = None
         if vintage == "latest" and "9M" in vals:
             after = m.f.filings.get(vals["9M"]["_accn"], {}).get("filed", "")
-            later = [(d, a) for d, a in m.f.filings_for(m.anchor_tags("income_fallback" if m.no_revenue else "income"), per["FY"])
+            later = [(d, a) for d, a in m.f.filings_for(m.anchor_tags("income_fallback" if m.no_revenue or m.ni_fallback else "income"), per["FY"])
                      if d >= after]
             accn = later[0][1] if later else None
         v = income_values(m, per["FY"], vintage, accn)
@@ -578,10 +580,18 @@ def build_statements(facts, first_year=2021, overrides=None):
     income, cashflow, notes, warns, errors = [], [], [], [], []
     vintage_used, after_tax_rows, used, op_calc_rows = {}, [], {}, []
     cal = fiscal_calendar(facts, first_year)
-    anchor = m.anchor_tags("income_fallback" if m.no_revenue else "income")
+    rev_anchor, ni_anchor = m.anchor_tags("income_fallback" if m.no_revenue else "income"), m.anchor_tags("income_fallback")
     for fy in cal:
         lab = fy[0]
+        anchor, m.ni_fallback = rev_anchor, False
         per = year_periods(facts, anchor, fy)
+        if not m.no_revenue:
+            per_ni = year_periods(facts, ni_anchor, fy)
+            if set(per_ni) - set(per):
+                # 营收不全：研发阶段的公司早年列过合作收入、后来不再列营收（Summit 2025 年起、Cullinan 2023 年起）。
+                # 这一年按净利润所在的期间建行，没列营收的期间营收留空；否则整年（连同现金流量表）都会缺
+                anchor, per, m.ni_fallback = ni_anchor, per_ni, True
+                notes.append("%s 财年：部分期间没有列营收，按净利润所在的期间建行（营收留空）" % lab)
         if not per:
             continue
         tried = {v: _year_values(m, per, v) for v in ("latest", "original")}
@@ -685,6 +695,7 @@ def build_statements(facts, first_year=2021, overrides=None):
             for field in CASHFLOW_FIELDS:
                 row[field] = _num(cvals["FY"].get(field))
             cashflow.append(row)
+    m.ni_fallback = False
     for r in cashflow:
         r["fcf"] = round(r["cfo"] - r["capex"], 6) if r.get("cfo") is not None and r.get("capex") is not None else None
     balance = build_balance(m, cal, cur, warns, errors)

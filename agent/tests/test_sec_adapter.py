@@ -725,6 +725,43 @@ class TestRoundedCashTotal(unittest.TestCase):
         self.assertAlmostEqual(F.balance_values(m, "2025-06-30", "latest")["cash_and_sti"].v, 1300.5)
 
 
+class TestRevenueStops(unittest.TestCase):
+    """Summit：2023 年还列合作收入，2024 年起不再列营收，只有净利润。2024 年照样建行，营收留空，现金流量表也不缺。"""
+
+    def facts(self):
+        def f(tag, start, end, val, accn, form, filed, fy):
+            return tag, {"start": start, "end": end, "val": val * 1e6, "accn": accn, "fy": fy, "fp": "Q1", "form": form, "filed": filed}
+        rows = []
+        for y, acc in ((2023, "23"), (2024, "24")):
+            q = [("%d-01-01" % y, "%d-03-31" % y, "q1-" + acc, "10-Q", "%d-05-01" % y),
+                 ("%d-04-01" % y, "%d-06-30" % y, "q2-" + acc, "10-Q", "%d-08-01" % y),
+                 ("%d-07-01" % y, "%d-09-30" % y, "q3-" + acc, "10-Q", "%d-11-01" % y)]
+            for i, (s0, e0, a, form, filed) in enumerate(q):
+                rows.append(f("NetIncomeLoss", s0, e0, -10 - i, a, form, filed, y))
+                rows.append(f("NetCashProvidedByUsedInOperatingActivities", "%d-01-01" % y, e0, -9 * (i + 1), a, form, filed, y))
+                if y == 2023:
+                    rows.append(f("Revenues", s0, e0, 1.0, a, form, filed, y))
+            rows.append(f("NetIncomeLoss", "%d-01-01" % y, "%d-12-31" % y, -50, "k-" + acc, "10-K", "%d-02-20" % (y + 1), y))
+            rows.append(f("NetCashProvidedByUsedInOperatingActivities", "%d-01-01" % y, "%d-12-31" % y, -40, "k-" + acc, "10-K", "%d-02-20" % (y + 1), y))
+            if y == 2023:
+                rows.append(f("Revenues", "2023-01-01", "2023-12-31", 4.0, "k-23", "10-K", "2024-02-20", y))
+        tags = {}
+        for tag, r in rows:
+            tags.setdefault(tag, {"label": "", "units": {"USD": []}})["units"]["USD"].append(r)
+        return F.Facts({"cik": 1, "entityName": "X", "facts": {"us-gaap": tags}})
+
+    def test_rows_without_revenue(self):
+        built = F.build_statements(self.facts(), 2023)
+        rows = F.split_tol(built.rows)[0]
+        q3 = row(rows["income"], "2024", "Q3")
+        self.assertIsNotNone(q3)
+        self.assertIsNone(q3["revenue"])
+        self.assertEqual(q3["net_income_parent"], -12.0)
+        self.assertEqual(row(rows["income"], "2023", "Q1")["revenue"], 1.0)     # 有营收的年份照旧
+        self.assertEqual(row(rows["cashflow"], "2024", "Q4")["cfo"], -40.0 + 27.0)
+        self.assertTrue(any("没有列营收" in n for n in built.notes))
+
+
 class TestCompanySpecificLines(unittest.TestCase):
     """公司自定义科目：经核对的映射才用；推算的恒等关系。"""
 
