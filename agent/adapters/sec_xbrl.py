@@ -30,15 +30,19 @@ STANDARD_NS = {"http://fasb.org/us-gaap/": "us-gaap", "http://fasb.org/srt/": "s
                "http://xbrl.sec.gov/country/": "country", "http://xbrl.sec.gov/ecd/": "ecd", "http://xbrl.sec.gov/stpr/": "stpr"}
 
 REVENUE_CONCEPTS = ("us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                    "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax")
+                    "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+                    "ifrs-full:Revenue", "ifrs-full:RevenueFromContractsWithCustomers",      # 以下：20-F 的 IFRS 申报
+                    "ifrs-full:RevenueFromSaleOfGoods")     # 产品销售额（诺华、赛诺菲、阿斯利康、葛兰素史克的产品明细都标在这里；比总收入小时另列“其他收入”）
 COST_CONCEPTS = ("us-gaap:CostOfGoodsAndServicesSold", "us-gaap:CostOfRevenue")
 AXES = {
-    "product": ("srt:ProductOrServiceAxis",),
-    "segment": ("us-gaap:StatementBusinessSegmentsAxis",),
-    "geography": ("srt:StatementGeographicalAxis", "us-gaap:GeographicDistributionAxis", "srt:GeographicDistributionAxis"),
+    "product": ("srt:ProductOrServiceAxis", "ifrs-full:ProductsAndServicesAxis"),
+    "segment": ("us-gaap:StatementBusinessSegmentsAxis", "ifrs-full:SegmentsAxis"),
+    "geography": ("srt:StatementGeographicalAxis", "us-gaap:GeographicDistributionAxis", "srt:GeographicDistributionAxis",
+                  "ifrs-full:GeographicalAreasAxis", "ifrs-full:MarketsOfCustomersAxis"),
 }
 SUB_AXES = ("us-gaap:SubsegmentsAxis", "us-gaap:ReportingUnitAxis")       # 分部下的子分部，作为产品方向（组 = 分部）
-NEUTRAL = {"ConsolidationItemsAxis": ("us-gaap:OperatingSegmentsMember", "srt:ReportableGeographicalComponentsMember")}
+NEUTRAL = {"ConsolidationItemsAxis": ("us-gaap:OperatingSegmentsMember", "srt:ReportableGeographicalComponentsMember"),
+           "SegmentConsolidationItemsAxis": ("ifrs-full:OperatingSegmentsMember", "ifrs-full:ReportableSegmentsMember")}
 AGGREGATE_WORDS = re.compile(r"^(total\b.*|.*\btotal|products?|(net |gross )?product sales|net product revenues?|product revenues?|"
                              r"services?|service revenues?|international|int['’]?l|non-?u\.?s\.?|outside (the )?u\.?s\.?|ous|"
                              r"rest of (the )?world|worldwide|global|americas|reportable segments?\b.*|segments? total|.*\bportfolio)$", re.I)
@@ -235,7 +239,7 @@ def best_label(labels, concept):
     roles = labels.get(concept) or {}
     for r in LABEL_ROLES:
         if roles.get(r):
-            return re.sub(r"\s*\[(Member|Domain|Axis)\]\s*$", "", roles[r]).strip()
+            return re.sub(r"\s*\[(Member|Domain|Axis)\]\s*$", "", roles[r], flags=re.I).strip()     # IFRS 写成小写“[member]”
     local = re.sub(r"(Member|Domain)$", "", concept.split(":", 1)[-1])
     return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", local).strip()
 
@@ -268,7 +272,7 @@ def _scope(dims):
 def _custom_axis(axis):
     """公司自定义的轴：名称像“产品组合/领域/类别”的是组（group），像“产品/品牌”的是产品（product），其余不用。标准轴返回 None。"""
     prefix, local = axis.split(":", 1) if ":" in axis else ("", axis)
-    if prefix in ("us-gaap", "srt", "dei", "country", "ecd"):
+    if prefix in ("us-gaap", "srt", "dei", "country", "ecd", "ifrs-full"):
         return None
     if re.search(r"Portfolio|Franchise|Therap|Area|Category|Group|Division|Business|Platform", local):
         return "group"
@@ -348,12 +352,30 @@ def find_partition(members, total, total_half, children=None, labels=None, max_d
         covered = sum(members[k][0] for k in keep)
         if d < -tol and covered >= min_cover * total and all(members[k][0] > -tol for k in keep):
             return keep, "只列了一部分（占 %.0f%%），其余合并为“其他（未单列）”" % (100.0 * covered / total), True
+    if children and total > 0:
+        # 5) 定义链接库给了层级、末级成员只列了一部分（诺和诺德：GLP-1 / 胰岛素小计下面列到产品，“罕见血液病”小计比下面列出的产品多）：
+        #    末级成员之和小于总数、至少占九成，且每个上级成员都不小于它下面列出的末级成员之和 —— 接受，差额作为“其他（未单列）”
+        present = {members[k][2]: k for k in keys}
+        desc = {k: _descendants(children, members[k][2]) & set(present) for k in keys}
+        leaves = [k for k in keys if not desc[k] and not agg(k)]
+        consistent = all(sum(members[present[m]][0] for m in desc[k] if present[m] in leaves) <= members[k][0] + gap([k])[1]
+                         for k in keys if desc[k])
+        if leaves and len(leaves) < len(keys) and consistent:
+            d, tol = gap(leaves)
+            covered = sum(members[k][0] for k in leaves)
+            if d < -tol and covered >= min_cover * total and all(members[k][0] > -tol for k in leaves):
+                return leaves, "定义链接库的末级成员，只列了一部分（占 %.0f%%），其余合并为“其他（未单列）”" % (100.0 * covered / total), True
     return None, "成员之和对不上总收入", False
 
 
-def filing_breakdown(inst, labels, children, period_end, statement_revenue=None, exclude=None):
+STATEMENT_GAP_MAX = 0.2     # 利润表营收比申报里标出的收入合计大时，差额（“其他收入”）最多占营收两成，超过不推算
+
+
+def filing_breakdown(inst, labels, children, period_end, statement_revenue=None, exclude=None, statement_total=False):
     """一份申报里各期间的收入构成（period_end 为 None 时取全部期间，包括以后申报里的上年同期对比数）。
     exclude: {方向: {成员科目}}——以前判定过（例如 GPT 提议、核对通过）的合计成员，先去掉再拆。
+    statement_total: 为 True 时（20-F 公司），申报里只标了产品销售额、没标总收入（诺华、赛诺菲）而利润表营收更大，
+    以利润表营收为总收入，差额作为“其他收入”另列（差额不超过营收两成）。
     返回 (结果, 提醒, 待判定)：结果 {(start, end): {方向: {"members": [...], "method", "concept", "total"}}}；
     待判定 [{period, family, total, members: [(成员科目, 名称, 值)]}]——拆不出来的，可交给 GPT 判断哪些是合计成员。"""
     by_period, totals = {}, {}
@@ -379,6 +401,10 @@ def filing_breakdown(inst, labels, children, period_end, statement_revenue=None,
         any_total = next((totals[(key, c)] for c in REVENUE_CONCEPTS if (key, c) in totals), None)
         if any_total is None and statement_revenue and key in statement_revenue:
             any_total = (statement_revenue[key], 0.5)
+        elif statement_total and statement_revenue and key in statement_revenue:
+            sv = statement_revenue[key]
+            if any_total[0] + any_total[1] + 0.5 < sv <= any_total[0] / (1 - STATEMENT_GAP_MAX):
+                any_total = (sv, 0.5)
         axes, why, fails = {}, {}, {}
         for concept in REVENUE_CONCEPTS:
             tot = totals.get((key, concept)) or any_total
