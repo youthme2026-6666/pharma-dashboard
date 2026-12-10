@@ -129,6 +129,44 @@ class TestVerify(unittest.TestCase):
         self.assertIn("原文里没有", SG.verify(bad, {51: INNOVENT}, INNOVENT_REV, 0.0005)[1][0])
 
 
+class TestNames(unittest.TestCase):
+    def test_wrapped_and_composite_names(self):
+        page = """单位：元
+分产品或服务
+体外诊断类产品 6,423,778,809.00 2,601,390,224.00 59.50%
+生命信息与支持
+类产品
+5,479,233,254.00 2,161,173,304.00 60.56%
+Segment revenue RMB'000
+Bulk products
+Vitamin C 1,200 Antibiotics 800
+Finished drugs 8,000"""
+        ans = {"breakdowns": [{"axis": "product", "unit": "单位：元", "scope": "total", "total": "", "page": 1,
+                               "items": [item("体外诊断类产品", "6,423,778,809.00", "IVD"), item("生命信息与支持\n类产品", "5,479,233,254.00", "生命信息")]},
+                              {"axis": "segment", "unit": "RMB'000", "scope": "total", "total": "", "page": 1,
+                               "items": [item("Finished drugs", "8,000"), item("Bulk products – Vitamin C", "1,200"),
+                                         item("Bulk products – Antibiotics", "800")]}]}
+        got, probs = SG.verify(ans, {1: page}, 11903.012063, 0.5e-6)
+        self.assertEqual(probs[0][:4], "分部 表")            # 分部表之和 10 对不上营收，只有产品表通过
+        names = [x[0] for x in got["product"]["items"]]
+        self.assertEqual(names, ["体外诊断类产品", "生命信息与支持类产品"])
+        self.assertEqual(got["product"]["items"][1][1], "")          # 英文名照抄了中文：不要
+        got, probs = SG.verify(ans, {1: page}, 10.0, 0.0005)
+        self.assertEqual([x[0] for x in got["segment"]["items"]], ["Finished drugs", "Bulk products – Vitamin C", "Bulk products – Antibiotics"])
+        self.assertTrue(SG.member_of({}, "product", "生命信息与支持类产品", "").startswith("M"))     # 没有英文名：指纹键
+
+    def test_best_table_per_axis(self):
+        ans = hengrui_answer()
+        ans["breakdowns"].insert(0, dict(ans["breakdowns"][0], items=ans["breakdowns"][0]["items"][:3]))   # 先给一张不全的
+        got, probs = SG.verify(ans, {58: HENGRUI}, HENGRUI_REV, 0.5e-6)
+        self.assertEqual(len(got["product"]["items"]), 6)
+        self.assertTrue(probs)                                          # 不全的那张记了原因
+
+    def test_spaced_keywords(self):
+        spaced = "主 营 业 务 分 产 品 情 况 1,234 5,678 9,012 3,456"
+        self.assertEqual([p for p, _ in SG.candidate_pages(["封面", spaced])][:1], [2])
+
+
 class TestRows(unittest.TestCase):
     def rec(self, fy, months, end, axes, status="ok"):
         return {"doc": "%s-%s" % (fy, months), "status": "ok", "kind": "report", "fiscal_year": fy, "months": months, "period_end": end,

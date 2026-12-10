@@ -11,13 +11,14 @@
    以后各期沿用，跨期稳定。
 没通过核对的报告记下原因，下次不再重复问 GPT（规则版本 SEG_VERSION 变了才重做）。
 """
+import hashlib
 import json
 import re
 import time
 
 from . import sec_xbrl as X
 
-SEG_VERSION = 1
+SEG_VERSION = 2            # 2：名称跨行、表头 + 子项的名称，同一方向几张表取能核对上的；英文名必须是英文
 MAX_PER_RUN = 8            # 每家公司每次最多新问 GPT 几份报告（首次补齐分几天完成）
 TIME_BUDGET = 240          # 每家公司每次的时间上限（秒）
 PAGE_CHARS = 4500          # 每页最多给 GPT 多少字
@@ -46,7 +47,7 @@ INSTRUCTIONS = (
     "unit 照抄表头或表旁边写的金额单位原文（例如“单位：元”“人民币千元”“RMB'000”“RMB million”）；"
     "合计行、小计行不要放进 items（合计数照抄到 total，没有合计行就留空）；不要自己补“其他”；"
     "scope：表只包括主营业务时写 main_business（A 股“主营业务分产品情况”之类），包括全部营业收入时写 total；"
-    "page 写表所在的页码。每个 item 另给 name_en（英文名）和 name_zh（中文名）。"
+    "page 写表所在的页码。每个 item 另给 name_en（英文译名，只用英文字母，不要照抄中文）和 name_zh（中文名）。"
     "同一方向有几张表时选最细、又覆盖全部收入的那张；只有成本、毛利、产量、销量的表不要。找不到就返回空的 breakdowns。")
 
 SCHEMA = {
@@ -73,7 +74,8 @@ def candidate_pages(pages):
     for i, t in enumerate(pages):
         if not t or len(_NUM.findall(t)) < 4:
             continue
-        s = sum(w * len(p.findall(t)) for p, w in _KEYS)
+        flat = re.sub(r"\s+", "", t)          # 有的 PDF 抽出来的中文字之间带空格（“主 营 业 务”）
+        s = sum(w * max(len(p.findall(t)), len(p.findall(flat))) for p, w in _KEYS)
         if s:
             scored.append((s, i))
     scored.sort(key=lambda x: (-x[0], x[1]))
@@ -125,6 +127,23 @@ def _key(name):
     return _squash(name).lower()
 
 
+def clean_name(name):
+    """名称原文：中文名去掉中间的空白（跨行“生命信息与支持\n类产品”），英文名空白合成一个空格。"""
+    name = (name or "").strip()
+    return re.sub(r"\s+", "" if re.search(r"[\u3400-\u9fff]", name) else " ", name)
+
+
+_PARTS = re.compile(r"\s+[-–—:：]\s+|\s*[–—]\s*")
+
+
+def name_in(name, blob):
+    """名称在原文里：整个名称在；或者是“表头 – 子项”拼起来的（石药：Bulk products – Vitamin C），各部分都在。"""
+    if _key(name) in blob:
+        return True
+    parts = [p for p in _PARTS.split(name) if p.strip()]
+    return len(parts) > 1 and all(len(_key(p)) >= 2 and _key(p) in blob for p in parts)
+
+
 def verify(ans, texts, revenue, revenue_half):
     """GPT 的回答 → ({方向: {"scope", "unit", "page", "items": [[名称原文, 英文, 中文, 百万值, 半个单位]], "other": 差额或 None,
     "other_kind"}}, 问题列表)。texts：给 GPT 的那几页（页码 → 文字）；revenue：本期营业收入（百万）。"""
@@ -133,8 +152,8 @@ def verify(ans, texts, revenue, revenue_half):
     for b in (ans or {}).get("breakdowns") or []:
         axis = b.get("axis")
         tag = "%s 表" % {"product": "产品", "segment": "分部", "geography": "地区"}.get(axis, axis)
-        if axis not in AXES or axis in out:
-            probs.append("%s：方向不认识或重复" % tag)
+        if axis not in AXES:
+            probs.append("%s：方向不认识" % tag)
             continue
         scale = unit_scale(b.get("unit"))
         if scale is None or _squash(b.get("unit")).lower() not in blob:
@@ -142,9 +161,9 @@ def verify(ans, texts, revenue, revenue_half):
             continue
         items, bad, seen = [], [], set()
         for it in b.get("items") or []:
-            nm, val = it.get("name") or "", it.get("value") or ""
+            nm, val = clean_name(it.get("name")), it.get("value") or ""
             p = parse_num(val)
-            if not nm or _key(nm) not in blob:
+            if not nm or not name_in(nm, blob):
                 bad.append("名称“%s”原文里没有" % nm)
             elif p is None or (_squash(val).lower() not in blob and val.strip() not in ("-", "–", "—", "－")):
                 bad.append("“%s”的数字“%s”原文里没有" % (nm, val))
@@ -152,8 +171,10 @@ def verify(ans, texts, revenue, revenue_half):
                 bad.append("名称“%s”重复" % nm)
             else:
                 seen.add(_key(nm))
-                items.append([nm.strip(), (it.get("name_en") or "").strip(), (it.get("name_zh") or "").strip(),
-                              p[0] * scale, 0.5 * 10 ** (-p[1]) * scale])
+                en = " ".join((it.get("name_en") or "").split())
+                if not re.fullmatch(r"[\x20-\x7e]*[A-Za-z][\x20-\x7e]*", en):
+                    en = nm if re.fullmatch(r"[\x20-\x7e]+", nm) else ""          # 英文名照抄了中文：不要
+                items.append([nm, en, clean_name(it.get("name_zh")), p[0] * scale, 0.5 * 10 ** (-p[1]) * scale])
         if bad:
             probs.append("%s：%s" % (tag, "；".join(bad[:4])))
             continue
@@ -184,8 +205,10 @@ def verify(ans, texts, revenue, revenue_half):
         if any(x[3] < -1e-6 for x in items):
             probs.append("%s：有负数" % tag)
             continue
-        out[axis] = rec
-    return out, probs
+        rank = (rec["other"] is None, len(items))           # 同一方向几张表都核对上：要覆盖全部营收的、再要细的
+        if axis not in out or rank > out[axis][0]:
+            out[axis] = (rank, rec)
+    return {a: r for a, (_, r) in out.items()}, probs
 
 
 # ---------------------------------------------------------------- 成员键
@@ -200,7 +223,8 @@ def member_of(members, axis, name, name_en):
     k = _key(name)
     if k in tab:
         return tab[k]["id"]
-    base = _ascii_key(name if re.fullmatch(r"[\x00-\x7f]+", name) else name_en) or "Item"
+    base = _ascii_key(name if re.fullmatch(r"[\x00-\x7f]+", name) else name_en) or \
+        "M" + hashlib.sha1(k.encode("utf-8")).hexdigest()[:8]          # 没有英文名：用原文名称的指纹（同样跨期稳定）
     used = {v["id"] for v in tab.values()}
     mid, n = base, 2
     while mid in used or mid in (X.OTHER_MEMBER, OTHER_BUSINESS):
@@ -233,6 +257,8 @@ def update(company, ctx, http, records, state, res, save_record, pdf_pages):
     gpt = ctx.gpt
     if gpt is None or not ctx.gpt_ok("mapping"):
         return
+    if state.get("cn_seg_version") != SEG_VERSION:           # 规则版本变了：成员键重新生成（各报告也会重拆）
+        state["cn_seg_members"], state["cn_seg_version"] = {}, SEG_VERSION
     members = state.setdefault("cn_seg_members", {})
     asked, t0, fails = 0, time.time(), []
     for rs in _targets(records):
@@ -287,7 +313,7 @@ def rows(records, company, members):
             names[(axis, v["id"])] = v
     pick = {}
     for rs in _targets(records):
-        r = next((x for x in rs if (x.get("segments") or {}).get("status") == "ok"), None)
+        r = next((x for x in rs if (x.get("segments") or {}).get("status") == "ok" and x["segments"].get("v") == SEG_VERSION), None)
         if r:
             pick[(r["fiscal_year"], str(r["months"]))] = r
     out = []
