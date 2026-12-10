@@ -2,40 +2,49 @@
 
 ## 错误（必须修）：0
 
-## 提醒：2
+## 提醒：10
+- `t.synchronize_1.readout` SYNCHRONIZE-1 读出 — 已过窗口末端（2026-04-30）仍未揭晓：去找最新指引，或标记推迟
+- `t.step_9.readout` STEP 9 读出 — 已过窗口末端（2023-11-30）仍未揭晓：去找最新指引，或标记推迟
+- `t.stride.readout` STRIDE 读出 — 已过窗口末端（2024-10-30）仍未揭晓：去找最新指引，或标记推迟
+- `t.triumph_4.readout` TRIUMPH-4 读出 — 已过窗口末端（2026-03-30）仍未揭晓：去找最新指引，或标记推迟
+- `t.triumph_1_osa.readout` TRIUMPH-1-OSA 读出 — 已过窗口末端（2026-08-30）仍未揭晓：去找最新指引，或标记推迟
+- `t.triumph_2_osa.readout` TRIUMPH-2-OSA 读出 — 已过窗口末端（2026-10-30）仍未揭晓：去找最新指引，或标记推迟
+- `t.reimagine_1.readout` REIMAGINE 1 读出 — 已过窗口末端（2026-02-28）仍未揭晓：去找最新指引，或标记推迟
+- `t.reimagine_2.readout` REIMAGINE 2 读出 — 已过窗口末端（2026-03-30）仍未揭晓：去找最新指引，或标记推迟
 - `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 目标日已过，结果待核
 - `cms_ipay28_mfp` 第三轮谈判价格（MFP）法定公布截止 — 目标日已过，结果待核
 
-## 信息：85
+## 信息：63
+- `t.synchronize_1.readout` SYNCHRONIZE-1 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.panku_lung01.readout` PANKU-Lung01 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.step_9.readout` STEP 9 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.stride.readout` STRIDE 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.triumph_4.readout` TRIUMPH-4 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.triumph_1_osa.readout` TRIUMPH-1-OSA 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.triumph_2_osa.readout` TRIUMPH-2-OSA 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.reimagine_1.readout` REIMAGINE 1 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.reimagine_2.readout` REIMAGINE 2 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.surmount_mmo.readout` SURMOUNT-MMO 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.ascent_05_optimice_rd_aft_65.readout` ASCENT-05 / OptimICE-RD / AFT-65 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.keynote_c93_gog_3064_engot_en15.readout` KEYNOTE-C93 / GOG-3064 / ENGOT-en15 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.tropion_breast03.readout` TROPION-Breast03 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.tropion_breast05.readout` TROPION-Breast05 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.keynote_992.readout` KEYNOTE-992 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
 - `t.maritime.readout` MARITIME 读出 — 时间未公布
-- `t.synchronize_1.readout` SYNCHRONIZE-1 读出 — 时间未公布
 - `t.amaze.readout` AMAZE 读出 — 时间未公布
-- `t.kandlelit_004.readout` KANDLELIT-004 读出 — 时间未公布
-- `t.panku_lung01.readout` PANKU-Lung01 读出 — 时间未公布
-- `t.rosetta_lung_02.readout` ROSETTA Lung-02 读出 — 时间未公布
-- `t.rosetta_lung_201.readout` ROSETTA Lung-201 读出 — 时间未公布
-- `t.symbiotic_lung_01.readout` Symbiotic-Lung-01 读出 — 时间未公布
-- `t.step_9.readout` STEP 9 读出 — 时间未公布
-- `t.stride.readout` STRIDE 读出 — 时间未公布
+- `t.panku_lung01.readout` PANKU-Lung01 读出 — 窗口只剩 21 天
 - `t.optimum_1.readout` OPTIMUM-1 读出 — 时间未公布
 - `t.optimum_2.readout` OPTIMUM-2 读出 — 时间未公布
 - `t.gradual_osa_1.readout` GRADUAL-OSA-1 读出 — 时间未公布
 - `t.gradual_osa_2.readout` GRADUAL-OSA-2 读出 — 时间未公布
 - `t.transcend_t2d_1.readout` TRANSCEND-T2D-1 读出 — 时间未公布
 - `t.transcend_t2d_2.readout` TRANSCEND-T2D-2 读出 — 时间未公布
-- `t.triumph_4.readout` TRIUMPH-4 读出 — 时间未公布
-- `t.triumph_1_osa.readout` TRIUMPH-1-OSA 读出 — 时间未公布
-- `t.triumph_2_osa.readout` TRIUMPH-2-OSA 读出 — 时间未公布
-- `t.triumph_outcomes.readout` TRIUMPH-Outcomes 读出 — 时间未公布
-- `t.liverage.readout` LIVERAGE 读出 — 时间未公布
-- `t.liverage_cirrhosis.readout` LIVERAGE-Cirrhosis 读出 — 时间未公布
 - `t.maritime_cv.readout` MARITIME-CV 读出 — 时间未公布
 - `t.maritime_hf.readout` MARITIME-HF 读出 — 时间未公布
 - `t.maritime_osa_1.readout` MARITIME-OSA-1 读出 — 时间未公布
 - `t.maritime_osa_2.readout` MARITIME-OSA-2 读出 — 时间未公布
-- `t.reimagine_1.readout` REIMAGINE 1 读出 — 时间未公布
-- `t.reimagine_2.readout` REIMAGINE 2 读出 — 时间未公布
 - `t.reimagine_3.readout` REIMAGINE 3 读出 — 时间未公布
 - `t.redefine_3.readout` REDEFINE 3 读出 — 时间未公布
 - `t.vesper_4.readout` VESPER-4 读出 — 时间未公布
@@ -45,31 +54,7 @@
 - `t.glory_3.readout` GLORY-3 读出 — 时间未公布
 - `t.surmount_adolescents.readout` SURMOUNT-ADOLESCENTS 读出 — 时间未公布
 - `t.surmount_adolescents_2.readout` SURMOUNT-ADOLESCENTS-2 读出 — 时间未公布
-- `t.surmount_mmo.readout` SURMOUNT-MMO 读出 — 时间未公布
-- `t.synergy_outcomes.readout` SYNERGY-Outcomes 读出 — 时间未公布
-- `t.synergy_outcomes.2.readout` SYNERGY-Outcomes 读出 — 时间未公布
-- `t.ascent_05_optimice_rd_aft_65.readout` ASCENT-05 / OptimICE-RD / AFT-65 读出 — 时间未公布
-- `t.ascent_gyn_01_gog_3104_engot_en26.readout` ASCENT-GYN-01 / GOG-3104 / ENGOT-en26 读出 — 时间未公布
-- `t.evoke_sclc_04.readout` EVOKE-SCLC-04 读出 — 时间未公布
-- `t.interpath_001_v940_001.readout` INTerpath-001 / V940-001 读出 — 时间未公布
-- `t.keynote_c93_gog_3064_engot_en15.readout` KEYNOTE-C93 / GOG-3064 / ENGOT-en15 读出 — 时间未公布
-- `t.tropion_breast03.readout` TROPION-Breast03 读出 — 时间未公布
-- `t.tropion_breast04.readout` TROPION-Breast04 读出 — 时间未公布
-- `t.tropion_breast05.readout` TROPION-Breast05 读出 — 时间未公布
-- `t.tropion_urothelial04.readout` TROPION-Urothelial04 读出 — 时间未公布
-- `t.destiny_btc01.readout` DESTINY-BTC01 读出 — 时间未公布
-- `t.destiny_gastric05_keynote_g03.readout` DESTINY-Gastric05 / KEYNOTE-G03 读出 — 时间未公布
-- `t.destiny_endometrial01_engot_en24.readout` DESTINY-Endometrial01 / ENGOT-en24 读出 — 时间未公布
-- `t.tropion_breast06.readout` TROPION-Breast06 读出 — 时间未公布
-- `t.keynote_676_a.readout` KEYNOTE-676（队列A） 读出 — 时间未公布
-- `t.keynote_676_b.readout` KEYNOTE-676（队列B） 读出 — 时间未公布
-- `t.keynote_992.readout` KEYNOTE-992 读出 — 时间未公布
-- `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出 — 时间未公布
-- `t.keynote_756.readout` KEYNOTE-756 读出 — 时间未公布
-- `t.rosetta_lung_202.readout` ROSETTA Lung-202 读出 — 时间未公布
-- `t.harmoni_7.readout` HARMONi-7 读出 — 时间未公布
 - `t.avanzar.readout` AVANZAR 顶线：Dato-DXd + 度伐利尤单抗 + 卡铂 对 K药 + 化疗 — 窗口只剩 21 天
-- `t.trofuse_007.readout` TroFuse-007 读出 — 时间未公布
 - `t.artemide_lung02.readout` ARTEMIDE-Lung02 读出 — 时间未公布
 - `t.artemide_lung03.readout` ARTEMIDE-Lung03 读出 — 时间未公布
 - `t.artemide_lung04.readout` ARTEMIDE-Lung04 读出 — 时间未公布
@@ -90,5 +75,6 @@
 - `bntx_q4_26` BioNTech 2026 年第四季度业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `smmt_fy26` Summit 2026 年全年业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `g.vertex.a_vertex_vx_670.readout.9bcc71` VX-670 数据读出（DM1） — 窗口只剩 21 天
+- `reg.NCT06052059` tulisokibart NCT06052059 读出（登记推算） — 窗口只剩 21 天
 - `earn.mdt.20272` 美敦力 2027 年二季报 — 窗口只剩 0 天
 - `earn.veev.20273` Veeva 2027 年三季报 — 窗口只剩 0 天

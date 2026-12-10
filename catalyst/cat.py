@@ -1668,9 +1668,16 @@ def _extract(html_path, script_id):
 
 
 def cmd_pull_pyramid(args):
-    cln = _extract(args.clinical, "CLN")
-    save("data/_pyramid_clinical.json", cln)
-    pyr = _extract(args.index, "PYR")
+    """两个参数：临床页和金字塔页（都刷新）；一个参数：只用金字塔页刷新药物、靶点、公司（仓库里的 disease_pyramid 每天能构建，
+    临床页的试验数据暂时保持上一次的快照）。"""
+    if len(args.paths) == 2:
+        clinical, index = args.paths
+        cln = _extract(clinical, "CLN")
+        save("data/_pyramid_clinical.json", cln)
+    else:
+        index = args.paths[0]
+        cln = load("data/_pyramid_clinical.json")
+    pyr = _extract(index, "PYR")
     keep = {"r": [{k: x.get(k) for k in ("id", "name", "en", "mod", "year", "phase", "targets", "cos", "inds")} for x in pyr["r"]],
             "g": pyr["g"], "c": pyr["c"], "dl": pyr["dl"], "meta": pyr["meta"]}
     save("data/_pyramid_entities.json", keep, indent=None)
@@ -1828,13 +1835,23 @@ def _names_norm(s):
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
+def guide_win(phrase):
+    """一个时间说法（“mid-2027”“H1 2027”“November 2026”）→ 时间窗写法；认不出返回 None。"""
+    for wrx, f in GUIDE_WIN:
+        m = wrx.search(" " + (phrase or "") + " ")
+        if m:
+            return f(m)
+    return None
+
+
 def pyramid_guidance(repo):
-    """管线原始记录（disease_pyramid/research/pipeline/<公司>/<系列>_<日期>.json）里每个系列最新一份，
-    带“预计何时”的原话 → 候选事件；药按资产别名对到金字塔的药 id，对不上的不要。"""
+    """公司说的“预计何时”→ 候选事件。两处来源，同一个药、同一类事件、同一个适应证只用最新、优先级高的说法：
+    1) research/milestones/<公司>/：业绩公告里的里程碑（GPT 摘录：种类、时间说法、原话，核对过原话在文件里、时间说法在原话里）；
+    2) research/pipeline/<公司>/：管线原始记录的原话里顺带写的时间（固定规则认）。只看最近 200 天的文件。药按资产别名对到金字塔的药 id。"""
     import glob
-    base = os.path.join(repo, "disease_pyramid", "research", "pipeline")
-    ap = os.path.join(repo, "disease_pyramid", "data", "assets.json")
-    if not os.path.isdir(base) or not os.path.exists(ap):
+    pdir = os.path.join(repo, "disease_pyramid")
+    ap = os.path.join(pdir, "data", "assets.json")
+    if not os.path.exists(ap):
         return [], {}
     with open(ap, encoding="utf-8") as fh:
         assets = json.load(fh)
@@ -1847,37 +1864,46 @@ def pyramid_guidance(repo):
             names.setdefault(a["drug"], [])
             if n not in names[a["drug"]]:
                 names[a["drug"]].append(n)
-    rows = []
-    for co in sorted(os.listdir(base)):
-        d = os.path.join(base, co)
-        if not os.path.isdir(d):
+    rows, took = [], set()
+    for sub, is_ms in (("milestones", True), ("pipeline", False)):
+        base = os.path.join(pdir, "research", sub)
+        if not os.path.isdir(base):
             continue
-        files = sorted(glob.glob(os.path.join(d, "*.json")), key=lambda f: os.path.basename(f).rsplit("_", 1)[-1], reverse=True)
-        if not files:
-            continue
-        newest = os.path.basename(files[0]).rsplit("_", 1)[-1][:10]
-        floor = (d0(newest) - dt.timedelta(days=GUIDE_LOOKBACK_DAYS)).isoformat() if re.match(r"\d{4}-\d{2}-\d{2}", newest) else ""
-        took = set()                 # 同一个药、同一类事件、同一个适应证：只用最新一份文件里的说法（旧说法可能已经改了）
-        for f in files:
-            date = os.path.basename(f).rsplit("_", 1)[-1][:10]
-            if date < floor:
-                break
-            with open(f, encoding="utf-8") as fh:
-                rec = json.load(fh)
-            src = rec.get("source") or {}
-            got = set()
-            for r in rec.get("rows") or []:
-                drug = alias.get((co, _names_norm(r.get("asset_raw") or r.get("asset"))))
-                if not drug:
-                    continue
-                for kind, win, said in guide_events(r.get("quote")):
-                    k = (drug, kind, _names_norm(r.get("indication"))[:30])
-                    if k in took:
+        for co in sorted(os.listdir(base)):
+            d = os.path.join(base, co)
+            if not os.path.isdir(d):
+                continue
+            files = sorted(glob.glob(os.path.join(d, "*.json")), key=lambda f: os.path.basename(f).rsplit("_", 1)[-1], reverse=True)
+            if not files:
+                continue
+            newest = os.path.basename(files[0]).rsplit("_", 1)[-1][:10]
+            floor = (d0(newest) - dt.timedelta(days=GUIDE_LOOKBACK_DAYS)).isoformat() if re.match(r"\d{4}-\d{2}-\d{2}", newest) else ""
+            for f in files:
+                date = os.path.basename(f).rsplit("_", 1)[-1][:10]
+                if date < floor:
+                    break
+                with open(f, encoding="utf-8") as fh:
+                    rec = json.load(fh)
+                src = rec.get("source") or {}
+                got = set()
+                for r in rec.get("rows") or []:
+                    drug = alias.get((co, _names_norm(r.get("asset_raw") or r.get("asset"))))
+                    if not drug:
                         continue
-                    got.add(k)
-                    rows.append({"co": co, "drug": drug, "asset": r.get("asset"), "ind": r.get("indication"), "kind": kind, "win": win,
-                                 "said": said, "quote": r.get("quote"), "u": src.get("url"), "t": src.get("title"), "date": src.get("date")})
-            took |= got
+                    if is_ms:
+                        kind, win = r.get("milestone"), guide_win(r.get("when"))
+                        found = [(kind, win, r.get("when"))] if kind in ("readout", "filing", "decision") and win else []
+                    else:
+                        found = guide_events(r.get("quote"))
+                    for kind, win, said in found:
+                        k = (drug, kind, _names_norm(r.get("indication"))[:30])
+                        if k in took:
+                            continue
+                        got.add(k)
+                        rows.append({"co": co, "drug": drug, "asset": r.get("asset"), "ind": r.get("indication"), "kind": kind, "win": win,
+                                     "said": said, "quote": r.get("quote"), "u": src.get("url"), "t": src.get("title"), "date": src.get("date"),
+                                     "via": "milestones" if is_ms else "pipeline"})
+                took |= got
     return rows, names
 
 
@@ -2149,8 +2175,12 @@ def cmd_sync_registry(args):
     added = 0
     for c in reg["companies"]:
         cat_id = (c.get("categories") or ["other"])[0]
+        en = norm(c.get("name_en"))
+        match = lambda: [k for k, v in cx.coname.items() if k == c["id"] or (len(norm(k)) > 3 and norm(k) in en) or v == c.get("name_zh")]
         if c["id"] in have:
             have[c["id"]]["cat"] = cat_id
+            if not have[c["id"]].get("pyr"):           # 金字塔后来才有这家公司（例如新接入公司管线）：补上对照
+                have[c["id"]]["pyr"] = match()
             continue
         lst = c.get("listings") or []
         if not lst:
@@ -2159,8 +2189,7 @@ def cmd_sync_registry(args):
         if tid in ids:
             next(t for t in tk["tickers"] if t["id"] == tid).update(dash=c["id"], cat=cat_id)
             continue
-        en = norm(c.get("name_en"))
-        pyr = [k for k, v in cx.coname.items() if k == c["id"] or (len(norm(k)) > 3 and norm(k) in en) or v == c.get("name_zh")]
+        pyr = match()
         tk["tickers"].append({"id": tid, "name": c.get("name_zh") or c.get("name_en"), "en": c.get("name_en"),
                               "codes": " · ".join("%s（%s）" % (l["code"], l["exchange"]) for l in lst), "group": cat_id, "cat": cat_id,
                               "pyr": pyr, "dash": c["id"], "watch": False, "fy_end": c.get("fiscal_year_end_month", 12),
@@ -2185,8 +2214,7 @@ def main():
     q.add_argument("source", choices=["ctgov"])
     q.add_argument("--fixture", help="离线样例（测试用）")
     q = sp.add_parser("pull-pyramid")
-    q.add_argument("clinical", help="金字塔发布的 clinical.html")
-    q.add_argument("index", help="金字塔发布的 index.html")
+    q.add_argument("paths", nargs="+", help="clinical.html index.html（两个都刷新），或只给金字塔页 disease_pyramid/dist/disease_pyramid.html")
     q = sp.add_parser("pull-dashboard")
     q.add_argument("repo", help="pharma-dashboard 仓库根目录")
     q = sp.add_parser("discover", help="按药名在 ClinicalTrials.gov 找 III 期试验（给没有登记揭晓的三期 / 已申报药）")
