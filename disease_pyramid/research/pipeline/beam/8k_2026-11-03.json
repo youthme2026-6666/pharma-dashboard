@@ -1,0 +1,102 @@
+{
+ "v": 2,
+ "series": "beam:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1745999/000119312526444454/beam-ex99_1.htm",
+  "title": "8-K 业绩公告（2026-11-03）",
+  "date": "2026-11-03",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:23:35Z"
+ },
+ "chars": 16099,
+ "chunks": 1,
+ "dropped": {
+  "适应证不在引用里": 5,
+  "引用不在原文里": 2
+ },
+ "rows": [],
+ "dropped_samples": [
+  {
+   "asset": "BEAM-302",
+   "indication": "alpha-1 antitrypsin deficiency (AATD)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "ERS上公布的期中数据显示疗效持续且安全性可接受。",
+   "quote": "In September, Beam presented updated clinical data from the Phase 1/2 trial of BEAM-302 at the European Respiratory Society (ERS) Congress 2026, reinforcing its potential as a one-time treatment for both the lung and liver manifestations of AATD.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BEAM-302",
+   "indication": "alpha-1 antitrypsin deficiency (AATD)",
+   "event": "other",
+   "region": "US",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "全球关键队列入组给药持续，拟支持美国加速批准路径。",
+   "quote": "Enrollment and dosing continue in the global pivotal cohort of the ongoing Phase 1/2 trial, which is designed to support a potential accelerated approval path in the United States.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BEAM-304",
+   "indication": "phenylketonuria (PKU)",
+   "event": "other",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "公司在BEAM-304项目中提名了第三个针对未公开PKU突变的碱基编辑器。",
+   "quote": "Beam nominated its third base editor within the BEAM-304 program targeting a third undisclosed PKU mutation.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BEAM-304",
+   "indication": "phenylketonuria (PKU)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "正在开展BEAM-304一期/二期试验的临床启动活动，预计2027年初开始给药。",
+   "quote": "Beam continues clinical start-up activities for the planned Phase 1/2 trial of BEAM-304... Beam expects to initiate dosing in the Phase 1/2 trial in early 2027.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "BEAM-301",
+   "indication": "glycogen storage disease type Ia (GSDIa)",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "ESGCT上公布的初始一期/二期数据显示剂量依赖性TTH改善并具备临床活性。",
+   "quote": "In October, Beam presented initial clinical data from the ongoing Phase 1/2 trial of BEAM-301... Initial BEAM-301 clinical data demonstrated dose-dependent improvements in time to fasting hypoglycemia (TTH) across all patients... and complete elimination of starch supplementation.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "BEAM-301",
+   "indication": "glycogen storage disease type Ia (GSDIa)",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "基于目前安全性和疗效结果，正在为一期/二期试验启动60 mg剂量队列入组。",
+   "quote": "Based on the safety and clinical findings observed to date, Beam is enrolling patients in a 60 mg cohort of the ongoing open-label Phase 1/2 dose-exploration study",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Ristoglogene autogetemcel (risto-cel, formerly known as BEAM-101)",
+   "indication": "sickle cell disease (SCD)",
+   "event": "filing",
+   "region": "US",
+   "phase": "BLA submission planned",
+   "trial": "",
+   "note": "计划最早于2026年底在美国提交risto-cel的BLA申请。",
+   "quote": "Beam expects to report updated clinical data by year-end 2026 and submit a U.S. biologics license application (BLA) for risto-cel as early as year-end 2026.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}
