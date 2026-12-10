@@ -179,6 +179,39 @@ class TestSite(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class TestCatalystOnSite(unittest.TestCase):
+    """临床催化剂：catalyst/dist/site 的两个文件复制到 _site/catalyst/（不重新生成）。"""
+
+    def test_copy(self):
+        from agent.core.site import copy_catalyst
+        tmp = tempfile.mkdtemp()
+        try:
+            out = os.path.join(tmp, "_site")
+            self.assertEqual(copy_catalyst(tmp, out), {})                 # 没有催化剂目录：不放
+            src = os.path.join(tmp, "catalyst", "dist", "site")
+            os.makedirs(src)
+            with open(os.path.join(src, "index.html"), "w") as f:
+                f.write("<!DOCTYPE html>")
+            self.assertIn("catalysts.json", copy_catalyst(tmp, out)["error"])
+            with open(os.path.join(src, "catalysts.json"), "w") as f:
+                f.write("{}")
+            self.assertEqual(copy_catalyst(tmp, out)["bytes"], 17)
+            self.assertTrue(os.path.exists(os.path.join(out, "catalyst", "catalysts.json")))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_repo_page_on_home(self):
+        reg = RG.load(ROOT)
+        tmp = tempfile.mkdtemp()
+        try:
+            info = build_site(ROOT, os.path.join(tmp, "_site"), reg, "2026-12-10", data_root=os.path.join(ROOT, "data"))
+            if os.path.isdir(os.path.join(ROOT, "catalyst", "dist", "site")):
+                self.assertIn("catalyst/index.html", info["pages"])
+                self.assertIn('href="catalyst/"', read(tmp, "_site", "index.html"))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 class TestBudget(unittest.TestCase):
     def test_budget(self):
         tmp = tempfile.mkdtemp()

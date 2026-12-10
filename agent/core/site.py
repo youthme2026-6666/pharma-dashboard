@@ -1,5 +1,6 @@
 """多公司网站：首页（按方向分组的公司）、每家公司的页面（/c/<id>/）、统一格式数据下载（/data/<id>/），
-以及疾病金字塔（/pyramid/，源在 disease_pyramid/，由它自己的工具 pyr.py 生成）。
+以及疾病金字塔（/pyramid/，源在 disease_pyramid/，由它自己的工具 pyr.py 生成）、
+临床催化剂（/catalyst/，源在 catalyst/，由它自己的工具 cat.py 生成并提交 catalyst/dist/site/，这里只复制）。
 
 首页是静态生成的公司目录；横向比较表在第 2 阶段补上（见 agent/SPEC.md）。
 公司页面以礼来的页面为标准（agent/pipeline/site.py，page/ 下同一份页面、计算和绘图代码）：
@@ -198,6 +199,13 @@ def build(root, out_dir, reg, updated, data_root=None):
         total += pyr["bytes"]
         features.append(PYRAMID_LINK)
         have.update(("hub_m_pyr", "hub_m_pipe"))       # 公司管线在金字塔里（#pl-公司）
+    cat = copy_catalyst(root, out_dir)
+    if cat.get("error"):
+        problems.append("临床催化剂没有放上网站：%s" % cat["error"])
+    elif cat:
+        pages.append("catalyst/index.html")
+        total += cat["bytes"]
+        features.append(CATALYST_LINK)
     if idx:
         try:
             doc = HB.render_hub(root, idx, glossary, updated, CURRENCY_YI, STATUS, have)
@@ -217,6 +225,28 @@ def build(root, out_dir, reg, updated, data_root=None):
     total += len(doc.encode("utf-8"))
     open(os.path.join(out_dir, ".nojekyll"), "w").close()
     return {"pages": pages, "bytes": total, "problems": problems}
+
+
+# ---------------- 临床催化剂 ----------------
+CATALYST_FILES = ("index.html", "catalysts.json")
+
+
+def copy_catalyst(root, out_dir):
+    """把 catalyst/dist/site/ 的两个文件复制到 _site/catalyst/。页面由催化剂自己的工作流（catalyst-daily.yml）
+    或维护会话用 cat.py build 生成、核对通过后提交；这里不重新生成，没有就不放（返回 {}）。"""
+    src = os.path.join(root, "catalyst", "dist", "site")
+    if not os.path.isdir(src):
+        return {}
+    missing = [f for f in CATALYST_FILES if not os.path.exists(os.path.join(src, f))]
+    if missing:
+        return {"error": "catalyst/dist/site 缺少 %s" % "、".join(missing)}
+    dst = os.path.join(out_dir, "catalyst")
+    os.makedirs(dst, exist_ok=True)
+    size = 0
+    for f in CATALYST_FILES:
+        shutil.copyfile(os.path.join(src, f), os.path.join(dst, f))
+        size += os.path.getsize(os.path.join(dst, f))
+    return {"bytes": size}
 
 
 # ---------------- 疾病金字塔 ----------------
@@ -278,6 +308,9 @@ HUB_LINK = feature_link("hub/", "全景", "Project hub",
 COMPARE_LINK = feature_link("compare/", "横向比较", "Compare companies",
                             "所有已有数据的公司按报告期末对齐：增速、毛利率、研发费用率、营业利润率、净利率、资产负债率",
                             "Growth, margins, R&D intensity and leverage, aligned by period end")
+CATALYST_LINK = feature_link("catalyst/", "临床催化剂", "Clinical catalysts",
+                             "接下来会揭晓什么（时间带）、按月怎么排（日历）、已经揭晓的成没成（结果），以及相关公司的现金跑道",
+                             "Upcoming readouts and approvals, a calendar, results, and each company's cash runway")
 PYRAMID_LINK = feature_link("pyramid/", "疾病金字塔", "Disease Pyramid",
                             "疾病在顶、技术在底的三维地图：一病多药（分型 × 治疗线）、一药多病（适应证扩张）、美国与中国的获批状态",
                             "Diseases, drugs, indications and technologies in one 3D view")

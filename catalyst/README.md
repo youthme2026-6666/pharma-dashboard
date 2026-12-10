@@ -2,7 +2,8 @@
 
 一个看临床催化剂的小产品：接下来会揭晓什么（时间带）、按月怎么排（日历）、已经揭晓的成没成（结果）。数据由模型按规则维护，代码核对后才上页面。
 
-在线页面：https://claude.ai/artifact/Rcdu6XUmiZDE2Y8HWEKkdU
+在线页面：https://youthme2026-6666.github.io/pharma-dashboard/catalyst/（GitHub 网站，每天自动更新）；
+Claude 里的版本 https://claude.ai/artifact/Rcdu6XUmiZDE2Y8HWEKkdU 能接 Google 日历（“我的日程”），由维护会话发布同一份 `dist/site/`。
 代码位置：本仓库的 `catalyst/` 目录（和财务看板共用仓库，`pull-dashboard ..` 直接读 `companies/registry.json`）。
 产品结构和导航规则见 `docs/PRODUCT.md`；各部分设计见 `docs/TIMELINE.md`、`docs/CALENDAR.md`、`docs/RESULTS.md`；版本记录见 `docs/DESIGN.md`。
 
@@ -28,7 +29,7 @@
 | `data/_pyramid_*.json`、`data/_dashboard_*.json`、`data/_ctgov_snapshot.json` | 外部快照（用 pull / sync 命令刷新，不要手改） |
 | `web/template.html` | 页面（不写任何具体内容，全部来自数据） |
 | `tests/` | 单元测试、导航走查（`walk_nav.py`）、时间带压力测试（`stress_timeline.py`） |
-| `../.github/workflows/catalyst-daily.yml` | 每日同步登记号（在仓库根目录，合并到 main 后每天 22:17 UTC 运行；有变化才提交） |
+| `../.github/workflows/catalyst-daily.yml` | 每日同步（仓库根目录，每天 22:17 UTC）：登记号、公司清单、资金层快照 → build、测试、走查通过才提交 → 触发网站重新生成 |
 
 ## 常用命令
 ```bash
