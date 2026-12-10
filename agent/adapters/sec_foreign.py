@@ -530,6 +530,10 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
     return rows
 
 
+IFRS_SEG_VERSION = 2      # 20-F 收入构成拆法的版本（只影响 IFRS 科目，和 10-K 公司共用的 EXTRACT_VERSION 分开）：
+                          # 2 = 认产品销售额 RevenueFromSaleOfGoods 和客户市场轴 MarketsOfCustomersAxis；改了就加 1，20-F 申报会重新拆
+
+
 def foreign_segments(run, facts, built, cur, first_year, income, res):
     """20-F（和带 XBRL 的 6-K）的收入构成：和 10-K 公司同一套拆法（sec_xbrl.filing_breakdown，IFRS 的产品 / 分部 / 地区轴），
     每份申报拆一次存进 sec_segments.json；按利润表对齐、成员之和必须等于营收（check_segments）。返回 (rows, 说明)。"""
@@ -540,15 +544,22 @@ def foreign_segments(run, facts, built, cur, first_year, income, res):
     done = run.seg.setdefault("filings", {})
     stmt_rev = {(u["start"], u["end"]): u["revenue"] for u in built.used.values() if u.get("revenue") is not None}
     exclude = {k: set(v) for k, v in (run.state.get("segment_exclude") or {}).items()}
-    n = 0
+    n, failed = 0, []
     for fl in filings:
         old = done.get(fl["accn"])
-        if old and old.get("v") == A.EXTRACT_VERSION:
+        if old and old.get("v") == A.EXTRACT_VERSION and old.get("vf") == IFRS_SEG_VERSION:
             continue
-        ext, _plain = A.extract_filing(run.sec, run.info["cik"], fl, stmt_rev, exclude)
+        try:
+            ext, _plain = A.extract_filing(run.sec, run.info["cik"], fl, stmt_rev, exclude)
+        except A.SecError as e:                # 网络一时出错（例如 504）：这份先不拆、不记，下次再拆；其余申报照常
+            failed.append("%s %s：%s" % (fl["form"], fl["accn"], e))
+            continue
         ext["extra"] = []                      # 20-F 公司缺的数由 add_instance 补，这里只存收入构成
+        ext["vf"] = IFRS_SEG_VERSION
         done[fl["accn"]] = ext
         n += 1
+    if failed:
+        res.warnings.append("收入构成有 %d 份申报这次没下载成功，下次再拆：%s" % (len(failed), "；".join(failed[:3])))
     seg_rows, seg_notes, seg_probs = A.build_segments(built, run.seg, cur)
     if seg_rows:
         seg_rows = run.label_members(seg_rows)
