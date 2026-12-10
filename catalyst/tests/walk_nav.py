@@ -28,7 +28,10 @@ async def main():
         await pg.go_back(); await pg.wait_for_timeout(150)
         check(not await hidden('#aboutv'), '浏览器后退没有回到上一个页面（说明）')
         await nav('six'); await pg.wait_for_timeout(150)
-        # 2. 时间带：点一行 → 右侧面板出现 → × 关掉；Esc 也能关
+        # 2. 时间带：药多时按病种收起，先点开第一组（也检查分组能展开）；点一行 → 右侧面板出现 → × 关掉；Esc 也能关
+        if not await pg.query_selector('#sixtl .drow'):
+            await pg.click('#sixtl .grow'); await pg.wait_for_timeout(150)
+            check(await pg.query_selector('#sixtl .drow') is not None, '时间带的分组点了展不开')
         await pg.click('#sixtl .drow'); await pg.wait_for_timeout(120)
         check(not await hidden('#card'), '点一行后右侧面板没出现')
         await pg.click('#card .vz > .x'); await pg.wait_for_timeout(120)
