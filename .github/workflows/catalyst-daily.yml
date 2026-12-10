@@ -58,7 +58,7 @@ jobs:
           git config user.name "catalyst-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in data/_ctgov_snapshot.json data/tickers.json data/_funding.json data/_pyramid_entities.json data/_dashboard_fin.json data/_pyramid_pipeline.json \
-                   data/_pyramid_guidance.json data/_ctgov_discover.json dist/site dist/catalysts.html dist/catalysts.ics \
+                   data/_pyramid_guidance.json data/_pyramid_coassets.json data/_ctgov_discover.json dist/site dist/catalysts.html dist/catalysts.ics \
                    dist/inspect_report.json dist/inspect_report.md dist/ctgov_changes.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
