@@ -1,0 +1,265 @@
+{
+ "_note": "时间口径与推算规则。改这里要升 rules 版本号并在设计说明的变更记录里写明。",
+ "version": "3.1",
+ "precision": {
+  "D": {
+   "name": "确定到日",
+   "order": 0
+  },
+  "W": {
+   "name": "到周",
+   "order": 1
+  },
+  "M": {
+   "name": "到月",
+   "order": 2
+  },
+  "Q": {
+   "name": "到季度",
+   "order": 3
+  },
+  "H": {
+   "name": "到半年",
+   "order": 4
+  },
+  "Y": {
+   "name": "到年",
+   "order": 5
+  },
+  "O": {
+   "name": "未公布 / 开放",
+   "order": 6
+  }
+ },
+ "basis": {
+  "statutory": {
+   "name": "法定日期",
+   "desc": "法律或规章写死的日期（如 IRA 每年 2 月 1 日公布清单）",
+   "rank": 0
+  },
+  "official": {
+   "name": "官方日历",
+   "desc": "监管机构、交易所、会议主办方公布的日期；或 FDA 的 PDUFA 目标日（由公司公告披露）",
+   "rank": 1
+  },
+  "company": {
+   "name": "公司指引",
+   "desc": "公司在公告、业绩材料里给的时间窗（如“2027 年上半年”）",
+   "rank": 2
+  },
+  "registry": {
+   "name": "登记推算",
+   "desc": "由 ClinicalTrials.gov 等登记的预计完成日推算",
+   "rank": 3
+  },
+  "rule": {
+   "name": "规则推算",
+   "desc": "由上游事件 + 本文件里的时滞规则算出；上游一变就自动重算",
+   "rank": 4
+  },
+  "history": {
+   "name": "历史同期",
+   "desc": "按往年同一事件的日期推（如财报日、医保目录公布日）",
+   "rank": 5
+  },
+  "third": {
+   "name": "第三方",
+   "desc": "券商、媒体、聚合网站的说法，未见公司或官方原文",
+   "rank": 6
+  }
+ },
+ "grammar": {
+  "_note": "时间窗写法 → [起, 止, 精度]",
+  "YYYY-MM-DD": "D",
+  "YYYY-MM-DD~YYYY-MM-DD": "按跨度：≤10 天 W，≤40 天 M，≤100 天 Q，≤190 天 H，其余 Y",
+  "YYYY-MM": "M",
+  "YYYY-Qn": "Q",
+  "YYYY-Hn": "H",
+  "YYYY": "Y",
+  ">YYYY": "O（起点为次年 1 月 1 日，止点开放）",
+  "mid-YYYY": "5 月 1 日 ~ 8 月 31 日（H）",
+  "YYYY-年底": "11 月 1 日 ~ 12 月 31 日（M）",
+  "未公布": "O"
+ },
+ "lags": {
+  "_note": "月为单位的 [最少, 最多]。都是“从上游窗口起止各自加上”，所以上游越模糊，下游越宽。",
+  "topline_to_filing": {
+   "min": 2,
+   "max": 6,
+   "why": "顶线后整理数据、递交；近年多数大药企 2–6 个月"
+  },
+  "filing_to_decision_original_standard": {
+   "min": 12,
+   "max": 12,
+   "why": "PDUFA VII：新分子 / 新 BLA 标准审评 = 递交后 60 天立卷 + 10 个月"
+  },
+  "filing_to_decision_original_priority": {
+   "min": 8,
+   "max": 8,
+   "why": "新分子优先审评 = 60 天 + 6 个月"
+  },
+  "filing_to_decision_supplement": {
+   "min": 6,
+   "max": 10,
+   "why": "补充申请：优先 6 个月，标准 10 个月"
+  },
+  "filing_to_decision_original_any": {
+   "min": 8,
+   "max": 12,
+   "why": "不知道是否优先审评时取两者之间"
+  },
+  "filing_to_decision_cnpv_possible": {
+   "min": 2,
+   "max": 12,
+   "why": "可能用国家优先审评券（CNPV，礼来 orforglipron 2025-12 递交、2026-04-01 获批）；否则按标准 12 个月"
+  },
+  "pcd_to_topline": {
+   "min": 1,
+   "max": 4,
+   "why": "登记的主要完成日到公司公布顶线通常 1–4 个月"
+  },
+  "chmp_to_ec": {
+   "min": 2,
+   "max": 2,
+   "why": "CHMP 意见后欧盟委员会约 67 天决定"
+  },
+  "cn_priority_review": {
+   "min": 6,
+   "max": 8,
+   "why": "NMPA 优先审评 130 个工作日"
+  },
+  "cn_standard_review": {
+   "min": 10,
+   "max": 14,
+   "why": "NMPA 标准审评 200 个工作日，另计发补"
+  }
+ },
+ "congress": {
+  "_note": "顶线 → 全文：在疾病对应的一组大会里，取“顶线最早可能日 + 45 天之后的第一个大会”到“顶线最晚可能日 + 45 天之后的第一个大会”",
+  "min_gap_days": 45,
+  "tier": 1
+ },
+ "overdue": {
+  "_note": "窗口末端已过、事件仍未发生 = 逾期；窗口剩余 ≤ 30 天 = 临近末端",
+  "near_days": 30
+ },
+ "punctuality": {
+  "_note": "守时：事件发生日落在“发生前至少 30 天给出的最后一次窗口”内 = 按时；晚于窗口 = 推迟；早于 = 提前",
+  "lead_days": 30
+ },
+ "precedent": {
+  "_note": "先例候选的打分（确定性召回，模型再从候选里挑）。不按时间衰减：两年前的同类结果照样参与。",
+  "weights": {
+   "same_trial": 5,
+   "same_drug": 3,
+   "control_benchmark": 3,
+   "same_mech": 2,
+   "same_pop": 2,
+   "shared_target": 1,
+   "same_dis": 1,
+   "same_setting": 0.5,
+   "same_family": 1,
+   "negative_bonus": 0.5,
+   "regulatory_counter": 2
+  },
+  "top_k": 12,
+  "pick_max": 3,
+  "types": {
+   "bench": "对照基准：这次的对照方案自己当年的成绩",
+   "class": "同类先例：同机制在相近人群的结果",
+   "counter": "反例：同类或同药失败、或监管不认可的先例",
+   "drug": "同药先例：同一个药在别的人群或分析里的结果",
+   "trial": "同一试验早先结果"
+  },
+  "limits": {
+   "line": 30,
+   "bar": 40,
+   "why": 46
+  }
+ },
+ "digest": {
+  "_note": "简报层（模型维护、代码把关）。每条只给人看这几格；字数是硬上限，超了拒收。数字只能来自本条事件、它的先例和候选。",
+  "limits": {
+   "h": 18,
+   "say": 26,
+   "bar": 22,
+   "look": 18,
+   "num": 22
+  },
+  "max_tk": 3,
+  "odds": {
+   "readout": {
+    "high": "看好",
+    "mid": "五五",
+    "low": "偏难"
+   },
+   "decision": {
+    "high": "大概率批",
+    "mid": "不确定",
+    "low": "有风险"
+   },
+   "other": {
+    "high": "大概率按时",
+    "mid": "不确定",
+    "low": "可能推迟"
+   }
+  },
+  "recent_days": 45,
+  "need_within_days": 365
+ },
+ "lanes": {
+  "_note": "视觉地图的泳道：按疾病领域分；最后一条兜底。ids 用来给缺疾病字段的事件指定泳道。",
+  "list": [
+   {
+    "id": "lung",
+    "name": "肺癌",
+    "dis": [
+     "nsclc",
+     "sclc",
+     "mesothelioma"
+    ]
+   },
+   {
+    "id": "metab",
+    "name": "减重 · 代谢",
+    "dis": [
+     "obesity",
+     "t2d",
+     "osa",
+     "masld",
+     "mash"
+    ]
+   },
+   {
+    "id": "onc",
+    "name": "其他肿瘤",
+    "dis": [
+     "breast",
+     "mm",
+     "crc",
+     "endometrial",
+     "bcell",
+     "aml",
+     "cml",
+     "gastric",
+     "prostate",
+     "ovarian",
+     "hcc",
+     "rcc",
+     "melanoma",
+     "pdac",
+     "bladder",
+     "hnscc"
+    ]
+   },
+   {
+    "id": "other",
+    "name": "其他",
+    "dis": []
+   }
+  ],
+  "ids": {
+   "dash.lly.e2026-10-28-retatrutide": "metab"
+  }
+ }
+}
