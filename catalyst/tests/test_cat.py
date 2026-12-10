@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -69,9 +70,53 @@ class Build(unittest.TestCase):
         self.assertEqual(ex["BNTX"], "class")
 
     def test_status(self):
-        self.assertEqual(self.find("avanzar_tl")["status"], "closing")
-        self.assertEqual(self.find("povetacicept_pdufa")["status"], "due")
-        self.assertEqual(self.find("anitocel_pdufa")["status"], "upcoming")
+        # 用造的事件测规则，不依赖维护会话会改的真实时间窗（2026-12-01 为今天）
+        D = dt.date
+        st = lambda **e: cat.status_of(self.cx, e)
+        self.assertEqual(st(s=D(2026, 7, 1), e=D(2026, 12, 31), p="H"), "closing")
+        self.assertEqual(st(s=D(2026, 11, 30), e=D(2026, 11, 30), p="D", res="pending"), "due")
+        self.assertEqual(st(s=D(2026, 7, 1), e=D(2026, 10, 31), p="Q"), "overdue")
+        self.assertEqual(st(s=D(2026, 12, 10), e=D(2026, 12, 10), p="D"), "imminent")
+        self.assertEqual(st(s=D(2027, 1, 1), e=D(2027, 6, 30), p="H"), "upcoming")
+        self.assertEqual(st(), "open")
+        self.assertEqual(st(past=True, s=D(2026, 11, 17)), "done")
+
+    def test_covers_suppresses_guidance_and_registry_events(self):
+        cx = cat.Ctx("2026-12-01")
+        g = [x for x in cx.guidance if x["drug"] in cx.drugs and x["win"] >= "2027"][0]
+        cx.guidance = [g]
+        ev = cat.build_events(cx)
+        gid = [k for k, v in ev.items() if v.get("from") == "guidance"]
+        self.assertEqual(len(gid), 1)
+        cx.cur = {"events": cx.cur["events"] + [{"id": "zz_fulfilled", "kind": "decision", "title": "指引已兑现", "date": "2026-11-17",
+                                                  "covers": [gid[0]], "src": [{"u": "https://example.org", "n": "x"}]}]}
+        ev = cat.build_events(cx)
+        self.assertNotIn(gid[0], ev)
+        self.assertIn("zz_fulfilled", ev)
+
+    def test_set_window_clears_pending_outcome(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(tmp, "data"))
+            cur = {"events": [{"id": "x_pdufa", "kind": "decision", "title": "x", "date": "2026-11-30",
+                               "outcome": {"res": "pending", "text": "目标日已过"}},
+                              {"id": "y_done", "kind": "decision", "title": "y", "date": "2026-11-30",
+                               "outcome": {"res": "approved", "text": "获批"}}]}
+            with open(os.path.join(tmp, "data", "curated.json"), "w", encoding="utf-8") as f:
+                json.dump(cur, f)
+            args = type("A", (), {"win": "2027-02-28", "by": "延期", "src": "https://example.org", "basis": "official", "asof": "2026-11-25"})
+            with unittest.mock.patch.object(cat, "D", lambda p: os.path.join(tmp, p)):
+                args.id = "x_pdufa"
+                cat.cmd_set_window(args)
+                args.id = "y_done"
+                cat.cmd_set_window(args)
+            with open(os.path.join(tmp, "data", "curated.json"), encoding="utf-8") as f:
+                out = {c["id"]: c for c in json.load(f)["events"]}
+            self.assertNotIn("outcome", out["x_pdufa"])
+            self.assertEqual(out["x_pdufa"]["date"], "2027-02-28")
+            self.assertEqual(out["y_done"]["outcome"]["res"], "approved")   # 已有结果的不动
+        finally:
+            shutil.rmtree(tmp)
 
     def test_covers_suppresses_auto_event(self):
         self.assertNotIn("harmoni_2.OS", self.ev)

@@ -2,39 +2,12 @@
 
 ## 错误（必须修）：0
 
-## 提醒：10
-- `t.synchronize_1.readout` SYNCHRONIZE-1 读出 — 已过窗口末端（2026-04-30）仍未揭晓：去找最新指引，或标记推迟
-- `t.step_9.readout` STEP 9 读出 — 已过窗口末端（2023-11-30）仍未揭晓：去找最新指引，或标记推迟
-- `t.stride.readout` STRIDE 读出 — 已过窗口末端（2024-10-30）仍未揭晓：去找最新指引，或标记推迟
-- `t.triumph_4.readout` TRIUMPH-4 读出 — 已过窗口末端（2026-03-30）仍未揭晓：去找最新指引，或标记推迟
-- `t.triumph_1_osa.readout` TRIUMPH-1-OSA 读出 — 已过窗口末端（2026-08-30）仍未揭晓：去找最新指引，或标记推迟
-- `t.triumph_2_osa.readout` TRIUMPH-2-OSA 读出 — 已过窗口末端（2026-10-30）仍未揭晓：去找最新指引，或标记推迟
-- `t.reimagine_1.readout` REIMAGINE 1 读出 — 已过窗口末端（2026-02-28）仍未揭晓：去找最新指引，或标记推迟
-- `t.reimagine_2.readout` REIMAGINE 2 读出 — 已过窗口末端（2026-03-30）仍未揭晓：去找最新指引，或标记推迟
-- `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 目标日已过，结果待核
-- `cms_ipay28_mfp` 第三轮谈判价格（MFP）法定公布截止 — 目标日已过，结果待核
+## 提醒：0
 
-## 信息：63
-- `t.synchronize_1.readout` SYNCHRONIZE-1 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.panku_lung01.readout` PANKU-Lung01 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.step_9.readout` STEP 9 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.stride.readout` STRIDE 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.triumph_4.readout` TRIUMPH-4 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.triumph_1_osa.readout` TRIUMPH-1-OSA 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.triumph_2_osa.readout` TRIUMPH-2-OSA 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.reimagine_1.readout` REIMAGINE 1 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.reimagine_2.readout` REIMAGINE 2 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.surmount_mmo.readout` SURMOUNT-MMO 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.ascent_05_optimice_rd_aft_65.readout` ASCENT-05 / OptimICE-RD / AFT-65 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.keynote_c93_gog_3064_engot_en15.readout` KEYNOTE-C93 / GOG-3064 / ENGOT-en15 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.tropion_breast03.readout` TROPION-Breast03 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.tropion_breast05.readout` TROPION-Breast05 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.keynote_992.readout` KEYNOTE-992 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+## 信息：52
 - `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
 - `t.maritime.readout` MARITIME 读出 — 时间未公布
 - `t.amaze.readout` AMAZE 读出 — 时间未公布
-- `t.panku_lung01.readout` PANKU-Lung01 读出 — 窗口只剩 21 天
 - `t.optimum_1.readout` OPTIMUM-1 读出 — 时间未公布
 - `t.optimum_2.readout` OPTIMUM-2 读出 — 时间未公布
 - `t.gradual_osa_1.readout` GRADUAL-OSA-1 读出 — 时间未公布
@@ -54,12 +27,10 @@
 - `t.glory_3.readout` GLORY-3 读出 — 时间未公布
 - `t.surmount_adolescents.readout` SURMOUNT-ADOLESCENTS 读出 — 时间未公布
 - `t.surmount_adolescents_2.readout` SURMOUNT-ADOLESCENTS-2 读出 — 时间未公布
-- `t.avanzar.readout` AVANZAR 顶线：Dato-DXd + 度伐利尤单抗 + 卡铂 对 K药 + 化疗 — 窗口只剩 21 天
 - `t.artemide_lung02.readout` ARTEMIDE-Lung02 读出 — 时间未公布
 - `t.artemide_lung03.readout` ARTEMIDE-Lung03 读出 — 时间未公布
 - `t.artemide_lung04.readout` ARTEMIDE-Lung04 读出 — 时间未公布
 - `t.tropion_lung14.readout` TROPION-Lung14 读出 — 时间未公布
-- `gotistobart_ia` gotistobart 关键试验首次期中分析（IDMC 评估） — 窗口只剩 21 天
 - `cagrisema_fda` CagriSema FDA 决定（肥胖） — 窗口只剩 21 天
 - `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -74,6 +45,14 @@
 - `mrk_q4_26` 默沙东 2026 年第四季度业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `bntx_q4_26` BioNTech 2026 年第四季度业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `smmt_fy26` Summit 2026 年全年业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `gefurulimab_cn_dec` gefurulimab 中国审批（全身型重症肌无力） — 时间未公布
+- `ak120_cn_dec` 曼多奇单抗（AK120）中国审批（中重度特应性皮炎） — 时间未公布
+- `hrs7535_cn_dec` HRS-7535 片中国审批（成人 2 型糖尿病） — 时间未公布
+- `hrs9531_cn_dec_t2d` 瑞普泊肽（HRS9531）中国审批（成人 2 型糖尿病） — 时间未公布
+- `trenibote_us_resub` TrenibotE 回复 FDA 完全回应函（重新递交） — 时间未公布
+- `g.amgen.a_amgen_dazodalibep.readout.663b16` dazodalibep 数据读出（Sjögren’s patients with moderate-to-seve） — 窗口只剩 21 天
+- `g.sarepta.a_arrowhead_srp_1003.readout.cd0fb6` ARO-DM1 数据读出（DM1） — 窗口只剩 21 天
+- `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 21 天
 - `g.vertex.a_vertex_vx_670.readout.9bcc71` VX-670 数据读出（DM1） — 窗口只剩 21 天
 - `reg.NCT06052059` tulisokibart NCT06052059 读出（登记推算） — 窗口只剩 21 天
 - `earn.mdt.20272` 美敦力 2027 年二季报 — 窗口只剩 0 天
