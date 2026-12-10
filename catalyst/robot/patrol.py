@@ -22,7 +22,8 @@ DATA_JSON = os.path.join(ROOT, "dist", "catalysts.json")
 OUT_JSON = os.path.join(ROOT, "dist", "inspect_report.json")
 OUT_MD = os.path.join(ROOT, "dist", "inspect_report.md")
 OUT_ISSUE = os.path.join(ROOT, "dist", "inspect_issue.md")
-AREA = {"page": "页面", "fin": "经营", "prod": "产品", "cash": "资金", "pipe": "管线", "ev": "揭晓", "drug": "药物详情", "product": "产品详情", "event": "揭晓面板"}
+AREA = {"page": "页面", "fin": "经营", "prod": "产品", "cash": "资金", "pipe": "管线", "ev": "揭晓", "drug": "药物详情", "product": "产品详情",
+        "asset": "管线资产详情", "event": "揭晓面板"}
 
 
 def load_rules():
@@ -151,6 +152,25 @@ async def inspect(only=None):
                         for bad in rules["bad_text"]:
                             if bad in det:
                                 rep.add("error", cid, "drug", "药“%s”详情里出现了“%s”" % (d["n"], bad), dw, name)
+                        await pg.click("#card .coback")
+                        await pg.wait_for_function("() => !!document.querySelector('#card [data-co-sec]')", timeout=rules["max_click_ms"])
+                if tab == "pipe":
+                    # 还没归并到药物库的资产（申报原文）：抽几个点开，看详情打得开、有适应证和出处
+                    xas = await pg.evaluate("Array.from(document.querySelectorAll('#card [data-co-asset]')).map(n => n.dataset.coAsset)")
+                    for aid in xas[:rules.get("asset", {}).get("click_per_company", 3)]:
+                        aw = "#companies/c-%s/x-%s" % (cid.lower(), aid)
+                        ok = await click_and_wait(pg, '#card [data-co-asset="%s"]' % aid.replace('"', '\\"'), "() => !!document.querySelector('#card .coback')", rules["max_click_ms"])
+                        if ok is None:
+                            rep.add("error", cid, "asset", "点管线资产“%s”没有打开详情" % aid, aw, name)
+                            continue
+                        det = await text_of(pg, "#card") or ""
+                        if "没找到这个资产" in det:
+                            rep.add("error", cid, "asset", "管线资产“%s”详情打不开（数据对不上）" % aid, aw, name)
+                        elif not await pg.query_selector("#card .copr a"):
+                            rep.add("gap", cid, "asset", "管线资产“%s”没有带出处的适应证" % aid, aw, name)
+                        for bad in rules["bad_text"]:
+                            if bad in det:
+                                rep.add("error", cid, "asset", "管线资产“%s”详情里出现了“%s”" % (aid, bad), aw, name)
                         await pg.click("#card .coback")
                         await pg.wait_for_function("() => !!document.querySelector('#card [data-co-sec]')", timeout=rules["max_click_ms"])
             # 揭晓：点几条，看事件面板有没有标题和时间

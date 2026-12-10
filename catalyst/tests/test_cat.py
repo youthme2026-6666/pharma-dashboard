@@ -224,6 +224,41 @@ class DashboardFin(unittest.TestCase):
             shutil.rmtree(root, ignore_errors=True)
 
 
+class CoAssets(unittest.TestCase):
+    """公司页“管线”列全：公司管线采集的全部在研 / 上市资产（没对上药物库的也要），去掉已在药物清单里的和同名的。"""
+
+    def test_snapshot_and_filter(self):
+        root = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(root, "disease_pyramid", "data"))
+            src = lambda d: {"url": "https://sec.example/%s" % d, "date": d}
+            rows = [{"aid": "v.x1", "asset": "VX-1", "ind": "pain", "ikey": "pain", "phase": "p2", "status": "active", "src": src("2026-01-01")},
+                    {"aid": "v.x1", "asset": "VX-1", "ind": "pain", "ikey": "pain", "phase": "p3", "status": "active", "src": src("2026-05-01")},
+                    {"aid": "v.x1", "asset": "VX-1", "ind": "gout", "ikey": "gout", "phase": "p1", "status": "unlisted", "src": src("2026-05-01")},
+                    {"aid": "v.old", "asset": "OLD", "ind": "x", "ikey": "x", "phase": "p2", "status": "stopped", "src": src("2025-01-01")},
+                    {"aid": "v.tk", "asset": "TRIKAFTA", "ind": "CF", "ikey": "cf", "phase": "approved", "status": "approved", "src": src("2026-02-01")}]
+            assets = [{"id": "v.x1", "co": "vertex", "name": "VX-1", "names": [["vx1", "code"]], "drug": None, "mod": "sm"},
+                      {"id": "v.old", "co": "vertex", "name": "OLD", "drug": None},
+                      {"id": "v.tk", "co": "vertex", "name": "TRIKAFTA", "drug": None}]
+            for n, x in (("pipeline.json", rows), ("assets.json", assets)):
+                with open(os.path.join(root, "disease_pyramid", "data", n), "w", encoding="utf-8") as f:
+                    json.dump(x, f)
+            co = cat.pyramid_coassets(root)["vertex"]
+            self.assertEqual([a["id"] for a in co["a"]], ["v.tk", "v.x1"])          # 停止、只剩“未再列出”的不要；按阶段排
+            x1 = co["a"][1]
+            self.assertEqual((x1["ph"], x1["i"][0][:3]), ("p3", ["pain", "p3", "active"]))   # 同一适应证取最新一条
+            self.assertEqual(co["u"][x1["i"][0][4]], "https://sec.example/2026-05-01")
+            cx = type("C", (), {})()
+            cx.coassets, cx.co2t, cx.drug_names = {"vertex": co}, {}, {}
+            cx.drugs = {"d_tk": {"name": "TRIKAFTA/KAFTRIO", "en": "elexacaftor"}}
+            got = cat.coassets_of(cx, {"id": "VRTX", "pyr": ["vertex"]}, {"d_tk"})
+            self.assertEqual([a["id"] for a in got["xa"]], ["v.x1"])               # 和药物清单同名的 TRIKAFTA 不重复列
+            self.assertEqual(got["xu"][got["xa"][0]["i"][0][4]], "https://sec.example/2026-05-01")
+            self.assertEqual(cat.coassets_of(cx, {"id": "X", "pyr": ["nobody"]}, set()), {})
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+
 class Guidance(unittest.TestCase):
     """公司原话里的“预计何时” → 事件种类和时间窗；只认将来时，时间取离动作最近的那个。"""
 

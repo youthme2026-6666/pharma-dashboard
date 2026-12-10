@@ -162,6 +162,7 @@ class Ctx:
         # 财报摘要和管线记录（pull-dashboard 从同仓库的看板数据、疾病金字塔管线生成；公司页“经营”“产品”“管线”用）
         self.fin = load("data/_dashboard_fin.json") if os.path.exists(D("data/_dashboard_fin.json")) else {}
         self.pipe_rows = load("data/_pyramid_pipeline.json") if os.path.exists(D("data/_pyramid_pipeline.json")) else {}
+        self.coassets = load("data/_pyramid_coassets.json") if os.path.exists(D("data/_pyramid_coassets.json")) else {}
         g = load("data/_pyramid_guidance.json") if os.path.exists(D("data/_pyramid_guidance.json")) else {}
         self.guidance, self.drug_names = g.get("rows") or [], g.get("names") or {}
         # 按药名在 ClinicalTrials.gov 找到的 III 期试验（cat.py discover ctgov，在能联网的工作流里跑）
@@ -1296,6 +1297,41 @@ def pipeline_of(cx, t):
     return {"pipe": pipe, "assets": assets[:60]} if assets else {}
 
 
+def _namekey(s):
+    return re.sub(r"[^A-Z0-9]", "", str(s or "").upper())
+
+
+def coassets_of(cx, t, known):
+    """公司页“管线”要列全：公司管线采集里这家公司的资产，去掉已经在药物清单（known：药物库 id）里的，
+    以及名字和清单里的药一样的（例如没归并的“TRIKAFTA”和药物库的“TRIKAFTA/KAFTRIO”）。
+    返回 {"xa": [...], "xu": [出处链接]}（没有时为 {}）。"""
+    cos = list(t.get("pyr") or []) + sorted(c for c, tid in cx.co2t.items() if tid == t["id"] and c not in (t.get("pyr") or []))
+    names = set()
+    for did in known:
+        d = cx.drugs.get(did) or {}
+        for n in [d.get("name"), d.get("en")] + list(cx.drug_names.get(did, [])):
+            names.update(_namekey(x) for x in re.split(r"[/、,]", n or "") if len(_namekey(x)) >= 3)
+    xa, xu = [], []
+    for c in cos:
+        co = cx.coassets.get(c)
+        if not co:
+            continue
+        base = len(xu)
+        xu.extend(co["u"])
+        for a in co["a"]:
+            if (a["drug"] and a["drug"] in known) or _namekey(a["n"]) in names or (a["g"] and _namekey(a["g"]) in names):
+                continue
+            xa.append(dict(a, i=[[x[0], x[1], x[2], x[3], x[4] + base] for x in a["i"]], drug=a["drug"] if a["drug"] in cx.drugs else None))
+    xa.sort(key=lambda a: (PH_ORDER.index(a["ph"]), a["n"].lower()))
+    return {"xa": xa, "xu": xu} if xa else {}
+
+
+def ticker_json(cx, t):
+    o = dict({k: t.get(k) for k in ("id", "name", "en", "codes", "group", "watch", "dash", "cat")}, **pipeline_of(cx, t))
+    o.update(coassets_of(cx, t, {a["id"] for a in o.get("assets") or []}))
+    return o
+
+
 def to_json(cx, ev):
     T = cx.today
     evs = []
@@ -1328,7 +1364,7 @@ def to_json(cx, ev):
         "cats": CATS,
         "roles": {k: {"name": ROLE[k], "sign": SIGN[k]} for k in ROLE},
         "groups": cx.tk["groups"],
-        "tickers": [dict({k: t.get(k) for k in ("id", "name", "en", "codes", "group", "watch", "dash", "cat")}, **pipeline_of(cx, t)) for t in cx.tk["tickers"]],
+        "tickers": [ticker_json(cx, t) for t in cx.tk["tickers"]],
         "mech": [m for m in cx.mech["classes"]],
         "targets": {g["id"]: g["sym"] for g in cx.ent["g"]},
         "conf": cx.cal["conferences"],
@@ -1770,6 +1806,54 @@ def pyramid_pipeline(repo):
     return out
 
 
+COASSET_ROWS = 8          # 每个资产最多留几条适应证
+
+
+def pyramid_coassets(repo):
+    """公司管线采集的全部资产（disease_pyramid/data/pipeline.json + assets.json），按金字塔公司分：
+    {公司: {"u": [出处链接], "a": [{id, n, g, drug, ph, mod, last, i: [[适应证, 阶段, 状态, 日期, 出处序号]]}]}}。
+    只留还在申报里的（在研 / 已上市）；没对上药物库的资产（drug 为空）也留——公司页的管线要列全。"""
+    pdir = os.path.join(repo, "disease_pyramid", "data")
+    pp, ap = os.path.join(pdir, "pipeline.json"), os.path.join(pdir, "assets.json")
+    if not (os.path.exists(pp) and os.path.exists(ap)):
+        return {}
+    with open(pp, encoding="utf-8") as fh:
+        rows = json.load(fh)
+    with open(ap, encoding="utf-8") as fh:
+        assets = {a["id"]: a for a in json.load(fh)}
+    by = {}
+    for r in rows:
+        if r.get("status") not in ("active", "approved") or r.get("phase") not in PH_ORDER or r.get("aid") not in assets:
+            continue
+        k = (r["aid"], r.get("ikey") or r.get("ind"))
+        if k not in by or (r.get("src") or {}).get("date", "") > (by[k].get("src") or {}).get("date", ""):
+            by[k] = r
+    per = {}
+    for (aid, _), r in by.items():
+        per.setdefault(aid, []).append(r)
+    out = {}
+    for aid, rs in per.items():
+        a = assets[aid]
+        rs.sort(key=lambda r: (PH_ORDER.index(r["phase"]), -(int(((r.get("src") or {}).get("date") or "0").replace("-", "")[:8] or 0))))
+        co = out.setdefault(a.get("co"), {"u": [], "a": [], "_u": {}})
+        inds = []
+        for r in rs[:COASSET_ROWS]:
+            u = (r.get("src") or {}).get("url") or ""
+            if u not in co["_u"]:
+                co["_u"][u] = len(co["u"])
+                co["u"].append(u)
+            inds.append([r.get("ind") or "", r["phase"], r["status"], (r.get("src") or {}).get("date") or "", co["_u"][u]])
+        names = [n for n, kind in a.get("names") or [] if kind in ("inn", "code", "brand")]
+        co["a"].append({"id": aid, "n": rs[0].get("asset") or a.get("name") or aid, "g": a.get("name") or "",
+                        "al": [n for n in names if n not in (a.get("name"), rs[0].get("asset"))][:4],
+                        "drug": a.get("drug") or None, "ph": rs[0]["phase"], "mod": a.get("mod") or "",
+                        "last": max((r.get("src") or {}).get("date") or "" for r in rs), "more": max(0, len(rs) - COASSET_ROWS), "i": inds})
+    for co in out.values():
+        co.pop("_u")
+        co["a"].sort(key=lambda x: (PH_ORDER.index(x["ph"]), x["n"].lower()))
+    return out
+
+
 # ---------- 公司指引：管线原始记录（GPT 摘录、逐行核对过原文）里带“预计何时”的原话 → 读出 / 递交 / 审批事件 ----------
 _Y = r"(20[2-3]\d)"
 GUIDE_WIN = [
@@ -1928,6 +2012,10 @@ def cmd_pull_dashboard(args):
     pipe = pyramid_pipeline(args.repo)
     save("data/_pyramid_pipeline.json", pipe, indent=None)
     print("管线记录：%d 个药 → data/_pyramid_pipeline.json" % len(pipe))
+    coa = pyramid_coassets(args.repo)
+    save("data/_pyramid_coassets.json", coa, indent=None)
+    print("公司管线资产：%d 家公司、%d 个资产（其中没对上药物库的 %d 个）→ data/_pyramid_coassets.json" % (
+        len(coa), sum(len(c["a"]) for c in coa.values()), sum(1 for c in coa.values() for a in c["a"] if not a["drug"])))
     guide, names = pyramid_guidance(args.repo)
     save("data/_pyramid_guidance.json", {"rows": guide, "names": names}, indent=None)
     print("公司指引原话：%d 条（%d 个药）→ data/_pyramid_guidance.json" % (len(guide), len({g["drug"] for g in guide})))
