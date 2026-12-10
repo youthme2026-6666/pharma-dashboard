@@ -14,4 +14,4 @@ jobs:
       - name: probe
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: python tools_probe/probe.py
+        run: python tools_probe/probe2.py
