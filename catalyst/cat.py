@@ -1492,6 +1492,12 @@ def cmd_brief(args):
     for e in xs:
         lines.append("- `%s` %s" % (e.get("cid") or e["id"], e.get("title")))
     lines.append("")
+    need = [i for i in cx.issues if "简报读法" in i["msg"]]
+    lines.append("## 一年内的临床揭晓还没有读法（%d）：cat.py digest-brief → 写 → import-digest" % len(need))
+    for i in need:
+        e = find(ev, i["id"]) if i["id"] else None
+        lines.append("- `%s` %s｜%s" % (i["id"], (e or {}).get("title", ""), fmt_win(e) if e else ""))
+    lines.append("")
     xs = [e for e in ev.values() if not e.get("past") and e.get("grade") == "C" and e.get("from") == "curated"]
     lines.append("## C 级（第三方 / 历史同期），请找原文升级（%d）" % len(xs))
     for e in xs:
