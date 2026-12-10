@@ -2140,6 +2140,8 @@ const PERN = { Q: '季', H: '半年', Y: '年' };
 const nk = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const empty = (why, extra) => el('p', { class: 'note coempty', 'data-empty': why }, why, extra || null);
 function finN(F){ return F.per === 'Q' ? 4 : F.per === 'H' ? 2 : 1; }
+// 产品栏的期间：收入构成比利润表粗时（只有全年 / 半年的产品拆分）用它自己的期间和同期营收
+function PV(F){ return F && F.prod && F.prod.p ? { ...F, p: F.prod.p, per: F.prod.per, inc: { revenue: F.prod.rev } } : F; }
 function finSum(F, k, back){ const n = finN(F), v = (F.inc[k] || []), hi = v.length - (back || 0), xs = v.slice(Math.max(0, hi - n), hi); return xs.length === n && xs.every(x => x != null) ? xs.reduce((a, b) => a + b, 0) : null; }
 function growth(a, b){ return a != null && b != null && b > 0 ? (a / b - 1) * 100 : null; }
 function lastYoy(arr, n){ const L = arr.length - 1; return L - n >= 0 ? growth(arr[L], arr[L - n]) : null; }
@@ -2192,8 +2194,9 @@ function coOverview(b, id, t, f, F){
     if (vs.k === 'after' || vs.k === 'cross') b.append(el('div', { class: 'coalert' }, `${vs.t}：${labelOf(vs.e)} ${(KIND[vs.e.kind] || {}).name || ''}（${fmtWin(vs.e)}），钱按${r.how}算到 ${fmtD(r.end).slice(0, 7)}。`));
     for (const d of f.doubt || []) b.append(el('div', { class: 'coalert' }, '持续经营存疑（', d.form, ' ', d.date, '）'));
   }
-  b.append(el('div', { class: 'sec' }, F && F.prod ? `主要${F.prod.label}（${F.p[F.p.length - 1][0]}）` : '主要产品', el('button', { class: 'lk', onclick: () => { S.cot = 'prod'; writeHash(); coPanel(); } }, '全部 →')));
-  if (F && F.prod) for (const it of F.prod.items.slice(0, 3)) b.append(prodRow(F, t, it)); else b.append(empty(F ? '看板里这家公司没有产品或业务拆分' : '看板里还没有这家公司的财报'));
+  const P = PV(F);
+  b.append(el('div', { class: 'sec' }, P && P.prod ? `主要${P.prod.label}（${P.p[P.p.length - 1][0]}）` : '主要产品', el('button', { class: 'lk', onclick: () => { S.cot = 'prod'; writeHash(); coPanel(); } }, '全部 →')));
+  if (P && P.prod) for (const it of P.prod.items.slice(0, 3)) b.append(prodRow(P, t, it)); else b.append(empty(F ? '看板里这家公司没有产品或业务拆分' : '看板里还没有这家公司的财报'));
   const as = coAssets(t), xa = coXAssets(t);
   b.append(el('div', { class: 'sec' }, '管线', el('button', { class: 'lk', onclick: () => { S.cot = 'pipe'; writeHash(); coPanel(); } }, '全部 →')));
   if (as.length || xa.length) {
@@ -2215,6 +2218,7 @@ function prodRow(F, t, it){
 function coProducts(b, id, t, f, F){
   if (!F) return b.append(empty('看板里还没有这家公司的财报'));
   if (!F.prod) return b.append(empty('看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）', F.page ? el('a', { href: F.page, target: '_blank', rel: 'noopener' }, '　看完整财报 ↗') : null));
+  F = PV(F);
   const lp = F.p[F.p.length - 1][0];
   b.append(el('div', { class: 'note' }, `${F.prod.label} · 最近一${PERN[F.per]}（${lp}）· 同比和上年同期比 · 占比为占当期营收；点一行看历史`));
   b.append(el('div', { class: 'crow coprow coth' }, el('span', null, F.prod.label), el('span', null, '最近一期'), el('span', null, '同比'), el('span', null, '占比')));
@@ -2352,13 +2356,14 @@ function coDetail(box, id, t, f, F){
   box.append(el('button', { class: 'coback', onclick: coBack }, `← ${t.name}`));
   const D = S.cod;
   if (D.k === 'p') {
+    F = PV(F);
     const it = F && F.prod && F.prod.items.find(x => slug(x.m) === slug(D.id));
     if (!it) return box.append(empty('没找到这个产品（数据可能已更新）'));
     const n = finN(F), ser = F.p.map(([fp, end], i) => ({ fp, end, v: it.v[i] })), rev = F.inc.revenue || [];
     box.append(el('h2', null, it.n), el('div', { class: 'note' }, [it.en && it.en !== it.n ? it.en : '', it.g, F.prod.label].filter(Boolean).join(' · ')));
     const kv = el('div', { class: 'cokv' }), L = it.v.length - 1;
     const s4 = it.v.slice(-n).every(x => x != null) ? it.v.slice(-n).reduce((a, b) => a + b, 0) : null;
-    for (const [k, v, sub] of [[`最近一${PERN[F.per]}（${F.p[L][0]}）`, money(it.v[L], F.ccy), '同比 ' + pct(lastYoy(it.v, n))], [n === 4 ? '近四季' : n === 2 ? '近两个半年' : '最近一年', money(s4, F.ccy), ''], ['占当期营收', it.v[L] != null && rev[L] ? (it.v[L] / rev[L] * 100).toFixed(1) + '%' : '—', '']])
+    for (const [k, v, sub] of [[`最近一${PERN[F.per]}（${F.p[L][0]}）`, money(it.v[L], F.ccy), '同比 ' + pct(lastYoy(it.v, n))], n > 1 ? [n === 4 ? '近四季' : '近两个半年', money(s4, F.ccy), ''] : null, ['占当期营收', it.v[L] != null && rev[L] ? (it.v[L] / rev[L] * 100).toFixed(1) + '%' : '—', '']].filter(Boolean))
       kv.append(el('div', null, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v), sub ? el('div', { class: 's' }, sub) : null));
     box.append(kv);
     const bars = coBars(ser, 'v', F.ccy, false); if (bars) box.append(el('div', { class: 'sec' }, `单${PERN[F.per]}销售额`), bars);

@@ -1764,15 +1764,36 @@ def dashboard_fin(repo, dash):
         xs = [r for r in seg if r.get("axis") == axis and r["period_end"] in ends and r.get("months") == rows[-1].get("months")]
         if not xs:
             continue
-        items = {}
-        for r in xs:
-            it = items.setdefault(r["member"], {"m": r["member"], "n": r.get("name_zh") or r.get("name_en") or r["member"],
-                                               "en": r.get("name_en") or "", "g": r.get("group") or "", "v": [None] * len(ends)})
-            it["v"][ends.index(r["period_end"])] = _num(r.get("value"))
-        its = sorted(items.values(), key=lambda it: -(it["v"][-1] or 0))
-        out["prod"] = {"axis": axis, "label": label, "items": its}
+        out["prod"] = {"axis": axis, "label": label, "items": _prod_items(xs, ends)}
         break
+    if "prod" not in out:
+        # 收入构成比利润表粗（例如 20-F 公司只有全年的产品拆分、季度数来自业绩公告；A 股只有年报、中报里有产品）：
+        # 产品栏用收入构成自己的期间（半年，没有就全年），营收取同样期间的利润表行
+        for months, per2 in (("6", "H"), ("12", "Y")):
+            if months == rows[-1].get("months"):
+                continue
+            for axis, label in (("product", "产品"), ("segment", "业务分部")):
+                xs = [r for r in seg if r.get("axis") == axis and r.get("months") == months]
+                if not xs:
+                    continue
+                ends2 = sorted({r["period_end"] for r in xs})[-FIN_KEEP:]
+                incm = {r["period_end"]: r for r in inc if r.get("months") == months}
+                lab = {r["period_end"]: r["fiscal_year"] + r["fiscal_period"] for r in xs}
+                out["prod"] = {"axis": axis, "label": label, "items": _prod_items([r for r in xs if r["period_end"] in ends2], ends2),
+                               "per": per2, "p": [[lab[e], e] for e in ends2], "rev": [_num((incm.get(e) or {}).get("revenue")) for e in ends2]}
+                break
+            if "prod" in out:
+                break
     return out
+
+
+def _prod_items(xs, ends):
+    items = {}
+    for r in xs:
+        it = items.setdefault(r["member"], {"m": r["member"], "n": r.get("name_zh") or r.get("name_en") or r["member"],
+                                           "en": r.get("name_en") or "", "g": r.get("group") or "", "v": [None] * len(ends)})
+        it["v"][ends.index(r["period_end"])] = _num(r.get("value"))
+    return sorted(items.values(), key=lambda it: -(it["v"][-1] or 0))
 
 
 def pyramid_pipeline(repo):
