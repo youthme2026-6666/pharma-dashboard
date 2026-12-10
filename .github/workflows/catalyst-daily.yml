@@ -27,6 +27,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: 安装导航走查用的浏览器（playwright + chromium）
+        run: |
+          pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
       - name: 登记号同步（主要完成日 / 状态）
         run: python3 cat.py sync ctgov
       - name: 公司清单（同仓库 companies/registry.json）
