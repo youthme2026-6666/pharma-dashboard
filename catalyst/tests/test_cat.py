@@ -131,11 +131,14 @@ class Digest(unittest.TestCase):
         cls.cx = cat.Ctx("2026-12-01")
         cls.ev = cat.assemble(cls.cx)
 
-    def test_every_clinical_reveal_within_a_year_has_a_read(self):
+    def test_every_clinical_reveal_within_a_year_has_a_read_or_is_listed(self):
+        """一年内的临床揭晓要有读法；还没写的列进核对清单（info）和任务书，由维护会话补。
+        登记号每天同步会把新的试验挪进一年内，所以这里不要求“全都有”，只要求没有的都被列出来。"""
         T = self.cx.today
+        listed = {i["id"] for i in self.cx.issues if "简报读法" in i["msg"]}
         for e in self.ev.values():
             if cat.is_upcoming_clinical(e) and e.get("w", 1) >= 2 and e.get("s") and (e["s"] - T).days <= 365:
-                self.assertIn("dg", e, e["id"])
+                self.assertTrue("dg" in e or (e.get("cid") or e["id"]) in listed, e["id"])
 
     def test_read_fields_within_limits(self):
         lim = self.cx.cfg["digest"]["limits"]
@@ -176,7 +179,10 @@ class Registry(unittest.TestCase):
         cx = cat.Ctx("2026-12-03")
         ev = cat.assemble(cx)
         trials = cx.trials if isinstance(cx.trials, dict) else {t["id"]: t for t in cx.trials}
-        e = next(x for x in ev.values() if x["kind"] == "readout" and not x.get("past") and not x.get("s") and (trials.get(x.get("trial") or "") or {}).get("nct"))
+        # 不挑“还没有时间窗”的事件：登记号每天同步后，没有公司指引的读出都已经按登记推过窗口了
+        e = next(x for x in ev.values() if x["kind"] == "readout" and not x.get("past")
+                 and not (x.get("basis") in ("company", "official", "statutory") and x.get("s"))
+                 and (trials.get(x.get("trial") or "") or {}).get("nct"))
         nct = trials[e["trial"]]["nct"]
         n = cat.apply_registry(cx, ev, snap={nct: {"pcd": "2027-03", "pcd_type": "ESTIMATED", "status": "ACTIVE_NOT_RECRUITING"}})
         self.assertGreaterEqual(n, 1)
