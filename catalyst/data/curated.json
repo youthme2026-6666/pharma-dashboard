@@ -1,0 +1,2007 @@
+{
+ "_note": "人工核对的催化剂。和金字塔自动导入的试验事件合并：overlay=true 时按 trial 并入同一试验的自动事件（补预告史、股价、来源），covers 用来压掉被它取代的自动事件。win 的写法见 config/rules.json 的 grammar。所有日期截至 2026-12-01 核对。",
+ "asof": "2026-12-01",
+ "events": [
+  {
+   "id": "avanzar_tl",
+   "overlay": true,
+   "trial": "avanzar",
+   "kind": "readout",
+   "chain": "avanzar",
+   "title": "AVANZAR 顶线：Dato-DXd + 度伐利尤单抗 + 卡铂 对 K药 + 化疗",
+   "q": "TROP2 ADC 加 PD-L1 能否在一线无驱动 NSCLC 上替代 K药 + 化疗？（双主要终点含 TROP2 生物标志物阳性非鳞人群）",
+   "win": "2026-H2",
+   "basis": "company",
+   "grade": "A",
+   "w": 3,
+   "hist": [
+    {
+     "asof": "2026-07-27",
+     "win": "2026-H2",
+     "by": "阿斯利康 H1 2026 业绩附表：Data anticipated H2 2026",
+     "src": "https://www.lse.co.uk/rns/AZN/half-year-financial-report-pez2naymgxarqr4.html"
+    },
+    {
+     "asof": "2026-09-16",
+     "win": "2026-Q4",
+     "by": "摩根大通研报（第三方转述）：一项一线肺癌研究的结果在 2026 年第四季度",
+     "src": "https://www.proactiveinvestors.com/companies/news/1098618/astrazeneca-s-news-flow-next-year-could-sustain-drugs-group-beyond-2030-says-leading-bank-1098618.html",
+     "basis": "third"
+    },
+    {
+     "asof": "2026-10-30",
+     "win": "2026-H2",
+     "by": "阿斯利康 9M 2026 业绩：仍在 2026 年下半年",
+     "src": "https://www.astrazeneca.com/media-centre/press-releases/2026/9m-and-q3-2026-results.html"
+    }
+   ],
+   "note": "截至 12-01 未见公布；窗口只剩一个月。",
+   "src": [
+    {
+     "u": "https://www.astrazeneca.com/media-centre/press-releases/2026/9m-and-q3-2026-results.html",
+     "n": "阿斯利康 9M 2026 业绩"
+    }
+   ]
+  },
+  {
+   "id": "harmoni3_sq_tl",
+   "overlay": true,
+   "trial": "harmoni_3_sq",
+   "kind": "readout",
+   "chain": "harmoni3_sq",
+   "q": "依沃西 + 化疗能否在一线鳞状 NSCLC 上击败 K药 + 化疗？",
+   "hist": [
+    {
+     "asof": "2025-10-20",
+     "win": "2026-H2",
+     "by": "Summit Q3 2025：鳞癌队列 2026 上半年入组完成，数据 2026 下半年",
+     "src": "https://www.businesswire.com/news/home/20251020040157/en"
+    },
+    {
+     "asof": "2026-11-04",
+     "win": "2026-Q4",
+     "by": "Summit Q3 2026：主要 PFS 分析所需事件预计 Q4 达到，同时做一次早期 OS 期中",
+     "src": "https://s206.q4cdn.com/652410165/files/doc_news/Summit-Therapeutics-Reports-Financial-Results-and-Operational-Progress-for-the-Third-Quarter-and-Nine-Months-Ended-September-30-2026-2026.pdf"
+    }
+   ],
+   "w": 3
+  },
+  {
+   "id": "harmoni3_sq_ia",
+   "kind": "interim",
+   "chain": "harmoni3_sq",
+   "stage": -1,
+   "drug": "ivonescimab",
+   "trial": "harmoni_3_sq",
+   "family": "HARMONI",
+   "title": "HARMONi-3 鳞癌队列：加做的 PFS 期中分析未达显著",
+   "q": "能否提前在期中分析就证明 PFS 优效？",
+   "win": "2026-Q2",
+   "basis": "company",
+   "grade": "B",
+   "w": 2,
+   "outcome": {
+    "res": "mixed",
+    "text": "期中未达统计学显著，继续到主要分析（主要分析于 2026-11-30 达到）"
+   },
+   "src": [
+    {
+     "u": "https://claude.ai/artifact/Stt3nfQBcDRHgb5Qkkg8dQ",
+     "n": "疾病金字塔 · 临床竞争（HARMONi-3 SQ 条目注释）"
+    }
+   ]
+  },
+  {
+   "id": "harmoni3_sq_os",
+   "kind": "interim",
+   "chain": "harmoni3_sq",
+   "stage": 1,
+   "drug": "ivonescimab",
+   "trial": "harmoni_3_sq",
+   "family": "HARMONI",
+   "title": "HARMONi-3 鳞癌队列：单独一次 OS 期中分析",
+   "q": "鳞癌队列的总生存能否达到统计学显著？（FDA 在 HARMONi 回复函里把 OS 当作关键）",
+   "win": "2027-H1",
+   "basis": "company",
+   "grade": "A",
+   "w": 3,
+   "hist": [
+    {
+     "asof": "2026-11-04",
+     "win": "2027-H1",
+     "by": "Summit Q3 2026：鳞癌队列另一次 OS 期中计划在 2027 上半年",
+     "src": "https://s206.q4cdn.com/652410165/files/doc_news/Summit-Therapeutics-Reports-Financial-Results-and-Operational-Progress-for-the-Third-Quarter-and-Nine-Months-Ended-September-30-2026-2026.pdf"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://s206.q4cdn.com/652410165/files/doc_news/Summit-Therapeutics-Reports-Financial-Results-and-Operational-Progress-for-the-Third-Quarter-and-Nine-Months-Ended-September-30-2026-2026.pdf",
+     "n": "Summit Q3 2026 公告"
+    }
+   ]
+  },
+  {
+   "id": "harmoni3_nsq_tl",
+   "overlay": true,
+   "trial": "harmoni_3_nsq",
+   "kind": "readout",
+   "chain": "harmoni3_nsq",
+   "q": "依沃西 + 化疗能否在一线非鳞 NSCLC（最大的 IO 适应证）上击败 K药 + 化疗？",
+   "win": "2027-H1",
+   "basis": "company",
+   "grade": "A",
+   "w": 3,
+   "hist": [
+    {
+     "asof": "2025-10-20",
+     "win": "未公布",
+     "by": "Summit Q3 2025：非鳞队列预计 2026 下半年入组完成（未给读出时间）",
+     "src": "https://www.businesswire.com/news/home/20251020040157/en"
+    },
+    {
+     "asof": "2026-11-04",
+     "win": "2027-H1",
+     "by": "Summit Q3 2026：非鳞队列 PFS 分析所需事件预计 2027 上半年达到",
+     "src": "https://s206.q4cdn.com/652410165/files/doc_news/Summit-Therapeutics-Reports-Financial-Results-and-Operational-Progress-for-the-Third-Quarter-and-Nine-Months-Ended-September-30-2026-2026.pdf"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://s206.q4cdn.com/652410165/files/doc_news/Summit-Therapeutics-Reports-Financial-Results-and-Operational-Progress-for-the-Third-Quarter-and-Nine-Months-Ended-September-30-2026-2026.pdf",
+     "n": "Summit Q3 2026 公告"
+    }
+   ]
+  },
+  {
+   "id": "harmoni7_enroll",
+   "kind": "enroll",
+   "drug": "ivonescimab",
+   "trial": "harmoni_7",
+   "family": "HARMONI",
+   "chain": "harmoni7",
+   "title": "HARMONi-7 入组完成（依沃西单药 对 K药，一线 PD-L1 高表达）",
+   "q": "单药头对头 K药 的全球试验何时进入等待读出阶段？",
+   "win": "2027",
+   "basis": "company",
+   "grade": "A",
+   "w": 1,
+   "src": [
+    {
+     "u": "https://quartr.com/events/summit-therapeutics-inc-smmt-q3-2026_FkQBrph5",
+     "n": "Summit Q3 2026 业绩摘要"
+    }
+   ]
+  },
+  {
+   "id": "harmonigi3_enroll",
+   "kind": "enroll",
+   "drug": "ivonescimab",
+   "family": "HARMONI",
+   "trial_name": "HARMONi-GI3",
+   "dis": "crc",
+   "setting": "l1",
+   "title": "HARMONi-GI3 入组完成（依沃西 + 化疗 对 贝伐珠单抗 + 化疗，一线结直肠癌，约 900 人）",
+   "q": "PD-1×VEGF 能否在结直肠癌替换贝伐珠单抗？",
+   "win": "2027-Q3",
+   "basis": "company",
+   "grade": "A",
+   "w": 1,
+   "src": [
+    {
+     "u": "https://s206.q4cdn.com/652410165/files/doc_news/Summit-Therapeutics-Reports-Financial-Results-and-Operational-Progress-for-the-Third-Quarter-and-Nine-Months-Ended-September-30-2026-2026.pdf",
+     "n": "Summit Q3 2026 公告"
+    }
+   ]
+  },
+  {
+   "id": "harmoni_crl",
+   "kind": "decision",
+   "region": "us",
+   "drug": "ivonescimab",
+   "trial_name": "HARMONi",
+   "family": "HARMONI",
+   "dis": "nsclc",
+   "sub": "nsclc:egfr",
+   "setting": "l2",
+   "chain": "harmoni_us",
+   "title": "FDA 拒绝依沃西 + 化疗（EGFR 突变、TKI 后 NSCLC）：完全回复函",
+   "q": "PFS 获益而 OS 未显著时，FDA 会不会批？",
+   "date": "2026-11-13",
+   "disclosed": "2026-11-15",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "hist": [
+    {
+     "asof": "2026-01",
+     "win": "2026-11-14",
+     "by": "BLA 受理（Fast Track），PDUFA 目标日 2026-11-14",
+     "src": "https://www.credenceresearch.com/news/fda-rejects-summit-ivonescimab-egfr-mutant-lung-cancer-overall-survival"
+    }
+   ],
+   "outcome": {
+    "res": "crl",
+    "text": "回复函日期 11-13（目标日 11-14 前一天），Summit 11-15 公布。理由：OS 未达统计学显著；93% 的 PFS 事件来自中国患者；中位 PFS 4.4→6.8 个月的获益不足以抵消毒性。该适应证需新的、充分对照的全球试验。"
+   },
+   "src": [
+    {
+     "u": "https://www.fiercepharma.com/pharma/fdas-complete-response-letter-summit-ivonescimab-cites-china-heavy-data-beyond-survival-miss",
+     "n": "Fierce Pharma：回复函内容"
+    },
+    {
+     "u": "https://www.healio.com/news/hematology-oncology/20261116/fda-rejects-ivonescimab-for-egfrmutated-locally-advanced-or-metastatic-nsclc",
+     "n": "Healio"
+    },
+    {
+     "u": "https://www.credenceresearch.com/news/fda-rejects-summit-ivonescimab-egfr-mutant-lung-cancer-overall-survival",
+     "n": "Credence Research"
+    }
+   ]
+  },
+  {
+   "id": "harmoni2_os_tl",
+   "kind": "interim",
+   "drug": "ivonescimab",
+   "trial": "harmoni_2",
+   "family": "HARMONI",
+   "chain": "harmoni2",
+   "title": "HARMONi-2 OS 期中达到统计学显著（依沃西单药 对 K药，中国）",
+   "q": "头对头赢下 PFS 之后，总生存是否也赢？",
+   "date": "2026-09-03",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "outcome": {
+    "res": "pos",
+    "text": "康方公告：预设 OS 期中分析达到关键次要终点，统计学显著"
+   },
+   "moves": [
+    {
+     "t": "9926.HK",
+     "d": "+11.45%",
+     "on": "2026-09-04",
+     "note": "公告次日收盘",
+     "src": "https://wap.stockstar.com/detail/IG2026091500035339"
+    }
+   ],
+   "covers": [
+    "harmoni_2.OS"
+   ],
+   "src": [
+    {
+     "u": "https://m.jiemian.com/article/15064040.html",
+     "n": "界面新闻"
+    },
+    {
+     "u": "https://wap.stockstar.com/detail/IG2026091500035339",
+     "n": "经济观察报（股价）"
+    }
+   ]
+  },
+  {
+   "id": "harmoni2_os_wclc",
+   "kind": "present",
+   "drug": "ivonescimab",
+   "trial": "harmoni_2",
+   "family": "HARMONI",
+   "chain": "harmoni2",
+   "stage": 1,
+   "conf": "wclc26",
+   "title": "HARMONi-2 OS 全文（WCLC 2026）",
+   "q": "OS 获益有多大、在哪些亚组？",
+   "date": "2026-09-13",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "pos",
+    "text": "中位随访约 36 个月：中位 OS 30.8 对 22.6 个月，HR 0.73（0.57–0.95），p=0.009；PD-L1≥50% 亚组死亡风险降 42%",
+    "eps": [
+     {
+      "ep": "OS",
+      "arm": 30.8,
+      "ctrl": 22.6,
+      "hr": 0.73,
+      "lo": 0.57,
+      "hi": 0.95,
+      "unit": "mo"
+     }
+    ]
+   },
+   "src": [
+    {
+     "u": "https://m.jiemian.com/article/15096203.html",
+     "n": "界面新闻（9 月 13 日 WCLC 公布）"
+    },
+    {
+     "u": "https://m.jiemian.com/article/15151821.html",
+     "n": "界面新闻（OS 数字）"
+    },
+    {
+     "u": "https://www.cls.cn/detail/2482283",
+     "n": "财联社"
+    }
+   ],
+   "note": "经济观察报写作 9 月 15 日发布详细数据；按界面新闻取 9 月 13 日"
+  },
+  {
+   "id": "harmoni_gi1",
+   "kind": "interim",
+   "drug": "ivonescimab",
+   "trial_name": "HARMONi-GI1（AK112-309）",
+   "family": "HARMONI",
+   "dis": "btc",
+   "setting": "l1",
+   "title": "HARMONi-GI1 OS 期中达到（依沃西 + 化疗 对 度伐利尤单抗 + 化疗，一线胆道癌）",
+   "q": "PD-1×VEGF 能否在胆道癌上赢过 PD-L1 金标准？",
+   "date": "2026-08-26",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "exp": [
+    {
+     "t": "AZN",
+     "kind": "control"
+    }
+   ],
+   "outcome": {
+    "res": "pos",
+    "text": "IDMC 预设期中分析：OS 主要终点达到，PFS、ORR 关键次要终点均达到"
+   },
+   "src": [
+    {
+     "u": "https://cj.sina.com.cn/articles/view/1733360754/6750fc7202001i1g4",
+     "n": "第一财经"
+    }
+   ]
+  },
+  {
+   "id": "az_summit_equity",
+   "kind": "deal",
+   "drug": "ivonescimab",
+   "title": "阿斯利康 20 亿美元入股 Summit 完成",
+   "q": "大药企押注 PD-1×VEGF 的方式：股权而非授权",
+   "date": "2026-10-05",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "exp": [
+    {
+     "t": "AZN",
+     "kind": "investor"
+    },
+    {
+     "t": "SMMT",
+     "kind": "own"
+    }
+   ],
+   "outcome": {
+    "res": "info",
+    "text": "约 108,955 股可转换优先股（1:1,000 转普通股），折合每股 18.36 美元"
+   },
+   "src": [
+    {
+     "u": "https://s206.q4cdn.com/652410165/files/doc_news/Summit-Therapeutics-Reports-Financial-Results-and-Operational-Progress-for-the-Third-Quarter-and-Nine-Months-Ended-September-30-2026-2026.pdf",
+     "n": "Summit Q3 2026 公告"
+    }
+   ]
+  },
+  {
+   "id": "gotistobart_ia",
+   "kind": "interim",
+   "x": "x_gotistobart",
+   "dis": "nsclc",
+   "title": "gotistobart 关键试验首次期中分析（IDMC 评估）",
+   "q": "BioNTech 的 CTLA-4 抗体能否提前揭盲？不行就等 2027 年下一次分析",
+   "win": "2026-11-03~2026-12-31",
+   "basis": "company",
+   "grade": "A",
+   "w": 2,
+   "hist": [
+    {
+     "asof": "2026-11-03",
+     "win": "2026-11-03~2026-12-31",
+     "by": "BioNTech Q3 2026：年底前 IDMC 评估首次期中，决定揭盲或继续到 2027 年的下一次分析",
+     "src": "https://quartr.com/events/biontech-se-bntx-q3-2026_3enJltGg"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://www.tradingkey.com/news/transcripts/262268294-",
+     "n": "BioNTech Q3 2026 电话会"
+    }
+   ]
+  },
+  {
+   "id": "cagrisema_fda",
+   "kind": "decision",
+   "region": "us",
+   "drug": "cagrisema",
+   "chain": "cagrisema_us",
+   "dis": "obesity",
+   "title": "CagriSema FDA 决定（肥胖）",
+   "q": "第一款 GLP-1 + 胰淀素组合能否在美国获批？",
+   "win": "2026-Q4",
+   "basis": "company",
+   "grade": "B",
+   "w": 3,
+   "hist": [
+    {
+     "asof": "2025-06-22",
+     "win": "2027-Q1",
+     "by": "诺和诺德研发负责人（路透）：大约 2027 年初获批",
+     "src": "https://www.gdnonline.com/Details/1356586"
+    },
+    {
+     "asof": "2025-12-18",
+     "win": "2026",
+     "by": "递交新闻稿：FDA 预计在 2026 年审评",
+     "src": "https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?id=916470"
+    },
+    {
+     "asof": "2026-09-30",
+     "win": "2026-Q4",
+     "by": "诺和诺德公告（2 Minute Medicine 转引）：决定在 2026 年第四季度",
+     "src": "https://www.2minutemedicine.com/?p=83226"
+    }
+   ],
+   "note": "规则核对：2025-12-18 递交，新分子标准审评 12 个月 → 约 2026-12-18，与公司 Q4 指引一致。",
+   "src": [
+    {
+     "u": "https://www.zacks.com/stock/news/2982542/can-cagrisema-help-novo-nordisk-close-the-gap-with-lly-in-obesity",
+     "n": "Zacks：决定预计 2026 年第四季度"
+    },
+    {
+     "u": "https://www.2minutemedicine.com/?p=83226",
+     "n": "2 Minute Medicine FDA 日历"
+    }
+   ]
+  },
+  {
+   "id": "redefine11",
+   "kind": "readout",
+   "drug": "cagrisema",
+   "trial_name": "REDEFINE 11（NCT07011667）",
+   "family": "REDEFINE",
+   "dis": "obesity",
+   "title": "REDEFINE 11 顶线（CagriSema 灵活加量，80 周）",
+   "q": "在 REDEFINE 4 头对头输给替尔泊肽之后，加量能否把差距补上？",
+   "win": "2027-H1",
+   "basis": "third",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://egocap.substack.com/p/the-2027-biotech-readout-list",
+     "n": "The 2027 Biotech Readout List（第三方）"
+    }
+   ]
+  },
+  {
+   "id": "reta_triumph23",
+   "kind": "readout",
+   "drug": "a_lilly_ly3437943",
+   "trial_name": "TRIUMPH-2 / TRIUMPH-3",
+   "family": "TRIUMPH",
+   "dis": "obesity",
+   "chain": "reta_us",
+   "title": "retatrutide TRIUMPH-2、TRIUMPH-3 顶线（肥胖合并 2 型糖尿病 / 心血管病）",
+   "q": "三靶点在最难减重的人群里能减多少？",
+   "date": "2026-07-23",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "outcome": {
+    "res": "pos",
+    "text": "80 周：TRIUMPH-3 最高剂量减重 22.6%，TRIUMPH-2 最高 20.8%、A1C 最多降 1.6%；MACE-3 HR 1.12（0.64–1.96），试验并非为心血管终点设计。礼来称已有完整数据包，计划 2027 年第一季度递交。",
+    "eps": [
+     {
+      "ep": "体重",
+      "arm": -22.6,
+      "ctrl": -3.2,
+      "unit": "%"
+     }
+    ]
+   },
+   "src": [
+    {
+     "u": "https://investor.lilly.com/node/54721",
+     "n": "礼来新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "reta_filing",
+   "kind": "filing",
+   "region": "us",
+   "drug": "a_lilly_ly3437943",
+   "dis": "obesity",
+   "chain": "reta_us",
+   "stage": 1,
+   "title": "retatrutide 向 FDA 递交上市申请",
+   "q": "第一个三靶点减重药何时进入审评？",
+   "win": "2027-Q1",
+   "basis": "company",
+   "grade": "A",
+   "w": 2,
+   "app": "original_cnpv",
+   "hist": [
+    {
+     "asof": "2026-07-23",
+     "win": "2027-Q1",
+     "by": "礼来：计划 2027 年第一季度向 FDA 递交",
+     "src": "https://investor.lilly.com/node/54721"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://investor.lilly.com/node/54721",
+     "n": "礼来新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "maritime1",
+   "kind": "readout",
+   "drug": "a_amgen_maridebart_cafraglutide_amg_",
+   "trial_name": "MARITIME-1（NCT06858839）",
+   "family": "MARITIME",
+   "dis": "obesity",
+   "chain": "maritide_1",
+   "title": "MARITIME-1 顶线（MariTide 每月一次，72 周）",
+   "q": "每月一次的 GLP-1 / GIPR 拮抗能否在减重和耐受上站住？",
+   "pcd": "2027-01",
+   "basis": "registry",
+   "grade": "C",
+   "w": 3,
+   "note": "ClinicalTrials.gov 预计主要完成 2027-01（第三方转引）；顶线按完成日 + 1~4 个月推算。",
+   "src": [
+    {
+     "u": "https://egocap.substack.com/p/the-2027-biotech-readout-list",
+     "n": "The 2027 Biotech Readout List（转引登记）"
+    }
+   ]
+  },
+  {
+   "id": "vanquish1",
+   "kind": "readout",
+   "x": "x_vk2735",
+   "trial_name": "VANQUISH-1（NCT07104500）",
+   "family": "VANQUISH",
+   "dis": "obesity",
+   "chain": "vk2735",
+   "title": "VANQUISH-1 顶线（VK2735 皮下每周，无糖尿病肥胖）",
+   "q": "独立公司里最大的肥胖读出：能否对标替尔泊肽？",
+   "pcd": "2027-07",
+   "basis": "registry",
+   "grade": "C",
+   "w": 3,
+   "note": "登记的主要完成日 2027-07（第三方转引）；顶线按 + 1~4 个月推算。",
+   "src": [
+    {
+     "u": "https://egocap.substack.com/p/the-2027-biotech-readout-list",
+     "n": "The 2027 Biotech Readout List（转引登记）"
+    }
+   ]
+  },
+  {
+   "id": "sactmt_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "drug": "a_merck_mk_2870",
+   "trial_name": "TroFuse-005",
+   "family": "TROFUSE",
+   "dis": "endometrial",
+   "setting": "l2",
+   "title": "sac-TMT 美国首个 FDA 决定（子宫内膜癌，优先审评）",
+   "q": "默沙东 / 科伦博泰的 TROP2 ADC 能否在美国拿下首个适应证？",
+   "date": "2027-06-15",
+   "basis": "official",
+   "grade": "B",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www.zacks.com/stock/news/3019671",
+     "n": "Zacks：默沙东 Q3 2026 电话会（目标日 2027-06-15）"
+    }
+   ]
+  },
+  {
+   "id": "anitocel_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_anitocel",
+   "dis": "mm",
+   "setting": "l3",
+   "title": "anito-cel FDA 决定（复发 / 难治多发性骨髓瘤，四线及以后）",
+   "q": "第二款 BCMA CAR-T 能否在美国上市，与西达基奥仑赛竞争？",
+   "date": "2026-12-23",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "hist": [
+    {
+     "asof": "2026-02-23",
+     "win": "2026-12-23",
+     "by": "吉利德与 Arcellx 公告 PDUFA 目标日",
+     "src": "https://www.2minutemedicine.com/?p=83226"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://finviz.com/news/421542/a-run-of-fda-target-dates-fills-the-biotech-calendar-from-late-november-to-year-end",
+     "n": "PR Newswire 汇总（吉利德 Q3 公告原文）"
+    },
+    {
+     "u": "https://www.2minutemedicine.com/?p=83226",
+     "n": "2 Minute Medicine"
+    }
+   ]
+  },
+  {
+   "id": "lorundrostat_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_lorundrostat",
+   "dis": "htn",
+   "title": "lorundrostat FDA 决定（高血压）",
+   "q": "第二款醛固酮合酶抑制剂能否跟上阿斯利康的 Baxfendy？",
+   "date": "2026-12-22",
+   "basis": "official",
+   "grade": "B",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://visionlifesciences.com/insights/pdufa-calendar",
+     "n": "VLS PDUFA 日历（核对公司公告）"
+    },
+    {
+     "u": "https://xtalks.com/5-clinical-trials-to-watch-in-2027-4985/",
+     "n": "Xtalks"
+    }
+   ]
+  },
+  {
+   "id": "relutrigine_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_relutrigine",
+   "dis": "epilepsy",
+   "title": "relutrigine FDA 决定（SCN2A / SCN8A 发育性癫痫性脑病）",
+   "q": "延长 3 个月之后能否获批？",
+   "date": "2026-12-27",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "hist": [
+    {
+     "asof": "≤2026-06-29",
+     "win": "2026-09-27",
+     "by": "原目标日 2026-09-27（优先审评；受理日未核）",
+     "src": "https://www.neurologylive.com/view/fda-pdufa-watch-neurology-decisions-track-through-late-september"
+    },
+    {
+     "asof": "2026-06-29",
+     "win": "2026-12-27",
+     "by": "FDA 认定补充分析为重大修订，延长 3 个月",
+     "src": "https://www.neurologylive.com/view/fda-pdufa-watch-neurology-decisions-track-through-late-september"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://checkrare.com/2026-orphan-drugs-pdufa-dates-and-fda-approvals/",
+     "n": "CheckRare"
+    }
+   ]
+  },
+  {
+   "id": "ulixacaltamide_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_ulixacaltamide",
+   "dis": "et",
+   "title": "ulixacaltamide FDA 决定（特发性震颤）",
+   "q": "Praxis 第二个 NDA 能否获批？",
+   "date": "2027-01-29",
+   "basis": "official",
+   "grade": "B",
+   "w": 1,
+   "src": [
+    {
+     "u": "https://visionlifesciences.com/insights/pdufa-calendar",
+     "n": "VLS PDUFA 日历"
+    }
+   ]
+  },
+  {
+   "id": "zanza_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_zanzalintinib",
+   "dis": "crc",
+   "setting": "l3",
+   "title": "zanzalintinib + 阿替利珠单抗 FDA 决定（经治转移性结直肠癌）",
+   "q": "STELLAR-303（OS 10.9 对 9.4 个月，HR 0.80）能否支撑获批？",
+   "date": "2027-03-03",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "hist": [
+    {
+     "asof": "2026-02",
+     "win": "2026-12-03",
+     "by": "NDA 受理，标准审评，目标日 2026-12-03",
+     "src": "https://www.targetedonc.com/view/fda-delays-decision-on-zanzalintinib-combo-for-mcrc"
+    },
+    {
+     "asof": "2026-09-10",
+     "win": "2027-03-03",
+     "by": "FDA 认定更新数据为重大修订，延长 3 个月",
+     "src": "https://www.onclive.com/view/fda-extends-review-period-for-zanzalintinib-plus-atezolizumab-nda-in-pretreated-mcrc"
+    }
+   ],
+   "moves": [
+    {
+     "t": "EXEL",
+     "d": "−3.5%",
+     "on": "2026-09-11",
+     "note": "延长公告后盘前",
+     "src": "https://finviz.com/news/391244/exelixis-shares-fall-35-as-fda-extends-zanzalintinib-review-by-three-months"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://www.onclive.com/view/fda-extends-review-period-for-zanzalintinib-plus-atezolizumab-nda-in-pretreated-mcrc",
+     "n": "OncLive"
+    }
+   ],
+   "exp": [
+    {
+     "t": "ROG",
+     "kind": "partner",
+     "why": "联用药阿替利珠单抗（罗氏）"
+    }
+   ]
+  },
+  {
+   "id": "zipalertinib_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "drug": "zipalertinib",
+   "dis": "nsclc",
+   "sub": "nsclc:egfr_ex20",
+   "setting": "l2",
+   "trial_name": "REZILIENT1",
+   "title": "zipalertinib FDA 决定（EGFR 20 外显子插入，经治）",
+   "q": "又一款 ex20ins 口服药能否获批，与舒沃替尼、埃万妥单抗竞争？",
+   "date": "2027-02-27",
+   "basis": "official",
+   "grade": "B",
+   "w": 2,
+   "exp": [
+    {
+     "t": "CGEM",
+     "kind": "own"
+    },
+    {
+     "t": "4578.T",
+     "kind": "own"
+    },
+    {
+     "t": "688192.SH",
+     "kind": "rival"
+    },
+    {
+     "t": "JNJ",
+     "kind": "rival"
+    }
+   ],
+   "outcome": null,
+   "note": "REZILIENT1 IIb：确认 ORR 35%，中位缓解持续 8.8 个月（176 例经治患者）。",
+   "src": [
+    {
+     "u": "https://www.managedhealthcareexecutive.com/view/fda-sets-target-date-for-zipalertinib-for-advanced-lung-cancer",
+     "n": "Managed Healthcare Executive"
+    }
+   ]
+  },
+  {
+   "id": "tozorakimab_copd",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_tozorakimab",
+   "dis": "copd",
+   "title": "tozorakimab FDA 决定（COPD）",
+   "q": "IL-33 抗体能否进入 COPD 生物制剂市场？",
+   "win": "2027-Q1",
+   "basis": "third",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www.zacks.com/stock/news/2991905",
+     "n": "Zacks（第三方）"
+    }
+   ]
+  },
+  {
+   "id": "zasocitinib_nda",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_zasocitinib",
+   "dis": "psoriasis",
+   "title": "zasocitinib FDA 决定（中重度斑块状银屑病，优先审评）",
+   "q": "口服 TYK2 能否在银屑病挑战注射生物制剂？",
+   "win": "2027-Q1",
+   "basis": "company",
+   "grade": "B",
+   "w": 2,
+   "exp": [
+    {
+     "t": "BMY",
+     "kind": "rival"
+    },
+    {
+     "t": "JNJ",
+     "kind": "rival"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://www.2minutemedicine.com/?p=83226",
+     "n": "2 Minute Medicine（武田 2026-09-14 公告）"
+    }
+   ]
+  },
+  {
+   "id": "zrostudirsen_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_zrostudirsen",
+   "dis": "dmd",
+   "title": "z-rostudirsen FDA 决定（DMD 51 外显子跳跃，加速批准）",
+   "q": "新一代外显子跳跃能否获加速批准？",
+   "date": "2027-01-21",
+   "basis": "official",
+   "grade": "B",
+   "w": 2,
+   "exp": [
+    {
+     "t": "SRPT",
+     "kind": "rival"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://visionlifesciences.com/insights/pdufa-calendar",
+     "n": "VLS PDUFA 日历"
+    }
+   ]
+  },
+  {
+   "id": "infigratinib_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_infigratinib",
+   "dis": "achondroplasia",
+   "title": "口服 infigratinib FDA 决定（软骨发育不全，优先审评）",
+   "q": "口服药能否挑战 Voxzogo 的注射方案？",
+   "date": "2027-02-04",
+   "basis": "official",
+   "grade": "B",
+   "w": 2,
+   "exp": [
+    {
+     "t": "BMRN",
+     "kind": "rival"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://finviz.com/news/421542/a-run-of-fda-target-dates-fills-the-biotech-calendar-from-late-november-to-year-end",
+     "n": "PR Newswire 汇总（BridgeBio 公告）"
+    }
+   ]
+  },
+  {
+   "id": "povetacicept_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "drug_name": "povetacicept",
+   "dis": "igan",
+   "title": "povetacicept FDA 决定（IgA 肾病，加速批准）",
+   "q": "BAFF + APRIL 双抑制能否获加速批准？",
+   "date": "2026-11-30",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "exp": [
+    {
+     "t": "VRTX",
+     "kind": "own"
+    }
+   ],
+   "outcome": {
+    "res": "pending",
+    "text": "目标日已过，截至 12-01 本页未核到 FDA 决定"
+   },
+   "src": [
+    {
+     "u": "https://www.businesswire.com/news/home/20260601424914/en",
+     "n": "Vertex：BLA 受理与目标日"
+    }
+   ]
+  },
+  {
+   "id": "neladalkib_appr",
+   "kind": "decision",
+   "region": "us",
+   "drug": "a_gsk_nvl_655",
+   "dis": "nsclc",
+   "sub": "nsclc:alk",
+   "setting": "l2",
+   "title": "FDA 批准 neladalkib（ALK 阳性、ALK TKI 经治 NSCLC）",
+   "q": "下一代 ALK 抑制剂能否获批？",
+   "date": "2026-11-17",
+   "basis": "official",
+   "grade": "B",
+   "w": 2,
+   "hist": [
+    {
+     "asof": "2026-05-27",
+     "win": "2026-11-27",
+     "by": "NDA 优先审评受理，目标日 2026-11-27",
+     "src": "https://www.2minutemedicine.com/?p=83226"
+    }
+   ],
+   "outcome": {
+    "res": "approved",
+    "text": "比目标日提前 10 天获批"
+   },
+   "src": [
+    {
+     "u": "https://www.2minutemedicine.com/?p=83226",
+     "n": "2 Minute Medicine"
+    }
+   ]
+  },
+  {
+   "id": "gsk_nuvalent",
+   "kind": "deal",
+   "drug": "a_gsk_nvl_655",
+   "title": "GSK 106 亿美元收购 Nuvalent（每股 124 美元现金）",
+   "q": "下一代 ALK / ROS1 抑制剂的价值由谁兑现？",
+   "date": "2026-06-09",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "exp": [
+    {
+     "t": "GSK",
+     "kind": "own"
+    }
+   ],
+   "outcome": {
+    "res": "info",
+    "text": "较前一交易日收盘溢价约 40%；已完成要约收购"
+   },
+   "src": [
+    {
+     "u": "https://www.gsk.com/media/a0fpqxpd/nashville-sea-final.pdf",
+     "n": "GSK 公告"
+    },
+    {
+     "u": "https://www.pharmexec.com/view/gsk-enters-10-billion-agreement-acquire-nuvalent-inc",
+     "n": "PharmExec"
+    }
+   ]
+  },
+  {
+   "id": "giredestrant_appr",
+   "kind": "decision",
+   "region": "us",
+   "drug_name": "giredestrant",
+   "dis": "breast",
+   "sub": "breast:hr",
+   "setting": "adj",
+   "title": "FDA 批准 giredestrant（ER 阳性早期乳腺癌，降低复发风险）",
+   "q": "口服 SERD 能否进入早期辅助治疗？",
+   "date": "2026-11-16",
+   "basis": "official",
+   "grade": "B",
+   "w": 2,
+   "exp": [
+    {
+     "t": "ROG",
+     "kind": "own"
+    },
+    {
+     "t": "AZN",
+     "kind": "class"
+    },
+    {
+     "t": "LLY",
+     "kind": "class"
+    }
+   ],
+   "outcome": {
+    "res": "approved",
+    "text": "获批（目标日列为 11-30）"
+   },
+   "src": [
+    {
+     "u": "https://www.2minutemedicine.com/?p=83226",
+     "n": "2 Minute Medicine"
+    }
+   ]
+  },
+  {
+   "id": "tb02_readout",
+   "overlay": true,
+   "trial": "tropion_breast02",
+   "kind": "readout",
+   "chain": "dato_tnbc",
+   "q": "IO 不适用的一线三阴乳腺癌，TROP2 ADC 能否同时延长 PFS 和 OS？",
+   "date": "2025-10-19",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "conf": "esmo25",
+   "outcome": {
+    "res": "pos",
+    "text": "ESMO 2025 LBA21：中位 OS 23.7 对 18.7 个月，HR 0.79（0.64–0.98）；中位 PFS 10.8 对 5.6 个月，HR 0.57（0.47–0.69）",
+    "eps": [
+     {
+      "ep": "OS",
+      "arm": 23.7,
+      "ctrl": 18.7,
+      "hr": 0.79,
+      "lo": 0.64,
+      "hi": 0.98,
+      "unit": "mo"
+     },
+     {
+      "ep": "PFS",
+      "arm": 10.8,
+      "ctrl": 5.6,
+      "hr": 0.57,
+      "lo": 0.47,
+      "hi": 0.69,
+      "unit": "mo"
+     }
+    ]
+   },
+   "src": [
+    {
+     "u": "https://www.astrazeneca.com/media-centre/press-releases/2025/datroway-demonstrated-an-unprecedented-median-overall-survival-improvement-of-five-months-vs-chemotherapy-as-1st-line-treatment-for-patients-with-metastatic-triple-negative-breast-cancer-for-whom-immunotherapy-was-not-an-option-in-tropion-breast02.html",
+     "n": "阿斯利康新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "dato_tnbc_appr",
+   "kind": "decision",
+   "region": "us",
+   "drug": "datopotamab_deruxtecan",
+   "trial": "tropion_breast02",
+   "dis": "breast",
+   "sub": "breast:tnbc",
+   "setting": "l1",
+   "chain": "dato_tnbc",
+   "stage": 2,
+   "title": "FDA 批准 Datroway 一线三阴乳腺癌（不适合免疫治疗）",
+   "q": "首个获批一线 TNBC 的 TROP2 ADC",
+   "date": "2026-05-22",
+   "basis": "official",
+   "grade": "B",
+   "w": 2,
+   "exp": [
+    {
+     "t": "GILD",
+     "kind": "rival"
+    }
+   ],
+   "outcome": {
+    "res": "approved",
+    "text": "获批"
+   },
+   "src": [
+    {
+     "u": "https://www.mskcc.org/clinical-updates/landmark-study-makes-dato-dxd-first-line-in-hard-to-treat-triple-negative-breast-cancer",
+     "n": "MSK"
+    }
+   ]
+  },
+  {
+   "id": "nrdl26_nego",
+   "kind": "nrdl",
+   "region": "cn",
+   "title": "2026 年医保目录现场谈判",
+   "q": "哪些创新药能进入 2027 年起执行的医保目录？",
+   "win": "2026-09-05~2026-09-08",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "chain": "nrdl26",
+   "outcome": {
+    "res": "info",
+    "text": "124 个目录外药品入围谈判竞价，12 个药品入围商保创新药目录价格协商；比往年（10 月底 / 11 月初）提前约两个月"
+   },
+   "src": [
+    {
+     "u": "https://fund.eastmoney.com/a/202609093869222380.html",
+     "n": "央视新闻（东方财富转载）"
+    },
+    {
+     "u": "https://finance.ifeng.com/c/8wKTZxzVDf3",
+     "n": "经济观察报"
+    }
+   ]
+  },
+  {
+   "id": "nrdl26_pub",
+   "kind": "nrdl",
+   "region": "cn",
+   "title": "2026 年版国家医保目录与商保创新药目录公布",
+   "q": "结果与 2027-01-01 起执行",
+   "date": "2026-11-14",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "chain": "nrdl26",
+   "stage": 1,
+   "exp": [
+    {
+     "t": "600276.SH",
+     "kind": "own"
+    },
+    {
+     "t": "6990.HK",
+     "kind": "own"
+    },
+    {
+     "t": "688506.SH",
+     "kind": "own"
+    },
+    {
+     "t": "688578.SH",
+     "kind": "own"
+    },
+    {
+     "t": "688180.SH",
+     "kind": "own"
+    },
+    {
+     "t": "600196.SH",
+     "kind": "own"
+    }
+   ],
+   "outcome": {
+    "res": "pos",
+    "text": "新增 107 种药（51 个 1 类创新药），调出 34 种；商保创新药目录新增 12 种。上表公司已公告产品或新适应证进入：恒瑞多款、科伦博泰两款产品三项适应证、百利天恒 iza-bren（上市首年即纳入）、艾力斯伏美替尼 ex20 二线、君实特瑞普利单抗联合维迪西妥单抗（尿路上皮癌）、复星医药"
+   },
+   "src": [
+    {
+     "u": "https://www.shobserver.cn/sgh/detail?id=4094195",
+     "n": "上观新闻"
+    },
+    {
+     "u": "https://www.cls.cn/detail/2534694",
+     "n": "财联社（公司公告汇总）"
+    },
+    {
+     "u": "https://news.10jqka.com.cn/20261115/c681830992.shtml",
+     "n": "科伦博泰"
+    },
+    {
+     "u": "https://wap.eastmoney.com/a/202611143931353556.html",
+     "n": "百利天恒"
+    }
+   ]
+  },
+  {
+   "id": "nrdl25_pub",
+   "kind": "nrdl",
+   "region": "cn",
+   "title": "2025 年版国家医保目录与首版商保创新药目录公布",
+   "q": "2026-01-01 起执行",
+   "date": "2025-12-07",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "info",
+    "text": "新增 114 种（50 个 1 类创新药），谈判成功率 88%；首版商保创新药目录 19 种"
+   },
+   "src": [
+    {
+     "u": "https://www.thepaper.cn/newsDetail_forward_32127374",
+     "n": "澎湃新闻"
+    }
+   ]
+  },
+  {
+   "id": "nrdl27_plan",
+   "kind": "nrdl",
+   "region": "cn",
+   "title": "2027 年医保目录调整工作方案",
+   "q": "申报范围、截止日（往年以当年 6 月 30 日前获批为界）",
+   "win": "2027-06~2027-07",
+   "basis": "history",
+   "grade": "C",
+   "w": 1,
+   "chain": "nrdl27",
+   "src": [
+    {
+     "u": "https://finance.ifeng.com/c/8wKTZxzVDf3",
+     "n": "经济观察报（2026 年流程）"
+    }
+   ]
+  },
+  {
+   "id": "nrdl27_nego",
+   "kind": "nrdl",
+   "region": "cn",
+   "title": "2027 年医保目录现场谈判",
+   "q": "谁能进 2028 年版目录",
+   "win": "2027-09~2027-11",
+   "basis": "history",
+   "grade": "C",
+   "w": 2,
+   "chain": "nrdl27",
+   "stage": 1,
+   "note": "2026 年在 9 月上旬，此前两年在 10 月底 / 11 月初",
+   "src": [
+    {
+     "u": "https://finance.ifeng.com/c/8wKTZxzVDf3",
+     "n": "经济观察报"
+    }
+   ]
+  },
+  {
+   "id": "nrdl27_pub",
+   "kind": "nrdl",
+   "region": "cn",
+   "title": "2027 年版国家医保目录公布",
+   "q": "2028-01-01 起执行",
+   "win": "2027-11~2027-12",
+   "basis": "history",
+   "grade": "C",
+   "w": 2,
+   "chain": "nrdl27",
+   "stage": 2,
+   "note": "2025 版 12-07、2026 版 11-14 公布",
+   "src": [
+    {
+     "u": "https://www.shobserver.cn/sgh/detail?id=4094195",
+     "n": "上观新闻"
+    }
+   ]
+  },
+  {
+   "id": "cms_ipay28_list",
+   "kind": "cms",
+   "region": "us",
+   "title": "CMS 公布第三轮药价谈判清单（15 个药，首次含 Part B）",
+   "q": "哪些药 2028 年起执行谈判价",
+   "date": "2026-01-27",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "chain": "ipay28",
+   "outcome": {
+    "res": "info",
+    "text": "15 个 Part B / D 药品，另选 1 个已谈判药物重新谈判；含度拉糖肽（Trulicity）"
+   },
+   "exp": [
+    {
+     "t": "LLY",
+     "kind": "own"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://www.cms.gov/newsroom/press-releases/cms-announces-selection-drugs-third-cycle-medicare-drug-price-negotiation-program-including-first",
+     "n": "CMS"
+    },
+    {
+     "u": "https://www.healthaffairs.org/content/forefront/analyzing-drugs-selected-2028-medicare-drug-price-negotiation-cycle",
+     "n": "Health Affairs"
+    }
+   ]
+  },
+  {
+   "id": "cms_ipay28_mfp",
+   "kind": "cms",
+   "region": "us",
+   "title": "第三轮谈判价格（MFP）法定公布截止",
+   "q": "2028 年起执行的价格",
+   "date": "2026-11-30",
+   "basis": "statutory",
+   "grade": "A",
+   "w": 2,
+   "chain": "ipay28",
+   "stage": 1,
+   "outcome": {
+    "res": "pending",
+    "text": "法定截止日；本页尚未核到公布内容"
+   },
+   "src": [
+    {
+     "u": "https://becarispublishing.com/doi/10.5555/08a46fe5-52bc-4ca5-9f98-ccc0399325f8",
+     "n": "时间线说明"
+    }
+   ]
+  },
+  {
+   "id": "cms_final_rule",
+   "kind": "cms",
+   "region": "us",
+   "title": "CMS 发布 2029 年及以后药价谈判最终规则",
+   "q": "第四轮起的规则",
+   "date": "2026-11-05",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "src": [
+    {
+     "u": "https://www.hlc.com/en/publications/cms-issues-final-rule-for-the-iras-drug-price-negotiation-program-for-ipay-2029-and-beyond",
+     "n": "HLC"
+    }
+   ]
+  },
+  {
+   "id": "cms_ipay29_list",
+   "kind": "cms",
+   "region": "us",
+   "title": "CMS 公布第四轮药价谈判清单（最多 20 个，Part B / D）",
+   "q": "哪些高支出药 2029 年起执行谈判价",
+   "date": "2027-02-01",
+   "basis": "statutory",
+   "grade": "A",
+   "w": 3,
+   "chain": "ipay29",
+   "src": [
+    {
+     "u": "https://www.cms.gov/files/document/negotiation-program-final-rule-timeline.pdf",
+     "n": "CMS 时间线"
+    }
+   ]
+  },
+  {
+   "id": "cms_ipay29_end",
+   "kind": "cms",
+   "region": "us",
+   "title": "第四轮谈判期结束",
+   "q": "",
+   "date": "2027-11-01",
+   "basis": "statutory",
+   "grade": "A",
+   "w": 1,
+   "chain": "ipay29",
+   "stage": 1,
+   "src": [
+    {
+     "u": "https://www.cms.gov/files/document/mdpnp-nprm-milestones.pdf",
+     "n": "CMS 里程碑"
+    }
+   ]
+  },
+  {
+   "id": "cms_ipay29_mfp",
+   "kind": "cms",
+   "region": "us",
+   "title": "第四轮谈判价格公布截止",
+   "q": "2029 年起执行的价格",
+   "date": "2027-11-30",
+   "basis": "statutory",
+   "grade": "A",
+   "w": 2,
+   "chain": "ipay29",
+   "stage": 2,
+   "src": [
+    {
+     "u": "https://www.cms.gov/files/document/mdpnp-nprm-milestones.pdf",
+     "n": "CMS 里程碑"
+    }
+   ]
+  },
+  {
+   "id": "lly_q4_25",
+   "kind": "earnings",
+   "title": "礼来 2025 年第四季度业绩与 2026 年指引",
+   "q": "",
+   "date": "2026-02-04",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "exp": [
+    {
+     "t": "LLY",
+     "kind": "own"
+    }
+   ],
+   "outcome": {
+    "res": "pos",
+    "text": "2026 年收入指引 800–830 亿美元；第四季度收入 193 亿美元，超预期"
+   },
+   "moves": [
+    {
+     "t": "LLY",
+     "d": "+7%",
+     "on": "2026-02-04",
+     "note": "盘前",
+     "src": "https://www.businessday.co.za/world/international-companies/2026-02-04-eli-lilly-beats-estimates-and-forecasts-strong-2026-as-obesity-drug-demand-surges/"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://in.marketscreener.com/quote/stock/ELI-LILLY-AND-COMPANY-13401/calendar/",
+     "n": "MarketScreener 日历"
+    }
+   ]
+  },
+  {
+   "id": "nvo_fy25",
+   "kind": "earnings",
+   "title": "诺和诺德 2025 年业绩与 2026 年指引",
+   "q": "",
+   "date": "2026-02-03",
+   "basis": "official",
+   "grade": "B",
+   "w": 2,
+   "exp": [
+    {
+     "t": "NVO",
+     "kind": "own"
+    }
+   ],
+   "outcome": {
+    "res": "neg",
+    "text": "预计 2026 年销售下降 5%–13%（价格压力）"
+   },
+   "moves": [
+    {
+     "t": "NVO",
+     "d": "逾 −20%",
+     "on": "2026-02-04",
+     "note": "截至 02-04 的 5 个交易日累计，含指引公布前",
+     "src": "https://finance.yahoo.com/news/eli-lilly-stock-surges-after-company-touts-strong-sales-outlook-as-rival-novo-nordisk-continues-plunge-191141074.html"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://finance.yahoo.com/news/eli-lilly-stock-surges-after-company-touts-strong-sales-outlook-as-rival-novo-nordisk-continues-plunge-191141074.html",
+     "n": "Yahoo Finance"
+    }
+   ]
+  },
+  {
+   "id": "azn_q3_26",
+   "kind": "earnings",
+   "title": "阿斯利康 9M / Q3 2026 业绩",
+   "q": "",
+   "date": "2026-10-30",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "exp": [
+    {
+     "t": "AZN",
+     "kind": "own"
+    }
+   ],
+   "outcome": {
+    "res": "info",
+    "text": "年内 12 项 III 期阳性；2027 年有 20 多项关键 III 期读出"
+   },
+   "src": [
+    {
+     "u": "https://www.astrazeneca.com/media-centre/press-releases/2026/9m-and-q3-2026-results.html",
+     "n": "阿斯利康"
+    }
+   ]
+  },
+  {
+   "id": "mrk_q3_26",
+   "kind": "earnings",
+   "title": "默沙东 2026 年第三季度业绩",
+   "q": "",
+   "date": "2026-10-30",
+   "basis": "official",
+   "grade": "B",
+   "w": 1,
+   "exp": [
+    {
+     "t": "MRK",
+     "kind": "own"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://www.marketbeat.com/instant-alerts/transcript-merck-co-inc-q3-earnings-call-highlights-2026-10-30/",
+     "n": "MarketBeat"
+    }
+   ]
+  },
+  {
+   "id": "amgn_q3_26",
+   "kind": "earnings",
+   "title": "安进 2026 年第三季度业绩",
+   "q": "",
+   "date": "2026-11-03",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "exp": [
+    {
+     "t": "AMGN",
+     "kind": "own"
+    }
+   ],
+   "outcome": {
+    "res": "info",
+    "text": "两项 MariTide 睡眠呼吸暂停 III 期完成入组"
+   },
+   "src": [
+    {
+     "u": "https://www.tradingkey.com/news/transcripts/262270426-",
+     "n": "电话会摘要"
+    }
+   ]
+  },
+  {
+   "id": "bntx_q3_26",
+   "kind": "earnings",
+   "title": "BioNTech 2026 年第三季度业绩",
+   "q": "",
+   "date": "2026-11-03",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "exp": [
+    {
+     "t": "BNTX",
+     "kind": "own"
+    }
+   ],
+   "outcome": {
+    "res": "info",
+    "text": "含 BMS 合作款 6.13 亿欧元；年底前 7 项 pumitamig 全球关键试验在进行"
+   },
+   "src": [
+    {
+     "u": "https://finviz.com/news/414016/biontech-announces-third-quarter-2026-financial-results-and-corporate-update",
+     "n": "BioNTech 公告"
+    }
+   ]
+  },
+  {
+   "id": "smmt_q3_26",
+   "kind": "earnings",
+   "title": "Summit 2026 年第三季度业绩与指引更新",
+   "q": "",
+   "date": "2026-11-04",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "exp": [
+    {
+     "t": "SMMT",
+     "kind": "own"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://s206.q4cdn.com/652410165/files/doc_news/Summit-Therapeutics-Reports-Financial-Results-and-Operational-Progress-for-the-Third-Quarter-and-Nine-Months-Ended-September-30-2026-2026.pdf",
+     "n": "Summit"
+    }
+   ]
+  },
+  {
+   "id": "lly_q4_26",
+   "kind": "earnings",
+   "title": "礼来 2026 年第四季度业绩与 2027 年指引",
+   "q": "Foundayo 放量、2027 年指引",
+   "win": "2027-02-01~2027-02-05",
+   "basis": "history",
+   "grade": "C",
+   "w": 2,
+   "exp": [
+    {
+     "t": "LLY",
+     "kind": "own"
+    }
+   ],
+   "note": "去年同期 2026-02-04；第三方估计 2027-02-02，待公司确认",
+   "src": [
+    {
+     "u": "https://www.financecalendar.com/?p=3014",
+     "n": "第三方估计"
+    },
+    {
+     "u": "https://in.marketscreener.com/quote/stock/ELI-LILLY-AND-COMPANY-13401/calendar/",
+     "n": "去年同期"
+    }
+   ]
+  },
+  {
+   "id": "nvo_fy26",
+   "kind": "earnings",
+   "title": "诺和诺德 2026 年业绩与 2027 年指引",
+   "q": "价格压力之后的 2027 年指引",
+   "win": "2027-02-01~2027-02-10",
+   "basis": "history",
+   "grade": "C",
+   "w": 2,
+   "exp": [
+    {
+     "t": "NVO",
+     "kind": "own"
+    }
+   ],
+   "note": "去年同期 2026-02-03",
+   "src": [
+    {
+     "u": "https://finance.yahoo.com/news/eli-lilly-stock-surges-after-company-touts-strong-sales-outlook-as-rival-novo-nordisk-continues-plunge-191141074.html",
+     "n": "去年同期"
+    }
+   ]
+  },
+  {
+   "id": "azn_fy26",
+   "kind": "earnings",
+   "title": "阿斯利康 2026 年全年业绩",
+   "q": "",
+   "win": "2027-02",
+   "basis": "history",
+   "grade": "C",
+   "w": 1,
+   "exp": [
+    {
+     "t": "AZN",
+     "kind": "own"
+    }
+   ],
+   "note": "往年在 2 月上中旬",
+   "src": [
+    {
+     "u": "https://www.astrazeneca.com/media-centre/press-releases/2026/9m-and-q3-2026-results.html",
+     "n": "阿斯利康投资者关系"
+    }
+   ]
+  },
+  {
+   "id": "mrk_q4_26",
+   "kind": "earnings",
+   "title": "默沙东 2026 年第四季度业绩",
+   "q": "",
+   "win": "2027-02",
+   "basis": "history",
+   "grade": "C",
+   "w": 1,
+   "exp": [
+    {
+     "t": "MRK",
+     "kind": "own"
+    }
+   ],
+   "note": "往年在 1 月底至 2 月初",
+   "src": [
+    {
+     "u": "https://www.marketbeat.com/instant-alerts/transcript-merck-co-inc-q3-earnings-call-highlights-2026-10-30/",
+     "n": "上一季日期"
+    }
+   ]
+  },
+  {
+   "id": "bntx_q4_26",
+   "kind": "earnings",
+   "title": "BioNTech 2026 年第四季度业绩",
+   "q": "",
+   "date": "2027-03-02",
+   "basis": "third",
+   "grade": "C",
+   "w": 1,
+   "exp": [
+    {
+     "t": "BNTX",
+     "kind": "own"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://www.roic.ai/quote/BNTX/transcripts",
+     "n": "第三方日历"
+    }
+   ]
+  },
+  {
+   "id": "akeso_fy26",
+   "kind": "earnings",
+   "title": "康方生物 2026 年度业绩",
+   "q": "医保放量后的第一份全年数字",
+   "win": "2027-03",
+   "basis": "statutory",
+   "grade": "A",
+   "w": 2,
+   "exp": [
+    {
+     "t": "9926.HK",
+     "kind": "own"
+    }
+   ],
+   "note": "港交所上市规则：年度业绩须在财年结束后 3 个月内（3 月 31 日前）公布",
+   "src": [
+    {
+     "u": "",
+     "n": "港交所主板上市规则第 13.49(1) 条（年度业绩须在财年结束后三个月内公布）"
+    }
+   ]
+  },
+  {
+   "id": "kelun_fy26",
+   "kind": "earnings",
+   "title": "科伦博泰 2026 年度业绩",
+   "q": "",
+   "win": "2027-03",
+   "basis": "statutory",
+   "grade": "A",
+   "w": 1,
+   "exp": [
+    {
+     "t": "6990.HK",
+     "kind": "own"
+    }
+   ],
+   "note": "港股年度业绩 3 月 31 日前",
+   "src": [
+    {
+     "u": "",
+     "n": "港交所主板上市规则第 13.49(1) 条（年度业绩须在财年结束后三个月内公布）"
+    }
+   ]
+  },
+  {
+   "id": "innovent_fy26",
+   "kind": "earnings",
+   "title": "信达生物 2026 年度业绩",
+   "q": "",
+   "win": "2027-03",
+   "basis": "statutory",
+   "grade": "A",
+   "w": 1,
+   "exp": [
+    {
+     "t": "1801.HK",
+     "kind": "own"
+    }
+   ],
+   "note": "港股年度业绩 3 月 31 日前",
+   "src": [
+    {
+     "u": "",
+     "n": "港交所主板上市规则第 13.49(1) 条（年度业绩须在财年结束后三个月内公布）"
+    }
+   ]
+  },
+  {
+   "id": "hengrui_fy26",
+   "kind": "earnings",
+   "title": "恒瑞医药 2026 年年报",
+   "q": "",
+   "win": "2027-03~2027-04",
+   "basis": "statutory",
+   "grade": "A",
+   "w": 1,
+   "exp": [
+    {
+     "t": "600276.SH",
+     "kind": "own"
+    }
+   ],
+   "note": "A 股年报须在 4 月 30 日前披露；H 股年度业绩 3 月 31 日前",
+   "src": [
+    {
+     "u": "",
+     "n": "港交所主板上市规则第 13.49(1) 条；《证券法》第七十九条（年报在会计年度结束后四个月内）"
+    }
+   ]
+  },
+  {
+   "id": "smmt_fy26",
+   "kind": "earnings",
+   "title": "Summit 2026 年全年业绩",
+   "q": "",
+   "win": "2027-02~2027-03",
+   "basis": "history",
+   "grade": "C",
+   "w": 1,
+   "exp": [
+    {
+     "t": "SMMT",
+     "kind": "own"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://quartr.com/events/summit-therapeutics-inc-smmt-q3-2026_FkQBrph5",
+     "n": "Summit 投资者关系"
+    }
+   ]
+  },
+  {
+   "id": "tl01_final",
+   "overlay": true,
+   "trial": "tropion_lung01",
+   "kind": "readout",
+   "chain": "tl01",
+   "q": "TROP2 ADC 单药能否在经治 NSCLC 上替代多西他赛？",
+   "date": "2024-09-09",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "conf": null,
+   "outcome": {
+    "res": "mixed",
+    "text": "WCLC 2024 最终分析：PFS 4.4 对 3.7 个月，HR 0.75（P=.004）达到；OS 12.9 对 11.8 个月，HR 0.94 未达统计学显著",
+    "eps": [
+     {
+      "ep": "PFS",
+      "arm": 4.4,
+      "ctrl": 3.7,
+      "hr": 0.75,
+      "lo": 0.62,
+      "hi": 0.91,
+      "unit": "mo"
+     },
+     {
+      "ep": "OS",
+      "arm": 12.9,
+      "ctrl": 11.8,
+      "hr": 0.94,
+      "lo": 0.78,
+      "hi": 1.14,
+      "unit": "mo"
+     }
+    ]
+   },
+   "src": [
+    {
+     "u": "https://pmc.ncbi.nlm.nih.gov/articles/11771353",
+     "n": "JCO 最终分析"
+    },
+    {
+     "u": "https://www.onclive.com/view/dato-dxd-misses-os-end-point-in-tropion-lung01-study-for-nsclc",
+     "n": "OncLive（WCLC 2024）"
+    }
+   ]
+  },
+  {
+   "id": "redefine4",
+   "kind": "readout",
+   "drug": "cagrisema",
+   "trial_name": "REDEFINE 4（NCT06131437）",
+   "family": "REDEFINE",
+   "dis": "obesity",
+   "setting": "tx",
+   "title": "REDEFINE 4：CagriSema 头对头替尔泊肽 15 mg 未达非劣效",
+   "q": "CagriSema 能否不输替尔泊肽？",
+   "date": "2026-02-23",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "exp": [
+    {
+     "t": "LLY",
+     "kind": "rival"
+    }
+   ],
+   "outcome": {
+    "res": "neg",
+    "text": "84 周减重 23.0% 对 25.5%（依从估计）；20.2% 对 23.6%（治疗方案估计）；非劣效未达到（开放标签，809 人）",
+    "eps": [
+     {
+      "ep": "体重",
+      "arm": -23.0,
+      "ctrl": -25.5,
+      "unit": "%"
+     }
+    ]
+   },
+   "src": [
+    {
+     "u": "https://www.patientcareonline.com/view/cagrisema-achieves-23-weight-loss-but-misses-noninferiority-vs-tirzepatide-in-redefine-4",
+     "n": "Patient Care"
+    },
+    {
+     "u": "https://epocrates.com/online/article/cagrisema-delivers-23-weight-loss-but-misses-primary-endpoint-in-redefine-4",
+     "n": "Epocrates"
+    }
+   ]
+  },
+  {
+   "id": "harmoni_tl",
+   "kind": "readout",
+   "drug": "ivonescimab",
+   "trial_name": "HARMONi",
+   "family": "HARMONI",
+   "dis": "nsclc",
+   "sub": "nsclc:egfr",
+   "setting": "l2",
+   "chain": "harmoni_us",
+   "stage": -2,
+   "title": "HARMONi 顶线：PFS 达到、OS 未显著（全球，EGFR 突变 TKI 后）",
+   "q": "全球多中心试验能否复制中国 HARMONi-A？",
+   "date": "2025-05-30",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "outcome": {
+    "res": "mixed",
+    "text": "PFS HR 0.52（0.41–0.66）达到；OS HR 0.79（p=0.057）未达统计学显著；西方患者随访短于中位 OS",
+    "eps": [
+     {
+      "ep": "PFS",
+      "hr": 0.52,
+      "lo": 0.41,
+      "hi": 0.66,
+      "unit": "mo"
+     },
+     {
+      "ep": "OS",
+      "hr": 0.79,
+      "unit": "mo",
+      "note": "p=0.057"
+     }
+    ]
+   },
+   "src": [
+    {
+     "u": "https://www.businesswire.com/news/home/20250530679531/en",
+     "n": "Summit 公告"
+    },
+    {
+     "u": "https://www.onclive.com/view/ivonescimab-plus-chemo-meets-pfs-end-point-in-egfr-nsclc-after-an-egfr-tki",
+     "n": "OncLive"
+    }
+   ]
+  },
+  {
+   "id": "harmoni_os_upd",
+   "kind": "update",
+   "drug": "ivonescimab",
+   "trial_name": "HARMONi",
+   "family": "HARMONI",
+   "dis": "nsclc",
+   "sub": "nsclc:egfr",
+   "setting": "l2",
+   "chain": "harmoni_us",
+   "stage": -1,
+   "title": "HARMONi OS 更新：HR 0.78（名义 p=0.0332），北美 HR 0.70",
+   "q": "更长随访后 OS 能否站住？",
+   "date": "2025-09-07",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "mixed",
+    "text": "OS HR 0.78，名义 p=0.0332（非预设检验）；北美患者 OS HR 0.70。FDA 后来在回复函中认定 OS 未达统计学显著",
+    "eps": [
+     {
+      "ep": "OS",
+      "hr": 0.78,
+      "unit": "mo",
+      "note": "名义 p=0.0332"
+     }
+    ]
+   },
+   "src": [
+    {
+     "u": "https://www.nasdaq.com/press-release/ivonescimab-plus-chemotherapy-demonstrates-consistent-global-benefit-harmoni-data",
+     "n": "康方转发 Summit 公告"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "_note": "先例判断（模型输出，入库前过确定性核对：所引事件必须已揭晓、最好在候选里；句子里的数字必须能在事件或所引先例里找到；字数上限见 config/rules.json precedent.limits）。每一轮判断升 version，旧版本放进 history。",
+ "version": "p1",
+ "by": "Claude（模型判断）",
+ "at": "2026-12-01",
+ "prompt": "config/judge_prompt.md",
+ "items": {
+  "avanzar_tl": {
+   "line": "TROP2 ADC 加 PD-L1 能否替代 K药 + 化疗",
+   "bar": "对照当年成绩：非鳞 PFS 8.8 对 4.9 个月（KEYNOTE-189）",
+   "links": [
+    {
+     "p": "t.keynote_d46_evoke_03.readout",
+     "type": "counter",
+     "why": "同类 ADC + K药 对 K药已失败：PFS HR 0.81、OS HR 1.07",
+     "w": "强"
+    },
+    {
+     "p": "t.optitrop_lung05.readout",
+     "type": "class",
+     "why": "同类一线唯一成功：PFS HR 0.35，但在中国、对照只是 K药",
+     "w": "中"
+    },
+    {
+     "p": "t.keynote_189.readout",
+     "type": "bench",
+     "why": "对照方案自己的成绩：PFS 8.8 对 4.9 个月",
+     "w": "中"
+    }
+   ]
+  },
+  "harmoni3_nsq_tl": {
+   "line": "依沃西 + 化疗能否在非鳞一线赢 K药 + 化疗",
+   "bar": "鳞癌队列已过 PFS（HR 0.7）；非鳞是全球最大 IO 人群",
+   "links": [
+    {
+     "p": "t.harmoni_3_sq.readout",
+     "type": "trial",
+     "why": "同一试验鳞癌队列：PFS HR 0.7、多 4.0 个月；OS 只是有利趋势",
+     "w": "强"
+    },
+    {
+     "p": "harmoni_crl",
+     "type": "counter",
+     "why": "全球 HARMONi OS 未显著即被 FDA 拒批：全球结果要看 OS",
+     "w": "强"
+    },
+    {
+     "p": "t.keynote_189.readout",
+     "type": "bench",
+     "why": "对照当年 PFS 8.8 对 4.9 个月：要在 K药 + 化疗之上再拉开",
+     "w": "中"
+    }
+   ]
+  },
+  "harmoni3_sq_os": {
+   "line": "鳞癌队列的 OS 能否转为统计学显著",
+   "bar": "FDA 要 OS；中国 HARMONi-6 鳞癌 OS HR 0.66",
+   "links": [
+    {
+     "p": "t.harmoni_3_sq.readout",
+     "type": "trial",
+     "why": "首次 OS 期中只有有利趋势，未公布 HR",
+     "w": "强"
+    },
+    {
+     "p": "harmoni_6.OS",
+     "type": "drug",
+     "why": "中国鳞癌对替雷利珠 + 化疗：OS 27.89 对 23.69 个月，HR 0.66",
+     "w": "中"
+    },
+    {
+     "p": "harmoni_crl",
+     "type": "counter",
+     "why": "FDA 已表明 PFS 获益不够，要 OS 显著",
+     "w": "强"
+    }
+   ]
+  },
+  "t.tropion_lung07.readout": {
+   "line": "ADC 能否让 K药 + 化疗更好（PD-L1<50%）",
+   "bar": "对照 PFS 8.8 个月（KEYNOTE-189）；同药单药 OS 曾未显著",
+   "links": [
+    {
+     "p": "tl01_final",
+     "type": "drug",
+     "why": "同药二线单药：PFS HR 0.75 达到，OS HR 0.94 未显著",
+     "w": "强"
+    },
+    {
+     "p": "t.keynote_d46_evoke_03.readout",
+     "type": "counter",
+     "why": "同类 ADC + K药在一线失败（OS HR 1.07）",
+     "w": "中"
+    },
+    {
+     "p": "t.keynote_189.readout",
+     "type": "bench",
+     "why": "对照方案当年 PFS 8.8 对 4.9 个月",
+     "w": "中"
+    }
+   ]
+  },
+  "t.tropion_lung08.readout": {
+   "line": "ADC + K药能否赢 K药单药（PD-L1≥50%）",
+   "bar": "同设计的 EVOKE-03 已失败（OS HR 1.07）",
+   "links": [
+    {
+     "p": "t.keynote_d46_evoke_03.readout",
+     "type": "counter",
+     "why": "同类 ADC + K药 对 K药、PD-L1≥50%：已失败",
+     "w": "强"
+    },
+    {
+     "p": "t.keynote_024.readout",
+     "type": "bench",
+     "why": "对照 K药单药当年：PFS 10.3 对 6.0 个月",
+     "w": "中"
+    },
+    {
+     "p": "t.optitrop_lung05.readout",
+     "type": "class",
+     "why": "同类组合唯一成功例，但在中国、PD-L1≥1%",
+     "w": "弱"
+    }
+   ]
+  },
+  "redefine11": {
+   "line": "CagriSema 灵活加量能否追上替尔泊肽",
+   "bar": "头对头曾 23.0% 对 25.5% 输给替尔泊肽",
+   "links": [
+    {
+     "p": "redefine4",
+     "type": "counter",
+     "why": "84 周 23.0% 对 25.5%，非劣效未达到",
+     "w": "强"
+    },
+    {
+     "p": "t.redefine_1.readout",
+     "type": "drug",
+     "why": "固定剂量 68 周减重 20.4%（安慰剂 3.0%）",
+     "w": "中"
+    },
+    {
+     "p": "t.surmount.readout",
+     "type": "class",
+     "why": "行业标尺：替尔泊肽 72 周 20.9%",
+     "w": "中"
+    }
+   ]
+  },
+  "maritime1": {
+   "line": "每月一次的 MariTide 减重能否接近替尔泊肽",
+   "bar": "标尺：替尔泊肽 72 周 20.9%，司美格鲁肽 68 周 14.9%",
+   "links": [
+    {
+     "p": "t.surmount.readout",
+     "type": "class",
+     "why": "替尔泊肽 72 周 20.9%：市场默认的及格线",
+     "w": "强"
+    },
+    {
+     "p": "t.step.readout",
+     "type": "class",
+     "why": "司美格鲁肽 68 周 14.9%：低于它就难有位置",
+     "w": "中"
+    },
+    {
+     "p": "redefine4",
+     "type": "counter",
+     "why": "新药与替尔泊肽比都吃亏：CagriSema 23.0% 对 25.5%",
+     "w": "中"
+    }
+   ]
+  },
+  "vanquish1": {
+   "line": "VK2735 能否在无糖尿病肥胖上对标替尔泊肽",
+   "bar": "替尔泊肽 72 周 20.9%；三靶点 retatrutide 最高 22.6%",
+   "links": [
+    {
+     "p": "t.surmount.readout",
+     "type": "class",
+     "why": "同人群标尺：替尔泊肽 72 周 20.9%",
+     "w": "强"
+    },
+    {
+     "p": "reta_triumph23",
+     "type": "class",
+     "why": "三靶点上限：80 周最高 22.6%",
+     "w": "中"
+    },
+    {
+     "p": "redefine4",
+     "type": "counter",
+     "why": "挑战者常输给替尔泊肽：23.0% 对 25.5%",
+     "w": "弱"
+    }
+   ]
+  },
+  "cagrisema_fda": {
+   "line": "第一款 GLP-1 + 胰淀素组合能否在美国获批",
+   "bar": "获批看 REDEFINE 1 / 2；定位看能否与替尔泊肽比",
+   "links": [
+    {
+     "p": "t.redefine_1.readout",
+     "type": "drug",
+     "why": "申报依据：68 周减重 20.4% 对 3.0%",
+     "w": "强"
+    },
+    {
+     "p": "redefine4",
+     "type": "counter",
+     "why": "头对头输给替尔泊肽：影响上市定位，不直接决定获批",
+     "w": "中"
+    }
+   ]
+  },
+  "reta_filing": {
+   "line": "第一个三靶点减重药何时进入 FDA 审评",
+   "bar": "数据包：TRIUMPH-3 80 周最高减重 22.6%",
+   "links": [
+    {
+     "p": "reta_triumph23",
+     "type": "drug",
+     "why": "两项关键 III 期达到；MACE-3 HR 1.12，试验并非为心血管设计",
+     "w": "强"
+    },
+    {
+     "p": "t.surmount.readout",
+     "type": "class",
+     "why": "上市后的对比基准：替尔泊肽 72 周 20.9%",
+     "w": "中"
+    }
+   ]
+  },
+  "zipalertinib_pdufa": {
+   "line": "又一款 EGFR 20 外显子插入口服药能否获批",
+   "bar": "单臂 IIb：确认 ORR 35%，缓解持续 8.8 个月",
+   "links": []
+  },
+  "sactmt_pdufa": {
+   "line": "sac-TMT 能否拿下美国首个适应证",
+   "bar": "TroFuse-005 阳性，具体数字本库未收",
+   "links": [
+    {
+     "p": "t.optitrop_lung05.readout",
+     "type": "drug",
+     "why": "同药在中国肺癌一线 PFS HR 0.35：疗效信号，但不同疾病",
+     "w": "弱"
+    }
+   ]
+  }
+ },
+ "history": []
+}
