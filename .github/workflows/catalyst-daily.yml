@@ -58,10 +58,13 @@ jobs:
           done
           if git diff --cached --quiet; then echo "登记号、公司清单、资金层都没有变化，不提交"; exit 0; fi
           git commit -m "催化剂：每日同步 $(date -u +%F)"
+          ok=0
           for i in 1 2 3 4 5; do
-            git pull --rebase -q origin "$GITHUB_REF_NAME" && git push && break
+            # 生成过程还会改别的文件（核对报告等，不提交）：变基前自动收起，免得“有未提交的改动”拒绝变基
+            git -c rebase.autoStash=true pull --rebase -q origin "$GITHUB_REF_NAME" && git push && { ok=1; break; }
             sleep $((RANDOM % 20 + 5))
           done
+          if [ "$ok" != 1 ]; then echo "推送失败"; exit 1; fi
           echo "pushed=1" >> "$GITHUB_OUTPUT"
       - name: 重新生成网站（/catalyst/ 用上新数据）
         if: steps.commit.outputs.pushed == '1' && github.ref == 'refs/heads/main'
