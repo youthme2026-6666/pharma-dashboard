@@ -191,6 +191,39 @@ class Registry(unittest.TestCase):
         self.assertEqual(e["nct"], nct)
 
 
+class DashboardFin(unittest.TestCase):
+    """公司页“经营”“产品”：从看板统一格式数据摘录最近 9 期，没有单季用半年；产品拆分对齐同样的期间。"""
+
+    def write(self, root, name, rows):
+        import csv
+        os.makedirs(os.path.join(root, "data", "x"), exist_ok=True)
+        with open(os.path.join(root, "data", "x", name), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+
+    def test_quarters_and_products(self):
+        root = tempfile.mkdtemp()
+        try:
+            inc = [{"fiscal_year": "2026", "fiscal_period": q, "period_end": e, "months": "3", "currency": "USD", "source": "SEC",
+                    "revenue": r, "rnd": "10", "cost_of_sales": "", "gross_profit": "", "sga": "", "operating_income": "", "net_income": ""}
+                   for q, e, r in (("Q1", "2026-03-31", "100"), ("Q2", "2026-06-30", "110"), ("Q3", "2026-09-30", "120"))]
+            inc.append(dict(inc[-1], fiscal_period="9M", months="9", revenue="330"))
+            self.write(root, "income.csv", inc)
+            self.write(root, "segments.csv", [{"period_end": "2026-09-30", "months": "3", "axis": "product", "member": "A", "name_zh": "甲",
+                                               "name_en": "A", "group": "", "value": "70"},
+                                              {"period_end": "2026-06-30", "months": "3", "axis": "product", "member": "A", "name_zh": "甲",
+                                               "name_en": "A", "group": "", "value": "60"}])
+            x = cat.dashboard_fin(root, "x")
+            self.assertEqual(x["per"], "Q")
+            self.assertEqual([p[0] for p in x["p"]], ["2026Q1", "2026Q2", "2026Q3"])
+            self.assertEqual(x["inc"]["revenue"], [100.0, 110.0, 120.0])
+            self.assertEqual(x["prod"]["items"][0]["v"], [None, 60.0, 70.0])
+            self.assertIsNone(cat.dashboard_fin(root, "nobody"))
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+
 class Results(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

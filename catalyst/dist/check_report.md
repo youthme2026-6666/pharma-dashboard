@@ -1,4 +1,4 @@
-# 核对报告（2026-12-01）
+# 核对报告（2026-12-10）
 
 ## 错误（必须修）：0
 
@@ -68,14 +68,14 @@
 - `t.keynote_756.readout` KEYNOTE-756 读出 — 时间未公布
 - `t.rosetta_lung_202.readout` ROSETTA Lung-202 读出 — 时间未公布
 - `t.harmoni_7.readout` HARMONi-7 读出 — 时间未公布
-- `t.avanzar.readout` AVANZAR 顶线：Dato-DXd + 度伐利尤单抗 + 卡铂 对 K药 + 化疗 — 窗口只剩 30 天
+- `t.avanzar.readout` AVANZAR 顶线：Dato-DXd + 度伐利尤单抗 + 卡铂 对 K药 + 化疗 — 窗口只剩 21 天
 - `t.trofuse_007.readout` TroFuse-007 读出 — 时间未公布
 - `t.artemide_lung02.readout` ARTEMIDE-Lung02 读出 — 时间未公布
 - `t.artemide_lung03.readout` ARTEMIDE-Lung03 读出 — 时间未公布
 - `t.artemide_lung04.readout` ARTEMIDE-Lung04 读出 — 时间未公布
 - `t.tropion_lung14.readout` TROPION-Lung14 读出 — 时间未公布
-- `gotistobart_ia` gotistobart 关键试验首次期中分析（IDMC 评估） — 窗口只剩 30 天
-- `cagrisema_fda` CagriSema FDA 决定（肥胖） — 窗口只剩 30 天
+- `gotistobart_ia` gotistobart 关键试验首次期中分析（IDMC 评估） — 窗口只剩 21 天
+- `cagrisema_fda` CagriSema FDA 决定（肥胖） — 窗口只剩 21 天
 - `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `vanquish1` VANQUISH-1 顶线（VK2735 皮下每周，无糖尿病肥胖） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -89,5 +89,5 @@
 - `mrk_q4_26` 默沙东 2026 年第四季度业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `bntx_q4_26` BioNTech 2026 年第四季度业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `smmt_fy26` Summit 2026 年全年业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `earn.mdt.20272` 美敦力 2027 年二季报 — 窗口只剩 9 天
-- `earn.veev.20273` Veeva 2027 年三季报 — 窗口只剩 9 天
+- `earn.mdt.20272` 美敦力 2027 年二季报 — 窗口只剩 0 天
+- `earn.veev.20273` Veeva 2027 年三季报 — 窗口只剩 0 天
