@@ -1,0 +1,44 @@
+{
+ "v": 2,
+ "series": "ionis:ms",
+ "kind": "milestones",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036126042598/ef20085128_ex99-1.htm",
+  "title": "8-K 业绩公告（2026-11-09）",
+  "date": "2026-11-09",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:26:07Z"
+ },
+ "chars": 26157,
+ "chunks": 1,
+ "dropped": {
+  "时间说法不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "TRYNGOLZA",
+   "asset_raw": "TRYNGOLZA",
+   "indication": "sHTG patients across Europe",
+   "region": "EU",
+   "quote": "FCS launch outside the U.S. underway; received a positive opinion from the Committee for Medicinal Products for Human Use (CHMP) for sHTG (sHTG fasting triglyceride levels of ≥880 mg/dL [≥10 mmol/L]), paving the way to bring TRYNGOLZA to sHTG patients across Europe with a final approval decision expected in the fourth quarter of 2026",
+   "milestone": "decision",
+   "when": "in the fourth quarter of 2026"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Diranersen",
+   "indication": "Alzheimer’s disease",
+   "milestone": "start",
+   "when": "2026",
+   "region": "",
+   "trial": "",
+   "quote": "Diranersen | Alzheimer’s disease | Phase 3 initiation | | •",
+   "why": "时间说法不在引用里"
+  }
+ ]
+}
