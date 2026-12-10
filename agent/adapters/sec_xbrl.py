@@ -31,13 +31,14 @@ STANDARD_NS = {"http://fasb.org/us-gaap/": "us-gaap", "http://fasb.org/srt/": "s
 
 REVENUE_CONCEPTS = ("us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
                     "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
-                    "ifrs-full:Revenue", "ifrs-full:RevenueFromContractsWithCustomers")      # 后两个：20-F 的 IFRS 申报
+                    "ifrs-full:Revenue", "ifrs-full:RevenueFromContractsWithCustomers",      # 以下：20-F 的 IFRS 申报
+                    "ifrs-full:RevenueFromSaleOfGoods")     # 产品销售额（诺华、赛诺菲、阿斯利康、葛兰素史克的产品明细都标在这里；比总收入小时另列“其他收入”）
 COST_CONCEPTS = ("us-gaap:CostOfGoodsAndServicesSold", "us-gaap:CostOfRevenue")
 AXES = {
     "product": ("srt:ProductOrServiceAxis", "ifrs-full:ProductsAndServicesAxis"),
     "segment": ("us-gaap:StatementBusinessSegmentsAxis", "ifrs-full:SegmentsAxis"),
     "geography": ("srt:StatementGeographicalAxis", "us-gaap:GeographicDistributionAxis", "srt:GeographicDistributionAxis",
-                  "ifrs-full:GeographicalAreasAxis"),
+                  "ifrs-full:GeographicalAreasAxis", "ifrs-full:MarketsOfCustomersAxis"),
 }
 SUB_AXES = ("us-gaap:SubsegmentsAxis", "us-gaap:ReportingUnitAxis")       # 分部下的子分部，作为产品方向（组 = 分部）
 NEUTRAL = {"ConsolidationItemsAxis": ("us-gaap:OperatingSegmentsMember", "srt:ReportableGeographicalComponentsMember"),
