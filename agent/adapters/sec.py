@@ -406,6 +406,7 @@ def verify_aggregates(item, exclude):
 PHARMA = {"big_pharma_us", "big_pharma_eu", "rna", "cell_therapy", "gene_rare", "china_innovative"}
 FIXED_ZH = {X.OTHER_MEMBER: "其他（未单列）", X.OTHER_REVENUE: "其他收入"}
 CJK = re.compile(r"[\u3400-\u9fff]")
+MIXED = re.compile(r"[\u3400-\u9fff][a-z]{2,}")      # 汉字后面直接接小写英文（“本ralizumab”）：半译半抄的名字，不要
 
 
 def _same_label(a, b):
@@ -580,7 +581,7 @@ def verify_labels(items, proposed, groups):
             bad += 1
             continue
         zh = " ".join(str(p.get("name_zh") or "").split())
-        if zh and len(zh) <= 40 and (CJK.search(zh) or zh.lower() == " ".join(name.split()).lower()):
+        if zh and len(zh) <= 40 and not MIXED.search(zh) and (CJK.search(zh) or zh.lower() == " ".join(name.split()).lower()):
             names[k] = zh
         else:
             bad += 1
@@ -753,7 +754,7 @@ class Run:
     def label_members(self, seg_rows):
         """收入构成成员的中文名和产品的组：以前判定过的直接用，新成员让 GPT 判断（逐个核对），记在 state 里。"""
         # 以前照抄了 IFRS 标签结尾“[member]”的中文名不要（标签去掉后缀后重新命名）
-        names = {k: v for k, v in (self.state.get("names_zh") or {}).items() if not re.search(r"\[member\]", v, re.I)}
+        names = {k: v for k, v in (self.state.get("names_zh") or {}).items() if not re.search(r"\[member\]", v, re.I) and not MIXED.search(v)}
         groups = dict(self.state.get("product_groups") or {})
         pharma = bool(set(self.co.get("categories") or []) & PHARMA)
         count = {}

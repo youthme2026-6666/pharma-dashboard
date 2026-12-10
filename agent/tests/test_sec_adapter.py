@@ -918,6 +918,9 @@ class TestIfrsBreakdownAxes(unittest.TestCase):
         self.assertEqual(X._custom_axis("azn:ProductAxis"), "product")
         self.assertEqual(X._scope({"ifrs-full:SegmentConsolidationItemsAxis": "ifrs-full:OperatingSegmentsMember"}), ("segments", {}))
         self.assertIn("ifrs-full:RevenueFromSaleOfGoods", X.REVENUE_CONCEPTS)
+        names, _, bad = A.verify_labels([("product|Fasenra", "product", "Fasenra (benralizumab)", False)],
+                                        {"product|Fasenra": {"name_zh": "非思力（本ralizumab）", "group": ""}}, [])
+        self.assertEqual((names, bad), ({}, 1))                                          # 半译半抄的中文名不要
         lab = {"nvs:LeqvioMember": {"http://www.xbrl.org/2003/role/label": "Leqvio [member]"}}
         self.assertEqual(X.best_label(lab, "nvs:LeqvioMember"), "Leqvio")          # IFRS 标签结尾是小写“[member]”
         self.assertEqual(X._axis_family("ifrs-full:MarketsOfCustomersAxis"), "geography")
