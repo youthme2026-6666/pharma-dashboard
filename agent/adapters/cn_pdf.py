@@ -2145,18 +2145,7 @@ def finish(company, ctx, records, res, done, source):
             res.check("%s 核对" % r["title"], True, r.get("mapping_source", ""))
         for w in r.get("warnings", []):
             res.warnings.append("%s：%s" % (r["title"], w))
-    # 同一期间有通过核对的完整报告时，业绩公告是它的摘要：报告里也有的表不参与跨报告比对和取数（荣昌生物 2023 年中期公告
-    # 有排印错误，归母净利润少了括号；报告是对的）。报告里没有的表（例如报告的资产负债表没读出来）仍然用公告的。
-    trimmed = {}
-    for k, r in records.items():
-        has = rep_kinds.get((r.get("fiscal_year"), r.get("months")))
-        if r.get("kind") == "announcement" and has is not None:
-            keep = {kd: v for kd, v in (r.get("values") or {}).items() if kd not in has}
-            if not keep:
-                continue
-            r = dict(r, values=keep)
-        trimmed[k] = r
-    records = trimmed
+    records = prefer_reports(records)
     probs, notes, warns = consistency(records, fye, {r["doc"] for r in done})
     res.check("同一期间在不同报告里的数一致", not probs, "；".join(probs[:6]))
     res.warnings += ["与以前的报告不同：" + w for w in warns[:6]]
@@ -2210,6 +2199,26 @@ def add_segments(rows, records, company, ctx, res):
     return lines
 
 
+def prefer_reports(records):
+    """同一期间有通过核对的完整报告时，业绩公告是它的摘要：报告里也有的表不参与跨报告比对和取数（荣昌生物 2023 年中期公告
+    有排印错误，归母净利润少了括号；报告是对的）。报告里没有的表（例如报告的资产负债表没读出来）仍然用公告的。
+    每日更新（finish）和回测、核对（recheck、check_company）都用它，data/ 才能由存下的报告原样重新得出。"""
+    rep_kinds = {}
+    for r in records.values():
+        if r.get("status") == "ok" and r.get("kind") == "report":
+            rep_kinds[(r.get("fiscal_year"), r.get("months"))] = set(r.get("values") or {})
+    trimmed = {}
+    for k, r in records.items():
+        has = rep_kinds.get((r.get("fiscal_year"), r.get("months")))
+        if r.get("kind") == "announcement" and has is not None:
+            keep = {kd: v for kd, v in (r.get("values") or {}).items() if kd not in has}
+            if not keep:
+                continue
+            r = dict(r, values=keep)
+        trimmed[k] = r
+    return trimmed
+
+
 def recheck(company, ctx, source):
     """回测：用 state 里存的报表行按现在的规则重新对照、核对（不下载、不调用 GPT），并与 data/ 里的数比较。"""
     res = Result(company["id"])
@@ -2237,7 +2246,7 @@ def recheck(company, ctx, source):
                     if (a is None) != (b is None) or (a is not None and abs(a - b) > 1e-6):
                         diffs.append("%s %s %s %s：%s → %s" % (rec["title"], kind, col, f, a, b))
     res.check("按现在的规则重新核对，结果与存下的一致", not diffs, "；".join(diffs[:8]))
-    rows = build_rows(records, company, source.MARKET)
+    rows = build_rows(prefer_reports(records), company, source.MARKET)
     from ..core.store import UnifiedStore
     st = UnifiedStore(ctx.data_dir(company["id"]))
     mism = compare_rows(rows, st.rows)
@@ -2284,5 +2293,5 @@ def check_company(company, ctx, source):
     if not records:
         return []
     from ..core.store import UnifiedStore
-    rows = build_rows(records, company, source.MARKET)
+    rows = build_rows(prefer_reports(records), company, source.MARKET)
     return compare_rows(rows, UnifiedStore(ctx.data_dir(company["id"])).rows)[:10]

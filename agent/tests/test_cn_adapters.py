@@ -166,6 +166,23 @@ def near(test, got, want, where):
 
 
 # ---------------------------------------------------------------- 小工具
+class TestPreferReports(unittest.TestCase):
+    def test_announcement_yields_to_report(self):
+        """同期有通过核对的报告：公告里报告也有的表不用；报告没有的表仍用公告的。每日更新和回测用同一套（回测以前没用，误报 6 家港股）。"""
+        rep = {"doc": "2025-FY-rep", "kind": "report", "status": "ok", "fiscal_year": 2025, "months": 12,
+               "values": {"income": {"cur": {"revenue": 1.0}}, "cashflow": {"cur": {"capex": 2.0}}}}
+        ann = {"doc": "2025-FY-ann", "kind": "announcement", "status": "ok", "fiscal_year": 2025, "months": 12,
+               "values": {"income": {"cur": {"revenue": 1.1}}, "balance": {"cur": {"cash": 3.0}}}}
+        h1 = {"doc": "2025-H1-ann", "kind": "announcement", "status": "ok", "fiscal_year": 2025, "months": 6,
+              "values": {"income": {"cur": {"revenue": 0.5}}}}
+        got = P.prefer_reports({r["doc"]: r for r in (rep, ann, h1)})
+        self.assertEqual(set(got["2025-FY-ann"]["values"]), {"balance"})
+        self.assertEqual(got["2025-H1-ann"], h1)                   # 没有同期报告：原样
+        self.assertEqual(set(ann["values"]), {"income", "balance"})  # 不改原记录
+        rep["values"]["balance"] = {"cur": {"cash": 3.0}}
+        self.assertNotIn("2025-FY-ann", P.prefer_reports({r["doc"]: r for r in (rep, ann)}))
+
+
 class TestParsing(unittest.TestCase):
     def test_values(self):
         cases = {"(1,296,044)": -1296044, "-116,288,242.80": -116288242.8, "—": 0, "–": 0, "RMB(0.46)": -0.46, "8,617,801": 8617801,
