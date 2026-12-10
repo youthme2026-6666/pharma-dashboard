@@ -86,7 +86,7 @@ jobs:
           git add disease_pyramid/research/pipeline/${{ matrix.company }} disease_pyramid/research/milestones/${{ matrix.company }} state/pipelines/${{ matrix.company }}.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "没有新文件"; exit 0; fi
           git commit -m "管线原始记录：${{ matrix.company }} $(date -u +%F)"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done
+          for i in 1 2 3 4 5; do git -c rebase.autoStash=true pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done
 
   build:
     needs: [plan, collect]
@@ -112,4 +112,4 @@ jobs:
           git add disease_pyramid/data disease_pyramid/research/pipeline disease_pyramid/research/milestones state/pipelines 2>/dev/null || true
           if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
           git commit -m "公司管线重算 $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          for i in 1 2 3; do git -c rebase.autoStash=true pull --rebase -q && git push && break; sleep 5; done

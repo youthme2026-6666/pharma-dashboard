@@ -93,7 +93,7 @@ jobs:
             # 资金层工作流（funding.yml）也会往 main 提交（只改 agent/funding/），和这里的 data/ state/ 不冲突：被拒时先变基再推
             for i in 1 2 3; do
               git push && break
-              git pull --rebase origin "$GITHUB_REF_NAME" || exit 1      # 在开发分支上试运行时变基到那个分支
+              git -c rebase.autoStash=true pull --rebase origin "$GITHUB_REF_NAME" || exit 1      # 在开发分支上试运行时变基到那个分支
             done
           fi
 
