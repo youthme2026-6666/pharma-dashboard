@@ -1,0 +1,64 @@
+{
+ "v": 2,
+ "series": "crispr:ms",
+ "kind": "milestones",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526443644/crsp-ex99_1.htm",
+  "title": "8-K 业绩公告（2026-11-02）",
+  "date": "2026-11-02",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:24:50Z"
+ },
+ "chars": 24565,
+ "chunks": 1,
+ "dropped": {
+  "没有药名": 1,
+  "时间说法里没有年份": 1
+ },
+ "rows": [
+  {
+   "asset": "CTX611 (SRSD107)",
+   "asset_raw": "CTX611 (SRSD107)",
+   "indication": "patients undergoing total knee arthroplasty (TKA)",
+   "trial": "Phase 2 clinical trial",
+   "quote": "CRISPR Therapeutics has completed enrollment in the Phase 2 clinical trial of CTX611 (SRSD107), a long-acting siRNA therapeutic targeting Factor XI (FXI), in patients undergoing total knee arthroplasty (TKA), with an update expected in the second half of 2026.",
+   "milestone": "readout",
+   "when": "the second half of 2026"
+  },
+  {
+   "asset": "zugocabtagene geleucel (zugo-cel; formerly CTX112™)",
+   "asset_raw": "zugocabtagene geleucel (zugo-cel; formerly CTX112™)",
+   "indication": "B-cell malignancies",
+   "trial": "Phase 1/2 clinical trial",
+   "quote": "In immuno-oncology, the Phase 1/2 clinical trial of zugo-cel in B-cell malignancies is ongoing, with updates anticipated in the second half of 2026.",
+   "milestone": "readout",
+   "when": "the second half of 2026"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "",
+   "indication": "",
+   "milestone": "other",
+   "when": "2027",
+   "region": "",
+   "trial": "",
+   "quote": "CRISPR Therapeutics has the option to nominate up to two additional siRNA targets, with an update expected in 2027.",
+   "why": "没有药名"
+  },
+  {
+   "asset": "zugocabtagene geleucel (zugo-cel; formerly CTX112™)",
+   "indication": "refractory SSc",
+   "milestone": "readout",
+   "when": "November 8 at 10:30 a.m. ET",
+   "region": "",
+   "trial": "",
+   "quote": "Phase 1 clinical data in patients with refractory SSc will be presented in a poster presentation at the American College of Rheumatology (ACR) Convergence 2026 on November 8 at 10:30 a.m. ET.",
+   "why": "时间说法里没有年份"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "v": 2,
+ "series": "crispr:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526443644/crsp-ex99_1.htm",
+  "title": "8-K 业绩公告（2026-11-02）",
+  "date": "2026-11-02",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:24:50Z"
+ },
+ "chars": 24565,
+ "chunks": 2,
+ "dropped": {
+  "引用不在原文里": 1,
+  "适应证不在引用里": 3
+ },
+ "rows": [
+  {
+   "asset": "CASGEVY",
+   "asset_raw": "CASGEVY",
+   "indication": "SCD or TDT",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "US",
+   "quote": "In July, the FDA approved CASGEVY for children 2 years of age and older with SCD or TDT, making it the first genetic therapy for SCD and TDT approved for this age group",
+   "event": "approval",
+   "note": "FDA批准CASGEVY用于2岁及以上SCD或TDT儿童。"
+  },
+  {
+   "asset": "CASGEVY",
+   "asset_raw": "CASGEVY",
+   "indication": "SCD or TDT",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "SA",
+   "quote": "The Kingdom of Saudi Arabia, the United Arab Emirates, and the Kingdom of Bahrain have also approved CASGEVY for children 2 years of age and older, and the U.K. Medicines and Healthcare products Regulatory Agency (MHRA) approved CASGEVY for children 5 years of age and older with severe SCD or TDT.",
+   "event": "approval",
+   "note": "沙特阿拉伯批准CASGEVY用于2岁及以上儿童。"
+  },
+  {
+   "asset": "CASGEVY",
+   "asset_raw": "CASGEVY",
+   "indication": "SCD or TDT",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "AE",
+   "quote": "The Kingdom of Saudi Arabia, the United Arab Emirates, and the Kingdom of Bahrain have also approved CASGEVY for children 2 years of age and older, and the U.K. Medicines and Healthcare products Regulatory Agency (MHRA) approved CASGEVY for children 5 years of age and older with severe SCD or TDT.",
+   "event": "approval",
+   "note": "阿联酋批准CASGEVY用于2岁及以上儿童。"
+  },
+  {
+   "asset": "CASGEVY",
+   "asset_raw": "CASGEVY",
+   "indication": "SCD or TDT",
+   "phase": "Approved",
+   "phase_raw": "Approved",
+   "region": "BH",
+   "quote": "The Kingdom of Saudi Arabia, the United Arab Emirates, and the Kingdom of Bahrain have also approved CASGEVY for children 2 years of age and older, and the U.K. Medicines and Healthcare products Regulatory Agency (MHRA) approved CASGEVY for children 5 years of age and older with severe SCD or TDT.",
+   "event": "approval",
+   "note": "巴林批准CASGEVY用于2岁及以上儿童。"
+  },
+  {
+   "asset": "CTX310",
+   "asset_raw": "CTX310",
+   "indication": "severe hypertriglyceridemia (sHTG)",
+   "region": "US",
+   "quote": "CRISPR Therapeutics today announced that the U.S. Food and Drug Administration (FDA) has granted Regenerative Medicine Advanced Therapy (RMAT) designations to CTX310 for the treatment of severe hypertriglyceridemia (sHTG) and for the treatment of patients with elevated LDL-C.",
+   "event": "other",
+   "note": "FDA授予CTX310治疗sHTG的RMAT资格。"
+  },
+  {
+   "asset": "CTX310",
+   "asset_raw": "CTX310",
+   "indication": "elevated LDL-C",
+   "region": "US",
+   "quote": "CRISPR Therapeutics today announced that the U.S. Food and Drug Administration (FDA) has granted Regenerative Medicine Advanced Therapy (RMAT) designations to CTX310 for the treatment of severe hypertriglyceridemia (sHTG) and for the treatment of patients with elevated LDL-C.",
+   "event": "other",
+   "note": "FDA授予CTX310治疗升高LDL-C的RMAT资格。"
+  },
+  {
+   "asset": "CTX310",
+   "asset_raw": "CTX310",
+   "indication": "severe hypertriglyceridemia",
+   "phase": "Phase 1b",
+   "phase_raw": "Phase 1b",
+   "quote": "Phase 1b data for CTX310 in severe hypertriglyceridemia to be presented in a late-breaking oral presentation at AHA Scientific Sessions 2026",
+   "event": "other",
+   "note": "计划在AHA 2026上报告CTX310一期b数据。"
+  },
+  {
+   "asset": "zugo-cel",
+   "asset_raw": "zugo-cel",
+   "indication": "systemic sclerosis",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Phase 1 data for zugo-cel in systemic sclerosis to be presented at ACR Convergence 2026",
+   "event": "other",
+   "note": "计划在ACR 2026上报告zugo-cel一期数据。"
+  },
+  {
+   "asset": "CTX611",
+   "asset_raw": "CTX611",
+   "indication": "patients undergoing total knee arthroplasty",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Completed enrollment in the Phase 2 clinical trial of CTX611 in patients undergoing total knee arthroplasty",
+   "event": "other",
+   "note": "完成CTX611二期临床试验的入组。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "CASGEVY",
+   "indication": "severe SCD or TDT",
+   "event": "approval",
+   "region": "UK",
+   "phase": "Approved",
+   "trial": "",
+   "note": "英国MHRA批准CASGEVY用于5岁及以上重症患者。",
+   "quote": "...and the U.K. Medicines and Healthcare products Regulatory Agency (MHRA) approved CASGEVY for children 5 years of age and older with severe SCD or TDT.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "CTX310",
+   "indication": "severe hypertriglyceridemia",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 1a",
+   "trial": "",
+   "note": "公布CTX310一期a试验耐久性和脂质改善结果。",
+   "quote": "In August, CRISPR Therapeutics presented Phase 1a durability data for CTX310 in a late-breaking session at the European Society of Cardiology (ESC) Congress 2026 and simultaneously published in The New England Journal of Medicine. A single course treatment of CTX310 produced deep and durable reductions in circulating ANGPTL3, triglycerides (TG), and low-density lipoprotein (LDL) that were sustained through one year of follow-up.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CTX310",
+   "indication": "elevated LDL-C",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 1a",
+   "trial": "",
+   "note": "CTX310在高LDL-C患者中显示持久降低LDL-C。",
+   "quote": "At the highest dose, the mean reductions from baseline were 79% in ANGPTL3, 48% in triglycerides, and 53% in LDL-C in a mixed patient cohort with high triglycerides, high LDL-C, or both. CTX310 was well tolerated with no treatment-related serious adverse events.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "CTX310",
+   "indication": "severe hypertriglyceridemia",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "CTX310的一期临床试验正在进行中。",
+   "quote": "The Phase 1 clinical trial of CTX310®, targeting angiopoietin-related protein 3 (ANGPTL3) is ongoing.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}
