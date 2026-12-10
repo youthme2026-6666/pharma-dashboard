@@ -1,0 +1,80 @@
+{
+ "v": 2,
+ "series": "intellia:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1652130/000119312526458422/ntla-ex99_1.htm",
+  "title": "8-K 业绩公告（2026-11-12）",
+  "date": "2026-11-12",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:26:10Z"
+ },
+ "chars": 47180,
+ "chunks": 5,
+ "dropped": {
+  "适应证不在引用里": 2,
+  "引用不在原文里": 2
+ },
+ "rows": [
+  {
+   "asset": "Lonvo-z",
+   "asset_raw": "Lonvo-z",
+   "indication": "hereditary angioedema",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "Years of Follow-Up in earliest dosed patients 1st Positive Phase 3 Readout in hereditary angioedema (HAE) JUNE 132026 Lonvoguran Ziclumeran - In Vivo CRISPR Gene Editing in Hereditary Angioedema",
+   "event": "readout+",
+   "note": "公司报告在遗传性血管性水肿中获得首个三期阳性结果。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Lonvo-z",
+   "indication": "HAE",
+   "event": "filing",
+   "region": "US",
+   "phase": "BLA",
+   "trial": "",
+   "note": "FDA已受理lonvo-z治疗HAE的生物制品许可申请。",
+   "quote": "Lonvo-z BLA Under Review BLA ACCEPTED BY FDA REGULATORY REVIEW Priority review granted PDUFA GOAL DATE MARCH 10, 2027 SEPTEMBER 3, 2026 FDA COMMUNICATION: “We are not currently planning to hold an advisory committee to discuss this application.”",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Lonvoguran Ziclumeran (Lonvo-z)",
+   "indication": "Hereditary Angioedema",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "HAELO",
+   "note": "Lonvo-z的HAELO三期试验达到主要和所有关键次要终点。",
+   "quote": "Phase 3 HAELO Trial Achieved its Primary and All Key Secondary Endpoints... Mean Attack-Rate Reduction Weeks 5 - 28 (Primary Endpoint)... All other key secondary endpoints were achieved with high statistical significance (p<0.0001) Favorable safety and tolerability data observed Lonvo-z (n=52) Placebo (n=28) Lonvo-z (n=52)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "lonvo-z",
+   "indication": "HAE",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "公布1/2期综合分析，最长随访达4年。",
+   "quote": "Robust Experience with Lonvo-z: 117 Patients, Including Some with 4 Years of Follow-up in Phase 1/2 trial or Phase 3 HAELO trial ... Integrated Phase 1/2/3 analysis Median total follow-up: 7.6 months (up to 4 years)",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "lonvo-z",
+   "indication": "HAE",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "报道血浆激肽释放酶长期持续深度降低。",
+   "quote": "Kallikrein Reduction Remains Deep and Durable with up to 4 Years Follow-up; No Waning of Effect June 26, 2026 (Phase 1/2); data cutoff date: February 10, 2026 (Phase 3); July 10, 2026 (LTFU: long-term follow-up).",
+   "why": "适应证不在引用里"
+  }
+ ]
+}
