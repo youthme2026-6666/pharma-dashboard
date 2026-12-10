@@ -78,3 +78,90 @@ def sync(cx, root, fixture=None, sleep=0.4):
     with open(os.path.join(root, "dist", "ctgov_changes.json"), "w", encoding="utf-8") as f:
         json.dump({"changes": changes, "errors": errors}, f, ensure_ascii=False, indent=1)
     return new, changes, errors
+
+
+# ---------------- 按药名找 III 期试验（给“三期 / 已申报却没有登记揭晓”的药补登记推算的读出窗口） ----------------
+SEARCH = ("https://clinicaltrials.gov/api/v2/studies?query.intr={q}&filter.advanced={adv}&pageSize=50&format=json"
+          "&fields=protocolSection.identificationModule,protocolSection.statusModule,protocolSection.designModule.phases,"
+          "protocolSection.sponsorCollaboratorsModule.leadSponsor,protocolSection.conditionsModule.conditions,"
+          "protocolSection.armsInterventionsModule.interventions")
+ACTIVE = ("RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION", "COMPLETED")
+NOISE = re.compile(r"\d+\s*(?:mg|µg|mcg|ml)\b|^(?:once|twice|daily|weekly|monthly|oral|tablet|injection|placebo)\b", re.I)
+
+
+def usable_names(names):
+    """药名里能拿去检索的：去掉剂量、给药频率这类词，太短的（≤3 个字符）不用。"""
+    out = []
+    for n in names:
+        n = (n or "").strip()
+        if len(n) <= 3 or NOISE.search(n) or n.lower() in (x.lower() for x in out):
+            continue
+        out.append(n)
+    return out[:4]
+
+
+def search(name, timeout=25):
+    import urllib.parse
+    url = SEARCH.format(q=urllib.parse.quote(name), adv=urllib.parse.quote("AREA[Phase](PHASE3)"))
+    req = urllib.request.Request(url, headers={"User-Agent": "yaocheng-catalysts/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def parse_study(s):
+    ps = s.get("protocolSection") or {}
+    idm, st = ps.get("identificationModule") or {}, ps.get("statusModule") or {}
+    pcd = st.get("primaryCompletionDateStruct") or {}
+    ints = [i.get("name") or "" for i in (ps.get("armsInterventionsModule") or {}).get("interventions") or []]
+    for i in (ps.get("armsInterventionsModule") or {}).get("interventions") or []:
+        ints += i.get("otherNames") or []
+    return {"nct": idm.get("nctId"), "title": idm.get("briefTitle"), "acronym": idm.get("acronym"), "status": st.get("overallStatus"),
+            "pcd": pcd.get("date"), "pcd_type": pcd.get("type"), "updated": (st.get("lastUpdatePostDateStruct") or {}).get("date"),
+            "phases": (ps.get("designModule") or {}).get("phases") or [],
+            "sponsor": ((ps.get("sponsorCollaboratorsModule") or {}).get("leadSponsor") or {}).get("name"),
+            "conds": ((ps.get("conditionsModule") or {}).get("conditions") or [])[:4], "ints": ints[:12]}
+
+
+def matches(rec, names, sponsors):
+    """检索结果要真是这个药、这家公司：干预措施名里有这个药名（整词），申办方里有公司名的一个词（或公司没给名字时不看）。"""
+    blob = " | ".join(rec.get("ints") or []).lower()
+    if not any(re.search(r"(?<![a-z0-9])%s(?![a-z0-9])" % re.escape(n.lower()), blob) for n in names):
+        return False
+    sp = (rec.get("sponsor") or "").lower()
+    return not sponsors or any(s.lower() in sp for s in sponsors)
+
+
+def discover(targets, root, today, fixture=None, sleep=0.4):
+    """targets：[{drug, names, sponsors}]。对每个药按名字检索 III 期试验，留住核对过“是这个药、这家公司申办”的、
+    还在进行或刚完成（主要完成日不早于今天前 120 天）的试验。写 data/_ctgov_discover.json。"""
+    import datetime as _dt
+    fx = None
+    if fixture:
+        with open(fixture, encoding="utf-8") as f:
+            fx = json.load(f)
+    floor = (today - _dt.timedelta(days=120)).isoformat()
+    out, errors = {}, []
+    for t in targets:
+        names = usable_names(t["names"])
+        seen = {}
+        for n in names:
+            try:
+                doc = fx.get(n, {"studies": []}) if fx is not None else search(n)
+            except Exception as e:  # 网络偶发失败只记提醒
+                errors.append({"drug": t["drug"], "name": n, "err": str(e)[:160]})
+                continue
+            for s in doc.get("studies") or []:
+                rec = parse_study(s)
+                if not rec["nct"] or rec["nct"] in seen or rec["status"] not in ACTIVE or not rec.get("pcd"):
+                    continue
+                if rec["pcd"][:10] < floor or not matches(rec, names, t.get("sponsors") or []):
+                    continue
+                seen[rec["nct"]] = rec
+            if fx is None:
+                time.sleep(sleep)
+        if seen:
+            out[t["drug"]] = sorted(seen.values(), key=lambda r: r["pcd"])[:4]
+    snap = {"at": today.isoformat(), "drugs": out, "errors": errors[:50]}
+    with open(os.path.join(root, "data", "_ctgov_discover.json"), "w", encoding="utf-8") as f:
+        json.dump(snap, f, ensure_ascii=False, indent=1)
+    return snap

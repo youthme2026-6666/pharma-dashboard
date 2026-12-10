@@ -224,6 +224,29 @@ class DashboardFin(unittest.TestCase):
             shutil.rmtree(root, ignore_errors=True)
 
 
+class Guidance(unittest.TestCase):
+    """公司原话里的“预计何时” → 事件种类和时间窗；只认将来时，时间取离动作最近的那个。"""
+
+    def test_phrases(self):
+        g = cat.guide_events
+        self.assertEqual(g("Vertex remains on track to complete enrollment in both Phase 3 studies by the end of 2026 and to share results in mid-2027."),
+                         [("readout", "mid-2027", "mid-2027")])
+        self.assertEqual(g("Vertex is on track to share results from the study in the first half of 2027."), [("readout", "2027-H1", "first half of 2027")])
+        self.assertEqual(g("C5 siRNA gMG: on track for FDA submission in Q1 2027")[0][:2], ("filing", "2027-Q1"))
+        self.assertEqual(g("under review with the US FDA, with PDUFA date anticipated in November 2026.")[0][0], "decision")
+        self.assertEqual(g("Positive results were reported in March 2026."), [])           # 已经发生的不算
+        self.assertEqual(g("The company expects to initiate Phase 3 studies in 2026."), [])    # 启动试验不是揭晓
+
+    def test_registry_discovery_matches_drug_and_sponsor(self):
+        sys.path.insert(0, ROOT)
+        from adapters import ctgov
+        rec = {"ints": ["Drug: VX-147", "Drug: Placebo"], "sponsor": "Vertex Pharmaceuticals Incorporated"}
+        self.assertTrue(ctgov.matches(rec, ["VX-147", "inaxaplin"], ["Vertex"]))
+        self.assertFalse(ctgov.matches(rec, ["VX-14"], ["Vertex"]))                     # 整词才算
+        self.assertFalse(ctgov.matches(rec, ["VX-147"], ["Lilly"]))                     # 不是这家公司申办
+        self.assertEqual(ctgov.usable_names(["15 mg", "once daily", "Rinvoq", "upadacitinib", "ABC"]), ["Rinvoq", "upadacitinib"])
+
+
 class Results(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
