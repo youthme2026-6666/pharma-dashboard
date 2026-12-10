@@ -220,6 +220,14 @@ class DashboardFin(unittest.TestCase):
             self.assertEqual(x["inc"]["revenue"], [100.0, 110.0, 120.0])
             self.assertEqual(x["prod"]["items"][0]["v"], [None, 60.0, 70.0])
             self.assertIsNone(cat.dashboard_fin(root, "nobody"))
+            # 收入构成只有全年（20-F 公司、A 股年报）：产品栏用全年期间和全年营收
+            inc.append(dict(inc[0], fiscal_year="2025", fiscal_period="FY", period_end="2025-12-31", months="12", revenue="400"))
+            self.write(root, "income.csv", inc)
+            self.write(root, "segments.csv", [{"fiscal_year": "2025", "fiscal_period": "FY", "period_end": "2025-12-31", "months": "12",
+                                               "axis": "product", "member": "A", "name_zh": "甲", "name_en": "A", "group": "", "value": "300"}])
+            x = cat.dashboard_fin(root, "x")
+            self.assertEqual((x["per"], x["prod"]["per"], x["prod"]["p"], x["prod"]["rev"]), ("Q", "Y", [["2025FY", "2025-12-31"]], [400.0]))
+            self.assertEqual(x["prod"]["items"][0]["v"], [300.0])
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
