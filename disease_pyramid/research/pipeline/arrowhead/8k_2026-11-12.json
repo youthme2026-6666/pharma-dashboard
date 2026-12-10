@@ -1,0 +1,111 @@
+{
+ "v": 2,
+ "series": "arrowhead:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000077/arwr-202611128kex991.htm",
+  "title": "8-K 业绩公告（2026-11-12）",
+  "date": "2026-11-12",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:23:34Z"
+ },
+ "chars": 20802,
+ "chunks": 3,
+ "dropped": {
+  "阶段原文不在引用和前面的表头里": 2,
+  "适应证不在引用里": 3
+ },
+ "rows": [
+  {
+   "asset": "plozasiran",
+   "asset_raw": "plozasiran",
+   "indication": "severe hypertriglyceridemia (sHTG)",
+   "region": "US",
+   "quote": "Announced that the U.S. Food and Drug Administration (FDA) had granted plozasiran entry in the Split Real Time Application Review (STAR) pilot program in connection with Arrowhead’s supplemental new drug application (sNDA) for severe hypertriglyceridemia (sHTG).",
+   "event": "other",
+   "note": "plozasiran治疗sHTG的sNDA获FDA STAR项目资格。"
+  },
+  {
+   "asset": "ARO-MAPT",
+   "asset_raw": "ARO-MAPT",
+   "indication": "Alzheimer’s disease",
+   "phase": "Phase 1/2a",
+   "phase_raw": "Phase 1/2a",
+   "quote": "Presented interim results from an ongoing Phase 1/2a study of ARO-MAPT, the company’s investigational RNAi therapeutic being developed as a potential treatment for Alzheimer’s disease and other tauopathies.",
+   "event": "other",
+   "note": "公布ARO-MAPT治疗阿尔茨海默病的一期/二期a期中结果。"
+  },
+  {
+   "asset": "zodasiran",
+   "asset_raw": "zodasiran",
+   "indication": "homozygous familial hypercholesterolemia (HoFH)",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "YOSEMITE",
+   "quote": "Announced that the Company completed enrollment in the global Phase 3 YOSEMITE clinical trial of zodasiran, the Company’s investigational RNAi therapeutic being developed as a potential treatment for homozygous familial hypercholesterolemia (HoFH), a rare genetic condition that leads to severely elevated low-density lipoprotein cholesterol (LDL-C) and early-onset cardiovascular disease.",
+   "event": "other",
+   "note": "完成zodasiran全球三期YOSEMITE试验的入组。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "REDEMPLO",
+   "indication": "FCS",
+   "event": "approval",
+   "region": "EU",
+   "phase": "Approved",
+   "trial": "",
+   "note": "REDEMPLO在欧盟获批后于德国上市用于FCS。",
+   "quote": "REDEMPLO became available as a new treatment option to reduce triglyceride levels for adult patients with FCS in Germany, following the European Commission's marketing authorization in June 2026",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "REDEMPLO",
+   "indication": "FCS",
+   "event": "approval",
+   "region": "UK",
+   "phase": "Approved",
+   "trial": "",
+   "note": "REDEMPLO获英国MHRA批准用于成人FCS。",
+   "quote": "Received Marketing Authorization in the United Kingdom from The Medicines and Healthcare products Regulatory Agency (MHRA) for REDEMPLO as an adjunct to diet to reduce triglyceride levels in adult patients with FCS, diagnosed via genetic testing or clinical criteria.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "plozasiran",
+   "indication": "severe hypertriglyceridemia (sHTG)",
+   "event": "filing",
+   "region": "US",
+   "phase": "",
+   "trial": "",
+   "note": "公司已向FDA提交plozasiran治疗sHTG的sNDA。",
+   "quote": "Submitted sNDA to FDA for plozasiran and preparing for a potential U.S. launch in sHTG in the second quarter of 2027, pending successful regulatory filing, review, and approval.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "plozasiran",
+   "indication": "sHTG",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "SHASTA-3",
+   "note": "SHASTA-3三期研究达成甘油三酯降低主要终点。",
+   "quote": "SHASTA-3 and SHASTA-4 successfully met the primary endpoint of triglyceride reduction versus placebo and met all prespecified secondary endpoints in both studies.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "plozasiran",
+   "indication": "sHTG",
+   "event": "readout+",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "SHASTA-4",
+   "note": "SHASTA-4三期研究达成甘油三酯降低主要终点。",
+   "quote": "SHASTA-3 and SHASTA-4 successfully met the primary endpoint of triglyceride reduction versus placebo and met all prespecified secondary endpoints in both studies.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}
