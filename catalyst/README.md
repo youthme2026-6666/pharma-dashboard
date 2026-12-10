@@ -41,7 +41,8 @@ python3 cat.py brief                         # 待核清单（逾期、临近末
 python3 cat.py set-window <id> --win 2027-Q1 --by "出处" --src https://...
 python3 cat.py happen <id> --date 2027-01-15 --res pos --text "原文" --src https://... --move "AZN:+3.1%:2027-01-15"
 python3 cat.py sync ctgov                    # 需联网：登记主要完成日 → 没有公司指引的读出窗口
-python3 cat.py pull-pyramid clinical.html index.html
+python3 cat.py pull-pyramid ../disease_pyramid/dist/disease_pyramid.html   # 只刷新药物、公司、管线资产（每日工作流先 pyr.py build）
+python3 cat.py sync-registry ..                  # 看板公司清单并入股票清单；没对上金字塔的公司按名字补对照
 python3 cat.py pull-dashboard ..                 # 看板公司清单、财报摘要、产品拆分，金字塔管线记录
 python3 robot/patrol.py                          # 内容巡检机器人（需要 playwright + chromium）
 python3 cat.py discover ctgov                    # 需联网：三期 / 已申报却没有揭晓的药，按药名找 III 期试验（登记推算，C 级）
@@ -64,8 +65,9 @@ python3 tests/walk_nav.py                    # 导航走查：每个页面、面
   `dist/inspect_report.md`（完整）和 GitHub 上带 `content-check` 标签的“内容巡检”issue（每天覆盖成最新一份）。补数据时以它为清单。
 
 ## 自动补的两类揭晓
-- 公司指引（`from: guidance`，B 级）：疾病金字塔的管线原始记录（GPT 摘录、逐行核对过原文）里，公司自己说“预计何时出数据 / 递交 / 审批”的原话，
-  由 `guide_events()` 按固定规则认出种类和时间窗（只认将来时；时间取离动作最近的说法）。同一个药已经有同类、时间窗重叠的揭晓就不加。
+- 公司指引（`from: guidance`，B 级）：公司自己说“预计何时出数据 / 递交 / 审批”。两处来源：业绩公告里的里程碑
+  （`disease_pyramid/research/milestones/`，GPT 摘录种类和时间说法，核对过原话在文件里、时间说法在原话里），
+  和管线原始记录原话里顺带写的时间（`guide_events()` 固定规则认，只认将来时）。只看最近 200 天，同一个药已经有同类、时间窗重叠的揭晓就不加。
 - 登记推算（`from: registry`，C 级）：三期 / 已申报却没有任何接下来揭晓的药，按药名在 ClinicalTrials.gov 找 III 期试验，
   核对干预措施里有这个药名（整词）、申办方是这家公司，按主要完成日 + 1~4 个月推读出窗口。公司给出时间后用 set-window 替换。
 

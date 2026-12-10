@@ -105,6 +105,31 @@ class Extract(unittest.TestCase):
         self.assertFalse(X.verify(dict(ev, quote="Datroway approved in the US for 1L TNBC"), cn, "events")[0])
 
 
+class Milestones(unittest.TestCase):
+    """业绩公告里公司说的“预计何时”：引用必须在原文里，时间说法必须在引用里、带年份，药名在引用或前文里。"""
+    TEXT = ("Vertex remains on track to complete enrollment in both Phase 3 studies of suzetrigine in diabetic peripheral neuropathy (DPN) "
+            "by the end of 2026 and to share results in mid-2027.")
+
+    def ms(self, **kw):
+        m = {"asset": "suzetrigine", "indication": "diabetic peripheral neuropathy", "milestone": "readout", "when": "mid-2027",
+             "region": "", "trial": "", "quote": self.TEXT}
+        m.update(kw)
+        return m
+
+    def test_verify(self):
+        cn = X._n(self.TEXT)
+        self.assertEqual(X.verify(self.ms(), cn, "milestones"), (True, ""))
+        self.assertEqual(X.verify(self.ms(when="H1 2027"), cn, "milestones")[1], "时间说法不在引用里")
+        self.assertEqual(X.verify(self.ms(when="mid-year"), cn, "milestones")[1], "时间说法不在引用里")
+        self.assertEqual(X.verify(self.ms(asset="VX-993"), cn, "milestones")[1], "药名不在引用和前文里")
+
+    def test_run_gpt(self):
+        fake = FakeGPT([{"milestones": [self.ms(), self.ms(), self.ms(when="2028")]}])
+        got, dropped = X.run_gpt(fake, [self.TEXT], "vertex", "8-K", kind="milestones")
+        self.assertEqual([g["when"] for g in got], ["mid-2027"])
+        self.assertEqual(dropped, {"时间说法不在引用里": 1})
+
+
 class Record(unittest.TestCase):
     """整理 → 写成原始记录（只增不改）；内容没变就跳过；没有导入这一步（归并由金字塔的 pipeline-build 做）。"""
     def setUp(self):

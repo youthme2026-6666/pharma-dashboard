@@ -3,6 +3,8 @@
 对每个来源：找到这一期（或回补时：过去若干年每一期）的文件 → 转成文字 → 和上次处理的内容比（没变就跳过）
 → 挑出管线段落交给 GPT 整理 → 逐行核对原文 → 写成一份原始记录：disease_pyramid/research/pipeline/<公司>/<系列>_<日期>.json。
 原始记录只增不改；归并（资产、别名、条目、变化）由金字塔的 pyr.py pipeline-build 整体重算。
+sec-milestones 来源（同一份季度业绩公告）另外摘录公司说的“预计何时”（读出、递交、审批……，时间说法必须在原话里），
+写在 disease_pyramid/research/milestones/<公司>/，管线归并不读，催化剂（cat.py pull-dashboard）用来补揭晓。
 一家公司、一个来源、一份文件出问题只记下来，不影响其他的。
 """
 import argparse
@@ -24,6 +26,7 @@ from agent.pipelines import text as T
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PYR = os.path.join(ROOT, "disease_pyramid")
 OUT = os.path.join(PYR, "research", "pipeline")
+OUT_MS = os.path.join(PYR, "research", "milestones")   # 公司说的“预计何时”（业绩公告里的里程碑）：催化剂用，管线归并不读
 STATE = os.path.join(ROOT, "state", "pipelines")
 UA = "pharma-dashboard research bot (+https://github.com/youthme2026-6666/pharma-dashboard)"
 EVENT_YEARS_CAP = 3                              # 回补时业绩公告最多回看 3 年（太老的研发事件用处不大）
@@ -96,7 +99,7 @@ def ticker_cik(sec, ticker):
 def discover(src, ctx, years=0):
     """返回这个来源要处理的文件：[{url, date, title, format, kind, fetch()}]，从旧到新。years=0 只要最新一份。"""
     t, today, sec, web = src["type"], ctx["today"], ctx["sec"], ctx["web"]
-    if t in ("sec", "sec-events") and not src.get("cik"):
+    if t in ("sec", "sec-events", "sec-milestones") and not src.get("cik"):
         src = dict(src, cik=ticker_cik(sec, src["ticker"]))
     if t == "sec":
         subs = sec.submissions(src["cik"], include_older=years > 1)
@@ -110,7 +113,7 @@ def discover(src, ctx, years=0):
             out.append({"url": url, "date": f["filing_date"], "title": "%s（截至 %s）" % (f["form"], f["report_date"] or f["filing_date"]),
                         "format": "html", "kind": "sec", "fetch": (lambda u=url: sec.get(u))})
         return sorted(out, key=lambda d: d["date"])
-    if t == "sec-events":
+    if t in ("sec-events", "sec-milestones"):
         subs = sec.submissions(src["cik"], include_older=years > 1)
         since = _since(today, min(years, EVENT_YEARS_CAP), 30) if years else _since(today, 0, 130)
         out = []
@@ -220,7 +223,9 @@ def obs_rows(items, mode):
         r = {"asset": asset, "asset_raw": it.get("asset", ""), "indication": X.clean_indication(it.get("indication", "")),
              "phase": X.canon_phase(raw_ph) if raw_ph else "", "phase_raw": raw_ph, "region": it.get("region", ""), "trial": trial,
              "quote": it.get("quote", "")}
-        if mode == "events":
+        if mode == "milestones":
+            r.update(milestone=it.get("milestone", ""), when=it.get("when", ""))
+        elif mode == "events":
             r.update(event=it.get("event", ""), note=it.get("note", ""))
         else:
             if not r["phase"]:
@@ -233,9 +238,9 @@ def obs_rows(items, mode):
 
 def process_doc(co, src, doc, ctx, st):
     series = src["series"]
-    mode = "events" if src["type"] == "sec-events" else "rows"
-    kind = "events" if mode == "events" else ("snapshot" if src.get("snapshot", True) else "update")
-    path = os.path.join(OUT, co, "%s_%s.json" % (series.split(":", 1)[1], doc["date"]))
+    mode = {"sec-events": "events", "sec-milestones": "milestones"}.get(src["type"], "rows")
+    kind = mode if mode in ("events", "milestones") else ("snapshot" if src.get("snapshot", True) else "update")
+    path = os.path.join(OUT_MS if mode == "milestones" else OUT, co, "%s_%s.json" % (series.split(":", 1)[1], doc["date"]))
     prev = st.get(doc["date"]) or {}
     raw = doc["fetch"]()
     text = to_text(doc, raw)
@@ -245,7 +250,7 @@ def process_doc(co, src, doc, ctx, st):
     if doc["kind"] == "company":
         chunks = X.whole(text)              # 公司自己的管线文件通篇都是管线（图表式 PDF 里阶段只写在页眉），整份都读
     else:
-        chunks = X.sections(text, hint=X.EVENT_HINT if mode == "events" else X.PIPE_HINT)
+        chunks = X.sections(text, hint=X.EVENT_HINT if mode == "events" else X.MS_HINT if mode == "milestones" else X.PIPE_HINT)
     log = []
     items, dropped = X.run_gpt(ctx["gpt"], chunks, co, doc["title"], kind=mode, log=log, workers=ctx["workers"])
     samples = log.pop() if log and isinstance(log[-1], list) else []

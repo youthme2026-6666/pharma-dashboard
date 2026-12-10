@@ -35,8 +35,14 @@ jobs:
         run: python3 cat.py sync ctgov
       - name: 三期 / 已申报却没有登记揭晓的药：按药名在 ClinicalTrials.gov 找 III 期试验（快照不到 6 天不重查）
         run: python3 cat.py discover ctgov
-      - name: 公司清单（同仓库 companies/registry.json）
-        run: python3 cat.py pull-dashboard ..
+      - name: 疾病金字塔（同仓库 disease_pyramid：构建后刷新药物、公司、管线资产）
+        run: |
+          (cd ../disease_pyramid && python3 pyr.py build > /dev/null)
+          python3 cat.py pull-pyramid ../disease_pyramid/dist/disease_pyramid.html
+      - name: 公司清单、财报摘要、管线记录、公司指引（同仓库 companies/registry.json、data/、disease_pyramid/research）
+        run: |
+          python3 cat.py sync-registry ..
+          python3 cat.py pull-dashboard ..
       - name: 资金层快照（同仓库 agent/funding 每个交易日生成）
         run: python3 cat.py pull-funding ../agent/funding/out/funding.json
       - name: 重建并核对（build 0 错误、单元测试、导航走查）
@@ -51,7 +57,7 @@ jobs:
         run: |
           git config user.name "catalyst-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/_ctgov_snapshot.json data/tickers.json data/_funding.json data/_dashboard_fin.json data/_pyramid_pipeline.json \
+          for f in data/_ctgov_snapshot.json data/tickers.json data/_funding.json data/_pyramid_entities.json data/_dashboard_fin.json data/_pyramid_pipeline.json \
                    data/_pyramid_guidance.json data/_ctgov_discover.json dist/site dist/catalysts.html dist/catalysts.ics \
                    dist/inspect_report.json dist/inspect_report.md dist/ctgov_changes.json; do
             if [ -e "$f" ]; then git add "$f"; fi

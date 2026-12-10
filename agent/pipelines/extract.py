@@ -21,6 +21,8 @@ PHASE_WORD = re.compile(
     r"pre-?clinical|IND-enabling|期|临床前|申报|上市|获批|NDA|BLA|MAA", re.I)
 EVENT_HINT = re.compile(r"approv|submi|filing|filed|accept|readout|met (?:the|its|all|both)|did not meet|discontinu|"
                         r"terminat|initiat|start|positive|negative|futility|获批|递交|受理|读出|终止|启动", re.I)
+MS_HINT = re.compile(r"expect|anticipat|on track|plan(?:s|ned)? to|will (?:share|report|present|submit|file)|guid|"
+                     r"(?:first|second) half|\b[12]H\b|\bH[12]\b|mid-?20|year[- ]end|\bQ[1-4]\b|PDUFA|预计|计划", re.I)
 PIPE_HINT = re.compile(                         # 挑段落用：比 PHASE_HINT 严，年报里“filed with the SEC”“approved by the Board”这类不算
     r"\bphase\s*(?:[0-4]|i{1,3}v?|iv)(?:[ab])?\b|\bph\s?[1-3]\b|pre-?clinical|IND-enabling|\b(?:pre-?)?registration\b(?! statement)|"
     r"regulatory (?:review|submission|filing)|submitted (?:for|in|to the)|(?:FDA|EMA|EC|PMDA|NMPA|CHMP)\b.{0,40}(?:approv|accept|submi)|"
@@ -209,6 +211,28 @@ Skip financial results, sales, guidance, business development, and events of oth
 Return JSON: {{"events": [...]}}; an empty list if there are none."""
 
 
+MS_FIELDS = ["asset", "indication", "milestone", "when", "region", "trial", "quote"]
+MS_TYPES = ["readout", "filing", "decision", "launch", "start", "other"]
+MS_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["milestones"],
+    "properties": {"milestones": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False, "required": MS_FIELDS,
+        "properties": {k: ({"type": "string", "enum": MS_TYPES} if k == "milestone" else {"type": "string"}) for k in MS_FIELDS}}}}}
+
+MS_PROMPT = """You read excerpts of a pharmaceutical company's quarterly results announcement ({company}; document: {title}) and list the UPCOMING
+milestones the company says it expects (things that have NOT happened yet when the document was published).
+One item per compound x indication x milestone:
+- milestone: readout (data, results, topline or interim analysis expected / to be shared or presented), filing (regulatory submission planned
+  or expected), decision (regulatory decision, PDUFA or approval expected), launch (commercial launch expected), start (trial start expected), other.
+- when: the timing phrase exactly as written in the quote (e.g. "mid-2027", "H1 2027", "first half of 2027", "Q1 2027", "by year-end 2026",
+  "in 2027", "November 2026"). Skip the item if the text gives no timing for it.
+- asset: the compound or regimen as written. indication: the shortest phrase in the quote naming the disease or setting, copied exactly;
+  "" if none. trial: the trial name if written, else "". region: e.g. "US", "EU", "JP", "CN" if written for this milestone; else "".
+- quote: the exact sentence or table row (max 400 characters), copied verbatim; it must contain the timing phrase.
+Skip financial guidance, sales, business development, and other companies' products. Copy strings exactly; never translate or invent.
+Return JSON: {{"milestones": [...]}}; an empty list if there are none."""
+
+
 PHASE_TOKEN = re.compile(
     r"phase\s*(?:[0-4]|i{1,3}v?|iv)[ab]?(?:\s*[/-]\s*(?:[0-4]|i{1,3}v?|iv)[ab]?)?(?![a-z0-9])|\bph\s?[1-3]\b|"
     r"(?P<filed>(?:pre-?)?registration|submitted|submission|filed|filing|under (?:regulatory )?review|regulatory review)|"
@@ -283,6 +307,12 @@ def verify(row, chunk_n, kind="rows"):
     pos = _find(chunk_n, q)
     if pos < 0:
         return False, "引用不在原文里"
+    if kind == "milestones":
+        w = _n(row.get("when"))
+        if len(w) < 4 or w not in q:
+            return False, "时间说法不在引用里"
+        if not re.search(r"20[2-3]\d", w):
+            return False, "时间说法里没有年份"
     ind = _n(row.get("indication"))
     if kind == "rows" and not ind:
         return False, "没有适应证"
@@ -295,7 +325,7 @@ def verify(row, chunk_n, kind="rows"):
     if not any(nm in window for nm in names if len(nm) >= 2):
         return False, "药名不在引用和前文里"
     ph = _n(row.get("phase"))
-    if kind == "rows" or ph:
+    if kind != "milestones" and (kind == "rows" or ph):
         if not ph or not PHASE_WORD.search(ph):
             return False, "阶段原文看不出阶段"
         if ph not in q and ph not in chunk_n[:pos]:      # 表头、页眉、段首补的阶段小标题都在引用前面
@@ -305,7 +335,8 @@ def verify(row, chunk_n, kind="rows"):
 
 def run_gpt(gpt, chunks, company, title, kind="rows", log=None, workers=1):
     """各段并行调用 GPT（结果按段的顺序处理，输出是确定的）；返回 (通过核对的行, 丢弃统计)。"""
-    prompt, schema, key = (ROWS_PROMPT, ROWS_SCHEMA, "rows") if kind == "rows" else (EVENTS_PROMPT, EVENTS_SCHEMA, "events")
+    prompt, schema, key = {"rows": (ROWS_PROMPT, ROWS_SCHEMA, "rows"), "events": (EVENTS_PROMPT, EVENTS_SCHEMA, "events"),
+                           "milestones": (MS_PROMPT, MS_SCHEMA, "milestones")}[kind]
     out, dropped, seen, samples = [], {}, set(), []
     ask = lambda ch: gpt.respond(prompt.format(company=company, title=title), ch, schema=schema, max_tokens=16000)
     if workers > 1 and len(chunks) > 1:
@@ -327,6 +358,8 @@ def run_gpt(gpt, chunks, company, title, kind="rows", log=None, workers=1):
                 continue
             if kind == "rows":
                 k = tuple(_n(it.get(f)) for f in ("asset", "indication", "region"))
+            elif kind == "milestones":
+                k = tuple(_n(it.get(f)) for f in ("asset", "indication", "milestone", "when", "region"))
             elif it.get("trial"):                 # 同一试验的同一事件在摘要表和正文里各出现一次
                 k = (_n(it["asset"]).split(" ")[0], _n(it["trial"]), it.get("event"), _n(it.get("region")))
             else:
