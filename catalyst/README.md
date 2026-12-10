@@ -44,6 +44,7 @@ python3 cat.py sync ctgov                    # 需联网：登记主要完成日
 python3 cat.py pull-pyramid clinical.html index.html
 python3 cat.py pull-dashboard ..                 # 看板公司清单、财报摘要、产品拆分，金字塔管线记录
 python3 robot/patrol.py                          # 内容巡检机器人（需要 playwright + chromium）
+python3 cat.py discover ctgov                    # 需联网：三期 / 已申报却没有揭晓的药，按药名找 III 期试验（登记推算，C 级）
 python3 cat.py pull-funding ../agent/funding/out/funding.json   # 资金层：现金跑道、融资、市值（“公司”页）
 python3 cat.py judge-brief / import-precedents out.json --by Claude    # 先例
 python3 cat.py digest-brief / import-digest out.json --by Claude      # 读法
@@ -61,6 +62,12 @@ python3 tests/walk_nav.py                    # 导航走查：每个页面、面
 - 巡检机器人 `robot/patrol.py`：用浏览器点遍每家公司、每个标签、每个产品、每个药，再点几条揭晓，按 `config/inspect_rules.json`
   （按公司类型规定该有哪些栏目；三期和已申报的药要有接下来的揭晓；药要有适应证等）找出错误、缺失、过期。只报告不改数据：
   `dist/inspect_report.md`（完整）和 GitHub 上带 `content-check` 标签的“内容巡检”issue（每天覆盖成最新一份）。补数据时以它为清单。
+
+## 自动补的两类揭晓
+- 公司指引（`from: guidance`，B 级）：疾病金字塔的管线原始记录（GPT 摘录、逐行核对过原文）里，公司自己说“预计何时出数据 / 递交 / 审批”的原话，
+  由 `guide_events()` 按固定规则认出种类和时间窗（只认将来时；时间取离动作最近的说法）。同一个药已经有同类、时间窗重叠的揭晓就不加。
+- 登记推算（`from: registry`，C 级）：三期 / 已申报却没有任何接下来揭晓的药，按药名在 ClinicalTrials.gov 找 III 期试验，
+  核对干预措施里有这个药名（整词）、申办方是这家公司，按主要完成日 + 1~4 个月推读出窗口。公司给出时间后用 set-window 替换。
 
 ## 规则
 1. 人工事件必须有来源；依据是公司 / 官方 / 法定的，必须有原文链接。第三方说法只能 C 级。

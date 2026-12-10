@@ -6,7 +6,7 @@
 - `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 目标日已过，结果待核
 - `cms_ipay28_mfp` 第三轮谈判价格（MFP）法定公布截止 — 目标日已过，结果待核
 
-## 信息：84
+## 信息：85
 - `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
 - `t.maritime.readout` MARITIME 读出 — 时间未公布
 - `t.synchronize_1.readout` SYNCHRONIZE-1 读出 — 时间未公布
@@ -89,5 +89,6 @@
 - `mrk_q4_26` 默沙东 2026 年第四季度业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `bntx_q4_26` BioNTech 2026 年第四季度业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `smmt_fy26` Summit 2026 年全年业绩 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `g.vertex.a_vertex_vx_670.readout.9bcc71` VX-670 数据读出（DM1） — 窗口只剩 21 天
 - `earn.mdt.20272` 美敦力 2027 年二季报 — 窗口只剩 0 天
 - `earn.veev.20273` Veeva 2027 年三季报 — 窗口只剩 0 天

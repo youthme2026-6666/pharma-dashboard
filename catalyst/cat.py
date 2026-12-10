@@ -23,6 +23,7 @@ data/calendar.json、data/sources.json、config/rules.json。
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import shutil
 import os
@@ -161,6 +162,10 @@ class Ctx:
         # 财报摘要和管线记录（pull-dashboard 从同仓库的看板数据、疾病金字塔管线生成；公司页“经营”“产品”“管线”用）
         self.fin = load("data/_dashboard_fin.json") if os.path.exists(D("data/_dashboard_fin.json")) else {}
         self.pipe_rows = load("data/_pyramid_pipeline.json") if os.path.exists(D("data/_pyramid_pipeline.json")) else {}
+        g = load("data/_pyramid_guidance.json") if os.path.exists(D("data/_pyramid_guidance.json")) else {}
+        self.guidance, self.drug_names = g.get("rows") or [], g.get("names") or {}
+        # 按药名在 ClinicalTrials.gov 找到的 III 期试验（cat.py discover ctgov，在能联网的工作流里跑）
+        self.discovered = load("data/_ctgov_discover.json") if os.path.exists(D("data/_ctgov_discover.json")) else {}
 
         # 公司 → 股票
         self.co2t = {}
@@ -366,7 +371,89 @@ def build_events(cx):
             base["from"] = "pyramid+curated"
         else:
             put(e)
+    add_guidance_events(cx, ev)
+    add_registry_events(cx, ev)
     return ev
+
+
+KEY_KINDS = ("readout", "interim", "filing", "decision")
+
+
+def _has_upcoming(ev, drug, kinds, a=None, b=None):
+    for e in ev.values():
+        if e.get("drug") == drug and not e.get("past") and e["kind"] in kinds:
+            if a is None or not e.get("s") or not e.get("e") or (e["s"] <= b and e["e"] >= a):
+                return True
+    return False
+
+
+def add_guidance_events(cx, ev):
+    """公司指引：管线原始记录里公司自己说的“预计何时出数据 / 递交 / 审批”。同一个药已经有同类、时间窗重叠的揭晓就不加。"""
+    T, seen = cx.today, set()
+    for g in cx.guidance:
+        if g["drug"] not in cx.drugs:
+            continue
+        try:
+            a, b, p = parse_win(g["win"])
+        except ValueError:
+            continue
+        if b is None or b < T or (g.get("date") and b < d(g["date"])):
+            continue
+        kinds = {"readout": ("readout", "interim"), "filing": ("filing",), "decision": ("decision",)}[g["kind"]]
+        key = (g["drug"], g["kind"], g["win"], (g.get("ind") or "")[:40])
+        if key in seen or _has_upcoming(ev, g["drug"], kinds, a, b):
+            continue
+        seen.add(key)
+        name = cx.drugs[g["drug"]].get("name") or g["asset"]
+        kn = {"readout": "数据读出", "filing": "递交上市申请", "decision": "监管决定"}[g["kind"]]
+        eid = "g.%s.%s.%s.%s" % (g["co"], g["drug"], g["kind"], hashlib.md5((g["win"] + (g.get("ind") or "")).encode("utf-8")).hexdigest()[:6])
+        if eid in ev:
+            continue
+        ev[eid] = {"id": eid, "kind": g["kind"], "drug": g["drug"], "title": "%s %s（%s）" % (name, kn, (g.get("ind") or "")[:40]),
+                   "s": a, "e": b, "p": p, "basis": "company", "grade": "B", "from": "guidance", "past": False, "w": 2,
+                   "note": "公司原话：%s（%s）" % (g["said"], g.get("t") or ""), "q": None,
+                   "src": [{"u": g.get("u"), "n": g.get("t") or "公司申报", "q": (g.get("quote") or "")[:300]}]}
+
+
+def add_registry_events(cx, ev):
+    """III 期 / 已申报却没有登记揭晓的药：按药名在 ClinicalTrials.gov 找到、核对过是这个药和这家公司申办的 III 期试验，
+    按主要完成日 + 1~4 个月推一个读出窗口（C 级，和已有试验的登记推算同一规则）。已有同一个登记号的事件不重复加。"""
+    known = {(cx.trials.get(e.get("trial") or "") or {}).get("nct") for e in ev.values()} | {e.get("nct") for e in ev.values()}
+    lg = cx.cfg["lags"]["pcd_to_topline"]
+    for drug, recs in ((cx.discovered or {}).get("drugs") or {}).items():
+        if drug not in cx.drugs:
+            continue
+        for r in recs[:3]:
+            if r["nct"] in known or r.get("status") not in ("RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION", "COMPLETED"):
+                continue
+            a0, b0, _ = parse_win(r["pcd"][:7])
+            a, b = add_months(a0, lg["min"]), add_months(b0, lg["max"])
+            if b < cx.today:
+                continue
+            name = cx.drugs[drug].get("name") or drug
+            tn = r.get("acronym") or r["nct"]
+            ev["reg." + r["nct"]] = {
+                "id": "reg." + r["nct"], "kind": "readout", "drug": drug, "title": "%s %s 读出（登记推算）" % (name, tn), "tn": tn,
+                "s": a, "e": b, "p": "Q", "basis": "registry", "grade": "C", "from": "registry", "past": False, "w": 2, "nct": r["nct"],
+                "note": "按登记主要完成日 %s（%s）+ 1~4 个月推算；公司给出时间后替换。试验：%s" % (r["pcd"], {"ACTUAL": "实际", "ESTIMATED": "预计"}.get(r.get("pcd_type"), r.get("pcd_type") or ""), (r.get("title") or "")[:120]),
+                "src": [{"u": "https://clinicaltrials.gov/study/%s" % r["nct"], "n": "ClinicalTrials.gov %s" % r["nct"]}], "reg_status": r.get("status")}
+            known.add(r["nct"])
+
+
+def discover_targets(cx, ev):
+    """要去 ClinicalTrials.gov 找试验的药：股票清单里公司的 III 期 / 已申报药，还没有登记任何接下来的读出、递交或审批。"""
+    out = []
+    for t in cx.tk["tickers"]:
+        info = pipeline_of(cx, t)
+        sponsors = [w for w in re.split(r"[\s,/&]+", t.get("en") or "") if len(w) >= 4 and w.lower() not in
+                    ("pharma", "pharmaceuticals", "therapeutics", "biotherapeutics", "medicine", "medicines", "holdings", "group", "company")]
+        for a in info.get("assets") or []:
+            if a["ph"] not in ("p3", "filed") or _has_upcoming(ev, a["id"], KEY_KINDS):
+                continue
+            d0 = cx.drugs.get(a["id"], {})
+            names = [x for x in [d0.get("en"), d0.get("name")] + list(cx.drug_names.get(a["id"], [])) if x]
+            out.append({"drug": a["id"], "names": names, "sponsors": sponsors, "t": t["id"]})
+    return out
 
 
 def ep_out(x):
@@ -1542,6 +1629,23 @@ def cmd_ics(args):
     print("→ dist/catalysts.ics")
 
 
+def cmd_discover(args):
+    sys.path.insert(0, ROOT)
+    from adapters import ctgov
+    cx = Ctx(args.today)
+    old = cx.discovered or {}
+    if old.get("at") and not args.force and (cx.today - d(old["at"])).days < args.max_age:
+        print("ClinicalTrials.gov 检索快照是 %s 的，不到 %d 天，不重查（--force 强制）" % (old["at"], args.max_age))
+        return 0
+    cx.discovered = {}
+    ev = build_events(cx)
+    targets = discover_targets(cx, ev)
+    snap = ctgov.discover(targets, ROOT, cx.today, fixture=args.fixture)
+    print("ClinicalTrials.gov：查了 %d 个 III 期 / 已申报药，%d 个找到对得上的 III 期试验，失败 %d 次 → data/_ctgov_discover.json" % (
+        len(targets), len(snap["drugs"]), len(snap["errors"])))
+    return 0
+
+
 def cmd_sync(args):
     sys.path.insert(0, ROOT)
     from adapters import ctgov
@@ -1659,6 +1763,124 @@ def pyramid_pipeline(repo):
     return out
 
 
+# ---------- 公司指引：管线原始记录（GPT 摘录、逐行核对过原文）里带“预计何时”的原话 → 读出 / 递交 / 审批事件 ----------
+_Y = r"(20[2-3]\d)"
+GUIDE_WIN = [
+    (re.compile(r"\b(?:first|1st)\s+half\s+(?:of\s+)?" + _Y, re.I), lambda m: "%s-H1" % m.group(1)),
+    (re.compile(r"\b(?:second|2nd)\s+half\s+(?:of\s+)?" + _Y, re.I), lambda m: "%s-H2" % m.group(1)),
+    (re.compile(r"\b(?:1H|H1)\s*'?" + _Y, re.I), lambda m: "%s-H1" % m.group(1)),
+    (re.compile(r"\b(?:2H|H2)\s*'?" + _Y, re.I), lambda m: "%s-H2" % m.group(1)),
+    (re.compile(r"\bmid-?\s?" + _Y, re.I), lambda m: "mid-%s" % m.group(1)),
+    (re.compile(r"\b(first|second|third|fourth)\s+quarter\s+(?:of\s+)?" + _Y, re.I),
+     lambda m: "%s-Q%d" % (m.group(2), ("first", "second", "third", "fourth").index(m.group(1).lower()) + 1)),
+    (re.compile(r"\bQ([1-4])\s*'?" + _Y, re.I), lambda m: "%s-Q%s" % (m.group(2), m.group(1))),
+    (re.compile(r"\b(?:the\s+)?(?:end|close)\s+of\s+" + _Y, re.I), lambda m: "%s-Q4" % m.group(1)),
+    (re.compile(r"\byear[- ]end\s+(?:of\s+)?" + _Y, re.I), lambda m: "%s-Q4" % m.group(1)),
+    (re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:of\s+)?" + _Y, re.I),
+     lambda m: "%s-%02d" % (m.group(2), ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+                                         "november", "december").index(m.group(1).lower()) + 1)),
+    (re.compile(r"\bearly\s+" + _Y, re.I), lambda m: "%s-H1" % m.group(1)),
+    (re.compile(r"\blate\s+" + _Y, re.I), lambda m: "%s-H2" % m.group(1)),
+    (re.compile(r"\b(?:in|during|by)\s+" + _Y + r"\b(?!\s*(?:-|–|/|to)\s*(?:H|20))", re.I), lambda m: m.group(1)),
+]
+GUIDE_KIND = [
+    ("decision", re.compile(r"PDUFA|target action date|(?:approval|regulatory)\s+decision|decision\s+(?:is\s+)?(?:expected|anticipated)", re.I)),
+    ("filing", re.compile(r"\b(?:submit|submission|file|filing)\w*\b.{0,90}?\b(?:NDA|BLA|MAA|sNDA|sBLA|regulatory|marketing authori[sz]ation|approvals?)\b"
+                          r"|\b(?:NDA|BLA|MAA|sNDA|sBLA|regulatory|FDA|EMA|PMDA|NMPA|global|U\.?S\.?|EU)\s+(?:submissions?|filings?)", re.I)),
+    ("readout", re.compile(r"\b(?:share|report|announce|present|disclose|release)\w*\b.{0,70}?\b(?:results|data|top-?line|read-?outs?)\b"
+                           r"|\b(?:results|data|top-?line|read-?outs?)\b.{0,50}?\b(?:expected|anticipated|planned)\b", re.I)),
+]
+GUIDE_FUT = re.compile(r"\b(?:expect\w*|anticipat\w*|plans?|planned|on track|will|intends?|guid\w*|projected|targeting)\b|^\s*(?:also\s+)?to\s+(?:share|report|submit|file|present)", re.I)
+GUIDE_SPLIT = re.compile(r"(?<=[.;])\s+|\s+and\s+(?:also\s+)?(?=to\s+(?:share|report|submit|file|present))", re.I)
+
+
+def guide_events(quote):
+    """一句原话 → [(种类, 时间窗写法, 原文里的时间说法)]。只认将来时（预计、计划、on track、will……）；
+    时间说法取离动作最近、在它后面的那个（“2026 年底完成入组，2027 年中公布结果” → 结果是 2027 年中）。"""
+    out = []
+    for clause in GUIDE_SPLIT.split(quote or ""):
+        if not GUIDE_FUT.search(clause):
+            continue
+        for kind, rx in GUIDE_KIND:
+            m = rx.search(clause)
+            if not m:
+                continue
+            best = None
+            for wrx, f in GUIDE_WIN:
+                for w in wrx.finditer(clause):
+                    dist = w.start() - m.end() if w.start() >= m.start() else (m.start() - w.end()) + 200
+                    if best is None or dist < best[0]:
+                        best = (dist, f(w), w.group(0))
+            if best:
+                out.append((kind, best[1], best[2]))
+            break
+    return out
+
+
+GUIDE_LOOKBACK_DAYS = 200          # 公司指引只看最近 200 天的文件（两个季度多一点）
+
+
+def d0(s):
+    return dt.date.fromisoformat(s[:10])
+
+
+def _names_norm(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+def pyramid_guidance(repo):
+    """管线原始记录（disease_pyramid/research/pipeline/<公司>/<系列>_<日期>.json）里每个系列最新一份，
+    带“预计何时”的原话 → 候选事件；药按资产别名对到金字塔的药 id，对不上的不要。"""
+    import glob
+    base = os.path.join(repo, "disease_pyramid", "research", "pipeline")
+    ap = os.path.join(repo, "disease_pyramid", "data", "assets.json")
+    if not os.path.isdir(base) or not os.path.exists(ap):
+        return [], {}
+    with open(ap, encoding="utf-8") as fh:
+        assets = json.load(fh)
+    alias, names = {}, {}
+    for a in assets:
+        if not a.get("drug"):
+            continue
+        for n, _k in a.get("names") or []:
+            alias.setdefault((a.get("co"), _names_norm(n)), a["drug"])
+            names.setdefault(a["drug"], [])
+            if n not in names[a["drug"]]:
+                names[a["drug"]].append(n)
+    rows = []
+    for co in sorted(os.listdir(base)):
+        d = os.path.join(base, co)
+        if not os.path.isdir(d):
+            continue
+        files = sorted(glob.glob(os.path.join(d, "*.json")), key=lambda f: os.path.basename(f).rsplit("_", 1)[-1], reverse=True)
+        if not files:
+            continue
+        newest = os.path.basename(files[0]).rsplit("_", 1)[-1][:10]
+        floor = (d0(newest) - dt.timedelta(days=GUIDE_LOOKBACK_DAYS)).isoformat() if re.match(r"\d{4}-\d{2}-\d{2}", newest) else ""
+        took = set()                 # 同一个药、同一类事件、同一个适应证：只用最新一份文件里的说法（旧说法可能已经改了）
+        for f in files:
+            date = os.path.basename(f).rsplit("_", 1)[-1][:10]
+            if date < floor:
+                break
+            with open(f, encoding="utf-8") as fh:
+                rec = json.load(fh)
+            src = rec.get("source") or {}
+            got = set()
+            for r in rec.get("rows") or []:
+                drug = alias.get((co, _names_norm(r.get("asset_raw") or r.get("asset"))))
+                if not drug:
+                    continue
+                for kind, win, said in guide_events(r.get("quote")):
+                    k = (drug, kind, _names_norm(r.get("indication"))[:30])
+                    if k in took:
+                        continue
+                    got.add(k)
+                    rows.append({"co": co, "drug": drug, "asset": r.get("asset"), "ind": r.get("indication"), "kind": kind, "win": win,
+                                 "said": said, "quote": r.get("quote"), "u": src.get("url"), "t": src.get("title"), "date": src.get("date")})
+            took |= got
+    return rows, names
+
+
 def cmd_pull_dashboard(args):
     n = 0
     base = os.path.join(args.repo, "data")
@@ -1680,6 +1902,9 @@ def cmd_pull_dashboard(args):
     pipe = pyramid_pipeline(args.repo)
     save("data/_pyramid_pipeline.json", pipe, indent=None)
     print("管线记录：%d 个药 → data/_pyramid_pipeline.json" % len(pipe))
+    guide, names = pyramid_guidance(args.repo)
+    save("data/_pyramid_guidance.json", {"rows": guide, "names": names}, indent=None)
+    print("公司指引原话：%d 条（%d 个药）→ data/_pyramid_guidance.json" % (len(guide), len({g["drug"] for g in guide})))
 
 
 def _fb():
@@ -1964,6 +2189,11 @@ def main():
     q.add_argument("index", help="金字塔发布的 index.html")
     q = sp.add_parser("pull-dashboard")
     q.add_argument("repo", help="pharma-dashboard 仓库根目录")
+    q = sp.add_parser("discover", help="按药名在 ClinicalTrials.gov 找 III 期试验（给没有登记揭晓的三期 / 已申报药）")
+    q.add_argument("source", choices=["ctgov"])
+    q.add_argument("--fixture", help="测试用：药名 → 检索结果的本地样例")
+    q.add_argument("--force", action="store_true", help="快照不旧也重查")
+    q.add_argument("--max-age", type=int, default=6, help="快照不到这么多天不重查（默认 6）")
     q = sp.add_parser("pull-funding", help="用资金层输出刷新快照")
     q.add_argument("path", help="pharma-dashboard/agent/funding/out/funding.json")
     q = sp.add_parser("ls")
@@ -2014,7 +2244,7 @@ def main():
     a = p.parse_args()
     fn = {"build": cmd_build, "check": cmd_check, "ls": cmd_ls, "show": cmd_show, "set-window": cmd_set_window,
           "happen": cmd_happen, "brief": cmd_brief, "ics": cmd_ics, "sync": cmd_sync,
-          "pull-pyramid": cmd_pull_pyramid, "pull-dashboard": cmd_pull_dashboard, "pull-funding": cmd_pull_funding,
+          "pull-pyramid": cmd_pull_pyramid, "pull-dashboard": cmd_pull_dashboard, "pull-funding": cmd_pull_funding, "discover": cmd_discover,
           "judge-brief": cmd_judge_brief, "digest-brief": cmd_digest_brief, "sync-registry": cmd_sync_registry, "results-brief": cmd_results_brief, "import-results": cmd_import_results, "import-digest": cmd_import_digest, "import-precedents": cmd_import_precedents}[a.cmd]
     sys.exit(fn(a) or 0)
 

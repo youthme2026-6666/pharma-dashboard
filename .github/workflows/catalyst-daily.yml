@@ -33,6 +33,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: 登记号同步（主要完成日 / 状态）
         run: python3 cat.py sync ctgov
+      - name: 三期 / 已申报却没有登记揭晓的药：按药名在 ClinicalTrials.gov 找 III 期试验（快照不到 6 天不重查）
+        run: python3 cat.py discover ctgov
       - name: 公司清单（同仓库 companies/registry.json）
         run: python3 cat.py pull-dashboard ..
       - name: 资金层快照（同仓库 agent/funding 每个交易日生成）
@@ -49,8 +51,11 @@ jobs:
         run: |
           git config user.name "catalyst-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/_ctgov_snapshot.json data/tickers.json data/_funding.json data/_dashboard_fin.json data/_pyramid_pipeline.json dist/site dist/catalysts.html dist/catalysts.ics dist/inspect_report.json dist/inspect_report.md
-          if [ -e dist/ctgov_changes.json ]; then git add dist/ctgov_changes.json; fi
+          for f in data/_ctgov_snapshot.json data/tickers.json data/_funding.json data/_dashboard_fin.json data/_pyramid_pipeline.json \
+                   data/_pyramid_guidance.json data/_ctgov_discover.json dist/site dist/catalysts.html dist/catalysts.ics \
+                   dist/inspect_report.json dist/inspect_report.md dist/ctgov_changes.json; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then echo "登记号、公司清单、资金层都没有变化，不提交"; exit 0; fi
           git commit -m "催化剂：每日同步 $(date -u +%F)"
           for i in 1 2 3 4 5; do
