@@ -203,7 +203,7 @@ def _period_end(inst, filing):
     return d if re.match(r"^\d{4}-\d{2}-\d{2}$", d) else filing.get("report_date")
 
 
-def extract_filing(sec, cik, filing, statement_revenue, exclude):
+def extract_filing(sec, cik, filing, statement_revenue, exclude, statement_total=False):
     """下载并拆一份申报。返回 (提取结果, 实例里的不带维度数 {科目: {(start, end): (值, 种类)}})。
     提取结果：{v, form, filed, period_end, periods: {"start|end": {方向: [方法, 科目, 总数, [[member, qname, name, group, value, half, basis]]]}},
               warns: [...], pending: [...]}"""
@@ -216,7 +216,7 @@ def extract_filing(sec, cik, filing, statement_revenue, exclude):
     labels = X.parse_labels(sec.get(folder + lab_name)) if lab_name else {}
     children = X.parse_definitions(sec.get(folder + def_name)) if def_name else {}
     out["period_end"] = _period_end(inst, filing)
-    got, warns, pending = X.filing_breakdown(inst, labels, children, None, statement_revenue, exclude)
+    got, warns, pending = X.filing_breakdown(inst, labels, children, None, statement_revenue, exclude, statement_total)
     for (start, end), axes in got.items():
         out["periods"]["%s|%s" % (start, end)] = {
             fam: [b["method"], b["concept"], round(b["total"], 6),

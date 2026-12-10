@@ -531,7 +531,8 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
 
 
 IFRS_SEG_VERSION = 2      # 20-F 收入构成拆法的版本（只影响 IFRS 科目，和 10-K 公司共用的 EXTRACT_VERSION 分开）：
-                          # 2 = 认产品销售额 RevenueFromSaleOfGoods 和客户市场轴 MarketsOfCustomersAxis；改了就加 1，20-F 申报会重新拆
+                          # 2 = 认产品销售额 RevenueFromSaleOfGoods 和客户市场轴 MarketsOfCustomersAxis，申报里没标总收入时以利润表营收为准；
+                          # 改了就加 1，20-F 申报会重新拆
 
 
 def foreign_segments(run, facts, built, cur, first_year, income, res):
@@ -550,7 +551,7 @@ def foreign_segments(run, facts, built, cur, first_year, income, res):
         if old and old.get("v") == A.EXTRACT_VERSION and old.get("vf") == IFRS_SEG_VERSION:
             continue
         try:
-            ext, _plain = A.extract_filing(run.sec, run.info["cik"], fl, stmt_rev, exclude)
+            ext, _plain = A.extract_filing(run.sec, run.info["cik"], fl, stmt_rev, exclude, statement_total=True)
         except A.SecError as e:                # 网络一时出错（例如 504）：这份先不拆、不记，下次再拆；其余申报照常
             failed.append("%s %s：%s" % (fl["form"], fl["accn"], e))
             continue

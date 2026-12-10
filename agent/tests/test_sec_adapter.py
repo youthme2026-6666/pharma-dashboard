@@ -917,6 +917,45 @@ class TestIfrsBreakdownAxes(unittest.TestCase):
         self.assertIsNone(X._custom_axis("ifrs-full:ProductsAndServicesAxis"))
         self.assertEqual(X._custom_axis("azn:ProductAxis"), "product")
         self.assertEqual(X._scope({"ifrs-full:SegmentConsolidationItemsAxis": "ifrs-full:OperatingSegmentsMember"}), ("segments", {}))
+        self.assertIn("ifrs-full:RevenueFromSaleOfGoods", X.REVENUE_CONCEPTS)
+        self.assertEqual(X._axis_family("ifrs-full:MarketsOfCustomersAxis"), "geography")
+
+    IFRS = "https://xbrl.ifrs.org/taxonomy/2024-03-27/ifrs-full"
+
+    def instance(self):
+        """诺华式：只标了产品销售额（RevenueFromSaleOfGoods，100），产品挂在公司自定义的治疗领域轴下；没有总收入。"""
+        ctx = lambda cid, dims: (
+            '<xbrli:context id="%s"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">1</xbrli:identifier>'
+            '<xbrli:segment>%s</xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate>'
+            '<xbrli:endDate>2025-12-31</xbrli:endDate></xbrli:period></xbrli:context>' % (cid, "".join(
+                '<xbrldi:explicitMember dimension="%s">%s</xbrldi:explicitMember>' % d for d in dims)))
+        fact = lambda cid, v: '<ifrs-full:RevenueFromSaleOfGoods contextRef="%s" unitRef="usd" decimals="-6">%d</ifrs-full:RevenueFromSaleOfGoods>' % (cid, v)
+        xml = ('<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" '
+               'xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:ifrs-full="%s" xmlns:nvs="http://www.novartis.com/20251231">'
+               '<xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>' % self.IFRS
+               + ctx("c0", []) + ctx("c1", [("nvs:CoreTherapeuticAreaAxis", "nvs:OncologyMember"), ("ifrs-full:ProductsAndServicesAxis", "nvs:KisqaliMember")])
+               + ctx("c2", [("nvs:CoreTherapeuticAreaAxis", "nvs:ImmunologyMember"), ("ifrs-full:ProductsAndServicesAxis", "nvs:CosentyxMember")])
+               + fact("c0", 100000000) + fact("c1", 60000000) + fact("c2", 40000000) + '</xbrli:xbrl>')
+        return X.Instance(xml.encode("utf-8"))
+
+    def test_sale_of_goods_with_statement_total(self):
+        key = ("2025-01-01", "2025-12-31")
+        out, _, _ = X.filing_breakdown(self.instance(), {}, {}, None)
+        b = out[key]["product"]
+        self.assertEqual((b["concept"], b["total"]), ("ifrs-full:RevenueFromSaleOfGoods", 100.0))
+        self.assertEqual({m["member"]: m["group"] for m in b["members"]}, {"Kisqali": "Oncology", "Cosentyx": "Immunology"})
+        # 20-F：利润表营收 105 —— 差额 5 作为“其他收入”另列，构成之和 = 营收
+        out, _, _ = X.filing_breakdown(self.instance(), {}, {}, None, {key: 105.0}, statement_total=True)
+        b = out[key]["product"]
+        self.assertEqual(b["total"], 105.0)
+        other = [m for m in b["members"] if m["member"] == X.OTHER_REVENUE][0]
+        self.assertEqual((other["value"], other["basis"]), (5.0, "derived"))
+        self.assertAlmostEqual(sum(m["value"] for m in b["members"]), 105.0)
+        # 10-K 公司（statement_total 默认 False）不变；差额超过营收两成也不推算
+        out, _, _ = X.filing_breakdown(self.instance(), {}, {}, None, {key: 105.0})
+        self.assertEqual(out[key]["product"]["total"], 100.0)
+        out, _, _ = X.filing_breakdown(self.instance(), {}, {}, None, {key: 200.0}, statement_total=True)
+        self.assertEqual(out[key]["product"]["total"], 100.0)
 
 
 if __name__ == "__main__":

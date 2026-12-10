@@ -355,9 +355,14 @@ def find_partition(members, total, total_half, children=None, labels=None, max_d
     return None, "成员之和对不上总收入", False
 
 
-def filing_breakdown(inst, labels, children, period_end, statement_revenue=None, exclude=None):
+STATEMENT_GAP_MAX = 0.2     # 利润表营收比申报里标出的收入合计大时，差额（“其他收入”）最多占营收两成，超过不推算
+
+
+def filing_breakdown(inst, labels, children, period_end, statement_revenue=None, exclude=None, statement_total=False):
     """一份申报里各期间的收入构成（period_end 为 None 时取全部期间，包括以后申报里的上年同期对比数）。
     exclude: {方向: {成员科目}}——以前判定过（例如 GPT 提议、核对通过）的合计成员，先去掉再拆。
+    statement_total: 为 True 时（20-F 公司），申报里只标了产品销售额、没标总收入（诺华、赛诺菲）而利润表营收更大，
+    以利润表营收为总收入，差额作为“其他收入”另列（差额不超过营收两成）。
     返回 (结果, 提醒, 待判定)：结果 {(start, end): {方向: {"members": [...], "method", "concept", "total"}}}；
     待判定 [{period, family, total, members: [(成员科目, 名称, 值)]}]——拆不出来的，可交给 GPT 判断哪些是合计成员。"""
     by_period, totals = {}, {}
@@ -383,6 +388,10 @@ def filing_breakdown(inst, labels, children, period_end, statement_revenue=None,
         any_total = next((totals[(key, c)] for c in REVENUE_CONCEPTS if (key, c) in totals), None)
         if any_total is None and statement_revenue and key in statement_revenue:
             any_total = (statement_revenue[key], 0.5)
+        elif statement_total and statement_revenue and key in statement_revenue:
+            sv = statement_revenue[key]
+            if any_total[0] + any_total[1] + 0.5 < sv <= any_total[0] / (1 - STATEMENT_GAP_MAX):
+                any_total = (sv, 0.5)
         axes, why, fails = {}, {}, {}
         for concept in REVENUE_CONCEPTS:
             tot = totals.get((key, concept)) or any_total
