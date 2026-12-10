@@ -530,8 +530,9 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
     return rows
 
 
-IFRS_SEG_VERSION = 2      # 20-F 收入构成拆法的版本（只影响 IFRS 科目，和 10-K 公司共用的 EXTRACT_VERSION 分开）：
+IFRS_SEG_VERSION = 3      # 20-F 收入构成拆法的版本（只影响 IFRS 科目，和 10-K 公司共用的 EXTRACT_VERSION 分开）：
                           # 2 = 认产品销售额 RevenueFromSaleOfGoods 和客户市场轴 MarketsOfCustomersAxis，申报里没标总收入时以利润表营收为准；
+                          # 3 = 成员名称去掉 IFRS 标签结尾的小写“[member]”；定义链接库末级成员只列了一部分时也接受（差额列为其他）；
                           # 改了就加 1，20-F 申报会重新拆
 
 

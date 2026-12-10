@@ -918,7 +918,22 @@ class TestIfrsBreakdownAxes(unittest.TestCase):
         self.assertEqual(X._custom_axis("azn:ProductAxis"), "product")
         self.assertEqual(X._scope({"ifrs-full:SegmentConsolidationItemsAxis": "ifrs-full:OperatingSegmentsMember"}), ("segments", {}))
         self.assertIn("ifrs-full:RevenueFromSaleOfGoods", X.REVENUE_CONCEPTS)
+        lab = {"nvs:LeqvioMember": {"http://www.xbrl.org/2003/role/label": "Leqvio [member]"}}
+        self.assertEqual(X.best_label(lab, "nvs:LeqvioMember"), "Leqvio")          # IFRS 标签结尾是小写“[member]”
         self.assertEqual(X._axis_family("ifrs-full:MarketsOfCustomersAxis"), "geography")
+
+    def test_partial_leaves_from_definitions(self):
+        """诺和诺德式：小计（GLP-1、某类疾病）下面只列了部分产品——按定义链接库取末级成员，差额作为“其他（未单列）”；
+        下级之和大于上级（层级对不上）时不接受。"""
+        k = 1000.0
+        m = {"t1": (100 * k, 0.5, "x:Total1"), "a": (60 * k, 0.5, "x:A"), "b": (35 * k, 0.5, "x:B"), "p": (50 * k, 0.5, "x:Parent"),
+             "c": (30 * k, 0.5, "x:C"), "d": (15 * k, 0.5, "x:D"), "t": (150 * k, 0.5, "x:TotalAll")}
+        ch = {"x:Total1": ["x:A", "x:B"], "x:Parent": ["x:C", "x:D"], "x:TotalAll": ["x:Total1", "x:Parent"]}
+        sel, how, partial = X.find_partition(m, 152 * k, 0.5, ch, {})
+        self.assertEqual((sorted(sel), partial), (["a", "b", "c", "d"], True))
+        self.assertIn("末级成员", how)
+        self.assertIsNone(X.find_partition(m, 152 * k, 0.5, None, {})[0])                       # 没有层级：照旧拆不出
+        self.assertIsNone(X.find_partition(dict(m, c=(45 * k, 0.5, "x:C")), 167 * k, 0.5, ch, {})[0])   # 下级之和 > 上级
 
     IFRS = "https://xbrl.ifrs.org/taxonomy/2024-03-27/ifrs-full"
 

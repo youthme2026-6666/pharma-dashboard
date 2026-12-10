@@ -239,7 +239,7 @@ def best_label(labels, concept):
     roles = labels.get(concept) or {}
     for r in LABEL_ROLES:
         if roles.get(r):
-            return re.sub(r"\s*\[(Member|Domain|Axis)\]\s*$", "", roles[r]).strip()
+            return re.sub(r"\s*\[(Member|Domain|Axis)\]\s*$", "", roles[r], flags=re.I).strip()     # IFRS 写成小写“[member]”
     local = re.sub(r"(Member|Domain)$", "", concept.split(":", 1)[-1])
     return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", local).strip()
 
@@ -352,6 +352,19 @@ def find_partition(members, total, total_half, children=None, labels=None, max_d
         covered = sum(members[k][0] for k in keep)
         if d < -tol and covered >= min_cover * total and all(members[k][0] > -tol for k in keep):
             return keep, "只列了一部分（占 %.0f%%），其余合并为“其他（未单列）”" % (100.0 * covered / total), True
+    if children and total > 0:
+        # 5) 定义链接库给了层级、末级成员只列了一部分（诺和诺德：GLP-1 / 胰岛素小计下面列到产品，“罕见血液病”小计比下面列出的产品多）：
+        #    末级成员之和小于总数、至少占九成，且每个上级成员都不小于它下面列出的末级成员之和 —— 接受，差额作为“其他（未单列）”
+        present = {members[k][2]: k for k in keys}
+        desc = {k: _descendants(children, members[k][2]) & set(present) for k in keys}
+        leaves = [k for k in keys if not desc[k] and not agg(k)]
+        consistent = all(sum(members[present[m]][0] for m in desc[k] if present[m] in leaves) <= members[k][0] + gap([k])[1]
+                         for k in keys if desc[k])
+        if leaves and len(leaves) < len(keys) and consistent:
+            d, tol = gap(leaves)
+            covered = sum(members[k][0] for k in leaves)
+            if d < -tol and covered >= min_cover * total and all(members[k][0] > -tol for k in leaves):
+                return leaves, "定义链接库的末级成员，只列了一部分（占 %.0f%%），其余合并为“其他（未单列）”" % (100.0 * covered / total), True
     return None, "成员之和对不上总收入", False
 
 

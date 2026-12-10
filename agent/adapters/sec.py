@@ -752,7 +752,8 @@ class Run:
 
     def label_members(self, seg_rows):
         """收入构成成员的中文名和产品的组：以前判定过的直接用，新成员让 GPT 判断（逐个核对），记在 state 里。"""
-        names = dict(self.state.get("names_zh") or {})
+        # 以前照抄了 IFRS 标签结尾“[member]”的中文名不要（标签去掉后缀后重新命名）
+        names = {k: v for k, v in (self.state.get("names_zh") or {}).items() if not re.search(r"\[member\]", v, re.I)}
         groups = dict(self.state.get("product_groups") or {})
         pharma = bool(set(self.co.get("categories") or []) & PHARMA)
         count = {}
