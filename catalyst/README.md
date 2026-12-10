@@ -42,7 +42,8 @@ python3 cat.py set-window <id> --win 2027-Q1 --by "出处" --src https://...
 python3 cat.py happen <id> --date 2027-01-15 --res pos --text "原文" --src https://... --move "AZN:+3.1%:2027-01-15"
 python3 cat.py sync ctgov                    # 需联网：登记主要完成日 → 没有公司指引的读出窗口
 python3 cat.py pull-pyramid clinical.html index.html
-python3 cat.py pull-dashboard ../pharma-dashboard
+python3 cat.py pull-dashboard ..                 # 看板公司清单、财报摘要、产品拆分，金字塔管线记录
+python3 robot/patrol.py                          # 内容巡检机器人（需要 playwright + chromium）
 python3 cat.py pull-funding ../agent/funding/out/funding.json   # 资金层：现金跑道、融资、市值（“公司”页）
 python3 cat.py judge-brief / import-precedents out.json --by Claude    # 先例
 python3 cat.py digest-brief / import-digest out.json --by Claude      # 读法
@@ -51,6 +52,15 @@ python3 cat.py ics                           # 日历订阅文件
 python3 -m unittest discover -s tests -t .   # 单元测试
 python3 tests/walk_nav.py                    # 导航走查：每个页面、面板、结果页都能回去
 ```
+
+## 公司页和内容巡检机器人
+- “公司”页（`#companies`）：点一家公司，右侧第一层是摘要（营收、研发、资金、下一次揭晓），下面分标签：概览、产品、经营、资金、管线、揭晓；
+  点产品或药进第三层详情（`#companies/c-代码/p-产品` / `d-药`），“← 公司名”、Esc、浏览器后退一层层退回。
+  数据：财报摘要和产品拆分来自同仓库的财务看板（`data/_dashboard_fin.json`），管线来自疾病金字塔（`data/_pyramid_pipeline.json`），
+  都由 `cat.py pull-dashboard ..` 生成；资金来自资金层快照。空的栏目写明缺什么、为什么（`data-empty`）。
+- 巡检机器人 `robot/patrol.py`：用浏览器点遍每家公司、每个标签、每个产品、每个药，再点几条揭晓，按 `config/inspect_rules.json`
+  （按公司类型规定该有哪些栏目；三期和已申报的药要有接下来的揭晓；药要有适应证等）找出错误、缺失、过期。只报告不改数据：
+  `dist/inspect_report.md`（完整）和 GitHub 上带 `content-check` 标签的“内容巡检”issue（每天覆盖成最新一份）。补数据时以它为清单。
 
 ## 规则
 1. 人工事件必须有来源；依据是公司 / 官方 / 法定的，必须有原文链接。第三方说法只能 C 级。

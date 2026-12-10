@@ -141,7 +141,9 @@ class Ctx:
     def __init__(self, today=None):
         self.cfg = load("config/rules.json")
         self.cur = load("data/curated.json")
-        self.today = d(today or self.cur.get("asof") or dt.date.today().isoformat())
+        # 今天按真实日期算（每天的同步要让“到期 / 逾期”跟着日子走）；人工核对的日期另记在 curated_asof，页面上分开写
+        self.today = d(today or dt.date.today().isoformat())
+        self.curated_asof = self.cur.get("asof")
         self.tk = load("data/tickers.json")
         self.mech = load("data/mech.json")
         self.cal = load("data/calendar.json")
@@ -156,6 +158,9 @@ class Ctx:
         self.issues = []
         # 资金层快照（pharma-dashboard 的 agent/funding 每个交易日生成；没有就不显示“公司”页的资金部分）
         self.funding = load("data/_funding.json") if os.path.exists(D("data/_funding.json")) else None
+        # 财报摘要和管线记录（pull-dashboard 从同仓库的看板数据、疾病金字塔管线生成；公司页“经营”“产品”“管线”用）
+        self.fin = load("data/_dashboard_fin.json") if os.path.exists(D("data/_dashboard_fin.json")) else {}
+        self.pipe_rows = load("data/_pyramid_pipeline.json") if os.path.exists(D("data/_pyramid_pipeline.json")) else {}
 
         # 公司 → 股票
         self.co2t = {}
@@ -173,7 +178,7 @@ class Ctx:
         self.drugs = {}
         for r in self.ent["r"]:
             self.drugs[r["id"]] = {"name": r["name"], "en": r.get("en"), "mod": r.get("mod"), "targets": list(r.get("targets") or []),
-                                   "cos": [c["c"] for c in (r.get("cos") or [])], "phase": r.get("phase")}
+                                   "cos": [c["c"] for c in (r.get("cos") or [])], "phase": r.get("phase"), "inds": r.get("inds") or []}
         for k, v in self.cln["drugs"].items():
             self.drugs.setdefault(k, {"name": v["name"], "en": v.get("en"), "mod": v.get("mod"), "targets": [], "cos": [c["c"] for c in v.get("cos", [])], "phase": v.get("phase")})
         for k, v in self.mech["drugs"].items():
@@ -1227,7 +1232,7 @@ def to_json(cx, ev):
         evs.append(o)
     used_dis = {e.get("dis") for e in evs}
     out = {
-        "meta": {"title": "催化剂", "asof": iso(T), "built": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "version": VERSION,
+        "meta": {"title": "催化剂", "asof": iso(T), "curated": cx.curated_asof, "built": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "version": VERSION,
                  "rules_version": cx.cfg["version"], "counts": {"events": len(evs), "past": sum(1 for e in evs if e.get("past")), "future": sum(1 for e in evs if not e.get("past"))},
                  "inputs": {"pyramid": cx.cln["meta"].get("dataVersion"), "pyramid_built": cx.cln.get("built"), "dashboard": sorted(cx.dash.keys())}},
         "rules": {"precision": cx.cfg["precision"], "basis": cx.cfg["basis"], "lags": {k: v for k, v in cx.cfg["lags"].items() if not k.startswith("_")},
@@ -1253,7 +1258,8 @@ def to_json(cx, ev):
         "lanes": [{"id": l["id"], "name": l["name"]} for l in cx.cfg["lanes"]["list"]],
         "categories": cx.tk.get("categories", []),
         "drugs": {k: {"n": d.get("name") or k, "en": d.get("en"), "ph": d.get("phase"), "m": cx.mech_of(k) or "", "tg": d.get("targets") or [],
-                      "t": sorted({cx.co2t[c] for c in d.get("cos") or [] if c in cx.co2t}), "us": k in cx.us_approved} for k, d in cx.drugs.items()},
+                      "t": sorted({cx.co2t[c] for c in d.get("cos") or [] if c in cx.co2t}), "us": k in cx.us_approved,
+                      "i": inds_of(d)} for k, d in cx.drugs.items()},
         "trials": [{"id": t["id"], "n": t.get("name"), "nct": t.get("nct"), "d": t.get("drug"), "dis": t.get("dis"), "set": t.get("setting"), "ph": t.get("phase"), "st": t.get("status")}
                    for t in (cx.trials.values() if isinstance(cx.trials, dict) else cx.trials)],
         "digest": {"prompt": open(D("config/digest_prompt.md"), encoding="utf-8").read(), "limits": cx.cfg["digest"]["limits"], "odds": cx.cfg["digest"]["odds"],
@@ -1262,6 +1268,8 @@ def to_json(cx, ev):
                   "limits": cx.cfg["precedent"]["limits"], "pick_max": cx.cfg["precedent"]["pick_max"]},
         "issues": cx.issues,
         "funding": funding_of(cx),
+        "fin": {k: v for k, v in cx.fin.items() if k in cx.tickers},
+        "pipe": {k: v for k, v in cx.pipe_rows.items() if k in cx.drugs},
         "events": evs,
     }
     extra_dis = {"crc": "结直肠癌", "mm": "多发性骨髓瘤", "htn": "高血压", "epilepsy": "癫痫", "et": "特发性震颤", "copd": "慢阻肺", "psoriasis": "银屑病",
@@ -1273,6 +1281,18 @@ def to_json(cx, ev):
 
 
 FUNDING_STALE_DAYS = 10
+
+
+def inds_of(d):
+    """药的适应证（疾病金字塔）：[[疾病 id, 原文写法]]，同一疾病只留一条，最多 6 条。"""
+    out, seen = [], set()
+    for x in d.get("inds") or []:
+        k = (x.get("dis"), x.get("text"))
+        if k in seen or not (x.get("dis") or x.get("text")):
+            continue
+        seen.add(k)
+        out.append([x.get("dis"), x.get("text") or ""])
+    return out[:6]
 
 
 def funding_of(cx):
@@ -1553,6 +1573,92 @@ def cmd_pull_pyramid(args):
     print("已更新金字塔快照：试验 %d，药物 %d，靶点 %d，公司 %d，交易 %d（数据 %s）" % (len(cln["trials"]), len(keep["r"]), len(keep["g"]), len(keep["c"]), len(keep["dl"]), cln["meta"].get("dataVersion")))
 
 
+DASH_SITE = "https://youthme2026-6666.github.io/pharma-dashboard/c/%s/"
+FIN_FIELDS = ("revenue", "cost_of_sales", "gross_profit", "rnd", "sga", "operating_income", "net_income")
+FIN_KEEP = 9          # 最近 9 期：近四期 + 上年同期都在
+
+
+def _csv(path):
+    import csv
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def _num(v):
+    try:
+        return round(float(v), 3) if v not in (None, "") else None
+    except ValueError:
+        return None
+
+
+def dashboard_fin(repo, dash):
+    """看板统一格式数据 → 公司页“经营”“产品”两栏用的摘要：最近 9 期利润表（单季，没有单季用半年，再没有用全年）
+    和同样期间的产品拆分（没有产品拆分时用业务分部）。只摘录，数字原样来自 data/<公司>/ 的统一格式文件。"""
+    d = os.path.join(repo, "data", dash)
+    inc = _csv(os.path.join(d, "income.csv"))
+    if not inc:
+        return None
+    for months, per in (("3", "Q"), ("6", "H"), ("12", "Y")):
+        rows = [r for r in inc if r.get("months") == months]
+        if len(rows) >= 2:
+            break
+    rows = sorted(rows, key=lambda r: r["period_end"])[-FIN_KEEP:]
+    if not rows:
+        return None
+    out = {"ccy": rows[-1].get("currency"), "per": per, "page": DASH_SITE % dash,
+           "p": [[r["fiscal_year"] + r["fiscal_period"], r["period_end"]] for r in rows],
+           "inc": {k: [_num(r.get(k)) for r in rows] for k in FIN_FIELDS},
+           "src": rows[-1].get("source")}
+    seg = _csv(os.path.join(d, "segments.csv"))
+    ends = [r["period_end"] for r in rows]
+    for axis, label in (("product", "产品"), ("segment", "业务分部")):
+        xs = [r for r in seg if r.get("axis") == axis and r["period_end"] in ends and r.get("months") == rows[-1].get("months")]
+        if not xs:
+            continue
+        items = {}
+        for r in xs:
+            it = items.setdefault(r["member"], {"m": r["member"], "n": r.get("name_zh") or r.get("name_en") or r["member"],
+                                               "en": r.get("name_en") or "", "g": r.get("group") or "", "v": [None] * len(ends)})
+            it["v"][ends.index(r["period_end"])] = _num(r.get("value"))
+        its = sorted(items.values(), key=lambda it: -(it["v"][-1] or 0))
+        out["prod"] = {"axis": axis, "label": label, "items": its}
+        break
+    return out
+
+
+def pyramid_pipeline(repo):
+    """疾病金字塔的公司管线（disease_pyramid/data/pipeline.json）→ 每个药最近的几条在研 / 上市记录（适应证、阶段、出处）。
+    只留还在申报里出现的（status 不是 unlisted），同一适应证只留最新一条。"""
+    pdir = os.path.join(repo, "disease_pyramid", "data")
+    pp = os.path.join(pdir, "pipeline.json")
+    if not os.path.exists(pp):
+        return {}
+    with open(pp, encoding="utf-8") as fh:
+        rows = json.load(fh)
+    with open(os.path.join(pdir, "assets.json"), encoding="utf-8") as fh:
+        a2d = {a["id"]: a.get("drug") for a in json.load(fh)}
+    best = {}
+    for r in rows:
+        drug = a2d.get(r.get("aid"))
+        if not drug or r.get("status") == "unlisted":
+            continue
+        k = (drug, r.get("ikey") or r.get("ind"))
+        if k not in best or (r.get("src") or {}).get("date", "") > (best[k].get("src") or {}).get("date", ""):
+            best[k] = r
+    out = {}
+    for (drug, _), r in best.items():
+        src = r.get("src") or {}
+        out.setdefault(drug, []).append({"ind": r.get("ind"), "dis": r.get("dis"), "ph": r.get("phase"), "st": r.get("status"),
+                                         "partner": r.get("partner") or None, "u": src.get("url"), "t": src.get("title"), "d": src.get("date"),
+                                         "conf": r.get("conf")})
+    for drug in out:
+        out[drug].sort(key=lambda x: (PH_ORDER.index(x["ph"]) if x["ph"] in PH_ORDER else 9, -(int((x["d"] or "0").replace("-", "")[:8] or 0))))
+        out[drug] = out[drug][:8]
+    return out
+
+
 def cmd_pull_dashboard(args):
     n = 0
     base = os.path.join(args.repo, "data")
@@ -1563,6 +1669,17 @@ def cmd_pull_dashboard(args):
                 save("data/_dashboard_%s_events.json" % cid, json.load(fh))
             n += 1
     print("已复制 %d 家公司的事件文件（财务看板 %s）" % (n, args.repo))
+    fin = {}
+    for t in load("data/tickers.json")["tickers"]:
+        if t.get("dash"):
+            x = dashboard_fin(args.repo, t["dash"])
+            if x:
+                fin[t["id"]] = x
+    save("data/_dashboard_fin.json", fin, indent=None)
+    print("公司财报摘要：%d 家（其中有产品或分部拆分 %d 家）→ data/_dashboard_fin.json" % (len(fin), sum(1 for x in fin.values() if x.get("prod"))))
+    pipe = pyramid_pipeline(args.repo)
+    save("data/_pyramid_pipeline.json", pipe, indent=None)
+    print("管线记录：%d 个药 → data/_pyramid_pipeline.json" % len(pipe))
 
 
 def _fb():

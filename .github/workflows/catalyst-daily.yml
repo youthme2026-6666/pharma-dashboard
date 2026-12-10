@@ -42,12 +42,14 @@ jobs:
           python3 cat.py build
           python3 -m unittest discover -s tests -t .
           python3 tests/walk_nav.py
+      - name: 内容巡检机器人（点遍公司页，只报告不改数据）
+        run: python3 robot/patrol.py
       - name: 有变化才提交
         id: commit
         run: |
           git config user.name "catalyst-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/_ctgov_snapshot.json data/tickers.json data/_funding.json dist/site dist/catalysts.html dist/catalysts.ics
+          git add data/_ctgov_snapshot.json data/tickers.json data/_funding.json data/_dashboard_fin.json data/_pyramid_pipeline.json dist/site dist/catalysts.html dist/catalysts.ics dist/inspect_report.json dist/inspect_report.md
           if [ -e dist/ctgov_changes.json ]; then git add dist/ctgov_changes.json; fi
           if git diff --cached --quiet; then echo "登记号、公司清单、资金层都没有变化，不提交"; exit 0; fi
           git commit -m "催化剂：每日同步 $(date -u +%F)"
@@ -61,6 +63,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run update.yml --ref main -f mode=site -f company=""
+      - name: 巡检报告写进“内容巡检”issue（每天覆盖成最新的一份）
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create content-check --color 0E8A16 --description "内容巡检机器人" 2>/dev/null || true
+          num=$(gh issue list --label content-check --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue edit "$num" --body-file dist/inspect_issue.md
+          else gh issue create --title "内容巡检：公司页的缺失和错误（机器人每天更新）" --label content-check --body-file dist/inspect_issue.md; fi
       - name: 出问题时在“看板自动维护”issue 里记一笔
         if: failure() && github.ref == 'refs/heads/main'
         env:

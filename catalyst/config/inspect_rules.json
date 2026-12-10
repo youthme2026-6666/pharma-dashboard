@@ -1,0 +1,33 @@
+{
+  "_说明": "内容巡检机器人（robot/patrol.py）的规则：按公司类型规定公司页每一栏应该有什么；机器人只找问题、写报告，不改数据。改规则只改这里。",
+  "profiles": {
+    "药企": {
+      "cats": ["big_pharma_us", "big_pharma_eu", "biotech_us", "china_innovative", "gene_rare", "rna", "cell_therapy"],
+      "need": ["fin", "prod", "cash", "pipe", "ev"]
+    },
+    "器械、供应链、计算": {
+      "cats": ["devices", "supply_chain", "computing"],
+      "need": ["fin", "prod", "cash"]
+    }
+  },
+  "default_need": ["fin", "cash"],
+  "tab_names": {"ov": "概览", "prod": "产品", "fin": "经营", "cash": "资金", "pipe": "管线", "ev": "揭晓"},
+  "drug": {
+    "need_indication": true,
+    "need_upcoming_event_phases": ["filed", "p3"],
+    "need_pipeline_record": true
+  },
+  "events": {
+    "click_per_company": 3,
+    "panel_must_have": ["title", "window"],
+    "flag_status": ["due", "overdue"]
+  },
+  "bad_text": ["undefined", "NaN", "[object Object]", "Invalid Date", "null 亿", "Infinity"],
+  "max_click_ms": 2500,
+  "levels": {
+    "error": "错误：页面报错、点了没反应、显示了坏数据",
+    "gap": "缺失：按规则应该有、实际没有",
+    "stale": "过期：日期已过还没更新",
+    "info": "提示：不一定是问题，值得看一眼"
+  }
+}
