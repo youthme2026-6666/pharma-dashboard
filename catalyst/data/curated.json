@@ -1,6 +1,6 @@
 {
- "_note": "人工核对的催化剂。和金字塔自动导入的试验事件合并：overlay=true 时按 trial 并入同一试验的自动事件（补预告史、股价、来源），covers 用来压掉被它取代的自动事件。win 的写法见 config/rules.json 的 grammar。所有日期截至 2026-12-01 核对。",
- "asof": "2026-12-01",
+ "_note": "人工核对的催化剂。和金字塔自动导入的试验事件合并：overlay=true 时按 trial 并入同一试验的自动事件（补预告史、股价、来源），covers 用来压掉被它取代的自动事件。win 的写法见 config/rules.json 的 grammar。所有日期截至 2026-12-10 核对。",
+ "asof": "2026-12-10",
  "events": [
   {
    "id": "avanzar_tl",
@@ -10,7 +10,7 @@
    "chain": "avanzar",
    "title": "AVANZAR 顶线：Dato-DXd + 度伐利尤单抗 + 卡铂 对 K药 + 化疗",
    "q": "TROP2 ADC 加 PD-L1 能否在一线无驱动 NSCLC 上替代 K药 + 化疗？（双主要终点含 TROP2 生物标志物阳性非鳞人群）",
-   "win": "2026-H2",
+   "win": "2027-H1",
    "basis": "company",
    "grade": "A",
    "w": 3,
@@ -33,9 +33,16 @@
      "win": "2026-H2",
      "by": "阿斯利康 9M 2026 业绩：仍在 2026 年下半年",
      "src": "https://www.astrazeneca.com/media-centre/press-releases/2026/9m-and-q3-2026-results.html"
+    },
+    {
+     "asof": "2026-10-30",
+     "win": "2027-H1",
+     "by": "阿斯利康 9M/Q3 2026 临床试验附表：AVANZAR Data anticipated: H1 2027",
+     "src": "https://www.astrazeneca.com/content/dam/az/PDF/2026/9mq3/9M-and-Q3-2026-results-clinical-trials-appendix.pdf",
+     "basis": "company"
     }
    ],
-   "note": "截至 12-01 未见公布；窗口只剩一个月。",
+   "note": "阿斯利康 2026-10-30 的临床试验附表已把 AVANZAR 改为 2027 年上半年（同日 TROPION-Lung07、-Lung08 也是 2027 上半年）",
    "src": [
     {
      "u": "https://www.astrazeneca.com/media-centre/press-releases/2026/9m-and-q3-2026-results.html",
@@ -393,7 +400,6 @@
    "dis": "nsclc",
    "title": "gotistobart 关键试验首次期中分析（IDMC 评估）",
    "q": "BioNTech 的 CTLA-4 抗体能否提前揭盲？不行就等 2027 年下一次分析",
-   "win": "2026-11-03~2026-12-31",
    "basis": "company",
    "grade": "A",
    "w": 2,
@@ -407,10 +413,19 @@
    ],
    "src": [
     {
+     "u": "https://www.biontech.com/int/en/home/mediaroom/news/statements/2026/12/PRESERVE-003-Phase-3-Clinical-Trial-of-Gotistobart-Advances-to-Second-Pre-Specified-Interim-Analysis.html",
+     "n": "BioNTech 声明（2026-12-03）"
+    },
+    {
      "u": "https://www.tradingkey.com/news/transcripts/262268294-",
      "n": "BioNTech Q3 2026 电话会"
     }
-   ]
+   ],
+   "outcome": {
+    "res": "info",
+    "text": "IDMC 审阅首次期中分析后建议试验不作修改继续（未揭盲）；OS 主要终点的第二次预设期中分析按计划在 2027 年"
+   },
+   "date": "2026-12-03"
   },
   {
    "id": "cagrisema_fda",
@@ -423,7 +438,7 @@
    "q": "第一款 GLP-1 + 胰淀素组合能否在美国获批？",
    "win": "2026-Q4",
    "basis": "company",
-   "grade": "B",
+   "grade": "A",
    "w": 3,
    "hist": [
     {
@@ -439,6 +454,13 @@
      "src": "https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?id=916470"
     },
     {
+     "asof": "2026-06-07",
+     "win": "2026-Q4",
+     "by": "诺和诺德 ADA 2026 新闻稿原话：A decision is expected in Q4 2026",
+     "src": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916567",
+     "basis": "company"
+    },
+    {
      "asof": "2026-09-30",
      "win": "2026-Q4",
      "by": "诺和诺德公告（2 Minute Medicine 转引）：决定在 2026 年第四季度",
@@ -447,6 +469,10 @@
    ],
    "note": "规则核对：2025-12-18 递交，新分子标准审评 12 个月 → 约 2026-12-18，与公司 Q4 指引一致。",
    "src": [
+    {
+     "u": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916567",
+     "n": "诺和诺德新闻稿（2026-06-07）：决定预计 2026 年第四季度"
+    },
     {
      "u": "https://www.zacks.com/stock/news/2982542/can-cagrisema-help-novo-nordisk-close-the-gap-with-lly-in-obesity",
      "n": "Zacks：决定预计 2026 年第四季度"
@@ -911,7 +937,6 @@
    "dis": "igan",
    "title": "povetacicept FDA 决定（IgA 肾病，加速批准）",
    "q": "BAFF + APRIL 双抑制能否获加速批准？",
-   "date": "2026-11-30",
    "basis": "official",
    "grade": "A",
    "w": 2,
@@ -921,16 +946,26 @@
      "kind": "own"
     }
    ],
-   "outcome": {
-    "res": "pending",
-    "text": "目标日已过，截至 12-01 本页未核到 FDA 决定"
-   },
    "src": [
+    {
+     "u": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months",
+     "n": "Vertex：目标日延期三个月"
+    },
     {
      "u": "https://www.businesswire.com/news/home/20260601424914/en",
      "n": "Vertex：BLA 受理与目标日"
     }
-   ]
+   ],
+   "hist": [
+    {
+     "asof": "2026-11-25",
+     "win": "2027-02-28",
+     "by": "Vertex 2026-11-25：FDA 把补充资料列为重大修改，目标日由 2026-11-30 延到不晚于 2027-02-28",
+     "src": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-extension-pdufa-target-action-date-three-months",
+     "basis": "official"
+    }
+   ],
+   "date": "2027-02-28"
   },
   {
    "id": "neladalkib_appr",
@@ -944,7 +979,7 @@
    "q": "下一代 ALK 抑制剂能否获批？",
    "date": "2026-11-17",
    "basis": "official",
-   "grade": "B",
+   "grade": "A",
    "w": 2,
    "hist": [
     {
@@ -956,13 +991,24 @@
    ],
    "outcome": {
     "res": "approved",
-    "text": "比目标日提前 10 天获批"
+    "text": "FDA 加速批准（Nelkarmi），比目标日 2026-11-27 提前 10 天。ALKOVE-1：只用过阿来替尼的 ORR 49%（33/67），用过 ≥2 种 ALK TKI 加含铂化疗的 ORR 32%（50/155）"
    },
    "src": [
+    {
+     "u": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-neladalkib-previously-treated-locally-advanced-or-metastatic-alk",
+     "n": "FDA"
+    },
+    {
+     "u": "https://www.gsk.com/en-gb/media/press-releases/nelkarmi-neladalkib-approved-in-the-us-for-previously-treated-advanced-alk-positive-non-small-cell-lung-cancer/",
+     "n": "GSK 新闻稿"
+    },
     {
      "u": "https://www.2minutemedicine.com/?p=83226",
      "n": "2 Minute Medicine"
     }
+   ],
+   "covers": [
+    "g.gsk.a_gsk_nvl_655.decision.4a9c6d"
    ]
   },
   {
@@ -1316,20 +1362,24 @@
    "region": "us",
    "title": "第三轮谈判价格（MFP）法定公布截止",
    "q": "2028 年起执行的价格",
-   "date": "2026-11-30",
+   "date": "2026-11-23",
    "basis": "statutory",
    "grade": "A",
    "w": 2,
    "chain": "ipay28",
    "stage": 1,
    "outcome": {
-    "res": "pending",
-    "text": "法定截止日；本页尚未核到公布内容"
+    "res": "info",
+    "text": "CMS 公布第三轮 13 种 B、D 部分药物的最高公平价格（MFP），2028-01-01 起执行；估算净节省 45%，约 92 亿美元"
    },
    "src": [
     {
      "u": "https://becarispublishing.com/doi/10.5555/08a46fe5-52bc-4ca5-9f98-ccc0399325f8",
      "n": "时间线说明"
+    },
+    {
+     "u": "https://www.cms.gov/newsroom/press-releases/cms-announces-lower-negotiated-prices-13-high-cost-drugs",
+     "n": "CMS 新闻稿"
     }
    ]
   },
@@ -2002,6 +2052,650 @@
      "n": "康方转发 Summit 公告"
     }
    ]
+  },
+  {
+   "id": "synchronize1_tl",
+   "overlay": true,
+   "trial": "synchronize_1",
+   "kind": "readout",
+   "chain": "survodutide",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "勃林格殷格翰 2026-04-28 新闻稿（GlobeNewswire）",
+   "outcome": {
+    "res": "pos",
+    "text": "SYNCHRONIZE-1 达到双主要终点：第 76 周平均减重最多 16.6%，安慰剂 3.2%（p<0.0001）；减重 ≥5% 的比例最多 85.1%，安慰剂 38.8%（疗效估计量）"
+   },
+   "date": "2026-04-28",
+   "src": [
+    {
+     "u": "https://www.globenewswire.com/news-release/2026/04/28/3282218/0/en/boehringer-ingelheim-s-novel-glucagon-glp-1-dual-agonist-survodutide-achieved-significant-weight-loss-of-16-6-delivering-meaningful-metabolic-improvement-in-people-with-obesity-or-.html",
+     "n": "勃林格殷格翰新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "step9_readout",
+   "overlay": true,
+   "trial": "step_9",
+   "kind": "readout",
+   "chain": "sema_knee_oa",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "最早核到的官方原文：诺和诺德美国 2024-10-30 新闻稿（NEJM 同日发表）",
+   "outcome": {
+    "res": "pos",
+    "text": "第 68 周 WOMAC 疼痛评分 –41.7，安慰剂 –27.5；体重 –13.7%，安慰剂 –3.2%（均 P<0.001）"
+   },
+   "date": "2024-10-30",
+   "src": [
+    {
+     "u": "https://www.prnewswire.com/news-releases/step-9-results-published-in-nejm-demonstrated-semaglutide-reduced-knee-osteoarthritis-related-pain-in-people-with-obesity-302292063.html",
+     "n": "诺和诺德美国新闻稿（NEJM 同日发表）"
+    }
+   ]
+  },
+  {
+   "id": "stride_readout",
+   "overlay": true,
+   "trial": "stride",
+   "kind": "readout",
+   "chain": "sema_pad",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "最早核到的官方原文：诺和诺德 2025-03-29 新闻稿（ACC 2025、Lancet 同日）",
+   "outcome": {
+    "res": "pos",
+    "text": "STRIDE 达到主要终点：最大步行距离提高 13%（a superior and clinically meaningful improvement of 13% in maximum walking distance）"
+   },
+   "date": "2025-03-29",
+   "src": [
+    {
+     "u": "https://www.finanznachrichten.de/nachrichten-2025-03/64968314-novo-nordisk-a-s-ozempic-once-weekly-semaglutide-1-0-mg-shown-to-improve-walking-distance-and-quality-of-life-in-adults-with-type-2-diabetes-and-pe-399.htm",
+     "n": "诺和诺德新闻稿（GlobeNewswire 转载）"
+    }
+   ]
+  },
+  {
+   "id": "triumph4_tl",
+   "overlay": true,
+   "trial": "triumph_4",
+   "kind": "readout",
+   "chain": "reta_knee_oa",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "礼来 2025-12-11 顶线新闻稿",
+   "outcome": {
+    "res": "pos",
+    "text": "两个剂量都达到全部主要和关键次要终点（第 68 周，疗效估计量）：体重 9 mg -26.4%、12 mg -28.7%，安慰剂 -2.1%；WOMAC 疼痛 9 mg -4.5 分（-75.8%）、12 mg -4.4 分（-74.3%），安慰剂 -2.4 分（-40.3%）"
+   },
+   "date": "2025-12-11",
+   "src": [
+    {
+     "u": "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-weight-loss-average",
+     "n": "礼来新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "triumph1_osa_tl",
+   "overlay": true,
+   "trial": "triumph_1_osa",
+   "kind": "readout",
+   "chain": "reta_osa",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "礼来 2026-06-06 新闻稿（TRIUMPH-1 顶线稿说 OSA 结果随后公布）；只给了合并数字",
+   "outcome": {
+    "res": "pos",
+    "text": "第 80 周达到主要终点：中重度 OSA 患者 AHI 最多降 36.1 次/小时（60.6%），基线 58.6 次/小时（新闻稿只给合并数字）"
+   },
+   "date": "2026-06-06",
+   "src": [
+    {
+     "u": "https://investor.lilly.com/node/54396",
+     "n": "礼来新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "triumph2_osa_tl",
+   "overlay": true,
+   "trial": "triumph_2_osa",
+   "kind": "readout",
+   "chain": "reta_osa",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "公司稿里第一次给数字是 2026-11-14（ObesityWeek 预告）；NEJM 论文更早在线发表，原页未打开",
+   "outcome": {
+    "res": "pos",
+    "text": "TRIUMPH-2（合并 2 型糖尿病）的 OSA 部分：第 80 周 AHI 平均最多降 28.4 次/小时（48.1%）"
+   },
+   "date": "2026-11-14",
+   "src": [
+    {
+     "u": "https://investor.lilly.com/news-releases/news-release-details/lilly-present-new-data-across-zepbound-foundayo-eloratzp-and",
+     "n": "礼来新闻稿（ObesityWeek 2026）"
+    }
+   ]
+  },
+  {
+   "id": "reimagine1_tl",
+   "overlay": true,
+   "trial": "reimagine_1",
+   "kind": "readout",
+   "chain": "cagrisema_t2d",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "最早核到的官方原文：诺和诺德 2026-06-07 新闻稿（ADA 2026）",
+   "outcome": {
+    "res": "pos",
+    "text": "第 40 周 CagriSema 2.4/2.4 mg：HbA1c -1.8%、体重 -13.8%；1/1 mg：-1.5%、-11.8%；安慰剂 -0.1%、-1.4%（对安慰剂 p<0.0001）"
+   },
+   "date": "2026-06-07",
+   "src": [
+    {
+     "u": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916567",
+     "n": "诺和诺德新闻稿（ADA 2026）"
+    }
+   ]
+  },
+  {
+   "id": "reimagine2_tl",
+   "overlay": true,
+   "trial": "reimagine_2",
+   "kind": "readout",
+   "chain": "cagrisema_t2d",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "诺和诺德 2026-02-02 新闻稿",
+   "outcome": {
+    "res": "pos",
+    "text": "第 68 周 CagriSema HbA1c -1.91 个百分点、体重 -14.2%，均优于司美格鲁肽 2.4 mg（-1.76、-10.2%）；安慰剂 +0.09、-1.5%"
+   },
+   "date": "2026-02-02",
+   "src": [
+    {
+     "u": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916481",
+     "n": "诺和诺德新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "panku_lung01_tl",
+   "overlay": true,
+   "trial": "panku_lung01",
+   "kind": "readout",
+   "chain": "izabren_egfr",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "百时美施贵宝 / 百利天恒子公司 SystImmune 2026-10-26 联合新闻稿：ESMO 2026 晚期突破摘要口头报告，Lancet 同步发表",
+   "outcome": {
+    "res": "pos",
+    "text": "盲态独立评审 PFS（期中分析）：iza-bren 11.1 个月，含铂化疗 5.7 个月，HR 0.40（95% CI 0.31-0.51），p<0.0001；OS 尚不成熟"
+   },
+   "date": "2026-10-26",
+   "src": [
+    {
+     "u": "https://news.bms.com/news/corporate-financial/2026/Izalontamab-Brengitecan-Iza-Bren-Doubles-Median-Progression-Free-Survival-in-Patients-with-Previously-Treated-EGFR-Mutated-Non-Small-Cell-Lung-Cancer-Compared-to-Chemotherapy-in-the-Phase-3-PANKU-Lung01-Study/default.aspx",
+     "n": "百时美施贵宝 / SystImmune 新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "zidesamtinib_tn_snda",
+   "kind": "filing",
+   "region": "us",
+   "drug": "zidesamtinib",
+   "dis": "nsclc",
+   "sub": "nsclc:ros1",
+   "chain": "zidesamtinib_tn",
+   "title": "Jideytro（zidesamtinib）补充申请获 FDA 受理：扩展到 TKI 初治 ROS1 阳性 NSCLC",
+   "q": "ROS1 TKI 能否从经治走到一线？",
+   "date": "2026-11-30",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "covers": [
+    "g.gsk.zidesamtinib.filing.b54349"
+   ],
+   "outcome": {
+    "res": "info",
+    "text": "FDA 受理 sNDA，用于全部成人局部晚期或转移性 ROS1 阳性 NSCLC；PDUFA 目标日 2027-07-23。ARROS-1 TKI 初治 94 例：ORR 94%（88/94，95% CI 87–98），12 个月 PFS 90%"
+   },
+   "src": [
+    {
+     "u": "https://www.gsk.com/en-gb/media/press-releases/jideytro-zidesamtinib-accepted-for-review-by-the-us-fda-to-expand-use-to-all-adult-patients-with-advanced-or-metastatic-ros1-positive-non-small-cell-lung-cancer/",
+     "n": "GSK 新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "zidesamtinib_tn_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "drug": "zidesamtinib",
+   "dis": "nsclc",
+   "sub": "nsclc:ros1",
+   "chain": "zidesamtinib_tn",
+   "title": "Jideytro（zidesamtinib）FDA 决定（TKI 初治 ROS1 阳性 NSCLC）",
+   "q": "ROS1 TKI 能否从经治走到一线？",
+   "stage": 1,
+   "date": "2027-07-23",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "hist": [
+    {
+     "asof": "2026-11-30",
+     "win": "2027-07-23",
+     "by": "GSK 2026-11-30：sNDA 受理，PDUFA 目标日 2027-07-23",
+     "src": "https://www.gsk.com/en-gb/media/press-releases/jideytro-zidesamtinib-accepted-for-review-by-the-us-fda-to-expand-use-to-all-adult-patients-with-advanced-or-metastatic-ros1-positive-non-small-cell-lung-cancer/",
+     "basis": "official"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://www.gsk.com/en-gb/media/press-releases/jideytro-zidesamtinib-accepted-for-review-by-the-us-fda-to-expand-use-to-all-adult-patients-with-advanced-or-metastatic-ros1-positive-non-small-cell-lung-cancer/",
+     "n": "GSK 新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "tryngolza_eu_shtg",
+   "kind": "decision",
+   "region": "eu",
+   "drug": "a_tryngolza",
+   "title": "欧盟批准 Tryngolza（olezarsen）用于重度高甘油三酯血症",
+   "q": "反义寡核苷酸降甘油三酯能否从 FCS 扩到 sHTG？",
+   "date": "2026-11-17",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "covers": [
+    "g.ionis.a_tryngolza.decision.8429ed"
+   ],
+   "outcome": {
+    "res": "approved",
+    "text": "欧盟委员会批准 TRYNGOLZA 作为饮食辅助、联合其他降脂治疗，用于成人重度高甘油三酯血症（空腹甘油三酯 ≥880 mg/dL [≥10 mmol/L]）"
+   },
+   "src": [
+    {
+     "u": "https://ir.ionis.com/node/35256",
+     "n": "Ionis 新闻稿"
+    },
+    {
+     "u": "https://www.businesswire.com/news/home/20261015217326/en/",
+     "n": "Ionis：CHMP 正面意见"
+    }
+   ]
+  },
+  {
+   "id": "dazodalibep_oasiz301",
+   "kind": "readout",
+   "drug": "a_amgen_dazodalibep",
+   "chain": "dazodalibep_sjogren",
+   "title": "dazodalibep OASIZ-301 顶线（干燥综合征，中重度系统性疾病活动）",
+   "q": "CD40L 拮抗能否降低干燥综合征的系统性疾病活动？",
+   "date": "2026-09-22",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "另一项 OASIZ-303（症状负担重、系统活动低）安进说 2026 年第四季度完成，还没有结果",
+   "outcome": {
+    "res": "pos",
+    "text": "第 48 周 ESSDAI 主要终点达到统计学显著、有临床意义的改善。11-11 全数据：1500 mg 每 4 周较基线降 5.6 分，安慰剂 3.8 分（校正 p<0.001）；3000 mg 每 12 周降 5.2 分（校正 p=0.010）"
+   },
+   "src": [
+    {
+     "u": "https://investors.amgen.com/news-releases/news-release-details/amgen-announces-positive-topline-phase-3-results-dazodalibep",
+     "n": "安进顶线新闻稿"
+    },
+    {
+     "u": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-announces-positive-phase-3-results-for-dazodalibep-in-sjgrens-disease",
+     "n": "安进全数据新闻稿（2026-11-11）"
+    }
+   ]
+  },
+  {
+   "id": "tulisokibart_atlas_uc_s2",
+   "kind": "readout",
+   "drug": "a_merck_mk_7240",
+   "chain": "tulisokibart_uc",
+   "title": "tulisokibart ATLAS-UC 研究 2（只诱导）顶线：溃疡性结肠炎",
+   "q": "TL1A 抗体能否在中重度溃疡性结肠炎诱导缓解？",
+   "date": "2026-06-22",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "note": "同一登记号 NCT06052059 下的研究 1（诱导 + 维持）还在进行，结果和研究 2 一起在会议上报告，时间未公布",
+   "outcome": {
+    "res": "pos",
+    "text": "研究 2 达到主要终点：第 12 周按改良 Mayo 评分的临床缓解，关键次要终点也达到；具体数字未公布"
+   },
+   "src": [
+    {
+     "u": "https://www.merck.com/news/mercks-tulisokibart-met-primary-and-key-secondary-endpoints-in-the-phase-3-atlas-uc-induction-only-study-in-patients-with-moderately-to-severely-active-ulcerative-colitis-uc/",
+     "n": "默沙东新闻稿"
+    }
+   ]
+  },
+  {
+   "id": "gotistobart_ia2",
+   "kind": "interim",
+   "x": "x_gotistobart",
+   "dis": "nsclc",
+   "title": "gotistobart PRESERVE-003 第二次期中分析（OS）",
+   "q": "首次期中没有揭盲；第二次期中能否证明 OS 获益？",
+   "win": "2027",
+   "basis": "company",
+   "grade": "A",
+   "w": 2,
+   "hist": [
+    {
+     "asof": "2026-12-03",
+     "win": "2027",
+     "by": "BioNTech 2026-12-03：OS 主要终点的第二次预设期中分析按计划在 2027 年",
+     "src": "https://www.biontech.com/int/en/home/mediaroom/news/statements/2026/12/PRESERVE-003-Phase-3-Clinical-Trial-of-Gotistobart-Advances-to-Second-Pre-Specified-Interim-Analysis.html"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://www.biontech.com/int/en/home/mediaroom/news/statements/2026/12/PRESERVE-003-Phase-3-Clinical-Trial-of-Gotistobart-Advances-to-Second-Pre-Specified-Interim-Analysis.html",
+     "n": "BioNTech 声明"
+    }
+   ]
+  },
+  {
+   "id": "efsitora_us_appr",
+   "kind": "decision",
+   "region": "us",
+   "drug": "a_lilly_ly3209590",
+   "dis": "t2d",
+   "title": "FDA 批准 Onswik（insulin efsitora alfa，每周一次基础胰岛素）",
+   "q": "每周一次基础胰岛素能否在美国获批？",
+   "date": "2026-09-24",
+   "basis": "official",
+   "grade": "A",
+   "outcome": {
+    "res": "approved",
+    "text": "FDA 批准 Onswik 配合饮食和运动用于成人 2 型糖尿病；此前已在欧盟（EMA）、墨西哥、日本获批，美国是第四个"
+   },
+   "src": [
+    {
+     "u": "https://investor.lilly.com/news-releases/news-release-details/us-food-and-drug-administration-fda-approves-lillys-onswiktm",
+     "n": "礼来新闻稿"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "sovleplenib_cn_appr",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_hutchmed_hmpl_523",
+   "title": "NMPA 批准 SYVIK（索乐匹尼布）：ITP 和温抗体型自身免疫性溶血性贫血",
+   "q": "Syk 抑制剂能否在中国获批？",
+   "date": "2026-11-19",
+   "basis": "official",
+   "grade": "A",
+   "outcome": {
+    "res": "approved",
+    "text": "国家药监局同时批准两项上市申请：至少一种既往治疗反应不足的成人慢性原发免疫性血小板减少症；既往激素治疗反应不足的成人温抗体型自身免疫性溶血性贫血"
+   },
+   "src": [
+    {
+     "u": "https://finviz.com/news/425012/hutchmed-announces-china-nmpa-approval-of-syvik-sovleplenib-for-the-treatment-of-primary-immune-thrombocytopenia-and-warm-antibody-autoimmune-hemolytic-anemia",
+     "n": "和黄医药新闻稿（GlobeNewswire 转载）"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "rusfertide_us_appr",
+   "kind": "decision",
+   "region": "us",
+   "drug": "a_takeda_tak_121",
+   "title": "FDA 批准 Mimrylo（rusfertide）：真性红细胞增多症",
+   "q": "铁调素模拟肽能否在美国获批？",
+   "date": "2026-08-28",
+   "basis": "official",
+   "grade": "A",
+   "outcome": {
+    "res": "approved",
+    "text": "FDA 批准 Mimrylo 用于成人真性红细胞增多症（FDA 称为同类首个）"
+   },
+   "src": [
+    {
+     "u": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-drug-its-kind-polycythemia-vera-rare-blood-disorder",
+     "n": "FDA 新闻稿"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "cemdisiran_us_appr",
+   "kind": "decision",
+   "region": "us",
+   "drug": "a_alnylam_aln_cc5",
+   "title": "FDA 批准 Livsayis（cemdisiran）：全身型重症肌无力",
+   "q": "C5 siRNA 能否在 gMG 获批？",
+   "date": "2026-11-18",
+   "basis": "official",
+   "grade": "A",
+   "outcome": {
+    "res": "approved",
+    "text": "FDA 批准 Livsayis 用于成人全身型重症肌无力；欧盟在审，决定预计 2027 年下半年"
+   },
+   "src": [
+    {
+     "u": "https://investor.regeneron.com/news-releases/news-release-details/livsayistm-cemdisiran-approved-fda-first-and-only-sirna-therapy",
+     "n": "再生元新闻稿"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "gefurulimab_us_appr",
+   "kind": "decision",
+   "region": "us",
+   "drug": "a_az_alxn1720",
+   "title": "FDA 批准 Klygefa（gefurulimab）：全身型重症肌无力",
+   "q": "皮下自注射 C5 抑制剂能否在美国获批？",
+   "date": "2026-11-16",
+   "basis": "official",
+   "grade": "A",
+   "outcome": {
+    "res": "approved",
+    "text": "美国批准 Klygefa 用于抗 AChR 抗体阳性的成人全身型重症肌无力；已在欧盟、日本等获批，中国等在审"
+   },
+   "src": [
+    {
+     "u": "https://www.astrazeneca.com/media-centre/press-releases/2026/klygefa-gefurulimab-approved-in-the-US.html",
+     "n": "阿斯利康新闻稿"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "trenibote_us_crl",
+   "kind": "decision",
+   "region": "us",
+   "drug": "a_abbvie_trenibote_boey",
+   "title": "FDA 对 TrenibotE（trenibotulinumtoxinE）发完全回应函",
+   "q": "E 型肉毒毒素能否在美国获批？",
+   "date": "2026-04-23",
+   "basis": "official",
+   "grade": "A",
+   "outcome": {
+    "res": "crl",
+    "text": "FDA 发完全回应函，要求补充生产工艺资料；未提安全性、有效性问题，也不要求新的临床研究；艾伯维预计几个月内提交答复"
+   },
+   "src": [
+    {
+     "u": "https://news.abbvie.com/2026-04-23-AbbVie-Provides-Update-on-TrenibotulinumtoxinE-TrenibotE-Biologics-License-Application-in-the-U-S",
+     "n": "艾伯维新闻稿"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "efzimfotase_us_pdufa",
+   "kind": "decision",
+   "region": "us",
+   "drug": "a_az_alxn1850",
+   "title": "efzimfotase alfa FDA 决定（低磷酸酯酶症，2 岁及以上）",
+   "q": "第二代酶替代疗法能否在美国获批？",
+   "win": "2027-H1",
+   "basis": "company",
+   "grade": "A",
+   "hist": [
+    {
+     "asof": "2026-09-18",
+     "win": "2027-H1",
+     "by": "阿斯利康 2026-09-18：BLA 获受理并优先审评，PDUFA 日期预计 2027 年上半年",
+     "src": "https://www.astrazeneca.com/media-centre/press-releases/2026/efzimfotase-alfa-granted-priority-review-us-as-treatment-for-patients-with-hypophosphatasia-aged-2-years-and-older.html"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://www.astrazeneca.com/media-centre/press-releases/2026/efzimfotase-alfa-granted-priority-review-us-as-treatment-for-patients-with-hypophosphatasia-aged-2-years-and-older.html",
+     "n": "阿斯利康新闻稿"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "cemdisiran_eu_dec",
+   "kind": "decision",
+   "region": "eu",
+   "drug": "a_alnylam_aln_cc5",
+   "title": "cemdisiran 欧盟决定（全身型重症肌无力）",
+   "q": "C5 siRNA 能否在欧盟获批？",
+   "win": "2027-H2",
+   "basis": "company",
+   "grade": "A",
+   "hist": [
+    {
+     "asof": "2026-11-18",
+     "win": "2027-H2",
+     "by": "再生元 2026-11-18：欧盟在审，决定预计 2027 年下半年",
+     "src": "https://investor.regeneron.com/news-releases/news-release-details/livsayistm-cemdisiran-approved-fda-first-and-only-sirna-therapy"
+    }
+   ],
+   "src": [
+    {
+     "u": "https://investor.regeneron.com/news-releases/news-release-details/livsayistm-cemdisiran-approved-fda-first-and-only-sirna-therapy",
+     "n": "再生元新闻稿"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "gefurulimab_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_az_alxn1720",
+   "title": "gefurulimab 中国审批（全身型重症肌无力）",
+   "q": "能否在中国获批？",
+   "win": "未公布",
+   "basis": "company",
+   "grade": "B",
+   "note": "阿斯利康 2026-11-16：基于 PREVAIL 的申请在中国等国家审评中，未给时间",
+   "src": [
+    {
+     "u": "https://www.astrazeneca.com/media-centre/press-releases/2026/klygefa-gefurulimab-approved-in-the-US.html",
+     "n": "阿斯利康新闻稿"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "ak120_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_akeso_ak120",
+   "title": "曼多奇单抗（AK120）中国审批（中重度特应性皮炎）",
+   "q": "IL-4Rα 抗体能否在中国获批？",
+   "win": "未公布",
+   "basis": "company",
+   "grade": "B",
+   "note": "康方生物 2026 中期报告：2026 年 2 月上市申请获国家药监局受理，审评中，未给时间",
+   "src": [
+    {
+     "u": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082702003.pdf",
+     "n": "康方生物 2026 中期报告（港交所）"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "hrs7535_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_hengrui_kai_7535",
+   "dis": "t2d",
+   "title": "HRS-7535 片中国审批（成人 2 型糖尿病）",
+   "q": "口服 GLP-1 能否在中国获批？",
+   "win": "未公布",
+   "basis": "company",
+   "grade": "B",
+   "note": "恒瑞医药临 2026-134（2026-09-02）：上市申请获国家药监局受理，未给审批时间",
+   "src": [
+    {
+     "u": "https://pdf.dfcfw.com/pdf/H2_AN202609021828926737_1.pdf",
+     "n": "恒瑞医药公告临 2026-134（东方财富转载）"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "hrs9531_cn_dec_t2d",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_hengrui_hrs9531_kai_9531",
+   "dis": "t2d",
+   "title": "瑞普泊肽（HRS9531）中国审批（成人 2 型糖尿病）",
+   "q": "GLP-1/GIP 双激动剂能否在中国获批？",
+   "win": "未公布",
+   "basis": "company",
+   "grade": "B",
+   "note": "恒瑞医药临 2026-142（2026-09-09）：上市申请获国家药监局受理（受理号 CXHS2600128/129），未给审批时间",
+   "src": [
+    {
+     "u": "https://stockmc.xueqiu.com/202609/600276_20260910_WEIS.pdf",
+     "n": "恒瑞医药公告临 2026-142（雪球转载）"
+    }
+   ],
+   "w": 2
+  },
+  {
+   "id": "trenibote_us_resub",
+   "kind": "filing",
+   "region": "us",
+   "drug": "a_abbvie_trenibote_boey",
+   "title": "TrenibotE 回复 FDA 完全回应函（重新递交）",
+   "q": "补齐生产资料后多久能重新递交？",
+   "win": "未公布",
+   "basis": "company",
+   "grade": "B",
+   "note": "艾伯维 2026-04-23：预计几个月内提交答复；之后没有再给时间",
+   "src": [
+    {
+     "u": "https://news.abbvie.com/2026-04-23-AbbVie-Provides-Update-on-TrenibotulinumtoxinE-TrenibotE-Biologics-License-Application-in-the-U-S",
+     "n": "艾伯维新闻稿"
+    }
+   ],
+   "w": 2
   }
  ]
 }

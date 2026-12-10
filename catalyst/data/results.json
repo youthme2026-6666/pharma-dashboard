@@ -1,312 +1,1445 @@
 {
-  "version": "r1",
-  "by": "Claude（联网核对）",
-  "at": "2026-12-03",
-  "items": {
-    "keynote_024": {
-      "ev": ["t.keynote_024.readout"],
-      "design": {"n": 305, "ratio": "1:1", "blind": "开放标签", "region": "全球", "pop": "PD-L1 TPS≥50%，无 EGFR/ALK", "arms": ["帕博利珠单抗", "含铂双药化疗"]},
-      "verdict": {"met": "yes", "t": "PFS 达到；OS 在期中分析就越过界值"},
-      "primary": [
-        {"ep": "PFS", "by": "BICR", "met": true, "arm": 10.3, "ctrl": 6.0, "unit": "月", "hr": 0.50, "lo": 0.37, "hi": 0.68, "p": "<0.001", "ana": "首次分析（2016）"}
-      ],
-      "flags": [
-        {"t": "开放标签", "lvl": "info"},
-        {"t": "化疗组有效交叉率 66.0%", "lvl": "info"},
-        {"t": "只覆盖 PD-L1≥50% 的人", "lvl": "info"}
-      ],
-      "curves": {
-        "PFS": {"ana": "首次分析（2016）", "arm": [[6, 62.1], [10.3, 50]], "ctrl": [[6.0, 50]]},
-        "OS": {"ana": "5 年更新（2021）", "arm": [[26.3, 50], [60, 31.9]], "ctrl": [[13.4, 50], [60, 16.3]]}
-      },
-      "more": [
-        {"ep": "OS（5 年）", "arm": 26.3, "ctrl": 13.4, "unit": "月", "hr": 0.62, "lo": 0.48, "hi": 0.81},
-        {"ep": "ORR", "arm": 44.8, "ctrl": 27.8, "unit": "%"}
-      ],
-      "safety": [{"k": "3–5 级治疗相关不良事件", "arm": 26.6, "ctrl": 53.3, "unit": "%"}],
-      "evidence": [
-        "NEJM 2016 (Reck): 305 patients randomized; median PFS 10.3 vs 6.0 months, HR 0.50 (95% CI 0.37-0.68), P<0.001; 6-month PFS 62.1% vs 50.3%; ORR 44.8% vs 27.8%; treatment-related grade 3-5 AEs 26.6% vs 53.3%.",
-        "JCO 2021 5-year update: median OS 26.3 vs 13.4 months, HR 0.62 (0.48-0.81); 5-year OS 31.9% vs 16.3%; effective crossover rate 66.0%."
-      ],
-      "src": [
-        {"n": "NEJM 2016", "u": "https://pubmed.ncbi.nlm.nih.gov/27718847/"},
-        {"n": "JCO 2021 五年更新", "u": "https://pubmed.ncbi.nlm.nih.gov/33872070/"}
-      ]
-    },
-    "keynote_189": {
-      "ev": ["t.keynote_189.readout", "keynote_189.OS"],
-      "design": {"n": 616, "ratio": "2:1", "blind": "双盲", "region": "全球", "pop": "非鳞 NSCLC，PD-L1 不限，无 EGFR/ALK", "arms": ["帕博利珠单抗 + 培美曲塞 + 铂", "安慰剂 + 培美曲塞 + 铂"]},
-      "verdict": {"met": "yes", "t": "OS、PFS 双主要终点都显著"},
-      "primary": [
-        {"ep": "OS", "by": "", "met": true, "arm": "未达到", "ctrl": 11.3, "unit": "月", "hr": 0.49, "lo": 0.38, "hi": 0.64, "p": "<0.001", "ana": "首次期中（2018）"},
-        {"ep": "PFS", "by": "BICR", "met": true, "arm": 8.8, "ctrl": 4.9, "unit": "月", "hr": 0.52, "lo": 0.43, "hi": 0.64, "p": "<0.001", "ana": "首次期中（2018）"}
-      ],
-      "flags": [
-        {"t": "安慰剂组有效交叉率 57.3%", "lvl": "info"}
-      ],
-      "curves": {
-        "OS": {"ana": "5 年更新（2022）", "arm": [[22.0, 50], [60, 19.4]], "ctrl": [[10.6, 50], [60, 11.3]]},
-        "PFS": {"ana": "中位数取首次分析，60 个月率取 5 年更新", "arm": [[8.8, 50], [60, 7.5]], "ctrl": [[4.9, 50], [60, 0.6]]}
-      },
-      "more": [
-        {"ep": "OS（5 年）", "arm": 22.0, "ctrl": 10.6, "unit": "月", "hr": 0.60, "lo": 0.50, "hi": 0.72},
-        {"ep": "PFS（5 年）", "hr": 0.50, "lo": 0.42, "hi": 0.60},
-        {"ep": "12 个月 OS", "arm": 69.2, "ctrl": 49.4, "unit": "%"},
-        {"ep": "ORR", "arm": 48.3, "ctrl": 19.9, "unit": "%"},
-        {"ep": "PFS2", "arm": 17.0, "ctrl": 9.1, "unit": "月", "hr": 0.54, "lo": 0.45, "hi": 0.65}
-      ],
-      "evidence": [
-        "NEJM 2018 (Gandhi): 616 patients; 12-month OS 69.2% vs 49.4%, HR 0.49 (0.38-0.64), P<0.001; median OS not reached vs 11.3 months; median PFS 8.8 vs 4.9 months, HR 0.52 (0.43-0.64).",
-        "JCO 2023 5-year update: randomly assigned 2:1; OS HR 0.60 (0.50-0.72); PFS HR 0.50 (0.42-0.60); 5-year OS 19.4% vs 11.3%; 5-year PFS 7.5% vs 0.6%; ORR 48.3% vs 19.9%; effective crossover rate 57.3%; PFS2 17.0 vs 9.1 months, HR 0.54 (0.45-0.65)."
-      ],
-      "src": [
-        {"n": "NEJM 2018", "u": "https://pubmed.ncbi.nlm.nih.gov/29658856/"},
-        {"n": "JCO 2023 五年更新", "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082311/"}
-      ]
-    },
-    "keynote_407": {
-      "ev": ["t.keynote_407.readout", "keynote_407.OS", "keynote_407.PFS"],
-      "design": {"n": 559, "ratio": "1:1", "blind": "双盲", "region": "全球", "pop": "鳞状 NSCLC，PD-L1 不限", "arms": ["帕博利珠单抗 + 卡铂 + 紫杉醇类", "安慰剂 + 卡铂 + 紫杉醇类"]},
-      "verdict": {"met": "yes", "t": "OS、PFS 双主要终点都显著"},
-      "primary": [
-        {"ep": "OS", "by": "", "met": true, "unit": "月", "hr": 0.64, "lo": 0.49, "hi": 0.85, "p": "<0.001", "ana": "首次分析（2018）"},
-        {"ep": "PFS", "by": "BICR", "met": true, "unit": "月", "hr": 0.56, "lo": 0.45, "hi": 0.70, "p": "<0.001", "ana": "首次分析（2018）"}
-      ],
-      "flags": [
-        {"t": "安慰剂组有效交叉率 51.1%", "lvl": "info"}
-      ],
-      "curves": {
-        "OS": {"ana": "5 年更新（2022）", "arm": [[17.2, 50], [60, 18.4]], "ctrl": [[11.6, 50], [60, 9.7]]},
-        "PFS": {"ana": "5 年更新（2022）", "arm": [[8.0, 50], [60, 10.8]], "ctrl": [[5.1, 50], [60, 3.5]]}
-      },
-      "more": [
-        {"ep": "OS（5 年）", "arm": 17.2, "ctrl": 11.6, "unit": "月", "hr": 0.71, "lo": 0.59, "hi": 0.85},
-        {"ep": "PFS（5 年）", "arm": 8.0, "ctrl": 5.1, "unit": "月", "hr": 0.62, "lo": 0.52, "hi": 0.74}
-      ],
-      "evidence": [
-        "Primary analysis: OS HR 0.64 (0.49-0.85), P<.001; PFS HR 0.56 (0.45-0.70), P<.001.",
-        "ESMO 2022 / JCO 2023 5-year update: 559 patients; median OS 17.2 vs 11.6 months, HR 0.71 (0.59-0.85); 5-year OS 18.4% vs 9.7%; median PFS 8.0 vs 5.1 months, HR 0.62 (0.52-0.74); 5-year PFS 10.8% vs 3.5%; effective crossover rate 51.1%."
-      ],
-      "src": [
-        {"n": "ESMO 2022 摘要 974MO", "u": "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2022/5-year-update-from-keynote-407-pembrolizumab-plus-chemotherapy-in-squamous-non-small-cell-lung-cancer-nsclc"},
-        {"n": "JCO 2023 五年更新", "u": "https://pubmed.ncbi.nlm.nih.gov/36735893"}
-      ]
-    },
-    "harmoni_2": {
-      "ev": ["t.harmoni_2.readout", "harmoni2_os_wclc"],
-      "design": {"n": 398, "ratio": "1:1", "blind": "双盲", "region": "中国", "pop": "PD-L1 TPS≥1%，无 EGFR/ALK", "arms": ["依沃西单抗", "帕博利珠单抗"]},
-      "verdict": {"met": "yes", "t": "PFS 期中即显著；OS 期中也显著"},
-      "primary": [
-        {"ep": "PFS", "by": "独立影像评审", "met": true, "arm": 11.14, "ctrl": 5.82, "unit": "月", "hr": 0.51, "lo": 0.38, "hi": 0.69, "p": "<0.0001（单侧）", "ana": "期中（2024，随访 8.7 个月）"}
-      ],
-      "flags": [
-        {"t": "只在中国入组（55 家医院）", "lvl": "warn"},
-        {"t": "PFS 为期中分析，随访短", "lvl": "info"}
-      ],
-      "curves": {
-        "PFS": {"ana": "期中（2024）", "arm": [[9, 56], [11.14, 50]], "ctrl": [[5.82, 50], [9, 40]]},
-        "OS": {"ana": "期中（2026）", "arm": [[30.8, 50]], "ctrl": [[22.6, 50]]}
-      },
-      "more": [
-        {"ep": "OS（期中）", "arm": 30.8, "ctrl": 22.6, "unit": "月", "hr": 0.73, "lo": 0.57, "hi": 0.95}
-      ],
-      "sub": [
-        {"k": "PD-L1 1–49%", "ep": "PFS", "hr": 0.54, "lo": 0.37, "hi": 0.78},
-        {"k": "PD-L1 ≥50%", "ep": "PFS", "hr": 0.48, "lo": 0.29, "hi": 0.79}
-      ],
-      "evidence": [
-        "Lancet 2025: 398 patients at 55 hospitals in China randomly assigned to ivonescimab or pembrolizumab; interim median PFS 11.1 vs 5.8 months; HR 0.51 (0.38-0.69); one-sided p<0.0001; TPS 1-49% HR 0.54 (0.37-0.78); TPS 50% or higher HR 0.48 (0.29-0.79).",
-        "WCLC 2024: median PFS 11.14 vs 5.82 months; median follow-up 8.7 months; 9-month PFS 56% vs 40%."
-      ],
-      "src": [
-        {"n": "Lancet 2025", "u": "https://pubmed.ncbi.nlm.nih.gov/40057343/"},
-        {"n": "WCLC 2024 报道", "u": "https://www.targetedonc.com/view/ivonescimab-reduces-risk-of-progression-over-pembrolizumab-in-pd-l1-advanced-nsclc"}
-      ]
-    },
-    "harmoni_6": {
-      "ev": ["t.harmoni_6.readout", "harmoni_6.OS"],
-      "design": {"n": 532, "ratio": "1:1", "blind": "双盲", "region": "中国", "pop": "鳞状 NSCLC，PD-L1 不限", "arms": ["依沃西单抗 + 紫杉醇 + 卡铂", "替雷利珠单抗 + 紫杉醇 + 卡铂"]},
-      "verdict": {"met": "yes", "t": "PFS 显著；OS 期中也越过界值"},
-      "primary": [
-        {"ep": "PFS", "by": "独立评审", "met": true, "arm": 11.14, "ctrl": 6.90, "unit": "月", "hr": 0.60, "lo": 0.46, "hi": 0.78, "p": "<0.0001（单侧）", "ana": "期中（2025）"}
-      ],
-      "flags": [
-        {"t": "只在中国入组（50 家）", "lvl": "warn"},
-        {"t": "≥3 级治疗相关不良事件 64% 对 54%", "lvl": "warn"}
-      ],
-      "curves": {
-        "PFS": {"ana": "期中（2025）", "arm": [[9, 62], [11.14, 50], [12, 48]], "ctrl": [[6.90, 50], [9, 43], [12, 35]]},
-        "OS": {"ana": "期中（2026）", "arm": [[12, 78.9], [24, 64.7], [27.89, 50]], "ctrl": [[12, 72.2], [23.69, 50], [24, 48.6]]}
-      },
-      "more": [
-        {"ep": "OS（期中）", "arm": 27.89, "ctrl": 23.69, "unit": "月", "hr": 0.66, "lo": 0.50, "hi": 0.87, "p": "0.0017"},
-        {"ep": "ORR", "arm": 75.9, "ctrl": 66.5, "unit": "%"}
-      ],
-      "safety": [{"k": "≥3 级治疗相关不良事件", "arm": 64, "ctrl": 54, "unit": "%"}],
-      "evidence": [
-        "Lancet 2025 (HARMONi-6, 50 sites across China): median PFS 11.1 vs 6.9 months; HR 0.60 (0.46-0.78); one-sided p<0.0001; n=266 each arm (532); PFS at 9 and 12 months 62% vs 43% and 48% vs 35%; ORR 75.9% vs 66.5%; grade 3 or higher treatment-related AEs 64% vs 54%.",
-        "ESMO 2025: median PFS 11.14 vs 6.90 months.",
-        "ASCO 2026 OS interim: 12-month OS 78.9% vs 72.2%; 24-month OS 64.7% vs 48.6%."
-      ],
-      "src": [
-        {"n": "Lancet 2025", "u": "https://pubmed.ncbi.nlm.nih.gov/41125109/"},
-        {"n": "ASCO 2026 OS 期中", "u": "https://www.cancernetwork.com/view/ivonescimab-chemotherapy-improves-os-squamous-nsclc-harmoni-6"}
-      ]
-    },
-    "optitrop_lung05": {
-      "ev": ["t.optitrop_lung05.readout"],
-      "design": {"n": 413, "ratio": "1:1", "blind": "开放标签", "region": "中国", "pop": "PD-L1 TPS≥1%，无 EGFR/ALK", "arms": ["芦康沙妥珠单抗 + 帕博利珠单抗", "帕博利珠单抗"]},
-      "verdict": {"met": "yes", "t": "PFS 期中显著，HR 0.35"},
-      "primary": [
-        {"ep": "PFS", "by": "BICR", "met": true, "arm": "未达到", "ctrl": 5.7, "unit": "月", "hr": 0.35, "lo": 0.26, "hi": 0.47, "p": "<0.0001", "ana": "期中（2026，随访 10.5 个月）"}
-      ],
-      "flags": [
-        {"t": "开放标签 + 期中分析", "lvl": "warn"},
-        {"t": "只在中国入组（68 家）", "lvl": "warn"},
-        {"t": "OS 不成熟，HR 0.55 只是描述性", "lvl": "info"}
-      ],
-      "curves": {
-        "PFS": {"ana": "期中（2026）", "arm": [[12, 62.4]], "ctrl": [[5.7, 50], [12, 29.0]]}
-      },
-      "more": [
-        {"ep": "OS（不成熟）", "hr": 0.55},
-        {"ep": "12 个月 OS", "arm": 80.4, "unit": "%"}
-      ],
-      "sub": [
-        {"k": "PD-L1 1–49%", "ep": "PFS", "hr": 0.28},
-        {"k": "PD-L1 ≥50%", "ep": "PFS", "hr": 0.47}
-      ],
-      "evidence": [
-        "ASCO 2026 / Lancet: open-label phase III across 68 hospitals in China; 413 patients randomized evenly; median follow-up 10.5 months; BICR PFS not reached vs 5.7 months, HR 0.35; P<.0001; 12-month PFS 62.4% vs 29.0%; interim OS HR 0.55, 12-month OS rate 80.4% in the combination arm."
-      ],
-      "src": [
-        {"n": "OncLive（ASCO 2026）", "u": "https://www.onclive.com/view/optitrop-lung05-shows-pfs-benefit-with-first-line-sac-tmt-plus-pembrolizumab-in-pd-l1-nsclc"},
-        {"n": "ILCN", "u": "https://www.ilcn.org/opti-trop-lung-05-trial-results-expand-first-line-treatment-options-for-pd-l1-positive-advanced-nsclc/"}
-      ]
-    },
-    "keynote_d46_evoke_03": {
-      "ev": ["t.keynote_d46_evoke_03.readout"],
-      "design": {"n": 620, "pop": "PD-L1 TPS≥50%，无 EGFR/ALK/ROS1", "arms": ["戈沙妥珠单抗 + 帕博利珠单抗", "帕博利珠单抗"]},
-      "verdict": {"met": "no", "t": "PFS 未达统计学显著；OS 数值上更差"},
-      "primary": [
-        {"ep": "PFS", "by": "", "met": false, "arm": 11.8, "ctrl": 7.7, "unit": "月", "hr": 0.81, "lo": 0.66, "hi": 1.00, "p": "0.0252（未过预设界值）", "ana": "主要分析（2026）"}
-      ],
-      "flags": [
-        {"t": "PFS 未达统计学显著", "lvl": "bad"},
-        {"t": "OS HR 1.07，数值上不利", "lvl": "bad"},
-        {"t": "≥3 级毒性 55.7% 对 16.5%", "lvl": "bad"},
-        {"t": "试验已提前终止", "lvl": "warn"}
-      ],
-      "curves": {
-        "PFS": {"ana": "主要分析（2026）", "arm": [[11.8, 50]], "ctrl": [[7.7, 50]]},
-        "OS": {"ana": "期中（2026）", "arm": [[21.5, 50]], "ctrl": [[22.8, 50]]}
-      },
-      "more": [
-        {"ep": "OS（期中）", "arm": 21.5, "ctrl": 22.8, "unit": "月", "hr": 1.07, "lo": 0.85, "hi": 1.35, "p": "0.7155"},
-        {"ep": "ORR", "arm": 55.6, "ctrl": 43.7, "unit": "%"},
-        {"ep": "缓解持续时间", "arm": 21.4, "ctrl": 21.3, "unit": "月"}
-      ],
-      "safety": [
-        {"k": "≥3 级治疗相关不良事件", "arm": 55.7, "ctrl": 16.5, "unit": "%"},
-        {"k": "任意级别治疗相关不良事件", "arm": 93.2, "ctrl": 65.4, "unit": "%"}
-      ],
-      "evidence": [
-        "ASCO Post Sept 2026: 620 patients, PD-L1 TPS 50% or greater; median PFS 11.8 vs 7.7 months, HR 0.81 (95% CI 0.66-1.00), P=.0252, did not meet the prespecified threshold for statistical significance; median OS 21.5 vs 22.8 months, HR 1.07 (0.85-1.35), P=.7155; ORR 55.6% vs 43.7%; median DoR 21.4 vs 21.3 months; grade 3 or higher TRAEs 55.7% vs 16.5%; any TRAEs 93.2% vs 65.4%."
-      ],
-      "src": [
-        {"n": "ASCO Post 2026-09", "u": "https://ascopost.com/news/september-2026/pd-l1-high-metastatic-nsclc-first-line-sacituzumab-govitecan-plus-pembrolizumab-does-not-meet-pfs-endpoint/"},
-        {"n": "Gilead 公告", "u": "https://www.gilead.com/news/news-details/2026/merck-and-gilead-provide-update-on-phase-3-keynote-d46-evoke-03-study"}
-      ]
-    },
-    "surmount": {
-      "ev": ["t.surmount.readout"],
-      "design": {"n": 2539, "ratio": "1:1:1:1", "blind": "双盲", "region": "9 国", "pop": "肥胖或超重伴合并症，无糖尿病", "arms": ["替尔泊肽 5 / 10 / 15 mg", "安慰剂"]},
-      "verdict": {"met": "yes", "t": "三个剂量体重下降都显著优于安慰剂"},
-      "primary": [
-        {"ep": "体重", "met": true, "arm": -20.9, "ctrl": -3.1, "unit": "%", "p": "<0.001", "ana": "第 72 周，15 mg，治疗方案估计"},
-        {"ep": "减重≥5% 的比例", "met": true, "arm": 91, "ctrl": 35, "unit": "%", "ana": "第 72 周，15 mg"}
-      ],
-      "flags": [
-        {"t": "主要口径含中途停药者", "lvl": "info"}
-      ],
-      "bars": [
-        {"t": "第 72 周体重变化", "unit": "%", "items": [{"k": "5 mg", "v": -15.0}, {"k": "10 mg", "v": -19.5}, {"k": "15 mg", "v": -20.9}, {"k": "安慰剂", "v": -3.1, "role": "pbo"}]},
-        {"t": "减重≥20% 的比例", "unit": "%", "items": [{"k": "5 mg", "v": 30.0}, {"k": "10 mg", "v": 50.1}, {"k": "15 mg", "v": 56.7}, {"k": "安慰剂", "v": 3.1, "role": "pbo"}]},
-        {"t": "因不良事件停药", "unit": "%", "items": [{"k": "5 mg", "v": 4.3}, {"k": "10 mg", "v": 7.1}, {"k": "15 mg", "v": 6.2}, {"k": "安慰剂", "v": 2.6, "role": "pbo"}]}
-      ],
-      "evidence": [
-        "NEJM 2022 (Jastreboff): 2539 adults, 1:1:1:1; mean change in weight at week 72 -15.0% (5 mg), -19.5% (10 mg), -20.9% (15 mg), -3.1% placebo, P<0.001; weight reduction of 5% or more 85%, 89%, 91% vs 35%; adverse events caused discontinuation in 4.3%, 7.1%, 6.2%, 2.6%.",
-        "ACC summary: 119 sites in nine countries; weight reduction of 20% or more 30.0%, 50.1%, 56.7% vs 3.1%."
-      ],
-      "src": [
-        {"n": "NEJM 2022", "u": "https://www.ovid.com/journals/nejm/fulltext/10.1056/nejmoa2206038~tirzepatide-once-weekly-for-the-treatment-of-obesity"},
-        {"n": "ACC 试验摘要", "u": "https://www.acc.org/Latest-in-Cardiology/Clinical-Trials/2022/08/04/15/32/SURMOUNT-1"}
-      ]
-    },
-    "redefine_1": {
-      "ev": ["t.redefine_1.readout"],
-      "design": {"n": 3417, "ratio": "21:3:3:7", "blind": "双盲", "region": "全球", "pop": "肥胖或超重，无糖尿病", "arms": ["CagriSema（卡格列肽 + 司美格鲁肽）", "司美格鲁肽 2.4 mg", "卡格列肽 2.4 mg", "安慰剂"]},
-      "verdict": {"met": "yes", "t": "对安慰剂显著，但没到公司预期的 25%"},
-      "primary": [
-        {"ep": "体重", "met": true, "arm": -20.4, "ctrl": -3.0, "unit": "%", "p": "<0.001", "ana": "第 68 周，治疗方案估计"}
-      ],
-      "flags": [
-        {"t": "没到公司预期的 25%", "lvl": "warn"},
-        {"t": "第 68 周仅 57.3% 用到最高剂量", "lvl": "warn"},
-        {"t": "22.7% 是按依从估计的口径", "lvl": "info"}
-      ],
-      "bars": [
-        {"t": "第 68 周体重变化（治疗方案估计）", "unit": "%", "items": [{"k": "CagriSema", "v": -20.4}, {"k": "司美格鲁肽", "v": -14.9, "role": "active"}, {"k": "卡格列肽", "v": -11.5, "role": "active"}, {"k": "安慰剂", "v": -3.0, "role": "pbo"}]}
-      ],
-      "evidence": [
-        "NEJM 2025 / ACC: 3,417 adults randomly assigned 21:3:3:7; week 68 change -20.4% CagriSema vs -3.0% placebo (P<0.001); semaglutide -14.9%; cagrilintide -11.5% (treatment policy).",
-        "HCPLive: adherent analysis 22.7%; not meeting the 25% target; 57.3% of the CagriSema cohort were on the highest dose."
-      ],
-      "src": [
-        {"n": "ACC 期刊速览", "u": "https://www.acc.org/latest-in-cardiology/journal-scans/2025/07/02/14/43/redefine-1-and-redefine-2"},
-        {"n": "HCPLive 顶线", "u": "https://www.hcplive.com/view/cagrisema-achieves-22-7-weight-loss-in-phase-3-redefine-1-trial"}
-      ]
-    },
-    "attain_1": {
-      "ev": ["t.attain_1.readout"],
-      "design": {"n": 3127, "ratio": "3:3:3:4", "blind": "双盲", "region": "9 国", "pop": "肥胖，无糖尿病", "arms": ["orforglipron 6 / 12 / 36 mg（口服）", "安慰剂"]},
-      "verdict": {"met": "yes", "t": "三个剂量都显著；36 mg 减重 11.2%"},
-      "primary": [
-        {"ep": "体重", "met": true, "arm": -11.2, "ctrl": -2.1, "unit": "%", "p": "<0.001", "ana": "第 72 周，36 mg，治疗方案估计"}
-      ],
-      "flags": [
-        {"t": "新闻稿标题 12.4% 是效力估计", "lvl": "warn"}
-      ],
-      "bars": [
-        {"t": "第 72 周体重变化（治疗方案估计，主要终点）", "unit": "%", "items": [{"k": "6 mg", "v": -7.5}, {"k": "12 mg", "v": -8.4}, {"k": "36 mg", "v": -11.2}, {"k": "安慰剂", "v": -2.1, "role": "pbo"}]},
-        {"t": "同一数据按效力估计（公司标题用的）", "unit": "%", "items": [{"k": "6 mg", "v": -7.8}, {"k": "12 mg", "v": -9.3}, {"k": "36 mg", "v": -12.4}, {"k": "安慰剂", "v": -0.9, "role": "pbo"}]}
-      ],
-      "evidence": [
-        "NEJM 2025 (ATTAIN-1): 3127 patients, ratio 3:3:3:4, nine countries; week 72 mean change -7.5% (6 mg), -8.4% (12 mg), -11.2% (36 mg) vs -2.1% placebo, p<0.001 (treatment-regimen estimand).",
-        "Lilly release: efficacy estimand -7.8%, -9.3%, -12.4% vs -0.9%."
-      ],
-      "src": [
-        {"n": "NEJM 2025", "u": "https://pubmed.ncbi.nlm.nih.gov/40960239/"},
-        {"n": "ACC 期刊速览", "u": "https://www.acc.org/latest-in-cardiology/journal-scans/2025/09/24/16/48/attain-1"}
-      ]
-    },
-    "redefine4": {
-      "ev": ["redefine4"],
-      "design": {"n": 809, "blind": "开放标签", "pop": "肥胖或超重", "arms": ["CagriSema", "替尔泊肽 15 mg"]},
-      "verdict": {"met": "no", "t": "头对头非劣效没达到"},
-      "primary": [
-        {"ep": "体重（非劣效）", "met": false, "arm": -23.0, "ctrl": -25.5, "unit": "%", "ana": "第 84 周，依从估计"}
-      ],
-      "flags": [
-        {"t": "头对头输给替尔泊肽 15 mg", "lvl": "bad"},
-        {"t": "开放标签", "lvl": "info"}
-      ],
-      "bars": [
-        {"t": "第 84 周体重变化（依从估计）", "unit": "%", "items": [{"k": "CagriSema", "v": -23.0}, {"k": "替尔泊肽 15 mg", "v": -25.5, "role": "active"}]},
-        {"t": "第 84 周体重变化（治疗方案估计）", "unit": "%", "items": [{"k": "CagriSema", "v": -20.2}, {"k": "替尔泊肽 15 mg", "v": -23.6, "role": "active"}]}
-      ],
-      "evidence": [],
-      "src": []
+ "version": "r2",
+ "by": "Claude",
+ "at": "2026-12-10",
+ "items": {
+  "keynote_024": {
+   "ev": [
+    "t.keynote_024.readout"
+   ],
+   "design": {
+    "n": 305,
+    "ratio": "1:1",
+    "blind": "开放标签",
+    "region": "全球",
+    "pop": "PD-L1 TPS≥50%，无 EGFR/ALK",
+    "arms": [
+     "帕博利珠单抗",
+     "含铂双药化疗"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "PFS 达到；OS 在期中分析就越过界值"
+   },
+   "primary": [
+    {
+     "ep": "PFS",
+     "by": "BICR",
+     "met": true,
+     "arm": 10.3,
+     "ctrl": 6.0,
+     "unit": "月",
+     "hr": 0.5,
+     "lo": 0.37,
+     "hi": 0.68,
+     "p": "<0.001",
+     "ana": "首次分析（2016）"
     }
+   ],
+   "flags": [
+    {
+     "t": "开放标签",
+     "lvl": "info"
+    },
+    {
+     "t": "化疗组有效交叉率 66.0%",
+     "lvl": "info"
+    },
+    {
+     "t": "只覆盖 PD-L1≥50% 的人",
+     "lvl": "info"
+    }
+   ],
+   "curves": {
+    "PFS": {
+     "ana": "首次分析（2016）",
+     "arm": [
+      [
+       6,
+       62.1
+      ],
+      [
+       10.3,
+       50
+      ]
+     ],
+     "ctrl": [
+      [
+       6.0,
+       50
+      ]
+     ]
+    },
+    "OS": {
+     "ana": "5 年更新（2021）",
+     "arm": [
+      [
+       26.3,
+       50
+      ],
+      [
+       60,
+       31.9
+      ]
+     ],
+     "ctrl": [
+      [
+       13.4,
+       50
+      ],
+      [
+       60,
+       16.3
+      ]
+     ]
+    }
+   },
+   "more": [
+    {
+     "ep": "OS（5 年）",
+     "arm": 26.3,
+     "ctrl": 13.4,
+     "unit": "月",
+     "hr": 0.62,
+     "lo": 0.48,
+     "hi": 0.81
+    },
+    {
+     "ep": "ORR",
+     "arm": 44.8,
+     "ctrl": 27.8,
+     "unit": "%"
+    }
+   ],
+   "safety": [
+    {
+     "k": "3–5 级治疗相关不良事件",
+     "arm": 26.6,
+     "ctrl": 53.3,
+     "unit": "%"
+    }
+   ],
+   "evidence": [
+    "NEJM 2016 (Reck): 305 patients randomized; median PFS 10.3 vs 6.0 months, HR 0.50 (95% CI 0.37-0.68), P<0.001; 6-month PFS 62.1% vs 50.3%; ORR 44.8% vs 27.8%; treatment-related grade 3-5 AEs 26.6% vs 53.3%.",
+    "JCO 2021 5-year update: median OS 26.3 vs 13.4 months, HR 0.62 (0.48-0.81); 5-year OS 31.9% vs 16.3%; effective crossover rate 66.0%."
+   ],
+   "src": [
+    {
+     "n": "NEJM 2016",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/27718847/"
+    },
+    {
+     "n": "JCO 2021 五年更新",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/33872070/"
+    }
+   ]
+  },
+  "keynote_189": {
+   "ev": [
+    "t.keynote_189.readout",
+    "keynote_189.OS"
+   ],
+   "design": {
+    "n": 616,
+    "ratio": "2:1",
+    "blind": "双盲",
+    "region": "全球",
+    "pop": "非鳞 NSCLC，PD-L1 不限，无 EGFR/ALK",
+    "arms": [
+     "帕博利珠单抗 + 培美曲塞 + 铂",
+     "安慰剂 + 培美曲塞 + 铂"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "OS、PFS 双主要终点都显著"
+   },
+   "primary": [
+    {
+     "ep": "OS",
+     "by": "",
+     "met": true,
+     "arm": "未达到",
+     "ctrl": 11.3,
+     "unit": "月",
+     "hr": 0.49,
+     "lo": 0.38,
+     "hi": 0.64,
+     "p": "<0.001",
+     "ana": "首次期中（2018）"
+    },
+    {
+     "ep": "PFS",
+     "by": "BICR",
+     "met": true,
+     "arm": 8.8,
+     "ctrl": 4.9,
+     "unit": "月",
+     "hr": 0.52,
+     "lo": 0.43,
+     "hi": 0.64,
+     "p": "<0.001",
+     "ana": "首次期中（2018）"
+    }
+   ],
+   "flags": [
+    {
+     "t": "安慰剂组有效交叉率 57.3%",
+     "lvl": "info"
+    }
+   ],
+   "curves": {
+    "OS": {
+     "ana": "5 年更新（2022）",
+     "arm": [
+      [
+       22.0,
+       50
+      ],
+      [
+       60,
+       19.4
+      ]
+     ],
+     "ctrl": [
+      [
+       10.6,
+       50
+      ],
+      [
+       60,
+       11.3
+      ]
+     ]
+    },
+    "PFS": {
+     "ana": "中位数取首次分析，60 个月率取 5 年更新",
+     "arm": [
+      [
+       8.8,
+       50
+      ],
+      [
+       60,
+       7.5
+      ]
+     ],
+     "ctrl": [
+      [
+       4.9,
+       50
+      ],
+      [
+       60,
+       0.6
+      ]
+     ]
+    }
+   },
+   "more": [
+    {
+     "ep": "OS（5 年）",
+     "arm": 22.0,
+     "ctrl": 10.6,
+     "unit": "月",
+     "hr": 0.6,
+     "lo": 0.5,
+     "hi": 0.72
+    },
+    {
+     "ep": "PFS（5 年）",
+     "hr": 0.5,
+     "lo": 0.42,
+     "hi": 0.6
+    },
+    {
+     "ep": "12 个月 OS",
+     "arm": 69.2,
+     "ctrl": 49.4,
+     "unit": "%"
+    },
+    {
+     "ep": "ORR",
+     "arm": 48.3,
+     "ctrl": 19.9,
+     "unit": "%"
+    },
+    {
+     "ep": "PFS2",
+     "arm": 17.0,
+     "ctrl": 9.1,
+     "unit": "月",
+     "hr": 0.54,
+     "lo": 0.45,
+     "hi": 0.65
+    }
+   ],
+   "evidence": [
+    "NEJM 2018 (Gandhi): 616 patients; 12-month OS 69.2% vs 49.4%, HR 0.49 (0.38-0.64), P<0.001; median OS not reached vs 11.3 months; median PFS 8.8 vs 4.9 months, HR 0.52 (0.43-0.64).",
+    "JCO 2023 5-year update: randomly assigned 2:1; OS HR 0.60 (0.50-0.72); PFS HR 0.50 (0.42-0.60); 5-year OS 19.4% vs 11.3%; 5-year PFS 7.5% vs 0.6%; ORR 48.3% vs 19.9%; effective crossover rate 57.3%; PFS2 17.0 vs 9.1 months, HR 0.54 (0.45-0.65)."
+   ],
+   "src": [
+    {
+     "n": "NEJM 2018",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/29658856/"
+    },
+    {
+     "n": "JCO 2023 五年更新",
+     "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082311/"
+    }
+   ]
+  },
+  "keynote_407": {
+   "ev": [
+    "t.keynote_407.readout",
+    "keynote_407.OS",
+    "keynote_407.PFS"
+   ],
+   "design": {
+    "n": 559,
+    "ratio": "1:1",
+    "blind": "双盲",
+    "region": "全球",
+    "pop": "鳞状 NSCLC，PD-L1 不限",
+    "arms": [
+     "帕博利珠单抗 + 卡铂 + 紫杉醇类",
+     "安慰剂 + 卡铂 + 紫杉醇类"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "OS、PFS 双主要终点都显著"
+   },
+   "primary": [
+    {
+     "ep": "OS",
+     "by": "",
+     "met": true,
+     "unit": "月",
+     "hr": 0.64,
+     "lo": 0.49,
+     "hi": 0.85,
+     "p": "<0.001",
+     "ana": "首次分析（2018）"
+    },
+    {
+     "ep": "PFS",
+     "by": "BICR",
+     "met": true,
+     "unit": "月",
+     "hr": 0.56,
+     "lo": 0.45,
+     "hi": 0.7,
+     "p": "<0.001",
+     "ana": "首次分析（2018）"
+    }
+   ],
+   "flags": [
+    {
+     "t": "安慰剂组有效交叉率 51.1%",
+     "lvl": "info"
+    }
+   ],
+   "curves": {
+    "OS": {
+     "ana": "5 年更新（2022）",
+     "arm": [
+      [
+       17.2,
+       50
+      ],
+      [
+       60,
+       18.4
+      ]
+     ],
+     "ctrl": [
+      [
+       11.6,
+       50
+      ],
+      [
+       60,
+       9.7
+      ]
+     ]
+    },
+    "PFS": {
+     "ana": "5 年更新（2022）",
+     "arm": [
+      [
+       8.0,
+       50
+      ],
+      [
+       60,
+       10.8
+      ]
+     ],
+     "ctrl": [
+      [
+       5.1,
+       50
+      ],
+      [
+       60,
+       3.5
+      ]
+     ]
+    }
+   },
+   "more": [
+    {
+     "ep": "OS（5 年）",
+     "arm": 17.2,
+     "ctrl": 11.6,
+     "unit": "月",
+     "hr": 0.71,
+     "lo": 0.59,
+     "hi": 0.85
+    },
+    {
+     "ep": "PFS（5 年）",
+     "arm": 8.0,
+     "ctrl": 5.1,
+     "unit": "月",
+     "hr": 0.62,
+     "lo": 0.52,
+     "hi": 0.74
+    }
+   ],
+   "evidence": [
+    "Primary analysis: OS HR 0.64 (0.49-0.85), P<.001; PFS HR 0.56 (0.45-0.70), P<.001.",
+    "ESMO 2022 / JCO 2023 5-year update: 559 patients; median OS 17.2 vs 11.6 months, HR 0.71 (0.59-0.85); 5-year OS 18.4% vs 9.7%; median PFS 8.0 vs 5.1 months, HR 0.62 (0.52-0.74); 5-year PFS 10.8% vs 3.5%; effective crossover rate 51.1%."
+   ],
+   "src": [
+    {
+     "n": "ESMO 2022 摘要 974MO",
+     "u": "https://oncologypro.esmo.org/meeting-resources/esmo-congress-2022/5-year-update-from-keynote-407-pembrolizumab-plus-chemotherapy-in-squamous-non-small-cell-lung-cancer-nsclc"
+    },
+    {
+     "n": "JCO 2023 五年更新",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/36735893"
+    }
+   ]
+  },
+  "harmoni_2": {
+   "ev": [
+    "t.harmoni_2.readout",
+    "harmoni2_os_wclc"
+   ],
+   "design": {
+    "n": 398,
+    "ratio": "1:1",
+    "blind": "双盲",
+    "region": "中国",
+    "pop": "PD-L1 TPS≥1%，无 EGFR/ALK",
+    "arms": [
+     "依沃西单抗",
+     "帕博利珠单抗"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "PFS 期中即显著；OS 期中也显著"
+   },
+   "primary": [
+    {
+     "ep": "PFS",
+     "by": "独立影像评审",
+     "met": true,
+     "arm": 11.14,
+     "ctrl": 5.82,
+     "unit": "月",
+     "hr": 0.51,
+     "lo": 0.38,
+     "hi": 0.69,
+     "p": "<0.0001（单侧）",
+     "ana": "期中（2024，随访 8.7 个月）"
+    }
+   ],
+   "flags": [
+    {
+     "t": "只在中国入组（55 家医院）",
+     "lvl": "warn"
+    },
+    {
+     "t": "PFS 为期中分析，随访短",
+     "lvl": "info"
+    }
+   ],
+   "curves": {
+    "PFS": {
+     "ana": "期中（2024）",
+     "arm": [
+      [
+       9,
+       56
+      ],
+      [
+       11.14,
+       50
+      ]
+     ],
+     "ctrl": [
+      [
+       5.82,
+       50
+      ],
+      [
+       9,
+       40
+      ]
+     ]
+    },
+    "OS": {
+     "ana": "期中（2026）",
+     "arm": [
+      [
+       30.8,
+       50
+      ]
+     ],
+     "ctrl": [
+      [
+       22.6,
+       50
+      ]
+     ]
+    }
+   },
+   "more": [
+    {
+     "ep": "OS（期中）",
+     "arm": 30.8,
+     "ctrl": 22.6,
+     "unit": "月",
+     "hr": 0.73,
+     "lo": 0.57,
+     "hi": 0.95
+    }
+   ],
+   "sub": [
+    {
+     "k": "PD-L1 1–49%",
+     "ep": "PFS",
+     "hr": 0.54,
+     "lo": 0.37,
+     "hi": 0.78
+    },
+    {
+     "k": "PD-L1 ≥50%",
+     "ep": "PFS",
+     "hr": 0.48,
+     "lo": 0.29,
+     "hi": 0.79
+    }
+   ],
+   "evidence": [
+    "Lancet 2025: 398 patients at 55 hospitals in China randomly assigned to ivonescimab or pembrolizumab; interim median PFS 11.1 vs 5.8 months; HR 0.51 (0.38-0.69); one-sided p<0.0001; TPS 1-49% HR 0.54 (0.37-0.78); TPS 50% or higher HR 0.48 (0.29-0.79).",
+    "WCLC 2024: median PFS 11.14 vs 5.82 months; median follow-up 8.7 months; 9-month PFS 56% vs 40%."
+   ],
+   "src": [
+    {
+     "n": "Lancet 2025",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/40057343/"
+    },
+    {
+     "n": "WCLC 2024 报道",
+     "u": "https://www.targetedonc.com/view/ivonescimab-reduces-risk-of-progression-over-pembrolizumab-in-pd-l1-advanced-nsclc"
+    }
+   ]
+  },
+  "harmoni_6": {
+   "ev": [
+    "t.harmoni_6.readout",
+    "harmoni_6.OS"
+   ],
+   "design": {
+    "n": 532,
+    "ratio": "1:1",
+    "blind": "双盲",
+    "region": "中国",
+    "pop": "鳞状 NSCLC，PD-L1 不限",
+    "arms": [
+     "依沃西单抗 + 紫杉醇 + 卡铂",
+     "替雷利珠单抗 + 紫杉醇 + 卡铂"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "PFS 显著；OS 期中也越过界值"
+   },
+   "primary": [
+    {
+     "ep": "PFS",
+     "by": "独立评审",
+     "met": true,
+     "arm": 11.14,
+     "ctrl": 6.9,
+     "unit": "月",
+     "hr": 0.6,
+     "lo": 0.46,
+     "hi": 0.78,
+     "p": "<0.0001（单侧）",
+     "ana": "期中（2025）"
+    }
+   ],
+   "flags": [
+    {
+     "t": "只在中国入组（50 家）",
+     "lvl": "warn"
+    },
+    {
+     "t": "≥3 级治疗相关不良事件 64% 对 54%",
+     "lvl": "warn"
+    }
+   ],
+   "curves": {
+    "PFS": {
+     "ana": "期中（2025）",
+     "arm": [
+      [
+       9,
+       62
+      ],
+      [
+       11.14,
+       50
+      ],
+      [
+       12,
+       48
+      ]
+     ],
+     "ctrl": [
+      [
+       6.9,
+       50
+      ],
+      [
+       9,
+       43
+      ],
+      [
+       12,
+       35
+      ]
+     ]
+    },
+    "OS": {
+     "ana": "期中（2026）",
+     "arm": [
+      [
+       12,
+       78.9
+      ],
+      [
+       24,
+       64.7
+      ],
+      [
+       27.89,
+       50
+      ]
+     ],
+     "ctrl": [
+      [
+       12,
+       72.2
+      ],
+      [
+       23.69,
+       50
+      ],
+      [
+       24,
+       48.6
+      ]
+     ]
+    }
+   },
+   "more": [
+    {
+     "ep": "OS（期中）",
+     "arm": 27.89,
+     "ctrl": 23.69,
+     "unit": "月",
+     "hr": 0.66,
+     "lo": 0.5,
+     "hi": 0.87,
+     "p": "0.0017"
+    },
+    {
+     "ep": "ORR",
+     "arm": 75.9,
+     "ctrl": 66.5,
+     "unit": "%"
+    }
+   ],
+   "safety": [
+    {
+     "k": "≥3 级治疗相关不良事件",
+     "arm": 64,
+     "ctrl": 54,
+     "unit": "%"
+    }
+   ],
+   "evidence": [
+    "Lancet 2025 (HARMONi-6, 50 sites across China): median PFS 11.1 vs 6.9 months; HR 0.60 (0.46-0.78); one-sided p<0.0001; n=266 each arm (532); PFS at 9 and 12 months 62% vs 43% and 48% vs 35%; ORR 75.9% vs 66.5%; grade 3 or higher treatment-related AEs 64% vs 54%.",
+    "ESMO 2025: median PFS 11.14 vs 6.90 months.",
+    "ASCO 2026 OS interim: 12-month OS 78.9% vs 72.2%; 24-month OS 64.7% vs 48.6%."
+   ],
+   "src": [
+    {
+     "n": "Lancet 2025",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/41125109/"
+    },
+    {
+     "n": "ASCO 2026 OS 期中",
+     "u": "https://www.cancernetwork.com/view/ivonescimab-chemotherapy-improves-os-squamous-nsclc-harmoni-6"
+    }
+   ]
+  },
+  "optitrop_lung05": {
+   "ev": [
+    "t.optitrop_lung05.readout"
+   ],
+   "design": {
+    "n": 413,
+    "ratio": "1:1",
+    "blind": "开放标签",
+    "region": "中国",
+    "pop": "PD-L1 TPS≥1%，无 EGFR/ALK",
+    "arms": [
+     "芦康沙妥珠单抗 + 帕博利珠单抗",
+     "帕博利珠单抗"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "PFS 期中显著，HR 0.35"
+   },
+   "primary": [
+    {
+     "ep": "PFS",
+     "by": "BICR",
+     "met": true,
+     "arm": "未达到",
+     "ctrl": 5.7,
+     "unit": "月",
+     "hr": 0.35,
+     "lo": 0.26,
+     "hi": 0.47,
+     "p": "<0.0001",
+     "ana": "期中（2026，随访 10.5 个月）"
+    }
+   ],
+   "flags": [
+    {
+     "t": "开放标签 + 期中分析",
+     "lvl": "warn"
+    },
+    {
+     "t": "只在中国入组（68 家）",
+     "lvl": "warn"
+    },
+    {
+     "t": "OS 不成熟，HR 0.55 只是描述性",
+     "lvl": "info"
+    }
+   ],
+   "curves": {
+    "PFS": {
+     "ana": "期中（2026）",
+     "arm": [
+      [
+       12,
+       62.4
+      ]
+     ],
+     "ctrl": [
+      [
+       5.7,
+       50
+      ],
+      [
+       12,
+       29.0
+      ]
+     ]
+    }
+   },
+   "more": [
+    {
+     "ep": "OS（不成熟）",
+     "hr": 0.55
+    },
+    {
+     "ep": "12 个月 OS",
+     "arm": 80.4,
+     "unit": "%"
+    }
+   ],
+   "sub": [
+    {
+     "k": "PD-L1 1–49%",
+     "ep": "PFS",
+     "hr": 0.28
+    },
+    {
+     "k": "PD-L1 ≥50%",
+     "ep": "PFS",
+     "hr": 0.47
+    }
+   ],
+   "evidence": [
+    "ASCO 2026 / Lancet: open-label phase III across 68 hospitals in China; 413 patients randomized evenly; median follow-up 10.5 months; BICR PFS not reached vs 5.7 months, HR 0.35; P<.0001; 12-month PFS 62.4% vs 29.0%; interim OS HR 0.55, 12-month OS rate 80.4% in the combination arm."
+   ],
+   "src": [
+    {
+     "n": "OncLive（ASCO 2026）",
+     "u": "https://www.onclive.com/view/optitrop-lung05-shows-pfs-benefit-with-first-line-sac-tmt-plus-pembrolizumab-in-pd-l1-nsclc"
+    },
+    {
+     "n": "ILCN",
+     "u": "https://www.ilcn.org/opti-trop-lung-05-trial-results-expand-first-line-treatment-options-for-pd-l1-positive-advanced-nsclc/"
+    }
+   ]
+  },
+  "keynote_d46_evoke_03": {
+   "ev": [
+    "t.keynote_d46_evoke_03.readout"
+   ],
+   "design": {
+    "n": 620,
+    "pop": "PD-L1 TPS≥50%，无 EGFR/ALK/ROS1",
+    "arms": [
+     "戈沙妥珠单抗 + 帕博利珠单抗",
+     "帕博利珠单抗"
+    ]
+   },
+   "verdict": {
+    "met": "no",
+    "t": "PFS 未达统计学显著；OS 数值上更差"
+   },
+   "primary": [
+    {
+     "ep": "PFS",
+     "by": "",
+     "met": false,
+     "arm": 11.8,
+     "ctrl": 7.7,
+     "unit": "月",
+     "hr": 0.81,
+     "lo": 0.66,
+     "hi": 1.0,
+     "p": "0.0252（未过预设界值）",
+     "ana": "主要分析（2026）"
+    }
+   ],
+   "flags": [
+    {
+     "t": "PFS 未达统计学显著",
+     "lvl": "bad"
+    },
+    {
+     "t": "OS HR 1.07，数值上不利",
+     "lvl": "bad"
+    },
+    {
+     "t": "≥3 级毒性 55.7% 对 16.5%",
+     "lvl": "bad"
+    },
+    {
+     "t": "试验已提前终止",
+     "lvl": "warn"
+    }
+   ],
+   "curves": {
+    "PFS": {
+     "ana": "主要分析（2026）",
+     "arm": [
+      [
+       11.8,
+       50
+      ]
+     ],
+     "ctrl": [
+      [
+       7.7,
+       50
+      ]
+     ]
+    },
+    "OS": {
+     "ana": "期中（2026）",
+     "arm": [
+      [
+       21.5,
+       50
+      ]
+     ],
+     "ctrl": [
+      [
+       22.8,
+       50
+      ]
+     ]
+    }
+   },
+   "more": [
+    {
+     "ep": "OS（期中）",
+     "arm": 21.5,
+     "ctrl": 22.8,
+     "unit": "月",
+     "hr": 1.07,
+     "lo": 0.85,
+     "hi": 1.35,
+     "p": "0.7155"
+    },
+    {
+     "ep": "ORR",
+     "arm": 55.6,
+     "ctrl": 43.7,
+     "unit": "%"
+    },
+    {
+     "ep": "缓解持续时间",
+     "arm": 21.4,
+     "ctrl": 21.3,
+     "unit": "月"
+    }
+   ],
+   "safety": [
+    {
+     "k": "≥3 级治疗相关不良事件",
+     "arm": 55.7,
+     "ctrl": 16.5,
+     "unit": "%"
+    },
+    {
+     "k": "任意级别治疗相关不良事件",
+     "arm": 93.2,
+     "ctrl": 65.4,
+     "unit": "%"
+    }
+   ],
+   "evidence": [
+    "ASCO Post Sept 2026: 620 patients, PD-L1 TPS 50% or greater; median PFS 11.8 vs 7.7 months, HR 0.81 (95% CI 0.66-1.00), P=.0252, did not meet the prespecified threshold for statistical significance; median OS 21.5 vs 22.8 months, HR 1.07 (0.85-1.35), P=.7155; ORR 55.6% vs 43.7%; median DoR 21.4 vs 21.3 months; grade 3 or higher TRAEs 55.7% vs 16.5%; any TRAEs 93.2% vs 65.4%."
+   ],
+   "src": [
+    {
+     "n": "ASCO Post 2026-09",
+     "u": "https://ascopost.com/news/september-2026/pd-l1-high-metastatic-nsclc-first-line-sacituzumab-govitecan-plus-pembrolizumab-does-not-meet-pfs-endpoint/"
+    },
+    {
+     "n": "Gilead 公告",
+     "u": "https://www.gilead.com/news/news-details/2026/merck-and-gilead-provide-update-on-phase-3-keynote-d46-evoke-03-study"
+    }
+   ]
+  },
+  "surmount": {
+   "ev": [
+    "t.surmount.readout"
+   ],
+   "design": {
+    "n": 2539,
+    "ratio": "1:1:1:1",
+    "blind": "双盲",
+    "region": "9 国",
+    "pop": "肥胖或超重伴合并症，无糖尿病",
+    "arms": [
+     "替尔泊肽 5 / 10 / 15 mg",
+     "安慰剂"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "三个剂量体重下降都显著优于安慰剂"
+   },
+   "primary": [
+    {
+     "ep": "体重",
+     "met": true,
+     "arm": -20.9,
+     "ctrl": -3.1,
+     "unit": "%",
+     "p": "<0.001",
+     "ana": "第 72 周，15 mg，治疗方案估计"
+    },
+    {
+     "ep": "减重≥5% 的比例",
+     "met": true,
+     "arm": 91,
+     "ctrl": 35,
+     "unit": "%",
+     "ana": "第 72 周，15 mg"
+    }
+   ],
+   "flags": [
+    {
+     "t": "主要口径含中途停药者",
+     "lvl": "info"
+    }
+   ],
+   "bars": [
+    {
+     "t": "第 72 周体重变化",
+     "unit": "%",
+     "items": [
+      {
+       "k": "5 mg",
+       "v": -15.0
+      },
+      {
+       "k": "10 mg",
+       "v": -19.5
+      },
+      {
+       "k": "15 mg",
+       "v": -20.9
+      },
+      {
+       "k": "安慰剂",
+       "v": -3.1,
+       "role": "pbo"
+      }
+     ]
+    },
+    {
+     "t": "减重≥20% 的比例",
+     "unit": "%",
+     "items": [
+      {
+       "k": "5 mg",
+       "v": 30.0
+      },
+      {
+       "k": "10 mg",
+       "v": 50.1
+      },
+      {
+       "k": "15 mg",
+       "v": 56.7
+      },
+      {
+       "k": "安慰剂",
+       "v": 3.1,
+       "role": "pbo"
+      }
+     ]
+    },
+    {
+     "t": "因不良事件停药",
+     "unit": "%",
+     "items": [
+      {
+       "k": "5 mg",
+       "v": 4.3
+      },
+      {
+       "k": "10 mg",
+       "v": 7.1
+      },
+      {
+       "k": "15 mg",
+       "v": 6.2
+      },
+      {
+       "k": "安慰剂",
+       "v": 2.6,
+       "role": "pbo"
+      }
+     ]
+    }
+   ],
+   "evidence": [
+    "NEJM 2022 (Jastreboff): 2539 adults, 1:1:1:1; mean change in weight at week 72 -15.0% (5 mg), -19.5% (10 mg), -20.9% (15 mg), -3.1% placebo, P<0.001; weight reduction of 5% or more 85%, 89%, 91% vs 35%; adverse events caused discontinuation in 4.3%, 7.1%, 6.2%, 2.6%.",
+    "ACC summary: 119 sites in nine countries; weight reduction of 20% or more 30.0%, 50.1%, 56.7% vs 3.1%."
+   ],
+   "src": [
+    {
+     "n": "NEJM 2022",
+     "u": "https://www.ovid.com/journals/nejm/fulltext/10.1056/nejmoa2206038~tirzepatide-once-weekly-for-the-treatment-of-obesity"
+    },
+    {
+     "n": "ACC 试验摘要",
+     "u": "https://www.acc.org/Latest-in-Cardiology/Clinical-Trials/2022/08/04/15/32/SURMOUNT-1"
+    }
+   ]
+  },
+  "redefine_1": {
+   "ev": [
+    "t.redefine_1.readout"
+   ],
+   "design": {
+    "n": 3417,
+    "ratio": "21:3:3:7",
+    "blind": "双盲",
+    "region": "全球",
+    "pop": "肥胖或超重，无糖尿病",
+    "arms": [
+     "CagriSema（卡格列肽 + 司美格鲁肽）",
+     "司美格鲁肽 2.4 mg",
+     "卡格列肽 2.4 mg",
+     "安慰剂"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "对安慰剂显著，但没到公司预期的 25%"
+   },
+   "primary": [
+    {
+     "ep": "体重",
+     "met": true,
+     "arm": -20.4,
+     "ctrl": -3.0,
+     "unit": "%",
+     "p": "<0.001",
+     "ana": "第 68 周，治疗方案估计"
+    }
+   ],
+   "flags": [
+    {
+     "t": "没到公司预期的 25%",
+     "lvl": "warn"
+    },
+    {
+     "t": "第 68 周仅 57.3% 用到最高剂量",
+     "lvl": "warn"
+    },
+    {
+     "t": "22.7% 是按依从估计的口径",
+     "lvl": "info"
+    }
+   ],
+   "bars": [
+    {
+     "t": "第 68 周体重变化（治疗方案估计）",
+     "unit": "%",
+     "items": [
+      {
+       "k": "CagriSema",
+       "v": -20.4
+      },
+      {
+       "k": "司美格鲁肽",
+       "v": -14.9,
+       "role": "active"
+      },
+      {
+       "k": "卡格列肽",
+       "v": -11.5,
+       "role": "active"
+      },
+      {
+       "k": "安慰剂",
+       "v": -3.0,
+       "role": "pbo"
+      }
+     ]
+    }
+   ],
+   "evidence": [
+    "NEJM 2025 / ACC: 3,417 adults randomly assigned 21:3:3:7; week 68 change -20.4% CagriSema vs -3.0% placebo (P<0.001); semaglutide -14.9%; cagrilintide -11.5% (treatment policy).",
+    "HCPLive: adherent analysis 22.7%; not meeting the 25% target; 57.3% of the CagriSema cohort were on the highest dose."
+   ],
+   "src": [
+    {
+     "n": "ACC 期刊速览",
+     "u": "https://www.acc.org/latest-in-cardiology/journal-scans/2025/07/02/14/43/redefine-1-and-redefine-2"
+    },
+    {
+     "n": "HCPLive 顶线",
+     "u": "https://www.hcplive.com/view/cagrisema-achieves-22-7-weight-loss-in-phase-3-redefine-1-trial"
+    }
+   ]
+  },
+  "attain_1": {
+   "ev": [
+    "t.attain_1.readout"
+   ],
+   "design": {
+    "n": 3127,
+    "ratio": "3:3:3:4",
+    "blind": "双盲",
+    "region": "9 国",
+    "pop": "肥胖，无糖尿病",
+    "arms": [
+     "orforglipron 6 / 12 / 36 mg（口服）",
+     "安慰剂"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "三个剂量都显著；36 mg 减重 11.2%"
+   },
+   "primary": [
+    {
+     "ep": "体重",
+     "met": true,
+     "arm": -11.2,
+     "ctrl": -2.1,
+     "unit": "%",
+     "p": "<0.001",
+     "ana": "第 72 周，36 mg，治疗方案估计"
+    }
+   ],
+   "flags": [
+    {
+     "t": "新闻稿标题 12.4% 是效力估计",
+     "lvl": "warn"
+    }
+   ],
+   "bars": [
+    {
+     "t": "第 72 周体重变化（治疗方案估计，主要终点）",
+     "unit": "%",
+     "items": [
+      {
+       "k": "6 mg",
+       "v": -7.5
+      },
+      {
+       "k": "12 mg",
+       "v": -8.4
+      },
+      {
+       "k": "36 mg",
+       "v": -11.2
+      },
+      {
+       "k": "安慰剂",
+       "v": -2.1,
+       "role": "pbo"
+      }
+     ]
+    },
+    {
+     "t": "同一数据按效力估计（公司标题用的）",
+     "unit": "%",
+     "items": [
+      {
+       "k": "6 mg",
+       "v": -7.8
+      },
+      {
+       "k": "12 mg",
+       "v": -9.3
+      },
+      {
+       "k": "36 mg",
+       "v": -12.4
+      },
+      {
+       "k": "安慰剂",
+       "v": -0.9,
+       "role": "pbo"
+      }
+     ]
+    }
+   ],
+   "evidence": [
+    "NEJM 2025 (ATTAIN-1): 3127 patients, ratio 3:3:3:4, nine countries; week 72 mean change -7.5% (6 mg), -8.4% (12 mg), -11.2% (36 mg) vs -2.1% placebo, p<0.001 (treatment-regimen estimand).",
+    "Lilly release: efficacy estimand -7.8%, -9.3%, -12.4% vs -0.9%."
+   ],
+   "src": [
+    {
+     "n": "NEJM 2025",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/40960239/"
+    },
+    {
+     "n": "ACC 期刊速览",
+     "u": "https://www.acc.org/latest-in-cardiology/journal-scans/2025/09/24/16/48/attain-1"
+    }
+   ]
+  },
+  "redefine4": {
+   "ev": [
+    "redefine4"
+   ],
+   "design": {
+    "n": 809,
+    "blind": "开放标签",
+    "pop": "肥胖或超重",
+    "arms": [
+     "CagriSema",
+     "替尔泊肽 15 mg"
+    ]
+   },
+   "verdict": {
+    "met": "no",
+    "t": "头对头非劣效没达到"
+   },
+   "primary": [
+    {
+     "ep": "体重（非劣效）",
+     "met": false,
+     "arm": -23.0,
+     "ctrl": -25.5,
+     "unit": "%",
+     "ana": "第 84 周，依从估计"
+    }
+   ],
+   "flags": [
+    {
+     "t": "头对头输给替尔泊肽 15 mg",
+     "lvl": "bad"
+    },
+    {
+     "t": "开放标签",
+     "lvl": "info"
+    }
+   ],
+   "bars": [
+    {
+     "t": "第 84 周体重变化（依从估计）",
+     "unit": "%",
+     "items": [
+      {
+       "k": "CagriSema",
+       "v": -23.0
+      },
+      {
+       "k": "替尔泊肽 15 mg",
+       "v": -25.5,
+       "role": "active"
+      }
+     ]
+    },
+    {
+     "t": "第 84 周体重变化（治疗方案估计）",
+     "unit": "%",
+     "items": [
+      {
+       "k": "CagriSema",
+       "v": -20.2
+      },
+      {
+       "k": "替尔泊肽 15 mg",
+       "v": -23.6,
+       "role": "active"
+      }
+     ]
+    }
+   ],
+   "evidence": [],
+   "src": []
+  },
+  "panku_lung01": {
+   "ev": [
+    "t.panku_lung01.readout"
+   ],
+   "design": {
+    "n": null,
+    "ratio": "",
+    "blind": "",
+    "region": "中国大陆",
+    "pop": "EGFR 突变非鳞 NSCLC，EGFR TKI 经治",
+    "arms": [
+     "iza-bren（izalontamab brengitecan）",
+     "含铂化疗"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "期中分析 PFS 达到，HR 0.40；OS 还不成熟"
+   },
+   "primary": [
+    {
+     "ep": "PFS",
+     "by": "BICR",
+     "met": true,
+     "arm": 11.1,
+     "ctrl": 5.7,
+     "unit": "月",
+     "hr": 0.4,
+     "lo": 0.31,
+     "hi": 0.51,
+     "p": "<0.0001",
+     "ana": "期中（2026）"
+    }
+   ],
+   "flags": [
+    {
+     "t": "期中分析，OS 数据不成熟",
+     "lvl": "warn"
+    },
+    {
+     "t": "只在中国大陆入组",
+     "lvl": "warn"
+    },
+    {
+     "t": "对照是含铂化疗，未对比其他 ADC",
+     "lvl": "info"
+    },
+    {
+     "t": "3 级以上不良事件以血液学为主",
+     "lvl": "info"
+    }
+   ],
+   "curves": {
+    "PFS": {
+     "ana": "期中（2026）",
+     "arm": [
+      [
+       11.1,
+       50
+      ]
+     ],
+     "ctrl": [
+      [
+       5.7,
+       50
+      ]
+     ]
+    }
+   },
+   "more": [
+    {
+     "ep": "确认 ORR（BICR）",
+     "arm": 60.2,
+     "ctrl": 34.5,
+     "unit": "%"
+    },
+    {
+     "ep": "中位缓解持续时间",
+     "arm": 10.4,
+     "ctrl": 5.7,
+     "unit": "月"
+    }
+   ],
+   "safety": [
+    {
+     "k": "因治疗相关不良事件停药",
+     "arm": 1.9,
+     "unit": "%"
+    },
+    {
+     "k": "判定的间质性肺病",
+     "arm": 0.9,
+     "unit": "%"
+    }
+   ],
+   "evidence": [
+    "BMS / SystImmune press release (2026-10-26, ESMO 2026 late-breaking oral, simultaneous Lancet publication): randomized, multicenter Phase 3 PANKU-Lung01 (NCT06382116) in patients with EGFR-mutated non-squamous NSCLC previously treated with an EGFR TKI, sponsored by Sichuan Biokin, in Mainland China; iza-bren (n=216) vs platinum-based chemotherapy (n=206).",
+    "Prespecified interim analysis: median PFS by BICR 11.1 months for iza-bren vs 5.7 months for PBC (HR: 0.40; 95% CI: 0.31-0.51; p<0.0001); median follow-up 14.6 months. OS data were immature, though a favorable trend toward improved OS was observed.",
+    "Confirmed ORR by BICR 60.2% vs 34.5%; median DOR 10.4 months vs 5.7 months. Grade >=3 TRAEs were predominantly hematologic; 1.9% of iza-bren patients discontinued due to TRAEs; adjudicated ILD two patients (0.9%), one Grade 3 and one Grade 1."
+   ],
+   "src": [
+    {
+     "n": "百时美施贵宝 / SystImmune 新闻稿",
+     "u": "https://news.bms.com/news/corporate-financial/2026/Izalontamab-Brengitecan-Iza-Bren-Doubles-Median-Progression-Free-Survival-in-Patients-with-Previously-Treated-EGFR-Mutated-Non-Small-Cell-Lung-Cancer-Compared-to-Chemotherapy-in-the-Phase-3-PANKU-Lung01-Study/default.aspx"
+    },
+    {
+     "n": "Business Wire 转载",
+     "u": "https://finviz.com/news/407494/izalontamab-brengitecan-iza-bren-doubles-median-progression-free-survival-in-patients-with-previously-treated-egfr-mutated-non-small-cell-lung-cancer-compared-to-chemotherapy-in-the-phase-3-panku-lung01-study"
+    }
+   ]
   }
+ }
 }

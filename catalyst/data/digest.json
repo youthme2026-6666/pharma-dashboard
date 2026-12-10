@@ -11,9 +11,14 @@
     "4568.T",
     "MRK"
    ],
-   "chg": [],
-   "at": "2026-12-01",
-   "win": "2026-07-01 ~ 2026-12-31（H）",
+   "chg": [
+    {
+     "d": "2026-12-10",
+     "t": "时间从 2026 下半年推到 2027 上半年；读法不变"
+    }
+   ],
+   "at": "2026-12-10",
+   "win": "2027-01-01 ~ 2027-06-30（H）",
    "upcoming": true
   },
   "cagrisema_fda": {
@@ -33,16 +38,20 @@
   },
   "gotistobart_ia": {
    "h": "gotistobart 首次期中",
-   "say": "期中最常见是继续；也可能因疗效揭盲或因无效停",
-   "odds": "na",
-   "look": "IDMC：揭盲、继续还是停",
+   "num": "IDMC 建议不作修改继续",
+   "say": "没有提前揭盲，OS 要等 2027 年第二次期中",
    "tk": [
     "BNTX"
    ],
-   "chg": [],
-   "at": "2026-12-01",
-   "win": "2026-11-03 ~ 2026-12-31（Q）",
-   "upcoming": true
+   "chg": [
+    {
+     "d": "2026-12-03",
+     "t": "从等 IDMC 结论改为未揭盲、看第二次期中"
+    }
+   ],
+   "at": "2026-12-10",
+   "win": "2026-12-03",
+   "upcoming": false
   },
   "lorundrostat_pdufa": {
    "h": "lorundrostat 获批",
@@ -364,10 +373,177 @@
    "at": "2026-12-01",
    "win": "2026-10-28",
    "upcoming": false
+  },
+  "gotistobart_ia2": {
+   "h": "gotistobart 第二次期中",
+   "say": "首次期中没越过疗效边界，第二次才可能揭盲",
+   "odds": "na",
+   "bar": "OS 显著优于多西他赛",
+   "look": "揭盲还是继续到终期",
+   "tk": [
+    "BNTX"
+   ],
+   "chg": [],
+   "at": "2026-12-10",
+   "win": "2027-01-01 ~ 2027-12-31（Y）",
+   "upcoming": true
+  },
+  "t.keynote_992.readout": {
+   "h": "KEYNOTE-992 膀胱癌放化疗",
+   "say": "IO 联放化疗的先例成败参半；时间只是登记推算",
+   "odds": "na",
+   "bar": "保膀胱无事件生存优于安慰剂",
+   "look": "保膀胱无事件生存 HR",
+   "tk": [
+    "MRK"
+   ],
+   "chg": [],
+   "at": "2026-12-10",
+   "win": "2027-02-01 ~ 2027-05-31（Q）",
+   "upcoming": true
+  },
+  "t.ambassador_alliance_a031501.readout": {
+   "h": "AMBASSADOR 膀胱癌辅助",
+   "say": "无病生存 2024 年已报阳性，这次看 OS 转正",
+   "odds": "na",
+   "bar": "OS 优于观察组",
+   "look": "OS HR 和置信区间",
+   "tk": [
+    "MRK"
+   ],
+   "chg": [],
+   "at": "2026-12-10",
+   "win": "2027-02-01 ~ 2027-05-31（Q）",
+   "upcoming": true
+  },
+  "t.keynote_c93_gog_3064_engot_en15.readout": {
+   "h": "KEYNOTE-C93 内膜癌一线",
+   "say": "dMMR 对 PD-1 高度敏感，单药对化疗胜面较大",
+   "odds": "mid",
+   "bar": "PFS、OS 优于卡铂紫杉醇",
+   "look": "PFS 与 OS 是否双达标",
+   "tk": [
+    "MRK"
+   ],
+   "chg": [],
+   "at": "2026-12-10",
+   "win": "2027-06-01 ~ 2027-09-30（Q）",
+   "upcoming": true
+  },
+  "t.ascent_05_optimice_rd_aft_65.readout": {
+   "h": "ASCENT-05 三阴乳癌辅助",
+   "say": "晚期三阴 TROP2 ADC 已证 OS，辅助更难",
+   "odds": "mid",
+   "bar": "无浸润病生存优于标准辅助",
+   "look": "无浸润病生存 HR",
+   "tk": [
+    "GILD",
+    "AZN",
+    "4568.T"
+   ],
+   "chg": [],
+   "at": "2026-12-10",
+   "win": "2027-07-01 ~ 2027-10-30（Q）",
+   "upcoming": true
+  },
+  "zidesamtinib_tn_pdufa": {
+   "h": "Jideytro 一线获批",
+   "say": "经治适应证已获批，一线单臂缓解率高",
+   "odds": "high",
+   "bar": "FDA 接受单臂数据扩到一线",
+   "look": "说明书是否含 TKI 初治",
+   "tk": [
+    "GSK",
+    "BMY",
+    "PFE"
+   ],
+   "chg": [],
+   "at": "2026-12-10",
+   "win": "2027-07-23",
+   "upcoming": true
+  },
+  "t.tropion_breast05.readout": {
+   "h": "TROPION-Breast05",
+   "say": "对照是 K药加化疗，比 TB02 的化疗对照难打",
+   "odds": "mid",
+   "bar": "PFS 优于 K药加化疗",
+   "look": "PFS HR 与 OS 趋势",
+   "tk": [
+    "AZN",
+    "4568.T",
+    "MRK"
+   ],
+   "chg": [],
+   "at": "2026-12-10",
+   "win": "2027-08-01 ~ 2027-11-30（Q）",
+   "upcoming": true
+  },
+  "t.tropion_breast03.readout": {
+   "h": "TROPION-Breast03",
+   "say": "ADC 挑战三阴辅助标准，对手 ASCENT-05",
+   "odds": "mid",
+   "bar": "无浸润病生存优于标准辅助",
+   "look": "无浸润病生存 HR",
+   "tk": [
+    "AZN",
+    "4568.T",
+    "GILD"
+   ],
+   "chg": [],
+   "at": "2026-12-10",
+   "win": "2027-10-01 ~ 2028-01-30（Q）",
+   "upcoming": true
+  },
+  "t.surmount_mmo.readout": {
+   "h": "SURMOUNT-MMO 心血管结局",
+   "say": "GLP-1 已证减少心血管事件，替尔泊肽把握高",
+   "odds": "high",
+   "bar": "主要心血管事件少于安慰剂",
+   "look": "MACE 风险降幅",
+   "tk": [
+    "LLY",
+    "NVO"
+   ],
+   "chg": [],
+   "at": "2026-12-10",
+   "win": "2027-11-01 ~ 2028-02-29（Q）",
+   "upcoming": true
   }
  },
- "history": [],
- "version": "d1",
- "by": "Claude（模型维护）",
- "at": "2026-12-01"
+ "history": [
+  {
+   "h": "gotistobart 首次期中",
+   "say": "期中最常见是继续；也可能因疗效揭盲或因无效停",
+   "odds": "na",
+   "look": "IDMC：揭盲、继续还是停",
+   "tk": [
+    "BNTX"
+   ],
+   "chg": [],
+   "at": "2026-12-01",
+   "win": "2026-11-03 ~ 2026-12-31（Q）",
+   "upcoming": true,
+   "event": "gotistobart_ia"
+  },
+  {
+   "h": "AVANZAR 一线肺癌顶线",
+   "say": "EVOKE-03 刚失败；TROP2 阳性组是退路",
+   "odds": "mid",
+   "bar": "K药+化疗 PFS 8.8 个月",
+   "look": "TROP2 阳性非鳞组是否达标",
+   "tk": [
+    "AZN",
+    "4568.T",
+    "MRK"
+   ],
+   "chg": [],
+   "at": "2026-12-01",
+   "win": "2026-07-01 ~ 2026-12-31（H）",
+   "upcoming": true,
+   "event": "avanzar_tl"
+  }
+ ],
+ "version": "d2",
+ "by": "Claude",
+ "at": "2026-12-10"
 }

@@ -374,6 +374,10 @@ def build_events(cx):
             put(e)
     add_guidance_events(cx, ev)
     add_registry_events(cx, ev)
+    # 公司指引、登记推算是在人工事件之后才加的；人工事件用 covers 点名的（例如指引已兑现、试验已揭晓），这里再压掉
+    for cid in covers:
+        if cid in ev and ev[cid].get("from") in ("guidance", "registry"):
+            ev.pop(cid)
     return ev
 
 
@@ -1595,6 +1599,9 @@ def cmd_set_window(args):
             else:
                 c["win"] = args.win
             c["basis"] = args.basis
+            # 目标日过了、记成“待核”的结果，换了新窗口就不再是待核
+            if (c.get("outcome") or {}).get("res") == "pending":
+                c.pop("outcome")
             save("data/curated.json", cur)
             print("已更新 %s：%s → %s（旧窗口留在预告史里）" % (args.id, old, args.win))
             return
