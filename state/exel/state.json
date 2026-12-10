@@ -5,22 +5,33 @@
     "ok": true
   },
   "cik": "0000939767",
-  "code_hash": "869966a1617f",
+  "code_hash": "519a97b01731",
   "fiscal_year_end": "0101",
   "form_type": "10-K",
   "identity_checked": "2026-12-09",
-  "last_check": "2026-12-09",
+  "last_check": "2026-12-10",
   "mapping": {},
   "mapping_tried": {},
   "name": "EXELIXIS, INC.",
   "names_zh": {
     "geography|Europe": "欧洲",
     "geography|JP": "日本",
-    "geography|US": "美国"
+    "geography|US": "美国",
+    "product|Cabometyx": "Cabometyx",
+    "product|Collaboration": "合作收入",
+    "product|Cometriq": "Cometriq"
   },
   "periods": 28,
   "product_groups": {},
-  "segment_exclude": {},
+  "segment_exclude": {
+    "product": [
+      "exel:ProductGrossMember",
+      "exel:ProductSalesDiscountsAndAllowancesMember",
+      "us-gaap:LicenseMember",
+      "us-gaap:ProductMember",
+      "us-gaap:ServiceMember"
+    ]
+  },
   "sic": "Biological Products, (No Diagnostic Substances)",
   "ticker": "EXEL"
 }
