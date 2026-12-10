@@ -1,0 +1,17 @@
+name: 临时探针（XBRL 收入科目）
+on:
+  push:
+    branches: [probe-xbrl]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
+      - name: probe
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python tools_probe/probe.py
