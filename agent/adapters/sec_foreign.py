@@ -489,6 +489,11 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
     built = build_statements(facts, first_year, run.state.get("mapping"))
     rows, tols = F.split_tol(built.rows)
     rows["segments"] = []
+    try:
+        rows["segments"], seg_lines = foreign_segments(run, facts, built, cur, first_year, rows["income"], res)
+    except Exception as e:  # noqa: BLE001 —— 收入构成拆不出来不影响三张表
+        seg_lines = ["收入构成没有拆：%s: %s" % (type(e).__name__, e)]
+        res.warnings.append(seg_lines[0])
     for name in ("income", "balance", "cashflow"):
         probs = S.problems(name, rows[name])
         res.check("统一格式核对：%s" % name, not probs, "；".join(probs[:6]))
@@ -501,6 +506,7 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
     if rows["income"]:
         lines.append("期间：%s %s ~ %s %s" % (rows["income"][0]["fiscal_year"], rows["income"][0]["fiscal_period"],
                                            rows["income"][-1]["fiscal_year"], rows["income"][-1]["fiscal_period"]))
+    lines += seg_lines
     if added:
         lines.append("companyfacts 里没有、已用 XBRL 实例补上的申报：%s" % "、".join(added))
     if no_inst:
@@ -524,6 +530,34 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
     return rows
 
 
+def foreign_segments(run, facts, built, cur, first_year, income, res):
+    """20-F（和带 XBRL 的 6-K）的收入构成：和 10-K 公司同一套拆法（sec_xbrl.filing_breakdown，IFRS 的产品 / 分部 / 地区轴），
+    每份申报拆一次存进 sec_segments.json；按利润表对齐、成员之和必须等于营收（check_segments）。返回 (rows, 说明)。"""
+    from . import sec as A
+    first_start = built.calendar[0][1] if built.calendar else "%d-01-01" % first_year
+    filings = sorted(({"accn": a, "form": f["form"], "filed": f["filed"], "report_date": f["filed"]} for a, f in facts.filings.items()
+                      if f["form"] in ("20-F", "6-K", "20-F/A") and f["filed"] >= first_start), key=lambda f: (f["filed"], f["accn"]))
+    done = run.seg.setdefault("filings", {})
+    stmt_rev = {(u["start"], u["end"]): u["revenue"] for u in built.used.values() if u.get("revenue") is not None}
+    exclude = {k: set(v) for k, v in (run.state.get("segment_exclude") or {}).items()}
+    n = 0
+    for fl in filings:
+        old = done.get(fl["accn"])
+        if old and old.get("v") == A.EXTRACT_VERSION:
+            continue
+        ext, _plain = A.extract_filing(run.sec, run.info["cik"], fl, stmt_rev, exclude)
+        ext["extra"] = []                      # 20-F 公司缺的数由 add_instance 补，这里只存收入构成
+        done[fl["accn"]] = ext
+        n += 1
+    seg_rows, seg_notes, seg_probs = A.build_segments(built, run.seg, cur)
+    if seg_rows:
+        seg_rows = run.label_members(seg_rows)
+    probs = A.check_segments(seg_rows, income)
+    res.check("收入构成之和 = 营收", not probs, "；".join(probs[:6]))
+    res.warnings += seg_probs[:10]
+    return seg_rows, ["收入构成 %d 行（本次新拆 %d 份申报）" % (len(seg_rows), n)] + seg_notes[:6]
+
+
 def from_releases(co, ctx, res, xbrl_rows):
     """6-K 里没有 XBRL 的公司：季度数从业绩公告读（sec_release.py，用港股、A 股那套核对），
     每个全年再和 20-F 的 XBRL 对一遍（营收、税前利润、净利润、归母净利润、总资产，各差不超过 1 百万：两边都按百万四舍五入）。"""
@@ -537,7 +571,7 @@ def from_releases(co, ctx, res, xbrl_rows):
         res.skipped = rr.skipped or "季度业绩公告还没有读完（见提醒）"
         return None
     rows = dict(rr.rows)
-    rows["segments"] = []
+    rows["segments"] = [r for r in xbrl_rows.get("segments") or [] if r.get("fiscal_period") == "FY"]   # 收入构成只有 20-F 全年的
     xi = {(r["fiscal_year"], r["fiscal_period"]): r for r in xbrl_rows["income"]}
     xb = {r["period_end"]: r for r in xbrl_rows["balance"]}
     bad, n = [], 0
