@@ -906,5 +906,18 @@ class TestGrossProfitNotOnStatement(unittest.TestCase):
         self.assertIsNone(X.gross_profit_on_statement({}))
 
 
+class TestIfrsBreakdownAxes(unittest.TestCase):
+    """20-F（IFRS）的收入构成：营收科目和产品 / 分部 / 地区轴也认 ifrs-full 的标准写法。"""
+
+    def test_axes(self):
+        self.assertIn("ifrs-full:Revenue", X.REVENUE_CONCEPTS)
+        self.assertEqual(X._axis_family("ifrs-full:ProductsAndServicesAxis"), "product")
+        self.assertEqual(X._axis_family("ifrs-full:SegmentsAxis"), "segment")
+        self.assertEqual(X._axis_family("ifrs-full:GeographicalAreasAxis"), "geography")
+        self.assertIsNone(X._custom_axis("ifrs-full:ProductsAndServicesAxis"))
+        self.assertEqual(X._custom_axis("azn:ProductAxis"), "product")
+        self.assertEqual(X._scope({"ifrs-full:SegmentConsolidationItemsAxis": "ifrs-full:OperatingSegmentsMember"}), ("segments", {}))
+
+
 if __name__ == "__main__":
     unittest.main()

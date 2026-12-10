@@ -30,15 +30,18 @@ STANDARD_NS = {"http://fasb.org/us-gaap/": "us-gaap", "http://fasb.org/srt/": "s
                "http://xbrl.sec.gov/country/": "country", "http://xbrl.sec.gov/ecd/": "ecd", "http://xbrl.sec.gov/stpr/": "stpr"}
 
 REVENUE_CONCEPTS = ("us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-                    "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax")
+                    "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+                    "ifrs-full:Revenue", "ifrs-full:RevenueFromContractsWithCustomers")      # 后两个：20-F 的 IFRS 申报
 COST_CONCEPTS = ("us-gaap:CostOfGoodsAndServicesSold", "us-gaap:CostOfRevenue")
 AXES = {
-    "product": ("srt:ProductOrServiceAxis",),
-    "segment": ("us-gaap:StatementBusinessSegmentsAxis",),
-    "geography": ("srt:StatementGeographicalAxis", "us-gaap:GeographicDistributionAxis", "srt:GeographicDistributionAxis"),
+    "product": ("srt:ProductOrServiceAxis", "ifrs-full:ProductsAndServicesAxis"),
+    "segment": ("us-gaap:StatementBusinessSegmentsAxis", "ifrs-full:SegmentsAxis"),
+    "geography": ("srt:StatementGeographicalAxis", "us-gaap:GeographicDistributionAxis", "srt:GeographicDistributionAxis",
+                  "ifrs-full:GeographicalAreasAxis"),
 }
 SUB_AXES = ("us-gaap:SubsegmentsAxis", "us-gaap:ReportingUnitAxis")       # 分部下的子分部，作为产品方向（组 = 分部）
-NEUTRAL = {"ConsolidationItemsAxis": ("us-gaap:OperatingSegmentsMember", "srt:ReportableGeographicalComponentsMember")}
+NEUTRAL = {"ConsolidationItemsAxis": ("us-gaap:OperatingSegmentsMember", "srt:ReportableGeographicalComponentsMember"),
+           "SegmentConsolidationItemsAxis": ("ifrs-full:OperatingSegmentsMember", "ifrs-full:ReportableSegmentsMember")}
 AGGREGATE_WORDS = re.compile(r"^(total\b.*|.*\btotal|products?|(net |gross )?product sales|net product revenues?|product revenues?|"
                              r"services?|service revenues?|international|int['’]?l|non-?u\.?s\.?|outside (the )?u\.?s\.?|ous|"
                              r"rest of (the )?world|worldwide|global|americas|reportable segments?\b.*|segments? total|.*\bportfolio)$", re.I)
@@ -268,7 +271,7 @@ def _scope(dims):
 def _custom_axis(axis):
     """公司自定义的轴：名称像“产品组合/领域/类别”的是组（group），像“产品/品牌”的是产品（product），其余不用。标准轴返回 None。"""
     prefix, local = axis.split(":", 1) if ":" in axis else ("", axis)
-    if prefix in ("us-gaap", "srt", "dei", "country", "ecd"):
+    if prefix in ("us-gaap", "srt", "dei", "country", "ecd", "ifrs-full"):
         return None
     if re.search(r"Portfolio|Franchise|Therap|Area|Category|Group|Division|Business|Platform", local):
         return "group"
