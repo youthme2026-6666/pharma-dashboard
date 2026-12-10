@@ -1,0 +1,62 @@
+{
+ "v": 2,
+ "series": "insmed:ms",
+ "kind": "milestones",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126041097/ef20084500_ex99-1.htm",
+  "title": "8-K 业绩公告（2026-10-29）",
+  "date": "2026-10-29",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:25:58Z"
+ },
+ "chars": 43705,
+ "chunks": 2,
+ "dropped": {
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "ARIKAYCE",
+   "asset_raw": "ARIKAYCE",
+   "indication": "MAC lung disease",
+   "region": "JP",
+   "trial": "ENCORE",
+   "quote": "Insmed plans to submit data from the Phase 3 ENCORE study to Japan’s Pharmaceuticals and Medical Devices Agency (PMDA) in the fourth quarter of 2026 to support potential ARIKAYCE label expansion to all patients with MAC lung disease.",
+   "milestone": "filing",
+   "when": "the fourth quarter of 2026"
+  },
+  {
+   "asset": "treprostinil palmitil inhalation powder (TPIP)",
+   "asset_raw": "treprostinil palmitil inhalation powder (TPIP)",
+   "indication": "pulmonary hypertension associated with interstitial lung disease (PH-ILD)",
+   "trial": "PALM-ILD",
+   "quote": "Insmed has now enrolled more than 35% of patients in the Phase 3 PALM-ILD study of treprostinil palmitil inhalation powder (TPIP) in patients with pulmonary hypertension associated with interstitial lung disease (PH-ILD) and expects to complete enrollment in the first half of 2028.",
+   "milestone": "other",
+   "when": "the first half of 2028"
+  },
+  {
+   "asset": "TPIP",
+   "asset_raw": "TPIP",
+   "indication": "idiopathic pulmonary fibrosis (IPF)",
+   "quote": "Insmed continues to anticipate initiating a Phase 3 study of TPIP in patients with idiopathic pulmonary fibrosis (IPF) in the first half of 2027.",
+   "milestone": "start",
+   "when": "the first half of 2027"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "ARIKAYCE",
+   "indication": "MAC lung disease",
+   "milestone": "decision",
+   "when": "January 28, 2027",
+   "region": "US",
+   "trial": "",
+   "quote": "In September 2026, the U.S. Food and Drug Administration (FDA) accepted Insmed’s Supplemental New Drug Application (sNDA) for review of ARIKAYCE for the treatment of Mycobacterium avium complex (MAC) lung disease as part of a combination antibacterial drug regimen. The FDA granted Priority Review to the sNDA and set a target action date of January 28, 2027, under the Prescription Drug User Fee Act (PDUFA).",
+   "why": "适应证不在引用里"
+  }
+ ]
+}
