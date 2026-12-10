@@ -12,6 +12,7 @@ import urllib.error
 import urllib.request
 
 API = "https://api.openai.com/v1"
+QUOTA = re.compile(r"credit_balance_exhausted|insufficient_quota|billing_hard_limit_reached")
 
 
 class GPTError(RuntimeError):
@@ -26,15 +27,18 @@ class GPT:
         self._open = opener or urllib.request.urlopen
         self.usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "web_searches": 0}
         self.log = []
+        self.exhausted = None          # 账户额度用完时的说明：之后这次运行不再调用（各处按 available 跳过）
 
     @property
     def available(self):
-        return bool(self.key)
+        return bool(self.key) and not self.exhausted
 
     # ---------- HTTP ----------
     def _request(self, method, path, payload=None, timeout=None):
         if not self.key:
             raise GPTError("没有设置 OPENAI_API_KEY")
+        if self.exhausted:
+            raise GPTError(self.exhausted)
         data = json.dumps(payload).encode() if payload is not None else None
         delay = 3.0
         for attempt in range(4):
@@ -45,6 +49,10 @@ class GPT:
                     return json.loads(r.read().decode())
             except urllib.error.HTTPError as e:
                 body = e.read().decode("utf-8", "replace")[:800]
+                if e.code == 429 and QUOTA.search(body):     # 额度用完不是限流：重试没用，这次运行之后都不再调用
+                    self.exhausted = "OpenAI 账户额度用完（%s），需要在 OpenAI 后台充值；这次运行不再调用 GPT" % QUOTA.search(body).group(0)
+                    self.log.append(self.exhausted)
+                    raise GPTError(self.exhausted)
                 if e.code in (429, 500, 502, 503, 504) and attempt < 3:
                     time.sleep(delay)
                     delay *= 2

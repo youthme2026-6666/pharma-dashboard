@@ -18,6 +18,7 @@ from .base import Result
 SOURCE_ZH = "巨潮资讯"
 STYLE = "cas"
 MARKET = "A"
+SEGMENTS = True          # 从年报、中报拆收入构成（cn_segments.py）
 QUERY = "http://www.cninfo.com.cn/new/hisAnnouncement/query"
 STATIC = "http://static.cninfo.com.cn/"
 STOCKS = "http://www.cninfo.com.cn/new/data/szse_stock.json"
