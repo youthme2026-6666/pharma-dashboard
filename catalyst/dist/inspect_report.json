@@ -1,12 +1,12 @@
 {
- "at": "2026-12-10 13:24 UTC",
+ "at": "2026-12-10 17:00 UTC",
  "data_asof": "2026-12-10",
- "built": "2026-12-10 13:21",
+ "built": "2026-12-10 16:57",
  "only": null,
  "counts": {
   "error": 0,
   "stale": 10,
-  "gap": 362,
+  "gap": 327,
   "info": 47
  },
  "by_area": {
@@ -15,14 +15,14 @@
    "gap": 23,
    "info": 47
   },
-  "pipe": {
-   "gap": 24
-  },
   "prod": {
-   "gap": 55
+   "gap": 35
   },
   "drug": {
    "gap": 238
+  },
+  "pipe": {
+   "gap": 9
   },
   "fin": {
    "gap": 10
@@ -116,14 +116,6 @@
    "level": "gap",
    "co": "RARE",
    "name": "Ultragenyx",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-rare/t-pipe"
-  },
-  {
-   "level": "gap",
-   "co": "RARE",
-   "name": "Ultragenyx",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-rare/t-ev"
@@ -143,14 +135,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-ntla/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "NTLA",
-   "name": "Intellia",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-ntla/t-pipe"
   },
   {
    "level": "gap",
@@ -191,14 +175,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-cgem/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "INSM",
-   "name": "Insmed",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-insm/t-pipe"
   },
   {
    "level": "gap",
@@ -249,14 +225,6 @@
    "where": "#companies/c-vktx/t-prod"
   },
   {
-   "level": "gap",
-   "co": "VKTX",
-   "name": "Viking",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-vktx/t-pipe"
-  },
-  {
    "level": "info",
    "co": "VKTX",
    "name": "Viking",
@@ -271,14 +239,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-beam/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "BEAM",
-   "name": "Beam",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-beam/t-pipe"
   },
   {
    "level": "gap",
@@ -303,14 +263,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-legn/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "LEGN",
-   "name": "传奇生物",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-legn/t-pipe"
   },
   {
    "level": "gap",
@@ -393,14 +345,6 @@
    "where": "#companies/c-prax/t-prod"
   },
   {
-   "level": "gap",
-   "co": "PRAX",
-   "name": "Praxis",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-prax/t-pipe"
-  },
-  {
    "level": "info",
    "co": "PRAX",
    "name": "Praxis",
@@ -417,14 +361,6 @@
    "where": "#companies/c-mlys/t-prod"
   },
   {
-   "level": "gap",
-   "co": "MLYS",
-   "name": "Mineralys",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-mlys/t-pipe"
-  },
-  {
    "level": "info",
    "co": "MLYS",
    "name": "Mineralys",
@@ -433,28 +369,12 @@
    "where": "#companies/c-mlys/t-ev"
   },
   {
-   "level": "gap",
-   "co": "BBIO",
-   "name": "BridgeBio",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-bbio/t-pipe"
-  },
-  {
    "level": "info",
    "co": "BBIO",
    "name": "BridgeBio",
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-bbio/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "ARWR",
-   "name": "Arrowhead",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-arwr/t-prod"
   },
   {
    "level": "gap",
@@ -690,14 +610,6 @@
   },
   {
    "level": "gap",
-   "co": "SMMT",
-   "name": "Summit",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-smmt/t-pipe"
-  },
-  {
-   "level": "gap",
    "co": "ZLAB",
    "name": "再鼎医药",
    "area": "drug",
@@ -711,14 +623,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-zlab/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "CRSP",
-   "name": "CRISPR Therapeutics",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-crsp/t-pipe"
   },
   {
    "level": "gap",
@@ -751,14 +655,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-688271.sh/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "9926.HK",
-   "name": "康方生物",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-9926.hk/t-prod"
   },
   {
    "level": "gap",
@@ -900,14 +796,6 @@
    "level": "gap",
    "co": "BNTX",
    "name": "BioNTech",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-bntx/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "BNTX",
-   "name": "BioNTech",
    "area": "drug",
    "what": "在研药“elfetabart drozuntecan”没有管线原文记录",
    "where": "#companies/c-bntx/d-a_biontech_bnt324_db_1311"
@@ -948,14 +836,6 @@
    "level": "gap",
    "co": "688180.SH",
    "name": "君实生物",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-688180.sh/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "688180.SH",
-   "name": "君实生物",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-688180.sh/t-ev"
@@ -991,14 +871,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-000661.sz/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "0013.HK",
-   "name": "和黄医药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-0013.hk/t-prod"
   },
   {
    "level": "gap",
@@ -1172,14 +1044,6 @@
    "level": "gap",
    "co": "1093.HK",
    "name": "石药集团",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-1093.hk/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "1093.HK",
-   "name": "石药集团",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-1093.hk/t-ev"
@@ -1196,22 +1060,6 @@
    "level": "gap",
    "co": "1177.HK",
    "name": "中国生物制药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-1177.hk/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "1177.HK",
-   "name": "中国生物制药",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-1177.hk/t-pipe"
-  },
-  {
-   "level": "gap",
-   "co": "1177.HK",
-   "name": "中国生物制药",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-1177.hk/t-ev"
@@ -1223,14 +1071,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-1177.hk/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "1530.HK",
-   "name": "三生制药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-1530.hk/t-prod"
   },
   {
    "level": "gap",
@@ -1247,14 +1087,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-1530.hk/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "1801.HK",
-   "name": "信达生物",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-1801.hk/t-prod"
   },
   {
    "level": "info",
@@ -1327,14 +1159,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-300760.sz/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "3692.HK",
-   "name": "翰森制药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-3692.hk/t-prod"
   },
   {
    "level": "gap",
@@ -1492,25 +1316,9 @@
    "level": "gap",
    "co": "600196.SH",
    "name": "复星医药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-600196.sh/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "600196.SH",
-   "name": "复星医药",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-600196.sh/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "600276.SH",
-   "name": "恒瑞医药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-600276.sh/t-prod"
   },
   {
    "level": "gap",
@@ -1588,25 +1396,9 @@
    "level": "gap",
    "co": "6990.HK",
    "name": "科伦博泰",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-6990.hk/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "6990.HK",
-   "name": "科伦博泰",
    "area": "pipe",
    "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
    "where": "#companies/c-6990.hk/t-pipe"
-  },
-  {
-   "level": "gap",
-   "co": "9995.HK",
-   "name": "荣昌生物",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-9995.hk/t-prod"
   },
   {
    "level": "gap",
@@ -1828,14 +1620,6 @@
    "level": "gap",
    "co": "AZN",
    "name": "阿斯利康",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-azn/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "AZN",
-   "name": "阿斯利康",
    "area": "drug",
    "what": "已申报药“anselamimab”没有登记接下来的读出或审批",
    "where": "#companies/c-azn/d-a_az_cael_101"
@@ -1921,14 +1705,6 @@
    "where": "#companies/c-dxcm/t-prod"
   },
   {
-   "level": "gap",
-   "co": "EXEL",
-   "name": "Exelixis",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-exel/t-pipe"
-  },
-  {
    "level": "info",
    "co": "EXEL",
    "name": "Exelixis",
@@ -1991,14 +1767,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-gild/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "GSK",
-   "name": "GSK",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-gsk/t-prod"
   },
   {
    "level": "gap",
@@ -2164,14 +1932,6 @@
    "level": "gap",
    "co": "KRYS",
    "name": "Krystal",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-krys/t-pipe"
-  },
-  {
-   "level": "gap",
-   "co": "KRYS",
-   "name": "Krystal",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-krys/t-ev"
@@ -2247,14 +2007,6 @@
    "area": "drug",
    "what": "在研药“frespaciguat”没有管线原文记录",
    "where": "#companies/c-mrk/d-a_merck_mk_5475"
-  },
-  {
-   "level": "gap",
-   "co": "NVO",
-   "name": "诺和诺德",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-nvo/t-prod"
   },
   {
    "level": "gap",
@@ -2377,28 +2129,12 @@
    "where": "#companies/c-pfe/t-ev"
   },
   {
-   "level": "gap",
-   "co": "REGN",
-   "name": "再生元",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-regn/t-prod"
-  },
-  {
    "level": "info",
    "co": "REGN",
    "name": "再生元",
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-regn/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "SNY",
-   "name": "赛诺菲",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-sny/t-prod"
   },
   {
    "level": "gap",
@@ -2415,14 +2151,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-sny/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "SRPT",
-   "name": "Sarepta",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-srpt/t-pipe"
   },
   {
    "level": "gap",
@@ -3023,14 +2751,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-aclx/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "NOVN",
-   "name": "诺华",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-novn/t-prod"
   },
   {
    "level": "gap",
