@@ -167,8 +167,10 @@ def verify(ans, texts, revenue, revenue_half):
                 bad.append("名称“%s”原文里没有" % nm)
             elif p is None or (_squash(val).lower() not in blob and val.strip() not in ("-", "–", "—", "－")):
                 bad.append("“%s”的数字“%s”原文里没有" % (nm, val))
-            elif _key(nm) in seen:
-                bad.append("名称“%s”重复" % nm)
+            elif _key(nm) in seen:            # 同名两行（信达：授权收入分“某一时点 / 一段时间”两行）：合起来；抄重了的由下面的合计核对挡住
+                x = next(x for x in items if _key(x[0]) == _key(nm))
+                x[3] += p[0] * scale
+                x[4] += 0.5 * 10 ** (-p[1]) * scale
             else:
                 seen.add(_key(nm))
                 en = " ".join((it.get("name_en") or "").split())
@@ -290,7 +292,10 @@ def update(company, ctx, http, records, state, res, save_record, pdf_pages):
                 try:
                     ans = gpt.respond(INSTRUCTIONS, json.dumps(payload, ensure_ascii=False), schema=SCHEMA, max_tokens=5000).get("data") or {}
                 except Exception as e:  # noqa: BLE001 —— GPT 偶发失败下次再试
-                    fails.append("%s：GPT 失败 %s" % (r["title"], e))
+                    fails.append("%s：GPT 失败 %s" % (r["title"], str(e)[:160]))
+                    if not gpt.available:          # 额度用完：这次不再问
+                        res.warnings.append("收入构成：%s" % gpt.exhausted)
+                        return
                     continue
                 got, probs = verify(ans, dict(cands), rev, half)
                 for axis, b in got.items():

@@ -118,7 +118,7 @@ class TestVerify(unittest.TestCase):
         self.assertIn("对不上", one(scope="total")[1][0])                                                   # 不是主营业务表就要等于营收
         self.assertIn("对不上", one(items=base[:2])[1][0])                                                   # 只抄了两项：覆盖不够
         dup = base + [dict(base[0])]
-        self.assertIn("重复", one(items=dup)[1][0])
+        self.assertIn("对不上", one(items=dup)[1][0])                                                     # 抄重了：合起来后之和超过营收
         self.assertIn("合计", one(total="28,013,448,347.00")[1][0])                                         # 合计不在原文
         # 把小计也抄进来：之和大于营收，不收
         bad = {"breakdowns": [{"axis": "geography", "unit": "RMB'000", "scope": "total", "total": "", "page": 51,
@@ -193,6 +193,28 @@ class TestRows(unittest.TestCase):
         # 上半年成员不同：不推算下半年
         recs["h1"]["segments"]["axes"]["product"]["items"].pop()
         self.assertFalse([r for r in SG.rows(recs, {"currency": "CNY"}, members) if r["fiscal_period"] == "H2"])
+
+
+class TestQuota(unittest.TestCase):
+    def test_exhausted_credits_stop_calls(self):
+        """OpenAI 额度用完（429 credit_balance_exhausted）：不重试，之后这次运行不再调用。"""
+        import io
+        import urllib.error
+        from agent.pipeline import gpt as G
+        calls = []
+
+        def opener(req, timeout=None):
+            calls.append(req.full_url)
+            raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {},
+                                         io.BytesIO(b'{"error": {"code": "credit_balance_exhausted"}}'))
+        g = G.GPT(api_key="k", model="m", opener=opener)
+        with self.assertRaises(G.GPTError) as e:
+            g.respond("x", "y")
+        self.assertIn("额度用完", str(e.exception))
+        self.assertEqual((len(calls), g.available), (1, False))
+        with self.assertRaises(G.GPTError):
+            g.respond("x", "y")
+        self.assertEqual(len(calls), 1)
 
 
 if __name__ == "__main__":
