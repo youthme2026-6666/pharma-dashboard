@@ -58,7 +58,9 @@ jobs:
           git add agent/funding/raw agent/funding/out
           if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
           git commit -m "资金层更新 $(date -u +%F)"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done
+          ok=0
+          for i in 1 2 3 4 5; do git -c rebase.autoStash=true pull --rebase -q && git push && { ok=1; break; }; sleep $((RANDOM % 20 + 5)); done
+          if [ "$ok" != 1 ]; then echo "推送失败"; exit 1; fi
           echo "pushed=1" >> "$GITHUB_OUTPUT"
         id: commit
 
