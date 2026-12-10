@@ -2343,10 +2343,11 @@ function coDetail(box, id, t, f, F){
   if (!a) return box.append(empty('没找到这个药（数据可能已更新）'));
   const d = a.d || {}, mech = MECH.get(d.m);
   box.append(el('h2', null, a.n), el('div', { class: 'note' }, [d.en && nk(d.en) !== nk(a.n) ? d.en : '', PHN[a.ph] || '', mech ? mech.name || mech.n || '' : '', (d.tg || []).join(' / ').toUpperCase()].filter(Boolean).join(' · ')));
-  const inds = d.i || [];
-  box.append(el('div', { class: 'sec' }, '适应证'));
-  if (inds.length) { const ul = el('div', { class: 'cophs' }); for (const [dis, txt] of inds) ul.append(el('span', { class: 'chip' }, txt || (DATA.dis || {})[dis] || dis)); box.append(ul); } else box.append(empty('适应证待补'));
   const rows = PIPE[a.id] || [];
+  // 适应证：疾病金字塔归并过的优先；没有时用公司申报管线表里写的适应证（原文，未归并）
+  const inds = (d.i || []).length ? d.i : [...new Map(rows.filter(r => r.ind && r.st !== 'stopped').map(r => [r.ind.toLowerCase(), [r.dis, r.ind.length > 60 ? r.ind.slice(0, 58) + '…' : r.ind]])).values()].slice(0, 6);
+  box.append(el('div', { class: 'sec' }, '适应证', (d.i || []).length || !inds.length ? null : el('small', null, '公司申报原文，未归并')));
+  if (inds.length) { const ul = el('div', { class: 'cophs' }); for (const [dis, txt] of inds) ul.append(el('span', { class: 'chip' }, txt || (DATA.dis || {})[dis] || dis)); box.append(ul); } else box.append(empty('适应证待补'));
   box.append(el('div', { class: 'sec' }, '管线记录', el('small', null, '公司申报里的原文')));
   if (rows.length) {
     const tb = el('div', { class: 'copipe' });
