@@ -446,6 +446,13 @@ class TestEndToEnd(unittest.TestCase):
         self.assertTrue(res.ok)
         self.assertTrue(any("GPT" in w for w in res.warnings), res.warnings)
         self.assertEqual(res.rows, {})
+        class Broke(FakeGPT):                                       # OpenAI 额度用完：暂缓，不算程序异常
+            def respond(self, *a, **kw):
+                from agent.pipeline.gpt import GPTError
+                raise GPTError("OpenAI 账户额度用完")
+        res = P.run_update(co, self.ctx(Broke()), src)
+        self.assertTrue(res.ok, res.errors)
+        self.assertTrue(any("额度用完" in w for w in res.warnings), res.warnings)
         gpt = FakeGPT()
         res = P.run_update(co, self.ctx(gpt), src)
         self.assertTrue(res.ok, res.errors)

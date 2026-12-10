@@ -35,6 +35,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 
+from ..pipeline.gpt import GPTError
 from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
@@ -1762,7 +1763,10 @@ def finish_record(rec, company, ctx, records):
         sub_header = "\n".join(st.get("unit_text") or "\n".join(st["header"]) for st in sub.values())
         prev, feedback, probs, got, u2 = _previous_mapping(records, rec), None, [], {}, {}
         for attempt in range(2):
-            ans = gpt_mapping(gpt, company, rec, sub, previous=prev, feedback=feedback)
+            try:
+                ans = gpt_mapping(gpt, company, rec, sub, previous=prev, feedback=feedback)
+            except GPTError as e:     # GPT 偶发失败、额度用完：这份报告等下次（规则 8：只记提醒，不算程序异常）
+                raise NeedGPT("GPT 调用失败（下次再试）：%s" % str(e)[:200])
             got, u2, probs = verify_mapping(sub, ans, sub_header)
             if not probs and scale and u2.get("scale") and abs(u2["scale"] - scale) > 1e-12:
                 probs.append("GPT 给的单位“%s”与表头识别的不一致" % u2["text"])
