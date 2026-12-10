@@ -1,0 +1,328 @@
+"""港股、A 股公司的收入构成（产品 / 分部 / 地区）。
+
+做法（AGENTS.md：GPT 只做判断，数字由程序核对）：
+1. 在已经通过核对的年报、中报（港股没有报告时用业绩公告）里，按关键词找收入拆分表所在的几页；
+2. GPT 只“抄表”：每个方向（product / segment / geography）一张表，名称原文、数字原文、金额单位原文、
+   表是全部营业收入还是只有主营业务（A 股“主营业务分产品情况”）；不换算、不相加、不补“其他”；
+3. 程序逐项核对：名称和数字在这几页原文里能找到；单位认得；没有重复的名称；各项之和 = 这份报告利润表的营业收入
+   （容差：每一项和营收各半个印刷单位）。只列了一部分时：之和小于营收且至少占九成，差额列为“其他（未单列）”；
+   A 股主营业务表的差额是其他业务收入（至少占八成），列为“其他业务收入”。之和大于营收（把小计也抄进来了）不收。
+4. 成员的 member 键：同一公司同一方向下，原文名称（去空白）→ 第一次见到时由英文译名生成的 ASCII 键，记在 state 里，
+   以后各期沿用，跨期稳定。
+没通过核对的报告记下原因，下次不再重复问 GPT（规则版本 SEG_VERSION 变了才重做）。
+"""
+import json
+import re
+import time
+
+from . import sec_xbrl as X
+
+SEG_VERSION = 1
+MAX_PER_RUN = 8            # 每家公司每次最多新问 GPT 几份报告（首次补齐分几天完成）
+TIME_BUDGET = 240          # 每家公司每次的时间上限（秒）
+PAGE_CHARS = 4500          # 每页最多给 GPT 多少字
+MAX_PAGES = 6
+MIN_COVER = 0.9            # 只列了一部分时至少占营收九成（与 SEC 的拆法一致）
+MAIN_COVER = 0.8           # A 股主营业务表：其他业务收入最多两成
+AXES = ("product", "segment", "geography")
+OTHER_BUSINESS = "OtherBusiness"
+
+KEYS = [   # (正则, 权重)
+    (r"主营业务分产品|分产品情况|营业收入构成|占(?:公司)?营业收入\s*10%\s*以上|占比\s*10%\s*以上的产品", 4),
+    (r"主营业务分行业|分行业情况|分地区情况|主营业务分地区|分产品或服务|分产品", 2),
+    (r"segment revenues?|revenue and segment information|disaggregation of revenue|revenue by (?:product|therapeutic|type|segment|geograph)|"
+     r"types? of goods or services|geographical (?:information|market)|by (?:major )?product lines?|by therapeutic area", 4),
+    (r"sales of (?:pharmaceutical )?products|licen[cs]e fee income|revenue from contracts with customers|finished drugs?|"
+     r"segment information|reportable segments?|收入分类|按产品|按地区|按治疗领域", 1),
+]
+_KEYS = [(re.compile(p, re.I), w) for p, w in KEYS]
+_NUM = re.compile(r"\(?-?\d{1,3}(?:,\d{3})+(?:\.\d+)?\)?|\(?-?\d+\.\d+\)?|\(?-?\d{4,}\)?")
+
+INSTRUCTIONS = (
+    "你会收到一家中国医药公司定期报告（年报、中报或业绩公告）里的几页文字（每页前面标了页码），以及这份报告本期的营业收入（百万元）。"
+    "请找出本期（本报告期，不是上年同期，也不是累计到别的期间）营业收入的拆分表，每个方向最多一张："
+    "product = 按产品、产品类别、治疗领域或收入类型（例如药品销售、授权收入、研发服务）；segment = 按经营分部；geography = 按地区。"
+    "只抄表，不要计算：name 照抄表里的名称（中文表抄中文，英文表抄英文）；value 照抄本期那一列的数字原文（保留千分位逗号、小数点和括号）；"
+    "unit 照抄表头或表旁边写的金额单位原文（例如“单位：元”“人民币千元”“RMB'000”“RMB million”）；"
+    "合计行、小计行不要放进 items（合计数照抄到 total，没有合计行就留空）；不要自己补“其他”；"
+    "scope：表只包括主营业务时写 main_business（A 股“主营业务分产品情况”之类），包括全部营业收入时写 total；"
+    "page 写表所在的页码。每个 item 另给 name_en（英文名）和 name_zh（中文名）。"
+    "同一方向有几张表时选最细、又覆盖全部收入的那张；只有成本、毛利、产量、销量的表不要。找不到就返回空的 breakdowns。")
+
+SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["breakdowns"],
+    "properties": {"breakdowns": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False,
+        "required": ["axis", "unit", "scope", "total", "page", "items"],
+        "properties": {
+            "axis": {"type": "string", "enum": list(AXES)},
+            "unit": {"type": "string"},
+            "scope": {"type": "string", "enum": ["total", "main_business"]},
+            "total": {"type": "string"},
+            "page": {"type": "integer"},
+            "items": {"type": "array", "items": {
+                "type": "object", "additionalProperties": False, "required": ["name", "name_en", "name_zh", "value"],
+                "properties": {"name": {"type": "string"}, "name_en": {"type": "string"}, "name_zh": {"type": "string"},
+                               "value": {"type": "string"}}}}}}}}}
+
+
+# ---------------------------------------------------------------- 找页
+def candidate_pages(pages):
+    """按关键词给每页打分，取最高的几页，再加上最高两页各自的下一页（表常常跨页）。返回 [(页码, 文字)]，按页码排。"""
+    scored = []
+    for i, t in enumerate(pages):
+        if not t or len(_NUM.findall(t)) < 4:
+            continue
+        s = sum(w * len(p.findall(t)) for p, w in _KEYS)
+        if s:
+            scored.append((s, i))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    pick = [i for _, i in scored[:MAX_PAGES - 2]]
+    for _, i in scored[:2]:
+        if i + 1 < len(pages) and i + 1 not in pick:
+            pick.append(i + 1)
+    return [(i + 1, pages[i][:PAGE_CHARS]) for i in sorted(pick)[:MAX_PAGES]]
+
+
+# ---------------------------------------------------------------- 核对
+def _squash(s):
+    return re.sub(r"\s+", "", (s or "").replace("’", "'").replace("‘", "'").replace("（", "(").replace("）", ")"))
+
+
+def unit_scale(unit):
+    """金额单位原文 → 换算成百万的倍数；认不出返回 None。"""
+    u = _squash(unit).lower()
+    if not u:
+        return None
+    if re.search(r"百万|million|mn\b|m\)?$", u):
+        return 1.0
+    if re.search(r"千元|'000|thousand", u):
+        return 1e-3
+    if re.search(r"万元", u):
+        return 1e-2
+    if re.search(r"亿元", u):
+        return 100.0
+    if re.search(r"元|yuan|rmb$|人民币$", u):
+        return 1e-6
+    return None
+
+
+def parse_num(s):
+    """数字原文 → (数值, 小数位数)；“-”“–”“—”当 0；认不出返回 None。"""
+    t = (s or "").strip().replace(" ", "")
+    if t in ("-", "–", "—", "－"):
+        return 0.0, 0
+    neg = t.startswith("(") and t.endswith(")") or t.startswith("-") or t.startswith("−")
+    t = t.strip("()").lstrip("-−")
+    if not re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?", t):
+        return None
+    dec = len(t.split(".", 1)[1]) if "." in t else 0
+    v = float(t.replace(",", ""))
+    return (-v if neg else v), dec
+
+
+def _key(name):
+    return _squash(name).lower()
+
+
+def verify(ans, texts, revenue, revenue_half):
+    """GPT 的回答 → ({方向: {"scope", "unit", "page", "items": [[名称原文, 英文, 中文, 百万值, 半个单位]], "other": 差额或 None,
+    "other_kind"}}, 问题列表)。texts：给 GPT 的那几页（页码 → 文字）；revenue：本期营业收入（百万）。"""
+    blob = _squash("\n".join(texts.values())).lower()
+    out, probs = {}, []
+    for b in (ans or {}).get("breakdowns") or []:
+        axis = b.get("axis")
+        tag = "%s 表" % {"product": "产品", "segment": "分部", "geography": "地区"}.get(axis, axis)
+        if axis not in AXES or axis in out:
+            probs.append("%s：方向不认识或重复" % tag)
+            continue
+        scale = unit_scale(b.get("unit"))
+        if scale is None or _squash(b.get("unit")).lower() not in blob:
+            probs.append("%s：金额单位“%s”认不出或原文里没有" % (tag, b.get("unit")))
+            continue
+        items, bad, seen = [], [], set()
+        for it in b.get("items") or []:
+            nm, val = it.get("name") or "", it.get("value") or ""
+            p = parse_num(val)
+            if not nm or _key(nm) not in blob:
+                bad.append("名称“%s”原文里没有" % nm)
+            elif p is None or (_squash(val).lower() not in blob and val.strip() not in ("-", "–", "—", "－")):
+                bad.append("“%s”的数字“%s”原文里没有" % (nm, val))
+            elif _key(nm) in seen:
+                bad.append("名称“%s”重复" % nm)
+            else:
+                seen.add(_key(nm))
+                items.append([nm.strip(), (it.get("name_en") or "").strip(), (it.get("name_zh") or "").strip(),
+                              p[0] * scale, 0.5 * 10 ** (-p[1]) * scale])
+        if bad:
+            probs.append("%s：%s" % (tag, "；".join(bad[:4])))
+            continue
+        if len(items) < 2:
+            probs.append("%s：少于两项" % tag)
+            continue
+        s = sum(x[3] for x in items)
+        tol = sum(x[4] for x in items) + revenue_half + 1e-6
+        if b.get("total"):
+            pt = parse_num(b["total"])
+            if pt is None or _squash(b["total"]).lower() not in blob:
+                probs.append("%s：合计“%s”原文里没有" % (tag, b["total"]))
+                continue
+            if abs(pt[0] * scale - s) > tol + 0.5 * 10 ** (-pt[1]) * scale:
+                probs.append("%s：各项之和 %.1f 与表里的合计 %.1f 对不上" % (tag, s, pt[0] * scale))
+                continue
+        rec = {"scope": b.get("scope"), "unit": b.get("unit"), "page": b.get("page"), "items": items, "other": None, "other_kind": None}
+        main = b.get("scope") == "main_business" and "主营业务" in blob
+        if abs(s - revenue) <= tol:
+            pass
+        elif s < revenue and s >= MIN_COVER * revenue:
+            rec.update(other=revenue - s, other_kind=X.OTHER_MEMBER)
+        elif s < revenue and main and s >= MAIN_COVER * revenue:
+            rec.update(other=revenue - s, other_kind=OTHER_BUSINESS)
+        else:
+            probs.append("%s：各项之和 %.1f 与营业收入 %.1f 对不上（占 %.0f%%）" % (tag, s, revenue, 100.0 * s / revenue if revenue else 0))
+            continue
+        if any(x[3] < -1e-6 for x in items):
+            probs.append("%s：有负数" % tag)
+            continue
+        out[axis] = rec
+    return out, probs
+
+
+# ---------------------------------------------------------------- 成员键
+def _ascii_key(en):
+    words = re.findall(r"[A-Za-z0-9]+", en or "")
+    return "".join(w[:1].upper() + w[1:] for w in words)[:60]
+
+
+def member_of(members, axis, name, name_en):
+    """原文名称 → 跨期稳定的 member 键（第一次见到时用英文译名生成，同方向内不重复）。members 是 state 里的表，会被更新。"""
+    tab = members.setdefault(axis, {})
+    k = _key(name)
+    if k in tab:
+        return tab[k]["id"]
+    base = _ascii_key(name if re.fullmatch(r"[\x00-\x7f]+", name) else name_en) or "Item"
+    used = {v["id"] for v in tab.values()}
+    mid, n = base, 2
+    while mid in used or mid in (X.OTHER_MEMBER, OTHER_BUSINESS):
+        mid, n = "%s%d" % (base, n), n + 1
+    tab[k] = {"id": mid, "en": name_en or name, "zh": name if re.search(r"[㐀-鿿]", name) else ""}
+    return mid
+
+
+# ---------------------------------------------------------------- 取数
+def _targets(records):
+    """要拆的报告：通过核对的全年、半年报告；同一期间有完整报告就不用业绩公告（报告没拆出来时再用公告）。"""
+    by = {}
+    for r in records.values():
+        if r.get("status") != "ok" or str(r.get("months")) not in ("6", "12"):
+            continue
+        rev = ((r.get("values") or {}).get("income") or {}).get("cur", {}).get("revenue")
+        if rev is None or rev <= 0 or str(r.get("url", "")).lower().endswith((".htm", ".html")):
+            continue
+        by.setdefault((r["fiscal_year"], str(r["months"])), []).append(r)
+    out = []
+    for k, rs in by.items():
+        rs.sort(key=lambda r: (r.get("kind") != "report", r["published"]))
+        out.append(rs)
+    out.sort(key=lambda rs: rs[0]["period_end"], reverse=True)      # 新的先做
+    return out
+
+
+def update(company, ctx, http, records, state, res, save_record, pdf_pages):
+    """给还没拆过（或规则版本变了）的报告拆收入构成，结果存进报告记录 rec["segments"]。"""
+    gpt = ctx.gpt
+    if gpt is None or not ctx.gpt_ok("mapping"):
+        return
+    members = state.setdefault("cn_seg_members", {})
+    asked, t0, fails = 0, time.time(), []
+    for rs in _targets(records):
+        if any((r.get("segments") or {}).get("v") == SEG_VERSION and r["segments"].get("status") == "ok" for r in rs):
+            continue
+        for r in rs:
+            sg = r.get("segments") or {}
+            if sg.get("v") == SEG_VERSION:
+                continue                     # 这份按现在的规则拆过（没通过）：不再问，换同期另一份
+            if asked >= MAX_PER_RUN or time.time() - t0 > TIME_BUDGET:
+                res.warnings.append("收入构成：还有报告等下次拆")
+                return
+            try:
+                pages = pdf_pages(http, r["url"])
+            except Exception as e:  # noqa: BLE001 —— 下载失败下次再试
+                fails.append("%s：%s" % (r["title"], e))
+                continue
+            cands = candidate_pages(pages)
+            rev = r["values"]["income"]["cur"]["revenue"]
+            half = 0.5 * ((r.get("unit") or {}).get("scale") or 1e-6)
+            rec = {"v": SEG_VERSION, "processed": ctx.today.isoformat(), "pages": [p for p, _ in cands]}
+            if not cands:
+                rec.update(status="none", problems=["没找到收入拆分表所在的页"])
+            else:
+                payload = {"company": "%s %s" % (company.get("name_zh", ""), company.get("name_en", "")), "document": r["title"],
+                           "period_end": r["period_end"], "months": r["months"], "revenue_million": round(rev, 3),
+                           "pages": [{"page": p, "text": t} for p, t in cands]}
+                asked += 1
+                try:
+                    ans = gpt.respond(INSTRUCTIONS, json.dumps(payload, ensure_ascii=False), schema=SCHEMA, max_tokens=5000).get("data") or {}
+                except Exception as e:  # noqa: BLE001 —— GPT 偶发失败下次再试
+                    fails.append("%s：GPT 失败 %s" % (r["title"], e))
+                    continue
+                got, probs = verify(ans, dict(cands), rev, half)
+                for axis, b in got.items():
+                    for it in b["items"]:
+                        it.insert(0, member_of(members, axis, it[0], it[1]))
+                rec.update(status="ok" if got else "none", axes=got, problems=probs[:8])
+            r["segments"] = rec
+            save_record(r)
+            if rec["status"] == "ok":
+                break
+    if fails:
+        res.warnings.append("收入构成：%d 份报告这次没拆成（下次再试）：%s" % (len(fails), "；".join(fails[:3])))
+
+
+def rows(records, company, members):
+    """报告记录里拆好的收入构成 → segments.csv 的行（全年 FY、上半年 H1；两者成员一致时推算下半年 H2 = 全年 − 上半年）。"""
+    names = {}
+    for axis, tab in (members or {}).items():
+        for v in tab.values():
+            names[(axis, v["id"])] = v
+    pick = {}
+    for rs in _targets(records):
+        r = next((x for x in rs if (x.get("segments") or {}).get("status") == "ok"), None)
+        if r:
+            pick[(r["fiscal_year"], str(r["months"]))] = r
+    out = []
+    by = {}
+    for (fy, months), r in sorted(pick.items()):
+        fp = "FY" if months == "12" else "H1"
+        cur = (r.get("unit") or {}).get("currency") or company.get("currency")
+        for axis, b in r["segments"]["axes"].items():
+            vals = {}
+            for mid, nm, en, zh, v, _half in b["items"]:
+                vals[mid] = (v, "reported", en or nm, zh or (nm if re.search(r"[㐀-鿿]", nm) else ""))
+            if b.get("other"):
+                k = b["other_kind"]
+                vals[k] = (b["other"], "derived", "Other business" if k == OTHER_BUSINESS else "Other (not itemized)",
+                           "其他业务收入" if k == OTHER_BUSINESS else "其他（未单列）")
+            by[(fy, fp, axis)] = (r, vals, cur)
+            for mid, (v, basis, en, zh) in vals.items():
+                n = names.get((axis, mid)) or {}
+                out.append(_row(fy, fp, r["period_end"], 12 if fp == "FY" else 6, axis, mid, n.get("en") or en, n.get("zh") or zh,
+                                v, cur, basis, r["url"]))
+    for (fy, fp, axis), (r, vals, cur) in list(by.items()):
+        if fp != "FY" or (fy, "H1", axis) not in by:
+            continue
+        h1 = by[(fy, "H1", axis)][1]
+        if set(h1) != set(vals):
+            continue
+        for mid, (v, basis, en, zh) in vals.items():
+            n = names.get((axis, mid)) or {}
+            out.append(_row(fy, "H2", r["period_end"], 6, axis, mid, n.get("en") or en, n.get("zh") or zh, v - h1[mid][0], cur,
+                            "derived", "%s − %s" % (r["url"], by[(fy, "H1", axis)][0]["url"])))
+    out.sort(key=lambda x: (x["period_end"], x["months"], x["axis"], -x["value"]))
+    return out
+
+
+def _row(fy, fp, end, months, axis, member, en, zh, value, cur, basis, source):
+    return {"fiscal_year": str(fy), "fiscal_period": fp, "period_end": end, "months": months, "axis": axis, "member": member,
+            "name_en": en, "name_zh": zh, "group": "", "value": round(value, 6), "currency": cur, "unit": "millions",
+            "basis": basis, "source": source}

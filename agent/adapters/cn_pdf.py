@@ -2099,6 +2099,9 @@ def run_update(company, ctx, source):
             save_record(ctx, cid, rec)
             done.append(rec)
         state.update(source=source.SOURCE_ZH, last_check=ctx.today.isoformat(), documents=len(docs))
+    if getattr(source, "SEGMENTS", False):           # 港股、A 股：收入构成（cn_segments.py；6-K 业绩公告的公司用 20-F 的 XBRL）
+        from . import cn_segments as SG
+        SG.update(company, ctx, http, records, state, res, lambda r: save_record(ctx, cid, r), pdf_pages)
     ctx.save_state(cid, state)
     if pending:
         res.warnings.append("暂缓：" + "；".join(pending[:6]))
@@ -2108,6 +2111,7 @@ def run_update(company, ctx, source):
 def finish(company, ctx, records, res, done, source):
     """核对每份报告的结果和跨报告一致性，生成统一格式的行。"""
     fye = company.get("fiscal_year_end_month", 12)
+    all_records = records
     # 同一期间通过核对的报告 / 业绩公告各有哪几张表（科伦博泰的中报以前没读出资产负债表，资产负债表只在业绩公告里）
     rep_kinds, ann_kinds = {}, {}
     for r in records.values():
@@ -2160,6 +2164,10 @@ def finish(company, ctx, records, res, done, source):
             res.warnings.append("还没有处理过任何报告")
         return res
     rows = build_rows(records, company, source.MARKET)
+    if getattr(source, "SEGMENTS", False):
+        seg_notes = add_segments(rows, all_records, company, ctx, res)
+    else:
+        seg_notes = []
     if res.ok:
         res.rows, res.replace = rows, True
     inc = sorted(rows["income"], key=lambda r: (r["period_end"], r["months"]))
@@ -2172,8 +2180,30 @@ def finish(company, ctx, records, res, done, source):
     for r in done:
         lines.append("%s（%s）：%s，%s" % (r["title"], r["published"], {"ok": "通过", "failed": "没通过", "no_statements": "找不到报表"}[r["status"]],
                                           r.get("mapping_source", "")))
-    res.notes.append(("定期报告", lines))
+    res.notes.append(("定期报告", lines + seg_notes))
     return res
+
+
+def add_segments(rows, records, company, ctx, res):
+    """收入构成（cn_segments 拆好、核对过的）并进统一格式的行；再按期间核对一遍“各项之和 = 营收”，
+    对不上的期间和方向不写（只提醒，不影响三张表）。返回说明行。"""
+    from . import cn_segments as SG
+    from .sec import check_segments
+    seg = SG.rows(records, company, ctx.load_state(company["id"]).get("cn_seg_members"))
+    probs = check_segments(seg, rows["income"])
+    if probs:
+        bad = {m.groups() for m in (re.match(r"^(\S+) (\S+) (\w+)：", p) for p in probs) if m}
+        seg = [r for r in seg if (r["fiscal_year"], r["fiscal_period"], r["axis"]) not in bad]
+        res.warnings.append("收入构成之和与营收对不上，这些期间不写：%s" % "；".join(probs[:4]))
+    rows["segments"] = seg
+    tried = [r for r in records.values() if (r.get("segments") or {}).get("v") == SG.SEG_VERSION]
+    ok = sorted({(r["fiscal_year"], str(r["months"])) for r in tried if r["segments"].get("status") == "ok"})
+    lines = ["收入构成：%d 行（%d 个期间；拆过 %d 份报告，%d 份没找到能核对上的表）" % (
+        len(seg), len(ok), len(tried), sum(1 for r in tried if r["segments"].get("status") != "ok"))]
+    for r in sorted(tried, key=lambda r: r["period_end"], reverse=True)[:4]:
+        if r["segments"].get("problems"):
+            lines.append("%s：%s" % (r["title"], "；".join(r["segments"]["problems"][:2])))
+    return lines
 
 
 def recheck(company, ctx, source):
