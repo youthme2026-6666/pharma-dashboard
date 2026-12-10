@@ -50,6 +50,19 @@ async def text_of(pg, sel):
     return await pg.evaluate("s => { const n = document.querySelector(s); return n ? n.innerText : null; }", sel)
 
 
+def small_revenue(fin, rules):
+    """近四季（或近两个半年、最近一年）营收合计折合不到 prod_min_revenue_musd 百万美元，例如还没有产品上市的生物技术公司：
+    产品拆分本来就没有，不算缺失（只记信息）。日元等大面额币种按汇率粗换；没有财报的不算（财报缺失另报）。"""
+    if not fin or not (fin.get("inc") or {}).get("revenue"):
+        return False
+    n = {"Q": 4, "H": 2}.get(fin.get("per"), 1)
+    xs = [x for x in fin["inc"]["revenue"][-n:] if x is not None]
+    if not xs:
+        return True                 # 有财报、但没有营收这一行：还没有收入
+    per_usd = rules.get("fx_per_usd", {}).get(fin.get("ccy") or "USD", 1.0)
+    return sum(xs) / per_usd < rules.get("prod_min_revenue_musd", 100)
+
+
 async def click_and_wait(pg, sel, check_js, ms):
     """点一个元素，等页面出现期待的变化（check_js 返回真）；返回用了多少毫秒，超时返回 None。"""
     t0 = time.time()
@@ -110,9 +123,10 @@ async def inspect(only=None):
                         rep.add("error", cid, tab, "页面上出现了“%s”" % bad, where, name)
                 empties = await pg.evaluate("Array.from(document.querySelectorAll('#card [data-empty]')).map(n => n.dataset.empty)")
                 if tab in need and tab != "ov":
+                    small = tab == "prod" and small_revenue(data.get("fin", {}).get(cid), rules)
                     for e in empties:
-                        lvl = "info" if e.startswith("过去一年") else "gap"
-                        rep.add(lvl, cid, tab, e, where, name)
+                        lvl = "info" if e.startswith("过去一年") or small else "gap"
+                        rep.add(lvl, cid, tab, e + ("（营收很少，没有产品拆分不算缺）" if small else ""), where, name)
                 if tab == "prod":
                     prods = await pg.evaluate("Array.from(document.querySelectorAll('#card [data-co-prod]')).map(n => n.dataset.coProd)")
                     for i, m in enumerate(prods):
