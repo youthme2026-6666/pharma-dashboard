@@ -44,7 +44,7 @@
   const pct = (v, signed) => v == null || !isFinite(v) ? '—' : (signed && v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
   function val(r) {
     const [, v, type, cur] = r;
-    if (type === 'money') { const yi = v / 100; return `${yi >= 100 ? yi.toFixed(0) : yi >= 10 ? yi.toFixed(1) : yi.toFixed(2)} ${esc(D.cur[cur] || '亿 ' + (cur || ''))}`; }
+    if (type === 'money') { if (v == null || !isFinite(v)) return '—'; const yi = v / 100; return `${yi >= 100 ? yi.toFixed(0) : yi >= 10 ? yi.toFixed(1) : yi.toFixed(2)} ${esc(D.cur[cur] || '亿 ' + (cur || ''))}`; }
     if (type === 'pct') return `<span class="${r[0] === 'yoy' ? (v > 0 ? 'hb-up' : v < 0 ? 'hb-down' : '') : ''}">${pct(v, r[0] === 'yoy')}</span>`;
     if (type === 'status') { const s = D.status[v] || { zh: v, en: '' }; return `${esc(s.zh)}<span class="hb-en">${esc(s.en)}</span>`; }
     if (type === 'int') return String(v);

@@ -387,9 +387,44 @@ def income_values(m, key, vintage, accn=None):
         out["net_income"] = out["net_income_parent"] + aux["nci"] if aux["nci"] is not None else out["net_income_parent"]
     if out["net_income_parent"] is None and out["net_income"] is not None:     # 只标了含少数股东的净利润（ProfitLoss）
         out["net_income_parent"] = out["net_income"] - aux["nci"] if aux["nci"] is not None else out["net_income"]
+    out["_iprd_off"] = _iprd_not_on_statement(out)     # 由 build_statements 按财年统一决定是否留空（_drop_iprd）
     out["_discontinued"], out["_equity_method"] = aux["discontinued"], aux["equity_method"]
     out["_accn"] = accn
     return out
+
+
+def _drop_iprd(vals):
+    """一个财年的各期间（Q1、Q2、Q3、9M、FY）：外购在研项目没有在利润表上单独扣减的，留空。
+    有全年数时按全年判断、整年一致（同一家公司一年里利润表的写法不变；单季的“其他费用”小，
+    艾伯维、福泰个别季度有营业收益时单看那一季会误判）；还没有全年数的财年逐期判断。"""
+    fy = vals.get("FY")
+    for p, v in vals.items():
+        off = fy.get("_iprd_off") if fy is not None else v.get("_iprd_off")
+        if off and v.get("acquired_iprd") is not None:
+            v["acquired_iprd"], v["_iprd_dropped"] = None, True
+
+
+def _iprd_not_on_statement(out):
+    """外购在研项目（acquired_iprd）是不是利润表上单列、单独扣减的一行。
+    很多公司只在附注里披露这个数，它已经含在研发费用里（默沙东、Beam、百济、Exelixis）；
+    ResearchAndDevelopmentInProcess 还可能是企业合并里确认为资产的在研项目（雅培 2026 年一季度收购 Exact Sciences，197.98 亿美元），
+    根本不是费用。这两种情况下 毛利（没有毛利就用营收 − 营业成本）− 营业利润 − 研发 − 销售管理 剩下的“其他费用”
+    远小于外购在研：说明营业利润里没有单独扣这一项，留空，免得公司页的“营收去向”重复扣。
+    营业利润、研发缺任何一个就无法判断，保持原样。容差 = 参与计算的每个数半个舍入单位。"""
+    iprd, op, rnd = out.get("acquired_iprd"), out.get("operating_income"), out.get("rnd")
+    if iprd is None or op is None or rnd is None or iprd.v <= 0:
+        return False
+    gp, rev, cos, sga = out.get("gross_profit"), out.get("revenue"), out.get("cost_of_sales"), out.get("sga")
+    if gp is not None:
+        base, parts = gp.v, [gp]
+    else:
+        base, parts = (rev.v if rev is not None else 0.0) - (cos.v if cos is not None else 0.0), [rev, cos]
+    without = base - op.v - rnd.v - (sga.v if sga is not None else 0.0)
+    tol = total_tol(op, rnd, sga, iprd, *parts)
+    # 单列扣减时，“其他费用”（= 毛利 − 营业利润 − 研发 − 销售管理）里应当含着整笔外购在研；
+    # 只有营业费用里还有一笔营业收益（艾伯维的“其他营业收入”）时才会小一点。连一半都不到，说明营业利润里没扣这一项。
+    # 艾伯维、福泰、吉利德把外购在研单列，其他费用都在外购在研上下（2025 年艾伯维 4775 对 5016），不受影响。
+    return without + tol < iprd.v / 2
 
 
 def cashflow_values(m, key, vintage, accn=None):
@@ -603,7 +638,7 @@ def build_statements(facts, first_year=2021, overrides=None, gp_off=None):
     m.gp_off = set(gp_off or ())
     cur = facts.currency
     income, cashflow, notes, warns, errors = [], [], [], [], []
-    vintage_used, after_tax_rows, used, op_calc_rows = {}, [], {}, {"op": [], "gp": []}
+    vintage_used, after_tax_rows, used, op_calc_rows = {}, [], {}, {"op": [], "gp": [], "iprd": []}
     cal = fiscal_calendar(facts, first_year)
     rev_anchor, ni_anchor = m.anchor_tags("income_fallback" if m.no_revenue else "income"), m.anchor_tags("income_fallback")
     for fy in cal:
@@ -649,6 +684,7 @@ def build_statements(facts, first_year=2021, overrides=None, gp_off=None):
             vals.pop("9M", None)
             chosen = ("original", vals)
         vintage, vals = chosen
+        _drop_iprd(vals)
         vintage_used[lab] = vintage if restated else "same"
         if vintage == "latest_q1":
             vintage = "latest"               # 现金流量表、资产负债表照常用最新申报
@@ -677,6 +713,7 @@ def build_statements(facts, first_year=2021, overrides=None, gp_off=None):
                     q4[field] = a - b if a is not None and b is not None else None
                 q4["_op_calc"] = bool(fyv.get("_op_calc") or nine.get("_op_calc"))
                 q4["_gp_calc"] = bool(fyv.get("_gp_calc") or nine.get("_gp_calc"))
+                q4["_iprd_dropped"] = bool(fyv.get("_iprd_dropped") or nine.get("_iprd_dropped"))
                 for field in ("_discontinued", "_equity_method"):     # 税后项目只在第四季度出现时，前三季度没有这一行
                     a, b = fyv.get(field), nine.get(field)
                     q4[field] = a - b if a is not None and b is not None else a
@@ -738,6 +775,9 @@ def build_statements(facts, first_year=2021, overrides=None, gp_off=None):
     if op_calc_rows["gp"]:
         notes.append("利润表上没有毛利这一行（申报里标成 GrossProfit 的数在附注里、和 营收 − 营业成本 对不上，计算链接库核对过）的 %d 期，"
                      "毛利 = 营收 − 营业成本：%s" % (len(op_calc_rows["gp"]), "、".join(op_calc_rows["gp"])))
+    if op_calc_rows["iprd"]:
+        notes.append("外购在研项目没有在利润表上单独扣减（含在研发费用里，或是收购时确认为资产的在研项目）的 %d 期，"
+                     "外购在研项目留空：%s" % (len(op_calc_rows["iprd"]), "、".join(op_calc_rows["iprd"])))
     if after_tax_rows:
         notes.append("净利润含终止经营或税后列示的权益法投资损益、不等于“税前利润 − 所得税”的期间，所得税留空：%s" % "、".join(after_tax_rows))
     b = Built()
@@ -761,6 +801,8 @@ def _fill_income(row, vals, after_tax_rows, errors, op_calc_rows=None):
         row["source"] += "；毛利 = 营收 − 营业成本（利润表上没有毛利行）"
         if op_calc_rows is not None:
             op_calc_rows["gp"].append("%s %s" % (row["fiscal_year"], row["fiscal_period"]))
+    if vals.get("_iprd_dropped") and op_calc_rows is not None:
+        op_calc_rows.setdefault("iprd", []).append("%s %s" % (row["fiscal_year"], row["fiscal_period"]))
     pt, tax, ni = vals.get("pretax_income"), vals.get("income_tax"), vals.get("net_income")
     if None in (pt, tax, ni):
         return row
