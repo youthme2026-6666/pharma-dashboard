@@ -52,6 +52,17 @@ jobs:
           python3 tests/walk_nav.py
       - name: 内容巡检机器人（点遍公司页，只报告不改数据）
         run: python3 robot/patrol.py
+      - name: 覆盖情况（每家公司财报、产品 / 分部 / 地区、管线、读出 / 审批；缺的写原因）
+        run: |
+          (cd .. && python3 -m agent.core.coverage --out catalyst/dist/coverage.md)
+          python3 - <<'PY'
+          cov = open("dist/coverage.md", encoding="utf-8").read()
+          rob = open("dist/inspect_issue.md", encoding="utf-8").read()
+          room = 64000 - len(cov) - 200
+          if len(rob) > room:
+              rob = rob[:room] + "\n\n…（巡检明细太长，完整版见 catalyst/dist/inspect_report.md）\n"
+          open("dist/inspect_issue.md", "w", encoding="utf-8").write(rob + "\n\n" + cov)
+          PY
       - name: 有变化才提交
         id: commit
         run: |
@@ -59,7 +70,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in data/_ctgov_snapshot.json data/tickers.json data/_funding.json data/_pyramid_entities.json data/_dashboard_fin.json data/_pyramid_pipeline.json \
                    data/_pyramid_guidance.json data/_pyramid_coassets.json data/_ctgov_discover.json dist/site dist/catalysts.html dist/catalysts.ics \
-                   dist/inspect_report.json dist/inspect_report.md dist/ctgov_changes.json; do
+                   dist/inspect_report.json dist/inspect_report.md dist/coverage.md dist/ctgov_changes.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "登记号、公司清单、资金层都没有变化，不提交"; exit 0; fi

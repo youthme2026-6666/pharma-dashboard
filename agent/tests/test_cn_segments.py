@@ -195,6 +195,119 @@ class TestRows(unittest.TestCase):
         self.assertFalse([r for r in SG.rows(recs, {"currency": "CNY"}, members) if r["fiscal_period"] == "H2"])
 
 
+def dump(obj, path):
+    import json
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False)
+
+
+class FakeCtx:
+    def __init__(self, root, gpt=None):
+        import datetime
+        self.root, self.gpt, self.today = root, gpt, datetime.date(2026, 12, 11)
+
+    def state_dir(self, cid):
+        import os
+        return os.path.join(self.root, "state", cid)
+
+    def gpt_ok(self, kind="events"):
+        return self.gpt is not None and self.gpt.available
+
+
+class TestQueue(unittest.TestCase):
+    """GPT 不能用：排队 → Claude 会话按格式回答 → 下次运行照样核对后写入；GPT 能用时直接问 GPT。"""
+
+    def setUp(self):
+        import tempfile
+        self.root = tempfile.mkdtemp()
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def records(self):
+        return {"2025-FY": {"doc": "2025-FY", "status": "ok", "kind": "report", "fiscal_year": "2025", "months": 12,
+                            "period_end": "2025-12-31", "published": "2026-03-30", "url": "https://example.com/a.pdf", "title": "2025 年报",
+                            "unit": {"currency": "CNY", "scale": 1e-6}, "values": {"income": {"cur": {"revenue": HENGRUI_REV}}}}}
+
+    def run_update(self, ctx, recs, res):
+        saved = []
+        SG.update({"id": "hengrui", "name_zh": "恒瑞医药"}, ctx, None, recs, {}, res, saved.append,
+                  lambda http, url: ["封面", HENGRUI.replace("行", "\u2f8f")])      # 康熙部首“⾏”：NFKC 后才找得到页
+        return saved
+
+    def test_queue_then_answer(self):
+        import json
+        import os
+        from agent.adapters.base import Result
+        from agent.core import llmq
+        ctx, recs, res = FakeCtx(self.root), self.records(), Result("hengrui")
+        self.assertEqual(self.run_update(ctx, recs, res), [])                       # 没有 GPT：不写记录，只排队
+        self.assertTrue(any("排队" in w for w in res.warnings), res.warnings)
+        asks = llmq.list_asks(self.root)
+        self.assertEqual([(a[0], a[1], a[4]) for a in asks], [("hengrui", "segments-2025-FY", False)])
+        q = json.load(open(os.path.join(self.root, "state", "hengrui", "llm", "segments-2025-FY.ask.json")))
+        self.assertIn("主营业务分产品情况", q["input"])
+        # Claude 回答：格式不对不保存
+        bad = os.path.join(self.root, "bad.json")
+        dump({"breakdowns": [{"axis": "product"}]}, bad)
+        self.assertEqual(llmq.main(["--root", self.root, "answer", "hengrui", "segments-2025-FY", bad]), 1)
+        good = os.path.join(self.root, "good.json")
+        dump(hengrui_answer(), good)
+        self.assertEqual(llmq.main(["--root", self.root, "answer", "hengrui", "segments-2025-FY", good, "--by", "Claude Sonnet 5.5"]), 0)
+        saved = self.run_update(ctx, recs, Result("hengrui"))
+        sg = saved[0]["segments"]
+        self.assertEqual((sg["status"], sg["by"], sorted(sg["axes"])), ("ok", "Claude Sonnet 5.5", ["geography", "product"]))
+        self.assertEqual(llmq.list_asks(self.root), [])                              # 用完删掉
+        self.assertEqual(self.run_update(ctx, recs, Result("hengrui")), [])          # 拆好了：不再问
+
+    def test_wrong_answer_is_rejected(self):
+        import json
+        import os
+        from agent.adapters.base import Result
+        from agent.core import llmq
+        ctx, recs = FakeCtx(self.root), self.records()
+        self.run_update(ctx, recs, Result("hengrui"))
+        ans = hengrui_answer()
+        ans["breakdowns"][0]["items"][0]["value"] = "17,671,093,834.94"            # 抄错一个数
+        ans["breakdowns"].pop()
+        p = os.path.join(self.root, "a.json")
+        dump(ans, p)
+        llmq.main(["--root", self.root, "answer", "hengrui", "segments-2025-FY", p])
+        sg = self.run_update(ctx, recs, Result("hengrui"))[0]["segments"]
+        self.assertEqual(sg["status"], "none")
+        self.assertIn("原文里没有", sg["problems"][0])
+
+    def test_gpt_when_available(self):
+        from agent.adapters.base import Result
+        from agent.core import llmq
+
+        class G:
+            available, calls = True, 0
+
+            def respond(self, *a, **kw):
+                G.calls += 1
+                return {"data": hengrui_answer()}
+        ctx, recs = FakeCtx(self.root, G()), self.records()
+        sg = self.run_update(ctx, recs, Result("hengrui"))[0]["segments"]
+        self.assertEqual((sg["status"], sg["by"], G.calls), ("ok", "GPT", 1))
+        self.assertEqual(llmq.list_asks(self.root), [])
+
+    def test_backtest_does_not_queue(self):
+        from agent.core import llmq
+        ctx = FakeCtx(self.root)
+        ctx.llm_queue = False
+        with self.assertRaises(llmq.Pending):
+            llmq.ask(ctx, "x", "k", "t", "i", "{}", {"type": "object"})
+        self.assertEqual(llmq.list_asks(self.root), [])
+
+    def test_schema_check(self):
+        from agent.core import llmq
+        self.assertEqual(llmq.check_schema(hengrui_answer(), SG.SCHEMA), [])
+        errs = llmq.check_schema({"breakdowns": [{"axis": "x", "unit": 1}]}, SG.SCHEMA)
+        self.assertTrue(any("axis" in e for e in errs) and any("unit" in e for e in errs) and any("缺少" in e for e in errs))
+
+
 class TestQuota(unittest.TestCase):
     def test_exhausted_credits_stop_calls(self):
         """OpenAI 额度用完（429 credit_balance_exhausted）：不重试，之后这次运行不再调用。"""

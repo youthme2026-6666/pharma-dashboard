@@ -459,10 +459,13 @@ class TestEndToEnd(unittest.TestCase):
     def test_innovent_with_gpt(self):
         co = RG.get(self.reg, "innovent")
         src = FakeSource(["innovent_2025fy_ann", "innovent_2026h1_ann"], "ifrs", "HK")
-        res = P.run_update(co, self.ctx(), src)                     # 没有 GPT：暂缓，不算错
+        res = P.run_update(co, self.ctx(), src)                     # 没有 GPT：排队等回答，暂缓，不算错
         self.assertTrue(res.ok)
         self.assertTrue(any("GPT" in w for w in res.warnings), res.warnings)
         self.assertEqual(res.rows, {})
+        from agent.core import llmq
+        asks = llmq.list_asks(self.tmp)
+        self.assertEqual(sorted(a[1] for a in asks), ["mapping-2025-FY-ann-1", "mapping-2026-H1-ann-1"])
         class Broke(FakeGPT):                                       # OpenAI 额度用完：暂缓，不算程序异常
             def respond(self, *a, **kw):
                 from agent.pipeline.gpt import GPTError
@@ -470,10 +473,24 @@ class TestEndToEnd(unittest.TestCase):
         res = P.run_update(co, self.ctx(Broke()), src)
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("额度用完" in w for w in res.warnings), res.warnings)
+        # Claude 会话回答其中一份（这里用假 GPT 的回答代替），下次运行没有 GPT 也能核对后写入
+        k = "mapping-2026-H1-ann-1"
+        with open(os.path.join(self.tmp, "state", "innovent", "llm", k + ".ask.json"), encoding="utf-8") as f:
+            q = json.load(f)
+        ansf = os.path.join(self.tmp, "ans.json")
+        with open(ansf, "w", encoding="utf-8") as f:
+            json.dump(FakeGPT().respond(q["instructions"], q["input"])["data"], f)
+        self.assertEqual(llmq.main(["--root", self.tmp, "answer", "innovent", k, ansf, "--by", "Claude"]), 0)
+        res = P.run_update(co, self.ctx(), src)
+        self.assertTrue(res.ok, res.errors)
+        recs = P.load_records(self.ctx(), "innovent")
+        self.assertEqual(recs["2026-H1-ann"]["status"], "ok")
+        self.assertIn("Claude 对照", recs["2026-H1-ann"]["mapping_source"])
+        self.assertEqual([a[1] for a in llmq.list_asks(self.tmp)], ["mapping-2025-FY-ann-1"])   # 用完的删掉，另一份还在排队
         gpt = FakeGPT()
         res = P.run_update(co, self.ctx(gpt), src)
         self.assertTrue(res.ok, res.errors)
-        self.assertEqual(len(gpt.calls), 2)                       # 两份公告版式不同，各问一次
+        self.assertEqual(len(gpt.calls), 1)                       # 剩下那份问 GPT（两份公告版式不同）
         self.assertNotIn("cashflow", gpt.calls[0]["statements"])
         st = self.write(co, res)
         inc = {(r["fiscal_year"], r["fiscal_period"]): r for r in st.rows["income"]}
