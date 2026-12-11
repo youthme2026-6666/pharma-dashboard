@@ -1,0 +1,85 @@
+{
+ "key": "segments-2024-H1-rep",
+ "company": "microport",
+ "task": "cn_segments",
+ "created": "2026-12-11",
+ "instructions": "你会收到一家中国医药公司定期报告（年报、中报或业绩公告）里的几页文字（每页前面标了页码），以及这份报告本期的营业收入（百万元）。请找出本期（本报告期，不是上年同期，也不是累计到别的期间）营业收入的拆分表，每个方向最多一张：product = 按产品、产品类别、治疗领域或收入类型（例如药品销售、授权收入、研发服务）；segment = 按经营分部；geography = 按地区。只抄表，不要计算：name 照抄表里的名称（中文表抄中文，英文表抄英文）；value 照抄本期那一列的数字原文（保留千分位逗号、小数点和括号）；unit 照抄表头或表旁边写的金额单位原文（例如“单位：元”“人民币千元”“RMB'000”“RMB million”）；合计行、小计行不要放进 items（合计数照抄到 total，没有合计行就留空）；不要自己补“其他”；scope：表只包括主营业务时写 main_business（A 股“主营业务分产品情况”之类），包括全部营业收入时写 total；page 写表所在的页码。每个 item 另给 name_en（英文译名，只用英文字母，不要照抄中文）和 name_zh（中文名）。同一方向有几张表时选最细、又覆盖全部收入的那张；只有成本、毛利、产量、销量的表不要。找不到就返回空的 breakdowns。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "breakdowns"
+  ],
+  "properties": {
+   "breakdowns": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "axis",
+      "unit",
+      "scope",
+      "total",
+      "page",
+      "items"
+     ],
+     "properties": {
+      "axis": {
+       "type": "string",
+       "enum": [
+        "product",
+        "segment",
+        "geography"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      },
+      "scope": {
+       "type": "string",
+       "enum": [
+        "total",
+        "main_business"
+       ]
+      },
+      "total": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "name_en",
+         "name_zh",
+         "value"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "name_en": {
+          "type": "string"
+         },
+         "name_zh": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "{\"company\": \"微创医疗 MicroPort Scientific\", \"document\": \"2024 INTERIM REPORT\", \"period_end\": \"2024-06-30\", \"months\": 6, \"revenue_million\": 558.702, \"pages\": [{\"page\": 54, \"text\": \"MICROPORT SCIENTIFIC      •     INTERIM REPORT 2024\\n52\\nNOTES TO THE UNAUDITED INTERIM FINANCIAL REPORT\\n(Expressed in United States dollars unless otherwise indicated)\\n2 CHANGES IN ACCOUNTING POLICIES /parenleft.capCONTINUED/parenright.cap\\nAmendments to HKFRS 16, Leases: Lease liability in a sale and leaseback\\nThe amendments clarify how an entity accounts for a sale and leaseback after the date of the transaction. The amendments require the seller-\\nlessee to apply the general requirements for subsequent accounting of the lease liability in such a way that it does not recognise any gain or \\nloss relating to the right of use it retains. A seller-lessee is required to apply the amendments retrospectively to sale and leaseback transactions \\nentered into after the date of initial application. The amendments do not have a material impact on these financial statements.\\nAmendments to HKAS 7, Statement of cash flows and HKFRS 7, Financial instruments: Disclosures – \\nSupplier finance arrangements\\nThe amendments introduce new disclosure requirements to enhance transparency of supplier finance arrangements and their effects on an \\nentity's liabilities, cash flows and exposure to liquidity risk. The amendments do not have a material impact on disclosure as the Group has not \\nentered into any supplier finance arrangements.\\n3 REVENUE AND SEGMENT REPORTING\\nThe Group manages its business by divisions, which are organised by a mixture of both lines of business (products and services) and \\ngeography. In a manner consistent with the way in which information is reported internally to the Group's most senior executive management \\nfor the purposes of resource allocation and performance assessment, the Group has identified a number of reportable segments. No operating \\nsegments have been aggregated to form the following reportable segments.\\n(a) Disaggregation of revenue\\nDisaggregation of revenue from contracts with customers by major products or service lines and geographical location of customers is as \\nfollows:\\nSix months ended 30 June\\n2024 2023\\nUS$'000 US$'000  \\nRevenue from contracts with customers within the scope of HKFRS 15\\nDisaggregated by major products or service lines\\n– Sales of medical devices 549,546 472,745\\n– Others 6,611 6,328  \\n556,157 479,073\\nRevenue from other sources  2,545 3,532  \\n558,702 482,605  \"}, {\"page\": 55, \"text\": \"53\\nMICROPORT SCIENTIFIC      •     INTERIM REPORT 2024 MICROPORT SCIENTIFIC      •     INTERIM REPORT 2024\\nNOTES TO THE UNAUDITED INTERIM FINANCIAL REPORT\\n(Expressed in United States dollars unless otherwise indicated)\\n3 REVENUE AND SEGMENT REPORTING /parenleft.capCONTINUED/parenright.cap\\n(a) Disaggregation of revenue (continued)\\nSix months ended 30 June\\n2024 2023\\nUS$'000 US$'000  \\nDisaggregated by geographical location of external customers\\n– the People's Republic of China (the \\\"PRC\\\") (country of domicile) 305,978 248,179  \\n– North America 47,082 50,354\\n– Europe 145,340 132,128\\n– Asia (excluding the PRC) 37,837 34,078\\n– South America 13,453 11,052\\n– Others 9,012 6,814  \\n252,724 234,426  \\n558,702 482,605  \\nThe geographical analysis above includes property rental income from external customers in the PRC and the United States of America \\n(the \\\"US\\\") for the six months ended 30 June 2024 of US$2,048,000 (six months ended 30 June 2023: US$3,259,000).\\nDisaggregation of revenue from contracts with customers by the timing of revenue recognition is disclosed in note 3(b).\"}, {\"page\": 56, \"text\": \"MICROPORT SCIENTIFIC      •     INTERIM REPORT 2024\\n54\\nNOTES TO THE UNAUDITED INTERIM FINANCIAL REPORT\\n(Expressed in United States dollars unless otherwise indicated)\\n3 REVENUE AND SEGMENT REPORTING /parenleft.capCONTINUED/parenright.cap\\n(b) Information about profit or loss, assets and liabilities\\nDisaggregation of revenue from contracts with customers by timing of revenue recognition, as well as information regarding the \\nGroup's reportable segments as provided to the Group's most senior executive management for the purposes of resource allocation \\nand assessment of segment performance for the period is set out below:\\nSix months ended 30 June 2024 \\nCardiovascular\\ndevices \\nbusiness\\nOrthopedics\\ndevices \\nbusiness\\nCardiac rhythm \\nmanagement \\nbusiness\\nEndovascular \\nand peripheral\\nvascular \\ndevices \\nbusiness\\nNeurovascular\\ndevices \\nbusiness\\nStructural\\nheart disease\\nbusiness\\nSurgical\\nrobot\\nbusiness\\nSurgical\\ndevices\\nbusiness Others# Total\\nUS$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000          \\nDisaggregated by timing of \\nrevenue recognition\\nPoint in time 92,557 125,882 108,631 110,376 57,127 31,106 9,820 4,303 11,499 551,301\\nOver time 722 402 4,723 – – – 133 – 1,421 7,401          \\nRevenue from external customers 93,279 126,284 113,354 110,376 57,127 31,106 9,953 4,303 12,920 558,702\\nInter-segment revenue 4,728 523 7 332 275 278 4,007 268 800 11,218          \\nReportable segment revenue 98,007 126,807 113,361 110,708 57,402 31,384 13,960 4,571 13,720 569,920          \\nReportable segment net profit/(loss) 3,388 (16,573) (41,149) 56,123 19,694 (7,675) (39,394) (18,191) (22,587) (66,364)          \\nAt 30 June 2024 \\nCardiovascular\\ndevices \\nbusiness\\nOrthopedics\\ndevices \\nbusiness\\nCardiac rhythm \\nmanagement \\nbusiness\\nEndovascular \\nand peripheral \\nvascular \\ndevices \\nbusiness\\nNeurovascular\\ndevices \\nbusiness\\nStructural\\nheart disease\\nbusiness\\nSurgical\\nrobot\\nbusiness\\nSurgical\\ndevices\\nbusiness Others# Total\\nUS$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000          \\nReportable segment assets 584,689 529,679 361,326 634,735 291,845 350,426 157,558 85,920 543,139 3,539,317\\nReportable segment liabilities 319,118 413,144 481,758 64,394 46,845 36,270 119,642 104,493 165,802 1,751,466          \"}, {\"page\": 57, \"text\": \"55\\nMICROPORT SCIENTIFIC      •     INTERIM REPORT 2024 MICROPORT SCIENTIFIC      •     INTERIM REPORT 2024\\nNOTES TO THE UNAUDITED INTERIM FINANCIAL REPORT\\n(Expressed in United States dollars unless otherwise indicated)\\n3 REVENUE AND SEGMENT REPORTING /parenleft.capCONTINUED/parenright.cap\\n(b) Information about profit or loss, assets and liabilities (continued)\\nSix months ended 30 June 2023 (Re-presented) (Note) \\nCardiovascular\\ndevices \\nbusiness\\nOrthopedics\\ndevices \\nbusiness\\nCardiac rhythm \\nmanagement \\nbusiness\\nEndovascular \\nand peripheral\\nvascular \\ndevices \\nbusiness\\nNeurovascular\\ndevices \\nbusiness\\nStructural\\nheart disease\\nbusiness\\nSurgical\\nrobot\\nbusiness\\nSurgical\\ndevices\\nbusiness Others# Total\\nUS$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000          \\nDisaggregated by timing of \\nrevenue recognition\\nPoint in time 81,107 115,293 103,303 88,985 42,614 25,035 4,895 3,121 8,392 472,745\\nOver time 1,465 568 4,969 – – – – – 2,858 9,860          \\nRevenue from external customers 82,572 115,861 108,272 88,985 42,614 25,035 4,895 3,121 11,250 482,605\\nInter-segment revenue 7,230 496 98 183 145 228 1,888 361 – 10,629          \\nReportable segment revenue 89,802 116,357 108,370 89,168 42,759 25,263 6,783 3,482 11,250 493,234          \\nReportable segment net profit/(loss) 893 (26,503) (48,927) 39,512 8,376 (25,264) (77,848) (9,446) (32,629) (171,836)          \\nAt 31 December 2023 (Re-presented) (Note) \\nCardiovascular\\ndevices \\nbusiness\\nOrthopedics\\ndevices \\nbusiness\\nCardiac rhythm \\nmanagement \\nbusiness\\nEndovascular \\nand peripheral \\nvascular \\ndevices \\nbusiness\\nNeurovascular\\ndevices \\nbusiness\\nStructural\\nheart disease\\nbusiness\\nSurgical\\nrobot\\nbusiness\\nSurgical\\ndevices\\nbusiness Others# Total\\nUS$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000          \\nReportable segment assets 600,417 528,697 394,871 599,250 276,821 383,485 201,498 98,459 510,891 3,594,389\\nReportable segment liabilities 291,037 431,171 461,700 53,413 45,114 42,271 129,499 117,093 158,330 1,729,628          \\nNote: The comparative information of segment reporting has been re-presented to reflect the changes in allocation of resources and assessment of \\nperformance.\\n# Revenues and results from segments below the quantitative thresholds are mainly attributable to non-vascular interventional devices business, \\nfermentation-based active pharmaceutical ingredients business, medical imaging business and electrophysiology devices business, etc. None of \\nthose segments individually met any of the quantitative thresholds for reportable segments.\"}, {\"page\": 58, \"text\": \"MICROPORT SCIENTIFIC      •     INTERIM REPORT 2024\\n56\\nNOTES TO THE UNAUDITED INTERIM FINANCIAL REPORT\\n(Expressed in United States dollars unless otherwise indicated)\\n3 REVENUE AND SEGMENT REPORTING /parenleft.capCONTINUED/parenright.cap\\n(c) Reconciliations of reportable segment profit or loss\\nSix months ended 30 June\\n2024 2023\\nUS$'000 US$'000  \\nSegments total net loss (66,364) (171,836)\\nShare awards scheme (2,435) (4,241)\\nOther equity-settled share-based payment expenses (7,808) (6,729)\\nUnallocated exchange loss (5,903) (1,730)\\nInterest on convertible bonds issued by the Company (13,762) (8,208)\\nGain on disposal of subsidiaries 6,922 2,845\\nGain on deemed disposal of interests in equity-accounted investees – 5,437\\nUnallocated expenses, net (17,324) (35,459)  \\nConsolidated loss for the period (106,674) (219,921)  \\n4 OTHER NET INCOME\\nSix months ended 30 June\\n2024 2023\\nUS$'000 US$'000  \\nGovernment grants 9,163 10,842\\nInterest income on financial assets carried at amortised cost 11,705 15,871\\nNet loss on disposal of property, plant and equipment (note 8) (1,075) (5,492)\\nNet foreign exchange loss (11,801) (2,077)\\nNet realised and unrealised loss on financial instruments carried at FVPL (12,458) (6,086)\\nGain on repurchase of convertible bonds – 2,948\\nOthers 4,398 1,033  \\n(68) 17,039  \\nMajority of the government grants are subsidies received from government for the encouragement of research and development projects.\"}]}"
+}

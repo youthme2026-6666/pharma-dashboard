@@ -1,0 +1,55 @@
+{
+ "v": 2,
+ "series": "sarepta:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312526449822/srpt-ex99_1.htm",
+  "title": "8-K 业绩公告（2026-11-05）",
+  "date": "2026-11-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:28:17Z"
+ },
+ "chars": 57861,
+ "chunks": 3,
+ "dropped": {
+  "引用不在原文里": 2
+ },
+ "rows": [
+  {
+   "asset": "SRP-1003",
+   "asset_raw": "SRP-1003",
+   "indication": "DM1",
+   "quote": "SRP-1003 demonstrates robust nuclear DMPK knockdown in DM1: New preclinical data presented at the 2026 Oligonucleotide Therapeutics Society Annual Meeting demonstrated that SRP-1003 reduced pathogenic DMPK mRNA in both the nucleus and cytoplasm in a dose-dependent manner, achieving comparable knockdown in each compartment.",
+   "event": "other",
+   "note": "新临床前数据显示SRP-1003在DM1中显著敲低DMPK。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "SRP-1003",
+   "indication": "DM1",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "公司为DM1项目筹备三期临床及申报路径。",
+   "quote": "DM1 and FSHD programs advancing toward MAD data in fourth quarter of 2026 and preparing for late-stage development: Multiple ascending dose data from SRP-1003 and SRP-1001 are expected in the fourth quarter of 2026... Sarepta is actively preparing for Phase 3 development in both programs",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "SRP-1001",
+   "indication": "FSHD",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "",
+   "note": "公司为FSHD项目筹备三期临床及申报路径。",
+   "quote": "DM1 and FSHD programs advancing toward MAD data in fourth quarter of 2026 and preparing for late-stage development: Multiple ascending dose data from SRP-1003 and SRP-1001 are expected in the fourth quarter of 2026... Sarepta is actively preparing for Phase 3 development in both programs",
+   "why": "引用不在原文里"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "v": 2,
+ "series": "arrowhead:ms",
+ "kind": "milestones",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000077/arwr-202611128kex991.htm",
+  "title": "8-K 业绩公告（2026-11-12）",
+  "date": "2026-11-12",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:23:34Z"
+ },
+ "chars": 20802,
+ "chunks": 1,
+ "dropped": {
+  "时间说法里没有年份": 2,
+  "适应证不在引用里": 1
+ },
+ "rows": [
+  {
+   "asset": "plozasiran",
+   "asset_raw": "plozasiran",
+   "indication": "sHTG",
+   "region": "U.S.",
+   "quote": "Submitted sNDA to FDA for plozasiran and preparing for a potential U.S. launch in sHTG in the second quarter of 2027, pending successful regulatory filing, review, and approval.",
+   "milestone": "launch",
+   "when": "the second quarter of 2027"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "plozasiran",
+   "indication": "sHTG",
+   "milestone": "filing",
+   "when": "in the future",
+   "region": "",
+   "trial": "",
+   "quote": "The Company also plans to seek marketing authorization for plozasiran in sHTG from additional global regulatory authorities with submissions planned in the future.",
+   "why": "时间说法里没有年份"
+  },
+  {
+   "asset": "zodasiran",
+   "indication": "homozygous familial hypercholesterolemia (HoFH)",
+   "milestone": "readout",
+   "when": "mid-2027",
+   "region": "",
+   "trial": "YOSEMITE",
+   "quote": "The Company anticipates that YOSEMITE will be completed in mid-2027 and, pending successful clinical results, intends to seek regulatory approval in multiple geographies thereafter.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "zodasiran",
+   "indication": "homozygous familial hypercholesterolemia (HoFH)",
+   "milestone": "filing",
+   "when": "thereafter",
+   "region": "",
+   "trial": "YOSEMITE",
+   "quote": "The Company anticipates that YOSEMITE will be completed in mid-2027 and, pending successful clinical results, intends to seek regulatory approval in multiple geographies thereafter.",
+   "why": "时间说法里没有年份"
+  }
+ ]
+}

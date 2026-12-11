@@ -1,0 +1,96 @@
+{
+ "v": 2,
+ "series": "beone:ms",
+ "kind": "milestones",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026070469/exhibit991-q32026earningsr.htm",
+  "title": "8-K 业绩公告（2026-11-05）",
+  "date": "2026-11-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:23:56Z"
+ },
+ "chars": 37605,
+ "chunks": 4,
+ "dropped": {
+  "药名不在引用和前文里": 1
+ },
+ "rows": [
+  {
+   "asset": "BRUKINSA",
+   "asset_raw": "BRUKINSA",
+   "indication": "the treatment of adult patients with first-line MCL",
+   "region": "JP",
+   "quote": "BRUKINSA | | | •Regulatory submission in Japan for the treatment of adult patients with first-line MCL. | | | Q4 2026",
+   "milestone": "filing",
+   "when": "Q4 2026"
+  },
+  {
+   "asset": "TEVIMBRA",
+   "asset_raw": "TEVIMBRA",
+   "indication": "the treatment of adult patients with first-line HER2-positive GEA in combination with ZIIHERA and chemotherapy",
+   "region": "CN",
+   "quote": "TEVIMBRA | | | •China regulatory action for the treatment of adult patients with first-line HER2-positive GEA in combination with ZIIHERA and chemotherapy. | | | 1H 2027",
+   "milestone": "decision",
+   "when": "1H 2027"
+  },
+  {
+   "asset": "ZIIHERA",
+   "asset_raw": "ZIIHERA",
+   "indication": "the treatment of adult patients with first-line HER2-positive GEA in combination with chemotherapy, with or without TEVIMBRA",
+   "region": "CN",
+   "quote": "ZIIHERA | | | •China regulatory action for the treatment of adult patients with first-line HER2-positive GEA in combination with chemotherapy, with or without TEVIMBRA. | | | 1H 2027",
+   "milestone": "decision",
+   "when": "1H 2027"
+  },
+  {
+   "asset": "Tacabrutideg(BGB-16673)",
+   "asset_raw": "Tacabrutideg(BGB-16673)",
+   "indication": "the treatment of adult patients with R/R CLL",
+   "quote": "Tacabrutideg(BGB-16673) | | | •Phase 2 potential submission for the treatment of adult patients with R/R CLL. | | | Mid 2027",
+   "milestone": "other",
+   "when": "Mid 2027"
+  },
+  {
+   "asset": "BGB-B2033 (GPC3x4-1BB bispecific antibody)",
+   "asset_raw": "BGB-B2033 (GPC3x4-1BB bispecific antibody)",
+   "indication": "second-line or later hepatocellular carcinoma",
+   "trial": "GroundBBreaker-301",
+   "quote": "BGB-B2033 (GPC3x4-1BB bispecific antibody) | | | •GroundBBreaker-301 Phase 3 study initiation in second-line or later hepatocellular carcinoma. | | | Q4 2026",
+   "milestone": "start",
+   "when": "Q4 2026"
+  },
+  {
+   "asset": "BGB-B2033 (GPC3x4-1BB bispecific antibody)",
+   "asset_raw": "BGB-B2033 (GPC3x4-1BB bispecific antibody)",
+   "indication": "first-line hepatocellular carcinoma",
+   "trial": "GroundBBreaker-302",
+   "quote": "•GroundBBreaker-302 pivotal Phase 3 study initiation in first-line hepatocellular carcinoma | | | 1H 2027",
+   "milestone": "start",
+   "when": "1H 2027"
+  },
+  {
+   "asset": "BRUKINSA",
+   "asset_raw": "BRUKINSA",
+   "indication": "the treatment of adult patients with CLL in low- and middle-income countries",
+   "quote": "Announced the renewal of a partnership with the BeOne Care Foundation and The Max Foundation, a leading global health nonprofit organization, to expand access to BRUKINSA for the treatment of adult patients with CLL in low- and middle-income countries through 2028.",
+   "milestone": "other",
+   "when": "through 2028"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "Tacabrutideg(BGB-16673) + BEQALZI",
+   "indication": "R/R CLL",
+   "milestone": "start",
+   "when": "1H 2027",
+   "region": "",
+   "trial": "CaDAnCe-306",
+   "quote": "•CaDAnCe-306: Phase 3 study initiation for R/R CLL in combination with BEQALZI | | | 1H 2027",
+   "why": "药名不在引用和前文里"
+  }
+ ]
+}

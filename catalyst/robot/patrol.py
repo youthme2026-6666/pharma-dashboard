@@ -22,7 +22,8 @@ DATA_JSON = os.path.join(ROOT, "dist", "catalysts.json")
 OUT_JSON = os.path.join(ROOT, "dist", "inspect_report.json")
 OUT_MD = os.path.join(ROOT, "dist", "inspect_report.md")
 OUT_ISSUE = os.path.join(ROOT, "dist", "inspect_issue.md")
-AREA = {"page": "页面", "fin": "经营", "prod": "产品", "cash": "资金", "pipe": "管线", "ev": "揭晓", "drug": "药物详情", "product": "产品详情", "event": "揭晓面板"}
+AREA = {"page": "页面", "fin": "经营", "prod": "产品", "cash": "资金", "pipe": "管线", "ev": "揭晓", "drug": "药物详情", "product": "产品详情",
+        "asset": "管线资产详情", "event": "揭晓面板"}
 
 
 def load_rules():
@@ -47,6 +48,19 @@ class Report:
 
 async def text_of(pg, sel):
     return await pg.evaluate("s => { const n = document.querySelector(s); return n ? n.innerText : null; }", sel)
+
+
+def small_revenue(fin, rules):
+    """近四季（或近两个半年、最近一年）营收合计折合不到 prod_min_revenue_musd 百万美元，例如还没有产品上市的生物技术公司：
+    产品拆分本来就没有，不算缺失（只记信息）。日元等大面额币种按汇率粗换；没有财报的不算（财报缺失另报）。"""
+    if not fin or not (fin.get("inc") or {}).get("revenue"):
+        return False
+    n = {"Q": 4, "H": 2}.get(fin.get("per"), 1)
+    xs = [x for x in fin["inc"]["revenue"][-n:] if x is not None]
+    if not xs:
+        return True                 # 有财报、但没有营收这一行：还没有收入
+    per_usd = rules.get("fx_per_usd", {}).get(fin.get("ccy") or "USD", 1.0)
+    return sum(xs) / per_usd < rules.get("prod_min_revenue_musd", 100)
 
 
 async def click_and_wait(pg, sel, check_js, ms):
@@ -109,9 +123,10 @@ async def inspect(only=None):
                         rep.add("error", cid, tab, "页面上出现了“%s”" % bad, where, name)
                 empties = await pg.evaluate("Array.from(document.querySelectorAll('#card [data-empty]')).map(n => n.dataset.empty)")
                 if tab in need and tab != "ov":
+                    small = tab == "prod" and small_revenue(data.get("fin", {}).get(cid), rules)
                     for e in empties:
-                        lvl = "info" if e.startswith("过去一年") else "gap"
-                        rep.add(lvl, cid, tab, e, where, name)
+                        lvl = "info" if e.startswith("过去一年") or small else "gap"
+                        rep.add(lvl, cid, tab, e + ("（营收很少，没有产品拆分不算缺）" if small else ""), where, name)
                 if tab == "prod":
                     prods = await pg.evaluate("Array.from(document.querySelectorAll('#card [data-co-prod]')).map(n => n.dataset.coProd)")
                     for i, m in enumerate(prods):
@@ -151,6 +166,25 @@ async def inspect(only=None):
                         for bad in rules["bad_text"]:
                             if bad in det:
                                 rep.add("error", cid, "drug", "药“%s”详情里出现了“%s”" % (d["n"], bad), dw, name)
+                        await pg.click("#card .coback")
+                        await pg.wait_for_function("() => !!document.querySelector('#card [data-co-sec]')", timeout=rules["max_click_ms"])
+                if tab == "pipe":
+                    # 还没归并到药物库的资产（申报原文）：抽几个点开，看详情打得开、有适应证和出处
+                    xas = await pg.evaluate("Array.from(document.querySelectorAll('#card [data-co-asset]')).map(n => n.dataset.coAsset)")
+                    for aid in xas[:rules.get("asset", {}).get("click_per_company", 3)]:
+                        aw = "#companies/c-%s/x-%s" % (cid.lower(), aid)
+                        ok = await click_and_wait(pg, '#card [data-co-asset="%s"]' % aid.replace('"', '\\"'), "() => !!document.querySelector('#card .coback')", rules["max_click_ms"])
+                        if ok is None:
+                            rep.add("error", cid, "asset", "点管线资产“%s”没有打开详情" % aid, aw, name)
+                            continue
+                        det = await text_of(pg, "#card") or ""
+                        if "没找到这个资产" in det:
+                            rep.add("error", cid, "asset", "管线资产“%s”详情打不开（数据对不上）" % aid, aw, name)
+                        elif not await pg.query_selector("#card .copr a"):
+                            rep.add("gap", cid, "asset", "管线资产“%s”没有带出处的适应证" % aid, aw, name)
+                        for bad in rules["bad_text"]:
+                            if bad in det:
+                                rep.add("error", cid, "asset", "管线资产“%s”详情里出现了“%s”" % (aid, bad), aw, name)
                         await pg.click("#card .coback")
                         await pg.wait_for_function("() => !!document.querySelector('#card [data-co-sec]')", timeout=rules["max_click_ms"])
             # 揭晓：点几条，看事件面板有没有标题和时间

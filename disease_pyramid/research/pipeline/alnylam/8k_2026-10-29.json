@@ -1,0 +1,151 @@
+{
+ "v": 2,
+ "series": "alnylam:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000074/alny2026q3earningsrelease.htm",
+  "title": "8-K 业绩公告（2026-10-29）",
+  "date": "2026-10-29",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:23:35Z"
+ },
+ "chars": 42487,
+ "chunks": 4,
+ "dropped": {
+  "适应证不在引用里": 2,
+  "引用不在原文里": 2,
+  "阶段原文不在引用和前面的表头里": 1
+ },
+ "rows": [
+  {
+   "asset": "vutrisiran",
+   "asset_raw": "vutrisiran",
+   "indication": "ATTR-CM",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "HELIOS-B",
+   "quote": "Presented new analyses from the HELIOS-B Phase 3 clinical trial of vutrisiran in patients with ATTR-CM at the European Society of Cardiology (ESC) Congress 2026.",
+   "event": "other",
+   "note": "公布HELIOS-B三期试验新的亚组与汇总分析。"
+  },
+  {
+   "asset": "brezosiran (ALN-HTT02)",
+   "asset_raw": "brezosiran (ALN-HTT02)",
+   "indication": "Huntington's disease",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Reported initial data at the European Huntington's Disease Network Clinical Research Congress from the Phase 1 clinical trial of brezosiran (ALN-HTT02) in patients with Huntington's disease.",
+   "event": "readout+",
+   "note": "公布一期试验初步阳性数据，显示良好靶点抑制。"
+  },
+  {
+   "asset": "brezosiran (ALN-HTT02)",
+   "asset_raw": "brezosiran (ALN-HTT02)",
+   "indication": "Huntington's disease",
+   "quote": "The Company plans to initiate a placebo-controlled pivotal study in 2027, pending regulatory alignment, to evaluate the ability of brezosiran to slow disease progression in adults with Huntington's disease.",
+   "event": "other",
+   "note": "计划在取得监管一致后于2027年启动关键性研究。"
+  },
+  {
+   "asset": "mivelsiran",
+   "asset_raw": "mivelsiran",
+   "indication": "Down syndrome-associated Alzheimer's disease",
+   "phase": "Phase 2",
+   "phase_raw": "Phase 2",
+   "quote": "Initiated a Phase 2 clinical trial in patients with Down syndrome-associated Alzheimer's disease.",
+   "event": "start",
+   "note": "启动针对唐氏综合征相关阿尔茨海默病的二期试验。"
+  },
+  {
+   "asset": "mivelsiran",
+   "asset_raw": "mivelsiran",
+   "indication": "early-onset Alzheimer's disease",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Shared additional Phase 1 data in early-onset Alzheimer's disease at the Alzheimer's Association International Conference (AAIC) 2026.",
+   "event": "other",
+   "note": "在AAIC 2026分享早发阿尔茨患者一期安全与药效数据。"
+  },
+  {
+   "asset": "ALN-5288",
+   "asset_raw": "ALN-5288",
+   "indication": "Alzheimer's disease and tauopathies",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Presented preclinical data and Phase 1 design details at AAIC 2026 for ALN-5288, an investigational RNAi therapeutic targeting microtubule-associated protein tau (MAPT) for Alzheimer's disease and tauopathies.",
+   "event": "other",
+   "note": "在AAIC 2026介绍ALN-5288的临床前数据和一期设计。"
+  },
+  {
+   "asset": "ALN-6400",
+   "asset_raw": "ALN-6400",
+   "indication": "bleeding disorders",
+   "phase": "Phase 1",
+   "phase_raw": "Phase 1",
+   "quote": "Alnylam also announced today that it will share Phase 1 healthy volunteer data for ALN-6400, an investigational RNAi therapeutic in development for bleeding disorders, at the 2026 American Society of Hematology (ASH) Annual Meeting and Exposition, being held December 12-15 in New Orleans.",
+   "event": "other",
+   "note": "将于ASH 2026公布ALN-6400一期健康志愿者数据。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "nucresiran",
+   "indication": "ATTR-CM",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 3",
+   "trial": "TRITON-CM",
+   "note": "宣布TRITON-CM三期试验扩大入组至约2250例。",
+   "quote": "The Company is expanding target enrollment from 1,750 to approximately 2,250 patients.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "mivelsiran",
+   "indication": "cerebral amyloid angiopathy (CAA)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "cAPPricorn-1",
+   "note": "完成cAPPricorn-1二期CAA患者试验入组。",
+   "quote": "Completed enrollment in the cAPPricorn-1 Phase 2 clinical trial in patients with CAA.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "ALN-6400",
+   "indication": "hereditary hemorrhagic telangiectasia (HHT)",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 2",
+   "trial": "",
+   "note": "预计在2027年2月随业绩公布二期HHT数据。",
+   "quote": "The Company now expects to announce clinical data from the Phase 2 trial of ALN-6400 in patients with hereditary hemorrhagic telangiectasia (HHT)...in conjunction with its fourth quarter and full year 2026 earnings call in February 2027.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "ALN-2232",
+   "indication": "obesity and weight management",
+   "event": "other",
+   "region": "",
+   "phase": "Phase 1",
+   "trial": "",
+   "note": "预计在2027年2月随业绩公布一期肥胖试验数据。",
+   "quote": "The Company now expects to announce clinical data...from the Phase 1 trial of ALN-2232 in obesity and weight management, in conjunction with its fourth quarter and full year 2026 earnings call in February 2027.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "cemdisiran",
+   "indication": "adult patients with generalized myasthenia gravis who are anti-acetylcholine receptor antibody-positive",
+   "event": "other",
+   "region": "US",
+   "phase": "Filed",
+   "trial": "",
+   "note": "FDA已受理cemdisiran BLA，PDUFA日期为2026年11月。",
+   "quote": "The PDUFA target action date for cemdisiran, an investigational RNAi therapeutic for the treatment of adult patients with generalized myasthenia gravis who are anti-acetylcholine receptor antibody-positive, is in November 2026.",
+   "why": "阶段原文不在引用和前面的表头里"
+  }
+ ]
+}

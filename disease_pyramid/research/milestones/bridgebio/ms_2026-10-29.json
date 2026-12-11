@@ -1,0 +1,245 @@
+{
+ "v": 2,
+ "series": "bridgebio:ms",
+ "kind": "milestones",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000033/bbio-20260930xex991.htm",
+  "title": "8-K 业绩公告（2026-10-29）",
+  "date": "2026-10-29",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:24:34Z"
+ },
+ "chars": 46109,
+ "chunks": 3,
+ "dropped": {
+  "适应证不在引用里": 7,
+  "时间说法里没有年份": 4,
+  "时间说法不在引用里": 2
+ },
+ "rows": [
+  {
+   "asset": "Acoramidis",
+   "asset_raw": "Acoramidis",
+   "indication": "ATTR-CM",
+   "quote": "Acoramidis for ATTR-CM | | | Approved in U.S., EU, Japan, Switzerland, Brazil, U.K., and Australia | | | New data to be shared at AHA 2026",
+   "milestone": "readout",
+   "when": "AHA 2026"
+  },
+  {
+   "asset": "BBP-418",
+   "asset_raw": "BBP-418",
+   "indication": "LGMD2I/R9",
+   "region": "US",
+   "quote": "BBP-418 for LGMD2I/R9 has a November 27, 2026 PDUFA date, with Priority Review.",
+   "milestone": "decision",
+   "when": "November 27, 2026"
+  },
+  {
+   "asset": "Oral infigratinib",
+   "asset_raw": "Oral infigratinib",
+   "indication": "achondroplasia",
+   "region": "US",
+   "quote": "Oral infigratinib for achondroplasia has a February 4, 2027 PDUFA date, with Priority Review.",
+   "milestone": "decision",
+   "when": "February 4, 2027"
+  },
+  {
+   "asset": "Encaleret",
+   "asset_raw": "Encaleret",
+   "indication": "ADH1",
+   "region": "US",
+   "quote": "Encaleret for ADH1 has a May 8, 2027 PDUFA date, with Priority Review, and the MAA is under EMA review with potential EU approval in the second half of 2027.",
+   "milestone": "decision",
+   "when": "May 8, 2027"
+  },
+  {
+   "asset": "Encaleret",
+   "asset_raw": "Encaleret",
+   "indication": "ADH1",
+   "region": "EU",
+   "quote": "Encaleret for ADH1 has a May 8, 2027 PDUFA date, with Priority Review, and the MAA is under EMA review with potential EU approval in the second half of 2027.",
+   "milestone": "decision",
+   "when": "the second half of 2027"
+  },
+  {
+   "asset": "Encaleret",
+   "asset_raw": "Encaleret",
+   "indication": "chronic hypoparathyroidism",
+   "trial": "RECLAIM-HP",
+   "quote": "The first participant was dosed in RECLAIM-HP, the Phase 3 study for encaleret in chronic hypoparathyroidism. Topline data are expected in early 2028, representing a potential second indication in an estimated population of 200,000 patients in the U.S. and EU",
+   "milestone": "readout",
+   "when": "early 2028"
+  },
+  {
+   "asset": "Depleter (BBP-717)",
+   "asset_raw": "Depleter (BBP-717)",
+   "indication": "ATTR-CM",
+   "region": "US",
+   "quote": "Depleter (BBP-717) for ATTR-CM | | | Development candidate nomination | | | Submit IND to the FDA in 2027",
+   "milestone": "filing",
+   "when": "in 2027"
+  },
+  {
+   "asset": "BBP-418",
+   "asset_raw": "BBP-418",
+   "indication": "LGMD2I/R9",
+   "quote": "•The Company intends to initiate clinical studies of BBP-418 in LGMD2I/R9 for individuals who are less than 12 years of age in the first half of 2027, and in LGMD2M/R13 and LGMD2U/R20 in the near future.",
+   "milestone": "start",
+   "when": "the first half of 2027"
+  },
+  {
+   "asset": "oral infigratinib",
+   "asset_raw": "oral infigratinib",
+   "indication": "achondroplasia",
+   "region": "EU",
+   "quote": "•The Company submitted an MAA to the EMA for oral infigratinib in achondroplasia, which is now under review, with potential EU approval in the second half of 2027.",
+   "milestone": "decision",
+   "when": "the second half of 2027"
+  },
+  {
+   "asset": "BBP-717",
+   "asset_raw": "BBP-717",
+   "indication": "ATTR-CM",
+   "region": "US",
+   "quote": "•BridgeBio nominated BBP-717 as a development candidate. BBP-717 is a next-generation monoclonal antibody designed to deplete amyloid deposits in patients with ATTR-CM. The Company plans to submit an Investigational New Drug (IND) application to the FDA in 2027.",
+   "milestone": "filing",
+   "when": "in 2027"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "BBP-418",
+   "indication": "LGMD2I/R9",
+   "milestone": "filing",
+   "when": "the first half of 2028",
+   "region": "EU",
+   "trial": "",
+   "quote": "Based on interactions with EU national health authorities, the Company intends to submit an MAA to the EMA in the first half of 2028",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BBP-418",
+   "indication": "LGMD2I/R9",
+   "milestone": "launch",
+   "when": "upon FDA approval",
+   "region": "US",
+   "trial": "",
+   "quote": "BBP-418 for LGMD2I/R9 | | | PDUFA date set for November 27, 2026, with Priority Review | | | U.S. launch upon FDA approval",
+   "why": "时间说法里没有年份"
+  },
+  {
+   "asset": "Oral infigratinib",
+   "indication": "achondroplasia",
+   "milestone": "decision",
+   "when": "the second half of 2027",
+   "region": "EU",
+   "trial": "",
+   "quote": "The MAA is now under EMA review with potential EU approval in the second half of 2027.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "Oral infigratinib",
+   "indication": "achondroplasia",
+   "milestone": "launch",
+   "when": "upon FDA approval",
+   "region": "US",
+   "trial": "",
+   "quote": "Oral infigratinib for achondroplasia | | | PDUFA date set for February 4, 2027, with Priority Review; MAA submitted to EMA | | | U.S. launch upon FDA approval",
+   "why": "时间说法里没有年份"
+  },
+  {
+   "asset": "Encaleret",
+   "indication": "ADH1",
+   "milestone": "launch",
+   "when": "upon FDA approval",
+   "region": "US",
+   "trial": "",
+   "quote": "Encaleret for ADH1 | | | PDUFA date set for May 8, 2027, with Priority Review; MAA submitted to EMA | | | U.S. launch upon FDA approval",
+   "why": "时间说法里没有年份"
+  },
+  {
+   "asset": "Oral infigratinib",
+   "indication": "hypochondroplasia",
+   "milestone": "start",
+   "when": "",
+   "region": "",
+   "trial": "ACCEL",
+   "quote": "In hypochondroplasia, the Phase 2/3 ACCEL study is expanding to higher doses to find the optimal dose, supported by safety data from PROPEL 3 and PROPEL OLE",
+   "why": "时间说法不在引用里"
+  },
+  {
+   "asset": "Oral infigratinib",
+   "indication": "hypochondroplasia",
+   "milestone": "start",
+   "when": "",
+   "region": "",
+   "trial": "",
+   "quote": "Oral infigratinib for hypochondroplasia | | | Enrolling additional dose cohorts for Phase 2 study | | | Initiation of dosing in additional dose cohorts",
+   "why": "时间说法不在引用里"
+  },
+  {
+   "asset": "acoramidis",
+   "indication": "ATTR-CM",
+   "milestone": "readout",
+   "when": "upcoming",
+   "region": "",
+   "trial": "",
+   "quote": "•Additional data on the benefit of acoramidis for individuals with ATTR-CM will be shared at the upcoming American Heart Association (AHA) 2026 Scientific Sessions.",
+   "why": "时间说法里没有年份"
+  },
+  {
+   "asset": "BBP-418",
+   "indication": "LGMD2I/R9",
+   "milestone": "decision",
+   "when": "November 27, 2026",
+   "region": "US",
+   "trial": "",
+   "quote": "•On May 27, 2026, the FDA accepted the Company’s New Drug Application (NDA) for BBP-418 and granted Priority Review, assigning a Prescription Drug User Fee Act (PDUFA) target action date of November 27, 2026.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BBP-418",
+   "indication": "LGMD2I/R9",
+   "milestone": "filing",
+   "when": "the first half of 2028",
+   "region": "EU",
+   "trial": "FORTIFY",
+   "quote": "•After multiple positive, highly collaborative interactions with national health authorities in the European Union (EU), the Company intends to submit a Marketing Authorization Application (MAA) to the European Medicines Agency (EMA) in the first half of 2028.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "BBP-418",
+   "indication": "LGMD2I/R9",
+   "milestone": "readout",
+   "when": "late 2027/early 2028",
+   "region": "",
+   "trial": "FORTIFY",
+   "quote": "The MAA will be based on the final analysis of the Phase 3 FORTIFY study at Month 36, with topline results expected late 2027/early 2028.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "oral infigratinib",
+   "indication": "achondroplasia and hypochondroplasia",
+   "milestone": "decision",
+   "when": "February 4, 2027",
+   "region": "US",
+   "trial": "",
+   "quote": "•The FDA accepted the Company’s NDA for oral infigratinib and granted Priority Review, assigning a PDUFA target action date of February 4, 2027.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "encaleret",
+   "indication": "ADH1",
+   "milestone": "decision",
+   "when": "May 8, 2027",
+   "region": "US",
+   "trial": "",
+   "quote": "•The FDA accepted the Company’s NDA for encaleret and granted Priority Review, assigning a PDUFA target action date of May 8, 2027.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

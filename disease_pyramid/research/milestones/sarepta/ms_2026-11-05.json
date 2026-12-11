@@ -1,0 +1,82 @@
+{
+ "v": 2,
+ "series": "sarepta:ms",
+ "kind": "milestones",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312526449822/srpt-ex99_1.htm",
+  "title": "8-K 业绩公告（2026-11-05）",
+  "date": "2026-11-05",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:28:17Z"
+ },
+ "chars": 57861,
+ "chunks": 3,
+ "dropped": {
+  "时间说法里没有年份": 2,
+  "引用不在原文里": 2
+ },
+ "rows": [
+  {
+   "asset": "SRP-1003",
+   "asset_raw": "SRP-1003",
+   "indication": "DM1",
+   "quote": "DM1 and FSHD programs advancing toward MAD data in fourth quarter of 2026 and preparing for late-stage development: Multiple ascending dose data from SRP-1003 and SRP-1001 are expected in the fourth quarter of 2026, providing important insights including DMPK knockdown and splicing correction in DM1 and DUX4 knockdown in FSHD.",
+   "milestone": "readout",
+   "when": "the fourth quarter of 2026"
+  },
+  {
+   "asset": "SRP-1001",
+   "asset_raw": "SRP-1001",
+   "indication": "FSHD",
+   "quote": "DM1 and FSHD programs advancing toward MAD data in fourth quarter of 2026 and preparing for late-stage development: Multiple ascending dose data from SRP-1003 and SRP-1001 are expected in the fourth quarter of 2026, providing important insights including DMPK knockdown and splicing correction in DM1 and DUX4 knockdown in FSHD.",
+   "milestone": "readout",
+   "when": "the fourth quarter of 2026"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "SRP-1003",
+   "indication": "DM1",
+   "milestone": "readout",
+   "when": "by year end",
+   "region": "",
+   "trial": "",
+   "quote": "Upcoming multiple ascending dose data from SRP-1003 in DM1 and SRP-1001 in FSHD expected by year end; Company is actively preparing for Phase 3 development in both programs",
+   "why": "时间说法里没有年份"
+  },
+  {
+   "asset": "SRP-1001",
+   "indication": "FSHD",
+   "milestone": "readout",
+   "when": "by year end",
+   "region": "",
+   "trial": "",
+   "quote": "Upcoming multiple ascending dose data from SRP-1003 in DM1 and SRP-1001 in FSHD expected by year end; Company is actively preparing for Phase 3 development in both programs",
+   "why": "时间说法里没有年份"
+  },
+  {
+   "asset": "",
+   "indication": "DM1",
+   "milestone": "readout",
+   "when": "by the end of 2026",
+   "region": "",
+   "trial": "",
+   "quote": "...our expected plans and milestones, including upcoming data readouts for DM1 and FSHD by the end of 2026.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "",
+   "indication": "FSHD",
+   "milestone": "readout",
+   "when": "by the end of 2026",
+   "region": "",
+   "trial": "",
+   "quote": "...our expected plans and milestones, including upcoming data readouts for DM1 and FSHD by the end of 2026.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

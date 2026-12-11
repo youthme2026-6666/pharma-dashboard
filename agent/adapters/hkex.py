@@ -24,6 +24,7 @@ from .base import Result
 SOURCE_ZH = "港交所披露易"
 STYLE = "ifrs"
 MARKET = "HK"
+SEGMENTS = True          # 从年报、中报拆收入构成（cn_segments.py）
 BASE = "https://www1.hkexnews.hk"
 PREFIX = BASE + "/search/prefix.do?&callback=callback&lang=EN&type=A&name=%s&market=SEHK"
 SEARCH = BASE + "/search/titleSearchServlet.do?"

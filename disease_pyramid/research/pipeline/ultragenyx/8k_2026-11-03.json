@@ -1,0 +1,122 @@
+{
+ "v": 2,
+ "series": "ultragenyx:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526445342/rare-ex99_1.htm",
+  "title": "8-K 业绩公告（2026-11-03）",
+  "date": "2026-11-03",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:28:40Z"
+ },
+ "chars": 18342,
+ "chunks": 3,
+ "dropped": {
+  "适应证不在引用里": 2,
+  "阶段原文不在引用和前面的表头里": 2,
+  "引用不在原文里": 2
+ },
+ "rows": [
+  {
+   "asset": "GTX-102",
+   "asset_raw": "GTX-102",
+   "indication": "Angelman syndrome",
+   "quote": "Completing wind-down of all ongoing studies for GTX-102 for Angelman syndrome",
+   "event": "stop",
+   "note": "公司完成GTX-102所有在研研究的关闭。"
+  },
+  {
+   "asset": "DTX301 (avalotcagene ontaparvovec)",
+   "asset_raw": "DTX301 (avalotcagene ontaparvovec)",
+   "indication": "Ornithine Transcarbamylase, or OTC, deficiency",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "Enh3ance",
+   "quote": "DTX301 (avalotcagene ontaparvovec) AAV8 gene therapy for the treatment of Ornithine Transcarbamylase, or OTC, deficiency: The Phase 3 Enh3ance placebo-controlled study showed substantial improvement in ammonia control and reduction in the need for scavenger medicines along with profound improvement in global impression scale.",
+   "event": "readout+",
+   "note": "Enh3ance三期研究显示氨控制等方面显著改善。"
+  },
+  {
+   "asset": "UX143 (setrusumab)",
+   "asset_raw": "UX143 (setrusumab)",
+   "indication": "osteogenesis imperfecta",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "quote": "UX143 (setrusumab) monoclonal antibody for the treatment of osteogenesis imperfecta: Phase 3 data with pre- and post-hoc analyses were presented at the American Society for Bone and Mineral Research 2026 Annual Meeting showing a meaningful benefit on bone mineral density, fractures, and other endpoints in the two Phase 3 studies.",
+   "event": "other",
+   "note": "两项三期研究数据已在学术会议上展示。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "GENGLYCOS",
+   "indication": "first gene therapy treatments",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "GENGLYCOS 的 BLA 在本季度获 FDA 批准。",
+   "quote": "GENGLYCOS™ and FAYUVI™ BLAs approved by FDA in the third quarter",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "FAYUVI",
+   "indication": "first gene therapy treatments",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FAYUVI 的 BLA 在本季度获 FDA 批准。",
+   "quote": "GENGLYCOS™ and FAYUVI™ BLAs approved by FDA in the third quarter",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "GENGLYCOS (pariglasgene brecaparvovec)",
+   "indication": "glycogen storage disease type Ia (GSDIa)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA 授予GENGLYCOS在GSDIa中的加速批准。",
+   "quote": "GENGLYCOS (pariglasgene brecaparvovec) AAV8 gene therapy for the treatment of glycogen storage disease type Ia (GSDIa): In August 2026, the U.S. Food and Drug Administration (FDA) granted accelerated approval for GENGLYCOS as a treatment for adult and pediatric patients eight years and older with GSDIa.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "FAYUVI (rebisufligene etisparvovec)",
+   "indication": "Sanfilippo syndrome type A (MPS IIIA)",
+   "event": "approval",
+   "region": "US",
+   "phase": "Approved",
+   "trial": "",
+   "note": "FDA 对FAYUVI在MPS IIIA中给予完全批准。",
+   "quote": "FAYUVI (rebisufligene etisparvovec) AAV9 gene therapy for the treatment of Sanfilippo syndrome type A (MPS IIIA): In September 2026, the FDA granted standard full approval for FAYUVI as a treatment of pediatric patients with Sanfilippo syndrome Type A.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "UX701 (rivunatpagene miziparvovec)",
+   "indication": "Wilson disease",
+   "event": "stop",
+   "region": "",
+   "phase": "",
+   "trial": "Cyprus2+",
+   "note": "因未达推进标准，公司终止UX701项目。",
+   "quote": "UX701 (rivunatpagene miziparvovec) AAV9 gene therapy for the treatment of Wilson disease: Additional data in the dose-finding stage of the Cyprus2+ study of UX701 for the treatment of Wilson disease, including data from the fourth dosing cohort, demonstrated clinical activity in some patients, but did not meet the criteria that the majority of patients achieve biochemical response and elimination of standard of care, to advance the program to the pivotal Phase 3, stage of development... The company will terminate further development of this program and is working with clinical sites and patient advocacy groups to support the patient community through this transition.",
+   "why": "引用不在原文里"
+  },
+  {
+   "asset": "UX016",
+   "indication": "GNE myopathy",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 1/2",
+   "trial": "",
+   "note": "UX016一期/二期试验将很快开始给药。",
+   "quote": "UX016 novel prodrug for sialic acid used as a substrate replacement therapy for the treatment of GNE myopathy: The Phase 1/2 study is evaluating safety and dose of UX016 and its impact on muscle strength in adults with GNEM... and dosing will be initiated soon.",
+   "why": "引用不在原文里"
+  }
+ ]
+}

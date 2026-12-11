@@ -1,0 +1,91 @@
+{
+ "v": 2,
+ "series": "biomarin:ms",
+ "kind": "milestones",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1048477/000104847726000021/earningsrelease-2nov26ex991.htm",
+  "title": "8-K 业绩公告（2026-11-02）",
+  "date": "2026-11-02",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:24:03Z"
+ },
+ "chars": 38231,
+ "chunks": 3,
+ "dropped": {
+  "时间说法不在引用里": 1,
+  "时间说法里没有年份": 1
+ },
+ "rows": [
+  {
+   "asset": "BMN 440 (ALE1)",
+   "asset_raw": "BMN 440 (ALE1)",
+   "indication": "hypophosphatasia (HPP)",
+   "trial": "Phase 1/2a",
+   "quote": "◦BMN 440 (ALE1) for hypophosphatasia (HPP) is a potential first-in-class oral therapy for HPP. The Phase 1/2a study in healthy volunteers and adults with HPP is ongoing, with data expected in 2027.",
+   "milestone": "readout",
+   "when": "in 2027"
+  },
+  {
+   "asset": "BMN 820 (DMX-200)",
+   "asset_raw": "BMN 820 (DMX-200)",
+   "indication": "focal segmental glomerulosclerosis (FSGS)",
+   "trial": "Phase 3 ACTION 3",
+   "quote": "◦BMN 820 (DMX-200) for focal segmental glomerulosclerosis (FSGS) is a first-in-class oral CCR2 inhibitor for which BioMarin holds exclusive U.S. commercialization rights. The Phase 3 ACTION 3 trial is fully enrolled, with pivotal data expected in 2028.",
+   "milestone": "readout",
+   "when": "in 2028"
+  },
+  {
+   "asset": "VOXZOGO",
+   "asset_raw": "VOXZOGO",
+   "indication": "the treatment of HCH",
+   "region": "US",
+   "quote": "•Today, BioMarin announced that the U.S. Food and Drug Administration (FDA) has set a PDUFA target action date of May 30, 2027 for its supplemental NDA to expand the use of VOXZOGO for the treatment of HCH, the first potential targeted therapy for the condition.",
+   "milestone": "decision",
+   "when": "May 30, 2027"
+  },
+  {
+   "asset": "VOXZOGO",
+   "asset_raw": "VOXZOGO",
+   "indication": "children with achondroplasia",
+   "region": "US",
+   "quote": "•BioMarin’s application for full approval of VOXZOGO in children with achondroplasia is under review by the FDA, with a PDUFA target action date of February 28, 2027.",
+   "milestone": "decision",
+   "when": "February 28, 2027"
+  },
+  {
+   "asset": "BMN 333",
+   "asset_raw": "BMN 333",
+   "indication": "achondroplasia",
+   "trial": "Phase 2/3",
+   "quote": "•The Phase 2/3 study for BMN 333, BioMarin's long-acting C-type natriuretic peptide (CNP) for achondroplasia, continues to enroll on track. Dose-response data from this study is expected in 2027.",
+   "milestone": "readout",
+   "when": "in 2027"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "VOXZOGO",
+   "indication": "HCH",
+   "milestone": "filing",
+   "when": "",
+   "region": "EU",
+   "trial": "",
+   "quote": "BioMarin also announced today that the European Medicines Agency (EMA) validated its submission for the approval of VOXZOGO to treat HCH.",
+   "why": "时间说法不在引用里"
+  },
+  {
+   "asset": "BMN 351",
+   "indication": "Duchenne muscular dystrophy",
+   "milestone": "other",
+   "when": "by year-end",
+   "region": "",
+   "trial": "Phase 1/2",
+   "quote": "•For BMN 351, BioMarin’s Phase 1/2 candidate for Duchenne muscular dystrophy, the company expects to provide a program update by year-end.",
+   "why": "时间说法里没有年份"
+  }
+ ]
+}

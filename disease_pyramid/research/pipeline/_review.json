@@ -985,6 +985,34 @@
   "cmd": "add ruling --json '{\"co\":\"abbvie\",\"type\":\"same-indication\",\"asset\":\"upadacitinib\",\"a\":\"non-segmental vitiligo\",\"b\":\"non-segmental vitiligo who are eligible for systemic therapy\",\"by\":\"<确认人>\"}'"
  },
  {
+  "id": "6a97edbd",
+  "type": "dup-indication?",
+  "co": "alnylam",
+  "aid": "alnylam.a_nucresiran",
+  "title": "nucresiran：“hATTR polyneuropathy”（在研）和“hATTR amyloidosis with polyneuropathy”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-12",
+    "series": "alnylam:10k",
+    "quote": "In September 2025, we initiated the TRITON-PN Phase 3 clinical trial of nucresiran in patients with hATTR polyneuropathy, and in June 2025, we initiated the TRITON-CM Phase 3 clinical trial of nucresiran in patients with ATTR amyloidosis with cardiomyopathy.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1178670/000162828026007497/alny-20251231.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "alnylam:10q",
+    "quote": "In September 2025, we initiated the TRITON-PN Phase 3 clinical trial of nucresiran in patients with hATTR amyloidosis with polyneuropathy, or hATTR-PN,",
+    "url": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/alny-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "nucresiran",
+   "a": "hATTR polyneuropathy",
+   "b": "hATTR amyloidosis with polyneuropathy"
+  },
+  "cmd": "add ruling --json '{\"co\":\"alnylam\",\"type\":\"same-indication\",\"asset\":\"nucresiran\",\"a\":\"hATTR polyneuropathy\",\"b\":\"hATTR amyloidosis with polyneuropathy\",\"by\":\"<确认人>\"}'"
+ },
+ {
   "id": "aa5b392c",
   "type": "dup-indication?",
   "co": "amgen",
@@ -1685,6 +1713,34 @@
   "cmd": "add ruling --json '{\"co\":\"amgen\",\"type\":\"same-indication\",\"asset\":\"tarlatamab\",\"a\":\"small cell lung cancer (SCLC) who progressed on or after a single line of platinum-based chemotherapy\",\"b\":\"patients with small cell lung cancer (SCLC) who had progressed on or after one line of platinum-based chemotherapy\",\"by\":\"<确认人>\"}'"
  },
  {
+  "id": "ce534cdd",
+  "type": "dup-indication?",
+  "co": "arrowhead",
+  "aid": "arrowhead.aro_mapt",
+  "title": "ARO-MAPT：“tauopathies including Alzheimer’s disease”（在研）和“Alzheimer’s disease and other tauopathies”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-08-04",
+    "series": "arrowhead:10q",
+    "quote": "Initiated and dosed the first subjects in a Phase 1/2a clinical trial of ARO-MAPT, the Company’s investigational RNAi therapeutic being developed as a potential treatment for tauopathies including Alzheimer’s disease, a progressive neurodegenerative disease characterized by cognitive and functional ",
+    "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000057/arwr-20260630.htm"
+   },
+   {
+    "date": "2026-11-12",
+    "series": "arrowhead:10k",
+    "quote": "On October 14, 2026, the Company announced interim results from an ongoing Phase 1/2a study of ARO-MAPT, the Company’s investigational RNA interference (RNAi) therapeutic being developed as a potential treatment for Alzheimer’s disease and other tauopathies.",
+    "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/arwr-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "ARO-MAPT",
+   "a": "tauopathies including Alzheimer’s disease",
+   "b": "Alzheimer’s disease and other tauopathies"
+  },
+  "cmd": "add ruling --json '{\"co\":\"arrowhead\",\"type\":\"same-indication\",\"asset\":\"ARO-MAPT\",\"a\":\"tauopathies including Alzheimer’s disease\",\"b\":\"Alzheimer’s disease and other tauopathies\",\"by\":\"<确认人>\"}'"
+ },
+ {
   "id": "e3469efe",
   "type": "dup-indication?",
   "co": "az",
@@ -1881,6 +1937,62 @@
   "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"trastuzumab deruxtecan\",\"a\":\"neoadjuvant HER2+ breast cancer\",\"b\":\"neoadjuvant high-risk HER2+ early breast cancer\",\"by\":\"<确认人>\"}'"
  },
  {
+  "id": "7a602364",
+  "type": "dup-indication?",
+  "co": "beone",
+  "aid": "beone.bgb_43395",
+  "title": "BGB-43395：“101 Solid tumors”（未再列出）和“Solid tumors”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "BGB-43395 CDK4i  101 Solid tumors",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-10",
+    "series": "beone:pipeline-pdf",
+    "quote": "BGB-43395 CDK4i  101 Solid tumors",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "BGB-43395",
+   "a": "101 Solid tumors",
+   "b": "Solid tumors"
+  },
+  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"BGB-43395\",\"a\":\"101 Solid tumors\",\"b\":\"Solid tumors\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "d1701d36",
+  "type": "dup-indication?",
+  "co": "beone",
+  "aid": "beone.bgb_43395",
+  "title": "BGB-43395：“302 1L HR+/HER2- BC”（未再列出）和“1L HR+/HER2- BC”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "BGB-43395 CDK4i  302 1L HR+/HER2- BC",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-10",
+    "series": "beone:pipeline-pdf",
+    "quote": "BGB-43395 CDK4i  302 1L HR+/HER2- BC",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "BGB-43395",
+   "a": "302 1L HR+/HER2- BC",
+   "b": "1L HR+/HER2- BC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"BGB-43395\",\"a\":\"302 1L HR+/HER2- BC\",\"b\":\"1L HR+/HER2- BC\",\"by\":\"<确认人>\"}'"
+ },
+ {
   "id": "19c4ba81",
   "type": "dup-indication?",
   "co": "beone",
@@ -1907,6 +2019,34 @@
    "b": "healthy participants and patients with atopic dermatitis or prurigo nodularis"
   },
   "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"BGB-45035\",\"a\":\"healthy participants\",\"b\":\"healthy participants and patients with atopic dermatitis or prurigo nodularis\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "198246c6",
+  "type": "dup-indication?",
+  "co": "beone",
+  "aid": "beone.bgb_58067",
+  "title": "BGB-58067：“101 Solid tumors”（未再列出）和“Solid tumors”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "BGB-58067 MTA Coop. PRMT5i  101 Solid tumors",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-10",
+    "series": "beone:pipeline-pdf",
+    "quote": "BGB-58067 MTA Coop. PRMT5i  101 Solid tumors",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "BGB-58067",
+   "a": "101 Solid tumors",
+   "b": "Solid tumors"
+  },
+  "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"BGB-58067\",\"a\":\"101 Solid tumors\",\"b\":\"Solid tumors\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "a9def0d6",
@@ -4149,6 +4289,34 @@
   "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"repotrectinib\",\"a\":\"NSCLC\",\"b\":\"treatment for adult patients with ROS1-positive NSCLC\",\"by\":\"<确认人>\"}'"
  },
  {
+  "id": "4ba40b73",
+  "type": "dup-indication?",
+  "co": "bridgebio",
+  "aid": "bridgebio.bbp_418",
+  "title": "BBP-418：“LGMD2I”（在研）和“LGMD2I/R9”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-24",
+    "series": "bridgebio:10k",
+    "quote": "the success, cost and timing of our clinical development of our product candidates, including the progress of, and results from and data readouts for, our ongoing Phase 2 and Phase 3 clinical trials of low-dose infigratinib for achondroplasia, our Phase 3 clinical trial of BBP-418 for LGMD2I",
+    "url": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000009/bbio-20251231.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "bridgebio:10q",
+    "quote": "In addition, our development portfolio includes three registrational-stage product candidates, each supported by positive Phase 3 results and for which New Drug Applications (“NDAs”) have been filed with the FDA: •On March 30, 2026, we submitted our NDA to the FDA for oral BBP-418 for the treatment ",
+    "url": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/bbio-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "BBP-418",
+   "a": "LGMD2I",
+   "b": "LGMD2I/R9"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bridgebio\",\"type\":\"same-indication\",\"asset\":\"BBP-418\",\"a\":\"LGMD2I\",\"b\":\"LGMD2I/R9\",\"by\":\"<确认人>\"}'"
+ },
+ {
   "id": "ae16f734",
   "type": "dup-indication?",
   "co": "cspc",
@@ -4231,6 +4399,62 @@
    "b": "treatment of acute ischemic stroke (within 4.5–24 hours of onset)"
   },
   "cmd": "add ruling --json '{\"co\":\"cspc\",\"type\":\"same-indication\",\"asset\":\"Mingfule\",\"a\":\"acute ischemic stroke\",\"b\":\"treatment of acute ischemic stroke (within 4.5–24 hours of onset)\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "08dea0cd",
+  "type": "dup-indication?",
+  "co": "exelixis",
+  "aid": "exelixis.zanzalintinib",
+  "title": "zanzalintinib：“or who are not candidates for radiation/surgery”（在研）和“recurrent Grade I/II/III meningioma with relapse or progression following radiation and/or surgery or those who are not candidates for these therapies”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-10",
+    "series": "exelixis:10k",
+    "quote": "STELLAR-201, a planned, single-arm phase 2 study that will evaluate zanzalintinib in patients with Grade I/II/III meningioma with relapse or progression following surgery and radiation, or who are not candidates for radiation/surgery, anticipated to commence in the first half of 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/939767/000093976726000021/exel-20260102.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "exelixis:10q",
+    "quote": "In April 2026, we initiated STELLAR-201, a phase 2 trial evaluating zanzalintinib in patients with recurrent Grade I/II/III meningioma with relapse or progression following radiation and/or surgery or those who are not candidates for these therapies.",
+    "url": "https://www.sec.gov/Archives/edgar/data/939767/000093976726000116/exel-20261002.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "zanzalintinib",
+   "a": "or who are not candidates for radiation/surgery",
+   "b": "recurrent Grade I/II/III meningioma with relapse or progression following radiation and/or surgery or those who are not candidates for these therapies"
+  },
+  "cmd": "add ruling --json '{\"co\":\"exelixis\",\"type\":\"same-indication\",\"asset\":\"zanzalintinib\",\"a\":\"or who are not candidates for radiation/surgery\",\"b\":\"recurrent Grade I/II/III meningioma with relapse or progression following radiation and/or surgery or those who are not candidates for these therapies\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "d281b6d7",
+  "type": "dup-indication?",
+  "co": "exelixis",
+  "aid": "exelixis.zanzalintinib",
+  "title": "zanzalintinib：“patients with Grade I/II/III meningioma with relapse or progression following surgery and radiation”（在研）和“recurrent Grade I/II/III meningioma with relapse or progression following radiation and/or surgery or those who are not candidates for these therapies”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-10",
+    "series": "exelixis:10k",
+    "quote": "STELLAR-201, a planned, single-arm phase 2 study that will evaluate zanzalintinib in patients with Grade I/II/III meningioma with relapse or progression following surgery and radiation, or who are not candidates for radiation/surgery, anticipated to commence in the first half of 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/939767/000093976726000021/exel-20260102.htm"
+   },
+   {
+    "date": "2026-10-29",
+    "series": "exelixis:10q",
+    "quote": "In April 2026, we initiated STELLAR-201, a phase 2 trial evaluating zanzalintinib in patients with recurrent Grade I/II/III meningioma with relapse or progression following radiation and/or surgery or those who are not candidates for these therapies.",
+    "url": "https://www.sec.gov/Archives/edgar/data/939767/000093976726000116/exel-20261002.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "zanzalintinib",
+   "a": "patients with Grade I/II/III meningioma with relapse or progression following surgery and radiation",
+   "b": "recurrent Grade I/II/III meningioma with relapse or progression following radiation and/or surgery or those who are not candidates for these therapies"
+  },
+  "cmd": "add ruling --json '{\"co\":\"exelixis\",\"type\":\"same-indication\",\"asset\":\"zanzalintinib\",\"a\":\"patients with Grade I/II/III meningioma with relapse or progression following surgery and radiation\",\"b\":\"recurrent Grade I/II/III meningioma with relapse or progression following radiation and/or surgery or those who are not candidates for these therapies\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "8dcf0144",
@@ -4539,6 +4763,62 @@
    "b": "SCLC"
   },
   "cmd": "add ruling --json '{\"co\":\"hansoh\",\"type\":\"same-indication\",\"asset\":\"Risvutatug Rezetecan\",\"a\":\"lung cancer\",\"b\":\"SCLC\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "32b9f38d",
+  "type": "dup-indication?",
+  "co": "ionis",
+  "aid": "ionis.a_bepirovirsen",
+  "title": "bepirovirsen：“CHB”（已上市）和“CHB infection”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "ionis:10k",
+    "quote": "In January 2026, we and GSK announced positive topline results from the B-Well 1 and B-Well 2 pivotal Phase 3 studies of bepirovirsen in patients with CHB.",
+    "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000115/form10k.htm"
+   },
+   {
+    "date": "2026-11-09",
+    "series": "ionis:10q",
+    "quote": "In the third quarter of 2026, we earned a $35 million milestone payment when the MHLW approved HIBSAGO for the treatment of CHB infection.",
+    "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "bepirovirsen",
+   "a": "CHB",
+   "b": "CHB infection"
+  },
+  "cmd": "add ruling --json '{\"co\":\"ionis\",\"type\":\"same-indication\",\"asset\":\"bepirovirsen\",\"a\":\"CHB\",\"b\":\"CHB infection\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "f3bd424f",
+  "type": "dup-indication?",
+  "co": "ionis",
+  "aid": "ionis.a_pelacarsen",
+  "title": "pelacarsen：“cardiovascular outcomes study”（在研）和“cardiovascular outcomes”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "ionis:10k",
+    "quote": "Novartis is responsible for conducting and funding development and regulatory activities for pelacarsen, including a global Phase 3 cardiovascular outcomes study that Novartis initiated in 2019.",
+    "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000115/form10k.htm"
+   },
+   {
+    "date": "2026-11-09",
+    "series": "ionis:10q",
+    "quote": "Novartis is responsible for conducting and funding development and regulatory activities for pelacarsen, including a global Phase 3 cardiovascular outcomes study that Novartis initiated in 2019.",
+    "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "pelacarsen",
+   "a": "cardiovascular outcomes study",
+   "b": "cardiovascular outcomes"
+  },
+  "cmd": "add ruling --json '{\"co\":\"ionis\",\"type\":\"same-indication\",\"asset\":\"pelacarsen\",\"a\":\"cardiovascular outcomes study\",\"b\":\"cardiovascular outcomes\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "84e9c786",
@@ -5773,6 +6053,34 @@
   "cmd": "add ruling --json '{\"co\":\"pfizer\",\"type\":\"same-indication\",\"asset\":\"ritonavir\",\"a\":\"for the prevention of COVID-19 infection in adults living in the same household as someone with a confirmed COVID-19 infection\",\"b\":\"adults living in the same household as someone with a confirmed COVID-19 infection\",\"by\":\"<确认人>\"}'"
  },
  {
+  "id": "61f9cef8",
+  "type": "dup-indication?",
+  "co": "praxis",
+  "aid": "praxis.prax_100",
+  "title": "PRAX-100：“the predominant generic link to de novo autism spectrum disorders”（在研）和“the predominant genetic link to de novo autism spectrum disorders”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-19",
+    "series": "praxis:10k",
+    "quote": "and PRAX-100 is targeting SCN2A LoF mutations, the predominant generic link to de novo autism spectrum disorders, or ASD.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000029/prax-20251231.htm"
+   },
+   {
+    "date": "2026-11-09",
+    "series": "praxis:10q",
+    "quote": "PRAX-100 is targeting SCN2A LoF mutations, the predominant genetic link to de novo autism spectrum disorders, or ASD.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000089/prax-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "PRAX-100",
+   "a": "the predominant generic link to de novo autism spectrum disorders",
+   "b": "the predominant genetic link to de novo autism spectrum disorders"
+  },
+  "cmd": "add ruling --json '{\"co\":\"praxis\",\"type\":\"same-indication\",\"asset\":\"PRAX-100\",\"a\":\"the predominant generic link to de novo autism spectrum disorders\",\"b\":\"the predominant genetic link to de novo autism spectrum disorders\",\"by\":\"<确认人>\"}'"
+ },
+ {
   "id": "6747894e",
   "type": "dup-indication?",
   "co": "regeneron",
@@ -6753,6 +7061,90 @@
   "cmd": "add ruling --json '{\"co\":\"sanofi\",\"type\":\"same-indication\",\"asset\":\"teplizumab\",\"a\":\"Stage 3 type 1 diabetes (T1D) in adults and pediatric patients aged eight years and older with Stage 2 T1D\",\"b\":\"delay the progression of stage 3 T1D in adults and children eight years of age and older recently diagnosed with stage 3 T1D\",\"by\":\"<确认人>\"}'"
  },
  {
+  "id": "ccbedc60",
+  "type": "dup-indication?",
+  "co": "summit",
+  "aid": "summit.ivonescimab",
+  "title": "ivonescimab：“first-line patients with metastatic squamous NSCLC”（在研）和“first-line advanced NSCLC”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-23",
+    "series": "summit:10k",
+    "quote": "The two primary endpoints for this study are PFS and OS, and the study compares ivonescimab plus platinum-based doublet chemotherapy versus pembrolizumab plus platinum-based doublet chemotherapy in first-line patients with metastatic squamous NSCLC and non-squamous NSCLC.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000015/smmt-20251231.htm"
+   },
+   {
+    "date": "2026-11-04",
+    "series": "summit:10q",
+    "quote": "Earlier, at the 2024 European Lung Cancer Conference, Akeso announced updated data from AK112-201 (Cohort 1), a Phase II study for patients with first-line advanced NSCLC.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000090/smmt-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "ivonescimab",
+   "a": "first-line patients with metastatic squamous NSCLC",
+   "b": "first-line advanced NSCLC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"summit\",\"type\":\"same-indication\",\"asset\":\"ivonescimab\",\"a\":\"first-line patients with metastatic squamous NSCLC\",\"b\":\"first-line advanced NSCLC\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "861354f0",
+  "type": "dup-indication?",
+  "co": "summit",
+  "aid": "summit.ivonescimab",
+  "title": "ivonescimab：“first-line patients with metastatic squamous NSCLC”（在研）和“first-line patients with metastatic squamous NSCLC and non-squamous NSCLC”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-23",
+    "series": "summit:10k",
+    "quote": "The two primary endpoints for this study are PFS and OS, and the study compares ivonescimab plus platinum-based doublet chemotherapy versus pembrolizumab plus platinum-based doublet chemotherapy in first-line patients with metastatic squamous NSCLC and non-squamous NSCLC.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000015/smmt-20251231.htm"
+   },
+   {
+    "date": "2026-11-04",
+    "series": "summit:10q",
+    "quote": "HARMONi-3 study (NCT05899608) is a Phase III, multi-regional, potentially registration-enabling clinical trial for which we initiated sites in North America, China and Europe. The dual primary endpoints for this study are PFS and OS, and the study compares ivonescimab plus platinum-based doublet che",
+    "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000090/smmt-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "ivonescimab",
+   "a": "first-line patients with metastatic squamous NSCLC",
+   "b": "first-line patients with metastatic squamous NSCLC and non-squamous NSCLC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"summit\",\"type\":\"same-indication\",\"asset\":\"ivonescimab\",\"a\":\"first-line patients with metastatic squamous NSCLC\",\"b\":\"first-line patients with metastatic squamous NSCLC and non-squamous NSCLC\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "3ccf122d",
+  "type": "dup-indication?",
+  "co": "ultragenyx",
+  "aid": "ultragenyx.apazunersen",
+  "title": "apazunersen：“other Angelman syndrome genotypes and ages”（在研）和“Angelman syndrome”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2026-02-18",
+    "series": "ultragenyx:10k",
+    "quote": "In October 2025, we announced enrollment had begun in the Phase 2/3 Aurora study, which evaluates GTX-102 in other Angelman syndrome genotypes and ages.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526057329/rare-20251231.htm"
+   },
+   {
+    "date": "2026-11-04",
+    "series": "ultragenyx:10q",
+    "quote": "Similarly, in September 2026, we announced that our Phase 3 Aspire study of GTX-102 in Angelman syndrome did not achieve its primary endpoint or key secondary endpoints, and as a result, we initiated additional significant expense reductions in November 2026.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526445718/rare-20260930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "apazunersen",
+   "a": "other Angelman syndrome genotypes and ages",
+   "b": "Angelman syndrome"
+  },
+  "cmd": "add ruling --json '{\"co\":\"ultragenyx\",\"type\":\"same-indication\",\"asset\":\"apazunersen\",\"a\":\"other Angelman syndrome genotypes and ages\",\"b\":\"Angelman syndrome\",\"by\":\"<确认人>\"}'"
+ },
+ {
   "id": "f939bb0a",
   "type": "dup-indication?",
   "co": "vertex",
@@ -7653,6 +8045,93 @@
   "cmd": ""
  },
  {
+  "id": "eedddf55",
+  "type": "regression",
+  "co": "beone",
+  "aid": "beone.sonrotoclax",
+  "title": "Sonrotoclax · TN CLL：beone:pipeline-pdf 的 2026-12-09 写 p3，2026-12-10 写 p2",
+  "evidence": [
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "Sonrotoclax BCL2i  301 TN CLL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": "Sonrotoclax BCL2i  301 TN CLL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-09",
+    "series": "beone:pipeline-pdf",
+    "quote": "Sonrotoclax BCL2i  301 TN CLL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "6d385266",
+  "type": "regression",
+  "co": "beone",
+  "aid": "beone.tacabrutideg",
+  "title": "Tacabrutideg · R/R CLL：beone:pipeline-pdf 的 2026-12-09 写 p3，2026-12-10 写 p2",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "beone:10k",
+    "quote": "In October 2025, we achieved first subject enrolled in CaDAnCe-304, our head-to-head study versus pirtobrutinib in R/R CLL.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm"
+   },
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": "Tacabrutideg BTK CDAC  303 R/R CLL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-09",
+    "series": "beone:pipeline-pdf",
+    "quote": "Tacabrutideg BTK CDAC  303 R/R CLL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "e03129ec",
+  "type": "regression",
+  "co": "beone",
+  "aid": "beone.tarlatamab",
+  "title": "Tarlatamab · 1L ES-SCLC MTx：beone:pipeline-pdf 的 2026-12-09 写 p3，2026-12-10 写 p2",
+  "evidence": [
+   {
+    "date": "2026-12-07",
+    "series": "beone:pipeline-pdf",
+    "quote": "Tarlatamab2 DLL3 x CD3 BiTE®  DeLLphi-305 1L ES-SCLC MTx",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": "Tarlatamab2 DLL3 x CD3 BiTE®  DeLLphi-305 1L ES-SCLC MTx",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-09",
+    "series": "beone:pipeline-pdf",
+    "quote": "Tarlatamab2 DLL3 x CD3 BiTE®  DeLLphi-305 1L ES-SCLC MTx",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
   "id": "534dbb78",
   "type": "regression",
   "co": "beone",
@@ -8000,6 +8479,35 @@
     "series": "beone:10k",
     "quote": "we have five filed or ongoing Phase 2 trials that are designed to be registration-enabling, including four monotherapy studies in R/R MCL, R/R WM, R/R CLL/SLL (NCT03206970, NCT03332173, NCT03206918), and R/R MZL (MAGNOLIA, NCT03846427)",
     "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130823000036/bgne-20221231.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "8762189f",
+  "type": "regression",
+  "co": "beone",
+  "aid": "beone.zanubrutinib",
+  "title": "zanubrutinib · TN MCL：beone:pipeline-pdf 的 2026-12-09 写 p3，2026-12-10 写 p2",
+  "evidence": [
+   {
+    "date": "2023-02-27",
+    "series": "beone:10k",
+    "quote": "Our fourth Phase 3 trial is an ongoing Phase 3 confirmatory trial in patients with TN MCL (NCT04002297).",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130823000036/bgne-20221231.htm"
+   },
+   {
+    "date": "2026-12-08",
+    "series": "beone:pipeline-pdf",
+    "quote": "Zanubrutinib BTKi  306 TN MCL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   },
+   {
+    "date": "2026-12-09",
+    "series": "beone:pipeline-pdf",
+    "quote": "Zanubrutinib BTKi  306 TN MCL",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
    }
   ],
   "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
@@ -9992,6 +10500,27 @@
   "pair": {
    "asset": "sonesitatug vedotin",
    "a": "gastric 2L+"
+  }
+ },
+ {
+  "id": "3ba78076",
+  "type": "unlisted",
+  "co": "beone",
+  "aid": "beone.bgb_4339",
+  "title": "BGB-4339 · 1L HR+/HER2- BC（p3）在 2026-12-10 的清单里不见了，没看到终止的说法",
+  "evidence": [
+   {
+    "date": "2026-12-09",
+    "series": "beone:pipeline-pdf",
+    "quote": "BGB-43395 CDK4i  302 1L HR+/HER2- BC",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
+  "cmd": "",
+  "pair": {
+   "asset": "BGB-4339",
+   "a": "1L HR+/HER2- BC"
   }
  },
  {
@@ -12407,6 +12936,29 @@
   "cmd": ""
  },
  {
+  "id": "1c9f53a2",
+  "type": "source-conflict",
+  "co": "ionis",
+  "aid": "ionis.a_ionis_ionis_fb_lrx",
+  "title": "Sefaxersen · IgAN：2026-11-09 几个来源说法不同（ionis:10q p3；ionis:8k filed）",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "ionis:10k",
+    "quote": "In April 2023, Roche initiated a placebo-controlled Phase 3 study of sefaxersen, called IMAGINATION, in patients with IgAN designed to assess the efficacy, safety and tolerability of sefaxersen.",
+    "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000115/form10k.htm"
+   },
+   {
+    "date": "2026-11-09",
+    "series": "ionis:10q",
+    "quote": "In the third quarter of 2026, we earned a $23.5 million milestone payment when Roche advanced the Phase 3 IMAgINATION study of sefaxersen for the treatment of IgAN.",
+    "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm"
+   }
+  ],
+  "suggest": "以完整清单为准；需要的话忽略错的那一行",
+  "cmd": ""
+ },
+ {
   "id": "113b18a6",
   "type": "source-conflict",
   "co": "novartis",
@@ -12581,6 +13133,38 @@
   "cmd": ""
  },
  {
+  "id": "6987b5c4",
+  "type": "quality",
+  "co": "alnylam",
+  "title": "alnylam:10k 2026-02-12：原文核对丢弃了 21 / 35 行",
+  "evidence": [
+   {
+    "date": "2026-02-12",
+    "series": "alnylam:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1178670/000162828026007497/alny-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "b837dbe7",
+  "type": "quality",
+  "co": "alnylam",
+  "title": "alnylam:10q 2026-10-29：原文核对丢弃了 18 / 27 行",
+  "evidence": [
+   {
+    "date": "2026-10-29",
+    "series": "alnylam:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/alny-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
   "id": "209af750",
   "type": "quality",
   "co": "amgen",
@@ -12591,6 +13175,54 @@
     "series": "amgen:10k",
     "quote": "",
     "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815422000010/amgn-20211231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "09795d7b",
+  "type": "quality",
+  "co": "arrowhead",
+  "title": "arrowhead:10k 2026-11-12：原文核对丢弃了 51 / 62 行",
+  "evidence": [
+   {
+    "date": "2026-11-12",
+    "series": "arrowhead:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/arwr-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "2846c641",
+  "type": "quality",
+  "co": "arrowhead",
+  "title": "arrowhead:10q 2026-08-04：原文核对丢弃了 31 / 41 行",
+  "evidence": [
+   {
+    "date": "2026-08-04",
+    "series": "arrowhead:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000057/arwr-20260630.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "35b1e055",
+  "type": "quality",
+  "co": "beam",
+  "title": "beam:10k 2026-02-24：原文核对丢弃了 7 / 15 行",
+  "evidence": [
+   {
+    "date": "2026-02-24",
+    "series": "beam:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1745999/000119312526065194/beam-20251231.htm"
    }
   ],
   "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
@@ -12735,6 +13367,38 @@
     "series": "beone:pipeline-pdf",
     "quote": "",
     "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "a727c437",
+  "type": "quality",
+  "co": "beone",
+  "title": "beone:pipeline-pdf 2026-12-10：原文核对丢弃了 25 / 69 行",
+  "evidence": [
+   {
+    "date": "2026-12-10",
+    "series": "beone:pipeline-pdf",
+    "quote": "",
+    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "42ec3be9",
+  "type": "quality",
+  "co": "biontech",
+  "title": "biontech:annual 2026-03-10：原文核对丢弃了 52 / 127 行",
+  "evidence": [
+   {
+    "date": "2026-03-10",
+    "series": "biontech:annual",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1776985/000177698526000017/bntx-20251231.htm"
    }
   ],
   "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
@@ -12997,6 +13661,70 @@
   "cmd": ""
  },
  {
+  "id": "3b3015d0",
+  "type": "quality",
+  "co": "bridgebio",
+  "title": "bridgebio:10k 2026-02-24：原文核对丢弃了 24 / 38 行",
+  "evidence": [
+   {
+    "date": "2026-02-24",
+    "series": "bridgebio:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000009/bbio-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "5def3623",
+  "type": "quality",
+  "co": "crispr",
+  "title": "crispr:10k 2026-02-12：原文核对丢弃了 9 / 23 行",
+  "evidence": [
+   {
+    "date": "2026-02-12",
+    "series": "crispr:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526048957/crsp-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "9d313c1d",
+  "type": "quality",
+  "co": "exelixis",
+  "title": "exelixis:10k 2026-02-10：原文核对丢弃了 20 / 39 行",
+  "evidence": [
+   {
+    "date": "2026-02-10",
+    "series": "exelixis:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/939767/000093976726000021/exel-20260102.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "ea67c285",
+  "type": "quality",
+  "co": "exelixis",
+  "title": "exelixis:10q 2026-10-29：原文核对丢弃了 8 / 19 行",
+  "evidence": [
+   {
+    "date": "2026-10-29",
+    "series": "exelixis:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/939767/000093976726000116/exel-20261002.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
   "id": "718ca42e",
   "type": "quality",
   "co": "gilead",
@@ -13125,6 +13853,102 @@
   "cmd": ""
  },
  {
+  "id": "3607ffb3",
+  "type": "quality",
+  "co": "insmed",
+  "title": "insmed:10k 2026-02-19：原文核对丢弃了 33 / 49 行",
+  "evidence": [
+   {
+    "date": "2026-02-19",
+    "series": "insmed:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1104506/000110450626000009/insm-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "ade2daec",
+  "type": "quality",
+  "co": "insmed",
+  "title": "insmed:10q 2026-10-29：原文核对丢弃了 12 / 19 行",
+  "evidence": [
+   {
+    "date": "2026-10-29",
+    "series": "insmed:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1104506/000110450626000047/insm-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "2b501683",
+  "type": "quality",
+  "co": "intellia",
+  "title": "intellia:10k 2026-02-26：原文核对丢弃了 18 / 27 行",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "intellia:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652130/000119312526076550/ntla-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "462a8baa",
+  "type": "quality",
+  "co": "intellia",
+  "title": "intellia:10q 2026-11-05：原文核对丢弃了 16 / 19 行",
+  "evidence": [
+   {
+    "date": "2026-11-05",
+    "series": "intellia:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652130/000119312526449862/ntla-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "cde0bc91",
+  "type": "quality",
+  "co": "ionis",
+  "title": "ionis:10k 2026-02-26：原文核对丢弃了 41 / 65 行",
+  "evidence": [
+   {
+    "date": "2026-02-26",
+    "series": "ionis:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000115/form10k.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "4d8c219e",
+  "type": "quality",
+  "co": "ionis",
+  "title": "ionis:10q 2026-11-09：原文核对丢弃了 31 / 43 行",
+  "evidence": [
+   {
+    "date": "2026-11-09",
+    "series": "ionis:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
   "id": "606eaf73",
   "type": "quality",
   "co": "jnj",
@@ -13151,6 +13975,70 @@
     "series": "jnj:10k",
     "quote": "",
     "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040624000013/jnj-20231231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "962c6f22",
+  "type": "quality",
+  "co": "krystal",
+  "title": "krystal:10k 2026-02-17：原文核对丢弃了 12 / 20 行",
+  "evidence": [
+   {
+    "date": "2026-02-17",
+    "series": "krystal:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1711279/000171127926000016/krys-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "c2077c1c",
+  "type": "quality",
+  "co": "krystal",
+  "title": "krystal:10q 2026-11-02：原文核对丢弃了 8 / 10 行",
+  "evidence": [
+   {
+    "date": "2026-11-02",
+    "series": "krystal:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1711279/000171127926000071/krys-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "21ee38b3",
+  "type": "quality",
+  "co": "legend",
+  "title": "legend:annual 2026-03-10：原文核对丢弃了 13 / 25 行",
+  "evidence": [
+   {
+    "date": "2026-03-10",
+    "series": "legend:annual",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1801198/000180119826000008/legn-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "4842cd10",
+  "type": "quality",
+  "co": "moderna",
+  "title": "moderna:10k 2026-02-20：原文核对丢弃了 38 / 72 行",
+  "evidence": [
+   {
+    "date": "2026-02-20",
+    "series": "moderna:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm"
    }
   ],
   "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
@@ -13621,6 +14509,38 @@
   "cmd": ""
  },
  {
+  "id": "5ccd8af8",
+  "type": "quality",
+  "co": "praxis",
+  "title": "praxis:10k 2026-02-19：原文核对丢弃了 22 / 37 行",
+  "evidence": [
+   {
+    "date": "2026-02-19",
+    "series": "praxis:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000029/prax-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "a27c6de2",
+  "type": "quality",
+  "co": "praxis",
+  "title": "praxis:10q 2026-11-09：原文核对丢弃了 8 / 12 行",
+  "evidence": [
+   {
+    "date": "2026-11-09",
+    "series": "praxis:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000089/prax-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
   "id": "2f162060",
   "type": "quality",
   "co": "regeneron",
@@ -13941,6 +14861,38 @@
   "cmd": ""
  },
  {
+  "id": "d841fbd9",
+  "type": "quality",
+  "co": "sarepta",
+  "title": "sarepta:10k 2026-03-02：原文核对丢弃了 32 / 38 行",
+  "evidence": [
+   {
+    "date": "2026-03-02",
+    "series": "sarepta:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312526084144/srpt-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "6a4b4c14",
+  "type": "quality",
+  "co": "sarepta",
+  "title": "sarepta:10q 2026-11-05：原文核对丢弃了 17 / 26 行",
+  "evidence": [
+   {
+    "date": "2026-11-05",
+    "series": "sarepta:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/873303/000119312526449721/srpt-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
   "id": "13a3ec16",
   "type": "quality",
   "co": "sinobiopharm",
@@ -13967,6 +14919,54 @@
     "series": "sinobiopharm:hkex",
     "quote": "",
     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042901036.pdf"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "a4081607",
+  "type": "quality",
+  "co": "summit",
+  "title": "summit:10k 2026-02-23：原文核对丢弃了 10 / 23 行",
+  "evidence": [
+   {
+    "date": "2026-02-23",
+    "series": "summit:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000015/smmt-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "9ecc2ac8",
+  "type": "quality",
+  "co": "summit",
+  "title": "summit:10q 2026-11-04：原文核对丢弃了 21 / 35 行",
+  "evidence": [
+   {
+    "date": "2026-11-04",
+    "series": "summit:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000090/smmt-20260930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "74c261e1",
+  "type": "quality",
+  "co": "ultragenyx",
+  "title": "ultragenyx:10q 2026-11-04：原文核对丢弃了 9 / 12 行",
+  "evidence": [
+   {
+    "date": "2026-11-04",
+    "series": "ultragenyx:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526445718/rare-20260930.htm"
    }
   ],
   "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
@@ -14191,6 +15191,38 @@
     "series": "vertex:10q",
     "quote": "",
     "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532025000232/vrtx-20250930.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "fa140f58",
+  "type": "quality",
+  "co": "viking",
+  "title": "viking:10k 2026-02-11：原文核对丢弃了 32 / 42 行",
+  "evidence": [
+   {
+    "date": "2026-02-11",
+    "series": "viking:10k",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1607678/000119312526046876/vktx-20251231.htm"
+   }
+  ],
+  "suggest": "检查这份文件的抽取（换了格式、表格没读全）",
+  "cmd": ""
+ },
+ {
+  "id": "0ca08f27",
+  "type": "quality",
+  "co": "viking",
+  "title": "viking:10q 2026-10-29：原文核对丢弃了 29 / 34 行",
+  "evidence": [
+   {
+    "date": "2026-10-29",
+    "series": "viking:10q",
+    "quote": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1607678/000119312526436432/vktx-20260930.htm"
    }
   ],
   "suggest": "检查这份文件的抽取（换了格式、表格没读全）",

@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -69,9 +70,53 @@ class Build(unittest.TestCase):
         self.assertEqual(ex["BNTX"], "class")
 
     def test_status(self):
-        self.assertEqual(self.find("avanzar_tl")["status"], "closing")
-        self.assertEqual(self.find("povetacicept_pdufa")["status"], "due")
-        self.assertEqual(self.find("anitocel_pdufa")["status"], "upcoming")
+        # 用造的事件测规则，不依赖维护会话会改的真实时间窗（2026-12-01 为今天）
+        D = dt.date
+        st = lambda **e: cat.status_of(self.cx, e)
+        self.assertEqual(st(s=D(2026, 7, 1), e=D(2026, 12, 31), p="H"), "closing")
+        self.assertEqual(st(s=D(2026, 11, 30), e=D(2026, 11, 30), p="D", res="pending"), "due")
+        self.assertEqual(st(s=D(2026, 7, 1), e=D(2026, 10, 31), p="Q"), "overdue")
+        self.assertEqual(st(s=D(2026, 12, 10), e=D(2026, 12, 10), p="D"), "imminent")
+        self.assertEqual(st(s=D(2027, 1, 1), e=D(2027, 6, 30), p="H"), "upcoming")
+        self.assertEqual(st(), "open")
+        self.assertEqual(st(past=True, s=D(2026, 11, 17)), "done")
+
+    def test_covers_suppresses_guidance_and_registry_events(self):
+        cx = cat.Ctx("2026-12-01")
+        g = [x for x in cx.guidance if x["drug"] in cx.drugs and x["win"] >= "2027"][0]
+        cx.guidance = [g]
+        ev = cat.build_events(cx)
+        gid = [k for k, v in ev.items() if v.get("from") == "guidance"]
+        self.assertEqual(len(gid), 1)
+        cx.cur = {"events": cx.cur["events"] + [{"id": "zz_fulfilled", "kind": "decision", "title": "指引已兑现", "date": "2026-11-17",
+                                                  "covers": [gid[0]], "src": [{"u": "https://example.org", "n": "x"}]}]}
+        ev = cat.build_events(cx)
+        self.assertNotIn(gid[0], ev)
+        self.assertIn("zz_fulfilled", ev)
+
+    def test_set_window_clears_pending_outcome(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(tmp, "data"))
+            cur = {"events": [{"id": "x_pdufa", "kind": "decision", "title": "x", "date": "2026-11-30",
+                               "outcome": {"res": "pending", "text": "目标日已过"}},
+                              {"id": "y_done", "kind": "decision", "title": "y", "date": "2026-11-30",
+                               "outcome": {"res": "approved", "text": "获批"}}]}
+            with open(os.path.join(tmp, "data", "curated.json"), "w", encoding="utf-8") as f:
+                json.dump(cur, f)
+            args = type("A", (), {"win": "2027-02-28", "by": "延期", "src": "https://example.org", "basis": "official", "asof": "2026-11-25"})
+            with unittest.mock.patch.object(cat, "D", lambda p: os.path.join(tmp, p)):
+                args.id = "x_pdufa"
+                cat.cmd_set_window(args)
+                args.id = "y_done"
+                cat.cmd_set_window(args)
+            with open(os.path.join(tmp, "data", "curated.json"), encoding="utf-8") as f:
+                out = {c["id"]: c for c in json.load(f)["events"]}
+            self.assertNotIn("outcome", out["x_pdufa"])
+            self.assertEqual(out["x_pdufa"]["date"], "2027-02-28")
+            self.assertEqual(out["y_done"]["outcome"]["res"], "approved")   # 已有结果的不动
+        finally:
+            shutil.rmtree(tmp)
 
     def test_covers_suppresses_auto_event(self):
         self.assertNotIn("harmoni_2.OS", self.ev)
@@ -220,6 +265,49 @@ class DashboardFin(unittest.TestCase):
             self.assertEqual(x["inc"]["revenue"], [100.0, 110.0, 120.0])
             self.assertEqual(x["prod"]["items"][0]["v"], [None, 60.0, 70.0])
             self.assertIsNone(cat.dashboard_fin(root, "nobody"))
+            # 收入构成只有全年（20-F 公司、A 股年报）：产品栏用全年期间和全年营收
+            inc.append(dict(inc[0], fiscal_year="2025", fiscal_period="FY", period_end="2025-12-31", months="12", revenue="400"))
+            self.write(root, "income.csv", inc)
+            self.write(root, "segments.csv", [{"fiscal_year": "2025", "fiscal_period": "FY", "period_end": "2025-12-31", "months": "12",
+                                               "axis": "product", "member": "A", "name_zh": "甲", "name_en": "A", "group": "", "value": "300"}])
+            x = cat.dashboard_fin(root, "x")
+            self.assertEqual((x["per"], x["prod"]["per"], x["prod"]["p"], x["prod"]["rev"]), ("Q", "Y", [["2025FY", "2025-12-31"]], [400.0]))
+            self.assertEqual(x["prod"]["items"][0]["v"], [300.0])
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+
+class CoAssets(unittest.TestCase):
+    """公司页“管线”列全：公司管线采集的全部在研 / 上市资产（没对上药物库的也要），去掉已在药物清单里的和同名的。"""
+
+    def test_snapshot_and_filter(self):
+        root = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(root, "disease_pyramid", "data"))
+            src = lambda d: {"url": "https://sec.example/%s" % d, "date": d}
+            rows = [{"aid": "v.x1", "asset": "VX-1", "ind": "pain", "ikey": "pain", "phase": "p2", "status": "active", "src": src("2026-01-01")},
+                    {"aid": "v.x1", "asset": "VX-1", "ind": "pain", "ikey": "pain", "phase": "p3", "status": "active", "src": src("2026-05-01")},
+                    {"aid": "v.x1", "asset": "VX-1", "ind": "gout", "ikey": "gout", "phase": "p1", "status": "unlisted", "src": src("2026-05-01")},
+                    {"aid": "v.old", "asset": "OLD", "ind": "x", "ikey": "x", "phase": "p2", "status": "stopped", "src": src("2025-01-01")},
+                    {"aid": "v.tk", "asset": "TRIKAFTA", "ind": "CF", "ikey": "cf", "phase": "approved", "status": "approved", "src": src("2026-02-01")}]
+            assets = [{"id": "v.x1", "co": "vertex", "name": "VX-1", "names": [["vx1", "code"]], "drug": None, "mod": "sm"},
+                      {"id": "v.old", "co": "vertex", "name": "OLD", "drug": None},
+                      {"id": "v.tk", "co": "vertex", "name": "TRIKAFTA", "drug": None}]
+            for n, x in (("pipeline.json", rows), ("assets.json", assets)):
+                with open(os.path.join(root, "disease_pyramid", "data", n), "w", encoding="utf-8") as f:
+                    json.dump(x, f)
+            co = cat.pyramid_coassets(root)["vertex"]
+            self.assertEqual([a["id"] for a in co["a"]], ["v.tk", "v.x1"])          # 停止、只剩“未再列出”的不要；按阶段排
+            x1 = co["a"][1]
+            self.assertEqual((x1["ph"], x1["i"][0][:3]), ("p3", ["pain", "p3", "active"]))   # 同一适应证取最新一条
+            self.assertEqual(co["u"][x1["i"][0][4]], "https://sec.example/2026-05-01")
+            cx = type("C", (), {})()
+            cx.coassets, cx.co2t, cx.drug_names = {"vertex": co}, {}, {}
+            cx.drugs = {"d_tk": {"name": "TRIKAFTA/KAFTRIO", "en": "elexacaftor"}}
+            got = cat.coassets_of(cx, {"id": "VRTX", "pyr": ["vertex"]}, {"d_tk"})
+            self.assertEqual([a["id"] for a in got["xa"]], ["v.x1"])               # 和药物清单同名的 TRIKAFTA 不重复列
+            self.assertEqual(got["xu"][got["xa"][0]["i"][0][4]], "https://sec.example/2026-05-01")
+            self.assertEqual(cat.coassets_of(cx, {"id": "X", "pyr": ["nobody"]}, set()), {})
         finally:
             shutil.rmtree(root, ignore_errors=True)
 

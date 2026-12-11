@@ -1,0 +1,85 @@
+{
+ "key": "segments-2026-H1-rep",
+ "company": "wuxibio",
+ "task": "cn_segments",
+ "created": "2026-12-11",
+ "instructions": "你会收到一家中国医药公司定期报告（年报、中报或业绩公告）里的几页文字（每页前面标了页码），以及这份报告本期的营业收入（百万元）。请找出本期（本报告期，不是上年同期，也不是累计到别的期间）营业收入的拆分表，每个方向最多一张：product = 按产品、产品类别、治疗领域或收入类型（例如药品销售、授权收入、研发服务）；segment = 按经营分部；geography = 按地区。只抄表，不要计算：name 照抄表里的名称（中文表抄中文，英文表抄英文）；value 照抄本期那一列的数字原文（保留千分位逗号、小数点和括号）；unit 照抄表头或表旁边写的金额单位原文（例如“单位：元”“人民币千元”“RMB'000”“RMB million”）；合计行、小计行不要放进 items（合计数照抄到 total，没有合计行就留空）；不要自己补“其他”；scope：表只包括主营业务时写 main_business（A 股“主营业务分产品情况”之类），包括全部营业收入时写 total；page 写表所在的页码。每个 item 另给 name_en（英文译名，只用英文字母，不要照抄中文）和 name_zh（中文名）。同一方向有几张表时选最细、又覆盖全部收入的那张；只有成本、毛利、产量、销量的表不要。找不到就返回空的 breakdowns。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "breakdowns"
+  ],
+  "properties": {
+   "breakdowns": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "axis",
+      "unit",
+      "scope",
+      "total",
+      "page",
+      "items"
+     ],
+     "properties": {
+      "axis": {
+       "type": "string",
+       "enum": [
+        "product",
+        "segment",
+        "geography"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      },
+      "scope": {
+       "type": "string",
+       "enum": [
+        "total",
+        "main_business"
+       ]
+      },
+      "total": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "name_en",
+         "name_zh",
+         "value"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "name_en": {
+          "type": "string"
+         },
+         "name_zh": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "{\"company\": \"药明生物 WuXi Biologics\", \"document\": \"Interim Report 2026\", \"period_end\": \"2026-06-30\", \"months\": 6, \"revenue_million\": 11787.238, \"pages\": [{\"page\": 19, \"text\": \"Management Discussion and Analysis\\n18\\nWuXi Biologics (Cayman) Inc.   Interim Report 2026\\nRevenue by phase\\nFor the six months ended June 30, 2026, the pre-IND services revenue of the Group \\nincreased by 27.2% to approximately RMB5,277.1 million, accounting for 44.8% \\nof the total revenue. Early-phase (phases I & II) services revenue of the Group \\nincreased by 9.7% to approximately RMB1,459.0 million, accounting for 12.4% of \\nthe total revenue. Late-phase (phase III) services and commercial manufacturing \\nrevenue of the Group increased by 10.5% to approximately RMB4,737.4 million, \\naccounting for 40.2% of the total revenue.\\nThe following table sets forth a breakdown of the Group' s revenue by pre-IND \\nservices, early-phase (phases I & II) services, late-phase (phase III) services & \\ncommercial manufacturing and others for the periods indicated:\\n     \\nUnaudited\\nSix months ended June 30, \\n2026 2025\\nRMB million % RMB million %     \\nRevenue\\nPre-IND services 5,277.1 44.8% 4,147.3 41.7%\\nEarly-phase (phases I & II) \\nservices 1,459.0 12.4% 1,330.1 13.3%\\nLate-phase (phase III) services & \\ncommercial manufacturing 4,737.4 40.2% 4,288.9 43.1%\\nOthers (Note) 313.7 2.6% 186.9 1.9%    \\nTotal 11,787.2 100.0% 9,953.2 100.0%    \\nNote:  Others mainly include sales of other biologics products by Bestchrom (Zhejiang) \\nBiosciences Co., Ltd. and Bestchrom (Shanghai) Biosciences Co., Ltd. (collectively, \\n\\\"Bestchrom\\\" ), two non-wholly owned subsidiaries of the Group. These two companies \\nprimarily engage in production and sale of biologics purification medium and \\nchromatographic column.\\nRevenue by segment\\nThe Group encompasses two primary business segments: Biologics and XDC. \\nXDC segment is dedicated to providing CRDMO services for ADCs and various \\nbioconjugates. Concurrently, Biologics segment continues to engage in provision of \\nbiologics discovery, development and manufacturing.\"}, {\"page\": 66, \"text\": \"Notes to the Condensed Consolidated \\nFinancial Statements\\nFor the six months ended June 30, 2026\\n65\\nWuXi Biologics (Cayman) Inc.   Interim Report 2026\\n4. REVENUE FROM CONTRACTS WITH CUSTOMERS\\n(i) Disaggregation of revenue from contracts with customers\\nThe Group derives its revenue from the transfer of goods and services at a \\npoint in time and over time in the following major service lines:\\n  \\nSix months ended June 30, \\n2026 2025  \\nRMB'000 RMB'000\\n(Unaudited) (Unaudited)   \\nType of goods or services\\nCRDMO services 11,473,578 9,766,347\\nSales of goods 313,660 186,869  \\nTotal 11,787,238 9,953,216  \\nTiming of revenue recognition\\nA point in time\\n— CRDMO services 11,048,414 9,328,459\\n— Sales of goods 313,660 186,869  \\nOver time\\n— CRDMO services 425,164 437,888  \\n11,787,238 9,953,216  \\n5. OPERATING SEGMENTS\\nInformation reported to the chief executive officer, being the chief operating \\ndecision maker ( \\\"CODM \\\"), for the purposes of resource allocation and \\nassessment of segment performance focuses on types of goods or services \\ndelivered or provided.\"}, {\"page\": 67, \"text\": \"Notes to the Condensed Consolidated \\nFinancial Statements\\nFor the six months ended June 30, 2026\\n66\\nWuXi Biologics (Cayman) Inc.   Interim Report 2026\\n5.  OPERATING SEGMENTS (continued)\\nSegment revenue and results\\nThe following is an analysis of the Group' s revenue and results from continuing \\noperations by reportable segments:\\nFor the six months ended June 30, 2026 (unaudited)\\n  \\nBiologics XDC\\nAdjustments \\nand \\neliminations Consolidated\\nRMB'000 RMB'000 RMB'000 RMB'000     \\nSEGMENT REVENUE\\nExternal sales 8,105,347 3,681,891 — 11,787,238\\nInter-segment sales 1,175,330 19,487 (1,194,817) —    \\n9,280,677 3,701,378 (1,194,817) 11,787,238    \\nSegment results 2,466,582 966,637 — 3,433,219    \\nUnallocated expenses (13,927) \\nGroup' s profit before tax 3,419,292 \\nFor the six months ended June 30, 2025 (unaudited)\\n  \\nBiologics XDC\\nAdjustments \\nand \\neliminations Consolidated\\nRMB'000 RMB'000 RMB'000 RMB'000     \\nSEGMENT REVENUE\\nExternal sales 7,281,020 2,672,196 — 9,953,216\\nInter-segment sales 1,063,686 28,673 (1,092,359) —    \\n8,344,706 2,700,869 (1,092,359) 9,953,216    \\nSegment results 2,471,504 867,150 — 3,338,654    \\nUnallocated expenses (10,553) \\nGroup' s profit before tax 3,328,101 \"}, {\"page\": 68, \"text\": \"Notes to the Condensed Consolidated \\nFinancial Statements\\nFor the six months ended June 30, 2026\\n67\\nWuXi Biologics (Cayman) Inc.   Interim Report 2026\\n5.  OPERATING SEGMENTS (continued)\\nSegment revenue and results (continued)\\nSegment results represent the profit earned by each segment without \\nallocation of central administration costs and directors'  emoluments. This is \\nthe measure reported to the CODM for the purposes of resource allocation and \\nperformance assessment.\\nThe CODM makes decisions according to operating results of each segment. \\nNo analysis of segment assets and segment liabilities is presented as the \\nCODM does not regularly review such information for the purposes of \\nresources allocation and performance assessment. Therefore, only segment \\nrevenue and segment results are presented.\\nGeographical information\\nAn analysis of the Group' s revenue from external customers, analyzed by their \\nrespective country/region of operation, is detailed below:\\n  \\nSix months ended June 30, \\n2026 2025  \\nRMB'000 RMB'000\\n(Unaudited) (Unaudited)   \\nRevenue\\n— North America 6,887,568 6,018,150\\n— Europe 1,990,175 1,968,580\\n— PRC 1,955,324 1,297,016\\n— Rest of the world 954,171 669,470  \\n11,787,238 9,953,216  \\nAs at June 30, 2026, other than financial instruments, investment \\nof an associate measured at FVTPL and deferred tax assets, the \\nGroup had non-current assets located in Ireland, Germany, the \\nUnited States ( \\\"US \\\") and Singapore amounted to RMB7,440,452,000, \\nRMB2,502,660,000, RMB2,231,256,000 and RMB5,321,751,000 (December \\n31, 2025: RMB7,970,855,000, RMB2,576,665,000, RMB2,214,305,000 and \\nRMB3,971,088,000) respectively, and the remaining non-current assets of the \\nGroup are located in the PRC.\"}]}"
+}

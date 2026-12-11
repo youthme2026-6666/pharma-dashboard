@@ -1,28 +1,28 @@
 {
- "at": "2026-12-10 12:21 UTC",
+ "at": "2026-12-10 20:22 UTC",
  "data_asof": "2026-12-10",
- "built": "2026-12-10 12:18",
+ "built": "2026-12-10 15:16",
  "only": null,
  "counts": {
   "error": 0,
-  "stale": 10,
-  "gap": 406,
+  "stale": 0,
+  "gap": 315,
   "info": 47
  },
  "by_area": {
   "ev": {
-   "stale": 10,
-   "gap": 25,
-   "info": 47
-  },
-  "pipe": {
-   "gap": 25
+   "gap": 23,
+   "info": 41
   },
   "prod": {
-   "gap": 55
+   "gap": 29,
+   "info": 6
   },
   "drug": {
-   "gap": 279
+   "gap": 232
+  },
+  "pipe": {
+   "gap": 9
   },
   "fin": {
    "gap": 10
@@ -32,94 +32,6 @@
   }
  },
  "items": [
-  {
-   "level": "stale",
-   "co": "NVO",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：STEP 9 读出（窗口到 2023-11-30）",
-   "where": "#e-t.step_9.readout"
-  },
-  {
-   "level": "stale",
-   "co": "NVO",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：STRIDE 读出（窗口到 2024-10-30）",
-   "where": "#e-t.stride.readout"
-  },
-  {
-   "level": "stale",
-   "co": "NVO",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：REIMAGINE 1 读出（窗口到 2026-02-28）",
-   "where": "#e-t.reimagine_1.readout"
-  },
-  {
-   "level": "stale",
-   "co": "NVO",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：REIMAGINE 2 读出（窗口到 2026-03-30）",
-   "where": "#e-t.reimagine_2.readout"
-  },
-  {
-   "level": "stale",
-   "co": "LLY",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：TRIUMPH-4 读出（窗口到 2026-03-30）",
-   "where": "#e-t.triumph_4.readout"
-  },
-  {
-   "level": "stale",
-   "co": "—",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：SYNCHRONIZE-1 读出（窗口到 2026-04-30）",
-   "where": "#e-t.synchronize_1.readout"
-  },
-  {
-   "level": "stale",
-   "co": "LLY",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：TRIUMPH-1-OSA 读出（窗口到 2026-08-30）",
-   "where": "#e-t.triumph_1_osa.readout"
-  },
-  {
-   "level": "stale",
-   "co": "LLY",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：TRIUMPH-2-OSA 读出（窗口到 2026-10-30）",
-   "where": "#e-t.triumph_2_osa.readout"
-  },
-  {
-   "level": "stale",
-   "co": "—",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：第三轮谈判价格（MFP）法定公布截止（窗口到 2026-11-30）",
-   "where": "#e-cms_ipay28_mfp"
-  },
-  {
-   "level": "stale",
-   "co": "VRTX",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：povetacicept FDA 决定（IgA 肾病，加速批准）（窗口到 2026-11-30）",
-   "where": "#e-povetacicept_pdufa"
-  },
-  {
-   "level": "gap",
-   "co": "RARE",
-   "name": "Ultragenyx",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-rare/t-pipe"
-  },
   {
    "level": "gap",
    "co": "RARE",
@@ -148,14 +60,6 @@
    "level": "gap",
    "co": "NTLA",
    "name": "Intellia",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-ntla/t-pipe"
-  },
-  {
-   "level": "gap",
-   "co": "NTLA",
-   "name": "Intellia",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-ntla/t-ev"
@@ -169,11 +73,11 @@
    "where": "#companies/c-ntla/t-ev"
   },
   {
-   "level": "gap",
+   "level": "info",
    "co": "CGEM",
    "name": "Cullinan",
    "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
+   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺）",
    "where": "#companies/c-cgem/t-prod"
   },
   {
@@ -196,14 +100,6 @@
    "level": "gap",
    "co": "INSM",
    "name": "Insmed",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-insm/t-pipe"
-  },
-  {
-   "level": "gap",
-   "co": "INSM",
-   "name": "Insmed",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-insm/t-ev"
@@ -217,11 +113,11 @@
    "where": "#companies/c-insm/t-ev"
   },
   {
-   "level": "gap",
+   "level": "info",
    "co": "DYN",
    "name": "Dyne",
    "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
+   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺）",
    "where": "#companies/c-dyn/t-prod"
   },
   {
@@ -241,20 +137,12 @@
    "where": "#companies/c-dyn/t-ev"
   },
   {
-   "level": "gap",
+   "level": "info",
    "co": "VKTX",
    "name": "Viking",
    "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
+   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺）",
    "where": "#companies/c-vktx/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "VKTX",
-   "name": "Viking",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-vktx/t-pipe"
   },
   {
    "level": "info",
@@ -271,14 +159,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-beam/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "BEAM",
-   "name": "Beam",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-beam/t-pipe"
   },
   {
    "level": "gap",
@@ -303,14 +183,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-legn/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "LEGN",
-   "name": "传奇生物",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-legn/t-pipe"
   },
   {
    "level": "gap",
@@ -385,20 +257,12 @@
    "where": "#companies/c-9606.hk/t-ev"
   },
   {
-   "level": "gap",
+   "level": "info",
    "co": "PRAX",
    "name": "Praxis",
    "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
+   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺）",
    "where": "#companies/c-prax/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "PRAX",
-   "name": "Praxis",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-prax/t-pipe"
   },
   {
    "level": "info",
@@ -409,20 +273,12 @@
    "where": "#companies/c-prax/t-ev"
   },
   {
-   "level": "gap",
+   "level": "info",
    "co": "MLYS",
    "name": "Mineralys",
    "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
+   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺）",
    "where": "#companies/c-mlys/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "MLYS",
-   "name": "Mineralys",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-mlys/t-pipe"
   },
   {
    "level": "info",
@@ -431,14 +287,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-mlys/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "BBIO",
-   "name": "BridgeBio",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-bbio/t-pipe"
   },
   {
    "level": "info",
@@ -452,17 +300,17 @@
    "level": "gap",
    "co": "ARWR",
    "name": "Arrowhead",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-arwr/t-prod"
+   "area": "drug",
+   "what": "III 期药“fazirsiran”没有登记接下来的读出或审批",
+   "where": "#companies/c-arwr/d-a_arrowhead_aro_aat"
   },
   {
    "level": "gap",
    "co": "ARWR",
    "name": "Arrowhead",
    "area": "drug",
-   "what": "在研药“ARO-MAPT”没有管线原文记录",
-   "where": "#companies/c-arwr/d-aro_mapt"
+   "what": "III 期药“olpasiran”没有登记接下来的读出或审批",
+   "where": "#companies/c-arwr/d-a_arrowhead_amg890"
   },
   {
    "level": "gap",
@@ -485,32 +333,8 @@
    "co": "MRNA",
    "name": "Moderna",
    "area": "drug",
-   "what": "在研药“流感/新冠联合疫苗”没有管线原文记录",
-   "where": "#companies/c-mrna/d-a_m1083"
-  },
-  {
-   "level": "gap",
-   "co": "MRNA",
-   "name": "Moderna",
-   "area": "drug",
    "what": "已申报药“流感/新冠联合疫苗”没有登记接下来的读出或审批",
    "where": "#companies/c-mrna/d-a_m1083"
-  },
-  {
-   "level": "gap",
-   "co": "MRNA",
-   "name": "Moderna",
-   "area": "drug",
-   "what": "在研药“大流行流感疫苗”没有管线原文记录",
-   "where": "#companies/c-mrna/d-a_m1018"
-  },
-  {
-   "level": "gap",
-   "co": "MRNA",
-   "name": "Moderna",
-   "area": "drug",
-   "what": "在研药“诺如病毒疫苗”没有管线原文记录",
-   "where": "#companies/c-mrna/d-a_m1403"
   },
   {
    "level": "gap",
@@ -527,38 +351,6 @@
    "area": "drug",
    "what": "在研药“EBV疫苗”没有管线原文记录",
    "where": "#companies/c-mrna/d-a_moderna_mrna_1189"
-  },
-  {
-   "level": "gap",
-   "co": "MRNA",
-   "name": "Moderna",
-   "area": "drug",
-   "what": "药“mRNA-3705”没有适应证",
-   "where": "#companies/c-mrna/d-a_moderna_mrna_3705"
-  },
-  {
-   "level": "gap",
-   "co": "MRNA",
-   "name": "Moderna",
-   "area": "drug",
-   "what": "在研药“mRNA-3705”没有管线原文记录",
-   "where": "#companies/c-mrna/d-a_moderna_mrna_3705"
-  },
-  {
-   "level": "gap",
-   "co": "MRNA",
-   "name": "Moderna",
-   "area": "drug",
-   "what": "在研药“mRNA-4359”没有管线原文记录",
-   "where": "#companies/c-mrna/d-a_m4359"
-  },
-  {
-   "level": "gap",
-   "co": "MRNA",
-   "name": "Moderna",
-   "area": "drug",
-   "what": "在研药“mRNA-2808”没有管线原文记录",
-   "where": "#companies/c-mrna/d-a_moderna_mrna_2808"
   },
   {
    "level": "gap",
@@ -597,30 +389,6 @@
    "co": "IONS",
    "name": "Ionis",
    "area": "drug",
-   "what": "III 期药“bepirovirsen”没有登记接下来的读出或审批",
-   "where": "#companies/c-ions/d-a_bepirovirsen"
-  },
-  {
-   "level": "gap",
-   "co": "IONS",
-   "name": "Ionis",
-   "area": "drug",
-   "what": "在研药“obudanersen”没有管线原文记录",
-   "where": "#companies/c-ions/d-a_ionis_ion582"
-  },
-  {
-   "level": "gap",
-   "co": "IONS",
-   "name": "Ionis",
-   "area": "drug",
-   "what": "在研药“salanersen”没有管线原文记录",
-   "where": "#companies/c-ions/d-a_ionis_ion306_biib115"
-  },
-  {
-   "level": "gap",
-   "co": "IONS",
-   "name": "Ionis",
-   "area": "drug",
    "what": "III 期药“salanersen”没有登记接下来的读出或审批",
    "where": "#companies/c-ions/d-a_ionis_ion306_biib115"
   },
@@ -629,24 +397,8 @@
    "co": "IONS",
    "name": "Ionis",
    "area": "drug",
-   "what": "在研药“sefaxersen”没有管线原文记录",
-   "where": "#companies/c-ions/d-a_ionis_ionis_fb_lrx"
-  },
-  {
-   "level": "gap",
-   "co": "IONS",
-   "name": "Ionis",
-   "area": "drug",
    "what": "III 期药“sefaxersen”没有登记接下来的读出或审批",
    "where": "#companies/c-ions/d-a_ionis_ionis_fb_lrx"
-  },
-  {
-   "level": "gap",
-   "co": "IONS",
-   "name": "Ionis",
-   "area": "drug",
-   "what": "在研药“ulefnersen”没有管线原文记录",
-   "where": "#companies/c-ions/d-a_ionis_ion363"
   },
   {
    "level": "gap",
@@ -695,14 +447,6 @@
    "area": "drug",
    "what": "在研药“ION464”没有管线原文记录",
    "where": "#companies/c-ions/d-a_ionis_biib101"
-  },
-  {
-   "level": "gap",
-   "co": "IONS",
-   "name": "Ionis",
-   "area": "drug",
-   "what": "在研药“tominersen”没有管线原文记录",
-   "where": "#companies/c-ions/d-a_ionis_rg6042"
   },
   {
    "level": "gap",
@@ -770,27 +514,11 @@
   },
   {
    "level": "info",
-   "co": "IONS",
-   "name": "Ionis",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-ions/t-ev"
-  },
-  {
-   "level": "gap",
    "co": "SMMT",
    "name": "Summit",
    "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
+   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺）",
    "where": "#companies/c-smmt/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "SMMT",
-   "name": "Summit",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-smmt/t-pipe"
   },
   {
    "level": "gap",
@@ -807,14 +535,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-zlab/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "CRSP",
-   "name": "CRISPR Therapeutics",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-crsp/t-pipe"
   },
   {
    "level": "gap",
@@ -852,24 +572,8 @@
    "level": "gap",
    "co": "9926.HK",
    "name": "康方生物",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-9926.hk/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "9926.HK",
-   "name": "康方生物",
    "area": "drug",
    "what": "在研药“曼多奇单抗”没有管线原文记录",
-   "where": "#companies/c-9926.hk/d-a_akeso_ak120"
-  },
-  {
-   "level": "gap",
-   "co": "9926.HK",
-   "name": "康方生物",
-   "area": "drug",
-   "what": "已申报药“曼多奇单抗”没有登记接下来的读出或审批",
    "where": "#companies/c-9926.hk/d-a_akeso_ak120"
   },
   {
@@ -996,14 +700,6 @@
    "level": "gap",
    "co": "BNTX",
    "name": "BioNTech",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-bntx/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "BNTX",
-   "name": "BioNTech",
    "area": "drug",
    "what": "在研药“elfetabart drozuntecan”没有管线原文记录",
    "where": "#companies/c-bntx/d-a_biontech_bnt324_db_1311"
@@ -1021,40 +717,8 @@
    "co": "BNTX",
    "name": "BioNTech",
    "area": "drug",
-   "what": "在研药“gotistobart”没有管线原文记录",
-   "where": "#companies/c-bntx/d-a_biontech_bnt316_onc_392"
-  },
-  {
-   "level": "gap",
-   "co": "BNTX",
-   "name": "BioNTech",
-   "area": "drug",
    "what": "III 期药“gotistobart”没有登记接下来的读出或审批",
    "where": "#companies/c-bntx/d-a_biontech_bnt316_onc_392"
-  },
-  {
-   "level": "gap",
-   "co": "BNTX",
-   "name": "BioNTech",
-   "area": "drug",
-   "what": "在研药“tenumomeran / raplemomeran”没有管线原文记录",
-   "where": "#companies/c-bntx/d-a_biontech_bnt113"
-  },
-  {
-   "level": "gap",
-   "co": "BNTX",
-   "name": "BioNTech",
-   "area": "drug",
-   "what": "在研药“autogene cevumeran”没有管线原文记录",
-   "where": "#companies/c-bntx/d-a_biontech_bnt122"
-  },
-  {
-   "level": "gap",
-   "co": "BNTX",
-   "name": "BioNTech",
-   "area": "drug",
-   "what": "在研药“BNT164”没有管线原文记录",
-   "where": "#companies/c-bntx/d-a_biontech_bnt164"
   },
   {
    "level": "gap",
@@ -1071,14 +735,6 @@
    "area": "drug",
    "what": "在研药“BNT166”没有管线原文记录",
    "where": "#companies/c-bntx/d-a_biontech_bnt166"
-  },
-  {
-   "level": "gap",
-   "co": "688180.SH",
-   "name": "君实生物",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-688180.sh/t-prod"
   },
   {
    "level": "gap",
@@ -1119,14 +775,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-000661.sz/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "0013.HK",
-   "name": "和黄医药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-0013.hk/t-prod"
   },
   {
    "level": "gap",
@@ -1289,22 +937,6 @@
    "where": "#companies/c-0013.hk/d-a_hutchmed_hmpl_a830"
   },
   {
-   "level": "info",
-   "co": "0013.HK",
-   "name": "和黄医药",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-0013.hk/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "1093.HK",
-   "name": "石药集团",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-1093.hk/t-prod"
-  },
-  {
    "level": "gap",
    "co": "1093.HK",
    "name": "石药集团",
@@ -1324,22 +956,6 @@
    "level": "gap",
    "co": "1177.HK",
    "name": "中国生物制药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-1177.hk/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "1177.HK",
-   "name": "中国生物制药",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-1177.hk/t-pipe"
-  },
-  {
-   "level": "gap",
-   "co": "1177.HK",
-   "name": "中国生物制药",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-1177.hk/t-ev"
@@ -1351,14 +967,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-1177.hk/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "1530.HK",
-   "name": "三生制药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-1530.hk/t-prod"
   },
   {
    "level": "gap",
@@ -1375,14 +983,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-1530.hk/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "1801.HK",
-   "name": "信达生物",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-1801.hk/t-prod"
   },
   {
    "level": "info",
@@ -1455,14 +1055,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-300760.sz/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "3692.HK",
-   "name": "翰森制药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-3692.hk/t-prod"
   },
   {
    "level": "gap",
@@ -1620,25 +1212,9 @@
    "level": "gap",
    "co": "600196.SH",
    "name": "复星医药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-600196.sh/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "600196.SH",
-   "name": "复星医药",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-600196.sh/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "600276.SH",
-   "name": "恒瑞医药",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-600276.sh/t-prod"
   },
   {
    "level": "gap",
@@ -1653,23 +1229,7 @@
    "co": "600276.SH",
    "name": "恒瑞医药",
    "area": "drug",
-   "what": "已申报药“HRS-7535”没有登记接下来的读出或审批",
-   "where": "#companies/c-600276.sh/d-a_hengrui_kai_7535"
-  },
-  {
-   "level": "gap",
-   "co": "600276.SH",
-   "name": "恒瑞医药",
-   "area": "drug",
    "what": "在研药“Ribupatide”没有管线原文记录",
-   "where": "#companies/c-600276.sh/d-a_hengrui_hrs9531_kai_9531"
-  },
-  {
-   "level": "gap",
-   "co": "600276.SH",
-   "name": "恒瑞医药",
-   "area": "drug",
-   "what": "已申报药“Ribupatide”没有登记接下来的读出或审批",
    "where": "#companies/c-600276.sh/d-a_hengrui_hrs9531_kai_9531"
   },
   {
@@ -1690,27 +1250,11 @@
   },
   {
    "level": "gap",
-   "co": "600276.SH",
-   "name": "恒瑞医药",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-600276.sh/t-ev"
-  },
-  {
-   "level": "gap",
    "co": "603259.SH",
    "name": "药明康德",
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-603259.sh/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "6160.HK",
-   "name": "百济神州",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-6160.hk/t-ev"
   },
   {
    "level": "info",
@@ -1724,25 +1268,9 @@
    "level": "gap",
    "co": "6990.HK",
    "name": "科伦博泰",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-6990.hk/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "6990.HK",
-   "name": "科伦博泰",
    "area": "pipe",
    "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
    "where": "#companies/c-6990.hk/t-pipe"
-  },
-  {
-   "level": "gap",
-   "co": "9995.HK",
-   "name": "荣昌生物",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-9995.hk/t-prod"
   },
   {
    "level": "gap",
@@ -1773,32 +1301,8 @@
    "co": "ABBV",
    "name": "艾伯维",
    "area": "drug",
-   "what": "药“trenibotulinumtoxinE”没有适应证",
-   "where": "#companies/c-abbv/d-a_abbvie_trenibote_boey"
-  },
-  {
-   "level": "gap",
-   "co": "ABBV",
-   "name": "艾伯维",
-   "area": "drug",
-   "what": "已申报药“trenibotulinumtoxinE”没有登记接下来的读出或审批",
-   "where": "#companies/c-abbv/d-a_abbvie_trenibote_boey"
-  },
-  {
-   "level": "gap",
-   "co": "ABBV",
-   "name": "艾伯维",
-   "area": "drug",
    "what": "在研药“ABBV-RGX-314”没有管线原文记录",
    "where": "#companies/c-abbv/d-a_abbvie_abbv_rgx_314"
-  },
-  {
-   "level": "gap",
-   "co": "ABBV",
-   "name": "艾伯维",
-   "area": "drug",
-   "what": "药“lutikizumab”没有适应证",
-   "where": "#companies/c-abbv/d-a_abbvie_abt_981"
   },
   {
    "level": "gap",
@@ -1890,30 +1394,6 @@
   },
   {
    "level": "gap",
-   "co": "ABBV",
-   "name": "艾伯维",
-   "area": "drug",
-   "what": "药“ABBV-619”没有适应证",
-   "where": "#companies/c-abbv/d-a_abbvie_abbv_619"
-  },
-  {
-   "level": "gap",
-   "co": "ABBV",
-   "name": "艾伯维",
-   "area": "drug",
-   "what": "药“RC148”没有适应证",
-   "where": "#companies/c-abbv/d-a_abbvie_abbv_1480"
-  },
-  {
-   "level": "info",
-   "co": "ABBV",
-   "name": "艾伯维",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-abbv/t-ev"
-  },
-  {
-   "level": "gap",
    "co": "ALNY",
    "name": "Alnylam",
    "area": "drug",
@@ -1933,48 +1413,8 @@
    "co": "ALNY",
    "name": "Alnylam",
    "area": "drug",
-   "what": "药“cemdisiran”没有适应证",
-   "where": "#companies/c-alny/d-a_alnylam_aln_cc5"
-  },
-  {
-   "level": "gap",
-   "co": "ALNY",
-   "name": "Alnylam",
-   "area": "drug",
-   "what": "已申报药“cemdisiran”没有登记接下来的读出或审批",
-   "where": "#companies/c-alny/d-a_alnylam_aln_cc5"
-  },
-  {
-   "level": "gap",
-   "co": "ALNY",
-   "name": "Alnylam",
-   "area": "drug",
-   "what": "在研药“nucresiran”没有管线原文记录",
-   "where": "#companies/c-alny/d-a_nucresiran"
-  },
-  {
-   "level": "gap",
-   "co": "ALNY",
-   "name": "Alnylam",
-   "area": "drug",
    "what": "在研药“ALN-4324”没有管线原文记录",
    "where": "#companies/c-alny/d-a_alnylam_aln_4324"
-  },
-  {
-   "level": "gap",
-   "co": "ALNY",
-   "name": "Alnylam",
-   "area": "drug",
-   "what": "在研药“ALN-6400”没有管线原文记录",
-   "where": "#companies/c-alny/d-a_alnylam_aln_6400"
-  },
-  {
-   "level": "gap",
-   "co": "ALNY",
-   "name": "Alnylam",
-   "area": "drug",
-   "what": "在研药“zilebesiran”没有管线原文记录",
-   "where": "#companies/c-alny/d-a_zilebesiran"
   },
   {
    "level": "gap",
@@ -2009,36 +1449,12 @@
    "where": "#companies/c-alny/d-a_alnylam_aln_htt02"
   },
   {
-   "level": "info",
-   "co": "ALNY",
-   "name": "Alnylam",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-alny/t-ev"
-  },
-  {
    "level": "gap",
    "co": "AMGN",
    "name": "安进",
    "area": "drug",
-   "what": "在研药“olpasiran”没有管线原文记录",
-   "where": "#companies/c-amgn/d-a_amgen_amg_890"
-  },
-  {
-   "level": "gap",
-   "co": "AMGN",
-   "name": "安进",
-   "area": "drug",
-   "what": "药“AMG 732”没有适应证",
-   "where": "#companies/c-amgn/d-a_amgen_hzn_280"
-  },
-  {
-   "level": "gap",
-   "co": "AZN",
-   "name": "阿斯利康",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-azn/t-prod"
+   "what": "III 期药“olpasiran”没有登记接下来的读出或审批",
+   "where": "#companies/c-amgn/d-a_arrowhead_amg890"
   },
   {
    "level": "gap",
@@ -2053,38 +1469,6 @@
    "co": "AZN",
    "name": "阿斯利康",
    "area": "drug",
-   "what": "药“efzimfotase alfa”没有适应证",
-   "where": "#companies/c-azn/d-a_az_alxn1850"
-  },
-  {
-   "level": "gap",
-   "co": "AZN",
-   "name": "阿斯利康",
-   "area": "drug",
-   "what": "已申报药“efzimfotase alfa”没有登记接下来的读出或审批",
-   "where": "#companies/c-azn/d-a_az_alxn1850"
-  },
-  {
-   "level": "gap",
-   "co": "AZN",
-   "name": "阿斯利康",
-   "area": "drug",
-   "what": "药“gefurulimab”没有适应证",
-   "where": "#companies/c-azn/d-a_az_alxn1720"
-  },
-  {
-   "level": "gap",
-   "co": "AZN",
-   "name": "阿斯利康",
-   "area": "drug",
-   "what": "已申报药“gefurulimab”没有登记接下来的读出或审批",
-   "where": "#companies/c-azn/d-a_az_alxn1720"
-  },
-  {
-   "level": "gap",
-   "co": "AZN",
-   "name": "阿斯利康",
-   "area": "drug",
    "what": "III 期药“cliramitug”没有登记接下来的读出或审批",
    "where": "#companies/c-azn/d-a_az_alxn2220"
   },
@@ -2093,32 +1477,8 @@
    "co": "AZN",
    "name": "阿斯利康",
    "area": "drug",
-   "what": "药“eneboparatide”没有适应证",
-   "where": "#companies/c-azn/d-a_az_azp_3601"
-  },
-  {
-   "level": "gap",
-   "co": "AZN",
-   "name": "阿斯利康",
-   "area": "drug",
    "what": "III 期药“eneboparatide”没有登记接下来的读出或审批",
    "where": "#companies/c-azn/d-a_az_azp_3601"
-  },
-  {
-   "level": "gap",
-   "co": "AZN",
-   "name": "阿斯利康",
-   "area": "drug",
-   "what": "药“puxitatug samrotecan”没有适应证",
-   "where": "#companies/c-azn/d-a_az_azd8205"
-  },
-  {
-   "level": "gap",
-   "co": "BMRN",
-   "name": "BioMarin",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-bmrn/t-pipe"
   },
   {
    "level": "gap",
@@ -2141,32 +1501,16 @@
    "co": "BMY",
    "name": "百时美施贵宝",
    "area": "drug",
+   "what": "III 期药“izalontamab brengitecan”没有登记接下来的读出或审批",
+   "where": "#companies/c-bmy/d-a_bms_bl_b01d1"
+  },
+  {
+   "level": "gap",
+   "co": "BMY",
+   "name": "百时美施贵宝",
+   "area": "drug",
    "what": "III 期药“milvexian”没有登记接下来的读出或审批",
    "where": "#companies/c-bmy/d-a_bms_bms_986177"
-  },
-  {
-   "level": "gap",
-   "co": "BMY",
-   "name": "百时美施贵宝",
-   "area": "drug",
-   "what": "药“pumitamig”没有适应证",
-   "where": "#companies/c-bmy/d-a_bms_bnt327_bms_986545"
-  },
-  {
-   "level": "gap",
-   "co": "BMY",
-   "name": "百时美施贵宝",
-   "area": "drug",
-   "what": "在研药“pumitamig”没有管线原文记录",
-   "where": "#companies/c-bmy/d-a_bms_bnt327_bms_986545"
-  },
-  {
-   "level": "info",
-   "co": "BMY",
-   "name": "百时美施贵宝",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-bmy/t-ev"
   },
   {
    "level": "gap",
@@ -2183,14 +1527,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-dxcm/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "EXEL",
-   "name": "Exelixis",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-exel/t-pipe"
   },
   {
    "level": "info",
@@ -2260,33 +1596,9 @@
    "level": "gap",
    "co": "GSK",
    "name": "GSK",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-gsk/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "GSK",
-   "name": "GSK",
-   "area": "drug",
-   "what": "III 期药“bepirovirsen”没有登记接下来的读出或审批",
-   "where": "#companies/c-gsk/d-a_bepirovirsen"
-  },
-  {
-   "level": "gap",
-   "co": "GSK",
-   "name": "GSK",
    "area": "drug",
    "what": "在研药“efimosfermin”没有管线原文记录",
    "where": "#companies/c-gsk/d-a_gsk_bos_580"
-  },
-  {
-   "level": "gap",
-   "co": "GSK",
-   "name": "GSK",
-   "area": "drug",
-   "what": "药“velzatinib”没有适应证",
-   "where": "#companies/c-gsk/d-a_gsk_idrx_42"
   },
   {
    "level": "gap",
@@ -2349,16 +1661,8 @@
    "co": "JNJ",
    "name": "强生",
    "area": "drug",
-   "what": "在研药“milvexian”没有管线原文记录",
-   "where": "#companies/c-jnj/d-a_jnj_jnj_70033093"
-  },
-  {
-   "level": "gap",
-   "co": "JNJ",
-   "name": "强生",
-   "area": "drug",
    "what": "III 期药“milvexian”没有登记接下来的读出或审批",
-   "where": "#companies/c-jnj/d-a_jnj_jnj_70033093"
+   "where": "#companies/c-jnj/d-a_bms_bms_986177"
   },
   {
    "level": "gap",
@@ -2452,14 +1756,6 @@
    "level": "gap",
    "co": "KRYS",
    "name": "Krystal",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-krys/t-pipe"
-  },
-  {
-   "level": "gap",
-   "co": "KRYS",
-   "name": "Krystal",
    "area": "ev",
    "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-krys/t-ev"
@@ -2517,14 +1813,6 @@
    "co": "MRK",
    "name": "默沙东",
    "area": "drug",
-   "what": "药“bomedemstat”没有适应证",
-   "where": "#companies/c-mrk/d-a_merck_mk_3543"
-  },
-  {
-   "level": "gap",
-   "co": "MRK",
-   "name": "默沙东",
-   "area": "drug",
    "what": "III 期药“islatravir + lenacapavir”没有登记接下来的读出或审批",
    "where": "#companies/c-mrk/d-a_merck_mk_8591d"
   },
@@ -2541,24 +1829,8 @@
    "co": "MRK",
    "name": "默沙东",
    "area": "drug",
-   "what": "药“MK-2214”没有适应证",
-   "where": "#companies/c-mrk/d-a_merck_mk_2214"
-  },
-  {
-   "level": "gap",
-   "co": "MRK",
-   "name": "默沙东",
-   "area": "drug",
    "what": "在研药“frespaciguat”没有管线原文记录",
    "where": "#companies/c-mrk/d-a_merck_mk_5475"
-  },
-  {
-   "level": "gap",
-   "co": "NVO",
-   "name": "诺和诺德",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-nvo/t-prod"
   },
   {
    "level": "gap",
@@ -2583,14 +1855,6 @@
    "area": "drug",
    "what": "在研药“zenagamtide”没有管线原文记录",
    "where": "#companies/c-nvo/d-a_novo_amycretin"
-  },
-  {
-   "level": "gap",
-   "co": "PFE",
-   "name": "辉瑞",
-   "area": "drug",
-   "what": "药“PF-07307405”没有适应证",
-   "where": "#companies/c-pfe/d-a_pfizer_vla15"
   },
   {
    "level": "gap",
@@ -2689,36 +1953,12 @@
    "where": "#companies/c-pfe/t-ev"
   },
   {
-   "level": "gap",
-   "co": "REGN",
-   "name": "再生元",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-regn/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "REGN",
-   "name": "再生元",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-regn/t-ev"
-  },
-  {
    "level": "info",
    "co": "REGN",
    "name": "再生元",
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-regn/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "SNY",
-   "name": "赛诺菲",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-sny/t-prod"
   },
   {
    "level": "gap",
@@ -2735,14 +1975,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-sny/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "SRPT",
-   "name": "Sarepta",
-   "area": "pipe",
-   "what": "疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司）",
-   "where": "#companies/c-srpt/t-pipe"
   },
   {
    "level": "gap",
@@ -2767,14 +1999,6 @@
    "area": "drug",
    "what": "药“PALSONIFY”没有适应证",
    "where": "#companies/c-vrtx/d-a_vertex_paltusotine"
-  },
-  {
-   "level": "gap",
-   "co": "VRTX",
-   "name": "福泰制药",
-   "area": "drug",
-   "what": "药“atumelnant”没有适应证",
-   "where": "#companies/c-vrtx/d-a_vertex_crn04894"
   },
   {
    "level": "gap",
@@ -3258,6 +2482,14 @@
   },
   {
    "level": "gap",
+   "co": "688506.SH",
+   "name": "百利天恒",
+   "area": "ev",
+   "what": "没有登记这家公司自己的读出或审批",
+   "where": "#companies/c-688506.sh/t-ev"
+  },
+  {
+   "level": "gap",
    "co": "688578.SH",
    "name": "艾力斯",
    "area": "prod",
@@ -3356,14 +2588,6 @@
    "level": "gap",
    "co": "NOVN",
    "name": "诺华",
-   "area": "prod",
-   "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
-   "where": "#companies/c-novn/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "NOVN",
-   "name": "诺华",
    "area": "cash",
    "what": "资金层还没有这家公司",
    "where": "#companies/c-novn/t-cash"
@@ -3407,14 +2631,6 @@
    "area": "drug",
    "what": "III 期药“del-desiran”没有登记接下来的读出或审批",
    "where": "#companies/c-novn/d-a_novartis_ewf980"
-  },
-  {
-   "level": "gap",
-   "co": "NOVN",
-   "name": "诺华",
-   "area": "drug",
-   "what": "药“pelabresib”没有适应证",
-   "where": "#companies/c-novn/d-a_novartis_dak539"
   },
   {
    "level": "gap",
@@ -3578,14 +2794,6 @@
   },
   {
    "level": "gap",
-   "co": "ROG",
-   "name": "罗氏",
-   "area": "drug",
-   "what": "在研药“zilebesiran”没有管线原文记录",
-   "where": "#companies/c-rog/d-a_zilebesiran"
-  },
-  {
-   "level": "gap",
    "co": "TAK",
    "name": "武田",
    "area": "prod",
@@ -3669,16 +2877,8 @@
    "co": "TAK",
    "name": "武田",
    "area": "drug",
-   "what": "药“fazirsiran”没有适应证",
-   "where": "#companies/c-tak/d-a_takeda_tak_999_aro_aat"
-  },
-  {
-   "level": "gap",
-   "co": "TAK",
-   "name": "武田",
-   "area": "drug",
-   "what": "在研药“fazirsiran”没有管线原文记录",
-   "where": "#companies/c-tak/d-a_takeda_tak_999_aro_aat"
+   "what": "III 期药“fazirsiran”没有登记接下来的读出或审批",
+   "where": "#companies/c-tak/d-a_arrowhead_aro_aat"
   },
   {
    "level": "gap",
@@ -3727,14 +2927,6 @@
    "area": "drug",
    "what": "在研药“TAK-495”没有管线原文记录",
    "where": "#companies/c-tak/d-a_takeda_tak_495"
-  },
-  {
-   "level": "info",
-   "co": "TAK",
-   "name": "武田",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-tak/t-ev"
   }
  ]
 }

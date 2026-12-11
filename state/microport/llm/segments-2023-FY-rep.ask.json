@@ -1,0 +1,85 @@
+{
+ "key": "segments-2023-FY-rep",
+ "company": "microport",
+ "task": "cn_segments",
+ "created": "2026-12-11",
+ "instructions": "你会收到一家中国医药公司定期报告（年报、中报或业绩公告）里的几页文字（每页前面标了页码），以及这份报告本期的营业收入（百万元）。请找出本期（本报告期，不是上年同期，也不是累计到别的期间）营业收入的拆分表，每个方向最多一张：product = 按产品、产品类别、治疗领域或收入类型（例如药品销售、授权收入、研发服务）；segment = 按经营分部；geography = 按地区。只抄表，不要计算：name 照抄表里的名称（中文表抄中文，英文表抄英文）；value 照抄本期那一列的数字原文（保留千分位逗号、小数点和括号）；unit 照抄表头或表旁边写的金额单位原文（例如“单位：元”“人民币千元”“RMB'000”“RMB million”）；合计行、小计行不要放进 items（合计数照抄到 total，没有合计行就留空）；不要自己补“其他”；scope：表只包括主营业务时写 main_business（A 股“主营业务分产品情况”之类），包括全部营业收入时写 total；page 写表所在的页码。每个 item 另给 name_en（英文译名，只用英文字母，不要照抄中文）和 name_zh（中文名）。同一方向有几张表时选最细、又覆盖全部收入的那张；只有成本、毛利、产量、销量的表不要。找不到就返回空的 breakdowns。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "breakdowns"
+  ],
+  "properties": {
+   "breakdowns": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "axis",
+      "unit",
+      "scope",
+      "total",
+      "page",
+      "items"
+     ],
+     "properties": {
+      "axis": {
+       "type": "string",
+       "enum": [
+        "product",
+        "segment",
+        "geography"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      },
+      "scope": {
+       "type": "string",
+       "enum": [
+        "total",
+        "main_business"
+       ]
+      },
+      "total": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "name_en",
+         "name_zh",
+         "value"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "name_en": {
+          "type": "string"
+         },
+         "name_zh": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "{\"company\": \"微创医疗 MicroPort Scientific\", \"document\": \"ANNUAL REPORT 2023\", \"period_end\": \"2023-12-31\", \"months\": 12, \"revenue_million\": 950.725, \"pages\": [{\"page\": 6, \"text\": \"FINANCIAL HIGHLIGHTS\\n4\\nMICROPORT SCIENTIFIC      ANNUAL REPORT 2023\\nFinancial Year Ended  \\n2023 2022 Change\\nUS$'000 US$'000 %    \\nRevenue 950,725 840,831 Increased by 13.1%    \\nGross profit 532,098 501,771 Increased by 6.0%    \\nLoss for the year (649,157) (588,115) Increased by 10.4%    \\nLoss attributable to equity shareholders of the Company (477,629) (436,515) Increased by 9.4%    \\nLoss per share –\\n Basic (in cents) (26.19) (24.08) Increased by 8.8%\\n Diluted (in cents) (27.17) (24.94) Increased by 8.9%    \\nNon-HKFRS adjusted net loss for the year  (434,553) (502,478) Decreased by 13.5%    \\nRevenue Analysis\\nOrthopedics  \\n25.0%\\nCardiovascular \\n15.5%CRM\\n21.8%\\nEndovascular\\n17.7%\\nOthers\\n3.1%\\nNeurovascular\\n9.9%\\nSurgical devices\\n0.8%\\nSurgical robot \\n1.2%\\nSurgical robot \\n0.4%\\nHeart valve\\n5.0%\\nOthers\\n2.5%\\nRevenue by Business Segment\\nFor the Year Ended 31 December 2023\\nCardiovascular \\n16.0%\\nNeurovascular \\n9.5%\\nSurgical devices\\n0.5%\\nHeart valve\\n4.4%\\nCRM\\n24.3%\\nEndovascular \\n15.8%\\nRevenue by Business Segment\\nFor the Year Ended 31 December 2022\\nOrthopedics \\n26.6%\\nThe PRC\\n51.8%\\nNorth America\\n10.5%\\nEurope\\n26.7%\\nAsia (excluding \\nthe PRC)\\n7.5%\\nSouth America\\n2.4% Others1.1%\\nRevenue by Geographical Region\\nFor the Year Ended 31 December 2023\\n\"}, {\"page\": 115, \"text\": \"NOTES TO THE FINANCIAL STATEMENTS\\n(Expressed in United States dollars unless otherwise indicated)\\n113\\n MICROPORT SCIENTIFIC      ANNUAL REPORT 2023\\n2 ACCOUNTING JUDGEMENTS AND ESTIMATES /parenleft.capCONTINUED/parenright.cap\\n(b) Sources of estimation uncertainty (continued)\\n(iv) Revenue recognition (continued)\\nThese estimates are based on the historical information as well as prevailing market conditions. Management reassessed the \\nestimation based on related available information at reporting period end. Changes in facts and circumstances may result in \\nrevisions to the conclusion, which would affect profit or loss.\\n3 REVENUE AND SEGMENT REPORTING\\n(a) Revenue\\n(i) Disaggregation of revenue\\nDisaggregation of revenue from contracts with customers by major products or service lines is as follows:\\n2023 2022\\nUS$'000 US$'000  \\nRevenue from contracts with customers within the scope of HKFRS 15\\n– Sales of medical devices 928,686 822,484\\n– Others 15,192 15,933  \\n943,878 838,417\\nRevenue from other sources 6,847 2,414  \\n950,725 840,831  \\nDisaggregation of revenue from contracts with customers by the timing of revenue recognition and by geographic markets is \\ndisclosed in notes 3(b)(i) and 3(b)(iii) respectively.\\nRevenue from each major customer which accounted for 10% or more of the Group's revenue is set out below:\\n2023 2022\\nUS$'000 US$'000  \\nCustomer A N/A* 97,004  \\n* Less than 10% of the Group's revenue in the respective years\"}, {\"page\": 116, \"text\": \"NOTES TO THE FINANCIAL STATEMENTS\\n(Expressed in United States dollars unless otherwise indicated)\\n114\\nMICROPORT SCIENTIFIC      ANNUAL REPORT 2023\\n3 REVENUE AND SEGMENT REPORTING  /parenleft.capCONTINUED/parenright.cap\\n(a) Revenue (continued)\\n(ii) Revenue expected to be recognised in the future arising from contracts with customers in \\nexistence at the reporting date\\nAs at 31 December 2023, the aggregated amount of the transaction price allocated to the remaining performance obligation \\nunder the Group's existing contracts was US$45,249,000 (2022: US$44,652,000). This amount represents revenue expected to \\nbe recognised in the future from rendering post-sales services and extended warranty services. The Group will recognise the \\nexpected revenue in future when or as the service is rendered.\\nThe Group has applied the practical expedient in paragraph 121 of HKFRS 15 such that the above information does not include \\ninformation about revenue that the Group will be entitled to when it satisfies the remaining performance obligations under the \\ncontracts for sales of medical devices that had an original expected duration of one year or less.\\n(b) Segment reporting\\nThe Group manages its businesses by divisions, which are organised by a mixture of both lines of business (products and services) \\nand geography. In a manner consistent with the way in which information is reported internally to the Group's most senior executive \\nmanagement for the purposes of resource allocation and performance assessment, the Group has identified a number of reportable \\nsegments. No operating segments have been aggregated to form the following reportable segments.\\nCardiovascular devices business sales, manufacture, research and development (\\\"R&D\\\") of cardiovascular devices, \\nsuch as drug eluting stents.\\nOrthopedics devices business sales, manufacture, R&D of orthopedics devices.\\nCRM business sales, manufacture, R&D of cardiac rhythm management devices.\\nEndovascular and peripheral vascular devices \\nbusiness\\nsales, manufacture, R&D of endovascular and peripheral vascular devices.\\nNeurovascular devices business sales, manufacture, R&D of neurovascular devices.\\nHeart valve business sales, manufacture, R&D of heart valve devices.\\nSurgical robot business sales, manufacture, R&D of surgical robot devices.\\nSurgical devices business sales, manufacture, R&D of surgical devices.\"}, {\"page\": 118, \"text\": \"NOTES TO THE FINANCIAL STATEMENTS\\n(Expressed in United States dollars unless otherwise indicated)\\n116\\nMICROPORT SCIENTIFIC      ANNUAL REPORT 2023\\n3 REVENUE AND SEGMENT REPORTING /parenleft.capCONTINUED/parenright.cap\\n(b) Segment reporting (continued)\\n(i) Segment results, assets and liabilities (continued)\\n2023 \\nCardiovascular \\ndevices \\nbusiness\\nOrthopedics \\ndevices \\nbusiness\\nCardiac \\nrhythm \\nmanagement \\nbusiness\\nEndovascular \\nand peripheral \\nvascular \\ndevices \\nbusiness\\nNeurovascular \\ndevices \\nbusiness\\nHeart valve \\nbusiness\\nSurgical \\nrobot \\nbusiness\\nSurgical \\ndevices \\nbusiness Others* Total\\nUS$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000          \\nDisaggregated by timing of revenue recognition\\nPoint in time 145,322 235,626 197,173 167,983 93,605 47,134 11,015 7,581 27,858 933,297\\nOver time 1,914 1,714 9,843 – 280 – – – 3,677 17,428          \\nRevenue from external customers 147,236 237,340 207,016 167,983 93,885 47,134 11,015 7,581 31,535 950,725\\nInter-segment revenue 11,645 1,026 25 238 284 381 3,791 180 – 17,570          \\nReportable segment revenue 158,881 238,366 207,041 168,221 94,169 47,515 14,806 7,761 31,535 968,295          \\nReportable segment net profit/(loss) 4,313 (79,852) (103,200) 69,052 19,086 (66,829) (145,062) (130,315) (101,678) (534,485)\\nInterest income from bank deposits 1,929 138 3,661 1,312 2,337 12,084 1,249 12 1,080 23,802\\nInterest expense 3,329 10,777 26,093 209 490 555 2,609 740 4,116 48,918\\nDepreciation and amortisation for the year 21,476 29,016 16,464 7,158 8,295 10,086 15,805 9,099 14,130 131,529\\nProvision for impairment of:\\n– Property, plant and equipment – – – – – – – 143 2,109 2,252\\n– Equity-accounted investees – – – – 4,309 11,526 – – – 15,835\\n– Intangible assets – – 3,507 – – – – – 565 4,072\\n– Goodwill – 18,070 – – – – – 101,473 – 119,543\\n– Trade and other receivables 10 3,892 – 189 – – – 79 – 4,170\\nReportable segment assets 518,621 528,697 394,871 599,250 276,821 363,584 201,498 98,459 612,588 3,594,389\\nAdditions to non-current segment assets  \\nduring the year 37,357 80,715 25,059 54,349 15,235 16,484 23,936 17,683 83,582 354,400\\nReportable segment liabilities 259,757 431,171 461,700 53,413 45,114 33,522 129,499 117,093 198,359 1,729,628          \"}, {\"page\": 119, \"text\": \"NOTES TO THE FINANCIAL STATEMENTS\\n(Expressed in United States dollars unless otherwise indicated)\\n117\\n MICROPORT SCIENTIFIC      ANNUAL REPORT 2023\\n3 REVENUE AND SEGMENT REPORTING /parenleft.capCONTINUED/parenright.cap\\n(b) Segment reporting (continued)\\n(i) Segment results, assets and liabilities (continued)\\n2022 \\nCardiovascular \\ndevices \\nbusiness\\nOrthopedics \\ndevices \\nbusiness\\nCardiac \\nrhythm \\nmanagement \\nbusiness\\nEndovascular \\nand peripheral \\nvascular \\ndevices \\nbusiness\\nNeurovascular \\ndevices\\n business\\nHeart valve \\nbusiness\\nSurgical robot \\nbusiness\\nSurgical \\ndevices \\nbusiness Others* Total\\nUS$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000 US$'000          \\nDisaggregated by timing of revenue recognition\\nPoint in time 133,057 222,787 191,083 133,179 79,900 36,808 3,092 4,511 20,403 824,820\\nOver time 1,073 768 13,156 – – – – – 1,014 16,011\\nRevenue from external customers 134,130 223,555 204,239 133,179 79,900 36,808 3,092 4,511 21,417 840,831          \\nInter-segment revenue 12,521 1,780 940 89 302 209 – – 356 16,197          \\nReportable segment revenue 146,651 225,335 205,179 133,268 80,202 37,017 3,092 4,511 21,773 857,028\\nReportable segment net profit/(loss) (7,412) (88,550) (101,121) 52,425 (4,318) (66,331) (168,748) (30,356) (77,802) (492,213)\\nInterest income from bank deposits 905 74 278 1,669 1,426 5,344 3,734 11 1,151 14,592\\nInterest expense 2,488 5,980 21,983 308 15,213 768 1,646 737 2,789 51,912\\nDepreciation and amortisation for the year 22,272 26,919 14,971 6,659 8,508 15,012 16,034 7,261 14,748 132,384\\nProvision for impairment of:\\n– Property, plant and equipment – – – – – – – – 32 32\\n– Intangible assets – – – – – 7,050 – – – 7,050\\n– Goodwill – 16,481 – – – – – – – 16,481\\n– Trade and other receivables 98 4,233 – 389 – – – – 86 4,806\\nReportable segment assets 565,823 489,305 471,111 287,148 260,852 433,178 276,960 213,392 560,184 3,557,953\\nAdditions to non-current segment assets  \\nduring the year 17,719 54,597 6,607 66,882 6,379 22,762 48,070 10,777 72,508 306,301\\nReportable segment liabilities 239,368 335,395 438,940 35,813 47,417 35,304 73,491 67,526 152,192 1,425,446          \\n* Revenues and results from segments below the quantitative thresholds are mainly attributable to non-vascular \\ninterventional devices business, fermentation-based active pharmaceutical ingredients business, medical imaging \\nbusiness and electrophysiology devices business, etc. None of those segments individually met any of the quantitative \\nthresholds for reportable segments.\"}, {\"page\": 120, \"text\": \"NOTES TO THE FINANCIAL STATEMENTS\\n(Expressed in United States dollars unless otherwise indicated)\\n118\\nMICROPORT SCIENTIFIC      ANNUAL REPORT 2023\\n3 REVENUE AND SEGMENT REPORTING /parenleft.capCONTINUED/parenright.cap\\n(b) Segment reporting (continued)\\n(ii) Reconciliation of reportable segment profit or loss, assets and liabilities\\n2023 2022\\nUS$'000 US$'000  \\nProfit or loss\\nReportable segment net loss (534,485) (492,213)\\nShare awards scheme (4,241) (6,223)\\nOther equity-settled share-based payment expenses (12,589) (35,991)\\nInterest expenses on convertible bonds issued by the Company (35,883) (16,254)\\nUnallocated exchange loss (3,721) (2,905)\\nImpairment losses of equity-accounted investees (14,266) –\\nGain on disposal of subsidiaries, net of tax 2,845 7,107\\nUnallocated expenses, net (46,817) (41,636)  \\nConsolidated loss for the year (649,157) (588,115)  \\nAssets\\nReportable segment assets 3,594,389 3,557,953\\nElimination of inter-segment assets (88,974) (118,929)\\nUnallocated corporate assets:\\n– Cash and cash equivalents 49,390 243,035\\n– Pledged and time deposits 106,388 –\\n– Equity-accounted investees 71,217 102,450\\n– Property, plant and equipment 143,551 160,556\\n– Others 56,444 49,020  \\nConsolidated total assets 3,932,405 3,994,085  \"}]}"
+}

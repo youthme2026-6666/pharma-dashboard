@@ -1,0 +1,114 @@
+{
+ "v": 2,
+ "series": "praxis:8k",
+ "kind": "events",
+ "source": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000086/praxisq32026pr.htm",
+  "title": "8-K 业绩公告（2026-11-09）",
+  "date": "2026-11-09",
+  "kind": "sec",
+  "format": "html"
+ },
+ "extract": {
+  "rules": 3,
+  "at": "2026-12-10T12:27:59Z"
+ },
+ "chars": 16765,
+ "chunks": 1,
+ "dropped": {
+  "适应证不在引用里": 6,
+  "阶段原文不在引用和前面的表头里": 1
+ },
+ "rows": [
+  {
+   "asset": "relutrigine",
+   "asset_raw": "relutrigine",
+   "indication": "broad DEEs",
+   "phase": "Phase 3",
+   "phase_raw": "Phase 3",
+   "trial": "EMERALD",
+   "quote": "The EMERALD study in broad DEEs is in the final stages of completion.",
+   "event": "other",
+   "note": "EMERALD 研究处于完成的最后阶段。"
+  }
+ ],
+ "dropped_samples": [
+  {
+   "asset": "ulixacaltamide",
+   "indication": "Essential Tremor (ET)",
+   "event": "other",
+   "region": "US",
+   "phase": "Filed",
+   "trial": "",
+   "note": "FDA 正在审评该药物的 NDA，PDUFA 日期已确定。",
+   "quote": "The New Drug Application (NDA) for ulixacaltamide remains under FDA review, with a Prescription Drug User Fee Act (PDUFA) target action date of January 29, 2027.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "ulixacaltamide",
+   "indication": "Essential Tremor (ET)",
+   "event": "start",
+   "region": "",
+   "phase": "Long-term safety study",
+   "trial": "long-term safety study (LTSS) associated with the Essential3 program",
+   "note": "公司已重新启动与 Essential3 相关的长期安全性研究。",
+   "quote": "Praxis has reinitiated the long-term safety study (LTSS) associated with the Essential3 program to provide an opportunity for eligible patients to participate ahead of potential commercial availability.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "ulixacaltamide",
+   "indication": "Essential Tremor (ET)",
+   "event": "start",
+   "region": "",
+   "phase": "",
+   "trial": "",
+   "note": "公司与 Remagine Labs 启动经皮贴剂联合开发。",
+   "quote": "Praxis initiated a strategic collaboration in July 2026 with Remagine Labs to develop a transdermal patch of ulixacaltamide for ET.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "relutrigine",
+   "indication": "SCN2A and SCN8A DEEs",
+   "event": "other",
+   "region": "US",
+   "phase": "Filed",
+   "trial": "",
+   "note": "FDA 正在审评该药物 NDA，PDUFA 日期已确定。",
+   "quote": "The NDA for relutrigine for the treatment of SCN2A and SCN8A DEEs remains under FDA review, with a Prescription Drug User Fee Act (PDUFA) target action date of December 27, 2026.",
+   "why": "阶段原文不在引用和前面的表头里"
+  },
+  {
+   "asset": "vormatrigine",
+   "indication": "Focal Onset Seizures (FOS) and Generalized Epilepsy",
+   "event": "start",
+   "region": "",
+   "phase": "Phase 2/3",
+   "trial": "POWER2",
+   "note": "在更新试验设计后，POWER2 研究已重新启动。",
+   "quote": "The POWER2 study has restarted following updates to the study design, which incorporate key learnings from the POWER1 Phase 2/3 study.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "vormatrigine",
+   "indication": "Focal Onset Seizures (FOS) and Generalized Epilepsy",
+   "event": "start",
+   "region": "",
+   "phase": "",
+   "trial": "POWER3",
+   "note": "公司计划在 2027 年启动 POWER3 研究。",
+   "quote": "Praxis continues to review the study design of POWER3, its planned study of vormatrigine as a monotherapy, and expects to initiate in 2027.",
+   "why": "适应证不在引用里"
+  },
+  {
+   "asset": "elsunersen",
+   "indication": "early-seizure-onset SCN2A DEE",
+   "event": "other",
+   "region": "",
+   "phase": "Registrational",
+   "trial": "EMBRAVE3",
+   "note": "EMBRAVE3 登记性试验入组进展良好。",
+   "quote": "Enrollment in the EMBRAVE3 registrational trial continues to progress strongly. Topline results are anticipated in 2027.",
+   "why": "适应证不在引用里"
+  }
+ ]
+}

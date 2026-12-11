@@ -35,6 +35,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 
+from ..pipeline.gpt import GPTError
 from .base import Result
 
 TEXT_VERSION = 1         # PDF → 文字 的抽取方式（缓存在 agent/.cache 里的文字跟着它走）
@@ -1755,14 +1756,19 @@ def finish_record(rec, company, ctx, records):
     if used:
         how.append("沿用 %s 的对照（版式相同）" % "、".join(sorted(used)))
     if need:
-        gpt = ctx.gpt
-        if gpt is None or not ctx.gpt_ok("mapping"):
-            raise NeedGPT("需要 GPT 对照报表行，但 GPT 不可用")
+        from ..core import llmq
+        asker = _Asker(ctx, company["id"], "mapping-%s" % rec["doc"])      # GPT 能用问 GPT，不能用就排队等 Claude 会话回答
         sub = {k: stmts[k] for k in need}
         sub_header = "\n".join(st.get("unit_text") or "\n".join(st["header"]) for st in sub.values())
         prev, feedback, probs, got, u2 = _previous_mapping(records, rec), None, [], {}, {}
         for attempt in range(2):
-            ans = gpt_mapping(gpt, company, rec, sub, previous=prev, feedback=feedback)
+            asker.attempt = attempt
+            try:
+                ans = gpt_mapping(asker, company, rec, sub, previous=prev, feedback=feedback)
+            except llmq.Pending as e:  # 排队等回答：这份报告下次再处理
+                raise NeedGPT(str(e))
+            except GPTError as e:     # GPT 偶发失败：这份报告等下次（规则 8：只记提醒，不算程序异常）
+                raise NeedGPT("GPT 调用失败（下次再试）：%s" % str(e)[:200])
             got, u2, probs = verify_mapping(sub, ans, sub_header)
             if not probs and scale and u2.get("scale") and abs(u2["scale"] - scale) > 1e-12:
                 probs.append("GPT 给的单位“%s”与表头识别的不一致" % u2["text"])
@@ -1780,16 +1786,18 @@ def finish_record(rec, company, ctx, records):
                 if not evaluate(meta, trial, got2, dict(u2, scale=scale or u2.get("scale")), style)[1]:
                     got, probs = got2, []
                     how.append("GPT 对到的 %s 行名不符，这几项留空" % "、".join(sorted(drop)))
+        llmq.clear(ctx, company["id"], asker.key + "-")         # 用完了（通过或问了 2 次没通过）
+        who = asker.who()
         if probs:
-            rec.update(status="failed", problems=["GPT 的对照没通过核对（问了 2 次）：" + "；".join(probs[:8])],
-                       mapping_source="；".join(how + ["GPT 对照"]), gpt_answer=mapping_labels(sub, got) if got else {})
+            rec.update(status="failed", problems=["%s的对照没通过核对（问了 2 次）：" % who + "；".join(probs[:8])],
+                       mapping_source="；".join(how + ["%s对照" % who]), gpt_answer=mapping_labels(sub, got) if got else {})
             return rec
         mapping.update({k: v for k, v in got.items() if k in need})
         unit.update(text=u2.get("text") or unit["text"], eps_unit=u2.get("eps_unit") if "income" in need else unit["eps_unit"])
         if not unit["scale"]:
             unit["scale"], unit["currency"] = u2.get("scale"), u2.get("currency")
         unit["currency"] = unit["currency"] or u2.get("currency")
-        how.append("GPT 对照%s" % ("（第 2 次才通过核对）" if attempt else ""))
+        how.append("%s对照%s" % (who, "（第 2 次才通过核对）" if attempt else ""))
     rec.pop("gpt_answer", None)
     if not unit["scale"]:
         rec.update(status="failed", problems=["认不出金额单位"], mapping_source="；".join(how))
@@ -2099,6 +2107,9 @@ def run_update(company, ctx, source):
             save_record(ctx, cid, rec)
             done.append(rec)
         state.update(source=source.SOURCE_ZH, last_check=ctx.today.isoformat(), documents=len(docs))
+    if getattr(source, "SEGMENTS", False):           # 港股、A 股：收入构成（cn_segments.py；6-K 业绩公告的公司用 20-F 的 XBRL）
+        from . import cn_segments as SG
+        SG.update(company, ctx, http, records, state, res, lambda r: save_record(ctx, cid, r), pdf_pages)
     ctx.save_state(cid, state)
     if pending:
         res.warnings.append("暂缓：" + "；".join(pending[:6]))
@@ -2108,6 +2119,7 @@ def run_update(company, ctx, source):
 def finish(company, ctx, records, res, done, source):
     """核对每份报告的结果和跨报告一致性，生成统一格式的行。"""
     fye = company.get("fiscal_year_end_month", 12)
+    all_records = records
     # 同一期间通过核对的报告 / 业绩公告各有哪几张表（科伦博泰的中报以前没读出资产负债表，资产负债表只在业绩公告里）
     rep_kinds, ann_kinds = {}, {}
     for r in records.values():
@@ -2137,18 +2149,7 @@ def finish(company, ctx, records, res, done, source):
             res.check("%s 核对" % r["title"], True, r.get("mapping_source", ""))
         for w in r.get("warnings", []):
             res.warnings.append("%s：%s" % (r["title"], w))
-    # 同一期间有通过核对的完整报告时，业绩公告是它的摘要：报告里也有的表不参与跨报告比对和取数（荣昌生物 2023 年中期公告
-    # 有排印错误，归母净利润少了括号；报告是对的）。报告里没有的表（例如报告的资产负债表没读出来）仍然用公告的。
-    trimmed = {}
-    for k, r in records.items():
-        has = rep_kinds.get((r.get("fiscal_year"), r.get("months")))
-        if r.get("kind") == "announcement" and has is not None:
-            keep = {kd: v for kd, v in (r.get("values") or {}).items() if kd not in has}
-            if not keep:
-                continue
-            r = dict(r, values=keep)
-        trimmed[k] = r
-    records = trimmed
+    records = prefer_reports(records)
     probs, notes, warns = consistency(records, fye, {r["doc"] for r in done})
     res.check("同一期间在不同报告里的数一致", not probs, "；".join(probs[:6]))
     res.warnings += ["与以前的报告不同：" + w for w in warns[:6]]
@@ -2160,6 +2161,10 @@ def finish(company, ctx, records, res, done, source):
             res.warnings.append("还没有处理过任何报告")
         return res
     rows = build_rows(records, company, source.MARKET)
+    if getattr(source, "SEGMENTS", False):
+        seg_notes = add_segments(rows, all_records, company, ctx, res)
+    else:
+        seg_notes = []
     if res.ok:
         res.rows, res.replace = rows, True
     inc = sorted(rows["income"], key=lambda r: (r["period_end"], r["months"]))
@@ -2172,8 +2177,50 @@ def finish(company, ctx, records, res, done, source):
     for r in done:
         lines.append("%s（%s）：%s，%s" % (r["title"], r["published"], {"ok": "通过", "failed": "没通过", "no_statements": "找不到报表"}[r["status"]],
                                           r.get("mapping_source", "")))
-    res.notes.append(("定期报告", lines))
+    res.notes.append(("定期报告", lines + seg_notes))
     return res
+
+
+def add_segments(rows, records, company, ctx, res):
+    """收入构成（cn_segments 拆好、核对过的）并进统一格式的行；再按期间核对一遍“各项之和 = 营收”，
+    对不上的期间和方向不写（只提醒，不影响三张表）。返回说明行。"""
+    from . import cn_segments as SG
+    from .sec import check_segments
+    seg = SG.rows(records, company, ctx.load_state(company["id"]).get("cn_seg_members"))
+    probs = check_segments(seg, rows["income"])
+    if probs:
+        bad = {m.groups() for m in (re.match(r"^(\S+) (\S+) (\w+)：", p) for p in probs) if m}
+        seg = [r for r in seg if (r["fiscal_year"], r["fiscal_period"], r["axis"]) not in bad]
+        res.warnings.append("收入构成之和与营收对不上，这些期间不写：%s" % "；".join(probs[:4]))
+    rows["segments"] = seg
+    tried = [r for r in records.values() if (r.get("segments") or {}).get("v") == SG.SEG_VERSION]
+    ok = sorted({(r["fiscal_year"], str(r["months"])) for r in tried if r["segments"].get("status") == "ok"})
+    lines = ["收入构成：%d 行（%d 个期间；拆过 %d 份报告，%d 份没找到能核对上的表）" % (
+        len(seg), len(ok), len(tried), sum(1 for r in tried if r["segments"].get("status") != "ok"))]
+    for r in sorted(tried, key=lambda r: r["period_end"], reverse=True)[:4]:
+        if r["segments"].get("problems"):
+            lines.append("%s：%s" % (r["title"], "；".join(r["segments"]["problems"][:2])))
+    return lines
+
+
+def prefer_reports(records):
+    """同一期间有通过核对的完整报告时，业绩公告是它的摘要：报告里也有的表不参与跨报告比对和取数（荣昌生物 2023 年中期公告
+    有排印错误，归母净利润少了括号；报告是对的）。报告里没有的表（例如报告的资产负债表没读出来）仍然用公告的。
+    每日更新（finish）和回测、核对（recheck、check_company）都用它，data/ 才能由存下的报告原样重新得出。"""
+    rep_kinds = {}
+    for r in records.values():
+        if r.get("status") == "ok" and r.get("kind") == "report":
+            rep_kinds[(r.get("fiscal_year"), r.get("months"))] = set(r.get("values") or {})
+    trimmed = {}
+    for k, r in records.items():
+        has = rep_kinds.get((r.get("fiscal_year"), r.get("months")))
+        if r.get("kind") == "announcement" and has is not None:
+            keep = {kd: v for kd, v in (r.get("values") or {}).items() if kd not in has}
+            if not keep:
+                continue
+            r = dict(r, values=keep)
+        trimmed[k] = r
+    return trimmed
 
 
 def recheck(company, ctx, source):
@@ -2203,7 +2250,7 @@ def recheck(company, ctx, source):
                     if (a is None) != (b is None) or (a is not None and abs(a - b) > 1e-6):
                         diffs.append("%s %s %s %s：%s → %s" % (rec["title"], kind, col, f, a, b))
     res.check("按现在的规则重新核对，结果与存下的一致", not diffs, "；".join(diffs[:8]))
-    rows = build_rows(records, company, source.MARKET)
+    rows = build_rows(prefer_reports(records), company, source.MARKET)
     from ..core.store import UnifiedStore
     st = UnifiedStore(ctx.data_dir(company["id"]))
     mism = compare_rows(rows, st.rows)
@@ -2211,12 +2258,30 @@ def recheck(company, ctx, source):
     return res
 
 
+class _Asker:
+    """给 gpt_mapping 用的“回答者”：有排队的答案用答案，GPT 能用问 GPT，否则排队（agent/core/llmq.py）。"""
+
+    def __init__(self, ctx, cid, key):
+        self.ctx, self.cid, self.key, self.attempt, self.used = ctx, cid, key, 0, set()
+
+    def respond(self, instructions, user_input, schema=None, max_tokens=6000):
+        from ..core import llmq
+        k = "%s-%d" % (self.key, self.attempt + 1)
+        data = llmq.ask(self.ctx, self.cid, k, "mapping", instructions, user_input, schema, max_tokens=max_tokens)
+        self.used.add(llmq.answered_by(self.ctx, self.cid, k) or "GPT ")
+        return {"data": data}
+
+    def who(self):
+        return "、".join(sorted(self.used)) or "GPT "
+
+
 class _NoGPT:
-    """回测时用的上下文：不给 GPT（版式没变的报告沿用存下的对照）。"""
+    """回测时用的上下文：不给 GPT、不排队（版式没变的报告沿用存下的对照）。"""
 
     def __init__(self, ctx):
         self._ctx = ctx
         self.gpt = None
+        self.llm_queue = False
 
     def gpt_ok(self, kind="events"):
         return False
@@ -2250,5 +2315,5 @@ def check_company(company, ctx, source):
     if not records:
         return []
     from ..core.store import UnifiedStore
-    rows = build_rows(records, company, source.MARKET)
+    rows = build_rows(prefer_reports(records), company, source.MARKET)
     return compare_rows(rows, UnifiedStore(ctx.data_dir(company["id"])).rows)[:10]
