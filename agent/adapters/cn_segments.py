@@ -15,10 +15,14 @@ import hashlib
 import json
 import re
 import time
+import unicodedata
 
 from . import sec_xbrl as X
 
-SEG_VERSION = 2            # 2：名称跨行、表头 + 子项的名称，同一方向几张表取能核对上的；英文名必须是英文
+SEG_VERSION = 3            # 2：名称跨行、表头 + 子项的名称，同一方向几张表取能核对上的；英文名必须是英文
+                           # 3：页面文字先做 NFKC（有的中报抽出来是康熙部首“⾏”，关键词找不到页）；上次没拆出的重拆
+MIN_OK_VERSION = 2         # 这个版本以后拆出、核对通过的继续用（成员键稳定），不重拆
+MAX_QUEUE = 12             # GPT 不能用时每家公司每次最多排队几份
 MAX_PER_RUN = 8            # 每家公司每次最多新问 GPT 几份报告（首次补齐分几天完成）
 TIME_BUDGET = 240          # 每家公司每次的时间上限（秒）
 PAGE_CHARS = 4500          # 每页最多给 GPT 多少字
@@ -88,7 +92,8 @@ def candidate_pages(pages):
 
 # ---------------------------------------------------------------- 核对
 def _squash(s):
-    return re.sub(r"\s+", "", (s or "").replace("’", "'").replace("‘", "'").replace("（", "(").replace("）", ")"))
+    """比对用：NFKC（全角冒号、括号、逗号→半角）后去掉空白；原文和答案两边都这样处理。"""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", s or "").replace("’", "'").replace("‘", "'"))
 
 
 def unit_scale(unit):
@@ -254,27 +259,43 @@ def _targets(records):
     return out
 
 
+def _ok(r):
+    """这份报告的收入构成可用：通过核对、且是 MIN_OK_VERSION 以后的规则拆的（更早的成员键不稳定，要重拆）。"""
+    sg = r.get("segments") or {}
+    return sg.get("status") == "ok" and (sg.get("v") or 0) >= MIN_OK_VERSION
+
+
+def norm_text(t):
+    """PDF 抽出的文字统一写法：NFKC（康熙部首“⾏”→“行”、全角数字和逗号→半角）、弯引号→直引号。"""
+    t = unicodedata.normalize("NFKC", t or "")
+    for a, b in (("\u2019", "'"), ("\u2018", "'"), ("\u201c", '"'), ("\u201d", '"'), ("\u00a0", " "), ("\u3000", " ")):
+        t = t.replace(a, b)
+    return t
+
+
 def update(company, ctx, http, records, state, res, save_record, pdf_pages):
-    """给还没拆过（或规则版本变了）的报告拆收入构成，结果存进报告记录 rec["segments"]。"""
-    gpt = ctx.gpt
-    if gpt is None or not ctx.gpt_ok("mapping"):
-        return
-    if state.get("cn_seg_version") != SEG_VERSION:           # 规则版本变了：成员键重新生成（各报告也会重拆）
-        state["cn_seg_members"], state["cn_seg_version"] = {}, SEG_VERSION
+    """给还没拆过（或规则版本变了、上次没拆出）的报告拆收入构成，结果存进报告记录 rec["segments"]。
+    GPT 能用就问 GPT；不能用就排队（agent/core/llmq.py），由 Claude 会话回答，下次运行时同样核对后写入。"""
+    from ..core import llmq
+    cid = company["id"]
+    if (state.get("cn_seg_version") or 0) < MIN_OK_VERSION:     # 早期规则的成员键不稳定：重新生成（那些报告也会重拆）
+        state["cn_seg_members"] = {}
+    state["cn_seg_version"] = SEG_VERSION
     members = state.setdefault("cn_seg_members", {})
-    asked, t0, fails = 0, time.time(), []
+    asked, queued, t0, fails = 0, 0, time.time(), []
     for rs in _targets(records):
-        if any((r.get("segments") or {}).get("v") == SEG_VERSION and r["segments"].get("status") == "ok" for r in rs):
+        if any(_ok(r) for r in rs):
             continue
         for r in rs:
             sg = r.get("segments") or {}
             if sg.get("v") == SEG_VERSION:
                 continue                     # 这份按现在的规则拆过（没通过）：不再问，换同期另一份
-            if asked >= MAX_PER_RUN or time.time() - t0 > TIME_BUDGET:
+            if asked >= MAX_PER_RUN or queued >= MAX_QUEUE or time.time() - t0 > TIME_BUDGET:
                 res.warnings.append("收入构成：还有报告等下次拆")
-                return
+                break
+            key = "segments-%s" % r["doc"]
             try:
-                pages = pdf_pages(http, r["url"])
+                pages = [norm_text(p) for p in pdf_pages(http, r["url"])]
             except Exception as e:  # noqa: BLE001 —— 下载失败下次再试
                 fails.append("%s：%s" % (r["title"], e))
                 continue
@@ -288,24 +309,28 @@ def update(company, ctx, http, records, state, res, save_record, pdf_pages):
                 payload = {"company": "%s %s" % (company.get("name_zh", ""), company.get("name_en", "")), "document": r["title"],
                            "period_end": r["period_end"], "months": r["months"], "revenue_million": round(rev, 3),
                            "pages": [{"page": p, "text": t} for p, t in cands]}
-                asked += 1
                 try:
-                    ans = gpt.respond(INSTRUCTIONS, json.dumps(payload, ensure_ascii=False), schema=SCHEMA, max_tokens=5000).get("data") or {}
+                    ans = llmq.ask(ctx, cid, key, "cn_segments", INSTRUCTIONS, json.dumps(payload, ensure_ascii=False), SCHEMA, max_tokens=5000)
+                except llmq.Pending:
+                    queued += 1
+                    break                    # 这一期等回答，不换同期另一份
                 except Exception as e:  # noqa: BLE001 —— GPT 偶发失败下次再试
                     fails.append("%s：GPT 失败 %s" % (r["title"], str(e)[:160]))
-                    if not gpt.available:          # 额度用完：这次不再问
-                        res.warnings.append("收入构成：%s" % gpt.exhausted)
-                        return
                     continue
+                asked += 1
+                who = (llmq.answered_by(ctx, cid, key) or "GPT ").strip()
                 got, probs = verify(ans, dict(cands), rev, half)
                 for axis, b in got.items():
                     for it in b["items"]:
                         it.insert(0, member_of(members, axis, it[0], it[1]))
-                rec.update(status="ok" if got else "none", axes=got, problems=probs[:8])
+                rec.update(status="ok" if got else "none", axes=got, problems=probs[:8], by=who)
+                llmq.clear(ctx, cid, key)
             r["segments"] = rec
             save_record(r)
             if rec["status"] == "ok":
                 break
+    if queued:
+        res.warnings.append("收入构成：%d 份报告排队等 GPT 或 Claude 抄表（python -m agent.core.llmq list）" % queued)
     if fails:
         res.warnings.append("收入构成：%d 份报告这次没拆成（下次再试）：%s" % (len(fails), "；".join(fails[:3])))
 
@@ -318,7 +343,7 @@ def rows(records, company, members):
             names[(axis, v["id"])] = v
     pick = {}
     for rs in _targets(records):
-        r = next((x for x in rs if (x.get("segments") or {}).get("status") == "ok" and x["segments"].get("v") == SEG_VERSION), None)
+        r = next((x for x in rs if _ok(x)), None)
         if r:
             pick[(r["fiscal_year"], str(r["months"]))] = r
     out = []

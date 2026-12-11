@@ -1756,16 +1756,18 @@ def finish_record(rec, company, ctx, records):
     if used:
         how.append("沿用 %s 的对照（版式相同）" % "、".join(sorted(used)))
     if need:
-        gpt = ctx.gpt
-        if gpt is None or not ctx.gpt_ok("mapping"):
-            raise NeedGPT("需要 GPT 对照报表行，但 GPT 不可用")
+        from ..core import llmq
+        asker = _Asker(ctx, company["id"], "mapping-%s" % rec["doc"])      # GPT 能用问 GPT，不能用就排队等 Claude 会话回答
         sub = {k: stmts[k] for k in need}
         sub_header = "\n".join(st.get("unit_text") or "\n".join(st["header"]) for st in sub.values())
         prev, feedback, probs, got, u2 = _previous_mapping(records, rec), None, [], {}, {}
         for attempt in range(2):
+            asker.attempt = attempt
             try:
-                ans = gpt_mapping(gpt, company, rec, sub, previous=prev, feedback=feedback)
-            except GPTError as e:     # GPT 偶发失败、额度用完：这份报告等下次（规则 8：只记提醒，不算程序异常）
+                ans = gpt_mapping(asker, company, rec, sub, previous=prev, feedback=feedback)
+            except llmq.Pending as e:  # 排队等回答：这份报告下次再处理
+                raise NeedGPT(str(e))
+            except GPTError as e:     # GPT 偶发失败：这份报告等下次（规则 8：只记提醒，不算程序异常）
                 raise NeedGPT("GPT 调用失败（下次再试）：%s" % str(e)[:200])
             got, u2, probs = verify_mapping(sub, ans, sub_header)
             if not probs and scale and u2.get("scale") and abs(u2["scale"] - scale) > 1e-12:
@@ -1784,16 +1786,18 @@ def finish_record(rec, company, ctx, records):
                 if not evaluate(meta, trial, got2, dict(u2, scale=scale or u2.get("scale")), style)[1]:
                     got, probs = got2, []
                     how.append("GPT 对到的 %s 行名不符，这几项留空" % "、".join(sorted(drop)))
+        llmq.clear(ctx, company["id"], asker.key + "-")         # 用完了（通过或问了 2 次没通过）
+        who = asker.who()
         if probs:
-            rec.update(status="failed", problems=["GPT 的对照没通过核对（问了 2 次）：" + "；".join(probs[:8])],
-                       mapping_source="；".join(how + ["GPT 对照"]), gpt_answer=mapping_labels(sub, got) if got else {})
+            rec.update(status="failed", problems=["%s的对照没通过核对（问了 2 次）：" % who + "；".join(probs[:8])],
+                       mapping_source="；".join(how + ["%s对照" % who]), gpt_answer=mapping_labels(sub, got) if got else {})
             return rec
         mapping.update({k: v for k, v in got.items() if k in need})
         unit.update(text=u2.get("text") or unit["text"], eps_unit=u2.get("eps_unit") if "income" in need else unit["eps_unit"])
         if not unit["scale"]:
             unit["scale"], unit["currency"] = u2.get("scale"), u2.get("currency")
         unit["currency"] = unit["currency"] or u2.get("currency")
-        how.append("GPT 对照%s" % ("（第 2 次才通过核对）" if attempt else ""))
+        how.append("%s对照%s" % (who, "（第 2 次才通过核对）" if attempt else ""))
     rec.pop("gpt_answer", None)
     if not unit["scale"]:
         rec.update(status="failed", problems=["认不出金额单位"], mapping_source="；".join(how))
@@ -2254,12 +2258,30 @@ def recheck(company, ctx, source):
     return res
 
 
+class _Asker:
+    """给 gpt_mapping 用的“回答者”：有排队的答案用答案，GPT 能用问 GPT，否则排队（agent/core/llmq.py）。"""
+
+    def __init__(self, ctx, cid, key):
+        self.ctx, self.cid, self.key, self.attempt, self.used = ctx, cid, key, 0, set()
+
+    def respond(self, instructions, user_input, schema=None, max_tokens=6000):
+        from ..core import llmq
+        k = "%s-%d" % (self.key, self.attempt + 1)
+        data = llmq.ask(self.ctx, self.cid, k, "mapping", instructions, user_input, schema, max_tokens=max_tokens)
+        self.used.add(llmq.answered_by(self.ctx, self.cid, k) or "GPT ")
+        return {"data": data}
+
+    def who(self):
+        return "、".join(sorted(self.used)) or "GPT "
+
+
 class _NoGPT:
-    """回测时用的上下文：不给 GPT（版式没变的报告沿用存下的对照）。"""
+    """回测时用的上下文：不给 GPT、不排队（版式没变的报告沿用存下的对照）。"""
 
     def __init__(self, ctx):
         self._ctx = ctx
         self.gpt = None
+        self.llm_queue = False
 
     def gpt_ok(self, kind="events"):
         return False
