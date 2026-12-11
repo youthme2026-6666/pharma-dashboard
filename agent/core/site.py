@@ -37,13 +37,15 @@ def _f(v):
 
 
 def summary(data_root, co):
-    """首页卡片上的数字：最近一个季度（没有季度就用半年或全年）的营收、同比、毛利率、营业利润率，全部由统一格式数据算出。"""
+    """首页卡片上的数字：最近一个季度（没有季度就用半年或全年）的营收、同比、毛利率、营业利润率，全部由统一格式数据算出。
+    最近一期没有列营收（研发阶段的公司，Cullinan、Praxis、Summit、Dyne、Metsera）时仍用这一期，营收及相关比率显示“—”：
+    不能退回到早年列过营收（哪怕是 0）的旧期间，否则卡片停在几年前（Cullinan 曾显示 2022 Q4）。"""
     d = os.path.join(data_root, co["id"])
     if not os.path.exists(os.path.join(d, "income.csv")):
         return None
     rows = UnifiedStore(d).rows["income"]
     for months in (3, 6, 12):
-        rs = sorted((r for r in rows if _f(r["months"]) == months and _f(r["revenue"]) is not None), key=lambda r: r["period_end"])
+        rs = sorted((r for r in rows if _f(r["months"]) == months), key=lambda r: r["period_end"])
         if rs:
             break
     else:
@@ -52,7 +54,7 @@ def summary(data_root, co):
     prior = next((r for r in rs if r["fiscal_period"] == cur["fiscal_period"] and str(int(cur["fiscal_year"]) - 1) == str(r["fiscal_year"])), None)
     rev = _f(cur["revenue"])
     out = {"period": "%s %s" % (cur["fiscal_year"], cur["fiscal_period"]), "period_end": cur["period_end"], "currency": cur["currency"],
-           "revenue": rev, "yoy": (rev / _f(prior["revenue"]) - 1) if prior and _f(prior["revenue"]) else None}
+           "revenue": rev, "yoy": (rev / _f(prior["revenue"]) - 1) if rev is not None and prior and _f(prior["revenue"]) else None}
     gp, oi = _f(cur.get("gross_profit")), _f(cur.get("operating_income"))
     out["gross_margin"] = gp / rev if gp is not None and rev else None
     out["op_margin"] = oi / rev if oi is not None and rev else None
@@ -72,12 +74,13 @@ def _card(co, info, linked=True):
     body = ""
     if info:
         unit = CURRENCY_YI.get(info["currency"], "亿 " + info["currency"])
+        rev = "—" if info["revenue"] is None else "%.1f <small>%s</small>" % (info["revenue"] / 100, unit)
         body = ('<dl class="hm-kpis">'
-                '<div><dt>营收 <span class="hm-en">Revenue</span> · %s</dt><dd>%.1f <small>%s</small></dd></div>'
+                '<div><dt>营收 <span class="hm-en">Revenue</span> · %s</dt><dd>%s</dd></div>'
                 '<div><dt>同比 <span class="hm-en">YoY</span></dt><dd class="%s">%s</dd></div>'
                 '<div><dt>毛利率 <span class="hm-en">Gross margin</span></dt><dd>%s</dd></div>'
                 '<div><dt>营业利润率 <span class="hm-en">Operating margin</span></dt><dd>%s</dd></div></dl>') % (
-            e(info["period"]), info["revenue"] / 100, unit, "hm-up" if (info["yoy"] or 0) >= 0 else "hm-down",
+            e(info["period"]), rev, "hm-up" if (info["yoy"] or 0) >= 0 else "hm-down",
             _pct(info["yoy"], True), _pct(info["gross_margin"]), _pct(info["op_margin"]))
     inner = head + badge + body
     if co["status"] == "active" and linked:

@@ -978,3 +978,56 @@ class TestIfrsBreakdownAxes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAcquiredIprdOnStatement(unittest.TestCase):
+    """外购在研项目只有在利润表上单独扣减时才保留（见 sec_facts._iprd_not_on_statement）。"""
+
+    @staticmethod
+    def vals(**kw):
+        return {k: (F.Value(v, units=[0.001]) if v is not None else None) for k, v in kw.items()}
+
+    def test_separate_line_kept(self):
+        # Arrowhead 2026 财年：营收 450.817 − 研发 739.144 − 销售管理 202.045 − 外购在研 215 ≈ 营业利润 −707.171（差 1.9 是其他费用）
+        v = self.vals(revenue=450.817, rnd=739.144, sga=202.045, acquired_iprd=215.0, operating_income=-707.171)
+        self.assertFalse(F._iprd_not_on_statement(v))
+
+    def test_included_in_rnd_dropped(self):
+        # Beam 2025 财年：营收 − 研发 − 销售管理 已经等于营业利润，附注里的 14.507 含在研发里
+        v = self.vals(revenue=139.743, rnd=409.618, sga=113.818, acquired_iprd=14.507, operating_income=-383.693)
+        self.assertTrue(F._iprd_not_on_statement(v))
+
+    def test_capitalized_in_acquisition_dropped(self):
+        # 雅培 2026 年一季度：197.98 亿是收购 Exact Sciences 确认为资产的在研项目，营业利润里没有扣
+        v = self.vals(revenue=11164, cost_of_sales=4890, gross_profit=6274, rnd=767, sga=3740, acquired_iprd=19798,
+                      operating_income=1345)
+        self.assertTrue(F._iprd_not_on_statement(v))
+
+    def test_separate_line_with_operating_income_kept(self):
+        # 艾伯维 2025 年：外购在研 5016 单列；其他费用 4775 略小，是因为还有一笔其他营业收入
+        v = self.vals(revenue=61160, cost_of_sales=18204, gross_profit=42956, rnd=9096, sga=14010, acquired_iprd=5016,
+                      operating_income=15075)
+        self.assertFalse(F._iprd_not_on_statement(v))
+
+    def test_unknown_kept(self):
+        v = self.vals(revenue=100.0, rnd=50.0, sga=10.0, acquired_iprd=500.0, operating_income=None)
+        self.assertFalse(F._iprd_not_on_statement(v))
+
+    def test_decided_by_full_year(self):
+        # 艾伯维 2023 年二季度单看会误判（其他费用 111 < 外购在研 280 的一半），按全年判断保留
+        q2 = self.vals(revenue=13865, gross_profit=9625, rnd=1733, sga=3268, acquired_iprd=280, operating_income=4513)
+        fy = self.vals(revenue=54318, gross_profit=33903, rnd=7675, sga=12872, acquired_iprd=778, operating_income=12757)
+        for v in (q2, fy):
+            v["_iprd_off"] = F._iprd_not_on_statement(v)
+        self.assertTrue(q2["_iprd_off"])
+        F._drop_iprd({"Q2": q2, "FY": fy})
+        self.assertEqual(q2["acquired_iprd"].v, 280)
+        # 默沙东 2023 年：全年看出外购在研含在研发里，各季度一并留空
+        q1 = self.vals(revenue=14487, gross_profit=11000, rnd=3600, sga=2500, acquired_iprd=1192, operating_income=4800)
+        fy = self.vals(revenue=60115, gross_profit=43989, rnd=30531, sga=10504, acquired_iprd=11409, operating_income=2355)
+        for v in (q1, fy):
+            v["_iprd_off"] = F._iprd_not_on_statement(v)
+        F._drop_iprd({"Q1": q1, "FY": fy})
+        self.assertIsNone(q1["acquired_iprd"])
+        self.assertIsNone(fy["acquired_iprd"])
+        self.assertTrue(q1["_iprd_dropped"])

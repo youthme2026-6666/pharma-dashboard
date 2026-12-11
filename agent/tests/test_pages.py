@@ -62,3 +62,43 @@ class Pages(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HomeSummary(unittest.TestCase):
+    """首页卡片：最近一期没有列营收时仍用最近一期，不退回到早年列过营收的旧期间。"""
+
+    def _summary(self, rows):
+        from agent.core import schema as S
+        d = tempfile.mkdtemp()
+        cid = "x"
+        os.makedirs(os.path.join(d, cid))
+        cols = S.PERIOD + S.INCOME
+        with open(os.path.join(d, cid, "income.csv"), "w", encoding="utf-8", newline="") as f:
+            import csv
+            w = csv.DictWriter(f, fieldnames=cols)
+            w.writeheader()
+            for r in rows:
+                w.writerow({k: r.get(k, "") for k in cols})
+        return SITE.summary(d, {"id": cid})
+
+    @staticmethod
+    def row(fy, fp, end, revenue, op):
+        return {"fiscal_year": fy, "fiscal_period": fp, "period_start": end[:8] + "01", "period_end": end, "months": "3",
+                "currency": "USD", "unit": "millions", "basis": "reported", "source": "test", "revenue": revenue,
+                "operating_income": op, "net_income": op, "net_income_parent": op}
+
+    def test_latest_period_without_revenue(self):
+        s = self._summary([self.row("2022", "Q4", "2022-12-31", "0", "-30"), self.row("2026", "Q3", "2026-09-30", "", "-50")])
+        self.assertEqual(s["period"], "2026 Q3")
+        self.assertIsNone(s["revenue"])
+        self.assertIsNone(s["yoy"])
+        self.assertIsNone(s["op_margin"])
+        html_ = SITE._card({"id": "x", "name_zh": "测试", "name_en": "Test", "status": "active", "listings": []}, s)
+        self.assertIn("2026 Q3", html_)
+        self.assertIn("<dd>—</dd>", html_)
+
+    def test_latest_period_with_revenue(self):
+        s = self._summary([self.row("2025", "Q3", "2025-09-30", "10", "-5"), self.row("2026", "Q3", "2026-09-30", "12", "-6")])
+        self.assertEqual(s["period"], "2026 Q3")
+        self.assertAlmostEqual(s["yoy"], 0.2)
+        self.assertAlmostEqual(s["op_margin"], -0.5)
