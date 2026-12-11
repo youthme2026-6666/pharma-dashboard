@@ -1,12 +1,12 @@
 # 催化剂 · 内容巡检报告
 
-机器人在 2026-12-10 20:22 UTC 点遍了“公司”页（数据截至 2026-12-10）。只报告，不改数据；规则在 `catalyst/config/inspect_rules.json`。
+机器人在 2026-12-11 11:41 UTC 点遍了“公司”页（数据截至 2026-12-11）。只报告，不改数据；规则在 `catalyst/config/inspect_rules.json`。
 
 | 级别 | 条数 | 上次 |
 |---|---|---|
 | 错误 | 0 | 0 |
-| 过期 | 0 | 10 |
-| 缺失 | 315 | 327 |
+| 过期 | 0 | 0 |
+| 缺失 | 309 | 315 |
 | 提示 | 47 | 47 |
 
 ## 按栏目
@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | 药物详情 | 0 | 0 | 232 | 0 |
 | 揭晓 | 0 | 0 | 23 | 41 |
-| 产品 | 0 | 0 | 29 | 6 |
+| 产品 | 0 | 0 | 23 | 6 |
 | 资金 | 0 | 0 | 12 | 0 |
 | 经营 | 0 | 0 | 10 | 0 |
 | 管线 | 0 | 0 | 9 | 0 |
@@ -91,25 +91,6 @@
 - [缺失 · 药物详情] 在研药“pasritamig”没有管线原文记录 `#companies/c-jnj/d-a_jnj_jnj_78278343`
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-jnj/t-ev`
 
-### 3696.HK 英矽智能（17 条）
-- [缺失 · 药物详情] 在研药“rentosertib”没有管线原文记录 `#companies/c-3696.hk/d-a_rentosertib`
-- [缺失 · 药物详情] III 期药“rentosertib”没有登记接下来的读出或审批 `#companies/c-3696.hk/d-a_rentosertib`
-- [缺失 · 药物详情] 在研药“garutadustat”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism5411`
-- [缺失 · 药物详情] 药“ISM3091 / XL309”没有适应证 `#companies/c-3696.hk/d-a_insilico_ism3091`
-- [缺失 · 药物详情] 在研药“ISM3091 / XL309”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism3091`
-- [缺失 · 药物详情] 药“ISM3412”没有适应证 `#companies/c-3696.hk/d-a_insilico_ism3412`
-- [缺失 · 药物详情] 在研药“ISM3412”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism3412`
-- [缺失 · 药物详情] 在研药“ISM4808”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism4808`
-- [缺失 · 药物详情] 在研药“ISM5043”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism5043`
-- [缺失 · 药物详情] 在研药“ISM6331”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism6331`
-- [缺失 · 药物详情] 在研药“ISM8207”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism8207`
-- [缺失 · 药物详情] 药“ISM9682 / MEN2501”没有适应证 `#companies/c-3696.hk/d-a_insilico_ism9682`
-- [缺失 · 药物详情] 在研药“ISM9682 / MEN2501”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism9682`
-- [缺失 · 药物详情] 药“ISM5939”没有适应证 `#companies/c-3696.hk/d-a_insilico_ism5939`
-- [缺失 · 药物详情] 在研药“ISM5939”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism5939`
-- [缺失 · 药物详情] 在研药“ISM8969”没有管线原文记录 `#companies/c-3696.hk/d-a_ism8969`
-- [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-3696.hk/t-prod`
-
 ### ROG 罗氏（17 条）
 - [缺失 · 资金] 资金层还没有这家公司 `#companies/c-rog/t-cash`
 - [缺失 · 药物详情] 在研药“giredestrant”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6171`
@@ -147,6 +128,24 @@
 - [缺失 · 药物详情] 在研药“TAK-495”没有管线原文记录 `#companies/c-tak/d-a_takeda_tak_495`
 - [缺失 · 经营] 看板里还没有这家公司的财报 `#companies/c-tak/t-fin`
 - [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-tak/t-prod`
+
+### 3696.HK 英矽智能（16 条）
+- [缺失 · 药物详情] 在研药“rentosertib”没有管线原文记录 `#companies/c-3696.hk/d-a_rentosertib`
+- [缺失 · 药物详情] III 期药“rentosertib”没有登记接下来的读出或审批 `#companies/c-3696.hk/d-a_rentosertib`
+- [缺失 · 药物详情] 在研药“garutadustat”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism5411`
+- [缺失 · 药物详情] 药“ISM3091 / XL309”没有适应证 `#companies/c-3696.hk/d-a_insilico_ism3091`
+- [缺失 · 药物详情] 在研药“ISM3091 / XL309”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism3091`
+- [缺失 · 药物详情] 药“ISM3412”没有适应证 `#companies/c-3696.hk/d-a_insilico_ism3412`
+- [缺失 · 药物详情] 在研药“ISM3412”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism3412`
+- [缺失 · 药物详情] 在研药“ISM4808”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism4808`
+- [缺失 · 药物详情] 在研药“ISM5043”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism5043`
+- [缺失 · 药物详情] 在研药“ISM6331”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism6331`
+- [缺失 · 药物详情] 在研药“ISM8207”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism8207`
+- [缺失 · 药物详情] 药“ISM9682 / MEN2501”没有适应证 `#companies/c-3696.hk/d-a_insilico_ism9682`
+- [缺失 · 药物详情] 在研药“ISM9682 / MEN2501”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism9682`
+- [缺失 · 药物详情] 药“ISM5939”没有适应证 `#companies/c-3696.hk/d-a_insilico_ism5939`
+- [缺失 · 药物详情] 在研药“ISM5939”没有管线原文记录 `#companies/c-3696.hk/d-a_insilico_ism5939`
+- [缺失 · 药物详情] 在研药“ISM8969”没有管线原文记录 `#companies/c-3696.hk/d-a_ism8969`
 
 ### IONS Ionis（16 条）
 - [缺失 · 药物详情] III 期药“salanersen”没有登记接下来的读出或审批 `#companies/c-ions/d-a_ionis_ion306_biib115`
@@ -484,23 +483,8 @@
 ### 2228.HK 晶泰科技（1 条）
 - [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-2228.hk/t-prod`
 
-### 2269.HK 药明生物（1 条）
-- [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-2269.hk/t-prod`
-
-### 300347.SZ 泰格医药（1 条）
-- [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-300347.sz/t-prod`
-
-### 300759.SZ 康龙化成（1 条）
-- [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-300759.sz/t-prod`
-
-### 300760.SZ 迈瑞医疗（1 条）
-- [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-300760.sz/t-prod`
-
 ### 600196.SH 复星医药（1 条）
 - [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-600196.sh/t-ev`
-
-### 603259.SH 药明康德（1 条）
-- [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-603259.sh/t-prod`
 
 ### 6160.HK 百济神州（1 条）
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-6160.hk/t-ev`
