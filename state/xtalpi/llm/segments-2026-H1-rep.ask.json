@@ -1,0 +1,85 @@
+{
+ "key": "segments-2026-H1-rep",
+ "company": "xtalpi",
+ "task": "cn_segments",
+ "created": "2026-12-11",
+ "instructions": "你会收到一家中国医药公司定期报告（年报、中报或业绩公告）里的几页文字（每页前面标了页码），以及这份报告本期的营业收入（百万元）。请找出本期（本报告期，不是上年同期，也不是累计到别的期间）营业收入的拆分表，每个方向最多一张：product = 按产品、产品类别、治疗领域或收入类型（例如药品销售、授权收入、研发服务）；segment = 按经营分部；geography = 按地区。只抄表，不要计算：name 照抄表里的名称（中文表抄中文，英文表抄英文）；value 照抄本期那一列的数字原文（保留千分位逗号、小数点和括号）；unit 照抄表头或表旁边写的金额单位原文（例如“单位：元”“人民币千元”“RMB'000”“RMB million”）；合计行、小计行不要放进 items（合计数照抄到 total，没有合计行就留空）；不要自己补“其他”；scope：表只包括主营业务时写 main_business（A 股“主营业务分产品情况”之类），包括全部营业收入时写 total；page 写表所在的页码。每个 item 另给 name_en（英文译名，只用英文字母，不要照抄中文）和 name_zh（中文名）。同一方向有几张表时选最细、又覆盖全部收入的那张；只有成本、毛利、产量、销量的表不要。找不到就返回空的 breakdowns。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "breakdowns"
+  ],
+  "properties": {
+   "breakdowns": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "axis",
+      "unit",
+      "scope",
+      "total",
+      "page",
+      "items"
+     ],
+     "properties": {
+      "axis": {
+       "type": "string",
+       "enum": [
+        "product",
+        "segment",
+        "geography"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      },
+      "scope": {
+       "type": "string",
+       "enum": [
+        "total",
+        "main_business"
+       ]
+      },
+      "total": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "name_en",
+         "name_zh",
+         "value"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "name_en": {
+          "type": "string"
+         },
+         "name_zh": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "{\"company\": \"晶泰科技 XtalPi Holdings\", \"document\": \"2026 INTERIM REPORT\", \"period_end\": \"2026-06-30\", \"months\": 6, \"revenue_million\": 393.627, \"pages\": [{\"page\": 104, \"text\": \"103\\n中期報告 2026     晶泰控股有限公司\\n中期財務資料附註\\nNotes to Interim Financial Information\\n4  REVENUE FROM CONTRACTS WITH CUSTOMERS\\nRevenue disaggregated by revenue source as follows:\\nFor the six months ended 30 June\\n截至6月30日止六個月\\n2026 2025\\n2026年 2025年\\nRMB'000 RMB'000\\n人民幣千元 人民幣千元\\n(Unaudited) (Unaudited)\\n(未經審計) (未經審計)\\nDrug discovery solutions 藥物發現解決方案 200,109 435,212\\nAI for Science intelligent solutions AI for Science智慧解決方案 193,518 81,864    \\n393,627 517,076    \\nTiming of revenue recognition: 收入確認時間:\\nA point in time 某一時間點 345,375 473,275\\nOver time 一段時間 48,252 43,801    \\n393,627 517,076    \\nRevenue from external customers contributing over 10% to the total \\nrevenue of the Group for the six months ended 30 June 2026 and 2025 \\nare as follows:\\nFor the six months ended 30 June\\n截至6月30日止六個月\\n2026 2025\\n2026年 2025年\\nRMB'000 RMB'000\\n人民幣千元 人民幣千元\\n(Unaudited) (Unaudited)\\n(未經審計) (未經審計)\\nCustomer A 客戶A 129,407 365,089    \\n4  ܄˒Υߒϗɝ\\n按收入來源劃分的收入如下:\\n截至2026 年及2025 年6月30日止六個月貢獻\\n本集團總收入10%以上的外部客戶產生收入如\\n下:\"}, {\"page\": 105, \"text\": \"104\\nXtalPi Holdings Limited     Interim Report 2026\\n中期財務資料附註\\nNotes to Interim Financial Information\\n4  REVENUE FROM CONTRACTS WITH CUSTOMERS \\n(CONTINUED)\\nRevenue disaggregated by geography, based on the billing address of the \\ncustomers is as follows:\\nFor the six months ended 30 June\\n截至6月30日止六個月\\n2026 2025\\n2026年 2025年\\nRMB'000 RMB'000\\n人民幣千元 人民幣千元\\n(Unaudited) (Unaudited)\\n(未經審計) (未經審計)\\nChinese Mainland 中國內地 158,562 79,451\\nUnited States 美國 184,385 413,311\\nOther regions 其他地區 50,680 24,314    \\n393,627 517,076    \\nSegment information:\\nThe chief operating decision-maker (the \\\"CODM\\\") has been identified \\nas the Board, who reviews the consolidated results of operations when \\nmaking decisions about allocating resources and assessing performance \\nof the Group as a whole. For the purpose of internal reporting and \\nmanagement's operation review, the CODM considered that the Group's \\nbusinesses are operated and managed as one single segment and no \\nseparate segment information was presented for the six months ended 30 \\nJune 2026 and 2025.\\n4  ܄˒Υߒϗɝᚃ\\n按地區劃分 (基於客戶的賬單地址) 的收入如\\n下:\\n分部資料:\\n主要經營決策者 ( 「主要經營決策者」 ) 已獲董事\\n會認可,其於決定分配資源及評估本集團整體\\n表現時審閱合併經營業績。就內部報告及管理\\n層經營審閱而言,主要經營決策者認為本集團\\n業務作為單一分部運作及管理,且截至2026\\n年及2025年6月30日止六個月並無單獨呈列分\\n部資料。\"}, {\"page\": 106, \"text\": \"105\\n中期報告 2026     晶泰控股有限公司\\n中期財務資料附註\\nNotes to Interim Financial Information\\n5  EXPENSES BY NATURE\\nExpenses included in cost of revenues, general and administrative \\nexpenses, research and development expenses and selling and marketing \\nexpenses are analysed as follows:\\nFor the six months ended 30 June\\n截至6月30日止六個月\\n2026 2025\\n2026年 2025年\\nRMB'000 RMB'000\\n人民幣千元 人民幣千元\\n(Unaudited) (Unaudited)\\n(未經審計) (未經審計)\\nEmployee benefit expenses (Note (a)) 僱員福利開支(附註(a)) 451,848 316,832\\nMaterial costs 材料成本 120,295 42,048\\nProfessional service fees 專業服務費 67,180 43,912\\nDepreciation of property, plant and \\nequipment\\n物業、廠房及設備折舊\\n40,051 38,615\\nCloud service and IT infrastructure \\nexpenses\\n雲服務及IT基礎設施開支\\n31,616 13,291\\nDepreciation of right-of-use assets 使用權資產折舊 19,456 14,123\\nAmortisation of intangible assets 無形資產的攤銷 7,482 3,305\\nShort-term rental expenses 短期租金費 6,117 7,116\\nImpairment provision on property, plant \\nand equipment\\n物業、廠房及設備減值 \\n撥備 2,266 28,123\\nOthers 其他 49,503 36,808    \\n795,814 544,173    \\nNote:\\n(a)  Employee benefit expenses\\nFor the six months ended 30 June\\n截至6月30日止六個月\\n2026 2025\\n2026年 2025年\\nRMB'000 RMB'000\\n人民幣千元 人民幣千元\\n(Unaudited) (Unaudited)\\n(未經審計) (未經審計)\\nWages, salaries and bonuses 工資、薪金及花紅 302,662 211,566\\nPensions costs and housing benefits 退休金成本及住房福利 63,007 37,486\\nShare-based compensation expenses (Note 24) 以股份為基礎的薪酬開支(附註24) 66,473 66,019\\nOther employee benefits 其他僱員福利 32,830 20,684    \\n464,972 335,755\\nLess: employee benefit expenses capitalised as \\ncontract cost\\n減 :資本化為合約成本的 \\n僱員福利開支 (13,124) (18,923)    \\n451,848 316,832    \\n5  ׌ܲሯྌɦٙක˕\\n計入營業成本、一般及行政開支、研發開支以\\n及銷售及營銷開支的開支分析如下:\\n附註:\\n(a)  僱員福利開支\"}]}"
+}
