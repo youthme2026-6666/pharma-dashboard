@@ -176,19 +176,75 @@
  ],
  "retry_version": 4,
  "segments": {
-  "axes": {},
+  "axes": {
+   "geography": {
+    "items": [
+     [
+      "ChineseMainland",
+      "中国大陆",
+      "Mainland China",
+      "中国大陆",
+      14063.0,
+      0.5
+     ],
+     [
+      "RegionsOutsideChineseMainlandAndOtherCountries",
+      "中国大陆以外地区和其他国家",
+      "Outside Mainland China",
+      "中国大陆以外地区和其他国家",
+      6379.0,
+      0.5
+     ]
+    ],
+    "other": null,
+    "other_kind": null,
+    "page": 38,
+    "scope": "main_business",
+    "unit": "单位:亿元"
+   },
+   "segment": {
+    "items": [
+     [
+      "Pharmaceuticals",
+      "制药",
+      "Pharmaceuticals",
+      "制药",
+      14786.000000000002,
+      0.5
+     ],
+     [
+      "MedicalDevicesAndDiagnostics",
+      "医疗器械与医学诊断",
+      "Medical devices and diagnostics",
+      "医疗器械与医学诊断",
+      1860.0000000000002,
+      0.5
+     ],
+     [
+      "HealthcareServices",
+      "医疗健康服务",
+      "Healthcare services",
+      "医疗健康服务",
+      3740.0,
+      0.5
+     ]
+    ],
+    "other": 55.970385999997234,
+    "other_kind": "OtherNotItemized",
+    "page": 38,
+    "scope": "main_business",
+    "unit": "单位:亿元"
+   }
+  },
+  "by": "Claude Sonnet 5.5",
   "pages": [
    38,
    39
   ],
-  "problems": [
-   "分部 表：合计“204.41”原文里没有",
-   "产品 表：合计“204.41”原文里没有",
-   "地区 表：合计“204.41”原文里没有"
-  ],
-  "processed": "2026-12-10",
-  "status": "none",
-  "v": 2
+  "problems": [],
+  "processed": "2026-12-11",
+  "status": "ok",
+  "v": 3
  },
  "signatures": {
   "balance": "f83d6e6519d87a6d",
