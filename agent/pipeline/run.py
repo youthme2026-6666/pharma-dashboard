@@ -25,6 +25,7 @@ from . import tasks as T
 from . import verify as V
 from .datasets import Store, last_year, next_quarter, quarter_end
 from .gpt import GPT
+from ..core import llmq
 from .sec import SEC, SecError
 from .site import build_site
 
@@ -277,34 +278,53 @@ def q4_growth(store, per, ytd_prior):
     return out
 
 
+def _keyed(gpt, key, task):
+    """排队的回答者（llmq.Responder）每个问题要一个固定 key；直接的 GPT 客户端（测试里的假 GPT）原样返回。"""
+    return gpt.with_key(key, task) if hasattr(gpt, "with_key") else gpt
+
+
+def _clear(gpt, prefix):
+    if hasattr(gpt, "clear"):
+        gpt.clear(prefix)
+
+
 def build_one(store, q, got, cfg, gpt, report, learned, sec=None, cik=None, backtest=False):
+    """返回这一季度的结果；要模型回答、还在排队的（新产品归类、第四季度拆分）记在 res.llm_pending，调用方这次不写这一季度。"""
     k8, per, ytd_prior = got["k8"], got["per"], got["ytd_prior"]
-    classify = None
+    classify, pending = None, []
     if gpt.available and not backtest:
         def classify(name):
+            key = "area-%s" % V.slug(name, 40)
             try:
-                area = T.classify_area(gpt, name, cfg["areas"], T.product_context(k8["text"], name))
+                area = T.classify_area(_keyed(gpt, key, "lilly-area"), name, cfg["areas"], T.product_context(k8["text"], name))
+            except llmq.Pending:          # 排队等 Claude 判断：这一季度等答案出来再写（不先放进“(combined)”，免得前后不一致）
+                pending.append("%s 的治疗领域" % name)
+                return None
             except Exception as e:  # 判定失败时该产品留在“(combined)”里
-                report.warning("GPT 判定 %s 的治疗领域失败：%s" % (name, e))
+                report.warning("模型判定 %s 的治疗领域失败：%s" % (name, e))
                 area = None
+            _clear(gpt, key + ".")
             if area:
                 learned.setdefault("product_areas", {})[name] = area
             return area
     q4 = None
-    if q.endswith("Q4") and gpt.available:
+    if q.endswith("Q4") and gpt.available and not backtest:
         rev = q4_growth(store, per, ytd_prior)
         growth = {}
         for g, v in rev.items():
             base = store.region_revenue(last_year(q), g)
             growth[g] = (v / base - 1) if base else None
         try:
-            q4, problems = T.q4_prv(gpt, k8["text"], growth)
+            q4, problems = T.q4_prv(_keyed(gpt, "q4prv-%s" % q, "lilly-q4"), k8["text"], growth)
             for m in problems:
-                report.warning("第四季度价格/销量拆分（GPT）未采用：" + m)
+                report.warning("第四季度价格/销量拆分（模型）未采用：" + m)
+        except llmq.Pending:
+            pending.append("第四季度价格/销量拆分")
         except Exception as e:  # GPT 相关的任何失败都只提醒，不影响财务数据
-            report.warning("第四季度价格/销量拆分：GPT 调用失败（%s），季度只给合计增速" % e)
+            report.warning("第四季度价格/销量拆分：模型调用失败（%s），季度只给合计增速" % e)
     ccfg = dict(cfg, learned=learned)
     res = B.build_quarter(store, q, k8, per, ytd_prior, cfg=ccfg, classify=classify, q4_prv=q4)
+    res.llm_pending = pending
     if sec is not None and not backtest:
         xbrl_checks(sec, cik, q, res, report)
     return res
@@ -362,22 +382,52 @@ def run_backtest(sec, cik, subs, store, cfg, report, quarters=None):
     return ok
 
 
+def earnings_note(store, gpt, report, state, q, got):
+    """季度业绩新闻稿里的一次性项目（“业绩说明”事件）。排队等回答时记在 state 里，之后每次运行再看，不丢。"""
+    waiting = state.setdefault("earnings_note_pending", {})
+    try:
+        known = {r["product"] for r in store.rows["product_revenue"]}
+        ev, why = T.earnings_note(_keyed(gpt, "earnings-%s" % q, "lilly-earnings"), got["k8"]["text"], q, got["k8"]["filing_date"],
+                                  got["k8"]["url"], known)
+    except llmq.Pending:
+        waiting[q] = got["k8"]["filing_date"]
+        report.add("%s 业绩说明" % q, ["已排队等 Claude 回答"])
+        return
+    except Exception as e:  # GPT 相关的任何失败都只提醒，不影响财务数据
+        report.warning("%s 业绩说明：模型调用失败（%s）" % (q, e))
+        return
+    waiting.pop(q, None)
+    if not waiting:
+        state.pop("earnings_note_pending", None)
+    _clear(gpt, "earnings-%s." % q)
+    if ev and not any(e["id"] == ev["id"] for e in store.rows["events"]):
+        store.rows["events"].append(ev)
+        report.add("%s 业绩说明" % q, ["新增：" + ev["title"]])
+    else:
+        report.add("%s 业绩说明" % q, [why])
+
+
 def run_events(store, cfg, gpt, report, state, today):
     if not gpt.available:
-        report.warning("没有设置 OPENAI_API_KEY，跳过重大事件更新")
+        report.warning("%s，跳过重大事件更新" % getattr(gpt, "status", "GPT 不可用"))
         return 0
     try:
-        new, rejected, meta = T.find_events(gpt, store, cfg, today=today)
-    except Exception as e:  # GPT 相关的任何失败都只提醒，不影响财务数据
-        report.warning("重大事件更新失败（GPT）：%s" % e)
+        new, rejected, meta = T.find_events(_keyed(gpt, "events", "lilly-events"), store, cfg, today=today)
+    except llmq.Pending:      # 排队等 Claude 检索、核对：下次运行再看（不记这次检索日期）
+        report.add("重大事件", ["检索已排队等 Claude 回答（联网查礼来新闻稿，答案照样过核对）"])
         return 0
+    except Exception as e:  # GPT 相关的任何失败都只提醒，不影响财务数据
+        report.warning("重大事件更新失败（模型）：%s" % e)
+        return 0
+    _clear(gpt, "events.")
+    _clear(gpt, "confirm-")
     if new:
         store.rows["events"].extend(new)
     state["events_last_run"] = today.isoformat()
-    lines = ["检索范围 %s ~ %s，模型 %s，GPT 检索到的来源 %d 个" % (meta["start"], meta["end"], meta["model"], meta["sources"])]
+    lines = ["检索范围 %s ~ %s，回答者 %s，检索到的来源 %d 个" % (meta["start"], meta["end"], meta["model"], meta["sources"])]
     lines += ["新增：%s %s（%s）" % (e["date"], e["title"], e["url"]) for e in new]
     lines += ["未采用：%s —— %s" % ((r["item"] or {}).get("title", "?") if isinstance(r["item"], dict) else "?", r["reason"]) for r in rejected]
-    report.add("重大事件（GPT 联网检索 + 规则核对）", lines)
+    report.add("重大事件（联网检索 + 规则核对）", lines)
     return len(new)
 
 
@@ -389,6 +439,8 @@ def auto(args, cfg, report, site=True, gpt=None, allow_events=True):
     learned = load_json(os.path.join(STATE_DIR, "learned.json"), {"product_areas": {}})
     store = Store(DATA)
     gpt = gpt or GPT(cfg)
+    if isinstance(gpt, GPT):        # 单独运行时：包成排队的回答者（GPT 关着或不能用时排队给 Claude）
+        gpt = llmq.Responder(os.path.dirname(STATE_DIR), os.path.basename(STATE_DIR), today, gpt=gpt, use_gpt=gpt.available)
     cik = cfg["company"]["cik"]
     appended = []
     try:
@@ -427,6 +479,9 @@ def auto(args, cfg, report, site=True, gpt=None, allow_events=True):
                 ready = []
         for q, got in ready:
             res = build_one(store, q, got, cfg, gpt, report, learned, sec=sec, cik=cik)
+            if res.llm_pending:
+                report.add("新季度", ["%s 等 Claude 回答（%s），已排队，答案出来后再写入" % (q, "、".join(res.llm_pending))])
+                break
             lines = ["%s：%s（%s）" % ("通过" if c["ok"] else ("未通过" if c["fatal"] else "提醒"), c["name"], c["detail"]) if c["detail"] and not c["ok"] else
                      "%s：%s" % ("通过" if c["ok"] else ("未通过" if c["fatal"] else "提醒"), c["name"]) for c in res.checks]
             report.add("%s 核对（共 %d 项）" % (q, len(res.checks)), [l for l in lines if not l.startswith("通过")] or ["全部通过"])
@@ -439,18 +494,19 @@ def auto(args, cfg, report, site=True, gpt=None, allow_events=True):
                 break
             B.apply(store, res)
             appended.append(q)
+            _clear(gpt, "q4prv-%s." % q)
             state.setdefault("quarters", {})[q] = {"8-K": got["k8"]["accession"], got["per"]["form"]: got["per"]["accession"], "added": today.isoformat()}
             if gpt.available:
-                try:
-                    known = {r["product"] for r in store.rows["product_revenue"]}
-                    ev, why = T.earnings_note(gpt, got["k8"]["text"], q, got["k8"]["filing_date"], got["k8"]["url"], known)
-                    if ev and not any(e["id"] == ev["id"] for e in store.rows["events"]):
-                        store.rows["events"].append(ev)
-                        report.add("%s 业绩说明" % q, ["新增：" + ev["title"]])
-                    else:
-                        report.add("%s 业绩说明" % q, [why])
-                except Exception as e:  # GPT 相关的任何失败都只提醒，不影响财务数据
-                    report.warning("%s 业绩说明：GPT 调用失败（%s）" % (q, e))
+                earnings_note(store, gpt, report, state, q, got)
+        # 业绩说明排队等回答的季度：答案出来后重新取回新闻稿、核对后补上
+        for q in sorted(state.get("earnings_note_pending") or {}):
+            if q in appended:
+                continue
+            if hasattr(gpt, "state_root") and not gpt.gpt_on and not llmq.has_answers(gpt.state_root, gpt.cid, ("earnings-%s." % q,)):
+                continue                  # 还没回答：不用每天重新取新闻稿
+            status, got, why = gather(sec, cik, subs, q, cfg)
+            if status == "ready" and gpt.available:
+                earnings_note(store, gpt, report, state, q, got)
         if appended:
             report.add("新季度", ["已写入：" + "、".join(appended)])
     # 重大事件：每 refresh_every_days 天一次，或者有新季度时
@@ -526,6 +582,7 @@ def main(argv=None):
             state = load_json(os.path.join(STATE_DIR, "state.json"), {})
             store = Store(DATA)
             gpt = GPT(cfg)
+            gpt = llmq.Responder(os.path.dirname(STATE_DIR), os.path.basename(STATE_DIR), today, gpt=gpt, use_gpt=gpt.available)
             run_events(store, cfg, gpt, report, state, today)
             problems = check_data(store, cfg)
             if problems:
@@ -536,7 +593,7 @@ def main(argv=None):
         if args.mode == "selftest":
             out = {}
             gpt = GPT(cfg)
-            out["openai"] = T.selftest(gpt) if gpt.available else "没有设置 OPENAI_API_KEY"
+            out["openai"] = T.selftest(gpt) if gpt.available else gpt.status
             try:
                 sec = SEC(cache_dir=CACHE)
                 subs = sec.submissions(cfg["company"]["cik"])

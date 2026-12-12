@@ -258,7 +258,7 @@ class TestGPTClient(unittest.TestCase):
                 raise urllib.error.HTTPError(req.full_url, 400, "bad", {}, io.BytesIO(b'{"error": {"message": "Unknown parameter: tools[0].filters"}}'))
             return FakeResp(json.dumps(payload).encode())
 
-        g = G.GPT(CFG, api_key="sk-test", model="gpt-test", opener=opener)
+        g = G.GPT(CFG, api_key="sk-test", model="gpt-test", opener=opener, enabled=True)
         r = g.respond("i", "u", web_search=True, allowed_domains=["lilly.com"], schema={"type": "object"})
         self.assertEqual(r["data"], {"ok": True})
         self.assertEqual(r["sources"], [GOOD])
@@ -270,9 +270,9 @@ class TestGPTClient(unittest.TestCase):
         def opener(req, timeout=None):
             ids = ("gpt-4o", "gpt-5", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-5.10-mini", "o3")
             return FakeResp(json.dumps({"data": [{"id": i} for i in ids]}).encode())
-        g = G.GPT({"gpt": {"model_preference": ["gpt-5.1", "gpt-4o"]}}, api_key="sk-test", model="", opener=opener)
+        g = G.GPT({"gpt": {"model_preference": ["gpt-5.1", "gpt-4o"]}}, api_key="sk-test", model="", opener=opener, enabled=True)
         self.assertEqual(g.resolve_model(), "gpt-4o")
-        g = G.GPT({"gpt": {"model_preference": ["gpt-5.1"]}}, api_key="sk-test", model="", opener=opener)
+        g = G.GPT({"gpt": {"model_preference": ["gpt-5.1"]}}, api_key="sk-test", model="", opener=opener, enabled=True)
         self.assertEqual(g.resolve_model(), "gpt-5.5")   # 偏好的都下线了：选版本最新的通用模型
 
     def test_parse_json(self):

@@ -1,7 +1,8 @@
-# 医药行业财务看板：每天逐家公司检查官方新申报（SEC、港交所、巨潮）、补新季度、用 GPT 更新重大事件，核对通过后发布到 GitHub Pages。
+# 医药行业财务看板：每天逐家公司检查官方新申报（SEC、港交所、巨潮）、补新季度、更新重大事件，核对通过后发布到 GitHub Pages。
+# 模型的活（报表行对照、收入构成、事件检索等）默认排队给 Claude 维护任务回答（state/*/llm/，见 agent/core/llmq.py），不调 GPT。
 # 需要在仓库 Settings 里设置：
-#   Secrets：SEC_USER_AGENT（例如 "Lilly Dashboard you@example.com"）、OPENAI_API_KEY
-#   Variables（可选）：OPENAI_MODEL（不设置时自动从可用模型里挑）
+#   Secrets：SEC_USER_AGENT（例如 "Lilly Dashboard you@example.com"）；OPENAI_API_KEY 只在重新打开 GPT 时用
+#   Variables（可选）：USE_GPT（设成 1 才重新调 GPT；默认停用）、OPENAI_MODEL（不设置时自动从可用模型里挑）
 #   Pages：Source 选 "GitHub Actions"
 name: 医药行业财务看板自动更新
 
@@ -72,6 +73,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          USE_GPT: ${{ vars.USE_GPT }}          # 空 = 按 agent/config.json（默认停用 GPT，模型的活排队给 Claude）
           MODE: ${{ inputs.mode || 'auto' }}
           COMPANIES: ${{ inputs.company }}
         run: |

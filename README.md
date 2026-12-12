@@ -49,11 +49,14 @@ GitHub 的定时任务常比写的时间晚几个小时开始（实测晚 9–15
 另有每日的 Claude 维护任务检查四个工作流，超过 26 小时没跑成功的手动触发一次。
 需要判断的维护（催化剂的揭晓、结果页、时间窗，看板提醒的复核，“管线核对”的裁定）由维护会话做，改动同样走“分支 → 合并请求 → main”。
 
-### GPT 不能用时（没有 key、额度用完）
-要模型判断的活（港股、A 股报表行对照、收入构成抄表）先问 GPT；GPT 不能用就写进 `state/<公司>/llm/<key>.ask.json` 排队，
+### 模型的活（2026-12 起 GPT 停用，由 Claude 回答）
+GPT 默认停用（`agent/config.json` 的 `gpt.enabled: false`；仓库 Variable `USE_GPT` 设成 1 才重新调 GPT），工作流不再调用 OpenAI。
+所有要模型判断的活都写进 `state/<公司>/llm/<key>.ask.json`（公司管线在 `state/pipelines/<公司>/llm/`）排队：港股、A 股报表行对照（mapping）、
+收入构成抄表（cn_segments），美股收入构成合计成员、成员中文名和分组、自定义科目（sec-segments、sec-labels、sec-concept），
+礼来重大事件检索和读电头核对、业绩说明、新产品治疗领域、第四季度拆分（lilly-*），公司管线每段整理（pipeline-rows / -events / -milestones）。
 每日的 Claude 维护任务用 `python -m agent.core.llmq list / show / answer` 回答，答案存为 `<key>.answer.json`，
-下次自动更新时适配器照样做确定性核对（数字在原文里、之和等于营收、行名关键词等）才写入。GPT 恢复后自动改回直接问 GPT。
-公司管线采集（`pipelines.yml`）还只走 GPT，GPT 不能用时暂停新文件，恢复后补上。
+下次自动更新时照样做确定性核对（数字和原句在原文里、之和等于营收、行名关键词、网址在实际打开过的来源里等）才写入；没答的不写、不丢，等答案。
+每次自动更新的报告里有“模型的活”一节：GPT 状态、这次调用 GPT 的次数（应为 0）、排队数量。
 
 ### 覆盖情况
 `python -m agent.core.coverage`：每家公司财报、产品 / 分部 / 地区拆分、管线、接下来的读出 / 审批有没有，没有的写原因

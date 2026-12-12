@@ -1,13 +1,14 @@
 # 医药行业财务看板：上线与运行
 
-整套东西放在 GitHub 仓库 `youthme2026-6666/pharma-dashboard` 里，每天由 GitHub Actions 自动运行：逐家公司检查新报告、补新季度、用 GPT 更新重大事件、核对、发布网页。网址：https://youthme2026-6666.github.io/pharma-dashboard/ 。每一部分做什么、数据怎么来、怎么核对，见同目录的 `SPEC.md`。
+整套东西放在 GitHub 仓库 `youthme2026-6666/pharma-dashboard` 里，每天由 GitHub Actions 自动运行：逐家公司检查新报告、补新季度、更新重大事件（模型的活排队给 Claude 回答，GPT 已停用）、核对、发布网页。网址：https://youthme2026-6666.github.io/pharma-dashboard/ 。每一部分做什么、数据怎么来、怎么核对，见同目录的 `SPEC.md`。
 
 ## 已经做好的设置
 
 | 项目 | 位置 | 内容 |
 |---|---|---|
 | `SEC_USER_AGENT` | Settings → Secrets and variables → Actions → Secrets | SEC 要求每个程序写明身份和联系邮箱，例如 `Lilly Dashboard name@example.com`；访问港交所、巨潮时也用它表明身份 |
-| `OPENAI_API_KEY` | 同上 | OpenAI 的 API 密钥（platform.openai.com → API keys；和 ChatGPT 订阅分开计费） |
+| `OPENAI_API_KEY` | 同上 | OpenAI 的 API 密钥（GPT 停用期间不使用；platform.openai.com → API keys，和 ChatGPT 订阅分开计费） |
+| `USE_GPT` | Variables（可选） | GPT 总开关，2026-12 起默认停用（`config.json` 的 `gpt.enabled: false`），模型的活排队给 Claude 维护任务回答；设成 `1` 才重新调 GPT |
 | `OPENAI_MODEL` | Variables（可选） | 指定模型，例如 `gpt-5.1`。不设置时按 `config.json` 的偏好挑，偏好的都下线了就自动用最新的通用模型 |
 | GitHub Pages | Settings → Pages | Source 为 GitHub Actions |
 

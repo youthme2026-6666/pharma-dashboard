@@ -1,4 +1,4 @@
-"""交给 GPT 的四类判断任务，以及每类任务的核对规则（规则写在代码里，GPT 无法绕过）。
+"""交给模型（排队给 Claude 会话；GPT 开着时问 GPT）的四类判断任务，以及每类任务的核对规则（规则写在代码里，GPT 无法绕过）。
 
 1. find_events     联网搜索礼来官网新闻稿，挑出重大事件（获批、并购、定价与可及、临床、产能）。
 2. earnings_note   读季度业绩新闻稿，判断有没有值得单独标注的一次性项目，写一句中文说明。
@@ -6,10 +6,12 @@
 4. q4_prv          读第四季度新闻稿，读出第四季度的销量/价格/汇率拆分（10-K 只有全年）。
 """
 import datetime as dt
+import hashlib
 import json
 import re
 
 from . import verify as V
+from ..core import llmq
 
 EVENT_TYPES_HELP = {
     "获批": "监管批准：FDA/EMA/日本/中国等批准新药或新适应症",
@@ -69,7 +71,10 @@ def find_events(gpt, store, cfg, today=None, start=None):
         why = _event_problem(it, start, end, types, ecfg["allowed_domains"], seen, known_urls, known_keys)
         if not why:
             try:
-                why = confirm_event(gpt, it)
+                key = "confirm-" + hashlib.sha1(V.norm_url(it["url"]).encode("utf-8")).hexdigest()[:10]
+                why = confirm_event(gpt.with_key(key, "lilly-confirm") if hasattr(gpt, "with_key") else gpt, it)
+            except llmq.Pending:   # 核对也排队等 Claude：整次检索等答案齐了再收（检索的答案留着）
+                raise
             except Exception as e:  # 核对调用失败就这次不收，下次检索还会再找到
                 why = "核对调用失败：%s" % e
         if why:

@@ -459,9 +459,9 @@ class TestEndToEnd(unittest.TestCase):
     def test_innovent_with_gpt(self):
         co = RG.get(self.reg, "innovent")
         src = FakeSource(["innovent_2025fy_ann", "innovent_2026h1_ann"], "ifrs", "HK")
-        res = P.run_update(co, self.ctx(), src)                     # 没有 GPT：排队等回答，暂缓，不算错
+        res = P.run_update(co, self.ctx(), src)                     # GPT 停用：排队等 Claude 回答，暂缓，不算错
         self.assertTrue(res.ok)
-        self.assertTrue(any("GPT" in w for w in res.warnings), res.warnings)
+        self.assertTrue(any("排队" in w for w in res.warnings), res.warnings)
         self.assertEqual(res.rows, {})
         from agent.core import llmq
         asks = llmq.list_asks(self.tmp)

@@ -11,7 +11,8 @@
 - 适配器不直接写统一格式文件：把行放进 Result.rows（文件名 -> 行列表，格式见 agent/core/schema.py），由框架核对后写入；
   核对不过（有 fatal 检查没过，或统一格式勾稽不平）就整家公司本次不写入，并开 issue。
 - 适配器自己的状态放在 ctx.state_dir(公司 id) 下，用 ctx.load_state / ctx.save_state 读写。
-- GPT 统一用 ctx.gpt（共享用量统计和每月预算）；判断性任务前先看 ctx.gpt_ok(kind)，预算用完时跳过非必要任务（事件检索）。
+- 模型的活统一用 ctx.llm(公司 id, kind)：排队给 Claude 会话回答（agent/core/llmq.py）；GPT 开着时才直接问 GPT（ctx.gpt，
+  共享用量统计和每月预算，预算用完时跳过非必要任务——事件检索）。2026-12 起 GPT 默认停用。
 - 任何网络或 GPT 的偶发失败都只记 warning，不让整个运行失败；只有数据可能写错时才是 fatal。
 """
 import datetime as dt
@@ -55,6 +56,7 @@ class Context:
 
     def __init__(self, root, cfg, today=None, gpt=None, force_events=False, mode="auto"):
         self.root, self.cfg, self.mode = root, cfg, mode
+        self.llm_queue = mode == "auto"          # 只有每天的更新才排队；回测、核对不排队
         self.today = today or dt.date.today()
         self.gpt = gpt
         self.force_events = force_events
@@ -84,6 +86,13 @@ class Context:
         if old != text:
             with open(p, "w", encoding="utf-8") as f:
                 f.write(text)
+
+    def llm(self, cid, kind="mapping"):
+        """这家公司的“回答者”（llmq.Responder）：有排队答案用答案；GPT 开着、能用、预算允许就问 GPT；否则排队抛 llmq.Pending。
+        回测（llm_queue=False）时不排队。用法：ctx.llm(cid).with_key("seg-…", "sec-segments").respond(...)"""
+        from ..core import llmq
+        return llmq.Responder(os.path.dirname(self.state_dir("_")), cid, self.today, gpt=self.gpt, use_gpt=self.gpt_ok(kind),
+                              queue=getattr(self, "llm_queue", True))
 
     def gpt_ok(self, kind="events"):
         """有没有 GPT 可用、预算是否允许做这类任务。财务数据相关的任务（读报告抽数）不受预算限制。"""

@@ -320,7 +320,7 @@ class TestQuota(unittest.TestCase):
             calls.append(req.full_url)
             raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {},
                                          io.BytesIO(b'{"error": {"code": "credit_balance_exhausted"}}'))
-        g = G.GPT(api_key="k", model="m", opener=opener)
+        g = G.GPT(api_key="k", model="m", opener=opener, enabled=True)
         with self.assertRaises(G.GPTError) as e:
             g.respond("x", "y")
         self.assertIn("额度用完", str(e.exception))

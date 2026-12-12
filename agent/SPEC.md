@@ -57,9 +57,9 @@
 
 港股、A 股的收入构成（`cn_segments.py`）：在已通过核对的年报、中报（港股没有报告时用业绩公告）里按关键词找收入拆分表的几页，GPT 只抄表（名称、本期数字、金额单位原文，表是全部营业收入还是只有主营业务），程序逐项核对：名称和数字在原文里、单位认得、没有重复、合计行对得上、各项之和 = 这份报告利润表的营业收入（容差为每一项和营收各半个印刷单位）；只列了一部分时至少占九成，差额列为“其他（未单列）”；A 股“主营业务”表的差额是其他业务收入（至少占八成），列为“其他业务收入”；之和大于营收（抄进了小计）不收。成员键按原文名称记在 `state/<公司>/state.json` 的 `cn_seg_members`，跨期稳定。期间为 FY、H1，成员一致时推算 H2 = FY − H1。每家公司每次最多问 8 份报告（GPT 不能用时最多排队 12 份），没通过的记原因、规则版本不变就不再问；页面文字先做 NFKC（有的中报抽出来是康熙部首“⾏”）。
 
-要模型判断、又可以等的活（港股、A 股报表行对照、收入构成抄表）走 `agent/core/llmq.py` 的 `ask()`：有排队的答案用答案，GPT 能用问 GPT，否则把问题写进 `state/<公司>/llm/<key>.ask.json` 排队并抛 `Pending`（适配器当作“这份等下次”）；Claude 会话用 `python -m agent.core.llmq answer` 存答案（先按问题里的 schema 检查格式），下次运行时适配器照样核对，用完 `clear()` 删掉。回测上下文（`llm_queue = False`）不排队。规则版本升级时，已经核对通过、成员键稳定的结果（`MIN_OK_VERSION` 以后）继续用，不因为升级而丢数据。
+**模型的活一律排队（2026-12 起 GPT 默认停用）**：总开关是 `agent/config.json` 的 `gpt.enabled`（现在是 `false`），环境变量 `USE_GPT`（工作流里取仓库 Variable `USE_GPT`，设成 1 才重新调 GPT）优先；关着时 `GPT.available` 为假，`gpt.py` 一个请求都不发（只有这个文件连 OpenAI，测试里有检查）。要模型判断的活都走 `agent/core/llmq.py`：港股、A 股报表行对照和收入构成抄表用 `ask()`；原来直接调 GPT 的地方（美股收入构成合计成员 `sec-segments`、成员中文名和分组 `sec-labels`、自定义科目 `sec-concept`，礼来重大事件检索 `lilly-events` 和读电头核对 `lilly-confirm`、业绩说明 `lilly-earnings`、新产品治疗领域 `lilly-area`、第四季度拆分 `lilly-q4`，公司管线每段整理 `pipeline-rows / pipeline-events / pipeline-milestones`）用 `llmq.Responder`（调用方式和 `GPT.respond` 一样，每个问题一个固定 key）。有排队的答案用答案，GPT 开着且能用问 GPT，否则把问题写进 `state/<公司>/llm/<key>.ask.json`（管线在 `state/pipelines/<金字塔公司>/llm/`）排队并抛 `Pending`：适配器当作“这份等下次”，不写、不记“处理过”，也不先用缺省值顶上（礼来新季度等新产品归类和第四季度拆分答完再写；业绩说明记在 `state.json` 的 `earnings_note_pending`；管线文件等每段都答完才写原始记录）。联网的活排队时输出格式里多一个必填的 `sources`（实际打开过的网址），程序照样核对网址在 sources 里。Claude 会话用 `python -m agent.core.llmq answer` 存答案（先按问题里的 schema 检查格式），下次运行时照样核对，用完 `clear()` 删掉；材料变了还没回答的问题会改写，同一件事的旧问题（`supersede`）会删掉；公司管线一家公司待回答超过 60 段就先不排新文件。回测、核对上下文（`llm_queue = False`）不排队。规则版本升级时，已经核对通过、成员键稳定的结果（`MIN_OK_VERSION` 以后）继续用，不因为升级而丢数据。
 
-适配器的约定：只返回行和核对结果，不直接写统一格式文件；状态放在 `state/<公司>/`；GPT 统一用 `ctx.gpt`，事件检索前看 `ctx.gpt_ok("events")`；网络或 GPT 的偶发失败只记提醒，可能写错数据时才算“必过”项失败。港股、A 股报告是 PDF，这两个适配器可以用 `pypdf` 读文字（工作流里安装），其余代码只用 Python 标准库。
+适配器的约定：只返回行和核对结果，不直接写统一格式文件；状态放在 `state/<公司>/`；模型的活统一用 `ctx.llm(公司 id, kind)`（排队给 Claude；GPT 开着时用共享的 `ctx.gpt`，事件检索还要看 `ctx.gpt_ok("events")` 的每月预算）；网络或 GPT 的偶发失败只记提醒，可能写错数据时才算“必过”项失败。港股、A 股报告是 PDF，这两个适配器可以用 `pypdf` 读文字（工作流里安装），其余代码只用 Python 标准库。
 
 GPT 的职责：新增公司（按待加清单查清身份，再由程序用 SEC、港交所、巨潮的官方清单核对）、XBRL 科目映射有分歧时提议映射、读 PDF 抽数（每个数都要在原文里找到、报表要平）、产品与业务的中英文命名和分类、每家公司的重大事件和业绩说明（做法见第 8 节）、新术语的中英对照。
 
@@ -327,6 +327,8 @@ GPT（OpenAI Responses API）                           ▼
 ---
 
 ## 8. GPT 的任务
+
+> 2026-12 起 GPT 默认停用：本节的任务（问题、输出格式、核对规则都不变）改为排队给 Claude 会话回答，见第 0 部分“模型的活一律排队”。联网的任务（事件检索、读电头、治疗领域）由回答者自己联网查，答案里多填 `sources`。下面关于模型选择和实测的说明只在重新打开 GPT 时适用。
 
 调用 OpenAI Responses API（`gpt.py`），密钥 `OPENAI_API_KEY`，模型 `OPENAI_MODEL`；没设置模型时按 `config.json` 的偏好列表从账号可用模型里挑，偏好的模型都下线了就自动用账号里版本号最新的通用模型（形如 gpt-5.5，不带 mini、pro 等后缀），报告里会记一笔。需要结构化输出时用 JSON Schema（strict）；模型不支持某个参数时会自动退回（去掉域名过滤、来源列表或结构化输出），但核对规则不变。GPT 写的中文标题统一在中文与英文、数字之间加空格（`verify.cjk_spacing`），和已有标题一致。
 
