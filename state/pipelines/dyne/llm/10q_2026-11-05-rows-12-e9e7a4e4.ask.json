@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-12-e9e7a4e4",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "Additionally, we could face heightened risks with respect to obtaining marketing authorization in the United Kingdom as a result of the withdrawal of the United Kingdom from the European Union, commonly referred to as Brexit. The United Kingdom is no longer part of the European Single Market and EU Customs Union. As of January 1, 2025, the Medicines and Healthcare products Regulatory Agency, or the MHRA, is responsible for approving all medicinal products destined for the United Kingdom market (i.e., Great Britain and Northern Ireland). On April 28, 2025, the U.K. Parliament adopted amendments to improve and strengthen the U.K.’s clinical trials regulatory regime; they will take effect on April 28, 2026. These changes were needed since the current U.K. requirements are based upon the now-repealed EU Clinical Trials Directive (2001/20/EC), which has been replaced by the European Clinical Trials Regulation (Regulation EU No 536/2014). Since the United Kingdom left the European Union prior to the date on which the EU CTR took effect, the UK legal framework did not benefit from the same revisions as occurred at EU level.\nFurther, as of January 1, 2025, a new international recognition procedure, or IRP, will apply, which intends to facilitate approval of pharmaceutical products in the UK. The IRP is open to applicants that have already received an authorization for the same product from one of the MHRA’s specified Reference Regulators, or RRs. The RRs notably include EMA and regulators in the EU/European Economic Area, or EEA, member states for approvals in the EU centralized procedure and mutual recognition procedure as well as the FDA (for product approvals granted in the United States). However, the concrete functioning of the IRP is currently unclear. Any delay in obtaining, or an inability to obtain, any marketing approvals, as a result of Brexit or otherwise, may force us or our collaborators to restrict or delay efforts to seek regulatory approval in the UK for our product candidates, which could significantly and materially harm our business.\nIn addition, foreign regulatory authorities may change their approval policies and new regulations may be enacted. For instance, the EU pharmaceutical legislation is currently undergoing a complete review process, in the context of the Pharmaceutical Strategy for Europe initiative, launched by the European Commission in November 2020. The European Commission’s proposal for revision of several legislative instruments related to medicinal products was published in April 2023. On June 4, 2025, after almost two years of negotiations among the EU Member States, the Council of the European Union adopted its position on the proposed overhaul of the EU general pharmaceutical legislative framework, which is known as the new Pharma Package. Thereafter, on December 11, 2025, the European Parliament and Council reached a provisional political agreement on the legislation. The Council formally adopted these new provisions on September 28, 2026. The new provisions are expected to be approved by the Parliament and to enter force by December 2026, and to become applicable in late 2028. The new provisions may have a significant impact on the pharmaceutical industry and our business. They would, among other things, set a baseline period of eight years of data exclusivity and one year of market exclusivity with possible extensions for new indications up to a maximum of 11 years total.\nAny delay in obtaining, or an inability to obtain, any marketing approvals, as a result of the Trade and Cooperation Agreement or otherwise, would prevent us from commercializing any product candidates in the United Kingdom and/or the European Union and restrict our ability to generate revenue and achieve and sustain profitability. If any of these outcomes occur, we may be forced to restrict or delay efforts to seek regulatory approval in the United Kingdom and/or the European Union for any product candidates we may develop, which could significantly and materially harm our business.\nWe are conducting and intend to conduct certain of our clinical trials globally. However, the FDA and other foreign equivalents may not accept data from such trials, in which case our development plans will be delayed, which could materially harm our business.\n70\nWe are conducting and intend to continue conducting certain of our clinical trials globally. The acceptance by the FDA or other regulatory authorities of study data from clinical trials conducted outside their jurisdiction may be subject to certain conditions or may not be accepted at all. In cases where data from foreign clinical trials are intended to serve as the sole basis for marketing approval in the United States, the FDA will generally not approve the application on the basis of foreign data alone unless (i) the data are applicable to the U.S. population and U.S. medical practice; (ii) the trials were performed by clinical investigators of recognized competence and pursuant to cGCP regulations; and (iii) the data may be considered valid without the need for an on-site inspection by the FDA, or if the FDA considers such inspection to be necessary, the FDA is able to validate the data through an on-site inspection or other appropriate means.\nIn addition, even where the foreign study data are not intended to serve as the sole basis for approval, the FDA will not accept the data as support for an application for marketing approval unless the clinical trial is well-designed and well-conducted in accordance with cGCP requirements and the FDA is able to validate the data from the trial through an onsite inspection if deemed necessary. Many foreign regulatory authorities have similar approval requirements. In addition, such foreign trials would be subject to the applicable local laws of the foreign jurisdictions where the trials are conducted. There can be no assurance that the FDA or any comparable foreign regulatory authority will accept data from trials conducted outside of the United States or the applicable jurisdiction. If the FDA or any comparable foreign regulatory authority does not accept such data, it would result in the need for additional trials, which could be costly and time-consuming, and which may result in current or future product candidates that we may develop not receiving approval for commercialization in the applicable jurisdiction.\nConducting clinical trials outside the United States also exposes us to additional risks, including risks associated with additional foreign regulatory requirements; foreign exchange fluctuations; compliance with foreign manufacturing, customs, shipment and storage requirements; cultural differences in medical practice and clinical research; diminished protection of intellectual property in some countries; and interruptions or delays in our trials resulting from geopolitical events, such as war or terrorism.\nFast Track designation by the FDA may not actually lead to a faster development or regulatory review or approval process and does not assure FDA approval of any product candidates we may develop.\nIf any product candidate we may develop is intended for the treatment of a serious or life-threatening condition and the product candidate demonstrates the potential to address unmet medical need for this condition, we may apply for FDA Fast Track designation. In October 2022, the FDA granted Fast Track designation for z-rostudirsen, and in January 2025, the FDA granted Fast Track designation for z-basivarsen. However, a Fast Track designation does not ensure that the product candidate will receive marketing approval or that approval will be granted within any particular timeframe. As a result, while we may seek and receive Fast Track designation for any product candidates we may develop, we may not experience a faster development process, review or approval compared to conventional FDA procedures. In addition, the FDA may withdraw Fast Track designation if it believes that the designation is no longer supported by data from our clinical development program. Fast Track designation alone does not guarantee qualification for the FDA’s priority review procedures.\nBreakthrough or RMAT therapy designation by the FDA may not lead to a faster regulatory review or approval process and, in any event, does not assure FDA approval of any product candidates we may develop.\nIf any product candidate we may develop is intended, either alone or in combination with one or more other products, to treat a serious or life-threatening disease or condition and preliminary clinical evidence indicates that the product may demonstrate substantial improvement over existing therapies on one or more clinically significant endpoints, such as substantial treatment effects observed early in clinical development, the sponsor may apply for FDA breakthrough designation or a regenerative medicine advanced therapy, or RMAT, designation. In June 2025, the FDA granted Breakthrough Therapy Designation to z-basivarsen for the treatment of DM1. Additionally, in August 2025, the FDA granted Breakthrough Therapy Designation to z-rostudirsen for the treatment of DMD, amenable to exon 51 skipping. However, neither a breakthrough designation nor an RMAT designation ensures that the product candidate will receive marketing approval or that approval will be granted within any particular timeframe. As a result, while we may seek and receive breakthrough or RMAT designation for any product candidates we may develop, we may not experience a faster development process, review or approval compared to conventional FDA procedures. In addition, the FDA may withdraw breakthrough or RMAT designation if it believes that the designation is no longer supported by data from our clinical development program. Neither breakthrough nor RMAT designation alone guarantees qualification for the FDA’s priority review procedures.\n71\nPriority review designation by the FDA may not lead to a faster regulatory review or approval process and, in any event, does not assure FDA approval of any product candidates we may develop.\nIf the FDA determines that a product candidate we may develop offers major advances in treatment or provides a treatment where no adequate therapy exists, the FDA may designate the product candidate for priority review. A priority review designation means that the goal for the FDA to review an application is six months, rather than the standard review period of ten months. We may request priority review for any product candidates we may develop. Our expectations regarding the timeline for the potential commercial launch of z-rostudirsen reflect that z-rostudirsen was granted priority review by the FDA, and our expectations regarding the timeline for the potential commercial launch of z-basivarsen contemplate its receipt of priority review by the FDA. However, the FDA has broad discretion with respect to whether or not to grant priority review status to a product candidate, so even if we believe a particular product candidate we may develop is eligible for such designation or status, the FDA may decide not to grant it. Moreover, a priority review designation does not necessarily mean a faster regulatory review process or necessarily confer any advantage with respect to approval compared to conventional FDA procedures. Receiving priority review from the FDA does not guarantee approval within the six-month review cycle or thereafter."
+}

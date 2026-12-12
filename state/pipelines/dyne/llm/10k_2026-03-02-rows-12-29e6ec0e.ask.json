@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-12-29e6ec0e",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical studies and investigational new drug application\nWe may not be able to negotiate collaborations on a timely basis, on acceptable terms, or at all. If we are unable to do so, we may have to curtail the development of the product candidate for which we are seeking to collaborate, reduce or delay its development program or one or more of our other development programs, delay its potential commercialization, reduce the scope of any sales or marketing activities, or increase our own expenditures on the development of the product candidate.\nWe are dependent on third-party vendors to provide certain licenses, products and services and our business and operations, including clinical trials, could be disrupted by any problems with our significant third-party vendors.\nWe engage a number of third-party suppliers and service providers to supply critical goods and services, such as contract research services, contract manufacturing services and IT services. Disruptions to the business, financial stability or operations of these suppliers and service providers, including due to strikes, labor disputes or other disruptions to the workforce or to their willingness and ability to produce or deliver such products or provide such services in a manner that satisfies the requirements put forth by the authorities, or in a manner that satisfies our own requirements, could affect our ability to develop and market our future product candidates on a timely basis. If these suppliers and service providers were unable or unwilling to continue to provide their products or services in the manner expected, or at all, we could encounter difficulty finding alternative suppliers. Even if we are able to secure appropriate alternative suppliers in a timely manner, costs for such products or services could increase significantly. Any of these events could adversely affect our results of operations and our business.\nRisks related to commercialization\nWe face substantial competition, which may result in others discovering, developing or commercializing products before us or more successfully than we do.\nThe development and commercialization of new drug products is highly competitive. We face competition with respect to any product candidates that we may develop from major pharmaceutical companies, specialty pharmaceutical companies and biotechnology companies worldwide. There are a number of large pharmaceutical and biotechnology companies that currently market and sell products or are pursuing the development of products for the treatment of many of the disorders for which we are conducting research and development programs. Some of these competitive products and therapies are based on scientific approaches that are the same as or similar to our approach, and others are based on entirely different approaches. Potential competitors also include academic institutions, government agencies and other public and private research organizations that conduct research, seek patent protection and establish collaborative arrangements for research, development, manufacturing and commercialization.\nOur commercial opportunity could be reduced or eliminated if our competitors develop and commercialize products that are safer, more effective, have fewer or less severe side effects, are more convenient or are less expensive than our product candidates or that would render any product candidates that we may develop obsolete or non-competitive. Our competitors also may obtain FDA or other regulatory approval for their products more rapidly than we may obtain approval for ours, which could result in our competitors establishing a strong market position before we are able to enter the market. Additionally, technologies developed by our competitors may render our product candidates uneconomical or obsolete, and we may not be successful in marketing any product candidates we may develop against competitors.\nCurrently, patients with DMD are treated with corticosteroids to manage the inflammatory component of the disease. EMFLAZA (deflazacort) is an FDA-approved corticosteroid marketed by PTC Therapeutics,\n73\nInc.. A novel steroid, AGAMREE (vamorolone) has also been approved by the FDA for treatment of DMD in patients 2 years of age and older and is marketed by Catalyst Pharmaceuticals, Inc. Givinostat, an HDAC inhibitor, received FDA approval for treatment of DMD in patients 6 years of age and older and is marketed in the United States by ITF Therapeutics, LLC. In addition, there are four FDA-approved exon skipping drugs: EXONDYS 51 (eteplirsen), VYONDYS 53 (golodirsen) and AMONDYS 45 (casimersen), which are naked PMOs approved for the treatment of DMD patients amenable to exon 51, exon 53 and exon 45 skipping, respectively, and are marketed by Sarepta, and VILTEPSO (vitolarsen), a naked PMO approved for the treatment of DMD patients amenable to exon 53 skipping, which is marketed by Nippon Shinyaku Co. Ltd. Additionally, there is one FDA-approved gene therapy for patients with a confirmed mutation in the dystrophin gene, ELEVIDYS (delandistrogene moxeparvovec-rokl), which is marketed by Sarepta. Companies focused on developing treatments for DMD that target dystrophin mechanisms, as does our DMD program, include Wave Life Sciences Ltd. with WVE-N531, a stereopure oligonucleotide being evaluated in a Phase 2 clinical trial for patients amenable to exon 53 skipping; Entrada Therapeutics, Inc. with ENTR-601-44, an endosomal escape vehicle technology for the treatment of DMD patients amenable to exon 44 and exon 45 skipping, respectively, currently being evaluated in Phase 1/2 clinical trials; BioMarin Pharmaceuticals, Inc. with BMN-351, an ASO for patients amenable to exon 51 skipping which is being evaluated in a Phase 1/2 clinical trial; SQY Therapeutics with SQY-51, a PMO for patients amenable to exon 51 skipping, which is also being evaluated in a Phase 1/2 clinical trial; NS Pharma, Inc. with NS-050/NCNP-03 and NS-089/NCNP-02, which are PMOs in Phase 1/2 and Phase 2 clinical trials for exon-50 and exon 44 skipping amenable DMD respectively; and Avidity with delpacibart zotadirsen (formerly known as AOC-1044), an antibody oligonucleotide conjugate for patients amenable to exon 44 skipping being evaluated in a Phase 1/2 clinical trial, which recently reported positive topline data and intent to file for accelerated approval with the FDA in 2026. In addition, gene therapies to treat DMD are in clinical development, including Solid Biosciences Inc. (SGT-003), REGENXBIO Inc. (RGX-202), Genethon (GNT-0004), and Insmed Inc. (INS1201). Gene editing treatments that are in preclinical development are also being pursued by Vertex and Sarepta. We are also aware of several companies targeting non-dystrophin mechanisms for the treatment of DMD.\nThere are currently no approved therapies to treat the underlying cause of DM1. Product candidates currently in clinical development to treat DM1 include: tideglusib, a GSK3-ß inhibitor in late-stage clinical development by AMO Pharma Ltd. for children and adults with DM1; pitolisant, a selective histamine 3 receptor antagonist / inverse agonist being evaluated in a Phase 2 clinical trial for non-muscular symptoms of DM1 by Harmony Biosciences Holdings, Inc.; delpacibart etedesiran (formerly AOC-1001), an antibody-linked siRNA being evaluated in a Phase 3 clinical trial by Avidity; PGN-EDODM1, a peptide-linked PMO, currently being evaluated in a Phase 1 clinical trial by Pepgen, Inc.; ARO-DM1, a peptide-linked siRNA being evaluated in a Phase 1/2a clinical trial in Australia and New Zealand by Arrowhead Pharmaceuticals, Inc.; ATX-01, a lipophilic peptide conjugated anti-miR designed to target microRNA 23b currently being evaluated in a Phase 1/2 clinical trial by ARTHEx Biotech S.L.; VX-670, an endosomal escape vehicle technology with a CUG steric blocker oligonucleotide by Entrada Therapeutics, Inc. in collaboration with Vertex being evaluated in a Phase 1/2 clinical trial in Canada, the United Kingdom, the European Union and Australia; SAR446268, an AAV-medicated gene therapy currently being evaluated in a Phase 1/2 clinical trial by Sanofi in the United States and Argentina; and JUV-161, an AKT-signaling activator currently in a Phase 1 single-ascending dose clinical trial in healthy volunteers by Juvena in Australia.\nThere are currently no therapies approved to treat FSHD. Products currently in development for FSHD include: ARO-DUX4, an siRNA therapy being evaluated in a Phase 3 clinical trial and licensed by Arrowhead Pharmaceuticals, Inc. to Sarepta; delpacibart braxlosiran (formerly AOC-1020), an antibody oligonucleotide conjugate being evaluated in a Phase 1/2 clinical trial by Avidity and RO7204239, an anti-latent myostatin antibody by Roche Pharmaceuticals that is in a Phase 2 clinical trial. Satralizumab, an anti-IL-6 antibody, is being evaluated in a Phase 2 clinical trial by the University Hospital of Nice. EpiCrispr Bio is developing an AAV-delivered CRISPR epigenome modification therapy targeting DUX4 that is currently in Phase 1/2 clinical trials. Scholar Rock Holding Corporation cleared its IND application for apitegromab in FSHD with Phase 2 study initiation and patient dosing expected mid-2026. Several other companies have therapies targeting DUX4 in preclinical development (e.g., Facio Biotherapies Pty Ltd, Kate Therapeutics Inc. (acquired by Novartis), Souffle Therapeutics, and Ionis).\n74\nThere are three currently approved medicines for Pompe disease, all of which are enzyme replacement therapies: Myozyme/Lumizyme (alglucosidase alfa) and Nexviazyme/Nexviadyme (avalglucosidase alfa) by Sanofi, and Pombiliti + Opfolda (cipaglucosidase alfa-atga in combination with miglustat) by Amicus Therapeutics, Inc. Beyond these marketed products, the Pompe clinical pipeline consists of several clinical-stage product candidates that aim to address Pompe disease via alternative strategies. ACTUS-101, a gene therapy delivered to the liver for continuous, endogenous production of GAA currently being evaluated in a Phase 1/2 clinical trial by AskBio. AskBio, which is wholly owned by Bayer AG, also has its AB-1009 gene therapy program that is in a Phase 1/2 clinical trial in the United States for LOPD. AT-845 is a muscle-targeted gene therapy currently being evaluated in a Phase 1/2 clinical trial by Astellas Pharma US, Inc. for LOPD. In addition, ABX-1100 by ARO Biotherapeutics Co. and MZE-001 by Maze Therapeutics, Inc. are substrate reduction therapies in Phase 1 clinical trials. Denali Therapeutics, Inc. also announced plans to initiate a Phase 1 trial for its enzyme replacement therapy in January 2026.\nWe also expect to compete more generally with other companies developing alternative scientific and technological approaches to the treatment of muscle diseases, including other companies working to develop conjugates with oligonucleotides for extra-hepatic delivery, including Alnylam Pharmaceuticals, Inc., Aro Biotherapeutics, Inc., Arrowhead Pharmaceuticals, Inc., Avidity, Novo Nordisk A/S, DTx Pharma, Inc., Gennao Bio, Inc., Ionis and Sarepta, as well as gene therapy and gene editing approaches.\nMany of the companies against which we compete or against which we may compete in the future have significantly greater financial resources and expertise in research and development, manufacturing, preclinical testing, conducting clinical trials, obtaining regulatory approvals and marketing approved products than we do. Accordingly, our competitors may be more successful than us in research and development, manufacturing, preclinical testing, conducting clinical trials, obtaining approval for treatments and achieving widespread market acceptance, rendering our treatments obsolete or non-competitive."
+}

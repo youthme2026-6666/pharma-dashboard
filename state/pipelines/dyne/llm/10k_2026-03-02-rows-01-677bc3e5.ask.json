@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-01-677bc3e5",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "•\nif we or our licensors are unable to obtain, maintain and defend patent and other intellectual property protection for any product candidates or technology, or if the scope of the patent or other intellectual property protection obtained is not sufficiently broad, our competitors could develop and commercialize products and technology similar or identical to ours, and our ability to successfully develop and commercialize our product candidates or our technology may be adversely affected due to such competition.\niv\nPART I\nItem 1. Business.\nOverview\nWe are a clinical-stage company focused on delivering functional improvement for people living with genetically driven neuromuscular diseases. Our proprietary FORCE platform is designed to leverage the transferrin receptor 1, or TfR1, to deliver targeted therapeutics to muscle tissue and the central nervous system, or CNS. The FORCE platform utilizes an antigen-binding fragment antibody, or Fab, targeting TfR1 conjugated to a payload that we rationally design to target the genetic basis of the disease we are seeking to treat. With our FORCE platform, we have the flexibility to deploy different classes of payloads (such as oligonucleotides and enzymes) with specific mechanisms of action that modify target functions. We currently leverage this modularity to focus on neuromuscular diseases with high unmet need, with etiologic targets and with clear translational potential from preclinical disease models to well-defined clinical development and regulatory pathways.\nUsing our FORCE platform, we are assembling a broad portfolio of product candidates, including product candidates being developed for Duchenne muscular dystrophy, or DMD, myotonic dystrophy type 1, or DM1, facioscapulohumeral dystrophy, or FSHD, and Pompe disease. In addition, we plan to expand our portfolio through development efforts focused on diseases involving the CNS, rare skeletal muscle diseases, and cardiac and metabolic muscle diseases, including some with larger patient populations. We have identified product candidates for each of our DMD (amenable to skipping exons 51, 53, 45, 44, and 55), DM1, FSHD and Pompe programs that are in varying stages of preclinical and clinical development.\nThe following table summarizes our portfolio:\nOur product candidate zeleciment rostudirsen, or z-rostudirsen (also known as DYNE-251), is currently being evaluated in the DELIVER trial, a global Phase 1/2 clinical trial in patients with DMD amenable to exon 51 skipping, which is designed to be registrational. We plan to submit a biologics license application, or BLA, to the U.S. Food and Drug Administration, or FDA, for U.S. Accelerated Approval of z-rostudirsen for DMD patients who have mutations amenable to exon 51 skipping in the second quarter of 2026 based on dystrophin as a surrogate endpoint. We continue to expect a potential U.S. launch of z-rostudirsen in the first quarter of 2027, assuming the FDA grants priority review and FDA approval is received on the anticipated timeline. Further, we plan to initiate a global confirmatory Phase 3 clinical trial of z-rostudirsen in the second quarter of 2026, and we have aligned with the FDA on the Phase 3 trial design and protocol. We continue to pursue approval pathways outside of the United States for z-rostudirsen.\n2\nOur product candidate zeleciment basivarsen, or z-basivarsen (also known as DYNE-101) is being evaluated in the ACHIEVE trial, a global Phase 1/2 clinical trial in patients with DM1, which is designed to be registrational. We plan to submit a BLA to the FDA for U.S. Accelerated Approval of z-basivarsen for DM1 patients early in the third quarter of 2027. We anticipate a potential U.S. launch of z-basivarsen in the first quarter of 2028, assuming we receive favorable data from the ACHIEVE trial, priority review is granted, and FDA approval is received on the anticipated timeline. We plan to initiate a global confirmatory Phase 3 clinical trial of z-basivarsen in March 2026, and we have aligned with the FDA on the Phase 3 trial design and protocol. We continue to pursue approval pathways outside of the United States for z-basivarsen.\nOur approach\nWe have designed our proprietary FORCE platform using our deep knowledge of muscle biology. Our therapeutics consist of three essential components: a proprietary Fab, a linker and a payload that we attach to our Fab using the linker. We engineered our proprietary Fab to bind to TfR1 to enable targeted delivery to skeletal, cardiac and smooth muscle, and TfR1 binding may also enable delivery to the CNS. We connect the proprietary Fab to the therapeutic payload with a linker. We selected the linker for our DMD, DM1, and FSHD product candidates based on its clinically validated safety and efficacy in approved products, its serum stability and its ability to release the therapeutic payload within the muscle cell. For our Pompe product candidate, we selected a linker that effectively connects to the GAA enzyme payload. We attach the Fab and linker to a therapeutic payload that can be a phosphorodiamidate morpholino oligomer, or PMO, an antisense oligonucleotide, or ASO, a small interfering RNA, or siRNA, a small molecule, or a large molecule such as an enzyme, that we rationally select to target the genetic basis of disease to potentially stop or reverse disease progression. We use the same Fab for our product candidates which enables modularity of the platform.\nWhile some therapeutics have been approved for the treatment of neuromuscular diseases, the development of these therapeutics has been limited by challenges in the delivery of the payload to the tissue or area of the CNS that requires therapy. To overcome these limitations, our FORCE platform utilizes the importance of TfR1, which is highly expressed on the surface of muscle cells, as the foundation of our novel approach of linking therapeutic payloads to our TfR1-binding Fab to deliver targeted therapeutics for muscle diseases. The mechanism of FORCE delivery is designed to utilize the natural biology of TfR1. We do not use membrane destabilizing agents to enter the cell or to escape the endosome. As a result, FORCE displays a distinct pharmacokinetic and pharmacodynamic profile, with the potential for a wide therapeutic index.\nWe have demonstrated proof-of-concept of our FORCE platform in our DELIVER and ACHIEVE clinical trials as well as in multiple in vitro and in vivo studies. In murine and non-human primate, or NHP, studies, we have delivered PMOs and ASOs to genetic targets within muscle tissue and observed durable, disease-modifying, functional benefit in preclinical models of disease. In DELIVER, z-rostudirsen has demonstrated best-in-class levels of dystrophin expression, exon skipping and percent dystrophin positive fibers while also showing improvement across multiple clinical measures including strength and time function tests. In ACHIEVE, z-basivarsen has demonstrated robust splicing correction and DMPK knockdown while also showing improvement across multiple clinical measures including myotonia, strength, timed function tests, and patient reported outcomes including measurements of the CNS manifestations of DM1.\n3\nThe following graphic illustrates the three components of our therapeutics:\nFORCE platform\nProprietary antibody (Fab)\nOur proprietary Fab is engineered to bind to TfR1 to enable targeted delivery of nucleic acids and other molecules to skeletal, cardiac and smooth muscle. A Fab is the region of an antibody that binds to antigens. We selected a Fab antibody over monoclonal antibodies, or mAbs, due to its potential significant advantages when targeting TfR1 to enable muscle delivery, including enhanced tissue penetration, increased tolerability due to lower protein load and reduced risk of immune system activation due to the lack of the Fc domain, the portion of an antibody that interacts with the immune system, on the Fab. To identify the proprietary Fab we use in our product candidates, we generated and screened proprietary antibodies for selectivity to TfR1 in order to enhance muscle specificity and for binding to TfR1 without interfering with the receptor’s function of transporting iron into cells. Binding to TfR1 may also enable delivery to the CNS.\nLinker\nThe role of the linker is to connect, or conjugate, the Fab and the therapeutic payload, such as oligonucleotide or enzyme. As a result, it is critical that the linker maintain stability in serum and provide release kinetics that favor sufficient payload accumulation in the targeted muscle cell. For our DMD, DM1 and FSHD product candidates, we have selected the Val-Cit linker based on its clinically validated safety and efficacy in approved products, its serum stability and its endosomal release attributes. We believe that serum stability is necessary to enable systemic intravenous administration, stability of the conjugated oligonucleotide in the bloodstream, delivery to muscle tissue and internalization of the therapeutic payload in the muscle cells. In preclinical studies, our Val-Cit linker facilitated precise conjugation of multiple types of payloads to our proprietary Fabs, including PMOs, ASOs and siRNAs. For our Pompe product candidate, we selected a linker that effectively connects to the GAA enzyme payload. This broad flexibility enables us to rationally select the appropriate type of payload to address the genetic basis of each muscle disease. Additionally, our linker and conjugation chemistry allow us to optimize the ratio of\n4\npayload molecules attached to each Fab for each type of payload. We believe that our linker and conjugation chemistry will enable us to rapidly design, produce and screen molecules to enable new muscle disease programs.\nOptimized payload"
+}

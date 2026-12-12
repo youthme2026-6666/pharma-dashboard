@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-15-de6f0cb1",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical studies and investigational new drug application\nZ-basivarsen (DM1) | | | 145,077 | | | | 74,082 | | | | 70,995\nUnallocated research and development expenses:\nPlatform and external research and development | | | 30,831 | | | | 26,514 | | | | 4,317\nPersonnel related (including stock-based compensation) | | | 93,796 | | | | 69,517 | | | | 24,279\nFacility related and other | | | 29,666 | | | | 20,825 | | | | 8,841\nTotal research and development expenses | | $ | 398,333 | | | $ | 281,406 | | | $ | 116,927\nExpenses related to z-rostudirsen increased in the year ended December 31, 2025 compared to the year ended December 31, 2024. This was attributable to an increase in clinical trial activity for the DELIVER trial's registrational expansion cohort and Phase 3 start-up costs in advance of anticipated commencement in the second quarter of 2026, as well as increased analytical work to support planned regulatory activities, including preparations for a BLA submission in the second quarter of 2026. Expenses related to z-basivarsen increased in the year ended December 31, 2025 compared to the year ended December 31, 2024. This was attributable to higher manufacturing activity in 2025 related to process performance qualification batches to support a potential future BLA filing for U.S. accelerated approval, higher manufacturing activity to ensure a sufficient clinical supply of drug product for the ongoing ACHIEVE trial and an increase in clinical trial activity for the ACHIEVE trial's registrational expansion cohort and Phase 3 start-up costs in advance of anticipated commencement in the first quarter of 2026.\nThe increase in platform and external research and development expenses in the year ended December 31, 2025 was primarily due to increased external research activity associated with our preclinical programs and product candidates, primarily DYNE-302 and DYNE-401. The increase in personnel-related expenses was primarily due to increased headcount in our research and development function of 37 employees and higher stock-based compensation expense for awards granted to new hires and existing employees, as well as the acceleration of vesting terms and modification of previously granted awards in connection with entering into separation and consulting agreements with our former chief medical officer in the year ended December 31, 2025. The increase in facility-related and other expenses was primarily due to the increased costs of supporting a larger number of research and development personnel.\nGeneral and administrative expenses\nThe following table summarizes our general and administrative expenses for the years ended December 31, 2025 and 2024:\n| | Year Ended December 31,\n(in thousands) | | 2025 | | | | 2024 | | | | Change\nPersonnel-related | | $ | 18,915 | | | $ | 11,741 | | | $ | 7,174\nStock-based compensation expense | | | 19,607 | | | | 27,927 | | | | (8,320 | )\nProfessional and consulting fees | | | 23,490 | | | | 16,851 | | | | 6,639\nFacility-related and other | | | 7,839 | | | | 5,961 | | | | 1,878\nTotal general and administrative expenses | | $ | 69,851 | | | $ | 62,480 | | | $ | 7,371\n…\nA discussion of changes in our financial condition for the year ended December 31, 2024 as compared to the year ended December 31, 2023 is included under the heading “Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations” in our Annual Report on Form 10-K for the year ended December 31, 2024, as filed with the SEC on February 27, 2025.\nFunding requirements\nWe expect our expenses to increase in connection with our ongoing activities, particularly as we advance the clinical development of z-rostudirsen and z-basivarsen, the development of our FSHD and Pompe programs and additional research programs. The timing and amount of our operating expenditures will depend largely on:\n•\nthe identification of additional product candidates;\n•\nthe scope, progress, costs and results of preclinical and clinical development of any product candidates we may develop;\n•\nthe costs, timing and outcome of regulatory review of any product candidates we may develop;\n•\nour decision to initiate a clinical trial, not to initiate a clinical trial or to terminate an existing clinical trial;\n•\nchanges in laws or regulations applicable to any product candidates we may develop, including but not limited to clinical trial requirements for approvals;\n•\nthe cost and timing of obtaining materials to produce adequate product supply for any preclinical or clinical development of any product candidate we may develop;\n•\nthe costs and timing of future commercialization activities, including product manufacturing, marketing, sales and distribution, for any product candidate we may develop for which we obtain marketing approval;\n•\n…\n144\n•\nCROs and investigative sites in connection with research activities;\n•\nCMOs in connection with the production of research materials; and\n•\nvendors in connection with preclinical development activities.\nWe measure the expense recognized based on our estimates of the services received and efforts expended pursuant to quotes and contracts with multiple CMOs and CROs that supply, conduct and manage preclinical studies and clinical trials on our behalf. The financial terms of these agreements are subject to negotiation, vary from contract to contract and may result in uneven payment flows. There may be instances in which payments made to our vendors will exceed the level of services provided and result in a prepayment of the expense. Payments under some of these contracts depend on factors such as the successful enrollment of patients and the achievement of specified milestones. In accruing service fees, we estimate the time period over which services will be performed and the level of effort to be expended in each period. If the actual timing of the performance of services or the level of effort varies from the estimate, we adjust the accrual or the amount of prepaid expenses accordingly. Although we do not expect our estimates to be materially different from amounts actually incurred, if our estimates of the status and timing of services performed differ from the actual status and timing of services performed, it could result in us reporting amounts that are too high or too low in any particular period. To date, there have been no material differences between our estimates of such expenses and the amounts actually incurred.\nStock-based compensation\nWe measure stock-based awards granted to employees and directors based on fair value on the date of the grant using the Black-Scholes option-pricing model for options with service-based vesting, and we measure awards of restricted stock units based on the closing price of our common stock on the date of grant. Compensation expense for these awards is recognized over the requisite service period, which is generally the vesting period of the respective award. We use the straight-line method to record the expense of awards with service-based vesting conditions. We use the graded-vesting method to record the expense of awards with both service-based and performance-based vesting conditions, commencing when achievement of the performance condition becomes probable. In July 2025, we granted stock options with a combination of service-based vesting and the achievement of certain market conditions.\nThe fair value of each stock option grant with service-based vesting conditions is estimated on the date of grant using the Black-Scholes option-pricing model, which uses as inputs the fair value of our common stock and assumptions we make for the volatility of our common stock, the expected term of our stock options, the risk-free interest rate for a period that approximates the expected term of our stock options and our expected dividend yield. The fair value of market-based stock options is estimated using a Monte Carlo valuation method, incorporating various option pricing inputs."
+}

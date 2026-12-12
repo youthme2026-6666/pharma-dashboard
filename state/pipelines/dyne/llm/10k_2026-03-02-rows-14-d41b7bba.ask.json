@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-14-d41b7bba",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical studies and investigational new drug application\nNone.\nItem 6. [Reserved]\n132\nItem 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations.\nThe following discussion and analysis of our financial condition and results of operations should be read in conjunction with our consolidated financial statements and related notes appearing at the end of this Annual Report on Form 10-K. Some of the information contained in this discussion and analysis or set forth elsewhere in this Annual Report on Form 10-K, including information with respect to our plans and strategy for our business, includes forward-looking statements that involve risks and uncertainties. As a result of many factors, including those factors set forth in the “Risk Factors” section of this Annual Report on Form 10-K, our actual results could differ materially from the results described in, or implied by, the forward-looking statements contained in the following discussion and analysis.\nOverview\nWe are a clinical-stage company focused on delivering functional improvement for people living with genetically driven neuromuscular diseases. Our proprietary FORCE platform is designed to leverage the transferrin receptor 1, or TfR1, to deliver targeted therapeutics to muscle tissue and the central nervous system, or CNS. The FORCE platform utilizes an antigen-binding fragment antibody, or Fab, targeting TfR1 conjugated to a payload that we rationally design to target the genetic basis of the disease we are seeking to treat. With our FORCE platform, we have the flexibility to deploy different classes of payloads (such as oligonucleotides and enzymes) with specific mechanisms of action that modify target functions. We currently leverage this modularity to focus on neuromuscular diseases with high unmet need, with etiologic targets and with clear translational potential from preclinical disease models to well-defined clinical development and regulatory pathways.\nUsing our FORCE platform, we are assembling a broad portfolio of product candidates, including product candidates being developed for Duchenne muscular dystrophy, or DMD, myotonic dystrophy type 1, or DM1, facioscapulohumeral dystrophy, or FSHD, and Pompe disease. In addition, we plan to expand our portfolio through development efforts focused on diseases involving the CNS, rare skeletal muscle diseases, and cardiac and metabolic muscle diseases, including some with larger patient populations. We have identified product candidates for each of our DMD, DM1, FSHD and Pompe programs that are in varying stages of preclinical and clinical development.\nDMD\nWe are developing zeleciment rostudirsen, or z-rostudirsen (also known as DYNE-251), for the treatment of exon 51 skip amenable DMD. Z-rostudirsen is designed to enable the production of near full-length dystrophin in muscle and the CNS to provide functional improvement. Z-rostudirsen has received Breakthrough Therapy, Fast Track and Rare Pediatric Disease designations from the U.S. Food and Drug Administration, or FDA, as well as Orphan Drug designation from the FDA, the European Medicines Agency and the Japanese Ministry of Health, Labour and Welfare for the treatment of individuals with DMD, amenable to exon 51 skipping. Additionally, we are advancing four development candidates (DYNE-253, DYNE-245, DYNE-244 and DYNE-255) for the treatment of DMD amenable to skipping of exons 53, 45, 44, 55, respectively, into IND-enabling studies.\nZ-rostudirsen is currently being evaluated in the DELIVER trial, a global Phase 1/2 clinical trial which is designed to be registrational. We plan to submit a biologics license application, or BLA, to the FDA for U.S. Accelerated Approval in the second quarter of 2026 based on dystrophin as a surrogate endpoint. We continue to expect a potential U.S. launch of z-rostudirsen in the first quarter of 2027, assuming FDA grants priority review and FDA approval is received on the anticipated timeline. Further, we plan to initiate a global confirmatory Phase 3 clinical trial of z-rostudirsen in the second quarter of 2026, and we have aligned with the FDA on the Phase 3 trial design and protocol. We continue to pursue approval pathways outside of the United States for z-rostudirsen.\nDM1\nWe are developing zeleciment basivarsen, or z-basivarsen (also known as DYNE-101), for the treatment of DM1. Z-basivarsen is designed to deliver functional improvement in individuals living with DM1 by\n133\nreducing toxic nuclear DMPK RNA to release splicing proteins and allow normal mRNA processing. Z-basivarsen has been granted Breakthrough Therapy, Orphan Drug and Fast Track designations by the FDA and Orphan Drug designation by the European Medicines Agency and the Japanese Ministry of Health, Labour and Welfare for the treatment of DM1.\nZ-basivarsen is being evaluated in the ACHIEVE trial, a global Phase 1/2 clinical trial which is designed to be registrational. We anticipate a potential U.S. launch of z-basivarsen in the first quarter of 2028, assuming we receive favorable data, priority review is granted, and FDA approval is received on the anticipated timeline. We plan to initiate a Phase 3 clinical trial of z-basivarsen in March 2026, and we have aligned with the FDA on the Phase 3 trial design and protocol. We continue to pursue approval pathways outside of the United States for z-basivarsen.\nFSHD\nWe are developing DYNE-302 for the treatment of FSHD. DYNE-302 is designed to deliver functional improvement in individuals living with FSHD by reducing aberrant DUX4 expression. We are progressing DYNE-302 toward clinical development.\nIn June 2024 and June 2025, we announced preclinical data for DYNE-302, our product candidate for FSHD, that demonstrated robust and durable DUX4 suppression and functional benefit in a mouse model. We generated these data using an innovative hTfR1/iFLExD mouse model we developed that expresses TfR1 and enables tunable DUX4 induction in skeletal muscle. In hTfR1/iFLExD mice, a single intravenous dose of DYNE-302 resulted in dose-dependent and robust reduction of the DUX4 transcriptome that lasted up to three months, with benefit on muscle structure. DYNE-302 also demonstrated prevention as well as reversal of muscle weakness.\nPompe\nWe are developing a product candidate, DYNE-401, to deliver an enzyme replacement therapy to address the deficiency of the lysosomal enzyme, GAA, that causes Pompe disease. We engineered FORCE-GAA by leveraging the FORCE platform and evaluated efficacy in vivo using hTfR1/6Neo mice, that were developed by crossing the well-established 6Neo mouse model of Pompe with mice expressing human transferrin receptor 1. Using this approach, intravenous administration cleared glycogen in muscle and the CNS and normalized lysosomal size in hTfR1/6Neo mice. This approach reduced serum neurofilament light chain, a biomarker of axonal injury, providing evidence of benefit in the CNS and displayed superior dose potency compared to GAA alone. Additional data with this approach supported the potential for monthly dosing which is less frequent than approved enzyme replacement therapies for Pompe.\nWe were incorporated and commenced operations in 2017. Since our incorporation, we have devoted substantially all of our financial resources and efforts to organizing and staffing our company, business planning, raising capital, conducting research and development activities and filing and prosecuting patent applications. We do not have any products for sale and have not generated any revenue from product sales or otherwise. To date, we have principally raised capital through sales of equity securities and our borrowing under our Loan and Security Agreement, or the Loan Agreement, with Hercules Capital, Inc., or Hercules.\n…\nResearch and development expenses consist primarily of costs incurred for our research activities and development of our product candidates. These expenses include:\n•\ndevelopment and operation of our proprietary FORCE platform;\n•\nemployee-related expenses, including salaries, related benefits and stock-based compensation expense, for employees engaged in research and development functions;\n•\nexpenses incurred in connection with our research programs and development of our product candidates, including those incurred under agreements with third parties, such as consultants and contract research organizations, or CROs, to conduct preclinical studies and clinical trials;\n•\nthe cost of laboratory supplies and acquiring, developing and manufacturing materials for use in our research, preclinical studies and clinical trials, including those incurred under agreements with third parties, such as consultants and contract manufacturing organizations, or CMOs;\n•\nfacilities, depreciation and other expenses, which include direct or allocated expenses for rent and maintenance of facilities and insurance; and\n•\ncosts related to compliance with regulatory requirements.\nWe expense research and development costs as incurred. Advance payments that we make for goods or services to be received in the future for use in research and development activities are recorded as prepaid expenses. The prepaid amounts are expensed as the related goods are delivered or the services are performed.\nOur direct external research and development expenses consist of costs that include fees, reimbursed materials and other costs paid to consultants, contractors, CMOs and CROs in connection with our\n136\ndevelopment, manufacturing and clinical activities. We have not allocated our direct external research and development costs to specific programs or product candidates that are not in clinical development.\nProduct candidates in later stages of clinical development generally have higher development costs than those in earlier stages of clinical development, primarily due to the increased size and duration of later-stage clinical trials. Accordingly, we expect that our research and development expenses will increase substantially as we advance z-rostudirsen and z-basivarsen through clinical trials, in connection with our preclinical and clinical development activities of DYNE-302, our FSHD product candidate, and DYNE-401, our Pompe disease product candidate, and if and as we advance any other product candidates through preclinical studies and clinical trials. At this time, we cannot accurately estimate or know the nature, timing and costs of the efforts that will be necessary to complete the preclinical and clinical development of any product candidates we may develop. The successful development of any product candidate is highly uncertain. This is due to the numerous risks and uncertainties associated with product development, including the following:\n•\nthe timing and progress of preclinical and clinical development activities;\n•\nthe number and scope of programs we decide to pursue and their regulatory paths to market;\n•\nthe need to raise funding to complete preclinical and clinical development of any product candidates we may develop;\n•\nour ability to establish new licensing or collaboration arrangements and the progress of the development efforts of third parties with whom we may enter into such arrangements;\n•"
+}

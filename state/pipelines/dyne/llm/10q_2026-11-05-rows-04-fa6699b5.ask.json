@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-04-fa6699b5",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "We have a history of cumulative losses and anticipate that we will continue to incur significant losses in the foreseeable future; thus, we do not know whether or when we will generate taxable income necessary to utilize our net operating losses, or NOLs, or research and development tax credit carryforwards. As of December 31, 2025, we had federal NOL carryforwards of $981.6 million and state NOL carryforwards of $1,013 million.\nIn general, under Sections 382 and 383 of the U.S. Internal Revenue Code of 1986, as amended, or the Code, and corresponding provisions of state law, a corporation that undergoes an “ownership change,” generally defined as a greater than 50 percentage point change (by value) in its equity ownership by certain stockholders over a three-year period, is subject to limitations on its ability to utilize its pre-change NOLs and pre-change research and development tax credit carryforwards to offset post-change taxable income. We completed a Section 382 study of transactions in our stock through December 10, 2025 and concluded that we have experienced ownership changes since inception that we believe under Sections 382 and 383 of the Code will result in limitations in our ability to use certain pre-change NOLs and credits. We will continue to analyze the impacts of Section 382 from future transactions in our stock. In the future, we may experience additional ownership changes as a result of equity offerings or other changes in the ownership of our stock, some of which are beyond our control. As a result, if, and to the extent that, we earn net taxable income, our ability to use our NOL carryforwards and research and development tax credit carryforwards to offset such taxable income may be subject to limitations.\nThere is also a risk that due to regulatory changes, such as suspensions on the use of NOLs, or other unforeseen reasons, our existing NOLs could expire or otherwise become unavailable to offset future income tax liabilities. In addition, state NOLs generated in one state cannot be used to offset income generated in another state. For these reasons, even if we attain profitability, we may be unable to use a material portion of our NOLs and other tax attributes.\nRisks related to our indebtedness\nOur Loan Agreement contains restrictive and financial covenants that may limit our operating flexibility.\nOn June 27, 2025, we entered into the Loan Agreement with Hercules and the Lenders, in December 2025, we entered into the First Amendment and in June 2026 we entered into the Second Amendment. Following entry into the Second Amendment and the borrowing of the initial, second and third term loan tranches, we have three additional term loan tranches we may borrow pursuant to the Loan Agreement, totaling up to $125.0 million, which are available subject to the achievement of specified clinical, regulatory and commercial milestones, and a final term loan tranche of up to $75.0 million, which is available subject to approval by the Lenders’ investment committee in their discretion. Our obligations under the Loan Agreement are secured by a first-priority security interest in substantially all of our property, inclusive of intellectual property, subject to customary permitted liens and other exceptions set forth in the Loan Agreement.\nThe Loan Agreement contains customary representations and warranties, events of default and affirmative and negative covenants, including a minimum cash covenant, which we refer to as the Minimum Cash Covenant, requiring that we maintain specified levels of cash in accounts subject to a control agreement in favor of Hercules, or the Qualified Cash, during the period commencing on July 1, 2027. The Minimum Cash Covenant is set at 40% of the then outstanding obligations under the Loan Agreement and is subject to adjustment and will only be tested if our market capitalization is less than $1.65 billion. We are also required to maintain minimum net product revenue from the sale of z-rostudirsen and z-basivarsen starting nine months after FDA approval of z-rostudirsen or z-basivarsen, which we refer to as the Minimum Revenue Covenant, if the outstanding obligations under the Loan Agreement exceed $100.0 million. The Minimum\n36\nRevenue Covenant will not be tested for any month to the extent that for each day during such month either (i) Qualified Cash is at least 100% of our outstanding obligations under the Loan Agreement or (ii) our market capitalization is greater than $1.65 billion and Qualified Cash is at least 50% of our outstanding obligations under the Loan Agreement. Certain negative covenants under the Loan Agreement limit our ability, among other things, to incur future debt, grant liens, make investments, make acquisitions, distribute dividends, enter into transactions with affiliates, make payments on other indebtedness and sell assets, subject in each case to certain exceptions. Our business may be adversely affected by these restrictions on our ability to operate our business. If we raise any additional debt financing, as permitted by the Loan Agreement, the terms of such additional indebtedness could further restrict our operating and financial flexibility.\nWe may not be able to generate sufficient cash flow or sales to meet the Minimum Cash Covenant or the Minimum Revenue Covenant or pay the outstanding obligations under the Loan Agreement when due. Furthermore, our future working capital, borrowings or equity financings could be unavailable to repay or refinance the amounts outstanding under the Loan Agreement. In the event of a liquidation of our business, we would be required to repay all outstanding obligations under the Loan Agreement prior to the distribution of assets to unsecured creditors, and the holders of our common stock would receive a portion of any liquidation proceeds only if all of our creditors then existing, including the lenders under our Loan Agreement with Hercules, were first repaid in full.\nIf we fail to comply with the Minimum Cash Covenant, the Minimum Revenue Covenant or the other covenants under the Loan Agreement, it will result in an event of default. Upon the occurrence of an event of default, and subject to any specified cure periods, all amounts owed under the Loan Agreement may be declared immediately due and payable by the Lenders, and the Lenders may foreclose on collateral.\nOur failure to comply with the covenants or other terms of the Loan Agreement, including as a result of events beyond our control, could result in a default under the Loan Agreement that could materially and adversely affect our business.\nWe may be required to repay the outstanding indebtedness under the Loan Agreement if an event of default occurs under the Loan Agreement or, if applicable, any future debt facility. The Loan Agreement includes customary events of default, including payment defaults, breaches of covenants following any applicable cure period, the occurrence of certain events that could reasonably be expected to have a “material adverse effect” as set forth in the Loan Agreement and cross acceleration. We may not have enough available cash or be able to raise additional funds through equity or debt financings to repay such indebtedness at the time any such event of default occurs. In this case, we may be required to delay, limit, reduce or terminate our product development or commercialization efforts or grant to others rights to develop and market product candidates that we would otherwise prefer to develop and market ourselves. Our business, financial condition and results of operations could be materially adversely affected as a result of any of these events.\nRisks related to discovery and development\nOur product candidates are in varying stages of preclinical and clinical development and we have not completed clinical development of any product candidate. We do not expect to commercialize any product candidate at least until 2027, if ever. If we are unable to identify and advance product candidates through preclinical studies and clinical trials, obtain marketing approval and ultimately commercialize them, or experience significant delays in doing so, our business will be materially harmed.\nWe have focused our efforts to date on developing our platform, identifying our programs and conducting the clinical development of our product candidates. Our product candidates are in varying stages of preclinical and clinical development, and we have not completed clinical development of or commercialized any product candidate. Our ability to generate product revenue, which we do not expect will occur at least until 2027, if ever, will depend heavily on the successful development and eventual commercialization of our product candidates, which may never occur. We currently generate no revenue from sales of any product, and we may never be able to develop or commercialize a marketable product.\nCommencing clinical trials in the United States is subject to acceptance by the FDA of an IND and finalizing the trial design based on discussions with the FDA and other regulatory authorities. In the event that the FDA requires us to complete additional preclinical studies or we are required to satisfy other FDA requests prior to commencing clinical trials, the start of any future clinical trials may be delayed. Even after we receive and incorporate guidance from the FDA, the FDA could disagree that we have satisfied their requirements to commence any clinical trial or change their position on the acceptability of our trial design or the clinical endpoints selected, which may require us to complete additional preclinical studies or clinical trials or impose stricter approval conditions than we currently expect.\n37\nFor example, the FDA placed on clinical hold our IND application to initiate a clinical trial of z-rostudirsen in patients with DMD amenable to skipping exon 51. We received a clinical hold letter from the FDA in January 2022 requesting additional clinical and non-clinical information for z-rostudirsen, which we submitted before the FDA ultimately cleared the IND in July 2022.\nThere are equivalent processes and risks applicable to clinical trial applications in other countries, including countries in the European Union.\nCommercialization of any product candidates we may develop will require preclinical and clinical development; regulatory and marketing approval in any jurisdiction where we seek to commercialize such product candidates, such as the FDA and the European Medicines Agency, or EMA; manufacturing supply, capacity and expertise; a commercial organization; and significant marketing efforts. The success of product candidates we may develop will depend on many factors, including the following:\n•\ntimely and successful completion of preclinical studies;\n•\neffective INDs or comparable foreign applications that allow commencement of clinical trials or future clinical trials for any product candidates we may develop;\n•"
+}

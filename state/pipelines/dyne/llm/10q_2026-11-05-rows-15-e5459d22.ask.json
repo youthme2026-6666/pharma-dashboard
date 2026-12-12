@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-15-e5459d22",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "If we or any contract manufacturers and suppliers we engage fail to comply with environmental, health, and safety laws and regulations, we could become subject to fines or penalties or incur significant costs.\nWe and any contract manufacturers and suppliers we engage are subject to numerous federal, state and local environmental, health, and safety laws, regulations and permitting requirements, including those governing laboratory procedures; the generation, handling, use, storage, treatment and disposal of hazardous and regulated materials and wastes; the emission and discharge of hazardous materials into the ground, air and water; and employee health and safety. Our operations involve the use of hazardous and flammable materials, including chemicals and biological and radioactive materials. Our operations also produce hazardous waste. We generally contract with third parties for the disposal of these materials and wastes. We cannot eliminate the risk of contamination or injury from these materials. In the event of contamination or injury resulting from our use of hazardous materials, we could be held liable for any resulting damages, and any liability could exceed our resources. Under certain environmental laws, we could be held responsible for costs relating to any contamination at third-party facilities. We also could incur significant costs associated with civil or criminal fines and penalties.\nCompliance with applicable environmental laws and regulations may be expensive, and current or future environmental laws and regulations may impair our research and product development efforts. In addition, we cannot entirely eliminate the risk of accidental injury or contamination from these materials or wastes. Although we maintain workers’ compensation insurance to cover us for costs and expenses we may incur due to injuries to our employees resulting from the use of hazardous materials, this insurance may not provide adequate coverage against potential liabilities. We do not carry specific biological or hazardous waste insurance coverage, and our property, casualty and general liability insurance policies specifically exclude coverage for damages and fines arising from biological or hazardous waste exposure or contamination. Accordingly, in the event of contamination or injury, we could be held liable for damages or be penalized with fines in an amount exceeding our resources, and our clinical trials or regulatory approvals could be suspended.\nIn addition, we may incur substantial costs in order to comply with current or future environmental, health and safety laws, regulations and permitting requirements. These current or future laws, regulations and permitting requirements may impair our research, development or production efforts. Failure to comply with these laws, regulations and permitting requirements also may result in substantial fines, penalties or other sanctions or business disruption. Any third-party contract manufacturers and suppliers we engage will also be subject to these and other environmental, health and safety laws and regulations. Liabilities they incur pursuant to these laws and regulations could result in significant costs or an interruption in operations, which could in turn have a material adverse effect on our business, financial condition, results of operations and prospects.\nDisruptions at the FDA and other government agencies from funding cuts, personnel losses, regulatory reforms, government shutdowns and other developments could hinder our ability to obtain guidance from the FDA regarding our clinical development programs and develop and secure approval of our product candidates in a timely manner, which would negatively impact our business.\n86\nThe FDA and comparable regulatory agencies in foreign jurisdictions, such as the EMA and CHMP, play an important role in the development of our product candidates by providing guidance on our clinical development programs and reviewing our regulatory submissions, including INDs, requests for special designations and marketing applications. If these oversight and review activities are disrupted, then correspondingly our ability to develop and secure timely approval of our product candidates could be impacted in a negative manner.\nFor example, the recent loss and retirement of FDA leadership and personnel could lead to disruptions and delays in FDA guidance, review and approval of our product candidates. Pursuant to President Trump's executive order 14210, “Implementing the President’s ‘Department of Government Efficiency’ Workforce Optimization Initiative,” the Secretary of HHS announced on March 27, 2025, a reorganization and Reduction in Force, or RIF, across HHS of approximately 20,000 employees (82,000 to 62,000), with the FDA’s workforce of approximately 20,000 to decrease by 3,500 full-time employees. Subsequently, the FDA indicated that roughly a quarter of those employees who received RIF notices had been reinstated. On July 14, 2025, following litigation reaching the U.S. Supreme Court, the administration began to carry out these layoffs across HHS, including the FDA. In November 2025, a Congressional Continuing Resolution ended the government shutdown, providing full-year funding for the FDA for the 2026 fiscal year through September 30, 2026 at approximately $7 billion with a slight increase in user fees for drug and device companies.\nWhile the FDA’s review of marketing applications and other activities for new drugs and biologics is largely funded through the user fee program established under PDUFA it remains unclear how the administration’s RIF and budget cuts will impact this program and the ability of the FDA to provide guidance and review our product candidates in a timely manner. For example, while the FDA’s RIF did not reportedly specifically target FDA reviewers, many operations, administrative and policy staff that help support such reviews were affected and those losses could lead to delays in PDUFA reviews and related activities. There has been at least one report in which the FDA failed to meet a PDUFA goal date for approval of an NDA due to heavy workload and limited resources. In addition, while currently unclear, there is a risk that the RIF and budget cutbacks could threaten the integrity of the PDUFA program itself. That is because, for the FDA to obligate user fees collected under PDUFA in the first place, a certain amount of non-user fee appropriations must be spent on the process for the review of applications plus certain other costs during the same fiscal year.\nThere is also substantial uncertainty as to how regulatory reform measures being implemented by the Trump administration across the government will impact the FDA and other federal agencies with jurisdiction over our activities. For example, since taking office, President Trump has issued a number of executive orders that could have a significant impact on the manner in which the FDA conducts its operations and engages in regulatory and oversight activities. These include executive order 14192, “Unleashing Prosperity Through Deregulation,” January 31, 2025; executive order 14212, “Establishing the President’s Make America Healthy Again Commission,” February 13, 2025; and executive order 14219, “Ensuring Lawful Governance and Implementing the President’s ‘Department of Government Efficiency' Deregulatory Initiative,” February 21, 2025. If these or other orders or executive actions impose constraints on the FDA’s ability to engage in oversight and implementation activities in the normal course, our business may be negatively impacted.\nSimilarly, actions by the U.S. government have significantly disrupted the operations of U.S. government agencies such as the National Institutes of Health, National Science Foundation, Centers for Disease Control and Prevention, and the FDA, which have traditionally provided funding for basic research, research and development, and clinical testing. These U.S. government actions have included, among other things, suspending, terminating and withholding of disbursements of funds owed under ongoing contracts, grants, and other financial assistance agreements; declining to continue multi-year research projects for additional annual budget periods; canceling or delaying solicitations for new contract, grant and other financial assistance awards; canceling or delaying proposal evaluation processes and issuance of such new awards; substantially reducing federal agency staff responsible for managing contract and financial assistance programs; eliminating agency information and resources for facilitating research activity; delaying or terminating federal agency procedures for authorizing international transactions; initiating aggressive enforcement actions that may disrupt the operations of major research universities that are significant contributors to life sciences research in the United States, and threatening access to federal agency contracts and other funding awards based on companies’ otherwise lawful corporate policies and choice of counsel. These U.S. government actions could, directly or indirectly, significantly disrupt, delay, prevent, or increase the costs of our research and product commercialization programs, including our ability to develop new product candidates, conduct clinical trials, implement research collaborations with other companies or institutions, and obtain approvals to market and sell new products.\nIn addition, government funding of the SEC and other government agencies on which our operations may rely, including those that fund research and development activities, is subject to the political process, which is inherently fluid and unpredictable. Over the last several years, the U.S. government has shut down several times and certain regulatory\n87\nagencies, such as the FDA and the SEC, have had to furlough critical employees and stop critical activities. If a prolonged government shutdown occurs, it could significantly impact the ability of the FDA to timely review and process our regulatory submissions and could impact our ability to access the public markets and obtain necessary capital in order to properly capitalize and continue our operations.\nFor example, the federal government shut down on October 1, 2025. With the shutdown, the FDA issued a public notice stating that agency operations would continue to the extent permitted by law, such as activities necessary to address imminent threats to the safety of human life and activities funded by carryover user fee funds. At the same time, the FDA declared that, during the shutdown period, it does not have legal authority to accept user fees assessed for fiscal year 2026 until an appropriation or continuing resolution for the FDA is enacted for such fiscal year. As a result, the FDA will not be able to accept any regulatory submissions for fiscal year 2026 that require a fee payment and that are submitted during the lapse period.\nAt the same time, disruptions at the FDA and other government agencies may result from public health events similar to the COVID-19 pandemic. For example, during the pandemic, a number of companies announced receipt of complete response letters due to the FDA’s inability to complete required inspections for their applications. In the event of a similar public health emergency in the future, the FDA may not be able to continue its current pace and review timelines could be extended. Regulatory authorities outside the United States facing similar circumstances may adopt similar restrictions or other policy measures in response to a similar public health emergency and may also experience delays in their regulatory activities."
+}

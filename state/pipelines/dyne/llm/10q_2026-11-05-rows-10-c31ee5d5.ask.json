@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-10-c31ee5d5",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "•\nwe may choose not to file a patent for certain trade secrets or know-how, and a third party may subsequently file a patent covering such intellectual property.\nShould any of these events occur, they could significantly harm our business, financial condition, results of operations and prospects.\nOur reliance on third parties requires us to share our trade secrets, which increases the possibility that a competitor or other third party will discover our trade secrets or that our trade secrets will be misappropriated or disclosed.\nBecause we currently rely on certain third parties to manufacture all or part of our drug product and to perform quality testing, and because we collaborate with various organizations and academic institutions for the advancement of our product engine and pipeline, we must, at times, share our proprietary technology and confidential information, including trade secrets, with them. We seek to protect our proprietary technology, in part, by entering into confidentiality agreements and, if applicable, material transfer agreements, collaborative research agreements, consulting agreements and other similar agreements with our collaborators, advisors, employees, consultants and contractors prior to beginning research or disclosing any proprietary information. These agreements typically limit the rights of the third parties to use or disclose our confidential information, including our trade secrets. Despite the contractual provisions employed when working with third parties, the need to share trade secrets and other confidential information increases the risk that such trade secrets become known by our competitors or other third parties, are inadvertently incorporated into the technology of others or are disclosed or used in violation of these agreements. Despite our efforts to protect our trade secrets, our competitors may discover our trade secrets, either through breach of these agreements, independent development or publication of information including our trade secrets by third parties. Given that our proprietary position is based in part on our know-how and trade secrets, a competitor’s or other third party’s discovery of our proprietary technology and confidential information or other unauthorized use or disclosure would impair our competitive position and may harm our business, financial condition, results of operations and prospects.\nRisks related to regulatory approval and other regulatory and legal compliance matters\nEven if we complete the necessary preclinical studies and clinical trials, the marketing approval process is expensive, time-consuming and uncertain and may prevent us from obtaining approvals for the commercialization of any product candidates we may develop. If we are not able to obtain, or if there are delays in obtaining, required regulatory approvals, we will not be able to commercialize, or will be delayed in commercializing, product candidates we may develop, and our ability to generate revenue will be materially impaired.\nAny product candidates we may develop and the activities associated with their development and commercialization, including their design, testing, manufacture, safety, efficacy, recordkeeping, labeling, storage, approval, advertising, promotion, sale and distribution, are subject to comprehensive regulation by the FDA and other regulatory authorities in the United States and by comparable authorities in other countries. Failure to obtain marketing approval for a product candidate we may develop will prevent us from commercializing the product candidate in a given jurisdiction. We have not received approval to market any product candidates from regulatory authorities in any jurisdiction. We have no experience as a company in filing and supporting the applications necessary to gain marketing approvals and expect to rely on third-party CROs to assist us in this process. Securing regulatory approval requires the submission of extensive preclinical and\n66\nclinical data and supporting information to the various regulatory authorities for each therapeutic indication to establish the product candidate’s safety, purity and potency. Securing regulatory approval also requires the submission of information about the product manufacturing process to, and inspection of manufacturing facilities by, the relevant regulatory authority. Any product candidates we may develop may not be effective, may be only moderately effective or may prove to have undesirable or unintended side effects, toxicities, or other characteristics that may preclude our obtaining marketing approval or prevent or limit commercial use.\nThe process of obtaining marketing approvals, both in the United States and abroad, is expensive, may take many years if additional clinical trials are required, if approval is obtained at all, and can vary substantially based upon a variety of factors, including the type, complexity and novelty of the product candidates involved. Of the large number of products in development, only a small percentage successfully complete the FDA or foreign regulatory approval processes and are commercialized. Even if any product candidates we may develop demonstrate safety and efficacy in clinical trials, the regulatory agencies may not complete their review processes in a timely manner, or we may not be able to obtain regulatory approval. Additional delays may result if an FDA Advisory Committee or other regulatory authority recommends non-approval or restrictions on approval. Changes in marketing approval policies during the development period, changes in or the enactment of additional statutes or regulations, or changes in regulatory review for each submitted product application, may cause delays in the approval or rejection of an application. The FDA and comparable authorities in other countries have substantial discretion in the approval process and may refuse to accept any application or may decide that our data is insufficient for approval and require additional preclinical, clinical or other studies. In addition, varying interpretations of the data obtained from preclinical and clinical testing could delay, limit or prevent marketing approval of a product candidate. If we experience delays in obtaining approval or if we fail to obtain approval of any product candidates we may develop, the commercial prospects for those product candidates may be harmed, and our ability to generate revenues will be materially impaired.\nThe FDA reviews an application to determine whether there is “substantial evidence” to support a finding of effectiveness for the proposed product for its intended use or uses. The FDA has interpreted this evidentiary standard to generally require two adequate and well-controlled clinical trials to establish effectiveness of a new product. In February 2026, the Commissioner of the FDA and the Director of the Center for Biologics Evaluation and Research, or CBER, published an editorial in the New England Journal of Medicine in which they declared that, in most cases, the new default requirement for FDA approval of a new product will be one adequate and well-controlled pivotal clinical trial plus confirmatory evidence, rather than two pivotal clinical trials. In determining whether to rely on one trial, the FDA will focus on the single trial’s quality, including magnitude of effect, appropriateness of control arms, endpoint selection, statistical power, blinding, handling of missing data, biological plausibility and alignment with intermediate biomarkers. The FDA has long had authority to approve new products on the basis of one trial plus confirmatory evidence and, in recent years, the FDA has exercised that authority with respect to certain types of products. The FDA now takes the position that this will be the new official default standard for most product candidates. At this point, it is unclear this new policy will be implemented by the FDA and how, if at all, it will affect our clinical development programs. Further, our product candidates are reviewed by the Center for Drug Evaluation and Research, or CDER. CDER has not explicitly endorsed the position taken by the Commissioner of the FDA and CBER, and it is not clear whether CDER will adopt the one-trial default requirement set forth by CBER and the FDA Commissioner.\nFurther, under the Pediatric Research Equity Act, or PREA, a new drug application, or NDA, a BLA or supplement to an NDA or BLA for certain drugs and biological products must contain data to assess the safety and effectiveness of the drug or biological product in all relevant pediatric subpopulations and to support dosing and administration for each pediatric subpopulation for which the product is safe and effective, unless the sponsor receives a deferral or waiver from the FDA. A deferral may be granted for several reasons, including a finding that the product or therapeutic candidate is ready for approval for use in adults before pediatric trials are complete or that additional safety or effectiveness data needs to be collected before the pediatric trials begin. The applicable legislation in the European Union also requires sponsors to either conduct clinical trials in a pediatric population in accordance with a Pediatric Investigation Plan approved by the Pediatric Committee of the EMA, or to obtain a waiver or deferral from the conduct of these studies by the Pediatric Committee of the EMA. For any of our product candidates for which we seek regulatory approval in the United States or the European Union, we cannot guarantee that we will be able to obtain a waiver or alternatively complete any required studies and other requirements in a timely manner, or at all, which could result in associated reputational harm and subject us to enforcement action.\nMoreover, principal investigators for our future clinical trials may serve as scientific advisors or consultants to us and receive compensation in connection with such services. Under certain circumstances, we may be required to report some of these relationships to the FDA or comparable foreign regulatory authorities. The FDA or a comparable foreign\n67\nregulatory authority may conclude that a financial relationship between us and a principal investigator has created a conflict of interest or otherwise affected interpretation of the study. The FDA or comparable foreign regulatory authority may therefore question the integrity of the data generated at the applicable clinical trial site and the utility of the clinical trial itself may be jeopardized. This could result in a delay in approval, or rejection, of our marketing applications by the FDA or comparable foreign regulatory authority, as the case may be, and may ultimately lead to the denial of marketing approval of one or more of our product candidates.\nEven if we eventually complete clinical testing and receive approval of a BLA or foreign marketing application for any product candidates, the FDA or the comparable foreign regulatory authority may grant approval or other marketing authorization contingent on the performance of costly additional clinical trials, including post-market clinical trials. The FDA or the comparable foreign regulatory authority also may approve or authorize for marketing a product candidate for a more limited indication or patient population than we originally request, and the FDA or comparable foreign regulatory authority may not approve or authorize the labeling that we believe is necessary or desirable for the successful commercialization of a product candidate. Any of these restrictions or commitments could render an approved product not commercially viable, which would materially adversely impact our business and prospects."
+}

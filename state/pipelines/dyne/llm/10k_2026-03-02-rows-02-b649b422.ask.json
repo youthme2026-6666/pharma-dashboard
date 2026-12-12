@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-02-b649b422",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "•\nSelectively enter into strategic collaborations to maximize the value of our pipeline and our proprietary FORCE platform; and\n•\nBuild a sustainable leadership position in neuromuscular diseases with a deep connection to patients, caregivers, the research community and physicians.\nOur culture and team\nWe have established a patient-focused culture that drives our shared mission of developing life-transforming therapeutics for people living with serious neuromuscular diseases. Our shared definition of success is simple: we do what we say we are going to do. We keep our commitments to patients, employees and other Dyne stakeholders. We endeavor to act with integrity and transparency.\nOur management team is led by John Cox, our President and Chief Executive Officer, who brings over 30 years of leadership experience with life sciences companies; Erick Lucera, our Chief Financial Officer, who has more than 30 years of financial, operational and investment experience in the life science industry; Johanna Friedl-Naderer, our Chief Commercial Officer, who has more than 20 years of biopharmaceutical experience leading global commercialization and product launches in rare diseases; and Doug Kerr, M.D., our Chief Medical Officer, who has more than 25 years of expertise in early- and late-stage clinical development, with deep experience in neurology. Our organization is comprised of over 250 talented individuals with significant experience across discovery, preclinical research, manufacturing, clinical development, and commercial operations. We have also established scientific and clinical advisory boards comprised of leading experts in the fields of muscle disease drug discovery and development and nucleic acid therapeutics, who share our mission of delivering disease-modifying therapeutics for patients with neuromuscular diseases.\nOur portfolio\nWe are creating a pipeline of product candidates and programs to address diseases with high unmet need with etiologic targets. Our initial focus is on DMD, DM1, FSHD and Pompe with potential pipeline expansion opportunities in additional diseases involving the CNS and rare skeletal muscle diseases, as well as cardiac and metabolic muscle diseases. In selecting diseases to target with our FORCE platform, we seek diseases with clear translational potential from preclinical disease models to well-defined clinical development and regulatory pathways, and where we believe that we would be able to commercialize any products that we develop and are approved with an efficient, targeted sales force. We have global commercial rights to all of our programs.\nDuchenne muscular dystrophy (DMD)\nOverview\nWe are developing product candidates under our DMD program to address the genetic basis of DMD by delivering a PMO to muscle tissue to promote the skipping of specific DMD exons in the nucleus, allowing muscle cells to create a more complete, functional dystrophin protein and to potentially stop or reverse disease progression. We believe that PMOs, with their preferential targeting of nuclear mechanisms, are the best payload to address nuclear exon skipping. In in vitro and in vivo preclinical studies, our PMOs when conjugated to a Fab targeting TfR1 have shown increased exon skipping, increased dystrophin expression, reduced muscle damage and increased muscle function. We are seeking to build a global DMD franchise by initially focusing on the development of our product candidate z-rostudirsen for patients with mutations amenable to skipping exon 51. Additionally, we are advancing four development candidates (DYNE-253, DYNE-245, DYNE-244 and DYNE-255) for the treatment of DMD amenable to skipping of exons 53, 45, 44 and 55, respectively, into IND-enabling studies. These programs are designed to enable the production of near full-length dystrophin in patients with DMD amenable to skipping of exons 53, 45, 44, or 55 by utilizing the same FORCE platform (Fab, linker, and payload chemistry) as z-rostudirsen.\nZ-rostudirsen is currently being evaluated in the DELIVER trial, a Phase 1/2 global clinical trial in males with mutations amenable to skipping exon 51. The DELIVER trial began with a 24-week\n6\nplacebo-controlled multiple ascending dose, or MAD, portion, followed by a 24-week open-label extension, a 192-week long-term extension, and a registrational expansion cohort, or REC, designed to support Accelerated Approval in the United States. In September 2024, we announced the completion of the MAD portion of the trial, and in December 2025, we announced positive topline data from the REC portion of the trial.\nDisease overview and prevalence\nDMD is a monogenic, X-linked, disease caused by mutations in the gene that encodes for the dystrophin protein. Dystrophin protein is essential to maintain the structural integrity and normal function of muscle cells for walking, breathing and cardiac function. In patients with DMD, mutations in the dystrophin gene lead to certain exons being misread, resulting in the loss of function of the dystrophin protein. The reduction or absence of dystrophin leads to damage to muscle cell membranes, resulting in muscle cell death and progressive loss of muscle function.\nDMD symptoms typically begin to manifest with weakness and progressive loss of muscle function beginning in the first few years of life. Young boys experience progressive muscle wasting and have difficulty standing up, climbing stairs, running, breathing and performing daily functions. As the disease progresses the severity of damage to skeletal and cardiac muscles results in patients experiencing total loss of ambulation in the pre-teenage or early teenage years. Progressive loss of upper extremity function is often observed in the mid-to-late teens followed by respiratory and/or cardiac failure, resulting in death before the age of 30. The below graphic highlights the mechanism of exon skipping and resulting dystrophin expression in healthy individuals and in DMD patients and how our DMD program is designed to address the genetic basis of DMD.\nTargeting the Genetic Basis of DMD\nWe estimate that DMD occurs in approximately one in every 3,500 to 5,000 live male births and that approximately 12,000 patients in the United States, and approximately 16,000 patients in Europe, have DMD. Approximately 80% of patients with DMD have DMD mutations amenable to exon skipping in the nucleus. Exons 51, 53, 45 and 44 represent nearly half of the total mutations observed in DMD that are amenable to exon skipping, as illustrated in the figure below.\n7\nOverview of DMD exons amenable to skipping\nCurrent approaches and limitations\nCurrently, patients with DMD are treated with corticosteroids to manage the inflammatory component of the disease. There are four FDA-approved naked PMO-based oligonucleotide therapies, each addressing a specific mutation: EXONDYS 51 (eteplirsen), which is approved for the treatment of DMD patients amenable to exon 51 skipping, VYONDYS 53 (golodirsen), which is approved for the treatment of DMD patients amenable to exon 53 skipping, VILTEPSO (vitolarsen), which is approved for the treatment of DMD patients amenable to exon 53 skipping and AMONDYS 45 (casimersen), which is approved for the treatment of DMD patients amenable to exon 45 skipping. Additionally, there is one FDA-approved gene therapy for use in ambulatory patients with a confirmed mutation in the dystrophin gene, ELEVIDYS (delandistrogene moxeparvovec-rokl). Each of the four naked PMO-based oligonucleotide therapies requires weekly intravenous infusions and ELEVIDYS requires a one-time intravenous infusion. Eteplirsen, golodirsen and casimersen have demonstrated a less than 1% mean increase in dystrophin in clinical trials and vitolarsen has demonstrated an approximately 5% increase in dystrophin in clinical trials. The FDA-approved labels for all four drugs state that a clinical benefit has not yet been established and that continued approval may be contingent upon the verification of such clinical benefit in confirmatory clinical trials. In Europe, the EMA has rejected an application for approval of eteplirsen citing insufficient evidence of clinical benefit. In addition, a fourth drug, TRANSLARNA (ataluren), has only been conditionally approved in the European Union, or EU, Iceland and South Korea for non-sense mutations in DMD in ambulatory patients aged five years and older. However, the European Commission issued a decision to not renew the conditional marketing authorization for TRANSLARNA in March 2025, following a negative opinion by the Committee for Medicinal Products for Human Use, or CHMP. In addition, two recent pivotal Phase 3 trials of other PMO therapies in development for treatment of DMD failed to meet their primary endpoint in function (viltolarsen Phase 3 and golodirsen/casimersen Phase 3). Each of these approved PMO products seeks to address DMD through the exon skipping approach we are pursuing, but we believe their limited efficacy is due to poor muscle uptake and biodistribution. There are a number of product candidates in development, including product candidates in late-stage clinical development,\n8\nwhich seek to address DMD through the exon skipping approach we are pursuing, including naked oligonucleotides, targeted oligonucleotides and PMOs conjugated to charged peptides, as well as product candidates that seek to address DMD through gene editing and gene replacement with viral gene therapies and with other approaches. We believe that each of these approaches currently have significant limitations, and that there continues to be a high unmet medical need for new disease-modifying therapies.\nOur approach\nOur DMD program is designed to address the genetic basis of DMD by promoting the skipping of specific DMD exons in the nucleus, allowing muscle cells to create more complete, functional dystrophin protein. Under our DMD program, we are developing product candidates that incorporate our proprietary Fab targeting TfR1 conjugated to a PMO designed to promote the skipping of specific DMD exons in the nucleus. Existing clinical data generated by others supports the benefits of utilizing a single stranded ASO or PMO to skip the faulty exon in the nucleus of DMD patient cells. We believe our Fab targeting TfR1 allows for more efficient delivery of a PMO to skeletal, cardiac and smooth muscle cells, creating an opportunity to increase dystrophin expression, enable less frequent dosing and provide greater clinical benefit compared to current therapeutic approaches. We plan to develop our program candidates for DMD with a PMO, initially for exon 51 and in the future for other exon mutations including exons 53, 45 and 44.\nZ-Rostudirsen\nWe are evaluating z-rostudirsen in the global Phase 1/2 DELIVER clinical trial for people living with DMD who are amenable to exon 51 skipping. Z-rostudirsen consists of a PMO conjugated to a Fab that binds to TfR1. Z-rostudirsen has been awarded Breakthrough Therapy, Fast Track, and Rare Pediatric Disease designations by the FDA as well as Orphan Drug designation from the FDA, the EMA and the Japanese Ministry of Health, Labour and Welfare for the treatment of DMD mutations amenable to exon 51 skipping.\nPreclinical data\nWe have conducted multiple in vitro and in vivo preclinical studies of our FORCE platform in DMD that have shown increased exon skipping, increased dystrophin expression, reduced muscle damage and increased muscle function. We believe these data support the potential for z-rostudirsen to be a disease-modifying therapy for patients with DMD amenable to skipping exon 51."
+}

@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-02-2c1ba5ac",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "We are developing DYNE-401 for the treatment of Pompe disease. DYNE-401 is designed to deliver an enzyme replacement therapy to address the deficiency of the lysosomal enzyme, GAA, that causes Pompe disease. We engineered DYNE-401 by leveraging the FORCE platform to deliver GAA. We evaluated GAA delivery with our FORCE platform in vivo using hTfR1/6Neo mice, that were developed by crossing the well-established 6Neo mouse model of Pompe with mice expressing human transferrin receptor 1. Using this approach, intravenous administration cleared\n20\nglycogen in muscle and the CNS and normalized lysosomal size in hTfR1/6Neo mice. This approach reduced serum neurofilament light chain, a biomarker of axonal injury, providing evidence of benefit in the CNS and displayed superior dose potency compared to GAA alone. Additional data with this approach supported the potential for monthly dosing, which is less frequent than approved enzyme replacement therapies for Pompe.\nPipeline expansion\nWe continue to explore additional applications for our proprietary FORCE platform, along with further iterations. To that end, we have identified two compounds, which we refer to as Conjugate 1 and Conjugate 2, utilizing a Fab conjugated to microtubule associated protein tau, or MAPT, siRNA designed to downregulate expression of all MAPT isoforms. Conjugate 1 utilizes our FORCE platform with the same Fab as our other programs. Conjugate 2 utilizes a modified form of the FORCE TfR1-binding Fab that has been further optimized for enhanced central nervous system delivery and potential use in neurological indications. In preclinical studies, both conjugates achieved robust MAPT RNA knockdown (approximately 75% for Conjugate 2) in both mice and nonhuman primates, with widespread and consistent delivery across brain regions, including the deep brain. Subcutaneous administration in mice achieved an equivalent reduction in MAPT RNA as compared to intravenous administration in mice.\nWhile maintaining our core focus on advancing our clinical programs in DMD and DM1, as well as our preclinical pipeline in neuromuscular diseases, we are currently evaluating next steps for the preclinical development of these conjugates.\nCorporate information\nWe were incorporated and commenced operations in 2017. Since our incorporation, we have devoted substantially all of our financial resources and efforts to organizing and staffing our company, business planning, raising capital, conducting research and development activities and filing and prosecuting patent applications. We do not have any products for sale and have not generated any revenue from product sales or otherwise. To date, we have principally raised capital through sales of equity securities and our borrowings under our Loan and Security Agreement, or the Loan Agreement, with Hercules Capital, Inc., or Hercules.\nSince our inception, we have incurred significant operating losses. Our ability to generate any product revenue or product revenue sufficient to achieve profitability will depend on the successful development and eventual commercialization of one or more product candidates. For the nine months ended September 30, 2026 and 2025, we reported net losses of $493.0 million and $334.3 million, respectively. As of September 30, 2026, we had an accumulated deficit of $1,889 million.\n…\nResearch and development expenses consist primarily of costs incurred for our research activities and development of our product candidates. These expenses include:\n•\ndevelopment and operation of our proprietary FORCE platform;\n•\nemployee-related expenses, including salaries, related benefits and stock-based compensation expense, for employees engaged in research and development functions;\n•\nexpenses incurred in connection with our research programs and development of our product candidates, including those incurred under agreements with third parties, such as consultants and contract research organizations, or CROs, to conduct preclinical studies and clinical trials;\n•\nthe cost of laboratory supplies and acquiring, developing and manufacturing materials for use in our research, preclinical studies and clinical trials, including those incurred under agreements with third parties, such as consultants and contract manufacturing organizations, or CMOs;\n•\nfacilities, depreciation and other expenses, which include direct or allocated expenses for rent and maintenance of facilities and insurance; and\n•\ncosts related to compliance with regulatory requirements.\nWe expense research and development costs as incurred. Advance payments that we make for goods or services to be received in the future for use in research and development activities are recorded as prepaid expenses. The prepaid amounts are expensed as the related goods are delivered or the services are performed.\nOur direct external research and development expenses consist of costs that include fees, reimbursed materials and other costs paid to consultants, contractors, CMOs and CROs in connection with our development, manufacturing and clinical activities. We have not allocated our direct external research and development costs to specific programs or product candidates that are not in clinical development.\nProduct candidates in later stages of clinical development generally have higher development costs than those in earlier stages of clinical development, primarily due to the increased size and duration of later-stage clinical trials. Accordingly, we expect that our research and development expenses will increase substantially as we advance z-rostudirsen and z-basivarsen through clinical trials, in connection with our preclinical and clinical development activities of DYNE-302, our FSHD product candidate, and DYNE-401, our Pompe disease product candidate, and if, and as, we advance any other product candidates through preclinical studies and clinical trials.\nAt this time, we cannot accurately estimate or know the nature, timing and costs of the efforts that will be necessary to complete the preclinical and clinical development of any product candidates we may develop. In particular, manufacturing costs may vary significantly from quarter to quarter. For the full year 2026, we expect manufacturing costs to increase progressively each quarter as a result of long lead times to build supply and we project manufacturing costs for z-rostudirsen, z-basivarsen and other pipeline product candidates to represent 55-65% of total research and development expenses for the full year 2026. Further, we project clinical trial costs related to z-rostudirsen, z-basivarsen and other pipeline product candidates to represent 10-20% of total research and development expenses for the full year 2026.\nThe successful development of any product candidate is highly uncertain. This is due to the numerous risks and uncertainties associated with product development, including the following:\n•\nthe timing and progress of preclinical and clinical development activities;\n•\nthe number and scope of programs we decide to pursue and their regulatory paths to market;\n•\nthe need to raise funding to complete preclinical and clinical development of any product candidates we may develop;\n•\nour ability to establish new licensing or collaboration arrangements and the progress of the development efforts of third parties with whom we may enter into such arrangements;\n•\n…\nUnallocated research and development expenses:\nPlatform and external research and development | | | 21,464 | | | | 5,769 | | | | 15,695\nPersonnel related (including stock-based compensation) | | | 29,198 | | | | 23,811 | | | | 5,387\nFacility-related and other | | | 11,389 | | | | 7,120 | | | | 4,269\nTotal research and development expenses | | $ | 161,744 | | | $ | 97,219 | | | $ | 64,525\nExpenses related to z-rostudirsen increased in the three months ended September 30, 2026 compared to the three months ended September 30, 2025. This was attributable to increased manufacturing activity in the third quarter of 2026 of drug substance and components primarily for clinical supply for the long-term extension of the DELIVER trial and the FORZETTO trial. Additionally, higher clinical costs were incurred in the third quarter of 2026 due to increased activity in the FORZETTO trial. Expenses related to z-basivarsen decreased in the three months ended September 30, 2026 compared to the three months ended September 30, 2025. This was primarily attributable to higher manufacturing activity in the third quarter of 2025 of drug substance for clinical supply. This decrease was partially offset by higher clinical costs in the third quarter of 2026 due to the ongoing registrational expansion cohort of the ACHIEVE trial and continued enrollment in the HARMONIA trial.\nThe increase in platform and external research and development expenses in the three months ended September 30, 2026 compared to the three months ended September 30, 2025 was due to increased external research activity associated with our preclinical programs and product candidates. The increase in personnel-related expenses was primarily due to the increase of 35 employees in our research and development headcount and higher stock-based compensation expense for awards granted to new hires and existing employees. The increase in facility-related and other expenses was primarily due to the increased costs of supporting a larger number of research and development personnel.\n25\nGeneral and administrative expenses\nThe following table summarizes our general and administrative expenses for the three months ended September 30, 2026 and 2025:\n| | Three Months Ended September 30,\n(in thousands) | | 2026 | | | | 2025 | | | | Change\nPersonnel-related | | $ | 11,100 | | | $ | 4,964 | | | $ | 6,136\nStock-based compensation expense | | | 8,174 | | | | 4,824 | | | | 3,350\nProfessional and consulting fees | | | 12,609 | | | | 4,557 | | | | 8,052\nFacility-related and other | | | 3,447 | | | | 2,328 | | | | 1,119\nTotal general and administrative expenses | | $ | 35,330 | | | $ | 16,673 | | | $ | 18,657"
+}

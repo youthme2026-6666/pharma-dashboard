@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-01-cd160848",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "Net loss | | $ | 193,552 | | | $ | 108,041 | | | $ | 492,962 | | | $ | 334,259\nItem 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations.\nThe following discussion and analysis of our financial condition and results of operations should be read in conjunction with our condensed consolidated financial statements and related notes appearing elsewhere in this Quarterly Report on Form 10-Q, or this Quarterly Report, and our audited consolidated financial statements and related notes for the year ended December 31, 2025, included in our Annual Report on Form 10-K filed with the Securities and Exchange Commission, or SEC, on March 2, 2026. Some of the information contained in this discussion and analysis or set forth elsewhere in this Quarterly Report, including information with respect to our plans and strategy for our business, includes forward-looking statements that involve risks and uncertainties. As a result of many factors, including those factors set forth in the “Risk Factors” section of this Quarterly Report, our actual results could differ materially from the results described in, or implied by, the forward-looking statements contained in the following discussion and analysis.\nOverview\nWe are a clinical-stage company focused on delivering functional improvement for people living with genetically driven neuromuscular diseases. Our proprietary FORCE platform is designed to leverage the transferrin receptor 1, or TfR1, to deliver targeted therapeutics to muscle tissue and the central nervous system, or CNS. The FORCE platform utilizes an antigen-binding fragment antibody, or Fab, targeting TfR1 linked to a payload that we rationally design to target the genetic basis of the disease we are seeking to treat. With our FORCE platform, we have the flexibility to deploy different classes of payloads (such as oligonucleotides and enzymes) with specific mechanisms of action that modify target\n18\nfunctions. We currently leverage this modularity to focus on neuromuscular diseases with high unmet need, with etiologic targets and with clear translational potential from preclinical disease models to well-defined clinical development and regulatory pathways.\nUsing our FORCE platform, we are assembling a broad portfolio of product candidates, including product candidates being developed for Duchenne muscular dystrophy, or DMD, myotonic dystrophy type 1, or DM1, facioscapulohumeral dystrophy, or FSHD, and Pompe disease. In addition, we plan to expand our portfolio through development efforts focused on diseases involving the CNS, rare skeletal muscle diseases, and cardiac and metabolic muscle diseases, including some with larger patient populations. We have identified product candidates for each of our DMD, DM1, FSHD and Pompe programs that are in varying stages of preclinical and clinical development.\nDMD\nWe are developing zeleciment rostudirsen, or z-rostudirsen (also known as DYNE-251), for the treatment of DMD amenable to exon 51 skipping. Z-rostudirsen is designed to enable the production of near full-length dystrophin in muscle and the CNS to provide functional improvement. Z-rostudirsen has received Breakthrough Therapy, Fast Track and Rare Pediatric Disease designations from the U.S. Food and Drug Administration, or FDA, as well as Orphan Drug designation from the FDA, the European Medicines Agency and the Japanese Ministry of Health, Labour and Welfare for the treatment of individuals with DMD, amenable to exon 51 skipping. Additionally, we are advancing four development candidates (DYNE-244, DYNE-245, DYNE-253 and DYNE-255) for the treatment of DMD amenable to skipping of exons 44, 45, 53 and 55, respectively, into IND-enabling studies. In September 2026, we presented preclinical data supporting these programs, including in vitro exon-skipping results for each of the four candidates and in vivo pharmacokinetic and pharmacodynamic results for DYNE-253.\nZ-rostudirsen is currently being evaluated in the long-term extension portion of the DELIVER trial, a global Phase 1/2 clinical trial designed to be registrational, and the FORZETTO trial, a global Phase 3 clinical trial designed to be confirmatory. We have aligned with the FDA on the FORZETTO trial design and protocol. The registrational expansion cohort, or REC, of the global Phase 1/2 DELIVER clinical trial of z-rostudirsen met its primary endpoint. Data from the DELIVER trial served as the basis for the biologics license application, or BLA, that we submitted for U.S. Accelerated Approval in May 2026.\nIn May 2026, we initiated our Phase 3 FORZETTO clinical trial, a global, randomized, placebo-controlled, double-blind, confirmatory Phase 3 trial designed to assess the efficacy, safety, and tolerability of z-rostudirsen administered intravenously to ambulatory male participants with DMD amenable to exon 51 skipping. The trial will enroll approximately 90 participants 4 to 18 years of age who will be randomized 1:1 to receive 20 mg/kg (approximate phosphorodiamidate morpholino oligomer, or PMO dose) of z-rostudirsen or placebo every four weeks (Q4W). The primary endpoint is the change from baseline in rise from floor (RFF) velocity at Week 73. Secondary endpoints include changes from baseline in stride velocity 95th centile (SV95C), North Star Ambulatory Assessment (NSAA) total score, 10-meter walk/run (10MWR) velocity, four-stair climb (4SC) velocity and forced vital capacity percent predicted (FVC%p), as well as additional functional and patient-reported outcome measures. Following the 72-week double-blind placebo-controlled treatment period, participants will be eligible to enroll in a 96-week open-label long-term extension. We have aligned with the FDA on the FORZETTO Phase 3 trial design and protocol. FORZETTO is intended to support conversion of Accelerated Approval, if granted, to traditional approval in the U.S. and to support marketing applications outside the United States.\nIn July 2026, we announced that the FDA accepted for review our BLA for z-rostudirsen for the treatment of individuals with DMD amenable to exon 51 skipping. The FDA has granted the BLA priority review and assigned a Prescription Drug User Fee Act, or PDUFA, target action date of January 21, 2027. We continue to expect a potential U.S. launch of z-rostudirsen in the first quarter of 2027, assuming FDA approval is received on the anticipated timeline.\nDM1\nWe are developing zeleciment basivarsen, or z-basivarsen (also known as DYNE-101), for the treatment of DM1. Z-basivarsen is designed to deliver functional improvement in individuals living with DM1 by reducing toxic nuclear DMPK RNA to release splicing proteins and allow normal mRNA processing. Z-basivarsen has been granted Breakthrough Therapy, Orphan Drug and Fast Track designations by the FDA and Orphan Drug designation by the European Medicines Agency and the Japanese Ministry of Health, Labour and Welfare for the treatment of DM1.\n19\nZ-basivarsen is currently being evaluated in the long-term extension portion and the REC of the ACHIEVE trial, a global Phase 1/2 clinical trial designed to be registrational, and the HARMONIA trial, a global Phase 3 clinical trial designed to be confirmatory. We have aligned with the FDA on the HARMONIA trial design and protocol.\nIn March 2026, we initiated our Phase 3 HARMONIA clinical trial, a global, randomized, placebo controlled, double-blind, confirmatory Phase 3 trial designed to assess the multi-system efficacy, safety, and tolerability of z-basivarsen administered intravenously to individuals with DM1. We began dosing patients in July 2026. The trial will enroll approximately 150 participants age 16 and older who will be randomized 1:1 to receive 6.8 mg/kg (approximate antisense oligonucleitide, or ASO, dose) of z-basivarsen or placebo every eight weeks (Q8W). The primary endpoint is the change from baseline in the five times sit to stand (5xSTS) test at week 49. Secondary endpoints include video hand opening time (vHOT), quantitative muscle testing, the 10-Meter Walk/Run test, the Myotonic Dystrophy Health Index, and additional patient- and clinician-reported outcomes. The trial also includes a broad set of exploratory endpoints designed to assess multiple domains of DM1 CNS impact. Following the 48-week double-blind placebo-controlled treatment period, patients will be eligible to enroll in a 24-week long-term extension. HARMONIA is intended to support conversion of Accelerated Approval, if granted, to traditional approval in the U.S. and to support marketing applications outside the United States.\nIn September 2026, we announced additional one-year clinical data from the ACHIEVE trial. Data from a pooled dose group of participants initially enrolled in the MAD portion of ACHIEVE showed functional improvement versus baseline, versus placebo and versus a matched natural history cohort across multiple measures at 12 months.\nSeparately, the REC of the ACHIEVE trial completed enrollment in June 2026. The primary endpoint is the change from baseline in vHOT at six months. Participants in the REC had a mean baseline value for vHOT of 8.3 seconds (standard deviation at baseline: 6.0 seconds). We plan to announce data from the REC in the first quarter of 2027 to support a potential BLA submission to the FDA for U.S. Accelerated Approval in the third quarter of 2027. We anticipate a potential U.S. launch of z-basivarsen in the first half of 2028, assuming we receive favorable data from the REC, priority review is granted, and FDA approval is received on the anticipated timeline.\nFSHD\nWe are developing DYNE-302 for the treatment of FSHD. DYNE-302 is designed to deliver functional improvement in individuals living with FSHD by reducing aberrant DUX4 expression. DYNE-302 leverages the same FORCE platform as our first two clinical programs, z-rostudirsen in DMD amenable to exon 51 skipping and z-basivarsen in DM1.\nIn June 2024 and June 2025, we announced preclinical data for DYNE-302, our product candidate for FSHD, that demonstrated robust and durable DUX4 suppression and functional benefit in a mouse model. We generated these data using an innovative hTfR1/iFLExD mouse model we developed that expresses TfR1 and enables tunable DUX4 induction in skeletal muscle. In hTfR1/iFLExD mice, a single intravenous dose of DYNE-302 resulted in dose-dependent and robust reduction of the DUX4 transcriptome that lasted up to three months, with benefit on muscle structure. DYNE-302 also demonstrated prevention and reversal of muscle weakness.\nIn July 2026, we announced that we received clearance from the FDA for our investigational new drug, or IND, application to initiate a Phase 1 clinical trial for DYNE-302 in FSHD. We plan to evaluate DYNE-302 in a Phase 1 randomized, placebo-controlled, double-blind, MAD clinical trial in ambulatory adult individuals with FSHD with a primary endpoint of safety and tolerability. The trial will also assess pharmacokinetics and pharmacodynamics, including change from baseline in muscle DUX4 transcriptome and plasma KHDC1L levels.\nIn the first cohort, nine participants will receive three intravenous doses administered every four weeks (Q4W), randomized 2:1 to DYNE-302 1.5 mg/kg (approximate siRNA dose) or placebo. Following the completion of this cohort, we intend to evaluate higher dosing and less frequent administration. Participants who complete the placebo-controlled period may enter an open-label long-term extension and receive DYNE-302 for up to an additional 96 weeks. We intend to pursue a traditional approval pathway in the U.S. for DYNE-302.\nPompe"
+}

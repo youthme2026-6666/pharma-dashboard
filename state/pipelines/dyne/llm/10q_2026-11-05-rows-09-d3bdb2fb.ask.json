@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-09-d3bdb2fb",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "There are three currently approved medicines for Pompe disease, all of which are enzyme replacement therapies: Myozyme/Lumizyme (alglucosidase alfa), Nexviazyme/Nexviadyme (avalglucosidase alfa) by Sanofi, and Pombiliti + Opfolda (cipaglucosidase alfa-atga in combination with miglustat) by Amicus Therapeutics, Inc. Beyond these marketed products, the Pompe clinical pipeline consists of several clinical-stage product candidates that aim to address Pompe disease via alternative strategies. ACTUS-101, a gene therapy delivered to the liver for continuous, endogenous production of GAA, is currently being evaluated in a Phase 1 clinical trial by AskBio Inc., or AskBio, which is wholly owned by Bayer AG, and which also has a gene therapy program called AB-1009 that is in a Phase 1/2 clinical trial in the United States for late onset Pompe disease, or LOPD. AT-845 is a muscle-targeted gene therapy currently being evaluated in a Phase 1/2 clinical trial by Astellas Pharma US, Inc. for LOPD. Shionogi announced the first patient was enrolled in its global Phase 2 ESPRIT trial of S-606001 (previously known as MZE-001 from Maze Therapeutics, Inc.), a substrate-reduction therapy, in adults with LOPD, in March 2026. In addition, ABX-1100 by ARO Biotherapeutics Co., is a substrate reduction therapy in Phase 1 clinical trials. Denali Therapeutics, Inc. also initiated a Phase 1 trial for its enzyme replacement therapy in May 2026. Lastly, GeneCradle Inc. has an ongoing Phase 1/2 trial for its gene therapy in China that is expected to conclude by the end of 2026.\nWe also expect to compete more generally with other companies developing alternative scientific and technological approaches to the treatment of muscle diseases, including other companies working to develop conjugates with oligonucleotides for extra-hepatic delivery, including Alnylam Pharmaceuticals, Inc., Aro Biotherapeutics, Inc., Arrowhead Pharmaceuticals, Inc., Avidity, Novo Nordisk A/S, DTx Pharma, Inc., Gennao Bio, Inc., Ionis and Sarepta, as well as gene therapy and gene editing approaches.\nMany of the companies against which we compete or against which we may compete in the future have significantly greater financial resources and expertise in research and development, manufacturing, preclinical testing, conducting clinical trials, obtaining regulatory approvals and marketing approved products than we do. Accordingly, our competitors may be more successful than us in research and development, manufacturing, preclinical testing, conducting clinical trials, obtaining approval for treatments and achieving widespread market acceptance, rendering our treatments obsolete or non-competitive.\n51\nAdditionally, mergers and acquisitions in the pharmaceutical and biotechnology industries may result in even more resources being concentrated among a smaller number of our competitors. Smaller and other early-stage companies may also prove to be significant competitors, particularly through collaborative arrangements with large and established companies. These third parties compete with us in recruiting and retaining qualified scientific and management personnel, establishing clinical trial sites and patient registration for clinical trials, as well as in acquiring technologies complementary to, or necessary for, our programs.\nIf we successfully obtain approval for any product candidate, we will face competition based on many different factors, including the safety and effectiveness of our products, the ease with which our products can be administered and the extent to which patients accept relatively new routes of administration, the timing and scope of regulatory approvals for these products, the availability and cost of manufacturing, marketing and sales capabilities, price, reimbursement coverage and patent position. Competing products could present superior treatment alternatives, including by being more effective, safer, more convenient, less expensive or marketed and sold more effectively than any products we may develop. Competitive products or technological approaches may make any products we develop, or our FORCE platform, obsolete or noncompetitive before we recover the expense of developing and commercializing our product candidates. If we are unable to compete effectively, our opportunity to generate revenue from the sale of our products we may develop, if approved, could be adversely affected.\nEven if any product candidate that we may develop receives marketing approval, it may fail to achieve the degree of market acceptance by physicians, patients, third-party payers and others in the medical community necessary for commercial success.\nIf any product candidate we may develop receives marketing approval, it may nonetheless fail to gain sufficient market acceptance by physicians, patients, third-party payers and others in the medical community. Sales of medical products depend in part on the willingness of physicians to prescribe the treatment, which is likely to be based on a determination by these physicians that the products are safe, therapeutically effective and cost-effective. In addition, the inclusion or exclusion of products from treatment guidelines established by various physician groups and the viewpoints of influential physicians can affect the willingness of other physicians to prescribe the treatment. We cannot predict whether physicians, physicians’ organizations, hospitals, other healthcare providers, government agencies or private insurers will determine that our product is safe, therapeutically effective and cost-effective as compared with competing treatments. Efforts to educate the medical community and third-party payers on the benefits of any product candidates we may develop may require significant resources and may not be successful. If any product candidates we may develop do not achieve an adequate level of acceptance, we may not generate significant product revenues and we may not become profitable. The degree of market acceptance of any product candidates we may develop, if approved for commercial sale, will depend on a number of factors, including:\n…\n•\nthe lack of complementary products to be offered by sales personnel, which may put us at a competitive disadvantage relative to companies with more extensive product lines; and\n•\nunforeseen costs and expenses associated with creating an independent sales and marketing organization.\nIf we are unable to establish our own sales, marketing and distribution capabilities and we enter into arrangements with third parties to perform these services, our product revenues and our profitability, if any, are likely to be lower than if we were to market, sell and distribute any products that we develop ourselves. In addition, we may not be successful in entering into arrangements with third parties to sell, market and distribute any product candidates we may develop or may be unable to do so on terms that are acceptable to us. We likely will have little control over such third parties, and any of them may fail to devote the necessary resources and attention to sell and market our products effectively. If we do not establish sales, marketing and distribution capabilities successfully, either on our own or in collaboration with third parties, we will not be successful in commercializing any product candidates we may develop.\nThe biologic product candidates for which we intend to seek approval may face competition sooner than anticipated.\nThe Patient Protection and Affordable Care Act, as amended by the Health Care and Education Affordability Reconciliation Amendment, or the ACA, includes a subtitle called the Biologics Price Competition and Innovation Act of 2009, or BPCIA, which created an abbreviated approval pathway for biological products that are biosimilar to or interchangeable with an FDA-licensed reference biological product. In December 2022, Congress clarified through FDORA that the FDA may approve multiple first interchangeable biosimilar biological products so long as the products are all approved on the first day on which such a product is approved as interchangeable with the reference product.\nUnder the BPCIA, an application for a biosimilar product may not be submitted to the FDA until four years following the date that the reference product was first licensed by the FDA. In addition, the approval of a biosimilar product may not be made effective by the FDA until 12 years from the date on which the reference product was first licensed. During this 12-year period of exclusivity, another company may still market a competing version of the reference product if the FDA approves a full BLA for the competing product containing the sponsor’s own preclinical data and data from adequate and well-controlled clinical trials to demonstrate the safety, purity and potency of their product.\nThere is a risk that any product candidates we may develop that are approved as a biological product under a BLA would not qualify for the 12-year period of exclusivity or that this exclusivity could be shortened due to U.S. congressional action or otherwise, or that the FDA will not consider any product candidates we may develop to be reference products for competing products, potentially creating the opportunity for generic competition sooner than anticipated. Further, the FDA may revise the standards governing approval of biosimilars so as to bring such products to the market more quickly. For example, in October 2025, the FDA issued draft guidance which proposes to eliminate the need for sponsors of biosimilar products to conduct comparative human clinical efficacy studies, allowing them to rely instead on analytical testing to demonstrate product differences from a reference product. In March 2026, the FDA issued another draft guidance with additional recommendations that soften the requirements for licensure of biosimilars.\nOther aspects of the BPCIA, some of which may impact the BPCIA exclusivity provisions, have also been the subject of recent litigation. Moreover, the extent to which a biosimilar, once approved, will be substituted for any one of our reference products in a way that is similar to traditional generic substitution for nonbiological products is not yet clear, and will depend on a number of marketplace and regulatory factors that are still developing.\nRisks related to our intellectual property\nIf we or our licensors are unable to obtain, maintain and defend patent and other intellectual property protection for any product candidates or technology, or if the scope of the patent or other intellectual property protection obtained is not sufficiently broad, our competitors could develop and commercialize products and technology similar or identical to ours, and our ability to successfully develop and commercialize any product candidates we may develop or our technology may be adversely affected due to such competition."
+}

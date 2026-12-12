@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-03-43386c69",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical data\nIn studies in the mdx mouse DMD model, a validated and widely accepted mouse model in DMD which has a mutation in exon 23, we observed that single intravenous doses of an exon 23-targeting PMO conjugated to a Fab targeting TfR1 which we refer to as FORCE-M23D, achieved robust, durable exon skipping in cardiac and skeletal muscles after a single dose. In NHPs, z-rostudirsen demonstrated a favorable safety profile and achieved robust exon skipping, especially in the heart and diaphragm muscles which weaken over time leading to mortality in people living with DMD.\nPhase 1/2 DELIVER Clinical Trial of Z-Rostudirsen in DMD\nZ-rostudirsen is currently being evaluated in the DELIVER trial, a Phase 1/2 global clinical trial for DMD amenable to exon 51 skipping, which is designed to be registrational. DELIVER enrolled ambulant and non-ambulant males with DMD who are ages 4 to 16 and have mutations amenable to exon 51 skipping. The primary endpoints are safety, tolerability and change from baseline in dystrophin levels as measured by Western blot. Additional endpoints include pharmacokinetics and change from baseline in exon 51 skipping levels, muscle tissue percent dystrophin positive fibers, multiple assessments of muscle function, including rise from floor velocity, or RFF velocity, North Star Ambulatory Assessment, or NSAA, score, Stride Velocity 95th Centile and certain timed functional tests.\nDELIVER began with a 24-week placebo-controlled MAD portion wherein participants were randomized to receive z-rostudirsen in doses ranging from 0.7 mg/kg to 40 mg/kg (approximate PMO dose) every four or eight weeks intravenously. Following the placebo-controlled period, MAD participants transitioned to\n9\nz-rostudirsen treatment in the 24-week open-label portion of the trial and the 192-week long-term extension. In September 2024, we announced the completion of the MAD portion of the trial, and in November 2024, we announced the initiation of the 20 mg/kg administered once every four weeks, or Q4W (approximate PMO dose) REC to support submission for Accelerated Approval in the United States.\nWe completed enrollment of 32 participants in the REC, of whom 24 were randomized to receive z-rostudirsen 20 mg/kg Q4W (approximate PMO dose) and eight were randomized to placebo, in March 2025. In December 2025, we reported that the REC met its primary endpoint of demonstrating a statistically significant increase in muscle content-adjusted dystrophin relative to baseline at six months (p<0.0001) with a mean absolute expression of 5.46% of normal, as shown in the image below:\n1. Biopsies taken approximately 28 days after most recent dose.\n2. Based on geometric mean.\n…\n5. Muscle content-adjusted dystrophin is equal to MHC normalized dystrophin divided by a percentage of muscle content. 6 months corresponds to week 25 for DELIVER.\nIn the image above, REC means registrational expansion cohort; MCA means muscle content-adjusted; MHC means myosin heavy chain; Q4W means every 4 weeks; and SEM means standard error of the mean.\nIn addition, in the REC, functional improvement was observed across multiple clinical endpoints, and lung function (as measured by forced vital capacity percent predicted, or FVC%p) remained stable with clear separation from placebo. Two of these endpoints, RFF Velocity and 10-Meter Walk/Run Velocity, both improved relative to placebo at six months with a nominal p<0.05, even though the study was not powered to demonstrate statistical significance in any of the functional measures (post-hoc analysis; the prespecified statistical analysis plan did not include formal hypothesis testing for any functional endpoint). Importantly, lung function, the loss of which is a leading cause of mortality in DMD, as measured by Forced Vital Capacity Percent Predicted was preserved at six months compared to a decline in placebo. In December 2025, we also reported long-term results from the MAD cohorts, including 24-month functional data from six participants that were randomized to the 10 mg/kg Q4W cohort and escalated to 20 mg/kg Q4W after six months, 18-month functional data from the six participants that were randomized to the 20 mg/kg Q4W cohort, and pooled 18-month functional data from both cohorts, showing sustained functional improvement across multiple functional endpoints out to 24 months.\nIn December 2025, we reported safety and tolerability data from the DELIVER trial based on 86 total participants in the DELIVER trial and followed for up to 36 months, including participants initially enrolled\n10\nin the MAD cohorts and the REC and who have transitioned to the longer-term extension portions of the trial. As of August 19, 2025, z-rostudirsen continued to demonstrate a favorable safety profile, and most related treatment emergent adverse events, or TEAEs, were mild or moderate. The most commonly reported related TEAEs were pyrexia (fever) and headache. No related serious TEAEs were observed in the REC.\nWe plan to submit a BLA to the FDA for U.S. Accelerated Approval in the second quarter of 2026 based on dystrophin as a surrogate endpoint. We continue to expect a potential U.S. launch of z-rostudirsen in the first quarter of 2027, assuming the FDA grants priority review and approval is received on the anticipated timeline. Further, we plan to initiate a global confirmatory Phase 3 clinical trial of z-rostudirsen in the second quarter of 2026, and we have aligned with the FDA on the Phase 3 trial design and protocol. We continue to pursue approval pathways outside of the United States for z-rostudirsen.\nMyotonic dystrophy type 1 (DM1)\nOverview\nWe are developing our product candidate, z-basivarsen, to address the genetic basis of DM1 by targeting the toxic nuclear DMPK RNA that causes the disease. Z-basivarsen consists of our proprietary Fab conjugated with a clinically-validated linker to an ASO and is designed to reduce the accumulation of DMPK pre-mRNA in the nucleus, release splicing proteins and potentially stop or reverse disease progression. In in vitro and in vivo preclinical studies supporting our DM1 program, we have observed a reduction in nuclear foci and toxic nuclear DMPK RNA, correction of splicing changes, reversal of myotonia, which is a neuromuscular condition in which the relaxation of a muscle is impaired, and enhanced muscle distribution. Z-basivarsen is currently being evaluated in the ACHIEVE trial, a Phase 1/2 global clinical trial of adult patients with DM1. ACHIEVE, which is designed to be a registrational trial, consists of a 24-week MAD randomized, placebo-controlled period, a 24-week OLE, a 96-week long-term extension and a registrational expansion cohort.\nIn January 2025, we announced the completion of the MAD portion of the trial and announced significant splicing correction at three months compared to baseline and observed functional improvement across multiple clinical endpoints at the registration dose of 6.8 mg/kg administered once every eight weeks, or Q8W. In June and October 2025, we reported positive long-term efficacy and safety data from adult DM1 patients enrolled in the MAD portion of the ACHIEVE trial including data from the 6.8 mg/kg Q8W cohort (n=6) at up to 12 months, showing robust and sustained improvement in myotonia as measured by video hand-opening time, or vHOT.\nDisease overview and prevalence\nDM1 is a monogenic, autosomal dominant, progressive disease that primarily affects skeletal, cardiac and smooth muscles. DM1 patients can suffer from various manifestations of the disease including myotonia, muscle weakness, CNS manifestations including fatigue, cognition and sleep complications, gastrointestinal, or GI, complications, cardiac arrhythmias, and respiratory problems.\nDM1 is caused by an abnormal expansion in a region of the DMPK gene. Specifically, DM1 is caused by an increase in the number of CTG triplet repeats found in the 3’ non-coding region of the DMPK gene. The number of repeats ranges from up to approximately 35 in healthy individuals to many thousands in DM1 patients. The higher-than-normal number of triplet repeats form large hairpin loops that entrap the DMPK pre-mRNA in the nucleus and impart toxic activity, referred to as a toxic gain-of-function mutation. The mutant DMPK pre-mRNA sequesters in the nucleus, forming nuclear foci that bind splicing proteins. This inhibits the ability of splicing proteins to perform their normal function in the nucleus of guiding pre-mRNA processing of gene transcripts from many other genes. As a result, multiple pre-mRNAs that encode key proteins are mis-spliced. This mis-splicing in the nucleus results in the translation of atypical proteins which ultimately cause the clinical presentation of DM1. When nuclear DMPK levels are reduced, the nuclear foci that bind splicing proteins are diminished, releasing splicing proteins, allowing normal mRNA processing and translation of normal proteins, and potentially stopping or reversing disease progression. This disease process is illustrated below:"
+}

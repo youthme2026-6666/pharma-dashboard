@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-00-766a98b1",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "iii\nRisk Factor Summary\nOur business is subject to a number of risks that, if realized, could materially affect our business, prospects, operating results and financial condition. These risks are discussed more fully in the “Risk Factors” section of this Annual Report. These risks include, but are not limited to, the following:\n•\nwe will need substantial additional funding. If we are unable to raise capital when needed, we could be forced to delay, reduce or eliminate our product development programs or commercialization efforts;\n•\nour product candidates are in varying stages of preclinical and clinical development, and we have not completed clinical development of any product candidate. We do not expect to have a product candidate ready for commercialization at least until 2027, if ever. If we are unable to advance product candidates through preclinical studies and clinical trials, obtain marketing approval and ultimately commercialize them, or experience significant delays in doing so, our business will be materially harmed;\n•\nwe may encounter substantial delays in commencement, enrollment or completion of our clinical trials and the data from the clinical trials of our product candidates may fail to demonstrate sufficient safety and efficacy to warrant further development or satisfy the applicable regulatory authorities, which could prevent us from commercializing any product candidates we determine to develop on a timely basis, if at all;\n•\nour approach to the discovery and development of product candidates based on our FORCE platform is unproven, and we may not be successful in our efforts to develop our product candidates;\n•\nthe outcome of preclinical studies and initial data from earlier-stage clinical trials may not be predictive of final results of clinical trials or future clinical trials and data from trials in one indication may not be predictive of results of clinical trials in other indications;\n•\nif our product candidates cause undesirable side effects or have other unexpected adverse properties, such side effects or properties could delay or prevent us from conducting clinical trials or seeking or obtaining regulatory approval, limit the commercial potential of our product candidates or result in significant negative consequences to the extent such effects or adverse properties are observed following any marketing approval;\n•\nour Loan Agreement contains restrictive and financial covenants that may limit our operating flexibility and our failure to comply with the covenants or other terms of the Loan Agreement, including as a result of events beyond our control, could result in a default under the Loan Agreement that could materially and adversely affect our business;\n•\nwe rely, and expect to continue to rely, on third parties to conduct some or all aspects of our product manufacturing, research, preclinical and clinical testing, and these third parties may not perform satisfactorily;\n•\nwe face substantial competition, which may result in others discovering, developing or commercializing products before us or more successfully than we do;\n•"
+}

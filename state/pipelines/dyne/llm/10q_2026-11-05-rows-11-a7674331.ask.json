@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-11-a7674331",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "In addition, we could be adversely affected by several significant administrative law cases decided by the U.S. Supreme Court in 2024. In Loper Bright Enterprises v. Raimondo, for example, the court overruled Chevron U.S.A., Inc. v. Natural Resources Defense Council, Inc., which for 40 years required federal courts to defer to permissible agency interpretations of statutes that are silent or ambiguous on a particular topic. The U.S. Supreme Court stripped federal agencies of this presumptive deference and held that courts must exercise their independent judgment when deciding whether an agency, such as the FDA, acted within its statutory authority under the Administrative Procedure Act, or APA. Additionally, in Corner Post, Inc. v. Board of Governors of the Federal Reserve System, the U.S. Supreme Court held that actions to challenge a federal regulation under the APA can be initiated within six years of the date of injury to the plaintiff, rather than the date the rule is finalized. The decision appears to give prospective plaintiffs a personal statute of limitations to challenge longstanding agency regulations. Another decision, Securities and Exchange Commission v. Jarkesy, overturned regulatory agencies' ability to impose civil penalties in administrative proceedings. These decisions could introduce additional uncertainty into the regulatory process and may result in additional legal challenges to actions taken by federal regulatory agencies, including the FDA and CMS, that we rely on. In addition to potential changes to regulations as a result of legal challenges, these decisions may result in increased regulatory uncertainty and delays and other impacts, any of which could adversely impact our business and operations.\nIn addition, our ability to develop and market new drug products may be impacted by litigation challenging the FDA’s approval of mifepristone. In April 2023, the U.S. District Court for the Northern District of Texas invalidated the approval by the FDA of mifepristone, a drug product which was originally approved in 2000 and whose distribution is governed by various measures adopted under a Risk Evaluation and Mitigation Strategy. On appeal, the U.S. Court of Appeals for the Fifth Circuit held that plaintiffs were likely to prevail in their claim that changes allowing for expanded access of mifepristone that FDA authorized in 2016 and 2021 were arbitrary and capricious and in violation of federal law. In June 2024, the U.S. Supreme Court reversed and remanded that decision after unanimously finding that the plaintiffs did not have standing to bring this legal action against the FDA. Thereafter, the Attorneys General of three states filed an amended complaint in the district court in Texas challenging the FDA's actions. On September 30, 2025, the district court declined to dismiss the case and, instead, transferred it to the federal district court in the Eastern District of Missouri. Depending on the outcome of this litigation, if it continues, our ability to develop new drug product candidates and to maintain approval of any then-existing drug products could be at risk and could be delayed, undermined or subject to protracted litigation.\nWe, or any future collaborator, may seek approval from the FDA or comparable foreign regulatory authorities to use accelerated development pathways for our product candidates. If we, or any future collaborator, are not able to use such pathways, we, or they, may be required to conduct additional clinical trials beyond those that are contemplated, which would increase the expense of obtaining, and delay the receipt of, necessary marketing approvals, if we, or they, receive them at all. In addition, even if an accelerated approval pathway is available to us, or any future collaborator, it may not lead to expedited approval of our product candidates, or approval at all.\nWe are currently pursuing accelerated development pathways for our product candidates for DM1 and DMD. Under the Federal Food, Drug and Cosmetic Act, or FDCA, and implementing regulations, the FDA may grant accelerated approval to a product candidate to treat a serious or life-threatening condition that provides meaningful therapeutic benefit over available therapies, upon a determination that the product candidate has an effect on a surrogate endpoint or intermediate clinical endpoint that is reasonably likely to predict clinical benefit. The FDA considers a clinical benefit to be a positive therapeutic effect that is clinically meaningful in the context of a given disease, such as irreversible morbidity or mortality.\n68\nFor the purposes of accelerated approval, a surrogate endpoint is a marker, such as a laboratory measurement, radiographic image, physical sign, or other measure that is thought to predict clinical benefit, but is not itself a measure of clinical benefit. An intermediate clinical endpoint is a clinical endpoint that can be measured earlier than an effect on irreversible morbidity or mortality that is reasonably likely to predict an effect on irreversible morbidity or mortality or other clinical benefit measurement of a therapeutic effect that is considered reasonably likely to predict the clinical benefit of a drug. The accelerated approval pathway may be used in cases in which the advantage of a new drug over available therapy may not be a direct therapeutic advantage, but is a clinically important improvement from a patient and public health perspective. Similar risks to those described above are also applicable to any application that we, or any future collaborator, may submit in jurisdictions outside of the United States. Prior to seeking such accelerated approval, we, or any future collaborator, may continue to seek feedback from the FDA or comparable foreign regulatory agencies and otherwise evaluate our, or their, ability to seek and receive such accelerated approval.\nThere can be no assurance that the FDA or foreign regulatory agencies will agree with our, or any future collaborators’, surrogate endpoints or intermediate clinical endpoints in any of our, or their, clinical trials, or that we, or future collaborator, will decide to pursue or submit any additional BLAs for accelerated approval or any other form of expedited development, review or approval. Similarly, there can be no assurance that, after feedback from the FDA or comparable foreign regulatory agencies, we, or any future collaborator, will continue to pursue or apply for accelerated approval or any other form of expedited development, review or approval. Furthermore, for any submission of an application for accelerated approval or application under another expedited regulatory designation, there can be no assurance that such submission or application will be accepted for filing or that any expedited development, review or approval will be granted on a timely basis, or at all.\nFinally, there can be no assurance that we will satisfy all FDA requirements, including new provisions, that govern accelerated approval. For example, with passage of the FDORA in December 2022, Congress modified certain provisions governing accelerated approval of drug and biologic products. Specifically, the new legislation authorized the FDA to require a sponsor to have its confirmatory clinical trial underway before accelerated approval is awarded and to submit progress reports on its post-approval studies to FDA every six months until the study is completed. Moreover, FDORA established expedited procedures authorizing FDA to withdraw an accelerated approval if certain conditions are met, including where a required confirmatory study fails to verify and describe the predicted clinical benefit or where evidence demonstrates the product is not shown to be safe or effective under the conditions of use. The FDA may also use such procedures to withdraw an accelerated approval if a sponsor fails to conduct any required post-approval study of the product with due diligence, including with respect to “conditions specified by the Secretary.” The new procedures include the provision of due notice and an explanation for a proposed withdrawal, and opportunities for a meeting with the Commissioner or the Commissioner’s designee and a written appeal, among other things. We will need to fully comply with these and other requirements in connection with the development and approval of any product candidate that qualifies for accelerated approval.\nIn March 2023, the FDA issued draft guidance that outlines its current thinking and approach to accelerated approval. The FDA indicated that the accelerated approval pathway is commonly used for approval of oncology drugs due to the serious and life-threatening nature of cancer. Although single-arm trials have been commonly used to support accelerated approval, a randomized controlled trial is the preferred approach as it provides a more robust efficacy and safety assessment and allows for direct comparisons to an available therapy. To that end, the FDA outlined considerations for designing, conducting, and analyzing data for trials intended to support accelerated approvals of oncology therapeutics. Subsequently, in December 2024 and January 2025, the FDA issued additional draft guidances relating to accelerated approval. While these guidances are currently only in draft form and will ultimately not be legally binding even when finalized, we will need to observe the FDA’s guidances closely to ensure that our products qualify for accelerated approval.\nAccordingly, a failure to obtain and maintain accelerated approval or any other form of expedited development, review or approval for our product candidates, or withdrawal of a product candidate, would result in a longer time period until commercialization of such product candidate, could increase the cost of development of such product candidate and could harm our competitive position in the marketplace.\nObtaining and maintaining marketing approval or commercialization of our product candidates in the United States does not mean that we will be successful in obtaining marketing approval of our product candidates in other jurisdictions. Failure to obtain marketing approval in foreign jurisdictions would prevent any product\n69\ncandidates we may develop from being marketed in such jurisdictions, which, in turn, would materially impair our ability to generate revenue.\nIn order to market and sell any product candidates we may develop in the European Union and many other foreign jurisdictions, we or our collaborators must obtain separate marketing approvals and comply with numerous and varying regulatory requirements. The approval procedure varies among countries and can involve additional testing. The time required to obtain approval may differ substantially from that required to obtain FDA approval. The regulatory approval process outside the United States generally includes all of the risks associated with obtaining FDA approval. In addition, in many countries outside the United States, it is required that the product be approved for reimbursement before the product can be approved for sale in that country. We or these third parties may not obtain approvals from regulatory authorities outside the United States on a timely basis, if at all. Approval by the FDA does not ensure approval by regulatory authorities in other countries or jurisdictions, and approval by one regulatory authority outside the United States does not ensure approval by regulatory authorities in other countries or jurisdictions or by the FDA. We may not be able to file for marketing approvals and may not receive necessary approvals to commercialize our medicines in any jurisdiction, which would materially impair our ability to generate revenue."
+}

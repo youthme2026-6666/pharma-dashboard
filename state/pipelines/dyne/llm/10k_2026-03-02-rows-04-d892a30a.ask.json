@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-04-d892a30a",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Phase 1/2 DELIVER Clinical Trial of Z-Rostudirsen in DMD\nChildhood | • Psychological problems • Low IQ • Incontinence | 15% | 1 - 10 years\nCongenital (cDM1) | • Infantile hypotonia • Severe generalized weakness • Respiratory deficits • Intellectual disability • Classic signs present in adults | 10% | Birth\nAll DM1 phenotypes, except the late-onset form, are associated with high levels of disease burden and premature mortality. The clinical course of DM1 is progressive, and may become extremely disabling, especially when more generalized limb weakness and respiratory muscle involvement develops. Systemic manifestations such as fatigue, GI complications, cataracts and excessive daytime sleepiness greatly impact a patient’s quality of life. As a result, DM1 leads to physical impairment, activity limitations and\n12\ndecreased participation in social activities and work. Excluding congenital DM1 deaths, life expectancy ranges from 45 years to 60 years. Approximately 80% of early mortality is caused by cardiorespiratory complications. Respiratory failure due to muscle weakness (especially diaphragmatic weakness) causes at least 50% of early mortality, and cardiac abnormalities, including sudden death, account for approximately 30% of early mortality.\nCurrent approaches and limitations\nThere are currently no disease-modifying therapies to treat DM1 that are approved and treatment is focused largely on symptom management or palliative therapies. There are a number of product candidates in development, including product candidates in late-stage clinical development, that also are focused on symptom management or palliative therapies and do not target toxic nuclear DMPK RNA, which is the genetic basis of the disease. In addition, delpacibart etedesiran is an antibody linked siRNA that targets the genetic basis of DM1 and is currently being evaluated in a Phase 3 clinical trial. There remains a high unmet medical need for new disease-modifying therapies.\nOur approach - Z-Basivarsen\nOur program is designed to address the genetic basis of DM1 by targeting the toxic nuclear DMPK RNA that is the cause of the disease. Our product candidate, z-basivarsen, consists of our proprietary Fab targeting TfR1 conjugated to an ASO to reduce the levels of mutant DMPK RNA in the nucleus, thereby releasing splicing proteins, allowing normal mRNA processing and translation of normal proteins, and potentially stopping or reversing disease progression. The ASO is a gapmer oligonucleotide that is designed to translocate to the nucleus, bind its complementary sequence on the DMPK RNA, recruit RNAseH1 to degrade DMPK RNA and thus reduce toxic nuclear DMPK RNA. We have chosen to develop our product candidate with an ASO because single-stranded ASOs preferentially target nuclear RNAs, which is essential for degradation of toxic nuclear DMPK RNA. Z-basivarsen has been awarded orphan drug designation for the treatment of DM1 by both the FDA and the European Medicines Agency, or EMA. The FDA has granted Fast Track and Breakthrough designations for z-basivarsen for the treatment of DM1.\nPreclinical data\nWe have conducted extensive preclinical studies supporting the development of z-basivarsen in multiple preclinical disease models. In in vitro and in vivo preclinical studies, we observed a reduction of nuclear foci, correction of splicing and reversal of myotonia in disease models, as well as reduction of toxic human nuclear DMPK in a hTfR1/DMSXL DM1 mouse model developed by us. In NHPs, z-basivarsen demonstrated a favorable safety profile and achieved enhanced muscle distribution as evidenced by a reduction in wild-type DMPK RNA.\nPhase 1/2 ACHIEVE Clinical Trial of Z-Basivarsen in DM1\nZ-basivarsen is currently being evaluated in the ACHIEVE trial, a global Phase 1/2 clinical trial consisting of a 24-week MAD, randomized, placebo-controlled period, a 24-week OLE, a 96-week long-term extension, and a registrational expansion cohort. The primary endpoints of the MAD portion of the trial were safety and tolerability; with secondary endpoints of pharmacokinetics and pharmacodynamics, including change from baseline in splicing as measured by the composite alternative splicing index, or CASI-22, myotonia, as measured by vHOT, as well as multiple measures of muscle strength and function and patient-reported outcomes, including the Myotonic Dystrophy Health Index, or MDHI. In the MAD portion of the ACHIEVE trial, patients were randomized to receive z-basivarsen or placebo intravenously every four weeks or every eight weeks for 24 weeks, depending on cohort. Patient cohorts were dosed from 1.8 mg/kg to 6.8 mg/kg (approximate ASO dose). Following the MAD placebo-controlled period, patients transitioned to z-basivarsen treatment in the OLE portion of the trial and in the long-term extension.\nIn January 2025, we announced the completion of the MAD portion of the ACHIEVE trial in adults with DM1 and reported efficacy and safety data, including data from the 6.8 mg/kg Q8W cohort (n=8) at up to 6 months. At the 6.8 mg/kg Q8W dose, z-basivarsen resulted in significant splicing correction at 3 months\n13\ncompared to baseline, early and robust improvement in myotonia at six months, improvement in multiple functional endpoints, beginning at 3 months and continuing at 6 months, and improvement in patient reported outcomes, including scales assessing CNS disease manifestations, at 6 months.\nIn June and October 2025, we reported positive long-term efficacy and safety data from adult DM1 patients enrolled in the MAD portion of the ACHIEVE trial, including data from the 6.8 mg/kg Q8W cohort (n=6) at up to 12 months. At the 6.8 mg/kg Q8W dose, z-basivarsen demonstrated robust and sustained improvement in myotonia as measured by vHOT as well as sustained improvements across multiple other endpoints. Treatment with z-basivarsen led to an improvement in vHOT of 3.3 seconds as compared to placebo at 6 months, and data demonstrated that mean improvements at 6 months were sustained at 12 months for vHOT, 10-Meter Walk/Run Test, or 10MWR, 5 Times Sit to Stand Test, or 5xSTS, MDHI, and Qualitative Muscle Testing, or QMT, which demonstrated a 10% improvement in strength at 6 months, increasing to 20% at 12 months relative to baseline. Improvements from baseline were also observed in the 9-Hole Peg Test, a measure of upper limb function focused on manual dexterity and coordination; QMT scores across both upper and lower extremities showing robust and sustained improvement; MDHI subscales of mobility, ability to do activities and upper extremity function showing robust and sustained improvement; and the Patient Global Impression of Change, and Clinician Global Impression of Change, scales showing improvement in overall disease burden.\nIn June 2025, we also reported updated safety and tolerability data from the 56 patients enrolled through the MAD and OLE portions of the ACHIEVE trial. As of the data cutoff date of April 23, 2025, z-basivarsen demonstrated a favorable safety profile. Additionally, the majority of treatment-emergent adverse events were mild or moderate, and no related serious treatment-emergent adverse events were identified.\nThe ACHIEVE trial also includes a REC, which is currently ongoing. The primary endpoint in the REC is the change from baseline in middle finger myotonia as measured by vHOT at 6 months compared to placebo, which is intended to serve as an intermediate clinical endpoint for U.S. Accelerated Approval. Secondary endpoints include change from baseline in splicing as measured by CASI-22, muscle strength as assessed by QMT, performance on both the 10MWR and 5xSTS, as well as the MDHI, all at 6 months compared to placebo. We intend that the data from the REC portion and ongoing long-term extension portions of the ACHIEVE trial will support a potential submission for U.S. Accelerated Approval.\nThe ACHIEVE REC is expected to enroll 60 patients at the 6.8 mg/kg Q8W. We expect to complete enrollment in the REC in the second quarter of 2026, with data from this cohort planned for the first quarter of 2027 and potential submission for U.S. Accelerated Approval planned for early in the third quarter of 2027.\nWe plan to initiate a global confirmatory Phase 3 clinical trial of z-basivarsen in March 2026, and we have aligned with the FDA on the Phase 3 trial design and protocol. We continue to pursue approval pathways for z-basivarsen outside of the United States. We anticipate a potential launch of z-basivarsen in the first quarter of 2028, assuming we receive favorable data, priority review is granted, and FDA approval is received on the anticipated timeline.\nFacioscapulohumeral Dystrophy (FSHD)\nOverview\nWe are developing DYNE-302 to address the genetic basis of FSHD by reducing DUX4 expression in muscle tissue. In June 2024 and June 2025, we announced new preclinical data for DYNE-302, our product candidate for FSHD, that demonstrated robust and durable DUX4 suppression and functional benefit in a mouse model. We generated these data using an innovative hTfR1/iFLExD mouse model we developed that expresses TfR1 and enables tunable DUX4 induction in skeletal muscle. In hTfR1/iFLExD mice, a single intravenous dose of DYNE-302 resulted in dose-dependent and robust reduction of the DUX4 transcriptome that lasted up to three months, with benefit on muscle structure and function. DYNE-302 also demonstrated high in vitro potency in FSHD patient-derived myotubes. We are progressing DYNE-302 toward clinical development.\n14\nDisease overview and prevalence\nFSHD is one of the most common muscular dystrophies and affects both sexes equally, with onset typically in teens and young adults. FSHD is characterized by progressive skeletal muscle loss that initially causes weakness in muscles in the face, shoulders, arms and trunk and progresses to weakness in muscles in lower extremities and the pelvic girdle. Skeletal muscle weakness results in significant physical limitations, including progressive loss of facial muscles that can cause an inability to smile or communicate, difficulty using arms for activities of daily living and difficulty getting out of bed, with many patients ultimately becoming dependent upon the use of a wheelchair for daily mobility activities. We estimate that the patient population is between 15,000 and 40,000 in the United States and approximately 20,000 to 50,000 in the European Union. We believe that there may be additional patients who are not formally diagnosed due to a perceived difficulty of obtaining a diagnosis and the fact that there are no approved treatments. Approximately two-thirds of cases are familial-inherited in an autosomal dominant fashion and one-third of cases occur randomly or as a result of environmental factors. FSHD affects all ethnic groups with similar incidence and prevalence.\nFSHD is caused by aberrant expression of the DUX4 gene in muscle resulting in inappropriate presence of the DUX4 protein, a transcription factor causing the expression of other genes. Normally, DUX4-driven gene expression is limited to early embryonic development, after which time the DUX4 gene is silenced. In patients with FSHD, a genetic mutation causes expression of DUX4 protein to continue after embryonic development. The DUX4 protein regulates the expression of multiple genes encoding other proteins, some of which are toxic to muscle. Evidence of aberrant expression of DUX4 and the genes it activates, including ZSCAN4, MBD3L2, and TRIM43, is a major molecular signature that distinguishes muscles affected by FSHD from healthy muscle. The aberrant expression of DUX4 in FSHD results in muscle death and replacement by fat, which leads to the progressive muscle weakness and disability which characterize the disease, as shown in the figure below.\nFSHD: genetic basis and disease process\nCurrent approaches and limitations"
+}

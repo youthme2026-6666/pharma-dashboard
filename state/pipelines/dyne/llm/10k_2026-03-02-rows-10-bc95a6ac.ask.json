@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-10-bc95a6ac",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical studies and investigational new drug application\nthe market for a product candidate may change so that the continued development of that product candidate is no longer reasonable;\n•\na product candidate may not be capable of being produced in commercial quantities at an acceptable cost, or at all; or\n•\nthe regulatory pathway for a product candidate may be too complex and difficult to navigate successfully or economically.\nIf we are unable to identify and discover suitable product candidates for clinical development, this would adversely impact our business strategy and our financial position and share price and could potentially cause us to cease operations.\nThe outcome of preclinical studies and data from earlier-stage clinical trials may not be predictive of final results or future results of clinical trials or the success of later clinical trials and data from clinical trials in one indication may not be predictive of results of clinical trials in other indications.\nWe have not completed clinical development of any product candidate. As a result, our belief in the capabilities of our platform, including our belief that we have demonstrated proof of concept of our FORCE platform, is based on early research, preclinical studies and data from clinical trials of our product candidates. However, the results of preclinical studies may not be predictive of the results of later preclinical studies or clinical trials, and the initial results of any clinical trials, such as initial results of DELIVER and ACHIEVE that we have reported, may not be predictive of the final results of those trials or the results of any later clinical trials, and may also not be predictive of results of clinical trials in other indications. Moreover, preclinical and clinical data are often susceptible to varying interpretations and\n64\nanalyses, and many companies that have believed their product candidates performed satisfactorily in preclinical studies and clinical trials have nonetheless failed to obtain marketing approval of their products. Further, certain of our hypotheses regarding the potential benefits of our product candidates compared to alternative therapies and treatments are based on cross-trial comparisons of results that were not derived from head-to-head clinical trials. Such clinical trial data may not be directly comparable due to differences in study protocols, conditions and patient populations. Accordingly, these cross-trial comparisons may not be reliable predictors of the relative efficacy or other benefits of our product candidates compared to other product candidates that may have been approved previously.\nOur clinical trials may not ultimately be successful or support further clinical development of any product candidates we may develop. There is a high failure rate for product candidates proceeding through clinical trials. A number of companies in the pharmaceutical and biotechnology industries have suffered significant setbacks in clinical development even after achieving encouraging results in earlier studies. Any such setbacks in our clinical development could materially harm our business and results of operations.\nIf we experience delays or difficulties in the enrollment of patients in clinical trials, our ability to complete clinical trials may be adversely impacted.\nIdentifying and qualifying patients to participate in clinical trials of any product candidates we may develop is critical to our success. We may not be able to identify, recruit and enroll a sufficient number of patients, or those with required or desired characteristics, to complete our clinical trials in a timely manner. Patient enrollment and trial completion is affected by factors including:\n…\n•\nreduced resources of our management to pursue our business strategy; and\n•\nthe inability to commercialize any product candidates we may develop.\nWe have increased our insurance coverage in countries in which we plan to conduct clinical trials and will need to increase our insurance coverage if we conduct clinical trials in additional countries or of additional product candidates or if we commence commercialization of any product candidates. Insurance coverage is increasingly expensive. We may not be able to maintain insurance coverage at a reasonable cost or in an amount adequate to satisfy any liability that may arise. If a successful clinical trial or product liability claim or series of claims is brought against us for uninsured liabilities or in excess of insured liabilities, our assets may not be sufficient to cover such claims and our business operations could be impaired.\nRisks related to our dependence on third parties\nWe rely, and expect to continue to rely, on third parties to conduct some or all aspects of our product manufacturing, or our research and preclinical and clinical testing, and these third parties may not perform satisfactorily.\nWe do not expect to independently conduct all aspects of our product manufacturing, or our research and preclinical and clinical testing. We currently rely, and expect to continue to rely, on third parties with respect to many of these items, including CMOs, for the manufacturing of any product candidates we test in preclinical or clinical development, as well as CROs for portions of our animal testing, preclinical research and for the conduct of our clinical trials. Any of these third parties may terminate their engagements with us at any time. If we need to enter into alternative arrangements, it could delay our product development activities.\nOur reliance on these third parties for research and development activities will reduce our control over these activities but will not relieve us of our responsibility to ensure compliance with all required regulations and study protocols. For example, for product candidates that we develop and commercialize on our own, we will remain responsible for ensuring that each of our IND/CTA-enabling studies and clinical trials are conducted in accordance with the study plan and protocols. Moreover, the FDA requires us to comply with cGCPs for conducting, recording and reporting the results of clinical trials to assure that data and reported results are credible and accurate and that the rights, integrity and confidentiality of trial participants are protected. We also are required to register ongoing clinical trials and post the results of completed clinical trials on a government-sponsored database, ClinicalTrials.gov, within specified timeframes. Failure to do so can result in fines, adverse publicity and civil and criminal sanctions. If we or\n67\nany of our CROs or other third parties, including trial sites, fail to comply with applicable cGCPs, the clinical data generated in our clinical trials may be deemed unreliable and the FDA, EMA or comparable foreign regulatory authorities may require us to perform additional clinical trials before approving our marketing applications. We cannot assure you that upon inspection by a given regulatory authority, such regulatory authority will determine that any of our clinical trials complies with cGCP regulations. In addition, our clinical trials must be conducted with product produced under conditions that comply with the FDA’s current Good Manufacturing Practices. Our failure to comply with these regulations may require us to repeat clinical trials, which would delay the regulatory approval process.\nAlthough we design the clinical trials for our product candidates, CROs conduct some or all of the clinical trials. As a result, many important aspects of our development programs, including their conduct and timing, will be outside of our direct control. Our reliance on third parties to conduct preclinical studies and clinical trials will also result in less direct control over the management of data developed through preclinical studies and clinical trials than would be the case if we were relying entirely upon our own staff. Communicating with outside parties can also be challenging, potentially leading to mistakes as well as difficulties in coordinating activities. Outside parties may:\n•\nhave staffing difficulties;\n•"
+}

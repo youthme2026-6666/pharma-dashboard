@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-13-32266d95",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical studies and investigational new drug application\nAdditionally, mergers and acquisitions in the pharmaceutical and biotechnology industries may result in even more resources being concentrated among a smaller number of our competitors. Smaller and other early-stage companies may also prove to be significant competitors, particularly through collaborative arrangements with large and established companies. These third parties compete with us in recruiting and retaining qualified scientific and management personnel, establishing clinical trial sites and patient registration for clinical trials, as well as in acquiring technologies complementary to, or necessary for, our programs.\nIf we successfully obtain approval for any product candidate, we will face competition based on many different factors, including the safety and effectiveness of our products, the ease with which our products can be administered and the extent to which patients accept relatively new routes of administration, the timing and scope of regulatory approvals for these products, the availability and cost of manufacturing, marketing and sales capabilities, price, reimbursement coverage and patent position. Competing products could present superior treatment alternatives, including by being more effective, safer, more convenient, less expensive or marketed and sold more effectively than any products we may develop. Competitive products or technological approaches may make any products we develop, or our FORCE platform, obsolete or noncompetitive before we recover the expense of developing and commercializing our product candidates. If we are unable to compete effectively, our opportunity to generate revenue from the sale of our products we may develop, if approved, could be adversely affected.\nEven if any product candidate that we may develop receives marketing approval, it may fail to achieve the degree of market acceptance by physicians, patients, third-party payers and others in the medical community necessary for commercial success.\nIf any product candidate we may develop receives marketing approval, it may nonetheless fail to gain sufficient market acceptance by physicians, patients, third-party payers and others in the medical community. Sales of medical products depend in part on the willingness of physicians to prescribe the treatment, which is likely to be based on a determination by these physicians that the products are safe,\n…\nthe lack of complementary products to be offered by sales personnel, which may put us at a competitive disadvantage relative to companies with more extensive product lines; and\n78\n•\nunforeseen costs and expenses associated with creating an independent sales and marketing organization.\nIf we are unable to establish our own sales, marketing and distribution capabilities and we enter into arrangements with third parties to perform these services, our product revenues and our profitability, if any, are likely to be lower than if we were to market, sell and distribute any products that we develop ourselves. In addition, we may not be successful in entering into arrangements with third parties to sell, market and distribute any product candidates we may develop or may be unable to do so on terms that are acceptable to us. We likely will have little control over such third parties, and any of them may fail to devote the necessary resources and attention to sell and market our products effectively. If we do not establish sales, marketing and distribution capabilities successfully, either on our own or in collaboration with third parties, we will not be successful in commercializing any product candidates we may develop.\nThe biologic product candidates for which we intend to seek approval may face competition sooner than anticipated.\nThe Patient Protection and Affordable Care Act, as amended by the Health Care and Education Affordability Reconciliation Amendment, or the ACA, includes a subtitle called the Biologics Price Competition and Innovation Act of 2009, or BPCIA, which created an abbreviated approval pathway for biological products that are biosimilar to or interchangeable with an FDA-licensed reference biological product. In December 2022, Congress clarified through FDORA that the FDA may approve multiple first interchangeable biosimilar biological products so long as the products are all approved on the first day on which such a product is approved as interchangeable with the reference product.\nUnder the BPCIA, an application for a biosimilar product may not be submitted to the FDA until four years following the date that the reference product was first licensed by the FDA. In addition, the approval of a biosimilar product may not be made effective by the FDA until 12 years from the date on which the reference product was first licensed. During this 12-year period of exclusivity, another company may still market a competing version of the reference product if the FDA approves a full BLA for the competing product containing the sponsor’s own preclinical data and data from adequate and well-controlled clinical trials to demonstrate the safety, purity and potency of their product.\nThere is a risk that any product candidates we may develop that are approved as a biological product under a BLA would not qualify for the 12-year period of exclusivity or that this exclusivity could be shortened due to U.S. congressional action or otherwise, or that the FDA will not consider any product candidates we may develop to be reference products for competing products, potentially creating the opportunity for generic competition sooner than anticipated. Further, the FDA may revise the standards governing approval of biosimilars so as to bring such products to the market more quickly. For example, in October 2025, the FDA issued draft guidance which proposes to eliminate the need for sponsors of biosimilar products to conduct comparative human clinical efficacy studies, allowing them to rely instead on analytical testing to demonstrate product differences from a reference product.\nOther aspects of the BPCIA, some of which may impact the BPCIA exclusivity provisions, have also been the subject of recent litigation. Moreover, the extent to which a biosimilar, once approved, will be substituted for any one of our reference products in a way that is similar to traditional generic substitution for nonbiological products is not yet clear, and will depend on a number of marketplace and regulatory factors that are still developing.\nRisks related to our intellectual property\nIf we or our licensors are unable to obtain, maintain and defend patent and other intellectual property protection for any product candidates or technology, or if the scope of the patent or other intellectual property protection obtained is not sufficiently broad, our competitors could develop and commercialize products and technology similar or identical to ours, and our ability to successfully develop and commercialize any product candidates we may develop or our technology may be adversely affected due to such competition.\n…\nwe could be sued and held liable for harm caused to patients; and\n•\nour reputation may suffer.\nWe and our contract manufacturers are subject to significant regulation. The manufacturing facilities on which we rely may not continue to meet regulatory requirements, which could materially harm our business.\nAll entities involved in the preparation of product candidates for clinical trials or commercial sale, including any contract manufacturers, are subject to extensive regulation. Components of a finished therapeutic product approved for commercial sale or used in late-stage clinical trials must be manufactured in accordance with cGMP. These regulations govern manufacturing processes and procedures (including record keeping) and the implementation and operation of quality systems to control and assure the quality of investigational products and products approved for sale. Poor control of production processes can lead to the introduction of adventitious agents or other contaminants or to inadvertent changes in the\n102\nproperties or stability of our product candidates that may not be detectable in final product testing. We or our contract manufacturer must supply all necessary documentation in support of a BLA on a timely basis and must adhere to the FDA’s cGLP and cGMP regulations enforced through its facilities inspection program. Our facilities and quality systems and the facilities and quality systems of some or all of our third-party contractors must pass a pre-approval inspection for compliance with the applicable regulations as a condition of regulatory approval of any product candidates we may develop or any of our other potential products. In addition, the regulatory authorities may, at any time, audit or inspect a manufacturing facility involved with the preparation of our product candidates or our other potential products or the associated quality systems for compliance with the regulations applicable to the activities being conducted. If these facilities do not pass a pre-approval plant inspection, FDA approval of the products will not be granted.\nThe regulatory authorities also may, at any time following approval of a product for sale, audit our manufacturing facilities or those of our third-party contractors. If any such inspection or audit identifies a failure to comply with applicable regulations or if a violation of our product specifications or applicable regulations occurs independent of such an inspection or audit, we or the relevant regulatory authority may require remedial measures that may be costly and/or time-consuming for us or a third party to implement and that may include the temporary or permanent suspension of a clinical trial or commercial sales or the temporary or permanent closure of a facility. Any such remedial measures imposed upon us or third parties with whom we contract could materially harm our business. The PREVENT Pandemics Act, which was enacted in December 2022, clarifies that foreign drug manufacturing establishments are subject to registration and listing requirements even if a drug or biologic undergoes further manufacture, preparation, propagation, compounding, or processing at a separate establishment outside the United States prior to being imported or offered for import into the United States.\nIf we or any of our third-party manufacturers fail to maintain regulatory compliance, the FDA can impose regulatory sanctions including, among other things, refusal to approve a pending application for a new product, or revocation of a pre-existing approval. Any such consequence would severely harm our business, financial condition and results of operations.\nOur relationships with healthcare providers, physicians and third-party payers will be subject to applicable anti-kickback, fraud and abuse, and other healthcare laws and regulations, which could expose us to criminal sanctions, civil penalties, contractual damages, reputational harm and diminished profits and future earnings.\nHealthcare providers, physicians and third-party payers play a primary role in the recommendation and prescription of any product candidates that we develop for which we obtain marketing approval. Our future arrangements with third-party payers and customers may expose us to broadly applicable fraud and abuse and other healthcare laws and regulations that may constrain the business or financial arrangements and relationships through which we research, market, sell and distribute our medicines for which we obtain marketing approval. Restrictions under applicable federal and state healthcare laws and regulations include the following:"
+}

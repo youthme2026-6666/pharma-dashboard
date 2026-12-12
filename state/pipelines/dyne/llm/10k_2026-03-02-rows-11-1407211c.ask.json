@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-11-1407211c",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical studies and investigational new drug application\n•\nexperience regulatory compliance issues;\n•\nundergo changes in priorities or become financially distressed; or\n•\nform relationships with other entities, some of which may be our competitors.\nThese factors may materially adversely affect the willingness or ability of third parties to conduct our preclinical studies and clinical trials and may subject us to unexpected cost increases that are beyond our control. In addition, any third parties conducting our clinical trials will not be our employees, and except for remedies available to us under our agreements with such third parties, we cannot control whether or not they devote sufficient time and resources to our clinical programs. If the CROs and other third parties do not perform preclinical studies and clinical trials in a satisfactory manner, if the quality or accuracy of the clinical data they obtain is compromised due to the failure to adhere to our clinical protocols, or if they breach their obligations to us or fail to comply with regulatory requirements, the development, regulatory approval and commercialization of any product candidates we may develop may be delayed, we may not be able to obtain regulatory approval and commercialize our product candidates or our development programs may be materially and irreversibly harmed. If we are unable to rely on preclinical and clinical data collected by our CROs and other third parties, we could be required to repeat, extend the duration of or increase the size of any preclinical studies or clinical trials we conduct and this could significantly delay commercialization and require greater expenditures.\nIf third parties do not successfully carry out their contractual duties, meet expected deadlines or conduct our studies in accordance with regulatory requirements or our stated study plans and protocols, we will not be able to complete, or may be delayed in completing, the preclinical studies and clinical trials required to support future IND submissions and approval of any product candidates we may develop.\nWe currently depend on a small number of third-party suppliers for the manufacture of our Fab, the linkers and payloads. The loss of these or future third-party suppliers, or their inability to provide us with sufficient supply, could harm our business.\nWe do not own or operate manufacturing facilities and have no current plans to develop our own clinical or commercial-scale manufacturing capabilities. In the future, we may seek to establish our own manufacturing facility for the long-term commercial supply of any product candidates we may develop and which receive regulatory approval. We rely on a small number of third-party suppliers for the manufacture of our Fab, linkers and payloads. We expect to continue to depend on third-party suppliers for the manufacture of any product candidates that we evaluate in preclinical studies and clinical trials, as well as for commercial manufacture if those product candidates receive marketing approval. The facilities used by third-party manufacturers to manufacture our product candidates must be approved by the FDA and any\n68\ncomparable foreign regulatory authority pursuant to inspections that will be conducted after we submit a biologics license application, or BLA, to the FDA or any comparable filing to a foreign regulatory authority. We do not control the manufacturing process of, and are completely dependent on, third-party manufacturers for compliance with cGMP requirements for manufacture of products. If these third-party manufacturers cannot successfully manufacture material that conforms to our specifications and the strict regulatory requirements of the FDA or any comparable foreign regulatory authority, they will not be able to secure and/or maintain regulatory approval for their manufacturing facilities.\nOur product candidates consist of a proprietary Fab conjugated with a linker to a payload. Our Fab is manufactured by starting with cells which are stored in a cell bank. If we lose multiple cell banks, our manufacturing will be adversely impacted by the need to replace the cell banks.\nIn addition, we have no control over the ability of third-party manufacturers to maintain adequate quality control, quality assurance and qualified personnel. If the FDA or any comparable foreign regulatory authority does not approve these facilities for the manufacture of any product candidates we may develop or if it withdraws any such approval in the future, we may need to find alternative manufacturing facilities, which would significantly impact our ability to develop, obtain regulatory approval for or market any product candidates we may develop, if approved. Our failure, or the failure of our third-party manufacturers, to comply with applicable regulations could result in sanctions being imposed on us, including clinical holds, fines, injunctions, civil penalties, delays, suspension or withdrawal of approvals, seizures or recalls of product candidates or products, operating restrictions and criminal prosecutions, any of which could significantly and adversely affect supplies of our product candidates. In addition, certain Chinese biotechnology companies and CMOs that supply us with drug components may become subject to trade restrictions, sanctions, and other regulatory requirements by the U.S. government, which could restrict or even prohibit our ability to work with such entities, thereby potentially disrupting the supply of material to us. Such disruption could have adverse effects on the development of our product candidates and our business operations.\nWe may also seek to eventually establish our own manufacturing facility for the long-term commercial supply of any product candidates we may develop and which receive regulatory approval. If we determine to establish our own manufacturing facility and manufacture our products on our own, we will need to obtain the resources and expertise in order to build such manufacturing capabilities and to conduct such manufacturing operations. In addition, our conduct of such manufacturing operations will be subject to the extensive regulations and operational risks to which our third-party suppliers are subject. If we are not successful in building these capabilities or complying with the regulations or otherwise operating our manufacturing function, our commercial supply could be disrupted and our business could be materially harmed.\nOur or a third party’s failure to execute on our manufacturing requirements on commercially reasonable terms and in compliance with cGMP could adversely affect our business in a number of ways, including:\n•\nan inability to initiate preclinical studies or clinical trials of product candidates;\n•\ndelays in submitting regulatory applications, or receiving marketing approvals, for product candidates;\n•"
+}

@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-14-aed9220f",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "we could be sued and held liable for harm caused to patients; and\n•\nour reputation may suffer.\nWe and our contract manufacturers are subject to significant regulation. The manufacturing facilities on which we rely may not continue to meet regulatory requirements, which could materially harm our business.\nAll entities involved in the preparation of product candidates for clinical trials or commercial sale, including any contract manufacturers, are subject to extensive regulation. Components of a finished therapeutic product approved for commercial sale or used in late-stage clinical trials must be manufactured in accordance with cGMP. These regulations govern manufacturing processes and procedures (including record keeping) and the implementation and operation of quality systems to control and assure the quality of investigational products and products approved for sale. Poor control of production processes can lead to the introduction of adventitious agents or other contaminants or to inadvertent changes in the properties or stability of our product candidates that may not be detectable in final product testing. We or our contract manufacturer must supply all necessary documentation in support of a BLA on a timely basis and must adhere to the FDA’s cGLP and cGMP regulations enforced through its facilities inspection program. Our facilities and quality systems and the facilities and quality systems of some or all of our third-party contractors must pass a pre-approval inspection for compliance with the applicable regulations as a condition of regulatory approval of any product candidates we may develop or any of our other potential products. In addition, the regulatory authorities may, at any time, audit or inspect a manufacturing facility involved with the preparation of our product candidates or our other potential\n75\nproducts or the associated quality systems for compliance with the regulations applicable to the activities being conducted. If these facilities do not pass a pre-approval plant inspection, FDA approval of the products will not be granted.\nThe regulatory authorities also may, at any time following approval of a product for sale, audit our manufacturing facilities or those of our third-party contractors. If any such inspection or audit identifies a failure to comply with applicable regulations or if a violation of our product specifications or applicable regulations occurs independent of such an inspection or audit, we or the relevant regulatory authority may require remedial measures that may be costly and/or time-consuming for us or a third party to implement and that may include the temporary or permanent suspension of a clinical trial or commercial sales or the temporary or permanent closure of a facility. Any such remedial measures imposed upon us or third parties with whom we contract could materially harm our business. The PREVENT Pandemics Act, which was enacted in December 2022, clarifies that foreign drug manufacturing establishments are subject to registration and listing requirements even if a drug or biologic undergoes further manufacture, preparation, propagation, compounding, or processing at a separate establishment outside the United States prior to being imported or offered for import into the United States.\nIf we or any of our third-party manufacturers fail to maintain regulatory compliance, the FDA can impose regulatory sanctions including, among other things, refusal to approve a pending application for a new product, or revocation of a pre-existing approval. Any such consequence would severely harm our business, financial condition and results of operations.\nOur relationships with healthcare providers, physicians and third-party payers will be subject to applicable anti-kickback, fraud and abuse, and other healthcare laws and regulations, which could expose us to criminal sanctions, civil penalties, contractual damages, reputational harm and diminished profits and future earnings.\nHealthcare providers, physicians and third-party payers play a primary role in the recommendation and prescription of any product candidates that we develop for which we obtain marketing approval. Our future arrangements with third-party payers and customers may expose us to broadly applicable fraud and abuse and other healthcare laws and regulations that may constrain the business or financial arrangements and relationships through which we research, market, sell and distribute our medicines for which we obtain marketing approval. Restrictions under applicable federal and state healthcare laws and regulations include the following:"
+}

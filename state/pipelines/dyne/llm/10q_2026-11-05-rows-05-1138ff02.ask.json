@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-05-1138ff02",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "•\nmaintenance of a continued acceptable safety, tolerability and efficacy profile of any product candidates we may develop following approval; and\n•\nestablishment and maintenance of healthcare coverage and adequate reimbursement by payers.\nIf we do not succeed in one or more of these factors in a timely manner or at all, we could experience significant delays or an inability to successfully commercialize any product candidates we may develop, which would materially harm our business. If we are unable to advance our product candidates into and through clinical development, obtain regulatory approval and ultimately commercialize our product candidates, or experience significant delays in doing so, our business will be materially harmed.\nWe may encounter substantial delays in commencement, enrollment or completion of our clinical trials and the data from the clinical trials of our product candidates may fail to demonstrate sufficient safety and efficacy to the satisfaction of applicable regulatory authorities, which could prevent us from commercializing any product candidates on a timely basis, if at all.\nThe risk of failure in developing product candidates is high. It is impossible to predict when or if any product candidate would prove effective or safe in humans or will receive regulatory approval. Before obtaining marketing approval from regulatory authorities for the sale of any product candidate, we must complete preclinical development and then conduct extensive clinical trials to demonstrate the safety and efficacy of product candidates in humans. We have not yet completed clinical development of any product candidate. Clinical trials may fail to demonstrate that our product\n38\ncandidates are safe for humans and effective for indicated uses. Even if the clinical trials are successful, changes in marketing approval policies during the development period, changes in or the enactment or promulgation of additional statutes, regulations or guidance or changes in regulatory review for each submitted product application may cause delays in the approval or rejection of an application.\nBefore we can commence clinical trials for a product candidate, we must complete extensive preclinical testing and studies that support our INDs and other regulatory filings. We cannot be certain of the timely identification of a product candidate or the completion or outcome of our preclinical testing and studies and cannot predict whether the FDA will accept our proposed clinical programs or whether the outcome of our preclinical testing and studies will ultimately support the further development of any product candidates. Conducting preclinical testing is a lengthy, time-consuming and expensive process. The length of time may vary substantially according to the type, complexity and novelty of the program, and often can be several years or more per program. As a result, we cannot be sure that we will be able to submit INDs for our preclinical product candidates on the timelines we expect, if at all, and we cannot be sure that submission of INDs will result in the FDA allowing clinical trials to begin in the United States.\nFurthermore, product candidates are subject to continued preclinical safety studies, which may be conducted concurrently with our clinical testing. The outcomes of these safety studies may delay the launch of or enrollment in clinical trials and could impact our ability to continue to conduct our clinical trials.\nClinical testing is expensive, is difficult to design and implement, can take many years to complete and is uncertain as to outcome. We cannot guarantee that any clinical trials will be conducted as planned or completed on schedule, or at all. A failure of one or more clinical trials can occur at any stage of testing, which may result from a multitude of factors, including, but not limited to, flaws in trial design, dose selection issues, patient enrollment criteria and failure to demonstrate favorable safety or efficacy traits.\nOther events that may prevent successful or timely completion of clinical development include:\n•\n…\nbe subject to the addition of labeling statements, such as warnings or contraindications;\n•\nbe sued; or\n•\nexperience damage to our reputation.\nIn particular, each of the conditions for which we plan to develop product candidates are rare genetic diseases with limited patient pools from which to draw for clinical trials. Further, because it can be difficult to diagnose these diseases in the absence of a genetic screen, we may have difficulty finding patients who are eligible to participate in our studies. The eligibility criteria of our clinical trials will further limit the pool of available study participants. Additionally, the process of finding and diagnosing patients may prove costly. The treating physicians in our clinical trials may also use their medical discretion in advising patients enrolled in our clinical trials to withdraw from our studies to try alternative therapies.\nIn addition, if we are slow or unable to adapt to changes in existing requirements or the adoption of new requirements or policies governing clinical trials, our development plans may be impacted. For example, in December 2022, with the passage of FDORA, Congress required sponsors to develop and submit a Diversity Action Plan, or DAP, for each phase 3 clinical trial or any other “pivotal study” of a new drug or biological product. These plans are meant to encourage the enrollment of more diverse patient populations in late-stage clinical trials of FDA-regulated products. In June 2024, as mandated by FDORA, the FDA issued draft guidance outlining the general requirements for the DAPs. Unlike most guidance documents issued by the FDA, the DAP guidance, when finalized, will have the force of law as FDORA specifically dictates that the form and manner for submission of DAPs are specified in FDA guidance.\nOn January 27, 2025, in response to an executive order issued by President Trump on January 21, 2025 on diversity, equity and inclusion programs, the FDA removed the draft DAP guidance from its website. Subsequently, in July 2025, pursuant to a court order, the FDA restored the draft DAP guidance to its website with a statement that “information on this page may be modified and/or removed in the future subject to the terms of the court’s order and implemented consistent with applicable law.” Accordingly, in light of these ongoing actions, there is considerable uncertainty\n40\nsurrounding the draft DAP guidance and how the FDA will consider diversity action plans in connection with its review of applications for marketing approval.\nThe regulatory landscape related to clinical trials in the European Union has also evolved. The EU Clinical Trials Regulation, or CTR, which was adopted in April 2014 and repeals the EU Clinical Trials Directive, became applicable on January 31, 2022. While the Clinical Trials Directive required a separate clinical trial application, or CTA, to be submitted in each member state, to both the competent national health authority and an independent ethics committee, the CTR introduced a centralized process and only requires the submission of a single application to all member states concerned. If we are not able to fulfill these requirements, our ability to conduct clinical trials may be delayed or halted.\nOur approach to the discovery and development of product candidates based on our FORCE platform is unproven, and we may not be successful in our efforts to identify, discover or develop potential product candidates.\nThe success of our business depends upon our ability to identify, develop and commercialize products based on our proprietary FORCE platform. Our therapeutics are constructed from three components: a proprietary Fab, a linker and a therapeutic payload that we attach to our Fab using the linker. The Fab is engineered to bind to TfR1 to enable targeted delivery of nucleic acids and other molecules to skeletal, cardiac and smooth muscle.\nAll of our product candidates are still in varying stages of preclinical and clinical development, and our approach to treating muscle disease is unproven. Our research programs may fail to identify additional product candidates for clinical development for a number of reasons. Our research methodology may be unsuccessful in identifying additional potential product candidates and our potential product candidates may be shown to have harmful side effects in preclinical in vitro experiments or animal model studies. In addition, our product candidates may not show promising signals of therapeutic effect in such experiments or studies or they may have other characteristics that may make the product candidates impractical to manufacture, unmarketable or unlikely to receive marketing approval. Further, because all of our product candidates and programs are based on our FORCE platform, adverse developments with respect to one of our product candidates and programs may have a significant adverse impact on the actual or perceived likelihood of success and value of our other product candidates and programs.\nIn addition, we have not completed clinical development of any product candidate or successfully developed any product candidates, and our ability to identify and develop product candidates may never materialize. The process by which we identify and develop product candidates may fail to yield product candidates for clinical development for a number of reasons, including those discussed in these risk factors. In addition:\n•\nwe may not be able to assemble sufficient resources to acquire or discover product candidates;"
+}

@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-13-df66068d",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "On June 17, 2025, the FDA announced the creation of a new voucher program to expedite the development and approval of new drug products. Vouchers issued under the new program, which is known as the Commissioner’s National Priority Voucher, or CNPV, Program, may reportedly be redeemed by sponsors to shorten the review time of a BLA from approximately 10 to 12 months to 1 to 2 months. The FDA has indicated that the new CNPV process will convene experts from the FDA’s offices for a team-based review rather than using the standard review system of a drug application being sent to numerous FDA offices. Clinical information will be reviewed by a multidisciplinary team of physicians and scientists who will pre-review the submitted information and convene for a 1-day meeting. Vouchers under this program will reportedly be given to companies aligned with U.S. national priorities. As of October 19, 2026, the FDA has issued 21 vouchers and approved 11 products under this program.\nWe may not be able to obtain orphan drug exclusivity for product candidates we may develop, and even if we do, that exclusivity may not prevent regulatory authorities from approving other competing products.\nIn March 2023, April 2025 and September 2025, the EMA, FDA and the Ministry of Health, Labour and Welfare in Japan, respectively, granted orphan drug designation to z-rostudirsen for the treatment of DMD in patients amenable to exon 51 skipping. In May and September 2023, respectively, the EMA and FDA granted orphan drug designation to z-basivarsen for the treatment of DM1. Additionally, in January 2026, the Ministry of Health, Labour and Welfare in Japan also granted orphan drug designation to z-basivarsen for the treatment of DM1. Under the Orphan Drug Act of 1983, or the Orphan Drug Act, the FDA may designate a product as an orphan drug if it is a drug or biologic intended to treat a rare disease or condition. A similar regulatory scheme governs approval of orphan products by the EMA in the European Union. Generally, if a product candidate with an orphan drug designation subsequently receives the first marketing approval for the indication for which it has such designation, the product is entitled to a period of marketing exclusivity, which precludes the FDA or the EMA from approving another marketing application for the same product for the same therapeutic indication for that time period. The applicable period is seven years in the United States and ten years in the European Union. The exclusivity period in the European Union can be reduced to six years if a product no longer meets the criteria for orphan drug designation, in particular if the product is sufficiently profitable so that market exclusivity is no longer justified.\nIn order for the FDA to grant orphan drug exclusivity to one of our products, the agency must find that the product is indicated for the treatment of a condition or disease with a patient population of fewer than 200,000 individuals annually in the United States. The FDA may conclude that the condition or disease for which we seek orphan drug exclusivity does not meet this standard. Even if we obtain orphan drug exclusivity for a product, that exclusivity may not effectively protect the product from competition because different products can be approved for the same condition. In particular, the concept of what constitutes the “same drug” for purposes of orphan drug exclusivity remains in flux in the context of gene therapies, and the FDA has issued recent draft guidance suggesting that it would not consider two genetic medicine products to be different drugs solely based on minor differences in the transgenes or vectors. In addition, even after an orphan drug is approved, the FDA can subsequently approve the same product for the same condition if the FDA concludes that the later product is clinically superior in that it is shown to be safer, more effective or makes a major contribution to patient care. Orphan drug exclusivity may also be lost if the FDA or EMA determines that the request for designation was materially defective or if the manufacturer is unable to assure sufficient quantity of the product to meet the needs of the patients with the rare disease or condition.\nIn 2017, the U.S. Congress passed the FDA Reauthorization Act of 2017, or the FDARA. FDARA, among other things, codified the FDA’s pre-existing regulatory interpretation, to require that a drug sponsor demonstrate the clinical superiority\n72\nof an orphan drug that is otherwise the same as a previously approved drug for the same rare disease in order to receive orphan drug exclusivity. The new legislation reverses prior precedent holding that the Orphan Drug Act unambiguously requires that the FDA recognize the orphan exclusivity period regardless of a showing of clinical superiority.\nThe FDA and the U.S. Congress may further reevaluate the Orphan Drug Act and its regulations and policies. For example, in September 2021, the U.S. Court of Appeals for the Eleventh Circuit held that, for the purpose of determining the scope of orphan drug exclusivity, the term “same disease or condition” means the designated “rare disease or condition” and not the “indication or use” for which the product is approved. Subsequently, in another case, a federal district court in Washington, D.C. followed the reasoning of the Eleventh Circuit decision, and that decision was appealed to the U.S. Court of Appeals for the D.C. Circuit. On February 3, 2026, the U.S. Congress passed the Consolidated Appropriations Act of 2026, which overrules these court decisions and codified the FDA’s longstanding interpretation of the scope of orphan drug exclusivity to apply to “the same drug for the same approved use or indication within such [designated] rare disease or condition.” This change, which applies retroactively, expressly authorizes the FDA to approve multiple versions of the same orphan drug for different sub-indications and subpopulations, such as adult and pediatric patients or multiple variations of the same disease that are caused by different genetic variants.\nEven if we, or any collaborators we may have, obtain marketing approvals for any product candidates we may develop, the terms of approvals and ongoing regulation of our products could require the substantial expenditure of resources and may limit how we, or they, manufacture and market our products, which could materially impair our ability to generate revenue.\nAny product candidate for which we obtain marketing approval, if ever, along with the manufacturing processes, post-approval clinical data, labeling, advertising and promotional activities for such medicine, will be subject to continual requirements of and review by the FDA and other regulatory authorities. These requirements include submissions of safety and other post-marketing information and reports, registration and listing requirements, cGMP requirements relating to quality control, quality assurance and corresponding maintenance of records and documents, and requirements regarding the distribution of samples to physicians and recordkeeping. For example, the holder of an approved BLA is obligated to monitor and report adverse events and any failure of a product to meet the specifications in the BLA. The FDA typically advises that patients treated with genetic medicine undergo follow-up observations for potential adverse events for a 15-year period. The holder of an approved BLA must also submit new or supplemental applications and obtain FDA approval for certain changes to the approved product, product labeling or manufacturing process. Even if marketing approval of a product candidate is granted, the approval may be subject to limitations on the indicated uses for which the medicine may be marketed or to the conditions of approval, or contain requirements for costly post-marketing testing and surveillance to monitor the safety or efficacy of the medicine. Similar restrictions apply to the approval of products in the European Union.\nAccordingly, assuming we, or any third parties we may collaborate with, receive marketing approval for one or more product candidates we may develop, we, and such collaborators, and our and their contract manufacturers will continue to expend time, money and effort in all areas of regulatory compliance, including manufacturing, production, product surveillance and quality control. If we and such collaborators are not able to comply with post-approval regulatory requirements, we and such collaborators could have the marketing approvals for our products withdrawn by regulatory authorities and our, or such collaborators’, ability to market any future products could be limited, which could adversely affect our ability to achieve or sustain profitability. Further, the cost of compliance with post-approval regulations may have a negative effect on our business, operating results, financial condition and prospects.\nIf we fail to comply with applicable regulatory requirements following approval of any product candidates we may develop, a regulatory agency may:\n•"
+}

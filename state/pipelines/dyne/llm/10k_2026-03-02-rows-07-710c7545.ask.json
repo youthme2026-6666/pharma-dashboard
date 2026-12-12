@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-07-710c7545",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Phase 1/2 ACHIEVE Clinical Trial of Z-Basivarsen in DM1\nMany of our competitors, either independently or with strategic partners, have substantially greater financial, technical and human resources than we do. Accordingly, our competitors may be more successful than we are in research and development, manufacturing, preclinical testing, conducting clinical trials, obtaining regulatory approval for treatments and achieving widespread market acceptance. Merger and acquisition activity in the biotechnology and biopharmaceutical industries may result in resources being concentrated among a smaller number of our competitors. These companies also compete with us in recruiting and retaining qualified scientific and management personnel, establishing clinical trial sites and patient registration for clinical trials and acquiring technologies complementary to, or necessary for, our programs. Smaller or early-stage companies may also prove to be significant competitors, particularly through collaborative arrangements with large and established companies.\nOur commercial opportunity could be substantially limited if our competitors develop and commercialize products that are more effective, safer, less toxic, more convenient or less expensive than products we may develop. In geographies that are critical to our commercial success, competitors may also obtain regulatory approvals before us, resulting in our competitors building a strong market position in advance of the entry of our products. In addition, our ability to compete may be affected in many cases by insurers or other third-party payers seeking to encourage the use of other drugs. The key competitive factors affecting the success of all any products we may develop are likely to be their efficacy, safety, convenience, price and availability of reimbursement.\nGovernment regulation\nGovernment authorities in the United States, at the federal, state and local level and in other countries and jurisdictions, including the European Union, extensively regulate, among other things, the research, development, testing, manufacture, pricing, reimbursement, sales, quality control, approval, packaging, storage, recordkeeping, labeling, advertising, promotion, distribution, marketing, post-approval monitoring and reporting and import and export of pharmaceutical products, including biological products. The processes for obtaining marketing approvals in the United States and in foreign countries and jurisdictions, along with subsequent compliance with applicable statutes and regulations and other regulatory authorities, require the expenditure of substantial time and financial resources. The regulatory\n…\nseek marketing approvals for any product candidates that successfully complete clinical trials;\n•\nobtain, expand, maintain, defend and enforce our intellectual property portfolio;\n•\nhire additional clinical, regulatory and scientific personnel;\n•\nestablish manufacturing sources for any product candidate we may develop, including the Fab antibody, linker and therapeutic payload that will comprise the product candidate, and secure supply chain capacity to provide sufficient quantities for preclinical and clinical development and commercial supply;\n•\nestablish a sales, marketing and distribution infrastructure to commercialize any products for which we may obtain marketing approval; and\n•\nadd operational, legal, compliance, financial and management information systems and personnel to support our research, product development and future commercialization efforts, as well as to support our operations as a public company.\nEven if we obtain regulatory approval of, and are successful in commercializing, one or more of any product candidates we may develop, we will continue to incur substantial research and development and other costs to develop and market additional product candidates. We may encounter unforeseen expenses, difficulties, complications, delays and other unknown factors that may adversely affect our business. The size of our future net losses will depend, in part, on the rate of future growth of our expenses and our ability to generate revenue.\nWe have never generated revenue from product sales and may never achieve or maintain profitability.\nOur product candidates are in varying stages of preclinical and clinical development. We have not completed clinical development of any product candidate, and we do not expect to have a product candidate ready for commercialization at least until 2027, if ever. To become and remain profitable, we\n54\nmust succeed in developing, obtaining the necessary regulatory approvals for, and eventually commercializing a product or products that generate significant revenue. The ability to achieve this success will require us to be effective in a range of challenging activities, including:\n•\nidentifying product candidates and completing preclinical and clinical development of any product candidates we may identify and determine to develop;\n•\nobtaining regulatory approval for any product candidates we may develop;\n•\nmanufacturing, marketing and selling any products for which we may obtain regulatory approval;\n•\nachieving market acceptance of any products for which we obtain regulatory approval as a viable treatment option; and\n•\nsatisfying any post-marketing requirements.\nWe are only in the preliminary stages of most of these activities. We may never succeed in these activities and, even if we do, may never generate revenues that are significant enough to achieve profitability. Our product candidates are in varying stages of preclinical and clinical development, and we have not completed clinical development of any product candidate. Because of the numerous risks and uncertainties associated with product development, we are unable to accurately estimate or know the nature, timing or costs of the efforts that will be necessary to complete the preclinical and clinical development and commercialization of any product candidate we may develop or when, or if, we will be able to generate revenues or achieve profitability.\nIf we are successful in obtaining regulatory approval to market one or more of our products, our revenue will be dependent, in part, upon the size of the markets in the territories for which we gain regulatory approval, the accepted price for the product, the ability to obtain coverage and reimbursement, and whether we own the commercial rights for that territory. If the number of our addressable patients is not as significant as we estimate, the indication approved by regulatory authorities is narrower than we expect, or the treatment population is narrowed by competition, physician choice or treatment guidelines, we may not generate significant revenue from sales of such products, even if approved.\nEven if we do achieve profitability, we may not be able to sustain or increase profitability on a quarterly or annual basis. Our failure to become and remain profitable could impair our ability to raise capital, maintain our research and development efforts, expand our business or even continue our operations. A decline in the value of our company could also cause our stockholders to lose all or part of their investment.\nWe will need substantial additional funding. If we are unable to raise capital when needed, we could be forced to delay, reduce or eliminate our product development activities or commercialization efforts.\nWe expect our expenses to increase substantially in connection with our ongoing activities, particularly as we advance the clinical development of z-rostudirsen and z-basivarsen, and the preclinical and clinical development of DYNE-302, our FSHD product candidate, DYNE-401, our Pompe disease product candidate, and DYNE-253, DYNE-245, DYNE-244 and DYNE-255, our product candidates for DMD amenable to skipping exons 53, 45, 44 and 55, respectively, and any additional product candidates we may develop, and arrange for the manufacturing of, and potentially seek marketing approval for any product candidates we may develop. In addition, if we obtain marketing approval for any product candidates we may develop, we expect to incur significant commercialization expenses related to product manufacturing, marketing, sales and distribution. Accordingly, we will need to obtain substantial additional funding in connection with our continuing operations. If we are unable to raise capital when needed, on attractive terms or at all, we may be forced to delay, reduce or eliminate our research and development programs or future commercialization efforts.\nAs of December 31, 2025, we had cash, cash equivalents and marketable securities of $1.1 billion.\n55\nWe believe that our existing cash, cash equivalents and marketable securities will enable us to fund our operating expenses, debt service obligations and capital expenditure requirements into the first quarter of 2028. However, we have based these estimates on assumptions that may prove to be wrong, and our operating plan may change as a result of many factors currently unknown to us. As a result, we could deplete our capital resources sooner than we currently expect and could be forced to seek additional funding sooner than planned.\nOur future capital requirements will depend on many factors, including:\n•\nthe identification of additional product candidates;\n•\nthe scope, progress, costs and results of preclinical and clinical development of any product candidates we may develop;\n•\nthe costs, timing and outcome of regulatory review of any product candidates we may develop;\n•\nour decision to initiate a clinical trial, not to initiate a clinical trial or to terminate an existing clinical trial;\n•\nchanges in laws or regulations applicable to any product candidates we may develop, including but not limited to clinical trial requirements for approvals;\n•\nthe cost and timing of obtaining materials to produce adequate product supply for any preclinical or clinical development of any product candidate we may develop;\n•\nthe costs and timing of future commercialization activities, including product manufacturing, marketing, sales and distribution, for any product candidate we may develop for which we obtain marketing approval;\n•"
+}

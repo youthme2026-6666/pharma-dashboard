@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-05-rows-08-6afb0709",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "We are dependent on third-party vendors to provide certain licenses, products and services and our business and operations, including clinical trials, could be disrupted by any problems with our significant third-party vendors.\nWe engage a number of third-party suppliers and service providers to supply critical goods and services, such as contract research services, contract manufacturing services and IT services. Disruptions to the business, financial stability or operations of these suppliers and service providers, including due to strikes, labor disputes or other disruptions to the workforce or to their willingness and ability to produce or deliver such products or provide such services in a manner that satisfies the requirements put forth by the authorities, or in a manner that satisfies our own requirements, could affect our ability to develop and market our future product candidates on a timely basis. If these suppliers and service providers were unable or unwilling to continue to provide their products or services in the manner expected, or at all, we could encounter difficulty finding alternative suppliers. Even if we are able to secure appropriate alternative suppliers in a timely manner, costs for such products or services could increase significantly. Any of these events could adversely affect our results of operations and our business.\n49\nRisks related to commercialization\nWe face substantial competition, which may result in others discovering, developing or commercializing products before us or more successfully than we do.\nThe development and commercialization of new drug products is highly competitive. We face competition with respect to any product candidates that we may develop from major pharmaceutical companies, specialty pharmaceutical companies and biotechnology companies worldwide. There are a number of large pharmaceutical and biotechnology companies that currently market and sell products or are pursuing the development of products for the treatment of many of the disorders for which we are conducting research and development programs. Some of these competitive products and therapies are based on scientific approaches that are the same as or similar to our approach, and others are based on entirely different approaches. Potential competitors also include academic institutions, government agencies and other public and private research organizations that conduct research, seek patent protection and establish collaborative arrangements for research, development, manufacturing and commercialization.\nOur commercial opportunity could be reduced or eliminated if our competitors develop and commercialize products that are safer, more effective, have fewer or less severe side effects, are more convenient or are less expensive than our product candidates or that would render any product candidates that we may develop obsolete or non-competitive. Our competitors also may obtain FDA or other regulatory approval for their products more rapidly than we may obtain approval for ours, which could result in our competitors establishing a strong market position before we are able to enter the market. Additionally, technologies developed by our competitors may render our product candidates uneconomical or obsolete, and we may not be successful in marketing any product candidates we may develop against competitors.\nCurrently, patients with DMD are treated with corticosteroids to manage the inflammatory component of the disease. EMFLAZA (deflazacort) is an FDA-approved corticosteroid marketed by PTC Therapeutics, Inc. A novel steroid, AGAMREE (vamorolone) has also been approved by the FDA for treatment of DMD in patients 2 years of age and older and is marketed by Catalyst Pharmaceuticals, Inc. Givinostat, a histone deacetylase inhibitor, received FDA approval for treatment of DMD in patients 6 years of age and older and is marketed in the United States by ITF Therapeutics, LLC. In addition, there are four FDA-approved exon skipping drugs: EXONDYS 51 (eteplirsen), VYONDYS 53 (golodirsen) and AMONDYS 45 (casimersen), which are naked phosphorodiamidate morpholino oligomers, or PMOs, approved for the treatment of DMD patients amenable to exon 51, exon 53 and exon 45 skipping, respectively, and are marketed by Sarepta Therapeutics, Inc., or Sarepta, and VILTEPSO (viltolarsen), a naked PMO approved for the treatment of DMD patients amenable to exon 53 skipping, which is marketed by Nippon Shinyaku Co. Ltd. Additionally, there is one FDA-approved gene therapy for patients with a confirmed mutation in the dystrophin gene, ELEVIDYS (delandistrogene moxeparvovec-rokl), which is marketed by Sarepta, and now restricted for use in ambulatory patients only. Companies focused on developing treatments for DMD that target dystrophin mechanisms, as does our DMD program, include Wave Life Sciences Ltd. with WVE-N531, a stereopure oligonucleotide being evaluated in a Phase 2 clinical trial for patients amenable to exon 53 skipping; Entrada Therapeutics, Inc. with ENTR-601-44 and -45, an endosomal escape vehicle technology for the treatment of DMD patients amenable to exon 44 and exon 45 skipping, respectively, currently being evaluated in Phase 1/2 clinical trials (and candidates for exon 50 and 51 planned for clinical trials); BioMarin Pharmaceuticals, Inc. with BMN-351, an antisense oligonucleotide, or ASO, for patients amenable to exon 51 skipping which is being evaluated in a Phase 1/2 clinical trial; SQY Therapeutics SASU with SQY-51, a PMO for patients amenable to exon 51 skipping, which is also being evaluated in a Phase 1/2 clinical trial; and NS Pharma, Inc. with NS-050/NCNP-03 and NS-089/NCNP-02, which are PMOs in Phase 1/2 and Phase 2 clinical trials for exon-50 and exon 44 skipping amenable DMD respectively. Avidity Biosciences, Inc., or Avidity (acquired by Novartis in February 2026), was granted priority review under the accelerated approval pathway by the FDA in September 2026 for its BLA for delpacibart zotadirsen (formerly known as AOC-1044), an antibody oligonucleotide conjugate for patients amenable to exon 44 skipping. In addition, gene therapies to treat DMD are in clinical development, including Solid Biosciences Inc. (SGT-003) and REGENXBIO Inc. (RGX-202), which have both recently reported positive data from their clinical trials as well as an intent to file for approval with the FDA in 2027. Genethon (GNT-0004), and Insmed Inc. (INS1201) are gene therapy programs in Phase 1 development. Capricor Therapeutics’ BLA for its cell therapy deramiocel is currently under FDA review with a PDUFA date of November 22, 2026. Precision Biosciences has initiated a Phase 1/2 trial for its PBGENE-DMD gene editing therapy for patients whose mutations are contained between exons 45-55. Gene editing treatments that are in preclinical development are also being pursued by Vertex and Sarepta. We are also aware of several companies targeting non-dystrophin mechanisms for the treatment of DMD (Satellos with its oral AAK1 inhibitor SAT-3247 in Phase 2 and Edgewise with its oral myosin inhibitor sevasemten currently being developed for Becker, which could also be developed in DMD).\n50\nThere are currently no approved therapies to treat the underlying cause of DM1. Product candidates currently in clinical development to treat DM1 include: tideglusib, a GSK3-ß inhibitor from AMO Pharma that is set to start a Phase 3 trial in congenital DM1; pitolisant, a selective histamine 3 receptor antagonist / inverse agonist being evaluated in a Phase 2 clinical trial for non-muscular symptoms of DM1 by Harmony Biosciences Holdings, Inc.; delpacibart etedesiran (formerly AOC-1001), an antibody-linked siRNA being evaluated in the Phase 3 HARBOR clinical trial by Avidity (recently acquired by Novartis); PGN-EDODM1, a peptide-linked PMO, currently being evaluated in a Phase 1 clinical trial by Pepgen, Inc.; ARO-DM1, a peptide-linked siRNA being evaluated in a Phase 1/2a clinical trial in Australia and New Zealand by Arrowhead Pharmaceuticals, Inc.; ATX-01, a lipophilic peptide conjugated anti-miR designed to target microRNA 23b currently being evaluated in a Phase 1/2 clinical trial by ARTHEx Biotech S.L.; VX-670, an endosomal escape vehicle technology with a CUG steric blocker oligonucleotide by Entrada Therapeutics, Inc. in collaboration with Vertex being evaluated in a Phase 1/2 clinical trial in Canada, the United Kingdom, the European Union and Australia; SAR446268, an adeno-associated virus, or AAV, -mediated gene therapy currently being evaluated in a Phase 1/2 clinical trial by Sanofi S.A., or Sanofi, in the United States and Argentina; and JUV-161, an AKT-signaling activator currently in a Phase 1 single-ascending dose clinical trial in healthy volunteers by Juvena in Australia. Design Therapeutics also initiated a Phase 1 study of DT-818, a DMPK-targeting small molecule, in January 2026.\nThere are currently no therapies approved to treat FSHD. Products currently in development for FSHD include: ARO-DUX4, an siRNA therapy being evaluated in a Phase 1/2 clinical trial and licensed by Arrowhead Pharmaceuticals, Inc. to Sarepta; delpacibart braxlosiran (formerly AOC-1020), an antibody oligonucleotide conjugate being evaluated in a Phase 3 clinical trial by Avidity (acquired by Novartis in February 2026). RO7204239, an anti-latent myostatin antibody by Roche Pharmaceuticals, was discontinued in March 2026 after the drug failed to demonstrate a statistically significant benefit over placebo in its Phase 2 clinical trial. Satralizumab, an anti-IL-6 antibody, is being evaluated in a Phase 2 clinical trial by the University Hospital of Nice. EpiCrispr Bio is developing an AAV-delivered CRISPR epigenome modification therapy targeting DUX4 that is currently in Phase 1/2 clinical trials. Scholar Rock Holding Corporation initiated its Phase 2 FORGE study for apitegromab (a mAb targeting latent myostatin) in FSHD in mid-2026. Several other companies have therapies targeting DUX4 in preclinical development (e.g., Facio Biotherapies Pty Ltd, Kate Therapeutics Inc. (acquired by Novartis), Souffle Therapeutics, Inc., or Souffle, Satellos Bioscience Inc., Altay Therapeutics Inc., and Ionis Pharmaceuticals, Inc., or Ionis). Souffle in particular has announced plans to initiate its first-in-human trial for SFL-0821 (muscle-targeted siRNA) before the end of 2026. In addition, there are other modalities in development, such as Restem-L, a cell therapy in Phase 1/2a looking to target immune cell infiltration and inflammation in the skeletal muscle."
+}

@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-05-9e3beaab",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Phase 1/2 ACHIEVE Clinical Trial of Z-Basivarsen in DM1\nThere are currently no approved therapies for FSHD, and patients are treated with pain management and physical therapy. There are a number of product candidates in clinical development, including delpacibart braxlosiran, an antibody oligonucleotide conjugate which targets DUX4 being evaluated in a Phase 3 clinical trial. To aid in the development of therapies for FSHD, we are sponsoring an ongoing natural history study seeking to validate new clinical outcome assessments and evaluate physiological biomarkers to support the design and implementation of future clinical trials.\nPompe Disease\n15\nOverview\nWe are developing DYNE-401 to deliver an enzyme replacement therapy to address the deficiency of the lysosomal enzyme, GAA that causes Pompe disease. We engineered FORCE-GAA by leveraging the FORCE platform and evaluated efficacy in vivo using hTfR1/6Neo mice that were developed by crossing the well-established 6Neo mouse model of Pompe with mice expressing human transferrin receptor 1. Using this approach, intravenous, or IV, administration cleared glycogen in muscle and the CNS and normalized lysosomal size in hTfR1/6Neo mice. This approach reduced serum neurofilament light chain, a biomarker of axonal injury, providing evidence of benefit in the CNS and displayed superior dose potency compared to GAA alone. Additional data with this approach supported the potential for monthly dosing which is less frequent than approved enzyme replacement therapies for Pompe.\nDisease overview and prevalence\nPompe disease is a rare, severe neuromuscular disorder caused by deficiency of GAA. Lack of GAA leads to glycogen accumulation and increase in lysosomal size in muscle and subsequent weakness, cardiomyopathy and respiratory failure. Enzyme replacement therapy with GAA is the standard of care and increases survival but has inadequate efficacy in skeletal muscle. Pompe is also characterized by CNS manifestations, including behavioral and cognitive deficits due to glycogen accumulation in CNS cells, which are not addressed by the standard of care therapy. We estimate that the patient population for Pompe is approximately 4,500 in the United States and 5,500 in the European Union.\nCurrent approaches and limitations\nThere are three currently approved treatments for Pompe disease, all of which are enzyme replacement therapies that use recombinant human acid alpha glucosidase (rhGAA): Myozyme/Lumizyme (alglucosidase alfa), Nexviazyme/Nexviadyme (avalglucosidase alfa), and Pombiliti + Opfolda (cipaglucosidase alfa-atga in combination with miglustat). The first therapy approved, alglucosidase alfa, has improved the prognosis for Pompe disease patients. However, patients still experience disease progression and significant symptoms, largely attributed to poor delivery and uptake of the enzyme by skeletal muscle. Next-generation therapies, avalglucosidase alfa and the combination of cipaglucosidase alfa-atga with miglustat, were developed to enhance enzyme delivery and uptake by skeletal muscle. Both provide incrementally better clinical outcomes than alglucosidase alfa but failed to demonstrate superiority to alglucosidase alfa in Phase 3 trials, reflecting substantial remaining unmet medical need. Importantly, there is limited evidence that any of these three medicines penetrates the CNS, where Pompe symptoms include decreased processing speed, learning disabilities, and cognitive decline. Beyond these marketed products, the pipeline of drugs in development for the treatment of Pompe consists of early-stage product candidates that aim to address Pompe disease via alternative strategies, including improving muscle targeting of enzyme replacement therapy, reducing glycogen production and modifying liver or muscle cells to express GAA using gene therapy. There remains a high unmet medical need for new disease-modifying therapies for Pompe disease.\nDiscovery Programs and Pipeline Expansion Opportunities\nWe intend to expand our FORCE portfolio by pursuing programs in additional indications, including additional diseases involving the CNS, rare skeletal muscle diseases, as well as cardiac and metabolic muscle diseases. By rationally selecting therapeutic payloads to conjugate with our proprietary FORCE platform, we plan to develop product candidates to address the genetic basis of additional muscle diseases. For example, we plan to prioritize ASOs for indications driven by nuclear genetic targets and siRNAs for indications driven by cytoplasmic targets. We have completed screening and identified potent ASO and siRNA payloads against a number of cardiac and metabolic targets. We may selectively establish strategic collaborations for certain of these programs where we believe we could benefit from the resources or capabilities of other biopharmaceutical companies. We may also seek strategic collaborations where we believe we can utilize our FORCE platform to enhance delivery of third-party payloads to muscle tissue.\n16\nWe have demonstrated in preclinical studies that the FORCE platform achieved delivery to the CNS. Intravenous, or IV, administration of FORCE conjugate, our proprietary Fab antibody conjugated to an ASO, achieved delivery to the CNS via TfR1 in both NHPs and our hTfR1/DMSXL mouse model. The hTfR1/DMSXL model that we developed expresses the human TfR1 and carries a human DMPK gene with more than 1,000 CTG repeats that represents a severe DM1 phenotype. In these studies, FORCE conjugate was generally well tolerated. In NHPs, FORCE conjugate achieved superior delivery compared to unconjugated ASO when both were administered intravenously. In addition, IV administration of FORCE in our preclinical studies showed broader distribution throughout the brain compared to intrathecal administration of unconjugated ASO. FORCE conjugate was also delivered to the brain of hTfR1/DMSXL mice and demonstrated robust knockdown of toxic human nuclear DMPK RNA and foci reduction in hTfR1/DMSXL mice.\nManufacturing\nWe do not own or operate manufacturing facilities. We currently rely on third-party contract manufacturing organizations, or CMOs, and suppliers for our Fab antibody, linkers and payloads that comprise our program candidates and the conjugation of these components. We plan to use third-party CMOs to support our IND-enabling studies and to fully supply our clinical trials and commercial activities but may also seek to eventually establish our own manufacturing facility for long-term commercial supply. As we scale manufacturing, we intend to continue to expand and strengthen our network of CMOs. We believe there are multiple sources for all of the materials required for the manufacture of our product candidates, as well as multiple CMOs who could assemble the antibody, linker and payload that comprise our program candidates.\nManufacturing is subject to extensive regulations that impose procedural and documentation requirements. These regulations govern record keeping, manufacturing processes and controls, personnel, quality control and quality assurance. Our CMOs are required to comply with these regulations and are assessed through regular monitoring and formal audits. Our third-party manufacturers are required to manufacture any product candidates we develop under current Good Manufacturing Practice, or cGMP, requirements and other applicable laws and regulations.\nWe have personnel with extensive technical, manufacturing, analytical and quality experience to oversee all contracted manufacturing and testing activities.\nIntellectual property"
+}

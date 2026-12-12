@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-02-rows-16-008aa1b4",
+ "company": "pipelines/dyne",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (dyne; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical studies and investigational new drug application\nLease liability, net of current portion | | | 15,283\nTotal lease liability | | $ | 20,278\n11. Commitments and Contingencies\nLegal proceedings\nThe Company is not currently party to any material legal proceedings. At each reporting date, the Company evaluates whether a potential loss amount or a potential range of loss is probable and reasonably estimable under the provisions of the authoritative guidance that addresses accounting for contingencies. The Company expenses as incurred the costs related to any such legal proceedings.\nOther contractual obligations\nThe Company enters into contracts in the normal course of business with third parties for preclinical research studies, clinical trials and testing and manufacturing services. These contracts typically do not contain minimum purchase commitments and are generally cancelable by the Company upon written notice. Payments due upon cancellation consist of payments for services provided or expenses incurred, including noncancelable obligations of the service providers, up to the date of cancellation and in the case of certain arrangements may include non-cancelable fees.\nOn January 15, 2025, the Company entered into a master manufacturing services agreement with a CMO which secures capacity at the CMO's manufacturing facilities for certain of the Company's product candidates and components thereof. As of December 31, 2025, the Company paid $31.2 million towards non-current assets under this agreement and pursuant to a mutually agreed rolling forecast the Company has committed to pay an additional $109.5 million in fees through December 2027 for the services described above. In specified termination circumstances, the agreement requires the Company to pay the CMO for services completed, the cost of the CMO's raw materials that cannot be repurposed and specified cancellation fees. This agreement formalizes and supersedes a letter agreement that the Company entered into with the CMO on July 18, 2024.\nOn October 31, 2025, the Company entered into another master manufacturing services agreement with a CMO which also secures capacity at the CMO's manufacturing facilities for certain of the Company's product candidate components. The agreement obligates the Company to compensate the CMO for producing certain of the Company's product candidate components pursuant to a mutually agreed rolling forecast. The Company has committed to compensate the CMO at least $28.4 million in fees through\nF-24\nMarch 2027 for the services described above. In specified termination circumstances, the agreement requires the Company to pay the CMO for services completed, the cost of the CMO's raw materials that cannot be repurposed, capital equipment and certain manufacturing activities previously committed to.\n12. Segment Reporting\nThe Company’s segment determination is based on the financial results that are regularly evaluated by the Company’s chief operating decision maker (\"CODM\") to determine resource allocation and assess performance. The Company's CODM is its chief executive officer. The Company has one operating and one reportable segment. Net long-lived assets are all physically located in the United States and the total assets of the segment equal the total assets presented on the consolidated balance sheet. The primary financial measure by which the CODM evaluates the business is net loss. The CODM uses net loss to monitor budget versus actual results to assess performance of the segment. A summary of the significant segment expenses reported to the CODM are shown below for the fiscal years ended:\n| | Year Ended December 31,\n(in thousands) | | 2025 | | | | 2024 | | | | 2023\nOperating Expenses\nZ-rostudirsen (DMD) | | $ | 98,963 | | | $ | 90,468 | | | $ | 63,942\nZ-basivarsen (DM1) | | | 145,077 | | | | 74,082 | | | | 67,056\nPlatform and external research and development | | | 30,831 | | | | 26,514 | | | | 13,169\nPersonnel related | | | 86,467 | | | | 63,321 | | | | 48,907\nStock-based compensation | | | 45,851 | | | | 45,864 | | | | 19,972\nFacility-related and other operating expenses | | | 29,450 | | | | 23,001 | | | | 20,419\nProfessional and consulting fees | | | 31,545 | | | | 20,636 | | | | 8,697\nInterest income | | | (29,859 | ) | | | (26,922 | ) | | | (7,641 | )\nInterest expense | | | 6,192 | | | | — | | | | —\nOther expense, net | | | 1,697 | | | | 454 | | | | 1,416\nNet loss | | $ | 446,214 | | | $ | 317,418 | | | $ | 235,937"
+}
