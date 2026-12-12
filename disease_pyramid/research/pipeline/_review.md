@@ -1,8 +1,8 @@
 # 管线核对清单
 
-共 533 份原始文件、1518 个资产、3208 条资产 × 适应证（在研 1603、已上市 585、未再列出 987、已终止 33）。
+共 533 份原始文件、1498 个资产、3198 条资产 × 适应证（在研 1602、已上市 586、未再列出 977、已终止 33）。
 
-待确认：别名冲突 8；疑似同一资产 12；疑似重复适应证 250；阶段倒退 63；未再列出 156；来源说法不一 9；读取质量 139
+待确认：别名冲突 8；疑似同一资产 12；疑似重复适应证 257；阶段倒退 66；未再列出 154；来源说法不一 8；读取质量 139
 
 回复方式：在这个 issue 下评论，一行一条，写编号加处理意见，例如“a1b2c3d4 合并”“e5f6a7b8 不是”“0c1d2e3f 终止”。“合并 / 是同一个”“不是 / 分开 / 保持”会自动转成裁定并重算；其他意见我看到后处理。
 
@@ -90,7 +90,7 @@
   - 2022-10-28 vertex:10q：“We are evaluating the use of a non-viral ex vivo CRISPR gene-editing therapy, exagamglogene autotemcel, or exa-cel, formerly known as CTX001, for the treatment of sickle cell disease, or SCD, and tran” [原文](https://www.sec.gov/Archives/edgar/data/875320/000087532022000038/vrtx-20220930.htm)
   - 建议：是同一个就回复“合并”，不是就回复“不是”
 
-## 疑似重复适应证（250，先列最近的 15 条）
+## 疑似重复适应证（257，先列最近的 15 条）
 
 - [ ] `7a602364` **BGB-43395：“101 Solid tumors”（未再列出）和“Solid tumors”（在研）可能是同一个适应证**
   - 2026-12-07 beone:pipeline-pdf：“BGB-43395 CDK4i  101 Solid tumors” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
@@ -153,7 +153,7 @@
   - 2026-12-07 beone:pipeline-pdf：“Tacabrutideg BTK CDAC  101 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
 
-## 阶段倒退（63，先列最近的 15 条）
+## 阶段倒退（66，先列最近的 15 条）
 
 - [ ] `eedddf55` **Sonrotoclax · TN CLL：beone:pipeline-pdf 的 2026-12-09 写 p3，2026-12-10 写 p2**
   - 2026-12-07 beone:pipeline-pdf：“Sonrotoclax BCL2i  301 TN CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
@@ -207,16 +207,16 @@
   - 2025-02-13 sanofi:20f：“Sarclisa | CD38 mAb | NDMM, TI (IMROZ) (JP) NDMM, TE (HD7) (EU)” [原文](https://www.sec.gov/Archives/edgar/data/1121404/000112140425000010/sny-20241231.htm)
   - 2026-02-17 sanofi:20f：“Sarclisa | CD38 mAb | NDMM, TE (HD7) (US) NDMM, TE (IsKia) Smoldering MM (ITHACA)” [原文](https://www.sec.gov/Archives/edgar/data/1121404/000162828026008403/sny-20251231.htm)
   - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
-- [ ] `15bffa4b` **guselkumab · Treatment of Patients with Ulcerative Colitis (QUASAR)：jnj:10k 的 2025-02-13 写 approved，2026-02-11 写 filed**
-  - 2025-02-13 jnj:10k：“TREMFYA (guselkumab) | | | Treatment of Patients with Ulcerative Colitis (QUASAR) | | | • | | | | | | | | | •” [原文](https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/jnj-20241229.htm)
-  - 2026-02-11 jnj:10k：“TREMFYA (guselkumab) | | | Treatment of Patients with Ulcerative Colitis (QUASAR) | | | | | | •” [原文](https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm)
+- [ ] `aa654802` **luspatercept-aamt · 1L TD MF Associated Anemia：bms:10k 的 2025-02-12 写 p3，2026-02-11 写 p2**
+  - 2024-02-13 bms:10k：“REBLOZYLª --1L NTD MDS Associated Anemia --1L TD MF Associated Anemia” [原文](https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm)
+  - 2025-02-12 bms:10k：“Additional Indications REBLOZYLª --1L NTD Myelodysplastic Syndrome Associated Anemia --1L TD Myelofibrosis Associated Anemia” [原文](https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm)
   - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
-- [ ] `67757a91` **dupilumab · Asthma in pediatrics (2–5 years of age)：regeneron:10q 的 2025-08-01 写 p3，2025-10-28 写 p2**
-  - 2025-04-29 regeneron:10q：“Dupixent (dupilumab)(b) Antibody to IL-4R alpha subunit | | | | | | –Ulcerative colitis | | | | | | –Asthma in pediatrics (2–5 years of age)” [原文](https://www.sec.gov/Archives/edgar/data/872589/000180422025000022/regn-20250331.htm)
-  - 2025-08-01 regeneron:10q：“–Asthma in pediatrics (2–5 years of age)” [原文](https://www.sec.gov/Archives/edgar/data/872589/000087258925000019/regn-20250630.htm)
+- [ ] `3c49f172` **luspatercept-aamt · α-Thalassemia：bms:10k 的 2025-02-12 写 p2，2026-02-11 写 p1**
+  - 2024-02-13 bms:10k：“REBLOZYLª --A-Thalassemia” [原文](https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm)
+  - 2025-02-12 bms:10k：“Additional Indications BREYANZI --Relapsed/Refractory Marginal Zone Lymphoma REBLOZYLª --A-Thalassemia” [原文](https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm)
   - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
 
-## 未再列出（156，先列最近的 15 条）
+## 未再列出（154，先列最近的 15 条）
 
 - [ ] `3ba78076` **BGB-4339 · 1L HR+/HER2- BC（p3）在 2026-12-10 的清单里不见了，没看到终止的说法**
   - 2026-12-09 beone:pipeline-pdf：“BGB-43395 CDK4i  302 1L HR+/HER2- BC” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
@@ -235,9 +235,6 @@
   - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
 - [ ] `21081786` **Tarlatamab · 1L ES-SCLC Ind+MTx（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
   - 2026-12-08 beone:pipeline-pdf：“ DeLLphi-312 1L ES-SCLC Ind+MTx” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
-  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `c88e89e4` **Tarlatamab · LS-SCLC（filed）在 2026-12-09 的清单里不见了，没看到终止的说法**
-  - 2026-12-08 beone:pipeline-pdf：“ DeLLphi-306 LS-SCLC” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
 - [ ] `d7cfca17` **zanubrutinib · TN MCL (CN, U.S.)（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
   - 2026-12-08 beone:pipeline-pdf：“ 306 TN MCL (CN, U.S.)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
@@ -263,8 +260,11 @@
 - [ ] `e6b8ea82` **Sonrotoclax · R/R WM（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
   - 2026-02-26 beone:10k：“A Phase 2 study of sonrotoclax as monotherapy and in combinations with zanubrutinib in patients with R/R WM (NCT05952037)” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
+- [ ] `3a73f8e2` **Sacituzumab govitecan-hziy · previously treated metastatic NSCLC（p3）在 2026-02-24 的清单里不见了，没看到终止的说法**
+  - 2025-08-07 gilead:10q：“In January 2024, we received data from our Phase 3 EVOKE-01 study of Trodelvy evaluating SG indicating that the study did not meet its primary endpoint of overall survival in previously treated metast” [原文](https://www.sec.gov/Archives/edgar/data/882095/000088209525000032/gild-20250630.htm)
+  - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
 
-## 来源说法不一（9）
+## 来源说法不一（8）
 
 - [ ] `1c9f53a2` **Sefaxersen · IgAN：2026-11-09 几个来源说法不同（ionis:10q p3；ionis:8k filed）**
   - 2026-02-26 ionis:10k：“In April 2023, Roche initiated a placebo-controlled Phase 3 study of sefaxersen, called IMAGINATION, in patients with IgAN designed to assess the efficacy, safety and tolerability of sefaxersen.” [原文](https://www.sec.gov/Archives/edgar/data/874015/000087401526000115/form10k.htm)
@@ -275,10 +275,6 @@
   - 建议：以完整清单为准；需要的话忽略错的那一行
 - [ ] `113b18a6` **remibrutinib · Chronic inducible urticaria：2026-02-04 几个来源说法不同（novartis:20f filed；novartis:6k approved）**
   - 2026-02-04 novartis:20f：“LOU064 | | remibrutinib | | BTK inhibitor | | Chronic inducible urticaria | | Immunology | | Oral | | 2023 | | Registration” [原文](https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm)
-  - 建议：以完整清单为准；需要的话忽略错的那一行
-- [ ] `7f00e206` **linvoseltamab · Multiple myeloma：2025-08-01 几个来源说法不同（regeneron:10q filed；regeneron:8k approved）**
-  - 2023-08-03 regeneron:10q：“Linvoseltamab(f) (REGN5458) Bispecific antibody targeting BCMA and CD3 | | | | | | –Multiple myeloma(c)(e)” [原文](https://www.sec.gov/Archives/edgar/data/872589/000180422023000023/regn-20230630.htm)
-  - 2023-11-02 regeneron:10q：“Linvoseltamab(f) (REGN5458) Bispecific antibody targeting BCMA and CD3 | | | | | | –Multiple myeloma(c)(e)” [原文](https://www.sec.gov/Archives/edgar/data/872589/000180422023000031/regn-20230930.htm)
   - 建议：以完整清单为准；需要的话忽略错的那一行
 - [ ] `f62b7559` **nivolumab · unresectable first line hepatocellular carcinoma：2024-10-31 几个来源说法不同（bms:10q p3；bms:8k filed）**
   - 2024-10-31 bms:10q：“Announced that the supplemental Japanese New Drug Application for Opdivo plus Yervoy was accepted by the Pharmaceuticals and Medical Devices Agency for the treatment of unresectable first line hepatoc” [原文](https://www.sec.gov/Archives/edgar/data/14272/000001427224000147/bmy-20240930.htm)
@@ -348,4 +344,4 @@
   - [regeneron:10q 2026-10-30](https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm)
   - 建议：检查这份文件的抽取（换了格式、表格没读全）
 
-还有 548 条没列出，见仓库里的 disease_pyramid/research/pipeline/_review.json。
+还有 556 条没列出，见仓库里的 disease_pyramid/research/pipeline/_review.json。

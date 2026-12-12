@@ -393,6 +393,17 @@ class DealsTrials(unittest.TestCase):
             self.assertIn(('up', 'Fakeumab'), [(c['kind'], c.get('asset')) for c in db.recs['pipechange']])
             self.assertEqual(issues_of(DB(root), 'error'), [])
 
+    def test_pipeline_name_marks(self):
+        """PDF 抽出来的商标符号（ª、^、连写的 TM）和换行截断的半个括号不能让同一个药分成两个资产。"""
+        from pyramid.pipebuild import clean_name, split_asset, load_rules
+        rules = load_rules(ROOT)
+        self.assertEqual(clean_name('OPDIVOª'), 'OPDIVO')
+        self.assertEqual(clean_name('relatlimabª^'), 'relatlimab')
+        self.assertEqual(clean_name('AugtyroTM'), 'Augtyro')
+        self.assertEqual(clean_name('ATM inhibitor'), 'ATM inhibitor')                 # 全大写代号不动
+        self.assertEqual(clean_name('OpdualagTM (nivolumab'), 'Opdualag')              # 截断的括号不当别名，免得把组合并进单药
+        self.assertEqual(split_asset('Tirzepatide (Mounjaro, Zepbound)', rules)[0], ['Tirzepatide', 'Mounjaro', 'Zepbound'])
+
     def test_pipeline_record_from_conversation(self):
         """对话里告知的小公司管线：表格 → 原始记录 → 重算；没有链接的记 C。"""
         with Copy() as root:

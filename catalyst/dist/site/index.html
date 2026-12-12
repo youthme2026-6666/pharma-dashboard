@@ -2137,7 +2137,8 @@ const FIN = DATA.fin || {}, PIPE = DATA.pipe || {};
 const CO_TABS = [['ov', '概览'], ['prod', '产品'], ['fin', '经营'], ['cash', '资金'], ['pipe', '管线'], ['ev', '揭晓']];
 const PHN = { approved: '已上市', filed: '已申报', p3: 'III 期', p2: 'II 期', p1: 'I 期', preclin: '临床前' };
 const PERN = { Q: '季', H: '半年', Y: '年' };
-const nk = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const nk = s => String(s || '').toUpperCase().replace(/[^A-Z0-9\u3400-\u9fff]/g, '');   // 中文名也留着（“安达唐（达格列净）”要靠“达格列净”对上药）
+const okKey = x => x.length >= 3 || (x.length >= 2 && /[\u3400-\u9fff]/.test(x));
 const empty = (why, extra) => el('p', { class: 'note coempty', 'data-empty': why }, why, extra || null);
 function finN(F){ return F.per === 'Q' ? 4 : F.per === 'H' ? 2 : 1; }
 // 产品栏的期间：收入构成比利润表粗时（只有全年 / 半年的产品拆分）用它自己的期间和同期营收
@@ -2149,8 +2150,14 @@ function coAssets(t){ return (t.assets || []).map(a => ({ ...a, d: DATA.drugs[a.
 function coXAssets(t){ return t.xa || []; }          // 公司管线采集里、还不在这家公司药物清单里的资产（多数没归并到药物库）
 const XA_LIM = 8;                                     // 每个阶段先列几个“申报原文”资产，其余点“再列”展开
 function drugEvents(id){ return EV.filter(e => e.drug === id).sort((a, b) => (a._s || FAR) - (b._s || FAR)); }
-function prodDrug(t, it){ const k1 = nk(it.n), k2 = nk(it.en), k3 = nk(it.m); return coAssets(t).find(a => [nk(a.n), nk(a.d.en)].some(x => x && (x === k1 || x === k2 || x === k3))); }
-function drugProd(F, a){ if (!F || !F.prod) return null; const ks = [nk(a.n), nk((a.d || {}).en)].filter(Boolean); return F.prod.items.find(it => ks.includes(nk(it.n)) || ks.includes(nk(it.en)) || ks.includes(nk(it.m))); }
+// 产品（财报按商品名）↔ 药（药物库按通用名）：名字、英文名，加上公司管线采集里归并过来的商品名、代号（a.al / x.al）
+const prodKeys = it => [it.n, it.en, it.m, ...String(it.n || '').split(/[（()）/]/)].map(nk).filter(okKey);
+const drugKeys = a => [a.n, (a.d || {}).en, ...(a.al || [])].map(nk).filter(okKey);
+const xaKeys = x => [x.n, x.g, ...(x.al || [])].map(nk).filter(okKey);
+function prodDrug(t, it){ const ks = prodKeys(it); return coAssets(t).find(a => drugKeys(a).some(x => ks.includes(x))); }
+function prodXa(t, it){ const ks = prodKeys(it); return coXAssets(t).find(x => xaKeys(x).some(k => ks.includes(k))); }
+function drugProd(F, a){ if (!F || !F.prod) return null; const ks = drugKeys(a); return ks.length ? F.prod.items.find(it => prodKeys(it).some(x => ks.includes(x))) : null; }
+function xaProd(F, x){ if (!F || !F.prod) return null; const ks = xaKeys(x); return ks.length ? F.prod.items.find(it => prodKeys(it).some(k => ks.includes(k))) : null; }
 function coTabBtn(k, nm){ return el('button', { role: 'tab', 'aria-selected': (S.cot || 'ov') === k, 'data-co-tab': k, onclick: () => { S.cot = k; S.cod = null; writeHash(); coPanel(); } }, nm); }
 function coGo(k, id){ S.cod = { k, id }; CO.pushed = true; writeHash(true); coPanel(); const c = $('#card'); if (c) c.scrollTop = 0; }
 function coBack(){ if (CO.pushed) { CO.pushed = false; history.back(); return; } S.cod = null; writeHash(); coPanel(); }
@@ -2343,6 +2350,8 @@ function xaDetail(box, t, aid){
   if (x.drug && DATA.drugs[x.drug]) box.append(el('div', { class: 'sec' }, '药物库里的这个药'), el('button', { class: 'crow codrow', 'data-co-drug': x.drug, onclick: () => coGo('d', x.drug) },
     el('span', { class: 'cn' }, DATA.drugs[x.drug].n), el('span', { class: 'ct' }, PHN[DATA.drugs[x.drug].ph] || ''), el('span', { class: 'ct' }, '适应证、试验、揭晓 →')));
   else box.append(el('div', { class: 'note' }, '这个资产还没归并到药物库，读出、审批等揭晓暂时挂不上；以后归并了会自动出现在“揭晓”里。'));
+  const F = PV(FIN[S.co]), it = xaProd(F, x);
+  if (it) box.append(el('div', { class: 'sec' }, '销售额'), el('button', { class: 'crow coprow', 'data-co-prod': it.m, onclick: () => coGo('p', it.m) }, el('span', { class: 'cn' }, it.n), el('span', { class: 'num' }, money(it.v[it.v.length - 1], F.ccy)), el('span', { class: 'num' }, pct(lastYoy(it.v, finN(F)))), el('span', { class: 'num' }, '→')));
   box.append(el('div', { class: 'note' }, `最近一次出现在公司申报里：${x.last || '—'}`));
 }
 function coReveals(b, id){
@@ -2369,7 +2378,9 @@ function coDetail(box, id, t, f, F){
     const bars = coBars(ser, 'v', F.ccy, false); if (bars) box.append(el('div', { class: 'sec' }, `单${PERN[F.per]}销售额`), bars);
     const a = prodDrug(t, it);
     if (a) box.append(el('div', { class: 'sec' }, '这个药'), el('button', { class: 'crow codrow', 'data-co-drug': a.id, onclick: () => coGo('d', a.id) }, el('span', { class: 'cn' }, a.n), el('span', { class: 'ct' }, PHN[a.ph] || ''), el('span', { class: 'ct' }, '适应证、试验、揭晓 →')));
-    else box.append(empty('疾病金字塔里没对上这个产品对应的药'));
+    else { const x = prodXa(t, it);
+      if (x) box.append(el('div', { class: 'sec' }, '这个药'), el('button', { class: 'crow codrow', 'data-co-asset': x.id, onclick: () => coGo('x', x.id) }, el('span', { class: 'cn' }, x.n), el('span', { class: 'ct' }, PHN[x.ph] || ''), el('span', { class: 'ct' }, '申报原文 →')));
+      else box.append(empty('疾病金字塔里没对上这个产品对应的药')); }
     box.append(el('div', { class: 'note' }, `数据：${F.src || ''}（财务看板）`));
     return;
   }

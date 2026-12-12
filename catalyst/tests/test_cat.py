@@ -333,6 +333,11 @@ class Guidance(unittest.TestCase):
         self.assertFalse(ctgov.matches(rec, ["VX-14"], ["Vertex"]))                     # 整词才算
         self.assertFalse(ctgov.matches(rec, ["VX-147"], ["Lilly"]))                     # 不是这家公司申办
         self.assertEqual(ctgov.usable_names(["15 mg", "once daily", "Rinvoq", "upadacitinib", "ABC"]), ["Rinvoq", "upadacitinib"])
+        lib = {"ints": ["Drug: Milvexian", "Drug: Apixaban"], "sponsor": "Janssen Research & Development, LLC", "collabs": ["Bristol-Myers Squibb"]}
+        self.assertTrue(ctgov.matches(lib, ["milvexian"], ["Bristol", "Myers", "Squibb"]))             # 合作方也算
+        self.assertTrue(ctgov.matches(lib, ["milvexian"], ["Johnson"]))                                # 强生的试验用 Janssen 申办
+        self.assertFalse(ctgov.matches(lib, ["milvexian"], ["Amgen"]))
+        self.assertEqual(ctgov.usable_names(["islatravir (", "MK-8591D"]), ["islatravir", "MK-8591D"])  # 截断的半个括号去掉
 
 
 class Results(unittest.TestCase):
@@ -420,3 +425,18 @@ class Funding(unittest.TestCase):
         cx.funding, cx.issues = old, []
         cat.funding_of(cx)
         self.assertTrue(any(i["id"] == "funding" and i["level"] == "warn" for i in cx.issues))
+
+
+class PromoteApproved(unittest.TestCase):
+    def test_past_approval_lifts_stale_phase(self):
+        import types
+        issues = []
+        cx = types.SimpleNamespace(drugs={"a": {"name": "A", "phase": "filed"}, "b": {"name": "B", "phase": "p3"}, "c": {"name": "C", "phase": "filed"}},
+                                   us_approved=set(), issue=lambda lv, i, m: issues.append((lv, i)))
+        ev = {"x": {"id": "x", "drug": "a", "kind": "decision", "res": "approved", "past": True, "basis": "official", "region": "us", "s": dt.date(2026, 8, 28)},
+              "y": {"id": "y", "drug": "b", "kind": "decision", "res": "crl", "past": True, "basis": "official"},
+              "z": {"id": "z", "drug": "c", "kind": "decision", "res": "approved", "past": True, "basis": "official", "region": "cn"}}
+        cat.promote_approved(cx, ev)
+        self.assertEqual([cx.drugs[k]["phase"] for k in "abc"], ["approved", "p3", "approved"])   # 完全回复函不算
+        self.assertEqual(cx.us_approved, {"a"})                                                    # 中国批准不算美国已批准
+        self.assertEqual([i for _, i in issues], ["x", "z"])

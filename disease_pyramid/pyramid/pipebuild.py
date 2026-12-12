@@ -82,7 +82,10 @@ def load_docs(root, rules):
 
 
 # ---------------------------------------------------------------- 名字
-_TM = re.compile(r'[®™©*†‡§]')
+# 商标、脚注符号。PDF 抽文字时 ® 常变成 ª（BMS 季报的“OPDIVOª”“milvexianª”），脚注写成 ^；
+# ™ 有时直接连在商品名后面写成“TM”（“AugtyroTM”“KisunlaTM”），只认“小写字母 + TM”结尾，不碰全大写的代号。
+_TM = re.compile(r'[®™©*†‡§ªº^]')
+_TM_TXT = re.compile(r'(?<=[a-z])TM\b')
 _FOOT = re.compile(r'(?:\s*\((?:\d{1,2}|[a-z])\))+$')
 _CODE = re.compile(r'^[a-z]{1,6}\d{2,}[a-z]?$')
 _TRIAL = re.compile(r'^(?:[A-Z]{5,}|e?[A-Z][A-Za-z]*-[A-Za-z0-9-]+|[A-Z]{3,}[a-z]+|[A-Z][a-z]+[A-Z0-9][A-Za-z0-9-]*)$')
@@ -90,7 +93,9 @@ _CODE_RAW = re.compile(r'^[A-Z]{1,6}-?\d{2,}[A-Z]?$')
 
 
 def clean_name(s):
-    s = _TM.sub('', norm(s) or '')
+    s = _TM_TXT.sub('', _TM.sub('', norm(s) or ''))
+    if s.count('(') > s.count(')'):                       # 原文换行截断的“OpdualagTM (nivolumab”：括号里没抄全（原文是“nivolumab and relatlimab”），
+        s = re.sub(r'\s*\([^()]*$', '', s)                 # 不当别名，去掉，免得把组合药并进单药
     s = _FOOT.sub('', s).strip()
     s = re.sub(r'^(?:a|an|the)\s+', '', s, flags=re.I)
     return re.sub(r'\s+', ' ', s).strip(' ,;')
