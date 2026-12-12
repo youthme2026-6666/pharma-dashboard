@@ -18,6 +18,7 @@ import tempfile
 from ..pipeline.site import build_site as build_deep_page
 from . import registry as RG
 from . import hub as HB
+from ..search import build as SEARCH
 from . import pages as PG
 from .pagedata import company_page
 from . import funds as FD
@@ -231,11 +232,20 @@ def build(root, out_dir, reg, updated, data_root=None):
             pages.append("hub/index.html")
             total += len(doc.encode("utf-8"))
             features.insert(0, HUB_LINK)
+    sr = SEARCH.build(root, os.path.join(out_dir, "search"), data_root=data_root)
+    if sr.get("error"):
+        problems.append("检索页没有生成：%s" % sr["error"])
+    else:
+        pages.append("search/index.html")
+        total += sr["bytes"]
+        features.insert(0, SEARCH_LINK)
     doc = render_home(root, reg, updated, data_root, linked=linked, features=features)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(doc)
     pages.insert(0, "index.html")
     total += len(doc.encode("utf-8"))
+    if not sr.get("error"):
+        SEARCH.inject_widget(os.path.join(out_dir, "search"), out_dir)   # 每个页面右下角的检索入口
     open(os.path.join(out_dir, ".nojekyll"), "w").close()
     return {"pages": pages, "bytes": total, "problems": problems}
 
@@ -315,6 +325,9 @@ def build_pyramid(root, out_dir, reg, built, hub=None):
     return {"bytes": os.path.getsize(page)}
 
 
+SEARCH_LINK = feature_link("search/", "检索", "Search",
+                           "一个框认所有叫法（中文名、通用名、品牌、代号、公司简称或股票代码），再按「一组药 × 一个方面」看销售、进展、读出、结果；每个页面右下角都能打开",
+                           "One box for every name of a drug, company or disease; then sales, pipeline, catalysts and results for a set")
 HUB_LINK = feature_link("hub/", "全景", "Project hub",
                         "同一家公司、药物、技术、疾病在财务看板和疾病金字塔里的样子：财务数字、管线与获批，一处查到、一键跳转",
                         "One entity across the dashboard and the pyramid, with links into each")
