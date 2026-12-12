@@ -3144,16 +3144,21 @@
   "asset": "linvoseltamab",
   "ind": "Multiple myeloma (potentially pivotal study)",
   "ikey": "x:multiple_myeloma_potentially_pivotal_stu",
-  "phase": "p2",
-  "status": "unlisted",
+  "phase": "approved",
+  "status": "approved",
   "first": "2022-02-07",
   "last": "2022-02-07",
-  "since": "2025-02-05",
+  "since": "2025-02-04",
   "hist": [
    [
     "2022-02-07",
     "p2",
     "regeneron:10k"
+   ],
+   [
+    "2025-02-04",
+    "approved",
+    "regeneron:8k"
    ]
   ],
   "mech": "Bispecific antibody targeting BCMA and CD3",
@@ -3626,10 +3631,10 @@
   "series": "regeneron:10q"
  },
  {
-  "id": "regeneron.regen_cov_casirivimab.x_covid_19_treatment_hospitalized",
+  "id": "regeneron.regen_cov.x_covid_19_treatment_hospitalized",
   "co": "regeneron",
-  "aid": "regeneron.regen_cov_casirivimab",
-  "asset": "REGEN-COV (casirivimab",
+  "aid": "regeneron.regen_cov",
+  "asset": "REGEN-COV",
   "ind": "COVID-19 treatment in hospitalized patients",
   "ikey": "x:covid_19_treatment_hospitalized",
   "phase": "p3",
@@ -3660,10 +3665,10 @@
   "series": "regeneron:10k"
  },
  {
-  "id": "regeneron.regen_cov_casirivimab.x_covid_19_prevention",
+  "id": "regeneron.regen_cov.x_covid_19_prevention",
   "co": "regeneron",
-  "aid": "regeneron.regen_cov_casirivimab",
-  "asset": "REGEN-COV (casirivimab",
+  "aid": "regeneron.regen_cov",
+  "asset": "REGEN-COV",
   "ind": "COVID-19 prevention",
   "ikey": "x:covid_19_prevention",
   "phase": "p3",
@@ -4087,24 +4092,31 @@
   "series": "regeneron:10q"
  },
  {
-  "id": "bms.opdivo.x_solid_tumors",
+  "id": "bms.nivolumab.x_solid_tumors",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
-  "phase": "p2",
-  "status": "unlisted",
+  "phase": "approved",
+  "status": "approved",
   "first": "2022-02-09",
   "last": "2022-02-09",
-  "since": "2023-02-14",
+  "since": "2025-07-31",
   "hist": [
    [
     "2022-02-09",
     "p2",
     "bms:10k"
+   ],
+   [
+    "2025-07-31",
+    "approved",
+    "bms:8k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -4148,7 +4160,7 @@
   "id": "bms.relatlimab.x_solid_tumors",
   "co": "bms",
   "aid": "bms.relatlimab",
-  "asset": "relatlimabª^",
+  "asset": "relatlimab",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p1",
@@ -4177,7 +4189,7 @@
   "id": "bms.anti_tim_3.x_solid_tumors",
   "co": "bms",
   "aid": "bms.anti_tim_3",
-  "asset": "Anti-TIM-3^",
+  "asset": "Anti-TIM-3",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p1",
@@ -4235,7 +4247,7 @@
   "id": "bms.ahr_antagonist.x_solid_tumors",
   "co": "bms",
   "aid": "bms.ahr_antagonist",
-  "asset": "AHR Antagonistª",
+  "asset": "AHR Antagonist",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p1",
@@ -4354,7 +4366,7 @@
   "id": "bms.cd3xpsca.x_solid_tumors",
   "co": "bms",
   "aid": "bms.cd3xpsca",
-  "asset": "CD3xPSCAª",
+  "asset": "CD3xPSCA",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p1",
@@ -4383,7 +4395,7 @@
   "id": "bms.anti_il8.x_solid_tumors",
   "co": "bms",
   "aid": "bms.anti_il8",
-  "asset": "Anti-IL8^",
+  "asset": "Anti-IL8",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p1",
@@ -4557,7 +4569,7 @@
   "id": "bms.tigit_bispecific.x_solid_tumors",
   "co": "bms",
   "aid": "bms.tigit_bispecific",
-  "asset": "TIGIT Bispecificª",
+  "asset": "TIGIT Bispecific",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p1",
@@ -4586,7 +4598,7 @@
   "id": "bms.farletuzumab_eribulin_adc.x_solid_tumors",
   "co": "bms",
   "aid": "bms.farletuzumab_eribulin_adc",
-  "asset": "farletuzumab-eribulin ADCª",
+  "asset": "farletuzumab-eribulin ADC",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p1",
@@ -4641,10 +4653,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_colorectal_cancer_1l",
+  "id": "bms.nivolumab.x_colorectal_cancer_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L CRC",
   "ikey": "x:colorectal_cancer|1L",
   "phase": "p2",
@@ -4659,6 +4672,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -4670,10 +4684,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_pan_tumor_tmb_high",
+  "id": "bms.nivolumab.x_pan_tumor_tmb_high",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Pan Tumor TMB High",
   "ikey": "x:pan_tumor_tmb_high",
   "phase": "p2",
@@ -4688,6 +4703,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -4699,10 +4715,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_castration_resistant_prostate_advanced",
+  "id": "bms.nivolumab.x_castration_resistant_prostate_advanced",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Metastatic Castration-Resistant Prostate",
   "ikey": "x:castration_resistant_prostate|advanced",
   "phase": "p3",
@@ -4718,8 +4735,9 @@
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -4731,10 +4749,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_breast_her2_hr_neoadjuvant",
+  "id": "bms.nivolumab.x_breast_her2_hr_neoadjuvant",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Neoadjuvant ER+/HER2- Breast",
   "ikey": "x:breast|her2-,hr+,neoadjuvant",
   "phase": "p3",
@@ -4752,6 +4771,7 @@
   "combos": [
    "CDK4/6 Inhibitor"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -4763,10 +4783,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_bladder_1l",
+  "id": "bms.nivolumab.x_bladder_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Bladder#",
   "ikey": "x:bladder|1L",
   "phase": "p2",
@@ -4782,8 +4803,9 @@
    ]
   ],
   "combos": [
-   "bempegaldesleukinª"
+   "bempegaldesleukin"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -4827,7 +4849,7 @@
   "id": "bms.anti_ctla_4_nf.x_solid_tumors",
   "co": "bms",
   "aid": "bms.anti_ctla_4_nf",
-  "asset": "Anti-CTLA-4 NF^",
+  "asset": "Anti-CTLA-4 NF",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p2",
@@ -4856,7 +4878,7 @@
   "id": "bms.anti_ctla_4_probody.x_solid_tumors",
   "co": "bms",
   "aid": "bms.anti_ctla_4_probody",
-  "asset": "Anti-CTLA-4 Probody^",
+  "asset": "Anti-CTLA-4 Probody",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p2",
@@ -4885,7 +4907,7 @@
   "id": "bms.anti_tigit.x_solid_tumors",
   "co": "bms",
   "aid": "bms.anti_tigit",
-  "asset": "Anti-TIGIT^",
+  "asset": "Anti-TIGIT",
   "ind": "Solid Tumors",
   "ikey": "x:solid_tumors",
   "phase": "p2",
@@ -4988,7 +5010,7 @@
    ]
   ],
   "combos": [
-   "rHuPH20ª"
+   "rHuPH20"
   ],
   "areaId": "onc",
   "src": {
@@ -5001,10 +5023,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_glioblastoma_1l",
+  "id": "bms.nivolumab.x_glioblastoma_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Glioblastoma",
   "ikey": "x:glioblastoma|1L",
   "phase": "p3",
@@ -5019,6 +5042,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5030,10 +5054,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.hcc_1l",
+  "id": "bms.nivolumab.hcc_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L HCC",
   "ikey": "hcc|1L",
   "dis": "hcc",
@@ -5049,6 +5074,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5060,10 +5086,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_head_neck_1l",
+  "id": "bms.nivolumab.x_head_neck_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Head & Neck",
   "ikey": "x:head_neck|1L",
   "phase": "p3",
@@ -5078,6 +5105,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5089,10 +5117,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_head_neck_locally_1l_advanced",
+  "id": "bms.nivolumab.x_head_neck_locally_1l_advanced",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Head & Neck Locally Advanced",
   "ikey": "x:head_neck_locally|1L,advanced",
   "phase": "p3",
@@ -5107,6 +5136,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5118,10 +5148,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.esophageal_1l",
+  "id": "bms.nivolumab.esophageal_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Esophageal",
   "ikey": "esophageal|1L",
   "dis": "esophageal",
@@ -5137,6 +5168,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5148,10 +5180,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_high_risk_non_muscle_invasive_bladder_",
+  "id": "bms.nivolumab.x_high_risk_non_muscle_invasive_bladder_",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "High-Risk Non-Muscle Invasive Bladder Cancer",
   "ikey": "x:high_risk_non_muscle_invasive_bladder_ca",
   "phase": "p3",
@@ -5166,6 +5199,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5177,10 +5211,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.gastric_adjuvant",
+  "id": "bms.nivolumab.gastric_adjuvant",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Adjuvant Gastric",
   "ikey": "gastric|adjuvant",
   "dis": "gastric",
@@ -5196,6 +5231,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5207,10 +5243,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.hcc_adjuvant",
+  "id": "bms.nivolumab.hcc_adjuvant",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Adjuvant HCC",
   "ikey": "hcc|adjuvant",
   "dis": "hcc",
@@ -5226,6 +5263,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5237,10 +5275,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.melanoma_adjuvant",
+  "id": "bms.nivolumab.melanoma_adjuvant",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Adjuvant Melanoma",
   "ikey": "melanoma|adjuvant",
   "dis": "melanoma",
@@ -5256,6 +5295,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5267,10 +5307,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.rcc_adjuvant",
+  "id": "bms.nivolumab.rcc_adjuvant",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Adjuvant RCC",
   "ikey": "rcc|adjuvant",
   "dis": "rcc",
@@ -5286,6 +5327,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5297,10 +5339,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.nsclc_neoadjuvant",
+  "id": "bms.nivolumab.nsclc_neoadjuvant",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Neoadjuvant NSCLC",
   "ikey": "nsclc|neoadjuvant",
   "dis": "nsclc",
@@ -5316,6 +5359,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5327,10 +5371,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_peri_non_small_cell_lung_cancer_adjuva",
+  "id": "bms.nivolumab.x_peri_non_small_cell_lung_cancer_adjuva",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Peri-adjuvant NSCLC",
   "ikey": "x:peri_non_small_cell_lung_cancer|adjuvant",
   "phase": "p3",
@@ -5345,6 +5390,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5356,10 +5402,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_un_non_small_cell_lung_cancer_early",
+  "id": "bms.nivolumab.x_un_non_small_cell_lung_cancer_early",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Unresectable NSCLC",
   "ikey": "x:un_non_small_cell_lung_cancer|early",
   "phase": "p3",
@@ -5374,6 +5421,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5385,10 +5433,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.bladder_1l",
+  "id": "bms.nivolumab.bladder_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Bladder",
   "ikey": "bladder|1L",
   "dis": "bladder",
@@ -5405,8 +5454,9 @@
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5418,10 +5468,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.gastric_1l",
+  "id": "bms.nivolumab.gastric_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Gastric",
   "ikey": "gastric|1L",
   "dis": "gastric",
@@ -5438,8 +5489,9 @@
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5451,10 +5503,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_intermediate_hepatocellular_carcinoma",
+  "id": "bms.nivolumab.x_intermediate_hepatocellular_carcinoma",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Intermediate HCC",
   "ikey": "x:intermediate_hepatocellular_carcinoma",
   "phase": "p3",
@@ -5470,8 +5523,9 @@
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5483,10 +5537,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_colorectal_cancer_igh_1l_msi_h",
+  "id": "bms.nivolumab.x_colorectal_cancer_igh_1l_msi_h",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L CRC (MSI-High)",
   "ikey": "x:colorectal_cancer_igh|1L,msi-h",
   "phase": "p3",
@@ -5502,8 +5557,9 @@
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5515,10 +5571,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.nsclc_egfrm",
+  "id": "bms.nivolumab.nsclc_egfrm",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "NSCLC EGFR Mutant",
   "ikey": "nsclc|egfrm",
   "dis": "nsclc",
@@ -5535,8 +5592,9 @@
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY"
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5548,10 +5606,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.melanoma_1l",
+  "id": "bms.nivolumab.melanoma_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Melanoma",
   "ikey": "melanoma|1L",
   "dis": "melanoma",
@@ -5568,8 +5627,9 @@
    ]
   ],
   "combos": [
-   "relatlimabª"
+   "relatlimab"
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5581,10 +5641,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_muscle_invasive_bladder_cancer_neoadju",
+  "id": "bms.nivolumab.x_muscle_invasive_bladder_cancer_neoadju",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Neoadjuvant Muscle Invasive Bladder Cancer",
   "ikey": "x:muscle_invasive_bladder_cancer|neoadjuvant",
   "phase": "p3",
@@ -5602,6 +5663,7 @@
   "combos": [
    "linrodostat"
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5613,10 +5675,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_melanoma_adjuvant",
+  "id": "bms.nivolumab.x_melanoma_adjuvant",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Adjuvant Melanoma#",
   "ikey": "x:melanoma|adjuvant",
   "phase": "p3",
@@ -5632,8 +5695,9 @@
    ]
   ],
   "combos": [
-   "bempegaldesleukinª"
+   "bempegaldesleukin"
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5645,10 +5709,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_muscle_invasive_bladder_cancer",
+  "id": "bms.nivolumab.x_muscle_invasive_bladder_cancer",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Muscle Invasive Bladder Cancer",
   "ikey": "x:muscle_invasive_bladder_cancer",
   "phase": "p3",
@@ -5664,8 +5729,9 @@
    ]
   ],
   "combos": [
-   "bempegaldesleukinª"
+   "bempegaldesleukin"
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5677,10 +5743,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_renal_cell_carcinoma_1l",
+  "id": "bms.nivolumab.x_renal_cell_carcinoma_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L RCC#",
   "ikey": "x:renal_cell_carcinoma|1L",
   "phase": "p3",
@@ -5696,8 +5763,9 @@
    ]
   ],
   "combos": [
-   "bempegaldesleukinª"
+   "bempegaldesleukin"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5709,10 +5777,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.rcc_advanced",
+  "id": "bms.nivolumab.rcc_advanced",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Metastatic RCC",
   "ikey": "rcc|advanced",
   "dis": "rcc",
@@ -5729,9 +5798,10 @@
    ]
   ],
   "combos": [
-   "YERVOYª",
-   "cabozantinibª"
+   "YERVOY",
+   "cabozantinib"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5763,7 +5833,7 @@
    ]
   ],
   "combos": [
-   "rHuPH20ª"
+   "rHuPH20"
   ],
   "areaId": "other",
   "src": {
@@ -5776,10 +5846,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.melanoma_1l_advanced",
+  "id": "bms.nivolumab.melanoma_1l_advanced",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Metastatic Melanoma",
   "ikey": "melanoma|1L,advanced",
   "dis": "melanoma",
@@ -5795,6 +5866,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5806,10 +5878,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.bladder_adjuvant",
+  "id": "bms.nivolumab.bladder_adjuvant",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Adjuvant Bladder",
   "ikey": "bladder|adjuvant",
   "dis": "bladder",
@@ -5825,6 +5898,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5836,10 +5910,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_esophageal_gastresophageal_adjuvant",
+  "id": "bms.nivolumab.x_esophageal_gastresophageal_adjuvant",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Adjuvant Esophageal/Gastroesophageal",
   "ikey": "x:esophageal_gastresophageal|adjuvant",
   "phase": "approved",
@@ -5854,6 +5929,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5865,10 +5941,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.mesothelioma",
+  "id": "bms.nivolumab.mesothelioma",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Mesothelioma",
   "ikey": "mesothelioma",
   "dis": "mesothelioma",
@@ -5884,6 +5961,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5895,10 +5973,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.rcc_2l_advanced",
+  "id": "bms.nivolumab.rcc_2l_advanced",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated advanced RCC",
   "ikey": "rcc|2L+,advanced",
   "dis": "rcc",
@@ -5914,6 +5993,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5925,10 +6005,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_gastric_cancer_japan_china_2l",
+  "id": "bms.nivolumab.x_gastric_cancer_japan_china_2l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated Gastric cancer (Japan, China)",
   "ikey": "x:gastric_cancer_japan_china|2L+",
   "phase": "approved",
@@ -5946,6 +6027,7 @@
   "regions": [
    "Japan, China"
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5957,10 +6039,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_head_neck_2l_advanced",
+  "id": "bms.nivolumab.x_head_neck_2l_advanced",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated Metastatic Head & Neck",
   "ikey": "x:head_neck|2L+,advanced",
   "phase": "approved",
@@ -5975,6 +6058,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -5986,10 +6070,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.melanoma_2l_advanced",
+  "id": "bms.nivolumab.melanoma_2l_advanced",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated Metastatic Melanoma",
   "ikey": "melanoma|2L+,advanced",
   "dis": "melanoma",
@@ -6005,6 +6090,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -6016,10 +6102,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_igh_colorectal_cancer_2l_advanced_msi_",
+  "id": "bms.nivolumab.x_igh_colorectal_cancer_2l_advanced_msi_",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated Metastatic MSI-High CRC",
   "ikey": "x:igh_colorectal_cancer|2L+,advanced,msi-h",
   "phase": "approved",
@@ -6034,6 +6121,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -6045,10 +6133,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_non_squamous_non_small_cell_lung_cance",
+  "id": "bms.nivolumab.x_non_squamous_non_small_cell_lung_cance",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated Metastatic Non-squamous NSCLC",
   "ikey": "x:non_squamous_non_small_cell_lung_cancer|2L+,advanced",
   "phase": "approved",
@@ -6063,6 +6152,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -6074,10 +6164,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_squamous_non_small_cell_lung_cancer_2l",
+  "id": "bms.nivolumab.x_squamous_non_small_cell_lung_cancer_2l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated Metastatic Squamous NSCLC",
   "ikey": "x:squamous_non_small_cell_lung_cancer|2L+,advanced",
   "phase": "approved",
@@ -6092,6 +6183,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -6103,10 +6195,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.x_urothelial_2l_advanced",
+  "id": "bms.nivolumab.x_urothelial_2l_advanced",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated Metastatic Urothelial",
   "ikey": "x:urothelial|2L+,advanced",
   "phase": "approved",
@@ -6121,6 +6214,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -6132,10 +6226,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.esophageal_2l",
+  "id": "bms.nivolumab.esophageal_2l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated Esophageal",
   "ikey": "esophageal|2L+",
   "dis": "esophageal",
@@ -6151,6 +6246,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -6162,10 +6258,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.mesothelioma_1l",
+  "id": "bms.nivolumab.mesothelioma_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L Mesothelioma",
   "ikey": "mesothelioma|1L",
   "dis": "mesothelioma",
@@ -6182,8 +6279,9 @@
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -6195,43 +6293,55 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.nsclc_1l",
+  "id": "bms.nivolumab.nsclc_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
-  "ind": "1L NSCLC",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
+  "ind": "first-line treatment of patients with metastatic NSCLC",
   "ikey": "nsclc|1L",
   "dis": "nsclc",
-  "phase": "approved",
-  "status": "approved",
+  "phase": "p3",
+  "status": "unlisted",
   "first": "2022-02-09",
-  "last": "2022-02-09",
-  "since": "2022-02-09",
+  "last": "2024-02-13",
+  "since": "2025-02-12",
   "hist": [
    [
     "2022-02-09",
     "approved",
     "bms:10k"
+   ],
+   [
+    "2024-02-13",
+    "p3",
+    "bms:10k"
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY",
+   "Yervoy"
   ],
+  "trials": [
+   "CheckMate -227"
+  ],
+  "mod": "cell",
   "areaId": "onc",
   "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
-   "title": "10-K（截至 2021-12-31）",
-   "date": "2022-02-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm",
+   "title": "10-K（截至 2023-12-31）",
+   "date": "2024-02-13",
    "kind": "sec"
   },
   "conf": "A",
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.rcc_1l",
+  "id": "bms.nivolumab.rcc_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L RCC",
   "ikey": "rcc|1L",
   "dis": "rcc",
@@ -6248,8 +6358,9 @@
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -6261,10 +6372,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.hcc_2l",
+  "id": "bms.nivolumab.hcc_2l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "Previously treated HCC",
   "ikey": "hcc|2L+",
   "dis": "hcc",
@@ -6281,8 +6393,9 @@
    ]
   ],
   "combos": [
-   "YERVOYª"
+   "YERVOY"
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -6297,7 +6410,7 @@
   "id": "bms.yervoy.melanoma_adjuvant",
   "co": "bms",
   "aid": "bms.yervoy",
-  "asset": "YERVOYª",
+  "asset": "YERVOY",
   "ind": "Adjuvant Melanoma",
   "ikey": "melanoma|adjuvant",
   "dis": "melanoma",
@@ -6327,7 +6440,7 @@
   "id": "bms.yervoy.melanoma_advanced",
   "co": "bms",
   "aid": "bms.yervoy",
-  "asset": "YERVOYª",
+  "asset": "YERVOY",
   "ind": "Metastatic Melanoma",
   "ikey": "melanoma|advanced",
   "dis": "melanoma",
@@ -7651,7 +7764,7 @@
   "id": "bms.factor_xia_inhibitor.x_thrombotic_disorders",
   "co": "bms",
   "aid": "bms.factor_xia_inhibitor",
-  "asset": "Factor XIa Inhibitorª",
+  "asset": "Factor XIa Inhibitor",
   "ind": "Thrombotic Disorders",
   "ikey": "x:thrombotic_disorders",
   "phase": "p1",
@@ -7750,10 +7863,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.eliquis.x_heart_pediatric",
+  "id": "bms.a_bms_apixaban.x_heart_pediatric",
   "co": "bms",
-  "aid": "bms.eliquis",
-  "asset": "ELIQUISª",
+  "aid": "bms.a_bms_apixaban",
+  "asset": "ELIQUIS",
+  "drug": "a_bms_apixaban",
   "ind": "Pediatric Heart Disease",
   "ikey": "x:heart|pediatric",
   "phase": "p2",
@@ -7768,6 +7882,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "cv",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -7901,10 +8016,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.milvexian.x_thrombotic_disorders",
+  "id": "bms.a_bms_bms_986177.x_thrombotic_disorders",
   "co": "bms",
-  "aid": "bms.milvexian",
-  "asset": "milvexianª",
+  "aid": "bms.a_bms_bms_986177",
+  "asset": "milvexian",
+  "drug": "a_bms_bms_986177",
   "ind": "Thrombotic Disorders",
   "ikey": "x:thrombotic_disorders",
   "phase": "p2",
@@ -7919,6 +8035,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "cv",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -7959,10 +8076,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.eliquis.x_vte_prevention_s_acute_lymphoblastic_l",
+  "id": "bms.a_bms_apixaban.x_vte_prevention_s_acute_lymphoblastic_l",
   "co": "bms",
-  "aid": "bms.eliquis",
-  "asset": "ELIQUISª",
+  "aid": "bms.a_bms_apixaban",
+  "asset": "ELIQUIS",
+  "drug": "a_bms_apixaban",
   "ind": "VTE prevention in pediatrics with ALL",
   "ikey": "x:vte_prevention_s_acute_lymphoblastic_leu|pediatric",
   "phase": "p3",
@@ -7977,6 +8095,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -8033,10 +8152,11 @@
   "series": "bms:10q"
  },
  {
-  "id": "bms.eliquis.x_stroke_prevention_atrial_fibrillation",
+  "id": "bms.a_bms_apixaban.x_stroke_prevention_atrial_fibrillation",
   "co": "bms",
-  "aid": "bms.eliquis",
-  "asset": "ELIQUISª",
+  "aid": "bms.a_bms_apixaban",
+  "asset": "ELIQUIS",
+  "drug": "a_bms_apixaban",
   "ind": "Stroke Prevention in Atrial Fibrillation",
   "ikey": "x:stroke_prevention_atrial_fibrillation",
   "phase": "approved",
@@ -8051,6 +8171,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "cv",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -8062,10 +8183,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.eliquis.x_venous_thromboembolism_prevention_orth",
+  "id": "bms.a_bms_apixaban.x_venous_thromboembolism_prevention_orth",
   "co": "bms",
-  "aid": "bms.eliquis",
-  "asset": "ELIQUISª",
+  "aid": "bms.a_bms_apixaban",
+  "asset": "ELIQUIS",
+  "drug": "a_bms_apixaban",
   "ind": "Venous Thromboembolism Prevention Orthopedic Surgery",
   "ikey": "x:venous_thromboembolism_prevention_orthop",
   "phase": "approved",
@@ -8080,6 +8202,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "cv",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -8091,10 +8214,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.eliquis.x_venous_thromboembolism_treatment",
+  "id": "bms.a_bms_apixaban.x_venous_thromboembolism_treatment",
   "co": "bms",
-  "aid": "bms.eliquis",
-  "asset": "ELIQUISª",
+  "aid": "bms.a_bms_apixaban",
+  "asset": "ELIQUIS",
+  "drug": "a_bms_apixaban",
   "ind": "Venous Thromboembolism Treatment",
   "ikey": "x:venous_thromboembolism_treatment",
   "phase": "approved",
@@ -8109,6 +8233,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "cv",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
@@ -8152,7 +8277,7 @@
   "id": "bms.hsp47.x_non_alcoholic_steatohepatitis",
   "co": "bms",
   "aid": "bms.hsp47",
-  "asset": "HSP47ª",
+  "asset": "HSP47",
   "ind": "Non-Alcoholic Steatohepatitis",
   "ikey": "x:non_alcoholic_steatohepatitis",
   "phase": "p2",
@@ -8277,7 +8402,7 @@
   "id": "bms.anti_tau.x_neuroscience",
   "co": "bms",
   "aid": "bms.anti_tau",
-  "asset": "Anti-Tauª",
+  "asset": "Anti-Tau",
   "ind": "Neuroscience",
   "ikey": "x:neuroscience",
   "phase": "p1",
@@ -8342,17 +8467,17 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.eif2b_activator_2.x_neuroscience",
+  "id": "bms.eif2b_activator.x_neuroscience",
   "co": "bms",
-  "aid": "bms.eif2b_activator_2",
-  "asset": "eIF2b Activatorª",
+  "aid": "bms.eif2b_activator",
+  "asset": "eIF2b Activator",
   "ind": "Neuroscience",
   "ikey": "x:neuroscience",
   "phase": "p1",
   "status": "unlisted",
   "first": "2022-02-09",
-  "last": "2023-02-14",
-  "since": "2024-02-13",
+  "last": "2024-02-13",
+  "since": "2025-02-12",
   "hist": [
    [
     "2022-02-09",
@@ -8363,13 +8488,18 @@
     "2023-02-14",
     "p1",
     "bms:10k"
+   ],
+   [
+    "2024-02-13",
+    "p1",
+    "bms:10k"
    ]
   ],
   "areaId": "neuro",
   "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427223000046/bmy-20221231.htm",
-   "title": "10-K（截至 2022-12-31）",
-   "date": "2023-02-14",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm",
+   "title": "10-K（截至 2023-12-31）",
+   "date": "2024-02-13",
    "kind": "sec"
   },
   "conf": "A",
@@ -8379,7 +8509,7 @@
   "id": "bms.sars_cov_2_mab_duo.x_covid_19_therapy_prevention",
   "co": "bms",
   "aid": "bms.sars_cov_2_mab_duo",
-  "asset": "SARS-CoV-2 mAb Duoª",
+  "asset": "SARS-CoV-2 mAb Duo",
   "ind": "COVID-19 Therapy or Prevention#",
   "ikey": "x:covid_19_therapy_prevention",
   "phase": "p2",
@@ -9919,79 +10049,6 @@
   "ind": "metastatic melanoma",
   "ikey": "melanoma|advanced",
   "dis": "melanoma",
-  "phase": "p3",
-  "status": "unlisted",
-  "first": "2022-02-09",
-  "last": "2022-02-09",
-  "since": "2023-02-14",
-  "hist": [
-   [
-    "2022-02-09",
-    "p3",
-    "bms:10k"
-   ]
-  ],
-  "combos": [
-   "NKTR-214 combination therapy"
-  ],
-  "mech": "investigational immuno-stimulatory therapy designed to selectively expand specific cancer-fighting T cells and natural killer cells directly in the tumor micro-environment",
-  "mod": "cell",
-  "areaId": "onc",
-  "partner": "Nektar",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
-   "title": "10-K（截至 2021-12-31）",
-   "date": "2022-02-09",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "bms:10k"
- },
- {
-  "id": "bms.nivolumab.melanoma_adjuvant",
-  "co": "bms",
-  "aid": "bms.nivolumab",
-  "asset": "nivolumab",
-  "drug": "nivolumab",
-  "ind": "adjuvant melanoma",
-  "ikey": "melanoma|adjuvant",
-  "dis": "melanoma",
-  "phase": "p3",
-  "status": "unlisted",
-  "first": "2022-02-09",
-  "last": "2022-02-09",
-  "since": "2023-02-14",
-  "hist": [
-   [
-    "2022-02-09",
-    "p3",
-    "bms:10k"
-   ]
-  ],
-  "combos": [
-   "NKTR-214 combination therapy"
-  ],
-  "mech": "investigational immuno-stimulatory therapy designed to selectively expand specific cancer-fighting T cells and natural killer cells directly in the tumor micro-environment",
-  "mod": "cell",
-  "areaId": "onc",
-  "partner": "Nektar",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm",
-   "title": "10-K（截至 2021-12-31）",
-   "date": "2022-02-09",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "bms:10k"
- },
- {
-  "id": "bms.nivolumab.x_muscle_invasive_bladder_cancer",
-  "co": "bms",
-  "aid": "bms.nivolumab",
-  "asset": "nivolumab",
-  "drug": "nivolumab",
-  "ind": "muscle-invasive bladder cancer",
-  "ikey": "x:muscle_invasive_bladder_cancer",
   "phase": "p3",
   "status": "unlisted",
   "first": "2022-02-09",
@@ -11703,10 +11760,10 @@
   "series": "abbvie:10k"
  },
  {
-  "id": "abbvie.produodopa.x_parkinsons_advanced",
+  "id": "abbvie.vyalev.x_parkinsons_advanced",
   "co": "abbvie",
-  "aid": "abbvie.produodopa",
-  "asset": "Produodopa",
+  "aid": "abbvie.vyalev",
+  "asset": "Vyalev",
   "ind": "advanced Parkinson’s disease",
   "ikey": "x:parkinsons|advanced",
   "phase": "p3",
@@ -28960,10 +29017,10 @@
   "series": "regeneron:10q"
  },
  {
-  "id": "regeneron.regen_cov_casirivimab.x_covid_19_non_hospitalized_pre_post_exp",
+  "id": "regeneron.regen_cov.x_covid_19_non_hospitalized_pre_post_exp",
   "co": "regeneron",
-  "aid": "regeneron.regen_cov_casirivimab",
-  "asset": "REGEN-COV (casirivimab",
+  "aid": "regeneron.regen_cov",
+  "asset": "REGEN-COV",
   "ind": "COVID-19 treatment of non-hospitalized patients and pre-and post-exposure prophylaxis",
   "ikey": "x:covid_19_non_hospitalized_pre_post_expos",
   "phase": "filed",
@@ -28997,10 +29054,10 @@
   "series": "regeneron:10q"
  },
  {
-  "id": "regeneron.regen_cov_casirivimab.x_covid_19_hospitalized",
+  "id": "regeneron.regen_cov.x_covid_19_hospitalized",
   "co": "regeneron",
-  "aid": "regeneron.regen_cov_casirivimab",
-  "asset": "REGEN-COV (casirivimab",
+  "aid": "regeneron.regen_cov",
+  "asset": "REGEN-COV",
   "ind": "COVID-19 treatment of hospitalized patients",
   "ikey": "x:covid_19_hospitalized",
   "phase": "filed",
@@ -35290,29 +35347,47 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.milvexian.x_secondary_stroke_prevention",
+  "id": "bms.a_bms_bms_986177.x_secondary_stroke_prevention",
   "co": "bms",
-  "aid": "bms.milvexian",
-  "asset": "milvexianª",
-  "ind": "Secondary Stroke Prevention (SSP)#",
+  "aid": "bms.a_bms_bms_986177",
+  "asset": "milvexian",
+  "drug": "a_bms_bms_986177",
+  "ind": "Secondary Stroke Prevention#",
   "ikey": "x:secondary_stroke_prevention",
-  "phase": "p3",
-  "status": "unlisted",
+  "phase": "filed",
+  "status": "active",
   "first": "2023-02-14",
-  "last": "2023-02-14",
-  "since": "2024-02-13",
+  "last": "2026-02-11",
+  "since": "2023-02-14",
   "hist": [
    [
     "2023-02-14",
     "p3",
     "bms:10k"
+   ],
+   [
+    "2024-02-13",
+    "p3",
+    "bms:10k"
+   ],
+   [
+    "2025-02-12",
+    "p3",
+    "bms:10k"
+   ],
+   [
+    "2026-02-11",
+    "filed",
+    "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "cv",
+  "partner": "Johnson & Johnson",
   "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427223000046/bmy-20221231.htm",
-   "title": "10-K（截至 2022-12-31）",
-   "date": "2023-02-14",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
+   "title": "10-K（截至 2025-12-31）",
+   "date": "2026-02-11",
    "kind": "sec"
   },
   "conf": "A",
@@ -36087,22 +36162,27 @@
   "series": "abbvie:10k"
  },
  {
-  "id": "abbvie.produodopa.x_motor_fluctuations_parkinsons_advanced",
+  "id": "abbvie.vyalev.x_motor_fluctuations_parkinsons_advanced",
   "co": "abbvie",
-  "aid": "abbvie.produodopa",
-  "asset": "Produodopa",
+  "aid": "abbvie.vyalev",
+  "asset": "Vyalev",
   "ind": "treatment of motor fluctuations in adults with advanced Parkinson's disease",
   "ikey": "x:motor_fluctuations_parkinsons|advanced",
-  "phase": "filed",
+  "phase": "approved",
   "status": "approved",
   "first": "2023-02-17",
   "last": "2024-11-04",
-  "since": "2024-11-04",
+  "since": "2024-10-30",
   "hist": [
    [
     "2023-02-17",
     "filed",
     "abbvie:10k"
+   ],
+   [
+    "2024-10-30",
+    "approved",
+    "abbvie:8k"
    ],
    [
     "2024-11-04",
@@ -43053,18 +43133,19 @@
   "series": "beone:10k"
  },
  {
-  "id": "beone.tarlatamab_3.sclc",
+  "id": "beone.tarlatamab.sclc",
   "co": "beone",
-  "aid": "beone.tarlatamab_3",
-  "asset": "tarlatamab ^^",
-  "ind": "SCLC",
+  "aid": "beone.tarlatamab",
+  "asset": "Tarlatamab",
+  "drug": "tarlatamab",
+  "ind": "LS-SCLC",
   "ikey": "sclc",
   "dis": "sclc",
-  "phase": "p3",
+  "phase": "filed",
   "status": "unlisted",
   "first": "2023-02-27",
-  "last": "2024-02-26",
-  "since": "2026-02-26",
+  "last": "2026-12-08",
+  "since": "2026-12-09",
   "hist": [
    [
     "2023-02-27",
@@ -43075,26 +43156,53 @@
     "2024-02-26",
     "p3",
     "beone:10k"
+   ],
+   [
+    "2025-02-27",
+    "p3",
+    "beone:10k"
+   ],
+   [
+    "2025-08-06",
+    "filed",
+    "beone:8k"
+   ],
+   [
+    "2026-02-26",
+    "filed",
+    "beone:10k"
+   ],
+   [
+    "2026-12-08",
+    "filed",
+    "beone:pipeline-pdf"
    ]
   ],
   "regions": [
-   "China"
+   "China",
+   "Mainland China"
   ],
+  "trials": [
+   "DeLLphi-306"
+  ],
+  "mech": "DLL3 x CD3 BiTE®",
+  "mod": "ab",
   "areaId": "onc",
+  "partner": "Amgen",
   "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130824000014/bgne-20231231.htm",
-   "title": "10-K（截至 2023-12-31）",
-   "date": "2024-02-26",
-   "kind": "sec"
+   "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf",
+   "title": "BeOne-pipeline-4Nov26-Final-.pdf",
+   "date": "2026-12-08",
+   "kind": "company"
   },
   "conf": "A",
-  "series": "beone:10k"
+  "series": "beone:pipeline-pdf"
  },
  {
   "id": "beone.acapatamab.x_prostate_cancer",
   "co": "beone",
   "aid": "beone.acapatamab",
-  "asset": "acapatamab ^^",
+  "asset": "acapatamab",
   "ind": "Prostate cancer",
   "ikey": "x:prostate_cancer",
   "phase": "p1",
@@ -43126,7 +43234,7 @@
   "id": "beone.acapatamab.nsclc",
   "co": "beone",
   "aid": "beone.acapatamab",
-  "asset": "acapatamab ^^",
+  "asset": "acapatamab",
   "ind": "NSCLC",
   "ikey": "nsclc",
   "dis": "nsclc",
@@ -43191,7 +43299,7 @@
   "id": "beone.amg_427.aml",
   "co": "beone",
   "aid": "beone.amg_427",
-  "asset": "AMG 427 ^^",
+  "asset": "AMG 427",
   "ind": "AML",
   "ikey": "aml",
   "dis": "aml",
@@ -43275,7 +43383,7 @@
   "id": "beone.amg_199.x_gastric_cancer_gejc",
   "co": "beone",
   "aid": "beone.amg_199",
-  "asset": "AMG 199 ^^",
+  "asset": "AMG 199",
   "ind": "GC/GEJC",
   "ikey": "x:gastric_cancer_gejc",
   "phase": "p1",
@@ -46018,7 +46126,7 @@
   "status": "approved",
   "first": "2023-08-03",
   "last": "2025-08-01",
-  "since": "2025-08-01",
+  "since": "2025-02-04",
   "hist": [
    [
     "2023-08-03",
@@ -46036,19 +46144,19 @@
     "regeneron:8k"
    ],
    [
-    "2025-04-29",
-    "filed",
-    "regeneron:10q"
+    "2025-02-04",
+    "approved",
+    "regeneron:8k"
    ],
    [
-    "2025-08-01",
-    "filed",
+    "2025-04-29",
+    "approved",
     "regeneron:10q"
    ],
    [
     "2025-08-01",
     "approved",
-    "regeneron:8k"
+    "regeneron:10q"
    ]
   ],
   "mech": "Bispecific antibody targeting BCMA and CD3",
@@ -49532,12 +49640,12 @@
   "aid": "bms.a_bms_luspatercept",
   "asset": "luspatercept-aamt",
   "drug": "a_bms_luspatercept",
-  "ind": "A-Thalassemia",
+  "ind": "α-Thalassemia",
   "ikey": "x:thalassemia",
-  "phase": "p2",
-  "status": "unlisted",
+  "phase": "p1",
+  "status": "active",
   "first": "2024-02-13",
-  "last": "2025-02-12",
+  "last": "2026-02-11",
   "since": "2026-02-11",
   "hist": [
    [
@@ -49549,14 +49657,19 @@
     "2025-02-12",
     "p2",
     "bms:10k"
+   ],
+   [
+    "2026-02-11",
+    "p1",
+    "bms:10k"
    ]
   ],
   "mod": "ab",
   "areaId": "rare",
   "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm",
-   "title": "10-K（截至 2024-12-31）",
-   "date": "2025-02-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
+   "title": "10-K（截至 2025-12-31）",
+   "date": "2026-02-11",
    "kind": "sec"
   },
   "conf": "A",
@@ -49659,13 +49772,18 @@
   "ind": "1L NTD MDS Associated Anemia",
   "ikey": "x:ntd_mds_associated_anemia|1L",
   "phase": "p2",
-  "status": "unlisted",
+  "status": "active",
   "first": "2024-02-13",
-  "last": "2024-02-13",
-  "since": "2025-02-12",
+  "last": "2026-02-11",
+  "since": "2026-02-11",
   "hist": [
    [
     "2024-02-13",
+    "p2",
+    "bms:10k"
+   ],
+   [
+    "2026-02-11",
     "p2",
     "bms:10k"
    ]
@@ -49673,9 +49791,9 @@
   "mod": "ab",
   "areaId": "rare",
   "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm",
-   "title": "10-K（截至 2023-12-31）",
-   "date": "2024-02-13",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
+   "title": "10-K（截至 2025-12-31）",
+   "date": "2026-02-11",
    "kind": "sec"
   },
   "conf": "A",
@@ -49687,12 +49805,12 @@
   "aid": "bms.a_bms_luspatercept",
   "asset": "luspatercept-aamt",
   "drug": "a_bms_luspatercept",
-  "ind": "1L TD Myelofibrosis Associated Anemia",
+  "ind": "1L TD MF Associated Anemia",
   "ikey": "x:td_mf_associated_anemia|1L",
-  "phase": "p3",
-  "status": "unlisted",
+  "phase": "p2",
+  "status": "active",
   "first": "2024-02-13",
-  "last": "2025-02-12",
+  "last": "2026-02-11",
   "since": "2026-02-11",
   "hist": [
    [
@@ -49704,14 +49822,19 @@
     "2025-02-12",
     "p3",
     "bms:10k"
+   ],
+   [
+    "2026-02-11",
+    "p2",
+    "bms:10k"
    ]
   ],
   "mod": "ab",
   "areaId": "rare",
   "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm",
-   "title": "10-K（截至 2024-12-31）",
-   "date": "2025-02-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
+   "title": "10-K（截至 2025-12-31）",
+   "date": "2026-02-11",
    "kind": "sec"
   },
   "conf": "A",
@@ -50960,48 +51083,6 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.a_bms_bms_986177.x_secondary_stroke_prevention",
-  "co": "bms",
-  "aid": "bms.a_bms_bms_986177",
-  "asset": "milvexian",
-  "drug": "a_bms_bms_986177",
-  "ind": "Secondary Stroke Prevention#",
-  "ikey": "x:secondary_stroke_prevention",
-  "phase": "filed",
-  "status": "active",
-  "first": "2024-02-13",
-  "last": "2026-02-11",
-  "since": "2024-02-13",
-  "hist": [
-   [
-    "2024-02-13",
-    "p3",
-    "bms:10k"
-   ],
-   [
-    "2025-02-12",
-    "p3",
-    "bms:10k"
-   ],
-   [
-    "2026-02-11",
-    "filed",
-    "bms:10k"
-   ]
-  ],
-  "mod": "sm",
-  "areaId": "cv",
-  "partner": "Johnson & Johnson",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
-   "title": "10-K（截至 2025-12-31）",
-   "date": "2026-02-11",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "bms:10k"
- },
- {
   "id": "bms.anti_mtbr_tau_2.ad",
   "co": "bms",
   "aid": "bms.anti_mtbr_tau_2",
@@ -51061,35 +51142,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm",
    "title": "10-K（截至 2024-12-31）",
    "date": "2025-02-12",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "bms:10k"
- },
- {
-  "id": "bms.eif2b_activator.x_neuroscience",
-  "co": "bms",
-  "aid": "bms.eif2b_activator",
-  "asset": "eIF2B Activator",
-  "ind": "Neuroscience",
-  "ikey": "x:neuroscience",
-  "phase": "p1",
-  "status": "unlisted",
-  "first": "2024-02-13",
-  "last": "2024-02-13",
-  "since": "2025-02-12",
-  "hist": [
-   [
-    "2024-02-13",
-    "p1",
-    "bms:10k"
-   ]
-  ],
-  "areaId": "neuro",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm",
-   "title": "10-K（截至 2023-12-31）",
-   "date": "2024-02-13",
    "kind": "sec"
   },
   "conf": "A",
@@ -51365,44 +51417,6 @@
   ],
   "trials": [
    "CheckMate -816"
-  ],
-  "mod": "cell",
-  "areaId": "onc",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm",
-   "title": "10-K（截至 2023-12-31）",
-   "date": "2024-02-13",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "bms:10k"
- },
- {
-  "id": "bms.nivolumab.nsclc_1l_advanced",
-  "co": "bms",
-  "aid": "bms.nivolumab",
-  "asset": "nivolumab",
-  "drug": "nivolumab",
-  "ind": "first-line treatment of patients with metastatic NSCLC",
-  "ikey": "nsclc|1L,advanced",
-  "dis": "nsclc",
-  "phase": "p3",
-  "status": "unlisted",
-  "first": "2024-02-13",
-  "last": "2024-02-13",
-  "since": "2025-02-12",
-  "hist": [
-   [
-    "2024-02-13",
-    "p3",
-    "bms:10k"
-   ]
-  ],
-  "combos": [
-   "Yervoy"
-  ],
-  "trials": [
-   "CheckMate -227"
   ],
   "mod": "cell",
   "areaId": "onc",
@@ -64220,7 +64234,7 @@
   "id": "bms.a_bms_xanomeline_trospium.x_schizophrenia",
   "co": "bms",
   "aid": "bms.a_bms_xanomeline_trospium",
-  "asset": "COBENFY",
+  "asset": "Cobenfy",
   "drug": "a_bms_xanomeline_trospium",
   "ind": "Schizophrenia",
   "ikey": "x:schizophrenia",
@@ -64898,10 +64912,10 @@
   "series": "abbvie:10q"
  },
  {
-  "id": "abbvie.produodopa.x_parkinsons_severe_motor_fluctuations_h",
+  "id": "abbvie.vyalev.x_parkinsons_severe_motor_fluctuations_h",
   "co": "abbvie",
-  "aid": "abbvie.produodopa",
-  "asset": "Produodopa",
+  "aid": "abbvie.vyalev",
+  "asset": "Vyalev",
   "ind": "treatment of advanced Parkinson's disease with severe motor fluctuations and hyperkinesia (excessive movement) or dyskinesia (involuntary movement)",
   "ikey": "x:parkinsons_severe_motor_fluctuations_hyp|advanced",
   "phase": "approved",
@@ -64930,10 +64944,10 @@
   "series": "abbvie:10q"
  },
  {
-  "id": "abbvie.produodopa.x_when_available_combinations_parkinsons",
+  "id": "abbvie.vyalev.x_when_available_combinations_parkinsons",
   "co": "abbvie",
-  "aid": "abbvie.produodopa",
-  "asset": "Produodopa",
+  "aid": "abbvie.vyalev",
+  "asset": "Vyalev",
   "ind": "and when available combinations of Parkinson's medicinal products have not given satisfactory results",
   "ikey": "x:when_available_combinations_parkinsons_m",
   "phase": "approved",
@@ -67043,7 +67057,7 @@
   "id": "bms.eif2b_activator.ad",
   "co": "bms",
   "aid": "bms.eif2b_activator",
-  "asset": "eIF2B Activator",
+  "asset": "eIF2b Activator",
   "ind": "Alzheimer's Disease",
   "ikey": "ad",
   "dis": "ad",
@@ -67215,7 +67229,7 @@
   "id": "bms.a_bms_xanomeline_trospium.x_adjunctive_schizophrenia",
   "co": "bms",
   "aid": "bms.a_bms_xanomeline_trospium",
-  "asset": "COBENFY",
+  "asset": "Cobenfy",
   "drug": "a_bms_xanomeline_trospium",
   "ind": "Adjunctive Schizophrenia",
   "ikey": "x:adjunctive_schizophrenia",
@@ -67247,7 +67261,7 @@
   "id": "bms.a_bms_xanomeline_trospium.x_psychosis_alzheimers",
   "co": "bms",
   "aid": "bms.a_bms_xanomeline_trospium",
-  "asset": "COBENFY",
+  "asset": "Cobenfy",
   "drug": "a_bms_xanomeline_trospium",
   "ind": "Psychosis in Alzheimer's Disease",
   "ikey": "x:psychosis_alzheimers",
@@ -68767,10 +68781,10 @@
   "series": "sanofi:20f"
  },
  {
-  "id": "sanofi.sp0287.x_prevention_influenza_covid_19_infectio",
+  "id": "sanofi.flublok.x_prevention_influenza_covid_19_infectio",
   "co": "sanofi",
-  "aid": "sanofi.sp0287",
-  "asset": "SP0287",
+  "aid": "sanofi.flublok",
+  "asset": "Flublok",
   "ind": "prevention of influenza and COVID-19 infections in individuals 50 years of age and older",
   "ikey": "x:prevention_influenza_covid_19_infections",
   "phase": "p1",
@@ -70533,10 +70547,10 @@
   "series": "sanofi:20f"
  },
  {
-  "id": "sanofi.sp0287.x_flu_covid_19",
+  "id": "sanofi.flublok.x_flu_covid_19",
   "co": "sanofi",
-  "aid": "sanofi.sp0287",
-  "asset": "SP0287",
+  "aid": "sanofi.flublok",
+  "asset": "Flublok",
   "ind": "flu+COVID-19",
   "ikey": "x:flu_covid_19",
   "phase": "p1",
@@ -74203,56 +74217,6 @@
   },
   "conf": "A",
   "series": "beone:10k"
- },
- {
-  "id": "beone.tarlatamab.sclc",
-  "co": "beone",
-  "aid": "beone.tarlatamab",
-  "asset": "Tarlatamab",
-  "drug": "tarlatamab",
-  "ind": "LS-SCLC",
-  "ikey": "sclc",
-  "dis": "sclc",
-  "phase": "filed",
-  "status": "unlisted",
-  "first": "2025-02-27",
-  "last": "2026-12-08",
-  "since": "2026-12-09",
-  "hist": [
-   [
-    "2025-02-27",
-    "p3",
-    "beone:10k"
-   ],
-   [
-    "2025-08-06",
-    "filed",
-    "beone:8k"
-   ],
-   [
-    "2026-12-08",
-    "p3",
-    "beone:pipeline-pdf"
-   ]
-  ],
-  "regions": [
-   "China"
-  ],
-  "trials": [
-   "DeLLphi-306"
-  ],
-  "mech": "DLL3 x CD3 BiTE®",
-  "mod": "ab",
-  "areaId": "onc",
-  "partner": "Amgen",
-  "src": {
-   "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf",
-   "title": "BeOne-pipeline-4Nov26-Final-.pdf",
-   "date": "2026-12-08",
-   "kind": "company"
-  },
-  "conf": "A",
-  "series": "beone:pipeline-pdf"
  },
  {
   "id": "beone.mat2ai.x_solid_tumors",
@@ -82593,35 +82557,6 @@
   "series": "bms:10q"
  },
  {
-  "id": "bms.reblozyl.x_thalassemia",
-  "co": "bms",
-  "aid": "bms.reblozyl",
-  "asset": "REBLOZYLª",
-  "ind": "α-Thalassemia",
-  "ikey": "x:thalassemia",
-  "phase": "p1",
-  "status": "active",
-  "first": "2026-02-11",
-  "last": "2026-02-11",
-  "since": "2026-02-11",
-  "hist": [
-   [
-    "2026-02-11",
-    "p1",
-    "bms:10k"
-   ]
-  ],
-  "areaId": "rare",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
-   "title": "10-K（截至 2025-12-31）",
-   "date": "2026-02-11",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "bms:10k"
- },
- {
   "id": "bms.golcadomide.x_follicular_lymphoma_1l",
   "co": "bms",
   "aid": "bms.golcadomide",
@@ -82651,10 +82586,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.chl_1l",
+  "id": "bms.nivolumab.chl_1l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "1L cHL",
   "ikey": "chl|1L",
   "dis": "chl",
@@ -82670,65 +82606,8 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
-   "title": "10-K（截至 2025-12-31）",
-   "date": "2026-02-11",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "bms:10k"
- },
- {
-  "id": "bms.reblozyl.x_ntd_mds_associated_anemia_1l",
-  "co": "bms",
-  "aid": "bms.reblozyl",
-  "asset": "REBLOZYLª",
-  "ind": "1L NTD MDS Associated Anemia",
-  "ikey": "x:ntd_mds_associated_anemia|1L",
-  "phase": "p2",
-  "status": "active",
-  "first": "2026-02-11",
-  "last": "2026-02-11",
-  "since": "2026-02-11",
-  "hist": [
-   [
-    "2026-02-11",
-    "p2",
-    "bms:10k"
-   ]
-  ],
-  "areaId": "rare",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
-   "title": "10-K（截至 2025-12-31）",
-   "date": "2026-02-11",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "bms:10k"
- },
- {
-  "id": "bms.reblozyl.x_td_mf_associated_anemia_1l",
-  "co": "bms",
-  "aid": "bms.reblozyl",
-  "asset": "REBLOZYLª",
-  "ind": "1L TD MF Associated Anemia",
-  "ikey": "x:td_mf_associated_anemia|1L",
-  "phase": "p2",
-  "status": "active",
-  "first": "2026-02-11",
-  "last": "2026-02-11",
-  "since": "2026-02-11",
-  "hist": [
-   [
-    "2026-02-11",
-    "p2",
-    "bms:10k"
-   ]
-  ],
-  "areaId": "rare",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
    "title": "10-K（截至 2025-12-31）",
@@ -82989,10 +82868,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.opdivo.chl_2l",
+  "id": "bms.nivolumab.chl_2l",
   "co": "bms",
-  "aid": "bms.opdivo",
-  "asset": "OPDIVOª",
+  "aid": "bms.nivolumab",
+  "asset": "nivolumab",
+  "drug": "nivolumab",
   "ind": "R/R cHL",
   "ikey": "chl|2L+",
   "dis": "chl",
@@ -83008,6 +82888,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "cell",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
@@ -83048,10 +82929,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.reblozyl.x_td_beta_thalassemia_associated_anemia",
+  "id": "bms.a_bms_luspatercept.x_td_beta_thalassemia_associated_anemia",
   "co": "bms",
-  "aid": "bms.reblozyl",
-  "asset": "REBLOZYLª",
+  "aid": "bms.a_bms_luspatercept",
+  "asset": "luspatercept-aamt",
+  "drug": "a_bms_luspatercept",
   "ind": "TD Beta-Thalassemia Associated Anemia",
   "ikey": "x:td_beta_thalassemia_associated_anemia",
   "phase": "approved",
@@ -83066,6 +82948,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "ab",
   "areaId": "rare",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
@@ -83403,7 +83286,7 @@
   "id": "bms.a_bms_xanomeline_trospium.x_adjunctive_bipolar_i_mania",
   "co": "bms",
   "aid": "bms.a_bms_xanomeline_trospium",
-  "asset": "COBENFY",
+  "asset": "Cobenfy",
   "drug": "a_bms_xanomeline_trospium",
   "ind": "Adjunctive Bipolar-I Mania",
   "ikey": "x:adjunctive_bipolar_i_mania",
@@ -83434,7 +83317,7 @@
   "id": "bms.a_bms_xanomeline_trospium.x_agitation_alzheimers",
   "co": "bms",
   "aid": "bms.a_bms_xanomeline_trospium",
-  "asset": "COBENFY",
+  "asset": "Cobenfy",
   "drug": "a_bms_xanomeline_trospium",
   "ind": "Agitation in Alzheimer's Disease",
   "ikey": "x:agitation_alzheimers",
@@ -83465,7 +83348,7 @@
   "id": "bms.a_bms_xanomeline_trospium.x_alzheimers_cognition",
   "co": "bms",
   "aid": "bms.a_bms_xanomeline_trospium",
-  "asset": "COBENFY",
+  "asset": "Cobenfy",
   "drug": "a_bms_xanomeline_trospium",
   "ind": "Alzheimer's Disease Cognition",
   "ikey": "x:alzheimers_cognition",
@@ -83496,7 +83379,7 @@
   "id": "bms.a_bms_xanomeline_trospium.x_bipolar_i_mania",
   "co": "bms",
   "aid": "bms.a_bms_xanomeline_trospium",
-  "asset": "COBENFY",
+  "asset": "Cobenfy",
   "drug": "a_bms_xanomeline_trospium",
   "ind": "Bipolar-I Mania",
   "ikey": "x:bipolar_i_mania",
@@ -83527,7 +83410,7 @@
   "id": "bms.a_bms_xanomeline_trospium.x_autism_irritability_pediatric",
   "co": "bms",
   "aid": "bms.a_bms_xanomeline_trospium",
-  "asset": "COBENFY",
+  "asset": "Cobenfy",
   "drug": "a_bms_xanomeline_trospium",
   "ind": "Pediatric Autism Irritability",
   "ikey": "x:autism_irritability|pediatric",
@@ -89471,10 +89354,10 @@
   "series": "sanofi:20f"
  },
  {
-  "id": "sanofi.sp0287.x_fluzone_hd_nuvaxovid_flu_covid_19",
+  "id": "sanofi.flublok.x_fluzone_hd_nuvaxovid_flu_covid_19",
   "co": "sanofi",
-  "aid": "sanofi.sp0287",
-  "asset": "SP0287",
+  "aid": "sanofi.flublok",
+  "asset": "Flublok",
   "ind": "Fluzone HD+Nuvaxovid Flu+COVID-19",
   "ikey": "x:fluzone_hd_nuvaxovid_flu_covid_19",
   "phase": "p1",
@@ -89500,10 +89383,10 @@
   "series": "sanofi:20f"
  },
  {
-  "id": "sanofi.sp0287.x_flublok_nuvaxovid_flu_covid_19",
+  "id": "sanofi.flublok.x_flublok_nuvaxovid_flu_covid_19",
   "co": "sanofi",
-  "aid": "sanofi.sp0287",
-  "asset": "SP0287",
+  "aid": "sanofi.flublok",
+  "asset": "Flublok",
   "ind": "Flublok+Nuvaxovid Flu+COVID-19",
   "ikey": "x:flublok_nuvaxovid_flu_covid_19",
   "phase": "p1",
@@ -95853,40 +95736,6 @@
   },
   "conf": "A",
   "series": "gilead:10k"
- },
- {
-  "id": "beone.tarlatamab_2.sclc",
-  "co": "beone",
-  "aid": "beone.tarlatamab_2",
-  "asset": "Tarlatamab ^",
-  "ind": "SCLC",
-  "ikey": "sclc",
-  "dis": "sclc",
-  "phase": "p3",
-  "status": "active",
-  "first": "2026-02-26",
-  "last": "2026-02-26",
-  "since": "2026-02-26",
-  "hist": [
-   [
-    "2026-02-26",
-    "p3",
-    "beone:10k"
-   ]
-  ],
-  "regions": [
-   "Mainland China"
-  ],
-  "areaId": "onc",
-  "partner": "Amgen",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm",
-   "title": "10-K（截至 2025-12-31）",
-   "date": "2026-02-26",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "beone:10k"
  },
  {
   "id": "beone.sonrotoclax.x_tn_chronic_lymphocytic_leukemia_small_",
@@ -118231,7 +118080,7 @@
   "id": "merck.a_merck_mk_8591d.x_hiv_1_infection",
   "co": "merck",
   "aid": "merck.a_merck_mk_8591d",
-  "asset": "MK-8591B",
+  "asset": "islatravir",
   "drug": "a_merck_mk_8591d",
   "ind": "HIV-1 Infection",
   "ikey": "x:hiv_1_infection",

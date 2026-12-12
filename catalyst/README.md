@@ -45,6 +45,7 @@ python3 cat.py pull-pyramid ../disease_pyramid/dist/disease_pyramid.html   # 只
 python3 cat.py sync-registry ..                  # 看板公司清单并入股票清单；没对上金字塔的公司按名字补对照
 python3 cat.py pull-dashboard ..                 # 看板公司清单、财报摘要、产品拆分，金字塔管线记录
 python3 robot/patrol.py                          # 内容巡检机器人（需要 playwright + chromium）
+python3 robot/audit.py                           # 静态排查（不开浏览器，build 之后跑）
 python3 cat.py discover ctgov                    # 需联网：三期 / 已申报却没有揭晓的药，按药名找 III 期试验（登记推算，C 级）
 python3 cat.py pull-funding ../agent/funding/out/funding.json   # 资金层：现金跑道、融资、市值（“公司”页）
 python3 cat.py judge-brief / import-precedents out.json --by Claude    # 先例
@@ -66,6 +67,10 @@ python3 tests/walk_nav.py                    # 导航走查：每个页面、面
   （按公司类型规定该有哪些栏目；三期和已申报的药要有接下来的揭晓；药要有适应证等）找出错误、缺失、过期。
   近四季营收折合不到 5000 万美元（`prod_min_revenue_musd`，还没有产品上市）的公司，没有产品拆分只记“信息”，不算缺失。只报告不改数据：
   `dist/inspect_report.md`（完整）和 GitHub 上带 `content-check` 标签的“内容巡检”issue（每天覆盖成最新一份）。补数据时以它为清单。
+- 静态排查 `robot/audit.py`：不开浏览器，直接读 `dist/catalysts.json`，每家公司、每个药、每个产品都过一遍（巡检机器人每家只抽几个），
+  按“计算 / 渲染”“材料没找到”“材料不全”“提示”归类计数：三期 / 已申报药没有接下来的揭晓、财报产品对不上药（缺商品名 ↔ 通用名）、
+  治疗方案混进药物清单、资产名残留商标符号或半个括号、药物库阶段落后于公司申报、研发代号标成已上市等。
+  写 `dist/audit_report.md`（分类计数表放进“内容巡检”issue）和 `dist/audit_report.json`。“计算 / 渲染”类应为 0，出现就是代码回归。
 
 ## 自动补的两类揭晓
 - 公司指引（`from: guidance`，B 级）：公司自己说“预计何时出数据 / 递交 / 审批”。两处来源：业绩公告里的里程碑

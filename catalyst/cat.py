@@ -184,7 +184,8 @@ class Ctx:
         self.drugs = {}
         for r in self.ent["r"]:
             self.drugs[r["id"]] = {"name": r["name"], "en": r.get("en"), "mod": r.get("mod"), "targets": list(r.get("targets") or []),
-                                   "cos": [c["c"] for c in (r.get("cos") or [])], "phase": r.get("phase"), "inds": r.get("inds") or []}
+                                   "cos": [c["c"] for c in (r.get("cos") or [])], "phase": r.get("phase"), "inds": r.get("inds") or [],
+                                   "kind": r.get("kind")}
         for k, v in self.cln["drugs"].items():
             self.drugs.setdefault(k, {"name": v["name"], "en": v.get("en"), "mod": v.get("mod"), "targets": [], "cos": [c["c"] for c in v.get("cos", [])], "phase": v.get("phase")})
         for k, v in self.mech["drugs"].items():
@@ -1294,7 +1295,8 @@ def pipeline_of(cx, t):
     cos = set(t.get("pyr") or []) | {c for c, tid in cx.co2t.items() if tid == t["id"]}
     assets = []
     for did, d in cx.drugs.items():
-        if cos & set(d.get("cos") or []) and d.get("phase") in PH_ORDER:
+        # 金字塔里按试验整理的“治疗方案”（例如 CheckMate 816 的术前纳武利尤＋化疗）也是一种药物节点，但不是公司的一个药，不列
+        if cos & set(d.get("cos") or []) and d.get("phase") in PH_ORDER and d.get("kind") != "regimen":
             assets.append({"id": did, "n": d.get("name") or did, "ph": d["phase"], "m": cx.mech_of(did) or ""})
     assets.sort(key=lambda a: (PH_ORDER.index(a["ph"]), a["n"]))
     pipe = {ph: sum(1 for a in assets if a["ph"] == ph) for ph in PH_ORDER}
@@ -1330,8 +1332,31 @@ def coassets_of(cx, t, known):
     return {"xa": xa, "xu": xu} if xa else {}
 
 
+def asset_aliases(cx, t, assets):
+    """药物清单里的药，补上公司管线采集里归并到它的名字（商品名、代号）：财报产品按商品名列（Mounjaro、Opdivo），
+    药物库按通用名（tirzepatide、nivolumab），页面靠这些别名把产品和药连起来。写进每个资产的 al。"""
+    cos = list(t.get("pyr") or []) + sorted(c for c, tid in cx.co2t.items() if tid == t["id"] and c not in (t.get("pyr") or []))
+    by = {a["id"]: a for a in assets}
+    for c in cos:
+        for x in (cx.coassets.get(c) or {}).get("a", []):
+            a = by.get(x.get("drug"))
+            if not a:
+                continue
+            d = cx.drugs.get(a["id"]) or {}
+            have = {_namekey(n) for n in [a.get("n"), d.get("en")] + list(a.get("al") or [])}
+            for n in [x.get("n"), x.get("g")] + list(x.get("al") or []):
+                k = _namekey(n)
+                if len(k) >= 3 and k not in have:
+                    have.add(k)
+                    a.setdefault("al", []).append(n)
+    for a in assets:
+        if a.get("al"):
+            a["al"] = a["al"][:8]
+
+
 def ticker_json(cx, t):
     o = dict({k: t.get(k) for k in ("id", "name", "en", "codes", "group", "watch", "dash", "cat")}, **pipeline_of(cx, t))
+    asset_aliases(cx, t, o.get("assets") or [])
     o.update(coassets_of(cx, t, {a["id"] for a in o.get("assets") or []}))
     return o
 
@@ -1677,7 +1702,7 @@ def cmd_discover(args):
     from adapters import ctgov
     cx = Ctx(args.today)
     old = cx.discovered or {}
-    if old.get("at") and not args.force and (cx.today - d(old["at"])).days < args.max_age:
+    if old.get("at") and not args.force and old.get("v") == ctgov.DISCOVER_V and (cx.today - d(old["at"])).days < args.max_age:
         print("ClinicalTrials.gov 检索快照是 %s 的，不到 %d 天，不重查（--force 强制）" % (old["at"], args.max_age))
         return 0
     cx.discovered = {}
@@ -1721,7 +1746,8 @@ def cmd_pull_pyramid(args):
         index = args.paths[0]
         cln = load("data/_pyramid_clinical.json")
     pyr = _extract(index, "PYR")
-    keep = {"r": [{k: x.get(k) for k in ("id", "name", "en", "mod", "year", "phase", "targets", "cos", "inds")} for x in pyr["r"]],
+    keep = {"r": [dict({k: x.get(k) for k in ("id", "name", "en", "mod", "year", "phase", "targets", "cos", "inds")},
+                       **({"kind": "regimen"} if (x.get("research") or {}).get("kind") == "治疗方案" else {})) for x in pyr["r"]],
             "g": pyr["g"], "c": pyr["c"], "dl": pyr["dl"], "meta": pyr["meta"]}
     save("data/_pyramid_entities.json", keep, indent=None)
     print("已更新金字塔快照：试验 %d，药物 %d，靶点 %d，公司 %d，交易 %d（数据 %s）" % (len(cln["trials"]), len(keep["r"]), len(keep["g"]), len(keep["c"]), len(keep["dl"]), cln["meta"].get("dataVersion")))

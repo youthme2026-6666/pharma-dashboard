@@ -1,10 +1,11 @@
-# 核对报告（2026-12-10）
+# 核对报告（2026-12-12）
 
 ## 错误（必须修）：0
 
 ## 提醒：0
 
 ## 信息：52
+- `milvexian_librexia_af` LIBREXIA-AF 顶线：milvexian 房颤卒中预防 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
 - `t.maritime.readout` MARITIME 读出 — 时间未公布
 - `t.amaze.readout` AMAZE 读出 — 时间未公布
@@ -31,7 +32,7 @@
 - `t.artemide_lung03.readout` ARTEMIDE-Lung03 读出 — 时间未公布
 - `t.artemide_lung04.readout` ARTEMIDE-Lung04 读出 — 时间未公布
 - `t.tropion_lung14.readout` TROPION-Lung14 读出 — 时间未公布
-- `cagrisema_fda` CagriSema FDA 决定（肥胖） — 窗口只剩 21 天
+- `cagrisema_fda` CagriSema FDA 决定（肥胖） — 窗口只剩 19 天
 - `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `vanquish1` VANQUISH-1 顶线（VK2735 皮下每周，无糖尿病肥胖） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -50,10 +51,9 @@
 - `hrs7535_cn_dec` HRS-7535 片中国审批（成人 2 型糖尿病） — 时间未公布
 - `hrs9531_cn_dec_t2d` 瑞普泊肽（HRS9531）中国审批（成人 2 型糖尿病） — 时间未公布
 - `trenibote_us_resub` TrenibotE 回复 FDA 完全回应函（重新递交） — 时间未公布
-- `g.amgen.a_amgen_dazodalibep.readout.663b16` dazodalibep 数据读出（Sjögren’s patients with moderate-to-seve） — 窗口只剩 21 天
-- `g.sarepta.a_arrowhead_srp_1003.readout.cd0fb6` ARO-DM1 数据读出（DM1） — 窗口只剩 21 天
-- `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 21 天
-- `g.vertex.a_vertex_vx_670.readout.9bcc71` VX-670 数据读出（DM1） — 窗口只剩 21 天
-- `reg.NCT06052059` tulisokibart NCT06052059 读出（登记推算） — 窗口只剩 21 天
-- `earn.mdt.20272` 美敦力 2027 年二季报 — 窗口只剩 0 天
-- `earn.veev.20273` Veeva 2027 年三季报 — 窗口只剩 0 天
+- `milvexian_librexia_stroke` LIBREXIA-STROKE 顶线：milvexian 卒中二级预防 — 窗口只剩 19 天
+- `g.amgen.a_amgen_dazodalibep.readout.663b16` dazodalibep 数据读出（Sjögren’s patients with moderate-to-seve） — 窗口只剩 19 天
+- `g.sarepta.a_arrowhead_srp_1003.readout.cd0fb6` ARO-DM1 数据读出（DM1） — 窗口只剩 19 天
+- `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 19 天
+- `g.vertex.a_vertex_vx_670.readout.9bcc71` VX-670 数据读出（DM1） — 窗口只剩 19 天
+- `reg.NCT06052059` tulisokibart NCT06052059 读出（登记推算） — 窗口只剩 19 天

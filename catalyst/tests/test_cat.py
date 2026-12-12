@@ -333,6 +333,11 @@ class Guidance(unittest.TestCase):
         self.assertFalse(ctgov.matches(rec, ["VX-14"], ["Vertex"]))                     # 整词才算
         self.assertFalse(ctgov.matches(rec, ["VX-147"], ["Lilly"]))                     # 不是这家公司申办
         self.assertEqual(ctgov.usable_names(["15 mg", "once daily", "Rinvoq", "upadacitinib", "ABC"]), ["Rinvoq", "upadacitinib"])
+        lib = {"ints": ["Drug: Milvexian", "Drug: Apixaban"], "sponsor": "Janssen Research & Development, LLC", "collabs": ["Bristol-Myers Squibb"]}
+        self.assertTrue(ctgov.matches(lib, ["milvexian"], ["Bristol", "Myers", "Squibb"]))             # 合作方也算
+        self.assertTrue(ctgov.matches(lib, ["milvexian"], ["Johnson"]))                                # 强生的试验用 Janssen 申办
+        self.assertFalse(ctgov.matches(lib, ["milvexian"], ["Amgen"]))
+        self.assertEqual(ctgov.usable_names(["islatravir (", "MK-8591D"]), ["islatravir", "MK-8591D"])  # 截断的半个括号去掉
 
 
 class Results(unittest.TestCase):

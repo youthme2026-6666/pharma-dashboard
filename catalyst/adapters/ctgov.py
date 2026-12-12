@@ -83,8 +83,9 @@ def sync(cx, root, fixture=None, sleep=0.4):
 # ---------------- 按药名找 III 期试验（给“三期 / 已申报却没有登记揭晓”的药补登记推算的读出窗口） ----------------
 SEARCH = ("https://clinicaltrials.gov/api/v2/studies?query.intr={q}&filter.advanced={adv}&pageSize=50&format=json"
           "&fields=protocolSection.identificationModule,protocolSection.statusModule,protocolSection.designModule.phases,"
-          "protocolSection.sponsorCollaboratorsModule.leadSponsor,protocolSection.conditionsModule.conditions,"
+          "protocolSection.sponsorCollaboratorsModule,protocolSection.conditionsModule.conditions,"
           "protocolSection.armsInterventionsModule.interventions")
+DISCOVER_V = 2        # 检索规则版本：改了匹配规则就加 1，下一次每日任务不等 6 天直接重查（2：合作方、子公司名也算申办方）
 ACTIVE = ("RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION", "COMPLETED")
 NOISE = re.compile(r"\d+\s*(?:mg|µg|mcg|ml)\b|^(?:once|twice|daily|weekly|monthly|oral|tablet|injection|placebo)\b", re.I)
 
@@ -93,7 +94,7 @@ def usable_names(names):
     """药名里能拿去检索的：去掉剂量、给药频率这类词，太短的（≤3 个字符）不用。"""
     out = []
     for n in names:
-        n = (n or "").strip()
+        n = re.sub(r"\s*[(（][^()（）]*$", "", (n or "").strip())     # 抽取截断的“islatravir (”：半个括号会让检索返回 400
         if len(n) <= 3 or NOISE.search(n) or n.lower() in (x.lower() for x in out):
             continue
         out.append(n)
@@ -119,16 +120,23 @@ def parse_study(s):
             "pcd": pcd.get("date"), "pcd_type": pcd.get("type"), "updated": (st.get("lastUpdatePostDateStruct") or {}).get("date"),
             "phases": (ps.get("designModule") or {}).get("phases") or [],
             "sponsor": ((ps.get("sponsorCollaboratorsModule") or {}).get("leadSponsor") or {}).get("name"),
+            "collabs": [c.get("name") or "" for c in (ps.get("sponsorCollaboratorsModule") or {}).get("collaborators") or []][:6],
             "conds": ((ps.get("conditionsModule") or {}).get("conditions") or [])[:4], "ints": ints[:12]}
 
 
+# 登记上用子公司名申办的：强生的试验多写 Janssen；罗氏写 Genentech / Hoffmann-La Roche；默沙东写 Merck Sharp & Dohme
+SPONSOR_ALIASES = {"johnson": ["janssen"], "roche": ["genentech", "hoffmann"], "merck": ["msd"], "novo": ["nordisk"]}
+
+
 def matches(rec, names, sponsors):
-    """检索结果要真是这个药、这家公司：干预措施名里有这个药名（整词），申办方里有公司名的一个词（或公司没给名字时不看）。"""
+    """检索结果要真是这个药、这家公司：干预措施名里有这个药名（整词），申办方或合作方里有公司名的一个词（或公司没给名字时不看）。
+    合作方也算：共同开发的药（例如 milvexian 由强生申办、百时美施贵宝合作）登记上只有一家是申办方。"""
     blob = " | ".join(rec.get("ints") or []).lower()
     if not any(re.search(r"(?<![a-z0-9])%s(?![a-z0-9])" % re.escape(n.lower()), blob) for n in names):
         return False
-    sp = (rec.get("sponsor") or "").lower()
-    return not sponsors or any(s.lower() in sp for s in sponsors)
+    sp = " | ".join([rec.get("sponsor") or ""] + list(rec.get("collabs") or [])).lower()
+    words = [s.lower() for s in sponsors] + [a for s in sponsors for a in SPONSOR_ALIASES.get(s.lower(), [])]
+    return not sponsors or any(re.search(r"(?<![a-z])%s" % re.escape(w), sp) for w in words)
 
 
 def discover(targets, root, today, fixture=None, sleep=0.4):
@@ -161,7 +169,7 @@ def discover(targets, root, today, fixture=None, sleep=0.4):
                 time.sleep(sleep)
         if seen:
             out[t["drug"]] = sorted(seen.values(), key=lambda r: r["pcd"])[:4]
-    snap = {"at": today.isoformat(), "drugs": out, "errors": errors[:50]}
+    snap = {"at": today.isoformat(), "v": DISCOVER_V, "drugs": out, "errors": errors[:50]}
     with open(os.path.join(root, "data", "_ctgov_discover.json"), "w", encoding="utf-8") as f:
         json.dump(snap, f, ensure_ascii=False, indent=1)
     return snap

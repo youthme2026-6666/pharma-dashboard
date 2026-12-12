@@ -3505,11 +3505,39 @@
   "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"lisocabtagene maraleucel\",\"a\":\"treatment of adult patients with relapsed or refractory diffuse large B-cell lymphoma, primary mediastinal large B-cell lymphoma and follicular lymphoma grade 3B after two or more lines of systemic therapy\",\"b\":\"treatment of adult patients with relapsed or refractory FL after two or more lines of systemic therapy\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "7a168993",
+  "id": "e216ae1b",
   "type": "dup-indication?",
   "co": "bms",
   "aid": "bms.a_bms_luspatercept",
-  "title": "luspatercept-aamt：“Beta Thalassemia”（在研）和“A-Thalassemia”（未再列出）可能是同一个适应证",
+  "title": "luspatercept-aamt：“1L NTD MDS Associated Anemia”（在研）和“1L NTD Myelodysplastic Syndrome Associated Anemia”（未再列出）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2024-02-13",
+    "series": "bms:10k",
+    "quote": "REBLOZYLª --1L NTD MDS Associated Anemia --1L TD MF Associated Anemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm"
+   },
+   {
+    "date": "2025-02-12",
+    "series": "bms:10k",
+    "quote": "Additional Indications REBLOZYLª --1L NTD Myelodysplastic Syndrome Associated Anemia --1L TD Myelofibrosis Associated Anemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "luspatercept-aamt",
+   "a": "1L NTD MDS Associated Anemia",
+   "b": "1L NTD Myelodysplastic Syndrome Associated Anemia"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"luspatercept-aamt\",\"a\":\"1L NTD MDS Associated Anemia\",\"b\":\"1L NTD Myelodysplastic Syndrome Associated Anemia\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "cdfd8079",
+  "type": "dup-indication?",
+  "co": "bms",
+  "aid": "bms.a_bms_luspatercept",
+  "title": "luspatercept-aamt：“Beta Thalassemia”（在研）和“TD Beta-Thalassemia Associated Anemia”（已上市）可能是同一个适应证",
   "evidence": [
    {
     "date": "2022-07-27",
@@ -3518,19 +3546,19 @@
     "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000166/bmy-20220630.htm"
    },
    {
-    "date": "2024-02-13",
+    "date": "2026-02-11",
     "series": "bms:10k",
-    "quote": "REBLOZYLª --A-Thalassemia",
-    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm"
+    "quote": "REBLOZYLª --TD Beta-Thalassemia Associated Anemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
    }
   ],
   "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
   "pair": {
    "asset": "luspatercept-aamt",
    "a": "Beta Thalassemia",
-   "b": "A-Thalassemia"
+   "b": "TD Beta-Thalassemia Associated Anemia"
   },
-  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"luspatercept-aamt\",\"a\":\"Beta Thalassemia\",\"b\":\"A-Thalassemia\",\"by\":\"<确认人>\"}'"
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"luspatercept-aamt\",\"a\":\"Beta Thalassemia\",\"b\":\"TD Beta-Thalassemia Associated Anemia\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "c2915938",
@@ -3587,6 +3615,34 @@
    "b": "treatment in adult patients of anemia associated with non-transfusion-dependent beta thalassemia"
   },
   "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"luspatercept-aamt\",\"a\":\"Beta Thalassemia\",\"b\":\"treatment in adult patients of anemia associated with non-transfusion-dependent beta thalassemia\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "7a168993",
+  "type": "dup-indication?",
+  "co": "bms",
+  "aid": "bms.a_bms_luspatercept",
+  "title": "luspatercept-aamt：“Beta Thalassemia”（在研）和“α-Thalassemia”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-07-27",
+    "series": "bms:10q",
+    "quote": "Announced the withdrawal of the sBLA for Reblozyl for the treatment of anemia in adults with non-transfusion dependent beta thalassemia. We could not appropriately address the FDA's questions about the benefit-risk profile of Reblozyl in this patient population based on the current dataset from the ",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000166/bmy-20220630.htm"
+   },
+   {
+    "date": "2024-02-13",
+    "series": "bms:10k",
+    "quote": "REBLOZYLª --A-Thalassemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "luspatercept-aamt",
+   "a": "Beta Thalassemia",
+   "b": "α-Thalassemia"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"luspatercept-aamt\",\"a\":\"Beta Thalassemia\",\"b\":\"α-Thalassemia\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "bb8da81f",
@@ -3869,6 +3925,118 @@
   "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"luspatercept-aamt\",\"a\":\"low- or intermediate-risk MDS who require red blood cell transfusions\",\"b\":\"low and intermediate-risk MDS.\",\"by\":\"<确认人>\"}'"
  },
  {
+  "id": "535ffa92",
+  "type": "dup-indication?",
+  "co": "bms",
+  "aid": "bms.nivolumab",
+  "title": "nivolumab：“1L HCC”（未再列出）和“first-line treatment of adult patients with unresectable or advanced HCC”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-09",
+    "series": "bms:10k",
+    "quote": "--1L HCC",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm"
+   },
+   {
+    "date": "2025-04-24",
+    "series": "bms:10q",
+    "quote": "Opdivo + Yervoy | | | April 2025 | | | FDA approval of Opdivo + Yervoy as a first-line treatment of adult patients with unresectable or metastatic HCC.",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427225000091/bmy-20250331.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "nivolumab",
+   "a": "1L HCC",
+   "b": "first-line treatment of adult patients with unresectable or advanced HCC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"nivolumab\",\"a\":\"1L HCC\",\"b\":\"first-line treatment of adult patients with unresectable or advanced HCC\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "f0d11324",
+  "type": "dup-indication?",
+  "co": "bms",
+  "aid": "bms.nivolumab",
+  "title": "nivolumab：“1L Melanoma”（未再列出）和“Melanoma”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-09",
+    "series": "bms:10k",
+    "quote": "OPDIVOª + relatlimabª --1L Melanoma",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm"
+   },
+   {
+    "date": "2022-10-26",
+    "series": "bms:10q",
+    "quote": "Announced that results from the Phase III CheckMate -76K trial evaluating Opdivo in the adjuvant setting in patients with completely resected stage IIB or IIC melanoma demonstrated a statistically significant and clinically meaningful benefit in recurrence-free survival and the risk of recurrence or",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000196/bmy-20220930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "nivolumab",
+   "a": "1L Melanoma",
+   "b": "Melanoma"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"nivolumab\",\"a\":\"1L Melanoma\",\"b\":\"Melanoma\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "45492824",
+  "type": "dup-indication?",
+  "co": "bms",
+  "aid": "bms.nivolumab",
+  "title": "nivolumab：“1L Metastatic Melanoma”（已上市）和“Melanoma”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-09",
+    "series": "bms:10k",
+    "quote": "OPDIVOª --1L Metastatic Melanoma",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm"
+   },
+   {
+    "date": "2022-10-26",
+    "series": "bms:10q",
+    "quote": "Announced that results from the Phase III CheckMate -76K trial evaluating Opdivo in the adjuvant setting in patients with completely resected stage IIB or IIC melanoma demonstrated a statistically significant and clinically meaningful benefit in recurrence-free survival and the risk of recurrence or",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000196/bmy-20220930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "nivolumab",
+   "a": "1L Metastatic Melanoma",
+   "b": "Melanoma"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"nivolumab\",\"a\":\"1L Metastatic Melanoma\",\"b\":\"Melanoma\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "19e03265",
+  "type": "dup-indication?",
+  "co": "bms",
+  "aid": "bms.nivolumab",
+  "title": "nivolumab：“Adjuvant Melanoma”（未再列出）和“Melanoma”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-09",
+    "series": "bms:10k",
+    "quote": "--Adjuvant Melanoma",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm"
+   },
+   {
+    "date": "2022-10-26",
+    "series": "bms:10q",
+    "quote": "Announced that results from the Phase III CheckMate -76K trial evaluating Opdivo in the adjuvant setting in patients with completely resected stage IIB or IIC melanoma demonstrated a statistically significant and clinically meaningful benefit in recurrence-free survival and the risk of recurrence or",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000196/bmy-20220930.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "nivolumab",
+   "a": "Adjuvant Melanoma",
+   "b": "Melanoma"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"nivolumab\",\"a\":\"Adjuvant Melanoma\",\"b\":\"Melanoma\",\"by\":\"<确认人>\"}'"
+ },
+ {
   "id": "93d989da",
   "type": "dup-indication?",
   "co": "bms",
@@ -3897,16 +4065,44 @@
   "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"nivolumab\",\"a\":\"NSCLC\",\"b\":\"neoadjuvant treatment of patients with resectable NSCLC\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "19e03265",
+  "id": "994daefd",
   "type": "dup-indication?",
   "co": "bms",
   "aid": "bms.nivolumab",
-  "title": "nivolumab：“adjuvant melanoma”（未再列出）和“Melanoma”（在研）可能是同一个适应证",
+  "title": "nivolumab：“Neoadjuvant NSCLC”（未再列出）和“neoadjuvant treatment of patients with resectable NSCLC”（已上市）可能是同一个适应证",
   "evidence": [
    {
     "date": "2022-02-09",
     "series": "bms:10k",
-    "quote": "The Opdivo and NKTR-214 combination therapy is currently in Phase III clinical studies for metastatic melanoma, adjuvant melanoma, muscle-invasive bladder cancer and RCC.",
+    "quote": "--Neoadjuvant NSCLC",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm"
+   },
+   {
+    "date": "2024-02-13",
+    "series": "bms:10k",
+    "quote": "Japan's Ministry of Health, Labour and Welfare approval of Opdivo plus chemotherapy for the neoadjuvant treatment of patients with resectable NSCLC.",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "nivolumab",
+   "a": "Neoadjuvant NSCLC",
+   "b": "neoadjuvant treatment of patients with resectable NSCLC"
+  },
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"nivolumab\",\"a\":\"Neoadjuvant NSCLC\",\"b\":\"neoadjuvant treatment of patients with resectable NSCLC\",\"by\":\"<确认人>\"}'"
+ },
+ {
+  "id": "41d697d4",
+  "type": "dup-indication?",
+  "co": "bms",
+  "aid": "bms.nivolumab",
+  "title": "nivolumab：“Previously treated Metastatic Melanoma”（已上市）和“Melanoma”（在研）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2022-02-09",
+    "series": "bms:10k",
+    "quote": "--Previously treated Metastatic Melanoma",
     "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm"
    },
    {
@@ -3919,10 +4115,10 @@
   "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
   "pair": {
    "asset": "nivolumab",
-   "a": "adjuvant melanoma",
+   "a": "Previously treated Metastatic Melanoma",
    "b": "Melanoma"
   },
-  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"nivolumab\",\"a\":\"adjuvant melanoma\",\"b\":\"Melanoma\",\"by\":\"<确认人>\"}'"
+  "cmd": "add ruling --json '{\"co\":\"bms\",\"type\":\"same-indication\",\"asset\":\"nivolumab\",\"a\":\"Previously treated Metastatic Melanoma\",\"b\":\"Melanoma\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "adc7a84b",
@@ -6221,11 +6417,11 @@
   "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"Nex-z\",\"a\":\"Transthyretin (\"ATTR\") amyloidosis\",\"b\":\"Transthyretin amyloidosis with cardiomyopathy (\"ATTR-CM\")\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "6dc94d45",
+  "id": "eefcf090",
   "type": "dup-indication?",
   "co": "regeneron",
-  "aid": "regeneron.regen_cov_casirivimab",
-  "title": "REGEN-COV (casirivimab：“COVID-19 prevention”（未再列出）和“COVID-19 treatment of hospitalized patients”（在研）可能是同一个适应证",
+  "aid": "regeneron.regen_cov",
+  "title": "REGEN-COV：“COVID-19 prevention”（未再列出）和“COVID-19 treatment of hospitalized patients”（在研）可能是同一个适应证",
   "evidence": [
    {
     "date": "2022-02-07",
@@ -6242,18 +6438,18 @@
   ],
   "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
   "pair": {
-   "asset": "REGEN-COV (casirivimab",
+   "asset": "REGEN-COV",
    "a": "COVID-19 prevention",
    "b": "COVID-19 treatment of hospitalized patients"
   },
-  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"REGEN-COV (casirivimab\",\"a\":\"COVID-19 prevention\",\"b\":\"COVID-19 treatment of hospitalized patients\",\"by\":\"<确认人>\"}'"
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"REGEN-COV\",\"a\":\"COVID-19 prevention\",\"b\":\"COVID-19 treatment of hospitalized patients\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "509d34ab",
+  "id": "21796e1e",
   "type": "dup-indication?",
   "co": "regeneron",
-  "aid": "regeneron.regen_cov_casirivimab",
-  "title": "REGEN-COV (casirivimab：“COVID-19 treatment in hospitalized patients”（未再列出）和“COVID-19 treatment of hospitalized patients”（在研）可能是同一个适应证",
+  "aid": "regeneron.regen_cov",
+  "title": "REGEN-COV：“COVID-19 treatment in hospitalized patients”（未再列出）和“COVID-19 treatment of hospitalized patients”（在研）可能是同一个适应证",
   "evidence": [
    {
     "date": "2022-02-07",
@@ -6270,11 +6466,11 @@
   ],
   "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
   "pair": {
-   "asset": "REGEN-COV (casirivimab",
+   "asset": "REGEN-COV",
    "a": "COVID-19 treatment in hospitalized patients",
    "b": "COVID-19 treatment of hospitalized patients"
   },
-  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"REGEN-COV (casirivimab\",\"a\":\"COVID-19 treatment in hospitalized patients\",\"b\":\"COVID-19 treatment of hospitalized patients\",\"by\":\"<确认人>\"}'"
+  "cmd": "add ruling --json '{\"co\":\"regeneron\",\"type\":\"same-indication\",\"asset\":\"REGEN-COV\",\"a\":\"COVID-19 treatment in hospitalized patients\",\"b\":\"COVID-19 treatment of hospitalized patients\",\"by\":\"<确认人>\"}'"
  },
  {
   "id": "7a332b6b",
@@ -6617,7 +6813,7 @@
   "type": "dup-indication?",
   "co": "regeneron",
   "aid": "regeneron.linvoseltamab",
-  "title": "linvoseltamab：“Multiple myeloma (potentially pivotal study)”（未再列出）和“Multiple myeloma (pivotal study)”（在研）可能是同一个适应证",
+  "title": "linvoseltamab：“Multiple myeloma (potentially pivotal study)”（已上市）和“Multiple myeloma (pivotal study)”（在研）可能是同一个适应证",
   "evidence": [
    {
     "date": "2022-02-07",
@@ -6645,7 +6841,7 @@
   "type": "dup-indication?",
   "co": "regeneron",
   "aid": "regeneron.linvoseltamab",
-  "title": "linvoseltamab：“Multiple myeloma (potentially pivotal study)”（未再列出）和“Multiple myeloma”（已上市）可能是同一个适应证",
+  "title": "linvoseltamab：“Multiple myeloma (potentially pivotal study)”（已上市）和“Multiple myeloma”（已上市）可能是同一个适应证",
   "evidence": [
    {
     "date": "2022-02-07",
@@ -8740,6 +8936,87 @@
   "cmd": ""
  },
  {
+  "id": "aa654802",
+  "type": "regression",
+  "co": "bms",
+  "aid": "bms.a_bms_luspatercept",
+  "title": "luspatercept-aamt · 1L TD MF Associated Anemia：bms:10k 的 2025-02-12 写 p3，2026-02-11 写 p2",
+  "evidence": [
+   {
+    "date": "2024-02-13",
+    "series": "bms:10k",
+    "quote": "REBLOZYLª --1L NTD MDS Associated Anemia --1L TD MF Associated Anemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm"
+   },
+   {
+    "date": "2025-02-12",
+    "series": "bms:10k",
+    "quote": "Additional Indications REBLOZYLª --1L NTD Myelodysplastic Syndrome Associated Anemia --1L TD Myelofibrosis Associated Anemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm"
+   },
+   {
+    "date": "2026-02-11",
+    "series": "bms:10k",
+    "quote": "Additional Indications OPDIVOª --1L cHL REBLOZYLª --1L NTD MDS Associated Anemia --1L TD MF Associated Anemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "3c49f172",
+  "type": "regression",
+  "co": "bms",
+  "aid": "bms.a_bms_luspatercept",
+  "title": "luspatercept-aamt · α-Thalassemia：bms:10k 的 2025-02-12 写 p2，2026-02-11 写 p1",
+  "evidence": [
+   {
+    "date": "2024-02-13",
+    "series": "bms:10k",
+    "quote": "REBLOZYLª --A-Thalassemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm"
+   },
+   {
+    "date": "2025-02-12",
+    "series": "bms:10k",
+    "quote": "Additional Indications BREYANZI --Relapsed/Refractory Marginal Zone Lymphoma REBLOZYLª --A-Thalassemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm"
+   },
+   {
+    "date": "2026-02-11",
+    "series": "bms:10k",
+    "quote": "Additional Indications REBLOZYLª --α-Thalassemia",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
+  "id": "dd94b4f8",
+  "type": "regression",
+  "co": "bms",
+  "aid": "bms.nivolumab",
+  "title": "nivolumab · first-line treatment of patients with metastatic NSCLC：bms:10k 的 2022-02-09 写 approved，2024-02-13 写 p3",
+  "evidence": [
+   {
+    "date": "2022-02-09",
+    "series": "bms:10k",
+    "quote": "--1L NSCLC",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427222000051/bmy-20211231.htm"
+   },
+   {
+    "date": "2024-02-13",
+    "series": "bms:10k",
+    "quote": "Announced six-year results from the Phase III CheckMate -227 trial demonstrating long-term, durable survival benefits of Opdivo plus Yervoy compared to chemotherapy in the first-line treatment of patients with metastatic NSCLC, regardless of PD-L1 expression levels.",
+    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm"
+   }
+  ],
+  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
+  "cmd": ""
+ },
+ {
   "id": "55829c62",
   "type": "regression",
   "co": "bms",
@@ -10825,10 +11102,10 @@
   "title": "Tarlatamab · LS-SCLC（filed）在 2026-12-09 的清单里不见了，没看到终止的说法",
   "evidence": [
    {
-    "date": "2026-12-08",
-    "series": "beone:pipeline-pdf",
-    "quote": " DeLLphi-306 LS-SCLC",
-    "url": "https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf"
+    "date": "2025-02-27",
+    "series": "beone:10k",
+    "quote": "Amgen | | | Tarlatamab ^ | | | SCLC | | | Phase 3 | | | China",
+    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130825000031/bgne-20241231.htm"
    }
   ],
   "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
@@ -10899,27 +11176,6 @@
   "pair": {
    "asset": "pamiparib",
    "a": "maintenance therapy in patients with platinum-sensitive recurrent OC"
-  }
- },
- {
-  "id": "0b801c78",
-  "type": "unlisted",
-  "co": "beone",
-  "aid": "beone.tarlatamab_3",
-  "title": "tarlatamab ^^ · SCLC（p3）在 2026-02-26 的清单里不见了，没看到终止的说法",
-  "evidence": [
-   {
-    "date": "2024-02-26",
-    "series": "beone:10k",
-    "quote": "tarlatamab ^^ | | | SCLC | | | Phase 3 | | | China",
-    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130824000014/bgne-20231231.htm"
-   }
-  ],
-  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
-  "cmd": "",
-  "pair": {
-   "asset": "tarlatamab ^^",
-   "a": "SCLC"
   }
  },
  {
@@ -11214,27 +11470,6 @@
   "pair": {
    "asset": "luspatercept-aamt",
    "a": "1L NTD Myelodysplastic Syndrome Associated Anemia"
-  }
- },
- {
-  "id": "9e20766a",
-  "type": "unlisted",
-  "co": "bms",
-  "aid": "bms.a_bms_luspatercept",
-  "title": "luspatercept-aamt · 1L TD Myelofibrosis Associated Anemia（p3）在 2026-02-11 的清单里不见了，没看到终止的说法",
-  "evidence": [
-   {
-    "date": "2025-02-12",
-    "series": "bms:10k",
-    "quote": "Additional Indications REBLOZYLª --1L NTD Myelodysplastic Syndrome Associated Anemia --1L TD Myelofibrosis Associated Anemia",
-    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm"
-   }
-  ],
-  "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
-  "cmd": "",
-  "pair": {
-   "asset": "luspatercept-aamt",
-   "a": "1L TD Myelofibrosis Associated Anemia"
   }
  },
  {
@@ -12976,35 +13211,6 @@
   "cmd": ""
  },
  {
-  "id": "7f00e206",
-  "type": "source-conflict",
-  "co": "regeneron",
-  "aid": "regeneron.linvoseltamab",
-  "title": "linvoseltamab · Multiple myeloma：2025-08-01 几个来源说法不同（regeneron:10q filed；regeneron:8k approved）",
-  "evidence": [
-   {
-    "date": "2023-08-03",
-    "series": "regeneron:10q",
-    "quote": "Linvoseltamab(f) (REGN5458) Bispecific antibody targeting BCMA and CD3 | | | | | | –Multiple myeloma(c)(e)",
-    "url": "https://www.sec.gov/Archives/edgar/data/872589/000180422023000023/regn-20230630.htm"
-   },
-   {
-    "date": "2023-11-02",
-    "series": "regeneron:10q",
-    "quote": "Linvoseltamab(f) (REGN5458) Bispecific antibody targeting BCMA and CD3 | | | | | | –Multiple myeloma(c)(e)",
-    "url": "https://www.sec.gov/Archives/edgar/data/872589/000180422023000031/regn-20230930.htm"
-   },
-   {
-    "date": "2025-04-29",
-    "series": "regeneron:10q",
-    "quote": "Lynozyfic (linvoseltamab)(f) (REGN5458) Bispecific antibody targeting BCMA and CD3 | | | | | | –Multiple myeloma (pivotal study)(c)(e) –Earlier (pre-malignant) multiple myeloma –Monoclonal gammopathy of undetermined significance (\"MGUS\") –Light chain amyloidosis (\"ALA\") (Phase 1/2) | | | | | | –Mult",
-    "url": "https://www.sec.gov/Archives/edgar/data/872589/000180422025000022/regn-20250331.htm"
-   }
-  ],
-  "suggest": "以完整清单为准；需要的话忽略错的那一行",
-  "cmd": ""
- },
- {
   "id": "10cc5115",
   "type": "quality",
   "co": "abbvie",
@@ -13440,7 +13646,7 @@
   "id": "14d69936",
   "type": "quality",
   "co": "bms",
-  "title": "bms:10k 2023-02-14：行数从上一份的 178 条降到 83 条",
+  "title": "bms:10k 2023-02-14：行数从上一份的 176 条降到 83 条",
   "evidence": [
    {
     "date": "2023-02-14",
