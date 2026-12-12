@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>药城检索 · 问一个问题</title>
+<meta name="claude:search" content="药城检索层原型：一个输入框同时认中文名、英文通用名、品牌名、研发代号、公司简称和股票代码，再把「一组对象 × 一个方面」的问题（比如 GLP-1 销售、ADC 乳腺癌进展、康方读出）拆成条件，从财报、管线、催化剂和结果页里拼出回答页。附名录体检页，列出重复条目、撞名和没认出来的产品。浅色看板风格。">
+<style>
+/* 看板同一套浅色语言：摘要句 → 指标卡 → 图 → 明细；每个面板一句说明 */
+/*THEME*/
+:root{--fg:var(--color-fg);--muted:var(--color-fg-muted);--sec:var(--cds-text-secondary);--line:var(--color-border-line);
+  --bg:var(--color-bg);--panel:var(--color-panel);--soft:color-mix(in srgb,var(--color-fg) 4%,transparent);
+  --ok:var(--color-ok);--bad:var(--color-bad);--warn:var(--cds-chart-categorical-4);--grid:var(--cds-chart-grid);
+  --c1:var(--cds-chart-categorical-1);--c2:var(--cds-chart-categorical-2);--c3:var(--cds-chart-categorical-3);--c4:var(--cds-chart-categorical-4);
+  --c5:var(--cds-chart-categorical-5);--c6:var(--cds-chart-categorical-6);--c7:var(--cds-chart-categorical-7);--c8:var(--cds-chart-categorical-8);
+  --cap:var(--cds-font-size-caption);--body:var(--cds-font-size-body);--h:var(--cds-font-size-heading);--r:var(--cds-radius);--gap:var(--cds-gap-lg);
+  --sans:var(--font-anthropic-sans);--serif:var(--font-anthropic-serif)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--body)/1.55 var(--sans);overflow-x:clip}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:84rem;margin:0 auto;padding:20px 16px 56px;display:grid;gap:var(--gap)}
+.en{color:var(--muted);font-weight:400;margin-left:.35em}
+.muted{color:var(--muted)}.sec{color:var(--sec)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.crumb{font-size:var(--cap);color:var(--sec)}.crumb a{color:inherit}
+h1{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin:4px 0 0}
+h1 .en{font-family:var(--serif);font-size:1.05rem}
+.lede{margin:6px 0 0;max-width:62rem;font-size:.875rem;line-height:1.6}
+.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs a{text-decoration:none;border-radius:999px;padding:6px 14px;font-size:var(--cap);color:var(--sec)}
+.tabs a[aria-current=page]{background:var(--fg);color:var(--bg)}
+</style>
+<header class="top">
+  <div>
+    <div class="crumb"><a href="../">药城首页</a> · 检索（临时版，数据截至 <span id="asof">—</span>）</div>
+    <h1>问一个问题<span class="en">Search &amp; ask</span></h1>
+    <p class="lede">一个输入框：先认出你说的是哪个药、哪类药、哪个病、哪家公司，再看你想知道哪一方面（销售、进展、读出、结果、交易），从财报、管线、催化剂和结果页里拼出回答。</p>
+  </div>
+  <nav class="tabs" aria-label="页面"><a href="#ask" data-tab="ask">检索</a><a href="#health" data-tab="health">名录体检</a></nav>
+</header>
+
+<style>
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px;position:relative}
+.qrow{display:flex;gap:8px}
+.qrow input{flex:1;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);min-height:44px}
+.qrow input:focus{outline:2px solid var(--c1);outline-offset:1px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:0 14px;cursor:pointer;font-size:var(--cap);min-height:44px;color:var(--sec)}
+.btn:hover{border-color:var(--sec);color:var(--fg)}
+.btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sug{position:absolute;left:16px;right:16px;top:66px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px #0000001f;z-index:5;max-height:22rem;overflow:auto}
+.sug button{display:grid;grid-template-columns:5.5rem 1fr auto;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 12px;cursor:pointer}
+.sug button:hover,.sug button.on{background:var(--soft)}
+.sug .k{font-size:var(--cap);color:var(--muted)}
+.sug .via{font-size:var(--cap);color:var(--sec);text-align:right}
+.parse{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:var(--cap);color:var(--sec)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;background:var(--panel);font-size:var(--cap);white-space:nowrap}
+.chip b{font-weight:600;color:var(--fg)}
+.chip .x{border:0;background:none;cursor:pointer;color:var(--muted);width:20px;height:20px;border-radius:50%;line-height:1}
+.chip .x:hover{background:var(--soft);color:var(--fg)}
+.chip.f{border-color:color-mix(in srgb,var(--c1) 40%,transparent)}
+.chip.alt{border-style:dashed;cursor:pointer;padding-right:10px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;font-size:var(--cap);color:var(--sec);align-items:center}
+.ex button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;cursor:pointer;font-size:var(--cap);color:var(--sec)}
+.ex button:hover{color:var(--fg);border-color:var(--sec)}
+.left{font-size:var(--cap);color:var(--warn)}
+</style>
+<section class="ask" aria-label="检索">
+  <div class="qrow"><input id="q" type="search" autocomplete="off" placeholder="药名、代号、品牌、公司、疾病、靶点，或「GLP-1 销售」「ADC 乳腺癌 进展」「康方 读出」　按 / 聚焦" aria-label="检索"><button class="btn" id="save" title="存成专题，下次一点就看">存成专题</button></div>
+  <div class="sug" id="sug" hidden></div>
+  <div class="parse" id="parse"></div>
+  <div class="ex" id="ex"></div>
+</section>
+
+<style>
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:6px}
+.ph h2{margin:0;font-size:var(--h);font-weight:600}.ph h2 .en{font-size:var(--cap)}
+.note{font-size:var(--cap);color:var(--sec);margin:0 0 10px;line-height:1.6}
+.sum{font-size:.95rem;line-height:1.6;margin:0}
+.sum b{font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:6rem;display:flex;flex-direction:column;gap:2px;text-align:left;cursor:pointer}
+.kpi:hover{border-color:var(--sec)}
+.kpi .k{font-size:var(--cap);color:var(--sec)}
+.kpi .v{font-family:var(--serif);font-size:1.45rem;line-height:1.2}
+.kpi .v small{font-family:var(--sans);font-size:var(--cap);color:var(--sec);margin-left:4px}
+.kpi .s{font-size:var(--cap);color:var(--sec)}
+.ftabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line)}
+.ftabs button{border:0;background:none;padding:8px 14px;cursor:pointer;font-size:var(--body);color:var(--sec);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:40px}
+.ftabs button[aria-pressed=true]{color:var(--fg);border-bottom-color:var(--fg);font-weight:600}
+.ftabs button span{font-size:var(--cap);color:var(--muted);margin-left:4px;font-weight:400}
+table.t{width:100%;border-collapse:collapse;font-size:var(--cap)}
+table.t th{text-align:left;font-weight:500;color:var(--sec);border-bottom:1px solid var(--fg);padding:5px 6px;white-space:nowrap}
+table.t td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.ph-approved{color:var(--ok)}.ph-filed{color:var(--c6)}.ph-p3{color:var(--c1)}
+.pill{display:inline-block;border-radius:999px;padding:0 7px;font-size:var(--cap);border:1px solid var(--line);color:var(--sec);margin:1px 3px 1px 0;white-space:nowrap}
+.pill.approved{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);border-color:transparent}
+.pill.filed{background:color-mix(in srgb,var(--c6) 12%,transparent);color:var(--c6);border-color:transparent}
+.pill.p3{background:color-mix(in srgb,var(--c1) 12%,transparent);color:var(--c1);border-color:transparent}
+.pill.pos,.pill.approvedr{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);border-color:transparent}
+.pill.neg,.pill.crl{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);border-color:transparent}
+.empty{padding:16px;color:var(--sec);font-size:var(--cap);text-align:center;border:1px dashed var(--line);border-radius:var(--r)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--cap);color:var(--sec);margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:3px;border-radius:2px;display:inline-block}
+.tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px #0000001f;border-radius:var(--r);padding:8px 10px;font-size:var(--cap);z-index:20;display:none;max-width:22rem}
+.tip b{display:block;font-size:var(--body)}
+.tip table{border-collapse:collapse}.tip td{padding:1px 6px 1px 0}.tip td.n{text-align:right;font-variant-numeric:tabular-nums}
+.lk{border:0;background:none;padding:0;color:var(--sec);cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-size:var(--cap)}
+.lk:hover{color:var(--fg)}
+.nm{font-weight:600}
+.al{display:flex;flex-wrap:wrap;gap:4px}
+.al span{border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:var(--cap)}
+.al span i{font-style:normal;color:var(--muted);margin-left:4px}
+.hint{font-size:var(--cap);color:var(--sec);background:color-mix(in srgb,var(--c4) 10%,transparent);border-radius:var(--r);padding:8px 10px;line-height:1.6}
+.foot{font-size:var(--cap);color:var(--muted);line-height:1.7}
+</style>
+<main id="main"></main>
+<footer class="foot" id="foot"></footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+{
+'use strict';
+// ================================================================ 基础
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* key-start */
+const GREEK = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'epsilon', 'κ': 'kappa', 'λ': 'lambda', 'μ': 'mu', 'ω': 'omega' };
+const PUNCT = /[\s\-‐-―_.,·・/\\()（）\[\]【】'’‘"“”:：;；+®™©*、，。]+/g;
+// 和 names.py 的 key() 一模一样：全角转半角、小写、希腊字母转拉丁、去掉空格连字符标点
+function key(s) {
+  let t = String(s == null ? '' : s).normalize('NFKC').toLowerCase();
+  for (const g in GREEK) t = t.split(g).join(GREEK[g]);
+  return t.replace(PUNCT, '').replace(/([a-z])tm$/, '$1');
+}
+/* key-end */
+const CJK = /[㐀-鿿]/;
+const tip = $('#tip');
+function showTip(ev, html) { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = Math.min(ev.clientX + 14, innerWidth - 360) + 'px'; tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+
+const KIND = { drug: '药', asset: '在研资产', co: '公司', dis: '疾病', tgt: '靶点', cls: '一类药', mod: '形态', trial: '试验', facet: '想看' };
+const TYPE = { name_zh: '中文名', name_en: '英文名', inn: '通用名', brand: '品牌名', code: '研发代号', ticker: '股票代码', symbol: '基因符号', abbr: '简称', short: '简称', nick: '俗称', legacy: '旧名', alias: '别名', nct: '登记号', part: '名字的一部分' };
+const PHN = { approved: '已上市', filed: '已申报', p3: 'III 期', p2: 'II 期', p1: 'I 期', preclin: '临床前' };
+const PH_RANK = { approved: 0, filed: 1, p3: 2, p2: 3, p1: 4, preclin: 5 };
+const RES = { pos: '达标', neg: '未达标', mixed: '部分达标', approved: '获批', crl: '未获批', info: '已公布' };
+const CCY = { USD: '美元', CNY: '元', EUR: '欧元', GBP: '英镑', DKK: '丹麦克朗', CHF: '瑞士法郎', JPY: '日元', HKD: '港元' };
+const COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)', 'var(--c7)', 'var(--c8)'];
+// 方面词：数据驱动的回答页按这些切换
+const FACETS = {
+  overview: { n: '概览', w: ['概览', '全部', '情况', 'overview'] },
+  sales: { n: '销售', w: ['销售', '销售额', '销量', '收入', '营收', '卖得', '卖了', '放量', 'sales', 'revenue'] },
+  progress: { n: '进展', w: ['进展', '管线', '研发', '临床', '阶段', '获批', '上市', '适应症', '适应证', 'pipeline', 'progress', 'approval'] },
+  catalysts: { n: '读出', w: ['读出', '催化剂', '日程', '揭晓', '什么时候', '下一步', 'catalyst', 'catalysts', 'readout', 'pdufa'] },
+  results: { n: '结果', w: ['结果', '数据', '疗效', '成绩', '终点', 'hr', 'result', 'results', 'efficacy'] },
+  deals: { n: '交易', w: ['交易', '授权', '合作', 'bd', 'deal', 'deals', 'license'] },
+  names: { n: '名字', w: ['叫什么', '别名', '名字', '代号', 'alias', 'aliases'] },
+};
+const FACET_ORDER = ['overview', 'sales', 'progress', 'catalysts', 'results', 'deals', 'names'];
+
+let B, E = {}, KEYMAP = new Map(), ROWS = [], MAXK = 0, PIPE_BY = {}, EV_BY = {}, SALES_BY = {}, CO_ASSETS = {};
+function R(eid) { while (B.redirect[eid]) eid = B.redirect[eid]; return eid; }
+function ent(eid) { return E[R(eid)]; }
+const nm = eid => { const e = ent(eid); return e ? e.n : eid; };
+
+function prep() {
+  for (const e of B.ents) { E[e.i] = e; e.k = e.i.split(':')[0]; }
+  for (const [fid, f] of Object.entries(FACETS)) for (const w of f.w) addKey(w, 'facet:' + fid, w, 'facet');
+  for (const e of B.ents) for (const [t, typ] of e.a) addKey(t, e.i, t, typ);
+  // 资产的疾病：从管线行里补
+  for (const r of B.pipe) {
+    const id = R(r[0]); (PIPE_BY[id] = PIPE_BY[id] || []).push(r);
+    const e = E[id]; if (e && r[3]) { e.dis = e.dis || []; if (!e.dis.includes(r[3])) e.dis.push(r[3]); }
+    if (e && r[1]) { e.cos = e.cos || []; if (!e.cos.includes(r[1])) e.cos.push(r[1]); }
+  }
+  for (const v of B.ev) if (v[7]) (EV_BY[R(v[7])] = EV_BY[R(v[7])] || []).push(v);
+  for (const s of B.sales) if (s.e) (SALES_BY[R(s.e)] = SALES_BY[R(s.e)] || []).push(s);
+  for (const e of B.ents) if ((e.k === 'drug' || e.k === 'asset')) for (const c of e.cos || []) (CO_ASSETS[R(c)] = CO_ASSETS[R(c)] || []).push(e.i);
+}
+function addKey(text, eid, shown, typ) {
+  const k = key(text); if (!k) return;
+  if (!KEYMAP.has(k)) KEYMAP.set(k, []);
+  const arr = KEYMAP.get(k); if (!arr.some(x => x.eid === eid)) arr.push({ eid, text: shown, typ });
+  ROWS.push([k, eid, shown, typ]); if (k.length > MAXK) MAXK = Math.min(k.length, 40);
+}
+const TRANK = { name_zh: 0, name_en: 0, inn: 0, symbol: 0, facet: 0, brand: 1, code: 1, ticker: 1, nct: 1, abbr: 2, short: 2, nick: 2, legacy: 3, alias: 3, part: 4 };
+const KRANK = { drug: 0, cls: 1, tgt: 2, dis: 3, co: 4, mod: 5, asset: 6, trial: 7, facet: 8 };
+function sortHits(hs) {
+  // 先按叫法可靠程度，再按对象类别；药物库里的药永远排在管线原文资产前面
+  const hasDrug = hs.some(h => h.eid.startsWith('drug:') && (TRANK[h.typ] ?? 3) < 4);
+  return hs.slice().sort((a, b) => (hasDrug ? (a.eid.startsWith('asset:') ? 1 : 0) - (b.eid.startsWith('asset:') ? 1 : 0) : 0) || (TRANK[a.typ] ?? 3) - (TRANK[b.typ] ?? 3) || KRANK[a.eid.split(':')[0]] - KRANK[b.eid.split(':')[0]]);
+}
+
+// ================================================================ 第一层：认名字（联想）
+function edit(a, b, lim) {
+  if (Math.abs(a.length - b.length) > lim) return lim + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i), prev2 = null;
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      const c = a[i - 1] === b[j - 1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+      if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+      best = Math.min(best, cur[j]);
+    }
+    if (best > lim) return lim + 1;
+    prev2 = prev; prev = cur;
+  }
+  return prev[b.length];
+}
+function suggest(q, limit) {
+  const qk = key(q); if (!qk) return [];
+  const best = new Map();
+  const put = (row, tier, how) => {
+    const [k, eid, text, typ] = row; if (typ === 'facet') return;
+    const s = [tier, TRANK[typ] ?? 3, k.length];
+    const o = best.get(R(eid));
+    if (!o || s[0] < o.s[0] || (s[0] === o.s[0] && (s[1] < o.s[1] || (s[1] === o.s[1] && s[2] < o.s[2])))) best.set(R(eid), { eid: R(eid), text, typ, how, s });
+  };
+  for (const h of KEYMAP.get(qk) || []) put([qk, h.eid, h.text, h.typ], 0, '完全一致');
+  const short = qk.length < (CJK.test(q) ? 2 : 3);
+  if (!short) for (const row of ROWS) { if (row[0] !== qk && row[0].startsWith(qk)) put(row, 1, '开头一致'); else if (row[0] !== qk && row[0].includes(qk)) put(row, 2, '包含'); }
+  if (!best.size && !short) {
+    if (!CJK.test(q) && qk.length >= 5) { const lim = qk.length < 9 ? 1 : 2; for (const row of ROWS) if (Math.abs(row[0].length - qk.length) <= lim && edit(qk, row[0], lim) <= lim) put(row, 3, '拼写相近'); }
+    else if (CJK.test(q)) { const bg = s => { const o = new Set(); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; }; const qb = bg(qk); for (const row of ROWS) { if (!CJK.test(row[2])) continue; const kb = bg(row[0]); let n = 0; qb.forEach(x => kb.has(x) && n++); if (n / (qb.size + kb.size - n) >= .5) put(row, 3, '字面相近'); } }
+  }
+  return [...best.values()].filter(x => E[x.eid]).sort((a, b) => a.s[0] - b.s[0] || KRANK[E[a.eid].k] - KRANK[E[b.eid].k] || a.s[1] - b.s[1] || a.s[2] - b.s[2]).slice(0, limit || 8);
+}
+
+// ================================================================ 第二层：认问题（拆成 对象 × 方面）
+function parse(q) {
+  // 把一句话切成「单元」：拉丁词整词一个单元（连字符、数字留在词里），汉字一个字一个单元；
+  // 从左到右找能拼成名录里某个叫法的最长一串单元（所以「HER2 低表达」「礼来GLP-1销售」都能拆开）
+  const out = { items: [], facet: null, left: [] };
+  const units = [];
+  for (const m of String(q || '').match(/[㐀-鿿]|[^\s㐀-鿿]+/g) || []) { const k = key(m); if (k) units.push({ raw: m, k, cjk: CJK.test(m) }); }
+  let i = 0; const left = [];
+  while (i < units.length) {
+    let hit = null;
+    for (let j = Math.min(units.length, i + 14); j > i; j--) {
+      const k = units.slice(i, j).map(u => u.k).join('');
+      if (k.length < 2) continue;
+      const h = KEYMAP.get(k); if (h) { hit = [j, h]; break; }
+    }
+    if (hit) { const said = units.slice(i, hit[0]).map(u => u.raw).join(units[i].cjk ? '' : ' '); flushLeft(); take(out, hit[1], said); i = hit[0]; continue; }
+    const u = units[i];
+    if (u.cjk) {
+      // 中文没打全（「替尔泊」）：找以这串字开头、只对上一个对象的叫法
+      let got = null;
+      for (let j = i + 1; j < units.length && units[j].cjk; j++) {}
+      let end = i; while (end < units.length && units[end].cjk) end++;
+      for (let j = end; j >= i + 2 && !got; j--) {
+        const k = units.slice(i, j).map(x => x.k).join('');
+        const hs = []; for (const row of ROWS) if (row[3] !== 'facet' && row[0].startsWith(k) && row[0] !== k) hs.push({ eid: row[1], text: row[2], typ: row[3] });
+        const ids = new Set(hs.map(h => R(h.eid)));
+        if (ids.size === 1) got = [j, hs];
+      }
+      if (got) { flushLeft(); take(out, got[1], units.slice(i, got[0]).map(x => x.raw).join(''), '没打全，按开头补'); i = got[0]; continue; }
+    }
+    if (!u.cjk && u.k.length >= 3) {
+      const sgs = suggest(u.raw, 4), sg = sgs[0];
+      if (sg && sg.s[0] <= 3) { flushLeft(); take(out, sgs.filter(x => x.s[0] === sg.s[0]).map(x => ({ eid: x.eid, text: x.text, typ: x.typ })), u.raw, sg.how, true); i++; continue; }
+    }
+    left.push(u.raw); i++;
+  }
+  flushLeft();
+  function flushLeft() { if (left.length) { out.left.push(left.join('')); left.length = 0; } }
+  return out;
+}
+function take(out, hits, said, how, keepOrder) {
+  const hs = keepOrder ? hits : sortHits(hits);
+  const f = hs.find(h => h.eid.startsWith('facet:'));
+  if (f) { out.facet = f.eid.slice(6); return; }
+  const main = hs[0];
+  out.items.push({ eid: R(main.eid), via: main.text, typ: main.typ, said, how: how || '', alts: [...new Set(hs.slice(1).filter(h => h.typ !== 'part').map(h => R(h.eid)))].filter(x => x !== R(main.eid) && E[x]) });
+}
+
+// ================================================================ 一组对象
+function resolveSet(items) {
+  const by = {}; for (const it of items) { const k = E[it.eid].k; (by[k] = by[k] || []).push(E[it.eid]); }
+  const explicit = [...(by.drug || []), ...(by.asset || [])];
+  let pool = explicit.length ? explicit.slice() : null;
+  const why = [];
+  const filt = (name, fn) => { pool = (pool || B.ents.filter(e => e.k === 'drug' || e.k === 'asset')).filter(fn); why.push(name); };
+  if (by.tgt) filt('靶点', e => by.tgt.some(t => (e.tg || []).includes(t.i.slice(4))));
+  if (by.cls) filt('机制类', e => by.cls.some(c => e.cls === c.i.slice(4)));
+  if (by.mod) filt('形态', e => by.mod.some(m => m.i === 'mod:oral' ? e.oral : e.mod === m.i.slice(4) || (m.i === 'mod:na' && e.mod === 'na')));
+  if (by.dis) filt('疾病', e => by.dis.some(d => { const id = d.i.slice(4); return (e.dis || []).includes(id) || (e.subs || []).includes(id) || (d.parent && (e.subs || []).includes(id)); }));
+  if (by.co) {
+    if (!pool && !by.tgt && !by.cls && !by.mod && !by.dis) { pool = []; for (const c of by.co) for (const id of CO_ASSETS[c.i] || []) if (E[id] && !pool.includes(E[id])) pool.push(E[id]); why.push('公司'); }
+    else filt('公司', e => by.co.some(c => (e.cos || []).map(R).includes(c.i)));
+  }
+  const trials = by.trial || [];
+  return { by, pool: pool || [], why, trials, onlyCo: !!by.co && Object.keys(by).length === 1 };
+}
+const phRank = e => PH_RANK[topPhase(e)] ?? 9;
+function topPhase(e) {
+  let best = e.ph || null;
+  for (const r of PIPE_BY[e.i] || []) if (best == null || (PH_RANK[r[4]] ?? 9) < (PH_RANK[best] ?? 9)) best = r[4];
+  return best;
+}
+
+// ================================================================ 状态
+const S = { q: '', parsed: null, removed: new Set(), swap: {}, facet: null, tab: 'ask', open: null };
+function current() {
+  const p = S.parsed || { items: [], facet: null, left: [] };
+  const items = p.items.filter(it => !S.removed.has(it.eid)).map(it => S.swap[it.eid] ? Object.assign({}, it, { eid: S.swap[it.eid], swapped: true }) : it);
+  return { items, facet: S.facet || p.facet || 'overview', left: p.left };
+}
+function setQuery(q) {
+  S.q = q; S.parsed = parse(q); S.removed = new Set(); S.swap = {}; S.facet = null; S.open = null;
+  try { localStorage.setItem('yc-search-q', q); history.replaceState(null, '', (q ? '?q=' + encodeURIComponent(q) : location.pathname) + location.hash); } catch (e) { }
+  render();
+}
+
+// ================================================================ 渲染：输入区
+const EXAMPLES = ['替尔泊肽', 'Mounjaro', 'K药', 'MK-3475', 'AK112', 'GLP-1 销售', '替尔泊肽 司美格鲁肽 销售', 'ADC 乳腺癌 进展', 'HER2 低表达', 'PD-1×VEGF 读出', '康方 读出', '恒瑞', '9926', 'KRAS 结果', 'tirzepatid', '口服 GLP-1 进展'];
+function topics() { try { return JSON.parse(localStorage.getItem('yc-topics') || '[]'); } catch (e) { return []; } }
+function renderAsk() {
+  const ex = $('#ex'); const tp = topics();
+  ex.innerHTML = (tp.length ? '<span>我的专题：</span>' + tp.map(t => `<button data-q="${esc(t)}">★ ${esc(t)}</button>`).join('') + '<span style="width:100%"></span>' : '') + '<span>试试：</span>' + EXAMPLES.map(t => `<button data-q="${esc(t)}">${esc(t)}</button>`).join('');
+  const c = current(); const pe = $('#parse');
+  if (!S.q) { pe.innerHTML = '<span>输入后这里会显示我把你的话拆成了什么；拆错了可以点 × 去掉，或换成虚线里的另一种理解。</span>'; return; }
+  const chips = c.items.map(it => {
+    const e = E[it.eid];
+    const alts = (S.parsed.items.find(x => x.eid === it.eid || S.swap[x.eid] === it.eid) || it).alts || [];
+    return `<span class="chip"><span class="muted">${KIND[e.k]}</span><b>${esc(e.n)}</b>${it.via && key(it.via) !== key(e.n) ? `<span class="muted">← “${esc(it.said || it.via)}” 是${esc(TYPE[it.typ] || '别名')}${it.how ? '（' + it.how + '）' : ''}</span>` : ''}<button class="x" data-rm="${esc(it.eid)}" aria-label="去掉">×</button></span>`
+      + alts.slice(0, 3).map(a => `<span class="chip alt" data-swap="${esc(it.eid)}" data-to="${esc(a)}" title="换成这个理解">也可能是 ${KIND[E[a].k]} · ${esc(E[a].n)}</span>`).join('');
+  }).join('');
+  pe.innerHTML = '<span>我理解成：</span>' + (chips || '<span class="left">还没认出对象</span>') + `<span class="chip f"><span class="muted">想看</span><b>${FACETS[c.facet].n}</b>${S.parsed.facet || S.facet ? '' : '<span class="muted">（没说，先给概览）</span>'}</span>`
+    + (c.left.length ? `<span class="left">没认出来：${c.left.map(x => '“' + esc(x) + '”').join(' ')}</span>` : '');
+}
+
+// ================================================================ 渲染：回答页
+function fmtMoney(v, ccy) {
+  if (v == null || !isFinite(v)) return '—';
+  const a = Math.abs(v), u = CCY[ccy] || ccy || '';
+  return a >= 100 ? (v / 100).toFixed(a >= 1000 ? 0 : 1) + ' 亿' + u : v.toFixed(a >= 10 ? 0 : 1) + ' 百万' + u;
+}
+const sum4 = s => { const v = s.v.filter(x => x != null); return s.per === 'Q' ? v.slice(-4).reduce((a, b) => a + b, 0) : s.per === 'H' ? v.slice(-2).reduce((a, b) => a + b, 0) : v.slice(-1)[0] || 0; };
+const yoy = s => { const n = s.per === 'Q' ? 4 : s.per === 'H' ? 2 : 1, v = s.v; const a = v[v.length - 1], b = v[v.length - 1 - n]; return a != null && b ? a / b - 1 : null; };
+function evWin(v) {
+  const [, , s, e, p, , , , , , past] = v;
+  if (past) return (e || s);
+  if (p === 'D') return s; if (p === 'Q') return s.slice(0, 4) + ' Q' + Math.ceil(+s.slice(5, 7) / 3);
+  if (p === 'H') return s.slice(0, 4) + (+s.slice(5, 7) <= 6 ? ' 上半年' : ' 下半年'); if (p === 'Y') return s.slice(0, 4) + ' 年内';
+  return s.slice(0, 7) + (e && e.slice(0, 7) !== s.slice(0, 7) ? ' ~ ' + e.slice(0, 7) : '');
+}
+
+function gather(c) {
+  const st = resolveSet(c.items);
+  const ids = new Set(st.pool.map(e => e.i));
+  const coIds = (st.by.co || []).map(e => e.i);
+  const disIds = (st.by.dis || []).map(e => e.i.slice(4));
+  let sales = [];
+  for (const id of ids) for (const s of SALES_BY[id] || []) sales.push(s);
+  if (st.onlyCo) sales = B.sales.filter(s => coIds.includes(s.co));
+  let evs = [];
+  for (const id of ids) for (const v of EV_BY[id] || []) evs.push(v);
+  if (st.onlyCo) evs = evs.concat(B.ev.filter(v => !v[7] && v[9].some(x => coIds.includes(x))));
+  for (const t of st.trials) for (const v of B.ev) if (t.drug && v[7] === R('drug:' + t.drug) && !evs.includes(v) && (v[1].includes((t.n || '').split(' ')[0]))) evs.push(v);
+  if (disIds.length) evs = evs.filter(v => !v[8] || disIds.some(d => v[8] === d || d.startsWith(v[8] + ':')));
+  const today = B.asof;
+  const up = evs.filter(v => !v[10] && (v[3] || v[2]) >= today && ['read', 'reg'].includes(v[5])).sort((a, b) => a[2].localeCompare(b[2]));
+  const past = evs.filter(v => v[10] && ['read', 'reg'].includes(v[5])).sort((a, b) => (b[3] || b[2]).localeCompare(a[3] || a[2]));
+  const res = past.filter(v => v[14] && B.res[v[14]]).map(v => ({ v, r: B.res[v[14]] }));
+  const seen = new Set(); const res1 = res.filter(x => !seen.has(x.v[14]) && seen.add(x.v[14]));
+  const deals = B.deals.filter(d => d.e && ids.has(R(d.e)));
+  let pipe = []; for (const id of ids) for (const r of PIPE_BY[id] || []) pipe.push(r);
+  if (disIds.length) {
+    // 管线行多数没标疾病 id，只有适应证原文：用疾病的各种叫法去对原文
+    const toks = []; for (const d of st.by.dis) { const ds = [d].concat(d.parent && E['dis:' + d.parent] ? [E['dis:' + d.parent]] : []); for (const x of ds) for (const [t] of x.a) { const k = key(t); if (k.length >= 4 || CJK.test(t)) toks.push(k); const w = String(t).split(/\s+/)[0]; if (/^[A-Za-z]{5,}$/.test(w)) toks.push(key(w)); } }
+    pipe = pipe.filter(r => r[3] ? disIds.some(d => r[3] === d || d.startsWith(r[3] + ':')) : toks.some(k => key(r[2]).includes(k)));
+  }
+  const inds = B.inds.filter(x => ids.has(R(x[0])) && (!disIds.length || disIds.some(d => x[1] === d || d.startsWith(x[1] + ':'))));
+  return { st, ids, sales, up, past, res: res1, deals, pipe, inds };
+}
+
+function render() {
+  hideTip();
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.tab === S.tab ? 'page' : 'false'));
+  $('.ask').style.display = S.tab === 'ask' ? '' : 'none';
+  if (S.tab === 'health') { renderHealth(); return; }
+  renderAsk();
+  const main = $('#main'); const c = current();
+  if (!S.q) { main.innerHTML = startPage(); bindMain(); return; }
+  if (!c.items.length) { main.innerHTML = notFound(c); bindMain(); return; }
+  const g = gather(c);
+  const counts = { overview: '', sales: g.sales.length, progress: g.st.pool.length, catalysts: g.up.length, results: g.res.length, deals: g.deals.length, names: c.items.length };
+  const ml = c.items.map(it => E[it.eid]).filter(e => modLinks(e).length).slice(0, 4).map(e => `<span class="muted">${esc(e.n)}：</span>${modHtml(e)}`).join('　');
+  let h = `<section class="panel"><p class="sum">${summary(c, g)}</p>${ml ? `<p class="note" style="margin:8px 0 0">在各模块打开　${ml}</p>` : ''}</section>`;
+  h += `<nav class="ftabs" aria-label="方面">${FACET_ORDER.map(f => `<button data-facet="${f}" aria-pressed="${c.facet === f}">${FACETS[f].n}${counts[f] !== '' ? `<span>${counts[f]}</span>` : ''}</button>`).join('')}</nav>`;
+  h += ({ overview: viewOverview, sales: viewSales, progress: viewProgress, catalysts: viewCatalysts, results: viewResults, deals: viewDeals, names: viewNames }[c.facet])(c, g);
+  main.innerHTML = h; bindMain(); drawCharts();
+}
+
+function setName(c, g) {
+  const st = g.st, parts = [];
+  for (const it of c.items) parts.push(E[it.eid].n);
+  if (st.pool.length > 1 || !st.by.drug && !st.by.asset) return parts.join(' × ') + (st.pool.length ? `（${st.pool.length} 个药 / 资产）` : '');
+  return parts.join('、');
+}
+function summary(c, g) {
+  const st = g.st, n = st.pool.length;
+  if (!n && !g.sales.length) return `<b>${esc(setName(c, g))}</b>：名录认出来了，但库里没有对应的药或资产。`;
+  const ph = {}; for (const e of st.pool) { const p = topPhase(e); if (p) ph[p] = (ph[p] || 0) + 1; }
+  const T = salesTotal(g);
+  const parts = [`<b>${esc(setName(c, g))}</b>`];
+  if (n > 1) parts.push(`共 ${n} 个，已上市 ${ph.approved || 0}、已申报 ${ph.filed || 0}、III 期 ${ph.p3 || 0}`);
+  else if (n === 1) { const e = st.pool[0]; parts.push(`${PHN[topPhase(e)] || '阶段未知'}${(e.cos || []).length ? '，' + e.cos.slice(0, 3).map(nm).join('、') : ''}`); }
+  if (g.sales.some(s => s.e)) parts.push(`有单独销售披露的 ${new Set(g.sales.filter(s => s.e).map(s => R(s.e))).size} 个${T && T.v ? '，' + (CCY[T.ccy] || T.ccy) + '口径' + (T.per === 'Q' ? '近四季' : T.per === 'H' ? '近两个半年' : '最近一年') + '合计 ' + fmtMoney(T.v, T.ccy) : ''}`);
+  else if (g.st.onlyCo && T && T.v) parts.push(`报表产品拆分合计 ${fmtMoney(T.v, T.ccy)}（${T.per === 'Q' ? '近四季' : T.per === 'H' ? '近两个半年' : '最近一年'}）`);
+  parts.push(`未来有 ${g.up.length} 个读出 / 监管决定${g.up[0] ? '，最近的是「' + esc(g.up[0][1]) + '」（' + evWin(g.up[0]) + '）' : ''}`);
+  if (g.res.length) parts.push(`已揭晓结果 ${g.res.length} 个`);
+  return parts.join('；') + '。';
+}
+// 销售合计：优先美元；没有美元就用这组里最多的币种（只选公司时用公司报表全部拆分项）
+function salesTotal(g) {
+  const rows = g.st.onlyCo ? g.sales.filter(s => s.per === 'Q' || s.per === 'H' || s.per === 'Y') : g.sales.filter(s => s.e);
+  if (!rows.length) return null;
+  const cnt = {}; for (const s of rows) cnt[s.ccy] = (cnt[s.ccy] || 0) + 1;
+  const ccy = cnt.USD ? 'USD' : Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+  const xs = rows.filter(s => s.ccy === ccy); const per = xs.some(s => s.per === 'Q') ? 'Q' : xs.some(s => s.per === 'H') ? 'H' : 'Y';
+  return { v: xs.filter(s => s.per === per).reduce((a, s) => a + sum4(s), 0), ccy, per };
+}
+function kpi(k, v, unit, s, facet) { return `<button class="kpi" data-facet="${facet}"><span class="k">${k}</span><span class="v">${v}${unit ? `<small>${unit}</small>` : ''}</span><span class="s">${s || ''}</span></button>`; }
+function viewOverview(c, g) {
+  const st = g.st, ph = {}; for (const e of st.pool) { const p = topPhase(e); if (p) ph[p] = (ph[p] || 0) + 1; }
+  const T = salesTotal(g), tot = T ? T.v : 0, tccy = T ? T.ccy : 'USD';
+  const y1 = g.up.filter(v => v[2] <= String(+B.asof.slice(0, 4) + 1) + B.asof.slice(4));
+  let h = `<div class="kpis">${kpi('药 / 资产', st.pool.length, '个', `已上市 ${ph.approved || 0} · 已申报 ${ph.filed || 0} · III 期 ${ph.p3 || 0}`, 'progress')}
+    ${kpi('销售（' + (T && T.per === 'H' ? '近两个半年' : T && T.per === 'Y' ? '最近一年' : '近四季') + '）', tot ? fmtMoney(tot, tccy).replace(/ .*/, '') : '—', tot ? fmtMoney(tot, tccy).replace(/^[^ ]+ /, '') : '', g.st.onlyCo ? '公司报表产品拆分合计' : `${new Set(g.sales.filter(s => s.e).map(s => R(s.e))).size} 个有单独披露`, 'sales')}
+    ${kpi('未来 12 个月', y1.length, '个读出 / 决定', g.up[0] ? '最近：' + esc(g.up[0][1]).slice(0, 22) : '没有登记', 'catalysts')}
+    ${kpi('已揭晓结果', g.res.length, '个', `过去的读出和决定 ${g.past.length} 个`, 'results')}
+    ${kpi('交易', g.deals.length, '笔', '授权 / 合作', 'deals')}</div>`;
+  h += `<div class="grid2">${viewSales(c, g, true)}${viewCatalysts(c, g, true)}</div>`;
+  h += viewProgress(c, g, true);
+  return h;
+}
+
+// ---- 销售 ----
+let CHARTS = [];
+function viewSales(c, g, mini) {
+  const rows = g.sales.slice().sort((a, b) => sum4(b) - sum4(a));
+  let h = `<section class="panel"><div class="ph"><h2>销售<span class="en">Sales</span></h2>${mini ? '<button class="lk" data-facet="sales">看全部 →</button>' : ''}</div>
+    <p class="note">来自公司财报里的产品拆分，按报表里的产品名（多是品牌名）认到药上：同一个药的几个品牌会合在一起看。单位是报表币种，不换算。${g.st.onlyCo ? '只选了公司时，列出这家公司报表里的全部拆分项（有些是治疗领域合计）。' : ''}</p>`;
+  if (!rows.length) {
+    const noDisc = g.st.pool.filter(e => topPhase(e) === 'approved');
+    return h + `<div class="empty">这组里没有单独披露销售的产品。${noDisc.length ? `已上市的 ${noDisc.length} 个（${noDisc.slice(0, 6).map(e => esc(e.n)).join('、')}${noDisc.length > 6 ? ' 等' : ''}）公司没有拆分披露，或报表里的产品名还没认到药上（见「名录体检」）。` : ''}</div></section>`;
+  }
+  // 按币种和披露频率分开画：季度和年度不混在一条横轴上
+  const byCcy = {}; for (const s of rows) { const k = s.ccy + '|' + s.per; (byCcy[k] = byCcy[k] || []).push(s); }
+  const grpTot = k => byCcy[k].reduce((a, s) => a + sum4(s), 0);
+  const ccys = Object.keys(byCcy).sort((a, b) => (a.startsWith('USD|') ? -1 : 0) - (b.startsWith('USD|') ? -1 : 0) || (a.endsWith('|Q') ? -1 : 0) - (b.endsWith('|Q') ? -1 : 0) || grpTot(b) - grpTot(a));
+  for (const gk of (mini ? ccys.slice(0, 1) : ccys)) {
+    const [ccy, per] = gk.split('|');
+    h += `<p class="note" style="margin:10px 0 0"><b>${CCY[ccy] || ccy} · ${{ Q: '按季度', H: '按半年', Y: '按年' }[per] || per}</b>（百万${CCY[ccy] || ccy}）</p>`;
+    // 同一个药的几个品牌合成一条线
+    const lines = new Map();
+    for (const s of byCcy[gk]) {
+      const k = s.e ? R(s.e) : 'item:' + s.t + ':' + s.item;
+      if (!lines.has(k)) lines.set(k, { name: s.e ? nm(s.e) : s.item, items: [], co: s.co, per: s.per, pts: new Map() });
+      const L = lines.get(k); L.items.push(s.item);
+      s.p.forEach((p, i) => { if (s.v[i] != null) L.pts.set(p, (L.pts.get(p) || 0) + s.v[i]); });
+    }
+    const arr = [...lines.values()].map(L => Object.assign(L, { last: [...L.pts.values()].slice(-4).reduce((a, b) => a + b, 0) })).sort((a, b) => b.last - a.last);
+    const top = arr.slice(0, 8);
+    const id = 'ch' + CHARTS.length; CHARTS.push({ id, lines: top, ccy });
+    h += `<div class="legend">${top.map((L, i) => `<span><i style="background:${COLORS[i]}"></i>${esc(L.name)}</span>`).join('')}${arr.length > 8 ? `<span class="muted">另有 ${arr.length - 8} 条没画</span>` : ''}</div>
+      <div class="fig" id="${id}" style="position:relative;height:${mini ? 200 : 260}px"></div>`;
+    if (!mini) h += `<div class="scroll"><table class="t"><thead><tr><th>药</th><th>报表里的名字</th><th>公司</th><th class="n">最新一期</th><th class="n">同比</th><th class="n">近四季 / 最近一年</th></tr></thead><tbody>${byCcy[gk].map(s => { const y = yoy(s); return `<tr><td class="nm">${s.e ? esc(nm(s.e)) : '<span class="muted">未认到药</span>'}</td><td>${esc(s.item)}${s.zh && s.zh !== s.item ? ' <span class="muted">' + esc(s.zh) + '</span>' : ''}${s.g ? `<div class="muted">${esc(s.g)}</div>` : ''}</td><td>${esc(nm(s.co))}</td><td class="n">${fmtMoney(s.v[s.v.length - 1], s.ccy)}<div class="muted">${esc(s.p[s.p.length - 1] || '')}</div></td><td class="n" style="color:${y == null ? '' : y >= 0 ? 'var(--ok)' : 'var(--bad)'}">${y == null ? '—' : (y >= 0 ? '+' : '') + (y * 100).toFixed(0) + '%'}</td><td class="n">${fmtMoney(sum4(s), s.ccy)}</td></tr>`; }).join('')}</tbody></table></div>`;
+  }
+  if (!mini) {
+    const has = new Set(rows.filter(s => s.e).map(s => R(s.e)));
+    const miss = g.st.pool.filter(e => topPhase(e) === 'approved' && !has.has(e.i));
+    if (miss.length) h += `<p class="note" style="margin-top:10px"><b>已上市但没有单独销售数字的 ${miss.length} 个：</b>${miss.slice(0, 30).map(e => esc(e.n) + ((e.cos || [])[0] ? '（' + esc(nm(e.cos[0])) + '）' : '')).join('、')}${miss.length > 30 ? ' 等' : ''}。原因可能是公司不拆分披露、公司不在财务看板里，或报表里的品牌名还没认到这个药上。</p>`;
+  }
+  return h + '</section>';
+}
+function drawCharts() {
+  for (const ch of CHARTS) {
+    const el = document.getElementById(ch.id); if (!el) continue;
+    const draw = () => {
+      const W = el.clientWidth, H = el.clientHeight; if (!W) return;
+      const periods = [...new Set(ch.lines.flatMap(L => [...L.pts.keys()]))].sort();
+      const max = Math.max(1, ...ch.lines.flatMap(L => [...L.pts.values()]));
+      const pl = 52, pr = 10, pt = 10, pb = 24, x = i => pl + (W - pl - pr) * (periods.length < 2 ? .5 : i / (periods.length - 1)), y = v => pt + (H - pt - pb) * (1 - v / max);
+      let s = `<svg width="${W}" height="${H}" role="img" aria-label="销售走势">`;
+      for (let k = 0; k <= 4; k++) { const v = max * k / 4; s += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${pl - 6}" y="${y(v) + 3}" text-anchor="end" font-size="10" fill="var(--muted)">${v >= 100 ? (v / 100).toFixed(v >= 1000 ? 0 : 1) + '亿' : v.toFixed(0)}</text>`; }
+      const step = Math.ceil(periods.length / Math.max(2, Math.floor((W - pl) / 64)));
+      periods.forEach((p, i) => { if (i % step === 0 || i === periods.length - 1) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--muted)">${esc(p)}</text>`; });
+      ch.lines.forEach((L, li) => {
+        const pts = periods.map((p, i) => L.pts.has(p) ? [x(i), y(L.pts.get(p))] : null);
+        let d = '', pen = false; for (const q of pts) { if (!q) { pen = false; continue; } d += (pen ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); pen = true; }
+        s += `<path d="${d}" fill="none" stroke="${COLORS[li]}" stroke-width="2" stroke-linejoin="round"/>`;
+        const lastI = pts.map((q, i) => q ? i : -1).filter(i => i >= 0).pop();
+        if (lastI != null && li < 4 && W > 520) s += `<text x="${Math.min(pts[lastI][0] + 4, W - 4)}" y="${pts[lastI][1] - 4}" font-size="10" text-anchor="${pts[lastI][0] > W - 80 ? 'end' : 'start'}" fill="var(--sec)">${esc(L.name)}</text>`;
+      });
+      s += `<line class="xh" x1="0" x2="0" y1="${pt}" y2="${H - pb}" stroke="var(--sec)" stroke-dasharray="3 3" visibility="hidden"/><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${H - pt - pb}" fill="rgba(0,0,0,0)"/></svg>`;
+      el.innerHTML = s;
+      const svgEl = el.querySelector('svg'), xh = el.querySelector('.xh');
+      svgEl.addEventListener('mousemove', ev => {
+        const r = svgEl.getBoundingClientRect(), mx = ev.clientX - r.left; if (mx < pl) { hideTip(); xh.setAttribute('visibility', 'hidden'); return; }
+        const i = Math.max(0, Math.min(periods.length - 1, Math.round((mx - pl) / ((W - pl - pr) / Math.max(1, periods.length - 1)))));
+        xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible');
+        showTip(ev, `<b>${esc(periods[i])}</b><table>${ch.lines.map((L, li) => L.pts.has(periods[i]) ? `<tr><td><span style="display:inline-block;width:8px;height:3px;background:${COLORS[li]};margin-right:4px;vertical-align:middle"></span>${esc(L.name)}</td><td class="n">${fmtMoney(L.pts.get(periods[i]), ch.ccy)}</td></tr>` : '').join('')}</table>`);
+      });
+      svgEl.addEventListener('mouseleave', () => { hideTip(); xh.setAttribute('visibility', 'hidden'); });
+    };
+    draw(); const ro = new ResizeObserver(draw); ro.observe(el);
+  }
+  CHARTS = [];
+}
+
+// ---- 进展 ----
+function viewProgress(c, g, mini) {
+  const pool = g.st.pool.slice().sort((a, b) => phRank(a) - phRank(b) || (PIPE_BY[b.i] || []).length - (PIPE_BY[a.i] || []).length);
+  let h = `<section class="panel"><div class="ph"><h2>进展<span class="en">Pipeline</span></h2>${mini ? '<button class="lk" data-facet="progress">看全部 →</button>' : ''}</div>
+    <p class="note">每个药在各适应证上走到哪一步。来自公司年报 / 季报的管线表（逐条有出处）和药物库里的获批记录；「最近变化」是过去 12 个月阶段有变的。</p>`;
+  if (!pool.length) return h + '<div class="empty">这组里没有药或资产</div></section>';
+  const ph = {}; for (const e of pool) { const p = topPhase(e) || '—'; ph[p] = (ph[p] || 0) + 1; }
+  h += `<div class="legend">${['approved', 'filed', 'p3', 'p2', 'p1', 'preclin'].filter(p => ph[p]).map(p => `<span>${PHN[p]} ${ph[p]}</span>`).join('')}${ph['—'] ? `<span class="muted">阶段未知 ${ph['—']}</span>` : ''}</div>`;
+  const yAgo = String(+B.asof.slice(0, 4) - 1) + B.asof.slice(4);
+  const changes = [];
+  for (const r of g.pipe) { const hs = r[9] || []; for (let i = 1; i < hs.length; i++) if (hs[i][0] >= yAgo && hs[i][1] !== hs[i - 1][1]) changes.push([hs[i][0], r[0], r[2], hs[i - 1][1], hs[i][1]]); if (hs.length === 1 && hs[0][0] >= yAgo) changes.push([hs[0][0], r[0], r[2], null, hs[0][1]]); }
+  changes.sort((a, b) => b[0].localeCompare(a[0]));
+  if (!mini && changes.length) h += `<p class="note"><b>最近变化（${changes.length}）：</b>${changes.slice(0, 12).map(x => `${x[0].slice(0, 7)} ${esc(nm(x[1]))} ${esc(x[2].slice(0, 30))} ${x[3] ? (PHN[x[3]] || x[3]) + ' → ' : '新进 '}${PHN[x[4]] || x[4]}`).join('；')}${changes.length > 12 ? ' …' : ''}</p>`;
+  const lim = mini ? 8 : 80;
+  h += `<div class="scroll"><table class="t"><thead><tr><th>药 / 资产</th><th>最高阶段</th><th>公司</th><th>适应证（阶段）</th><th class="n">最近更新</th></tr></thead><tbody>`;
+  for (const e of pool.slice(0, lim)) {
+    const rows = (PIPE_BY[e.i] || []).filter(r => g.pipe.includes(r)).sort((a, b) => (PH_RANK[a[4]] ?? 9) - (PH_RANK[b[4]] ?? 9));
+    const ind = g.inds.filter(x => R(x[0]) === e.i);
+    const tp = topPhase(e);
+    const last = rows.reduce((m, r) => r[8] > m ? r[8] : m, '');
+    h += `<tr><td><span class="nm">${esc(e.n)}</span>${e.en && e.en !== e.n ? `<div class="muted">${esc(e.en)}</div>` : ''}${e.k === 'asset' ? '<div class="muted">管线原文</div>' : ''}</td><td><span class="pill ${tp || ''}">${PHN[tp] || '—'}</span></td><td>${(e.cos || []).slice(0, 3).map(nm).map(esc).join('、')}</td>
+      <td>${ind.slice(0, 4).map(x => `<span class="pill ${x[4] === 'approved' || x[6] === 'approved' ? 'approved' : ''}" title="${esc(x[3])}">${esc(disName(x[1]))}${settingName(x[2]) ? ' · ' + esc(settingName(x[2])) : ''}${x[5] ? ' 美 ' + esc(x[5].slice(0, 7)) : ''}${x[7] ? ' 中 ' + esc(x[7].slice(0, 7)) : ''}</span>`).join('')}
+      ${rows.slice(0, mini ? 3 : 8).map(r => `<span class="pill ${r[4]}" title="${esc(r[2])}">${esc(r[2].slice(0, 34))}${r[2].length > 34 ? '…' : ''} · ${PHN[r[4]] || r[4]}${regions(r[6]) ? ' · ' + esc(regions(r[6])) : ''}</span>`).join('')}${rows.length > (mini ? 3 : 8) ? `<span class="muted">另有 ${rows.length - (mini ? 3 : 8)} 条</span>` : ''}${!rows.length && !ind.length ? '<span class="muted">没有逐条管线记录</span>' : ''}</td><td class="n">${esc((last || '').slice(0, 7))}</td></tr>`;
+  }
+  h += `</tbody></table></div>${pool.length > lim ? `<p class="note">另有 ${pool.length - lim} 个${mini ? '，<button class="lk" data-facet="progress">看全部</button>' : ''}</p>` : ''}</section>`;
+  return h;
+}
+function disName(id) { const e = E['dis:' + id]; return e ? e.n : id; }
+// 这个对象在各模块里的页面（相对本页 /search/）
+function modLinks(e) {
+  const L = e.L || {}, out = [], id = e.i.split(':').slice(1).join(':');
+  if (L.dash) out.push(['财务看板', '../c/' + L.dash + '/']);
+  if (L.hub) out.push(['全景', '../hub/#' + L.hub]);
+  if (L.pyr) { const p = { drug: 'r-', co: 'c-', dis: id.includes(':') ? 's-' : 'd-', tgt: 'g-' }[e.k]; if (p) out.push(['疾病金字塔', '../pyramid/#' + p + String(L.pyr).replace(/:/g, '~')]); }
+  if (L.cat && e.k === 'co') out.push(['催化剂', '../catalyst/#companies/c-' + String(L.cat).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')]);
+  return out;
+}
+const modHtml = e => modLinks(e).map(([n, u]) => `<a class="pill" href="${esc(u)}">${esc(n)} ↗</a>`).join('');
+const SETTING = { any: '', tx: '', l1: '一线', l2: '二线', l3: '三线', l2p: '二线及以后', adj: '辅助', neo: '新辅助', periop: '围术期', maint: '维持', prev: '预防', cons: '巩固' };
+const settingName = x => x in SETTING ? SETTING[x] : x;
+const regions = t => [...new Set(String(t || '').split(/[,|;]/).map(x => x.trim()).filter(x => /[A-Za-z\u4e00-\u9fff]/.test(x)))].join('、');
+
+// ---- 读出 ----
+function viewCatalysts(c, g, mini) {
+  let h = `<section class="panel"><div class="ph"><h2>读出与监管<span class="en">Catalysts</span></h2>${mini ? '<button class="lk" data-facet="catalysts">看全部 →</button>' : ''}</div>
+    <p class="note">催化剂库里这组药未来的读出和监管决定，按时间排；时间写到依据给到的精度（确切日子、季度、半年）。</p>`;
+  const xs = g.up.slice(0, mini ? 6 : 60);
+  if (!xs.length) return h + '<div class="empty">催化剂库里没有登记这组药的下一步</div></section>';
+  h += `<table class="t"><tbody>${xs.map(v => `<tr><td class="n" style="width:7.5rem">${esc(evWin(v))}</td><td><span class="nm">${esc(v[1])}</span>${v[15] ? `<div class="muted">${esc(v[15])}</div>` : ''}</td><td style="width:5rem" class="muted">${{ A: '官方日期', B: '公司指引', C: '登记推算' }[v[13]] || ''}</td></tr>`).join('')}</tbody></table>`;
+  if (!mini && g.past.length) h += `<p class="note" style="margin-top:12px"><b>最近揭晓：</b></p><table class="t"><tbody>${g.past.slice(0, 12).map(v => `<tr><td class="n" style="width:7.5rem">${esc((v[3] || v[2]).slice(0, 10))}</td><td><span class="nm">${esc(v[1])}</span>${v[12] ? `<div class="muted">${esc(v[12])}</div>` : ''}</td><td style="width:5rem">${v[11] ? `<span class="pill ${v[11] === 'approved' ? 'approvedr' : v[11]}">${RES[v[11]] || v[11]}</span>` : ''}</td></tr>`).join('')}</tbody></table>`;
+  return h + '</section>';
+}
+// ---- 结果 ----
+function viewResults(c, g) {
+  let h = `<section class="panel"><div class="ph"><h2>已揭晓结果<span class="en">Results</span></h2></div><p class="note">有结果页的读出：主要终点、试验组对对照、风险比。人群和对照不同，只能粗看高下。</p>`;
+  if (!g.res.length) return h + `<div class="empty">这组药在结果库里还没有结果页（目前共 ${Object.keys(B.res).length} 个，多数在非小细胞肺癌和肥胖）</div></section>`;
+  h += `<div class="scroll"><table class="t"><thead><tr><th>试验</th><th>药</th><th>主要终点</th><th class="n">试验组</th><th class="n">对照</th><th class="n">HR（95% CI）</th><th class="n">时间</th></tr></thead><tbody>`;
+  for (const { v, r } of g.res) for (const p of r.pr.length ? r.pr : [[null]]) h += `<tr><td class="nm">${esc(r.tn || v[1])}${r.v ? `<div class="muted" style="font-weight:400">${esc(r.v)}</div>` : ''}</td><td>${esc(nm(v[7]))}</td><td>${esc(p[0] || '—')}${p[7] === true ? ' ✓' : p[7] === false ? ' ✗' : ''}</td><td class="n">${p[1] != null ? esc(p[1] + (p[3] || '')) : '—'}</td><td class="n">${p[2] != null ? esc(p[2] + (p[3] || '')) : '—'}</td><td class="n">${p[4] != null ? esc(p[4] + (p[5] != null ? '（' + p[5] + '–' + p[6] + '）' : '')) : '—'}</td><td class="n">${esc((v[3] || v[2]).slice(0, 7))}</td></tr>`;
+  return h + '</tbody></table></div></section>';
+}
+// ---- 交易 ----
+function viewDeals(c, g) {
+  let h = `<section class="panel"><div class="ph"><h2>交易<span class="en">Deals</span></h2></div><p class="note">药物库里登记的授权、合作；金额以公告为准。</p>`;
+  if (!g.deals.length) return h + `<div class="empty">这组药没有登记交易（交易库目前 ${B.deals.length} 笔，还很少）</div></section>`;
+  return h + `<table class="t"><thead><tr><th>药</th><th>类型</th><th>授权方 → 被授权方</th><th>地区</th><th class="n">时间</th><th>来源</th></tr></thead><tbody>${g.deals.map(d => `<tr><td class="nm">${esc(nm(d.e))}</td><td>${esc(d.type)}</td><td>${esc(d.licensor)} → ${esc(d.licensee)}</td><td>${esc((d.terr || []).join('、'))}</td><td class="n">${esc(d.date || '')}</td><td>${d.src ? `<a href="${esc(d.src)}" rel="noopener" target="_blank">原文</a>` : ''}</td></tr>`).join('')}</tbody></table></section>`;
+}
+// ---- 名字 ----
+function viewNames(c) {
+  let h = `<section class="panel"><div class="ph"><h2>它们都叫什么<span class="en">Names</span></h2></div><p class="note">名录里每个对象的所有叫法和来源。来源：看板 / 催化剂 / 金字塔是各模块数据；标“待核”的是还没附官方出处的常用叫法（只用来认名字，不写进任何数据）；“名字的一部分”是程序从原名拆出来的（例如把“A / B”拆开）。</p>`;
+  for (const it of c.items) {
+    const e = E[it.eid], merged = Object.entries(B.redirect).filter(([, v]) => R(v) === e.i).map(([k]) => k);
+    const groups = {}; for (const [t, typ, pend] of e.a) (groups[TYPE[typ] || typ] = groups[TYPE[typ] || typ] || []).push(pend ? t + '（待核）' : t);
+    h += `<div style="margin:10px 0 16px"><div class="nm" style="font-size:var(--h)">${esc(e.n)} <span class="muted" style="font-weight:400">${KIND[e.k]} · ${esc(e.i)}</span></div>
+      <table class="t" style="margin-top:6px"><tbody>${Object.entries(groups).map(([k, ts]) => `<tr><td style="width:6rem" class="muted">${esc(k)}</td><td><div class="al">${ts.map(t => `<span>${esc(t)}</span>`).join('')}</div></td></tr>`).join('')}
+      <tr><td class="muted">数据来自</td><td>${esc((e.s || []).join('、'))}</td></tr>
+      ${merged.length ? `<tr><td class="muted">并进来的</td><td>${merged.map(esc).join('、')}<div class="muted">这些原来是单独的条目（例如公司管线原文里的同一个药），名录把它们认成了同一个</div></td></tr>` : ''}
+      ${modLinks(e).length ? `<tr><td class="muted">在各模块</td><td>${modHtml(e)}</td></tr>` : ''}</tbody></table></div>`;
+  }
+  return h + '</section>';
+}
+
+// ---- 开始页 / 没找到 ----
+function startPage() {
+  const k = {}; for (const e of B.ents) k[e.k] = (k[e.k] || 0) + 1;
+  const nal = B.ents.reduce((a, e) => a + e.a.length, 0);
+  return `<section class="panel"><p class="sum">名录里有 <b>${k.drug}</b> 个药、<b>${k.asset}</b> 个管线原文里的在研资产、<b>${k.co}</b> 家公司、<b>${k.dis}</b> 个疾病和亚型、<b>${k.tgt}</b> 个靶点、<b>${k.trial}</b> 个试验，一共 <b>${nal}</b> 个叫法。输入任何一种叫法都能认到同一个对象；再加上一个方面词（销售、进展、读出、结果、交易），就得到一张专门回答这个问题的页。</p></section>
+  <div class="grid2"><section class="panel"><div class="ph"><h2>可以怎么问</h2></div><table class="t"><tbody>
+  <tr><td class="nm">一个药，任何叫法</td><td>替尔泊肽 · tirzepatide · Mounjaro · LY3298176 · K药 · MK-3475</td></tr>
+  <tr><td class="nm">一类药</td><td>GLP-1 · PD-1×VEGF · TROP2 ADC · KRAS · 口服 GLP-1</td></tr>
+  <tr><td class="nm">一个细分分支</td><td>HER2 低表达 · EGFR 经典突变 · 非小细胞肺癌</td></tr>
+  <tr><td class="nm">一家公司</td><td>康方 · 恒瑞 · 9926 · 600276 · BeiGene</td></tr>
+  <tr><td class="nm">组合起来</td><td>ADC 乳腺癌 进展 · 礼来 GLP-1 销售 · 替尔泊肽 司美格鲁肽 销售</td></tr></tbody></table></section>
+  <section class="panel"><div class="ph"><h2>这个原型做什么、不做什么</h2></div><p class="note" style="margin:0">做：认名字（规范化 + 别名 + 拼写相近），把一句话拆成「对象 × 方面」，从现有数据里拼回答页，存成专题。<br>不做：联网现查、让模型临场编答案。认不出来的叫法会进「名录体检」的待补清单，由每天的维护会话查官方来源补上。<br>存成专题现在只存在你这台浏览器里；正式版会写进仓库，每天跟着数据更新，有变化写进日报。</p></section></div>`;
+}
+function notFound(c) {
+  const sg = suggest(S.q, 6);
+  return `<section class="panel"><p class="sum">名录里还没有「${esc(S.q)}」这个叫法。</p>
+    ${sg.length ? `<p class="note">字面相近的：${sg.map(x => `<button class="lk" data-q="${esc(E[x.eid].n)}">${esc(E[x.eid].n)}</button>（${KIND[E[x.eid].k]}，${esc(x.text)}）`).join('、')}</p>` : ''}
+    <p class="hint">正式版里，这类没认出的词会记进「待补叫法」：每天的维护会话先查官方来源（FDA 标签、ClinicalTrials.gov 的干预别名、公司公告），找到出处且原文里同时出现新叫法和已知名字，才写进名录；找不到的留着，不会猜。</p></section>`;
+}
+
+// ---- 名录体检 ----
+function renderHealth() {
+  const H = B.health;
+  const k = {}; for (const e of B.ents) k[e.k] = (k[e.k] || 0) + 1;
+  const mg = {}; for (const m of H.merges) mg[m[0]] = (mg[m[0]] || 0) + 1;
+  const coll = H.coll.filter(([kk, ids]) => new Set(ids.map(i => i.split(':')[0])).size === 1);
+  $('#main').innerHTML = `<section class="panel"><p class="sum">名录把三个模块里的名字收到一起之后，发现 <b>${(H.translation || []).length}</b> 个产品的中文名译成了别的药，<b>${H.merges.length}</b> 处本来该是同一个对象却分成了几条（已自动认成一个），<b>${H.dupes.length}</b> 处疑似重复需要人看，<b>${coll.length}</b> 个叫法同时指向同类的几个对象；财报产品拆分 ${H.n_sales} 项里认到药上的 <b>${H.n_sales_ok}</b> 项。</p></section>
+  <div class="kpis">${Object.entries(k).map(([kk, n]) => `<div class="kpi" style="cursor:default"><span class="k">${KIND[kk] || kk}</span><span class="v">${n}</span></div>`).join('')}</div>
+  <section class="panel"><div class="ph"><h2>自动认成同一个<span class="en">Merged</span></h2></div><p class="note">${Object.entries(mg).map(([a, b]) => a + ' ' + b + ' 处').join('，')}。公司：三个模块各有一套 id（看板 lly、催化剂 LLY、金字塔 lilly），全名一致才并。资产：管线原文里的名字和药物库的通用名 / 品牌 / 代号完全一致才连；组合药不连单个成分。正式版里这些先进待确认清单。</p>
+  <div class="scroll"><table class="t"><thead><tr><th>规则</th><th>留下</th><th>并进来</th><th>凭什么</th></tr></thead><tbody>${H.merges.filter(m => m[0] !== '公司全名一致').concat(H.merges.filter(m => m[0] === '公司全名一致')).map(m => `<tr><td>${esc(m[0])}</td><td>${esc(nm(m[1]))} <span class="muted">${esc(m[1])}</span></td><td class="muted">${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="panel"><div class="ph"><h2>疑似重复，需要人看<span class="en">Suspected duplicates</span></h2></div><p class="note">药物库里两条记录共用同一个通用名或研发代号（同一个药被录了两次），或一个管线原文资产同时对上两个药。修在上游（金字塔 / 催化剂的数据），不在检索层硬并。</p>
+  <table class="t"><tbody>${H.dupes.map(d => `<tr><td style="width:12rem">${esc(d[0])}</td><td>${esc(Array.isArray(d[1]) ? d[1].join('、') : d[1])}</td><td>${(Array.isArray(d[2]) ? d[2] : []).map(i => esc(nm(i)) + ' <span class="muted">' + esc(i) + '</span>').join('；')}</td></tr>`).join('')}</tbody></table></section>
+  <section class="panel"><div class="ph"><h2>财报里没认到药的产品<span class="en">Unmapped product lines</span></h2></div><p class="note">按金额排前 80。有的是治疗领域合计（“肿瘤”“基层医疗”），本来就不是药；有的是品牌名还不在名录里（例如 Tresiba、Imfinzi），补上一个品牌名，这个药的销售就能进所有相关的回答页。也能顺带发现翻译问题：同一行的英文品牌和中文品牌应该认到同一个药。</p>
+  <div class="scroll"><table class="t"><thead><tr><th>公司</th><th>报表里的名字</th><th class="n">近四季 / 最近一年</th></tr></thead><tbody>${H.sales_um.map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td class="n">${fmtMoney(x[2], x[3])}</td></tr>`).join('')}</tbody></table></div></section>
+  ${H.translation && H.translation.length ? `<section class="panel"><div class="ph"><h2>中英文对不上的产品名<span class="en">Translation conflicts</span></h2></div><p class="note">财报产品拆分里，英文名和中文名认到了不同的药：多半是中文名译错了。修在财务看板的翻译上。</p><table class="t"><thead><tr><th>公司</th><th>英文名 → 认到</th><th>中文名 → 认到</th></tr></thead><tbody>${H.translation.map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])} → <b>${x[3].map(i => esc(nm(i))).join('、')}</b></td><td>${esc(x[2])} → <b style="color:var(--bad)">${x[4].map(i => esc(nm(i))).join('、')}</b></td></tr>`).join('')}</tbody></table></section>` : ''}
+  <section class="panel"><div class="ph"><h2>同一个叫法指向几个对象<span class="en">Ambiguous names</span></h2></div><p class="note">检索时会把第一个当默认，其余作为“也可能是”给你换。同类撞名多是重复录入或合作方各录一条；跨类撞名（例如 EGFR 既是靶点也是亚型）是正常的。</p>
+  <table class="t"><tbody>${coll.slice(0, 80).map(([kk, ids]) => `<tr><td style="width:10rem" class="nm">${esc(kk)}</td><td>${ids.map(i => esc(nm(i)) + ' <span class="muted">' + esc(i) + '</span>').join('；')}</td></tr>`).join('')}</tbody></table></section>`;
+  bindMain();
+}
+
+// ================================================================ 交互
+function bindMain() {
+  document.querySelectorAll('[data-facet]').forEach(b => b.onclick = () => { S.facet = b.dataset.facet; render(); });
+  document.querySelectorAll('#main [data-q]').forEach(b => b.onclick = () => { $('#q').value = b.dataset.q; setQuery(b.dataset.q); });
+}
+const qEl = $('#q'), sugEl = $('#sug');
+let sugSel = -1, sugList = [], tmr = null;
+function renderSug() {
+  const v = qEl.value.trim(); sugList = v ? suggest(v.split(/\s+/).pop(), 8) : [];
+  if (!v || !sugList.length || document.activeElement !== qEl) { sugEl.hidden = true; return; }
+  sugEl.innerHTML = sugList.map((x, i) => { const e = E[x.eid]; return `<button data-i="${i}" class="${i === sugSel ? 'on' : ''}"><span class="k">${KIND[e.k]}</span><span><b>${esc(e.n)}</b>${e.en && e.en !== e.n ? ' <span class="muted">' + esc(e.en) + '</span>' : ''}</span><span class="via">${key(x.text) !== key(e.n) ? esc(x.text) + ' · ' + (TYPE[x.typ] || '') : x.how}</span></button>`; }).join('');
+  sugEl.hidden = false;
+}
+qEl.addEventListener('input', () => { sugSel = -1; renderSug(); clearTimeout(tmr); tmr = setTimeout(() => setQuery(qEl.value.trim()), 300); });
+qEl.addEventListener('focus', renderSug);
+qEl.addEventListener('blur', () => setTimeout(() => sugEl.hidden = true, 150));
+qEl.addEventListener('keydown', ev => {
+  if (ev.key === 'ArrowDown' && sugList.length) { sugSel = (sugSel + 1) % sugList.length; renderSug(); ev.preventDefault(); }
+  else if (ev.key === 'ArrowUp' && sugList.length) { sugSel = (sugSel - 1 + sugList.length) % sugList.length; renderSug(); ev.preventDefault(); }
+  else if (ev.key === 'Enter') { if (sugSel >= 0) pickSug(sugSel); else { clearTimeout(tmr); setQuery(qEl.value.trim()); sugEl.hidden = true; } }
+  else if (ev.key === 'Escape') { sugEl.hidden = true; }
+});
+function pickSug(i) { const x = sugList[i]; const words = qEl.value.trim().split(/\s+/); words[words.length - 1] = E[x.eid].n; qEl.value = words.join(' '); sugEl.hidden = true; setQuery(qEl.value); }
+sugEl.addEventListener('mousedown', ev => { const b = ev.target.closest('button[data-i]'); if (b) { ev.preventDefault(); pickSug(+b.dataset.i); } });
+$('#parse').addEventListener('click', ev => {
+  const rm = ev.target.closest('[data-rm]'); if (rm) { const id = rm.dataset.rm; const orig = Object.keys(S.swap).find(k => S.swap[k] === id) || id; S.removed.add(orig); render(); return; }
+  const sw = ev.target.closest('[data-swap]'); if (sw) { const orig = Object.keys(S.swap).find(k => S.swap[k] === sw.dataset.swap) || sw.dataset.swap; S.swap[orig] = sw.dataset.to; render(); }
+});
+$('#ex').addEventListener('click', ev => { const b = ev.target.closest('button[data-q]'); if (b) { qEl.value = b.dataset.q; setQuery(b.dataset.q); } });
+$('#save').addEventListener('click', () => { if (!S.q) return; const t = topics().filter(x => x !== S.q); t.unshift(S.q); try { localStorage.setItem('yc-topics', JSON.stringify(t.slice(0, 12))); } catch (e) { } renderAsk(); $('#save').textContent = '已存'; setTimeout(() => $('#save').textContent = '存成专题', 1200); });
+addEventListener('keydown', ev => { if (ev.key === '/' && document.activeElement !== qEl && S.tab === 'ask') { ev.preventDefault(); qEl.focus(); } });
+function route() { S.tab = location.hash === '#health' ? 'health' : 'ask'; render(); }
+addEventListener('hashchange', route);
+window.__yc = { parse: q => parse(q), suggest: (q, n) => suggest(q, n), key, set: q => { const p = parse(q); return resolveSet(p.items).pool.map(e => e.i); }, R: id => R(id) };
+
+// ================================================================ 启动：数据大，先显示进度
+$('#main').innerHTML = '<section class="panel"><p class="note" id="prog">正在读取名录和数据…</p></section>';
+(async () => {
+  try {
+    const r = await fetch('bundle.json'); const rd = r.body.getReader(); const chunks = []; let n = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); n += value.length; const p = $('#prog'); if (p) p.textContent = '正在读取名录和数据… ' + (n / 1048576).toFixed(1) + ' MB'; }
+    const txt = new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
+    B = JSON.parse(txt); prep();
+    $('#asof').textContent = B.asof;
+    $('#foot').innerHTML = `数据：催化剂库（cat.py 生成）、疾病金字塔（药物、管线、获批、交易）、财务看板（公司清单、产品拆分）。名录是临时版：由程序从这些数据里收集叫法，另有一小份待核叫法；程序认成同一个的条目和待核叫法都标了出来，统一对象表建好后替换。认不出的、疑似重复的列在「名录体检」。本页只读，不改任何模块的数据。`;
+    let q0 = ''; try { q0 = new URLSearchParams(location.search).get('q') || localStorage.getItem('yc-search-q') || ''; } catch (e) { }
+    if (q0) { qEl.value = q0; S.q = q0; S.parsed = parse(q0); }
+    route();
+  } catch (err) { $('#main').innerHTML = '<section class="panel"><p class="note">读取数据失败：' + esc(err.message) + '</p></section>'; }
+})();
+}
+</script>
+</body>
+</html>

@@ -91,6 +91,17 @@ GPT 的职责：新增公司（按待加清单查清身份，再由程序用 SEC
 
 **各模块跳到全景页。** `build()` 先算好全景页的键，再生成各页面：公司页顶部、金字塔每个实体面板（`pyr.py build --links` 的 JSON 里带 `hub` 跳转表）都有“在整个项目里看”。
 
+### 0.7 检索（临时版，`agent/search/`）
+
+统一对象表（主数据）建好之前的过渡做法，名录部分以后会被替换；问题页和入口留着。
+
+- **名录（`names.py`）。** 只读各模块已经导出的数据，收集同一个对象的所有叫法：催化剂 `catalyst/dist/site/catalysts.json`，金字塔 `disease_pyramid/data/*.json`（只读；临时直接读，主数据上线后改读导出），看板 `companies/registry.json` 和 `data/<公司>/segments.csv`。规范化 `key()`：NFKC、小写、希腊字母转拉丁、去空格连字符标点商标符号；两个页面里的 JS 用同一套规则，样例在 `cases.json`，测试会用 node 核对（没有 node 跳过）。程序推出的变体（去“单抗”“注射液”、公司去“医药 / Inc”、股票代码补后缀、拆“A / B”）标来源“+变体 / +拆分”。
+- **待核叫法（`aliases_pending.json`）。** 数据里没有的常用叫法（俗称、中国品牌名、研发代号等），还没附官方出处：只用于认名字，不写进任何模块的数据，页面上标“待核”。找到官方或公司原文、原文里同时出现这个叫法和已知名字后，改 `status: verified` 并填 `source`、`quote`。
+- **合并只用于显示。** 公司三套 id（看板 / 催化剂代码 / 金字塔）全名一致才认成一个；管线原文资产和药物库的通用名 / 品牌 / 代号完全一致才连（组合药不连单个成分）；合作方同一个 INN 认成一个。这些都列在「名录体检」，不写回任何模块；要修的去上游修。
+- **生成（`build.py`）。** `site` 生成网站时调用，输出 `_site/search/`：`index.html`（问一个问题：把一句话拆成「对象 × 方面」，从产品拆分、管线、获批、催化剂事件、结果页、交易里拼回答页；`#health` 是名录体检）、`names.json`（入口用的轻量名录）、`bundle.json`、`health.json`、`widget.js`。生成失败只记进报告，不影响别的页面。
+- **每个页面的入口（`widget.js`）。** `site` 最后给 `_site` 下每个 `.html`（检索页自己除外）在 `</body>` 前加 `<script src="…/search/widget.js" defer data-yc-search>`：右下角“检索”按钮，Ctrl/⌘+K 打开；样式在 Shadow DOM 里，按键不传给所在页面；×、Esc、浏览器后退都能关；名录第一次打开时才读。
+- 命令：`python -m agent.search.names 'K药' 'MK-3475'` 看一个叫法认成什么；`python -m agent.search.build --out /tmp/search` 单独生成。
+
 ---
 
 # 礼来细数据流程（`lilly_deep` 适配器）
