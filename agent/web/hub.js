@@ -48,6 +48,7 @@
     if (type === 'pct') return `<span class="${r[0] === 'yoy' ? (v > 0 ? 'hb-up' : v < 0 ? 'hb-down' : '') : ''}">${pct(v, r[0] === 'yoy')}</span>`;
     if (type === 'status') { const s = D.status[v] || { zh: v, en: '' }; return `${esc(s.zh)}<span class="hb-en">${esc(s.en)}</span>`; }
     if (type === 'int') return String(v);
+    if (type === 'term') { const t = TM[v] || { zh: v, en: '' }; return `${esc(t.zh)}<span class="hb-en">${esc(t.en)}</span>`; }
     return esc(v);
   }
 

@@ -36,6 +36,12 @@ def _f(v):
     return None if v in (None, "") else float(v)
 
 
+# 营业利润率超过 ±1000%（营业利润或亏损是营收的 10 倍以上）时不显示比率，写“不适用”：
+# 研发阶段的公司营收很小（Beam 2026 年三季度 31 万美元营收、1.41 亿美元营业亏损，比率 −46,033%），
+# 这样的比率只说明营收小，没有可比性；数据商的惯例同样以 1000% 为界标 NM。公司页、横向比较用同一界限（page/calcs.js、agent/web/cp.js）。
+OP_MARGIN_CAP = 10.0
+
+
 def summary(data_root, co):
     """首页卡片上的数字：最近一个季度（没有季度就用半年或全年）的营收、同比、毛利率、营业利润率，全部由统一格式数据算出。
     最近一期没有列营收（研发阶段的公司，Cullinan、Praxis、Summit、Dyne、Metsera）时仍用这一期，营收及相关比率显示“—”：
@@ -58,6 +64,9 @@ def summary(data_root, co):
     gp, oi = _f(cur.get("gross_profit")), _f(cur.get("operating_income"))
     out["gross_margin"] = gp / rev if gp is not None and rev else None
     out["op_margin"] = oi / rev if oi is not None and rev else None
+    out["op_margin_nm"] = out["op_margin"] is not None and abs(out["op_margin"]) > OP_MARGIN_CAP
+    if out["op_margin_nm"]:
+        out["op_margin"] = None
     return out
 
 
@@ -75,13 +84,14 @@ def _card(co, info, linked=True):
     if info:
         unit = CURRENCY_YI.get(info["currency"], "亿 " + info["currency"])
         rev = "—" if info["revenue"] is None else "%.1f <small>%s</small>" % (info["revenue"] / 100, unit)
+        opm = '不适用 <span class="hm-en">Not meaningful</span>' if info.get("op_margin_nm") else _pct(info["op_margin"])
         body = ('<dl class="hm-kpis">'
                 '<div><dt>营收 <span class="hm-en">Revenue</span> · %s</dt><dd>%s</dd></div>'
                 '<div><dt>同比 <span class="hm-en">YoY</span></dt><dd class="%s">%s</dd></div>'
                 '<div><dt>毛利率 <span class="hm-en">Gross margin</span></dt><dd>%s</dd></div>'
                 '<div><dt>营业利润率 <span class="hm-en">Operating margin</span></dt><dd>%s</dd></div></dl>') % (
             e(info["period"]), rev, "hm-up" if (info["yoy"] or 0) >= 0 else "hm-down",
-            _pct(info["yoy"], True), _pct(info["gross_margin"]), _pct(info["op_margin"]))
+            _pct(info["yoy"], True), _pct(info["gross_margin"]), opm)
     inner = head + badge + body
     if co["status"] == "active" and linked:
         return '<a class="hm-card hm-live" id="co-%s" href="c/%s/">%s</a>' % (e(co["id"]), e(co["id"]), inner)

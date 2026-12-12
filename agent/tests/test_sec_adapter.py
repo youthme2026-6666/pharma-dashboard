@@ -1017,17 +1017,32 @@ class TestAcquiredIprdOnStatement(unittest.TestCase):
         # 艾伯维 2023 年二季度单看会误判（其他费用 111 < 外购在研 280 的一半），按全年判断保留
         q2 = self.vals(revenue=13865, gross_profit=9625, rnd=1733, sga=3268, acquired_iprd=280, operating_income=4513)
         fy = self.vals(revenue=54318, gross_profit=33903, rnd=7675, sga=12872, acquired_iprd=778, operating_income=12757)
-        for v in (q2, fy):
-            v["_iprd_off"] = F._iprd_not_on_statement(v)
-        self.assertTrue(q2["_iprd_off"])
+        self.assertTrue(F._iprd_not_on_statement(q2))
         F._drop_iprd({"Q2": q2, "FY": fy})
         self.assertEqual(q2["acquired_iprd"].v, 280)
         # 默沙东 2023 年：全年看出外购在研含在研发里，各季度一并留空
         q1 = self.vals(revenue=14487, gross_profit=11000, rnd=3600, sga=2500, acquired_iprd=1192, operating_income=4800)
         fy = self.vals(revenue=60115, gross_profit=43989, rnd=30531, sga=10504, acquired_iprd=11409, operating_income=2355)
-        for v in (q1, fy):
-            v["_iprd_off"] = F._iprd_not_on_statement(v)
         F._drop_iprd({"Q1": q1, "FY": fy})
         self.assertIsNone(q1["acquired_iprd"])
         self.assertIsNone(fy["acquired_iprd"])
         self.assertTrue(q1["_iprd_dropped"])
+
+
+class TestIprdAllInQ4(unittest.TestCase):
+    @staticmethod
+    def vals(**kw):
+        return {k: (F.Value(v, units=[0.001]) if v is not None else None) for k, v in kw.items()}
+
+    def test_arrowhead_2026(self):
+        fy = self.vals(revenue=450.817, rnd=739.144, sga=202.045, acquired_iprd=215.0, operating_income=-707.171)
+        nine = self.vals(revenue=413.023, rnd=548.679, sga=134.888, acquired_iprd=None, operating_income=-270.544)
+        q4 = {k: (fy[k] - nine[k] if fy[k] is not None and nine[k] is not None else None) for k in fy}
+        self.assertTrue(F._iprd_all_in_q4(fy, nine, q4))
+
+    def test_spread_over_year_not_moved(self):
+        # 前三季度的其他费用里已经有这笔钱（只是季报没打标签）：不能全记到第四季度
+        fy = self.vals(revenue=400.0, rnd=500.0, sga=100.0, acquired_iprd=200.0, operating_income=-400.0)
+        nine = self.vals(revenue=300.0, rnd=375.0, sga=75.0, acquired_iprd=None, operating_income=-300.0)
+        q4 = {k: (fy[k] - nine[k] if fy[k] is not None and nine[k] is not None else None) for k in fy}
+        self.assertFalse(F._iprd_all_in_q4(fy, nine, q4))

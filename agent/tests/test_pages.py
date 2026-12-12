@@ -102,3 +102,16 @@ class HomeSummary(unittest.TestCase):
         self.assertEqual(s["period"], "2026 Q3")
         self.assertAlmostEqual(s["yoy"], 0.2)
         self.assertAlmostEqual(s["op_margin"], -0.5)
+
+    def test_huge_operating_margin_not_meaningful(self):
+        # Beam 2026 年三季度：营收 0.307、营业亏损 141.322，比率 −46,033% → 不适用
+        s = self._summary([self.row("2026", "Q3", "2026-09-30", "0.307", "-141.322")])
+        self.assertIsNone(s["op_margin"])
+        self.assertTrue(s["op_margin_nm"])
+        html_ = SITE._card({"id": "x", "name_zh": "测试", "name_en": "Test", "status": "active", "listings": []}, s)
+        self.assertIn("不适用", html_)
+        self.assertNotIn("46033", html_)
+        # −664%（Recursion）还在界限内，照常显示
+        s = self._summary([self.row("2026", "Q3", "2026-09-30", "18.552", "-123.2")])
+        self.assertFalse(s["op_margin_nm"])
+        self.assertAlmostEqual(s["op_margin"], -123.2 / 18.552)

@@ -387,7 +387,6 @@ def income_values(m, key, vintage, accn=None):
         out["net_income"] = out["net_income_parent"] + aux["nci"] if aux["nci"] is not None else out["net_income_parent"]
     if out["net_income_parent"] is None and out["net_income"] is not None:     # 只标了含少数股东的净利润（ProfitLoss）
         out["net_income_parent"] = out["net_income"] - aux["nci"] if aux["nci"] is not None else out["net_income"]
-    out["_iprd_off"] = _iprd_not_on_statement(out)     # 由 build_statements 按财年统一决定是否留空（_drop_iprd）
     out["_discontinued"], out["_equity_method"] = aux["discontinued"], aux["equity_method"]
     out["_accn"] = accn
     return out
@@ -396,12 +395,24 @@ def income_values(m, key, vintage, accn=None):
 def _drop_iprd(vals):
     """一个财年的各期间（Q1、Q2、Q3、9M、FY）：外购在研项目没有在利润表上单独扣减的，留空。
     有全年数时按全年判断、整年一致（同一家公司一年里利润表的写法不变；单季的“其他费用”小，
-    艾伯维、福泰个别季度有营业收益时单看那一季会误判）；还没有全年数的财年逐期判断。"""
+    艾伯维、福泰个别季度有营业收益时单看那一季会误判）；还没有全年数的财年逐期判断。
+    在选定、合并（_merge：首次申报缺的字段用以后申报补上）之后判断，所以补进来的数也一样核对（Exelixis 2021 年）。"""
     fy = vals.get("FY")
+    fy_off = _iprd_not_on_statement(fy) if fy is not None else None
     for p, v in vals.items():
-        off = fy.get("_iprd_off") if fy is not None else v.get("_iprd_off")
+        off = fy_off if fy is not None else _iprd_not_on_statement(v)
         if off and v.get("acquired_iprd") is not None:
             v["acquired_iprd"], v["_iprd_dropped"] = None, True
+
+
+def _iprd_all_in_q4(fyv, nine, q4):
+    """全年单列了外购在研、前三季度的季报里没有这一项（当时是 0，不打标签）时，第四季度 = 全年数。
+    两头都核对：前三季度的“其他费用”容不下这笔钱（_iprd_not_on_statement 按全年数判断为“没扣”），
+    第四季度的“其他费用”容得下（Arrowhead 2026 财年：215 百万全在第四季度，第四季度其他费用 216.7）。"""
+    iprd = fyv.get("acquired_iprd")
+    if iprd is None or iprd.v <= 0 or nine.get("acquired_iprd") is not None or q4.get("acquired_iprd") is not None:
+        return False
+    return _iprd_not_on_statement(dict(nine, acquired_iprd=iprd)) and not _iprd_not_on_statement(dict(q4, acquired_iprd=iprd))
 
 
 def _iprd_not_on_statement(out):
@@ -711,6 +722,8 @@ def build_statements(facts, first_year=2021, overrides=None, gp_off=None):
                 for field in ADDITIVE_INCOME:
                     a, b = fyv.get(field), nine.get(field)
                     q4[field] = a - b if a is not None and b is not None else None
+                if _iprd_all_in_q4(fyv, nine, q4):
+                    q4["acquired_iprd"], q4["_iprd_q4_full"] = fyv["acquired_iprd"], True
                 q4["_op_calc"] = bool(fyv.get("_op_calc") or nine.get("_op_calc"))
                 q4["_gp_calc"] = bool(fyv.get("_gp_calc") or nine.get("_gp_calc"))
                 q4["_iprd_dropped"] = bool(fyv.get("_iprd_dropped") or nine.get("_iprd_dropped"))
@@ -801,6 +814,8 @@ def _fill_income(row, vals, after_tax_rows, errors, op_calc_rows=None):
         row["source"] += "；毛利 = 营收 − 营业成本（利润表上没有毛利行）"
         if op_calc_rows is not None:
             op_calc_rows["gp"].append("%s %s" % (row["fiscal_year"], row["fiscal_period"]))
+    if vals.get("_iprd_q4_full") and row.get("acquired_iprd") is not None:
+        row["source"] += "；外购在研项目前三季度没有列示，第四季度取全年数"
     if vals.get("_iprd_dropped") and op_calc_rows is not None:
         op_calc_rows.setdefault("iprd", []).append("%s %s" % (row["fiscal_year"], row["fiscal_period"]))
     pt, tax, ni = vals.get("pretax_income"), vals.get("income_tax"), vals.get("net_income")

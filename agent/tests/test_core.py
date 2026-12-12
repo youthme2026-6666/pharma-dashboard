@@ -254,3 +254,18 @@ class TestShrinkage(unittest.TestCase):
         grown = {k: [dict(r) for r in v] for k, v in old.items()}
         grown["income"].append({"fiscal_year": "2026", "fiscal_period": "Q3", "revenue": "1458.1"})
         self.assertEqual(shrinkage(old, grown), ([], []))
+
+
+class ReportWording(unittest.TestCase):
+    def test_failed_check_reads_as_failed(self):
+        from agent.adapters.base import Result
+        from agent.core.report import RunReport as Report
+        res = Result("x")
+        res.check("data/ 里的数与报告一致", False, "income 2022 H1 capex：data 里是 300.6，报告是 ")
+        res.error("下载失败")
+        rep = Report("backtest")
+        rep.add({"id": "x", "name_zh": "测试", "name_en": "Test", "source": "hkex"}, res)
+        md = rep.markdown()
+        self.assertIn("测试：未通过：data/ 里的数与报告一致（income 2022 H1 capex", md)
+        self.assertIn("测试：下载失败", md)
+        self.assertNotIn("未通过：下载失败", md)

@@ -4,7 +4,7 @@
 
 dash.calc('kpi', {
   title: '核心指标',
-  description: '由利润表算出的营收（亿美元）、同比增速、毛利率、研发费用率、营业利润率、净利润和每股收益；带 _pp 的是比率与去年同期相比变化的百分点。季度与去年同季比较；年度用礼来公布的全年或年初至今数字，与上年相同月数比较。',
+  description: '由利润表算出的营收（亿美元）、同比增速、毛利率、研发费用率、营业利润率、净利润和每股收益；带 _pp 的是比率与去年同期相比变化的百分点。营业利润率超过 ±1000% 时营收太小、比率没有可比性，不给数（op_margin_nm 为真，页面写“不适用”）。季度与去年同季比较；年度用礼来公布的全年或年初至今数字，与上年相同月数比较。',
   inputs: ['income_statement', 'income_annual'],
   fn: (income_statement, income_annual) => {
     const num = (v) => (v === '' || v == null ? null : Number(v));
@@ -14,8 +14,11 @@ dash.calc('kpi', {
     const ratio = (a, b) => (a == null || !b ? null : a / b);
     const growth = (a, b) => (a == null || b == null || b <= 0 ? null : r4(a / b - 1));
     const diff = (a, b) => (a == null || b == null ? null : Math.round((a - b) * 1000) / 10);
+    // 营业利润率超过 ±1000%（营业利润或亏损是营收的 10 倍以上）不给数，标 op_margin_nm：营收太小，比率没有可比性
+    const OP_MARGIN_CAP = 10;
+    const opRatio = (r) => { const v = ratio(r.op, r.revenue); return v != null && Math.abs(v) > OP_MARGIN_CAP ? null : v; };
     const build = (period, kind, months, c, p) => {
-      const gm = ratio(c.gross, c.revenue), rd = ratio(c.rnd, c.revenue), opm = ratio(c.op, c.revenue);
+      const gm = ratio(c.gross, c.revenue), rd = ratio(c.rnd, c.revenue), opm = opRatio(c);
       return {
         period, kind, months,
         revenue_yi: yi(c.revenue),
@@ -26,7 +29,8 @@ dash.calc('kpi', {
         rnd_ratio: r4(rd),
         rnd_ratio_pp: p ? diff(rd, ratio(p.rnd, p.revenue)) : null,
         op_margin: r4(opm),
-        op_margin_pp: p ? diff(opm, ratio(p.op, p.revenue)) : null,
+        op_margin_nm: opm == null && ratio(c.op, c.revenue) != null,
+        op_margin_pp: p ? diff(opm, opRatio(p)) : null,
         net_income_yi: yi(c.ni),
         net_income_yoy: p ? growth(c.ni, p.ni) : null,
         eps: c.eps,

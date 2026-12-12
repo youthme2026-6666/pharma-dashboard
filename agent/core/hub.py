@@ -254,7 +254,7 @@ def build_index(root, reg, built, feed, fin, problems):
                 ["hub_listing", " · ".join("%s: %s" % (l["exchange"], l["code"]) for l in co.get("listings", [])), "text"]]
         if s:
             rows += [["fiscal_period", s["period"], "text"], ["revenue", s["revenue"], "money", s["currency"]],
-                     ["yoy", s["yoy"], "pct"], ["gross_margin_pct", s["gross_margin"], "pct"], ["op_margin", s["op_margin"], "pct"]]
+                     ["yoy", s["yoy"], "pct"], ["gross_margin_pct", s["gross_margin"], "pct"], ["op_margin", "not_meaningful", "term"] if s.get("op_margin_nm") else ["op_margin", s["op_margin"], "pct"]]
         href = "../c/%s/" % rid if rid in built else "../#co-%s" % rid
         ix.mod(e, "hub_m_dash", href, rows, links=[["hub_m_compare", "../compare/"]] if rid in built else None)
         e["dash"] = rid
@@ -403,7 +403,7 @@ def render_hub(root, idx, glossary, updated, currency_yi, status, have):
         '<button type="button" data-kind="%s">%s</button>' % (k, T("hub_" + k)) for k in KINDS if idx["meta"]["counts"].get(k))
     meta = idx["meta"]
     body = HUB_BODY.format(modlinks=modlinks, kinds=kinds, pyr=H.escape(str(meta.get("pyramid") or "—")), updated=H.escape(updated))
-    terms = {k: v for k, v in glossary["terms"].items() if k.startswith("hub") or k in ("revenue", "yoy", "gross_margin_pct", "op_margin", "fiscal_period")}
+    terms = {k: v for k, v in glossary["terms"].items() if k.startswith("hub") or k in ("revenue", "yoy", "gross_margin_pct", "op_margin", "fiscal_period", "not_meaningful")}
     ents = _only_built(idx, have)
     data = {"e": ents, "meta": meta, "terms": terms,
             "status": {k: {"zh": v[0], "en": v[1]} for k, v in status.items()}, "cur": currency_yi}
