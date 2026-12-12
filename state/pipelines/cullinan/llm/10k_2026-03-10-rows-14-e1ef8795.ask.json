@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-14-e1ef8795",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nThe Breakthrough Therapy designation by the FDA, even if granted for any of our current or future product candidates, may not lead to a faster development or regulatory review or approval process and it does not increase the likelihood that any of our product candidates will receive marketing approval.\nIn January 2022, the FDA granted Breakthrough Therapy designation for zipalertinib for the treatment of patients with locally advanced or metastatic NSCLC harboring epidermal growth factor exon 20 insertion mutations who have previously received platinum-based systemic chemotherapy. We may also seek Breakthrough Therapy designation for certain current or future product candidates. A Breakthrough Therapy is defined as a drug or biologic that is intended, alone or in combination with one or more other drugs or biologics, to treat a serious or life-threatening disease or condition and preliminary clinical evidence indicates that the drug or biologic may demonstrate substantial improvement over existing therapies on one or more clinically significant endpoints. Sponsors of product candidates that have been designated as Breakthrough Therapies are eligible to receive more intensive FDA guidance on developing an efficient drug development program, an organizational commitment involving senior managers, and eligibility for rolling review and priority review. Drugs and biologics designated as Breakthrough Therapies by the FDA may also be eligible for other expedited approval programs, including accelerated approval.\nDesignation as a Breakthrough Therapy is within the discretion of the FDA. Accordingly, even if we believe one of our product candidates meets the criteria for designation as a Breakthrough Therapy, the FDA may disagree and instead determine not to make such designation. In any event, the receipt of a Breakthrough Therapy designation for zipalertinib or any other product candidate may not result in a faster development process, review or approval compared to candidate products developed and considered for approval that have not received Breakthrough Therapy designation and does not assure ultimate approval by the FDA. Even though we may seek Breakthrough Therapy designation for some or all of our current or future product candidates for the treatment of various autoimmune diseases or cancers, there can be no assurance that we will receive Breakthrough Therapy designation for such product candidates.\n53\nSeeking accelerated approval by the FDA, even if requested for zipalertinib or any other current or future product candidates, may not lead to a faster regulatory review and does not increase the likelihood that our product candidates will receive marketing approval.\nWe and our collaboration partners are seeking accelerated approval of zipalertinib for treatment of patients with locally advanced or metastatic EGFR ex20ins NSCLC who have previously received platinum-based systemic chemotherapy, and we may also seek approval of certain of our other current and future product candidates using the FDA’s accelerated approval pathway. A product may be eligible for accelerated approval if it treats a serious or life-threatening condition, generally provides a meaningful advantage over available therapies, and demonstrates an effect on a surrogate endpoint that is reasonably likely to predict clinical benefit. As a condition of approval, the FDA requires that a sponsor of a product receiving accelerated approval perform a post-marketing confirmatory clinical trial or trials. These confirmatory trials must be completed with due diligence. In addition, the FDA currently requires as a condition for accelerated approval pre-approval of promotional materials, which could adversely impact the timing of the commercial launch of the product. The Food and Drug Omnibus Reform Act of 2022 (“FDORA”), enacted on December 29, 2022 as part of the Consolidated Appropriations Act, 2023, includes numerous reforms to the accelerated approval process for drugs and biologics and enables the FDA to require, as appropriate, that a post-approval study be underway prior to granting accelerated approval. FDORA also expands the expedited withdrawal procedures already available to the FDA to allow the agency to use expedited procedures if a sponsor fails to conduct any required post-approval study of the product with due diligence. FDORA also adds the failure of a sponsor of a product approved under accelerated approval to conduct with due diligence any required post-approval study with respect to such product or to submit timely reports with respect to such product to the list of prohibited acts in the FDCA. Even if we do receive accelerated approval, we may not experience a faster regulatory review, and receiving accelerated approval does not provide assurance of ultimate full FDA approval. In connection with the receipt of accelerated approval, we may be required to complete additional confirmatory clinical trials. Conducting such additional confirmatory clinical trials could delay or prevent our ability to receive full approval of our product. Accelerated approval may also be withdrawn if, among other things, a confirmatory trial required to verify the predicted clinical benefit of the product fails to verify such benefit or if such trial is not conducted with due diligence.\nIf approved, our investigational products regulated as biologics may face competition from biosimilars approved through an abbreviated regulatory pathway.\nMost of our current product candidates, with the exception of zipalertinib, will be regulated by the FDA as biologics, which must be licensed by the FDA prior to marketing under a BLA. The ACA includes a subtitle called the Biologics Price Competition and Innovation Act of 2009 (the \"BPCIA\"), which created an abbreviated approval pathway for biologic products that are biosimilar to or interchangeable with an FDA-licensed reference biologic product. Under the BPCIA, a reference biological product is granted 12 years of data exclusivity from the time of first licensure of the product, and the FDA will not accept an application for a biosimilar or interchangeable product based on the reference biological product until four years after the date of first licensure of the reference product. In addition, the approval of a biosimilar product may not be made effective by the FDA until 12 years from the date on which the reference product was first licensed. During this 12-year period of exclusivity, another company may still market a competing version of the reference product if the FDA approves a BLA for the competing product containing the sponsor’s own preclinical data and data from adequate and well-controlled clinical trials to demonstrate the safety, purity, and potency of the other company’s product. The law is complex and is still being interpreted and implemented by the FDA. As a result, its ultimate impact, implementation, and meaning are subject to uncertainty.\nIn December 2022, Congress clarified through FDORA, that the FDA may approve multiple first interchangeable biosimilar biological products so long as the products are all approved on the same first day on which such a product is approved as interchangeable with the reference product and the exclusivity period may be shared amongst multiple first interchangeable products. More recently, in October 2023, the FDA issued its first interchangeable exclusivity determination under the BPCIA.\nWe believe that any of our product candidates approved as a biologic product under a BLA should qualify for the 12-year period of exclusivity. However, there is a risk that this exclusivity could be shortened due to congressional action or otherwise, or that the FDA will not consider our investigational medicines to be reference products for competing products, potentially creating the opportunity for generic competition sooner than anticipated. Moreover, the extent to which a biosimilar, once licensed, will be substituted for any one of our reference products in a way that is similar to traditional generic substitution for non-biologic products is not yet clear, and will depend on a number of marketplace and regulatory factors that are still developing.\nIf competitors are able to obtain marketing approval for biosimilars referencing our products, our products may become subject to competition from such biosimilars, with the attendant competitive pressure and consequences.\n54\nEven if a product is considered to be a reference product eligible for exclusivity, another company could market a competing version of that product if the FDA approves a full BLA for such product containing the sponsor’s own preclinical data and data from adequate and well-controlled clinical trials to demonstrate the safety, purity and potency of the product. The BPCIA also created certain exclusivity periods for biosimilars approved as interchangeable products. There have been recent government proposals to reduce the 12-year reference product exclusivity period, but none has been enacted to date. Since passage of the BPCIA, many states have passed laws or amendments to laws, which address pharmacy practices involving biosimilar products.\nThe Consolidated Appropriations Act, which was enacted on December 27, 2020 required that the “patent dance” lists be made public in the FDA’s Database of Licensed Biological Products (the “Purple Book”). In particular, within 30 days of exchanging a patent list (patents with expiry dates) with a biosimilar applicant, reference product BLA holders must submit that patent list, as well as any supplemental lists, to the FDA. This information was previously maintained as confidential as between the BLA holder and biosimilar applicant. A BLA holder may still assert other patents against future filers, and publication of these lists does not exclude enforcement of newly granted patents. Additionally, under the Consolidated Appropriations Act, 2021, the FDA must now update the Purple Book every 30 days and publish in the Purple Book the following information about patented biological products:\n•\na list of each biological product, by nonproprietary name, for which a biologics license is in effect;"
+}

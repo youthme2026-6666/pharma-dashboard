@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-12-fcbf4b2f",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\n•\nestablish a sales, marketing, and distribution infrastructure and scale-up manufacturing capabilities, whether alone or with third parties, to commercialize any current and future product candidates for which we may obtain regulatory approval; and\n•\ndevelop, maintain, expand, and protect our intellectual property portfolio.\nBecause of the numerous risks and uncertainties associated with developing pharmaceutical product candidates, we are unable to predict the extent of any future losses or when we will become profitable, if at all. Even if we succeed in commercializing one or more of our product candidates, we will continue to incur substantial research and development and other expenditures to develop and seek regulatory approval for additional product candidates or additional indications. We may encounter unforeseen expenses, difficulties, complications, delays, and other unknown factors that may adversely affect our business. The size of our future net losses will depend, in part, on the rate of future growth of our expenses and our ability to generate revenue. Our prior losses and expected future losses have had and will continue to have an adverse effect on our stockholders’ equity and working capital.\nWe have not generated any revenue from the sale of our product candidates and may never be profitable.\nOur ability to become profitable depends upon our ability to generate revenue. Other than a previous licensing agreement, we have not generated any other license or collaboration revenue or any sales revenue from any of our product candidates. We do not expect to generate significant sales revenue or commercial revenue from the sale or license of one or more of our preclinical programs or product candidates unless or until we successfully complete clinical development and obtain regulatory approval of, and then successfully commercialize, at least one of our product candidates or, alternatively, enter into agreements with third parties for the purchase, collaboration, or license of one of our product candidates. We are currently advancing CLN-978, CLN-049, and zipalertinib (pursuant to the co-development agreement with an affiliate of Taiho) in clinical development, in addition to our other programs that are in the preclinical stages of development and will require additional preclinical studies. All of our product candidates will require additional clinical development, regulatory review and approval, substantial investment, access to sufficient commercial manufacturing capacity, and significant marketing efforts before we can generate any revenue from product sales.\nOur ability to generate revenue depends on a number of factors, including, but not limited to:\n•\ntimely completion of our preclinical studies and clinical trials, which may be significantly slower or cost more than we currently anticipate and will depend substantially upon the performance of third-party contractors;\n•\nour ability to complete IND-enabling studies and successfully submit INDs or comparable applications for our product candidates;\n•\nwhether we are required by the FDA or similar foreign regulatory authorities to conduct additional clinical trials or other studies beyond those planned to support the approval and commercialization of our current and future product candidates;\n•\n…\n•\npatient demand for our current and future product candidates, if approved; and\n•\nour ability to establish and enforce intellectual property rights in and for our current and future product candidates.\nMany of the factors listed above are beyond our control and could cause us to experience significant delays or prevent us from obtaining regulatory approvals or commercializing our current and future product candidates. Even if we are able to commercialize our current and future product candidates, we may not achieve profitability soon after generating product sales, if ever. If we are unable to generate sufficient revenue through the commercial sale of our current and future product candidates, or from agreements with third parties for the purchase, collaboration, or license of one or more of our product candidates, we may be unable to continue operations without continued funding.\nWe will require substantial additional funding to develop and commercialize our current and future product candidates. If we are unable to raise capital when needed, we would be compelled to delay, reduce, or eliminate our product development programs or other operations.\nThe development of pharmaceutical products is capital intensive. We are currently advancing CLN-978, CLN-049, and zipalertinib (pursuant to the co-development agreement with an affiliate of Taiho) in clinical development and making further investments in our preclinical programs. We expect our expenses to increase in parallel with our ongoing activities, as described above under the risk factor entitled “We have incurred significant losses since inception, and we expect to incur losses over the next several years and may not be able to achieve or sustain revenues or profitability in the future.” We have estimated our current additional funding needs based on assumptions that may prove to be wrong. Changing circumstances may cause us to consume capital significantly faster than we currently anticipate, and we may need to spend more money than currently expected because of circumstances beyond our control. We cannot be certain that additional funding will be available on acceptable terms, or at all. Until such time, if ever, as we can generate substantial product revenue, we expect to finance our operations through a combination of public or private equity offerings, debt financings, governmental funding, collaborations, strategic partnerships, and alliances, or marketing, distribution, or licensing arrangements with third parties. If we are unable to raise capital when needed or on attractive terms, we would be forced to delay, reduce, or eliminate our identification, discovery, and preclinical or clinical development programs, or any future commercialization efforts.\nAs of December 31, 2025, we had cash, cash equivalents, and short-term investments of $377.9 million, and long-term investments and interest receivable of $61.1 million. We believe that, based upon our current operating plan, our existing capital resources will be sufficient to fund our anticipated operations into 2029.\nOur future capital requirements will depend on many factors, including:\n•\nthe scope, progress, results, and costs of drug discovery, laboratory testing, manufacturing and preclinical and clinical development for our current and future product candidates;\n•\nthe extent to which we enter into additional collaboration arrangements with regard to product discovery or acquire or in-license products or technologies;\n•\nthe equal cost-sharing structure for clinical development and commercialization costs of zipalertinib in the U.S. and the equal profit-sharing structure from potential future U.S. sales of zipalertinib, each pursuant to the co-development agreement with an affiliate of Taiho;\n•\nour ability to establish additional discovery collaborations on favorable terms, if at all;\n•\nthe costs, timing, and outcome of regulatory review of our product candidates;\n•\nthe costs of future commercialization activities, including product sales, marketing, manufacturing, and distribution, for any of our product candidates for which we receive marketing approval;\n•"
+}

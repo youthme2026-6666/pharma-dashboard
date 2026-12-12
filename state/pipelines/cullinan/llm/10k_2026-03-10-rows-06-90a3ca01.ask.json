@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-06-90a3ca01",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nIn the U.S., the Right to Try Act, among other things, provides an additional mechanism for patients with a life-threatening condition who have exhausted approved treatments and are unable to participate in clinical trials to access certain investigational products that have completed a Phase 1 clinical trial, are the subject of an active IND, and are undergoing investigation for FDA approval. Unlike the expanded access framework described above, the Right to Try Act does not require the FDA to review or approve requests for use of the investigational product. There is no obligation for a sponsor to make its investigational products available to eligible patients as a result of the Right to Try Act, but the sponsor must develop an internal policy and respond to patient requests according to that policy.\nFDA Marketing Application Review and Approval Process\nA company seeking marketing approval for a new drug or biologic in the U.S. must submit the results of the preclinical studies and clinical trials, together with detailed information relating to the product’s chemistry, manufacture, controls and proposed labeling, among other things including payment of a user fee for review of the application, are submitted to the FDA as part of an NDA or BLA requesting approval to market the product for one or more indications. An NDA is a request for approval to market a new drug for one or more specified indications, and a BLA is a request for approval to market a new biologic for one or more specified indications. The NDA or BLA must include all relevant data available from pertinent preclinical studies and clinical studies, including negative or ambiguous results as well as positive findings, together with detailed information relating to the product’s chemistry, manufacturing, controls, and proposed labeling, among other things. Data may come from company-sponsored clinical trials intended to test the safety and efficacy of a product’s use or from a number of alternative sources, including studies initiated by investigators. To support marketing approval, the data submitted must be sufficient in quality and quantity to establish the safety and efficacy of the investigational drug, or the safety, purity and potency of the investigational biologic, to the satisfaction of the FDA. FDA approval of an NDA or BLA must be obtained before a drug or biologic may be marketed in the U.S.\nIn addition, under the Pediatric Research Equity Act (\"PREA\"), certain NDAs and BLAs and certain supplements to an NDA or BLA must contain data to assess the safety and effectiveness of the drug or biological product candidate for the claimed indications in all relevant pediatric subpopulations and to support dosing and administration for each pediatric subpopulation for which the product is safe and effective. The Food and Drug Administration Safety and Innovation Act requires that a sponsor who is planning to submit a marketing application or supplement to an application for a drug or biological product that includes a new active ingredient or clinically active component, new indication, new dosage form, new dosing regimen or new route of administration submit an initial Pediatric Study Plan within 60 days after an end-of-Phase 2 meeting or as may be agreed between the sponsor and the FDA. Unless otherwise required by regulation, PREA does not apply to a drug or biological product for an indication for which orphan designation has been granted.\n15\nIn the U.S., the FDA reviews all submitted NDAs and BLAs to ensure they are sufficiently complete to permit substantive review before it accepts them for filing and may request additional information rather than accepting the application for filing. The FDA may refuse to file any NDA or BLA that it deems incomplete or not properly reviewable at the time of submission and may request additional information. In this event, the NDA or BLA must be resubmitted with additional information. Once the submission is accepted for filing, the FDA begins an in-depth review of the marketing application. Applications receive either standard or priority review. Under the current goals mandated under the Prescription Drug User Fee Act (the “PDUFA”), the FDA has ten months in which to complete its initial review of a standard marketing application and respond to the applicant, and six months for a priority marketing application. The FDA does not always meet its PDUFA goal dates for standard or priority marketing applications. The review process and the PDUFA goal date may be extended by three months if the FDA requests or the marketing application sponsor otherwise provides additional substantial information or clarification regarding information already provided in the submission within the last three months before the PDUFA goal date. The FDA may further refer an application to an advisory committee for review, evaluation, and recommendation as to whether the application should be approved. Though the FDA is not bound by such recommendations, it considers them carefully when making decisions. If the FDA’s evaluations of the marketing application and the clinical and manufacturing procedures and facilities are favorable, the FDA may issue an approval letter. If the FDA finds deficiencies in the marketing application, it may issue a complete response letter, which defines the conditions that must be met in order to secure final approval of the marketing application. If and when those conditions have been met to the FDA’s satisfaction, the FDA will issue an approval letter, authorizing commercial marketing of the drug. Sponsors that receive a complete response letter may submit to the FDA information that represents a complete response to the issues identified by the FDA. A resubmission by the marketing application sponsor in response to a complete response letter trigger new review periods of varying length (typically two to six months) based on the content of the resubmission. Before approving an NDA or BLA, the FDA typically will inspect the facility or facilities where the product is manufactured. The FDA will not approve an application unless it determines that the manufacturing processes and facilities are in compliance with cGMP requirements and adequate to assure consistent production of the product within required specifications. Additionally, before approving an NDA or BLA, the FDA may inspect one or more clinical trial sites to assure compliance with GCP and other requirements and the integrity of the clinical data submitted to the FDA. To assure GMP and GCP compliance, an applicant must incur significant expenditure of time, money and effort in the areas of training, record keeping, production, and quality control. If the FDA’s evaluation of the marketing application and the commercial manufacturing procedures and facilities is not favorable, the FDA may not approve the marketing application.\nEven if the FDA approves a product, depending on the specific risk(s) to be addressed, the FDA may limit the approved indications for use of the product, require that contraindications, warnings or precautions be included in the product labeling, require that post-approval studies, including Phase 4 clinical trials, be conducted to further assess a product’s safety or efficacy after approval, require testing and surveillance programs to monitor the product after commercialization, or impose other conditions, including distribution and use restrictions or other risk management mechanisms under a risk evaluation and mitigation strategy (\"REMS\"), which can materially affect the potential market and profitability of the product. REMS can include medication guides, communication plans for healthcare professionals, and elements to assure safe use (\"ETASU\"). ETASU can include, but are not limited to, special training or certification for prescribing or dispensing, dispensing only under certain circumstances, special monitoring, and the use of patent registries. The FDA may prevent or limit further marketing of a product based on the results of post-marketing studies or surveillance programs. After approval, some types of changes to the approved product, such as adding new indications, manufacturing changes, and additional labeling claims, are subject to further testing requirements and FDA review and approval.\nOrphan Drug Designation and Exclusivity\nUnder the Orphan Drug Act, the FDA may grant orphan drug designation (\"ODD\") to a drug or biologic intended to treat a rare disease or condition, defined as a disease or condition with either a patient population of fewer than 200,000 individuals in the U.S., or a patient population of greater than 200,000 individuals in the U.S. when there is no reasonable expectation that the cost of developing and making available the drug or biologic in the U.S. will be recovered from sales in the U.S. of that drug or biologic. ODD must be requested before submitting an NDA or BLA. After the FDA grants ODD, the generic identity of the therapeutic agent and its potential orphan use are disclosed publicly by the FDA. The granting of ODD does not convey any advantage in or shorten the duration of the regulatory review and approval process.\nIf a product that has received ODD and subsequently receives the first FDA approval for that drug for the disease for which it has such designation, the product is entitled to orphan product exclusivity, which means that the FDA may not approve any other applications, including a full NDA or BLA, to market the same drug or biologic for the same indication for seven years from the approval of the NDA or BLA, except in limited circumstances, such as a showing of clinical superiority to the product with orphan drug exclusivity or if the FDA finds that the holder of the orphan drug exclusivity has not shown that it can assure the availability of sufficient quantities of the orphan drug to meet the needs of patients with the disease or condition for which the drug was designated. Orphan drug exclusivity does not prevent the FDA from approving a different drug or biologic for the same disease or condition, or the same drug or biologic for a different disease or condition. Among the other benefits of ODD are tax credits for certain research and a waiver of the NDA or BLA application user fee.\n16\nA designated orphan drug may not receive orphan drug exclusivity if it is approved for a use that is broader than the indication for which it received ODD. In addition, orphan drug exclusive marketing rights in the U.S. may be lost if the FDA later determines that the request for designation was materially defective or if the manufacturer is unable to assure sufficient quantities of the product to meet the needs of patients with the rare disease or condition. The FDA has historically taken the position that the scope of orphan exclusivity aligns with the approved indication or uses of a product, rather than the disease or condition for which the product received orphan designation. However, on September 30, 2021, the U.S. Court of Appeals for the Eleventh Circuit issued a decision in Catalyst Pharms., Inc. v. Becerra holding that the scope of orphan drug exclusivity must align with the disease or condition for which the product received orphan designation, even if the product’s approval was for a narrower use or indication. The FDA announced on January 24, 2023 that, despite the Catalyst decision, it will continue to apply its longstanding regulations, which tie the scope of orphan exclusivity to the uses or indications for which the drug is approved, rather than to the designation. The FDA’s application of its orphan drug regulations post-Catalyst could be the subject of future legislation or to further challenges in court.\nPediatric Studies"
+}

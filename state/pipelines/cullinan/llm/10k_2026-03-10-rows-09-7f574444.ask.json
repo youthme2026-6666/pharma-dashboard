@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-09-7f574444",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nmandated modification of promotional materials and labeling and issuance of corrective information;\n•\nfines, warning letters, or untitled letters;\n•\nholds on clinical trials;\n•\nrefusal of the FDA to approve applications or supplements to approved applications, or suspension or revocation of product approvals;\n19\n•\nproduct recall, seizure or detention, or refusal to permit the import or export of products;\n•\ninjunctions or the imposition of civil or criminal penalties; and\n•\nconsent decrees, corporate integrity agreements, debarment or exclusion from federal healthcare programs.\nU.S. Patent Term Restoration and Marketing Exclusivity\nDepending upon the timing, duration, and specifics of FDA approval of our current and future product candidates, some of our U.S. patents may be eligible for limited patent term extension under the Drug Price Competition and Patent Term Restoration Act of 1984, commonly referred to as the Hatch-Waxman Amendments. The Hatch-Waxman Amendments permit restoration of the patent term of up to five years as compensation for patent term lost during the FDA regulatory review process. Patent-term restoration, however, cannot extend the remaining term of a patent beyond a total of 14 years from the product’s approval date and only those claims covering such approved drug product, a method for using it or a method for manufacturing it may be extended. The patent-term restoration period is generally one-half the time between the effective date of an IND and the submission date of a marketing application plus the time between the submission date and the approval of that application, except that the review period is reduced by any time during which the applicant failed to exercise due diligence. Only one patent applicable to an approved drug is eligible for the extension and the application for the extension must be submitted prior to the expiration of the patent. The USPTO, in consultation with the FDA, reviews and approves the application for any patent term extension or restoration. In the future, we may apply for restoration of patent term for our currently owned or licensed patents to add patent life beyond its current expiration date, depending on the expected length of the clinical trials and other factors involved in the filing of the relevant marketing application.\nRegulatory exclusivity provisions under the FDCA also can delay the submission or the approval of certain applications. The FDCA provides a five-year period of non-patent marketing exclusivity within the U.S. to the first applicant to gain approval of an NDA for a new chemical entity. A drug is a new chemical entity if the FDA has not previously approved any other new drug containing the same active moiety, which is the molecule or ion responsible for the action of the drug substance. During the exclusivity period, the FDA may not accept for review an abbreviated new drug application (“ANDA\") or a 505(b)(2) NDA submitted by another company for another version of such drug where the applicant does not own or have a legal right of reference to all the data required for approval. However, an application may be submitted after four years if it contains a certification of patent invalidity or non-infringement.\nThe FDCA also provides three years of exclusivity for an NDA, 505(b)(2) NDA or supplement to an existing NDA if new clinical investigations, other than bioavailability studies, that were conducted or sponsored by the applicant are deemed by the FDA to be essential to the approval of the application, for example, new indications, dosages or strengths of an existing drug. This three-year exclusivity covers only the conditions of use associated with the new clinical investigations and does not prohibit the FDA from approving ANDAs for drugs containing the original active agent for other conditions of use. Five-year and three-year exclusivity will not delay the submission or approval of a full NDA. However, an applicant submitting a full NDA would be required to conduct or obtain a right of reference to all of the preclinical studies and adequate and well-controlled clinical trials necessary to demonstrate safety and effectiveness.\nIn addition, both drugs and biologics can also obtain pediatric exclusivity in the U.S. Pediatric exclusivity, if granted, adds six months to existing exclusivity periods and patent terms. This six-month exclusivity, which attaches to the end of other exclusivity protection or patent term, may be granted based on the voluntary completion of a pediatric study in accordance with an FDA-issued “Written Request” for such a study.\nU.S. Biosimilars and Exclusivity\nThe Patient Protection and Affordable Care Act, as amended by the Health Care and Education Reconciliation Act of 2010 (collectively, the \"ACA\"), includes a subtitle called the Biologics Price Competition and Innovation Act (the \"BPCIA\"), which created an abbreviated approval pathway for biological products that are biosimilar to or interchangeable with an FDA-licensed reference biological product. The FDA has issued several guidance documents outlining an approach to review and approval of biosimilars in the U.S. Biosimilarity, which requires that there be no clinically meaningful differences between the biological product and the reference product in terms of safety, purity, and potency, can be shown through analytical studies, animal studies, and a clinical study or studies. Interchangeability requires that a product is biosimilar to the reference product, and the product must demonstrate that it can be expected to produce the same clinical results as the reference product in any given patient and, for products that are administered multiple times to an individual, the biologic and the reference biologic may be alternated or switched after one has been previously administered without increasing safety risks or risks of diminished efficacy relative to exclusive use of the reference biologic.\n20\nUnder the BPCIA, a reference biological product is granted 12 years of data exclusivity from the time of first licensure of the product, and an application for a biosimilar product may not be submitted to the FDA until four years following the date that the reference product was first licensed by the FDA. In addition, the approval of a biosimilar product may not be made effective by the FDA until 12 years from the date on which the reference product was first licensed. During this 12-year period of exclusivity, another company may still market a competing version of the reference product if the FDA approves a full BLA for the competing product containing that applicant’s own preclinical data and data from adequate and well-controlled clinical trials to demonstrate the safety, purity and potency of its product. The BPCIA also created certain exclusivity periods for biosimilars approved as interchangeable products. At this juncture, it is unclear whether products deemed “interchangeable” by the FDA will, in fact, be readily substituted by pharmacies, which are governed by state pharmacy law.\nThe BPCIA is complex and continues to be interpreted and implemented by the FDA. In addition, government proposals have sought to reduce the 12-year reference product exclusivity period. Other aspects of the ACA, some of which may impact the BPCIA exclusivity provisions, have also been the subject of recent litigation. As a result, the ultimate impact, implementation, and regulatory interpretation of the BPCIA remain subject to significant uncertainty.\nOther U.S. Regulatory Matters\nManufacturing, sales, promotion, and other activities of product candidates following product approval, where applicable, or commercialization are also subject to regulation by numerous regulatory authorities in the U.S. in addition to the FDA, which may include the Centers for Medicare & Medicaid Services (\"CMS\"), other divisions of the Department of Health and Human Services (\"HHS\"), the Department of Justice (\"DOJ\"), the Drug Enforcement Administration, the Consumer Product Safety Commission, the Federal Trade Commission, the Occupational Safety & Health Administration, the Environmental Protection Agency, and state and local governments and governmental agencies."
+}

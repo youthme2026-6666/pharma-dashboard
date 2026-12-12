@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-01-8323e006",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "PART I\nItem 1. Business.\nOverview\nWe are a biopharmaceutical company developing potential first- or best-in-class, high-impact therapies for autoimmune diseases and cancer. We pursue promising therapeutic targets while leveraging core expertise in T cell engagers, which are established in oncology and are now advancing into autoimmune diseases. With a clinical-stage pipeline built on a rigorous scientific approach and purposeful innovation, we are advancing our mission to deliver new standards of care for patients. Our current programs are summarized in the diagram and bullets below:\nImmunology\n•\nCLN-978 is a CD19xCD3 bispecific T cell engager that we are developing for autoimmune diseases. In the Phase 1 OUTRACE Program, CLN-978 is being evaluated in patients with systemic lupus erythematosus (“SLE”), rheumatoid arthritis (“RA”), and Sjögren’s disease (“SjD”). The OUTRACE SLE Study is an ongoing global Phase 1 clinical trial in patients with moderate to severe SLE. The OUTRACE RA Study is a Phase 1 clinical trial in patients with active, difficult-to-treat RA, which is ongoing in Europe. We plan to share initial clinical data in SLE and RA in the second quarter of 2026 and repeat dosing data in RA in the third quarter of 2026. The OUTRACE SjD Study is an ongoing global Phase 1 clinical trial in patients with active, moderate to severe Sjögren’s disease. We plan to share initial clinical data in Sjögren’s disease in the fourth quarter of 2026.\n•\nVelinotamig is a BCMAxCD3 bispecific T cell engager that we are developing for autoimmune diseases. Chongqing Genrix Biopharmaceutical Co., Ltd. (\"Genrix\"), from which we licensed velinotamig, is enrolling a Phase 1 clinical trial in China in patients with autoimmune diseases, initially in patients with SLE, followed by planned future expansion into other indications, and initial clinical data will be shared in the fourth quarter of 2026. We intend to use the data generated from this Phase 1 clinical trial to accelerate global clinical development. Following the completion of the Genrix Phase 1 clinical trial, we will conduct all further development of velinotamig in autoimmune diseases.\nOncology\n•\nCLN-049 is a FLT3xCD3 bispecific T cell engager. CLN-049 is being evaluated in an ongoing Phase 1 clinical trial in patients with relapsed/refractory acute myeloid leukemia (\"AML\") or myelodysplastic syndrome (“MDS”). At the 2025 American Society for Hematology (“ASH”) Annual Meeting, we shared monotherapy efficacy data from the ongoing dose escalation portion of the trial in a heavily pretreated all-comer population of patients with relapsed/refractory AML. We plan to share a clinical data update from the dose escalation portion of the trial in the second half of 2026. We also plan to begin enrolling dose expansion cohorts in the second quarter of 2026 and expect to complete enrollment in the fourth quarter of 2026 to determine the recommended Phase 2 dose for an expected single-arm pivotal registrational trial.\n1\n•\nZipalertinib (CLN-081/TAS6417), on which we are collaborating with an affiliate of Taiho Pharmaceutical Co., Ltd. (\"Taiho\"), is an orally-available small-molecule, irreversible epidermal growth factor receptor (\"EGFR\") inhibitor that is designed to selectively target cells expressing EGFR exon 20 insertion mutations (“EGFR ex20ins”) with relative sparing of cells expressing wild-type EGFR.\no\nWe are evaluating zipalertinib in the pivotal Phase 2b portion of the REZILIENT1 clinical trial in patients with EGFR ex20ins non-small cell lung cancer (\"NSCLC\") who progressed after prior systemic therapy. In February 2026, based on the primary efficacy data from REZILIENT1, Taiho completed a rolling submission of a new drug application (“NDA”) seeking accelerated approval of zipalertinib for the treatment of patients with locally advanced or metastatic EGFR ex20ins NSCLC who have previously received platinum-based systemic chemotherapy.\no\nTaiho is evaluating zipalertinib in a global Phase 3 clinical trial (“REZILIENT3”) in combination with chemotherapy as a potential first-line treatment for locally advanced or metastatic EGFR ex20ins NSCLC adult patients. Taiho completed enrollment of the trial in February 2026 and expects to obtain top-line results by the end of 2026.\no\nTaiho is also evaluating zipalertinib in a Phase 2 parallel cohort trial (“REZILIENT2”). Taiho shared emerging data from certain REZILIENT2 cohorts at the International Association for the Study of Lung Cancer (“IASLC”) 2025 World Conference on Lung Cancer (“WCLC”) and European Society for Medical Oncology (“ESMO”) Congress 2025.\nOur Strategy\nOur strategy is to accelerate potential first- or best-in-class, high-impact therapies in autoimmune diseases and cancer. The key objectives we aim to achieve with our strategy are as follows:\n•\nExplore the broad potential of CLN-978 in autoimmune diseases. Academic investigators and industry sponsors have published data across a variety of molecular targets and modalities highlighting the potential for a CD19xCD3 T cell engager to achieve sustained improvements in disease manifestations, including durable remission from symptoms in some cases, in multiple autoimmune disease indications, including SLE and RA. We believe that CLN-978 is highly-differentiated and has several potential advantages relative to other CD19-directed therapies currently in development, including monoclonal antibodies, chimeric antigen receptor T cell (\"CAR T\") therapies, as well as other T cell engagers, such as off-the-shelf subcutaneous administration and the ability to redirect T cells to lyse B cells expressing very low levels of CD19. We are therefore exploring the broad development of CLN-978 in autoimmune diseases.\n•\nAdvance CLN-049 for the treatment of a broad population of AML patients. The AML treatment paradigm is currently fragmented, and there are limited treatment options that are broadly applicable across AML subpopulations. Recent approvals are for small-molecule targeted therapies that address only smaller genetic and molecular subsets of AML. CLN-049 binds both mutated and wild-type FLT3, which is expressed on AML blasts in more than 80% of AML patients. Consequently, CLN-049 has the potential to address a broad population of AML patients without need for biomarker testing. We plan to advance CLN-049 into dose expansion in relapsed AML patients to determine a recommended Phase 2 dose for an expected single-arm pivotal registrational trial. We will also explore CLN-049 as a potential frontline treatment in combination with current standard-of-care treatment for patients with newly diagnosed AML.\n•\nUnlock the near-term non-dilutive financial benefits of zipalertinib. In collaboration with Taiho, we are pursuing a broad, parallel development plan designed to exploit the potential of zipalertinib in multiple patient populations in the REZILIENT program. As zipalertinib is advanced closer to regulatory approvals and commercialization by Taiho, we move closer to potentially achieving certain non-dilutive financial benefits. Under an agreement with Taiho, we are eligible to receive $30.0 million and up to $100.0 million in payments from Taiho tied to United States (“U.S.”) regulatory approvals in second-line and first-line EGFR ex20ins NSCLC, respectively. We are also eligible to receive 50% of any future pre-tax profits from potential U.S. sales of zipalertinib. We plan to use the potential proceeds from zipalertinib through our collaboration with Taiho to continue to advance the development of our priority programs, CLN-978 and CLN-049.\n2\nOur Product Candidates\nCLN-978\nOverview\nCLN-978 is a half-life extended, humanized, single-chain bispecific T cell engager designed to simultaneously engage CD19 on B cells and CD3 on T cells, triggering redirected T cells to lyse B cells. CLN-978 contains two tandemly arranged single-chain variable fragments (“scFvs”) for CD19 and CD3 and a third domain in the form of a single-domain antibody (VHH) for binding to human serum albumin (\"HSA\") to prolong its serum half-life. CLN-978 demonstrated potency in both redirecting T cells to lyse low-CD19 expressing cells in vitro and activity in mice in B cell lymphoma models in vivo. In preclinical in vivo studies in non-human primates, treatment with CLN-978 at low doses led to profound B cell depletion in peripheral blood even after a single dose, and deep B cell depletion in lymphoid tissues was observed with multi-dose treatment. CLN-978 displayed similar induction of target B cell killing, T cell activation, and cytokine production in peripheral blood mononuclear cells derived from patients with SLE, RA or Sjögren’s as compared to healthy volunteers. We believe together these preclinical results support evaluation of CLN-978 for the treatment of B cell-mediated autoimmune diseases.\nBackground for Targeting CD19 in Autoimmune Diseases\nB cells express the CD19 target and play a role in numerous autoimmune diseases which can affect multiple organ systems. Common to the pathophysiology of these disorders is the aberrant production of antibodies directed toward self-antigens, which are referred to as autoantibodies. Academic investigators and industry sponsors have published data across a variety of molecular targets and modalities demonstrating the potential for a CD19xCD3 T cell engager to achieve sustained improvements in disease manifestations, including durable remission from symptoms in some cases, in multiple treatment resistant autoimmune disease indications, including SLE and RA. These clinical data show that the profound depletion of B cells by CD19-directed therapy, followed by the re-emergence of a naïve B cell repertoire, effects a “reset” of the B cell compartment and a lasting elimination of autoreactive antibodies.\nWe believe broad B cell dysfunction is central to the pathogenesis of numerous autoimmune diseases, and we believe broadly and deeply depleting these cells by targeting CD19 appears to have the potential to effect an immune reset in these diseases.\nWe also believe that CLN-978 has several potential advantages relative to other CD19-directed therapies currently in development, including monoclonal antibodies, CAR T therapies, as well as other TCEs. Specifically, we believe CLN-978 demonstrates:\n•\npotential for broader B cell lineage depletion due to its very high affinity binding to CD19;\n•\npotential for a wider therapeutic index due to its approximately 10 times higher potency for B cell depletion relative to cytokine induction, as shown in preclinical studies;\n•\npotential for more efficient deep tissue penetration due to the relatively small size of the CLN-978 molecule;\n•"
+}

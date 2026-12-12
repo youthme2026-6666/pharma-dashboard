@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-08-a4b089a4",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nIn the U.S., device manufacturers are also subject to the FDA’s medical device reporting regulations, which require that a manufacturer report to the FDA if a device it markets may have caused or contributed to a death or serious injury, or has malfunctioned and the device or a similar device that it markets would be likely to cause or contribute to a death or serious injury, if the malfunction were to recur, and the FDA’s correction and removal reporting regulations, which require that manufacturers report to the FDA corrections or removals if undertaken to reduce a risk to health posed by the device or to remedy a violation of the FDCA that may present a risk to health. A medical device manufacturer’s manufacturing processes and those of its suppliers are required to comply with the applicable portions of the FDA's Quality System Regulation, which covers the methods and documentation of the design, testing, production, processes, controls, quality assurance, labeling, packaging and shipping of medical devices. Domestic facility records and manufacturing processes are subject to periodic unscheduled inspections by the FDA. The FDA also may inspect foreign facilities that export products to the U.S.\nPost-Approval Requirements for Drugs and Biologics in the U.S.\nIn the U.S., drugs and biologics manufactured or distributed pursuant to FDA approvals are subject to pervasive and continuing regulation by the FDA, including, among other things, requirements relating to recordkeeping, periodic reporting, product sampling and distribution, reporting of adverse experiences with the product, complying with promotion and advertising requirements, which include restrictions on promoting products for unapproved uses or patient populations (known as “off-label use”) and limitations on industry-sponsored scientific and educational activities. Although physicians may prescribe approved products for off-label uses, manufacturers may not market or promote such uses. The FDA and other agencies actively enforce the laws and regulations prohibiting the promotion of off-label uses, including not only by Company employees but also by agents of the Company or those speaking on the Company’s behalf, and a company that is found to have improperly promoted off-label uses may be subject to significant liability. Failure to comply with these requirements can result in, among other things, adverse publicity, warning letters, corrective advertising and potential civil and criminal penalties, including liabilities under the False Claims Act where products carry reimbursement under federal health care programs. Promotional materials for approved drugs and biologics must be submitted to the FDA in conjunction with their first use or first publication. Further, if there are any modifications to the product, including proposed changes to the indication, labeling or manufacturing processes or facilities, the applicant may be required to submit and obtain FDA approval of a new or supplemental NDA or BLA, which may require the development of additional data or preclinical studies and clinical trials.\nThe FDA may impose a number of post-approval requirements as a condition of approval of an NDA or BLA. For example, the FDA may require post-market testing, including Phase 4 clinical trials, and surveillance to further assess and monitor the product’s safety and effectiveness after commercialization.\nThe FDA periodically inspects the sponsor’s records related to safety reporting and/or manufacturing; the latter including assessment of compliance with cGMP through periodic unannounced inspections. Accordingly, manufacturers and their subcontractors involved in the manufacture and distribution of approved products are required to register their establishments with the FDA and to maintain compliance with ongoing regulatory requirements, including cGMP, requiring continual expenditure of time, money and effort in the area of production and quality control to maintain compliance. Failure to comply with statutory and regulatory requirements can subject a manufacturer to possible legal or regulatory action, such as warning letters, suspension of manufacturing, product seizures, injunctions, civil penalties or criminal prosecution. There is also a continuing, annual program fee for any marketed product.\nThe FDA may withdraw approval if compliance with regulatory requirements and standards is not maintained or if problems occur after the product reaches the market. Later discovery of previously unknown problems with a product, including adverse events of unanticipated severity or frequency, or with manufacturing processes, or failure to comply with regulatory requirements, may result in revisions to the approved labeling to add new safety information, requirements for post-market studies or clinical trials to assess new safety risks, or imposition of distribution or other restrictions under a REMS. Other potential consequences include, among other things:\n•\nrestrictions on the marketing or manufacturing of the product, complete withdrawal of the product from the market or product recalls;\n•"
+}

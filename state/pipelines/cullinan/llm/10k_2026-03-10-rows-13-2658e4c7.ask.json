@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-13-2658e4c7",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\n•\nthe results of clinical trials may not meet the level of statistical significance required by the FDA or comparable foreign regulatory authorities for approval;\n•\nwe may be unable to demonstrate that a product candidate’s clinical and other benefits outweigh its safety risks;\n50\n•\nthe FDA or comparable foreign regulatory authorities may disagree with our interpretation of data from preclinical studies or clinical trials;\n•\nthe data collected from clinical trials of our product candidates may not be sufficient to support the submission of a BLA, NDA or other submission or to obtain regulatory approval in the U.S. or elsewhere;\n•\nthe FDA or comparable foreign regulatory authorities may determine that the manufacturing processes or controls or the facilities of third-party manufacturers with which we contract for clinical and commercial supplies are inadequate; and\n•\nthe policies or regulations of the FDA or comparable foreign regulatory authorities regarding development, approval, and marketing of biological products may significantly change, including, but not limited to, as a result of the 2024 U.S. presidential election, and our clinical data may be rendered insufficient for approval or we may not be able to market our product candidates in the manner in which we anticipate.\nOf the large number of product candidates in development, only a small percentage successfully complete the FDA or foreign regulatory approval processes and are commercialized. The lengthy approval process as well as the unpredictability of future clinical trial results may result in our failing to obtain regulatory approval to market our product candidates, which would significantly harm our business, results of operations, and prospects.\nThe U.S. Supreme Court’s June 2024 decision in Loper Bright Enterprises v. Raimondo overturned the longstanding Chevron doctrine, under which courts were required to give deference to regulatory agencies’ reasonable interpretations of ambiguous federal statutes. The Loper decision could result in additional legal challenges to regulations and guidance issued by federal agencies, including the FDA, on which we rely. Any such legal challenges, if successful, could have a material impact on our business. Additionally, the Loper decision may result in increased regulatory uncertainty, inconsistent judicial interpretations, and other impacts to the agency rulemaking process, any of which could adversely impact our business and operations. We cannot predict the likelihood, nature or extent of government regulation that may arise from future legislation or administrative action or as a result of legal challenges, either in the U.S or abroad. If we are slow or unable to adapt to changes in existing requirements or the adoption of new requirements or policies, or if we are not able to maintain regulatory compliance, our business could be materially harmed.\nWe may be unable to obtain or maintain orphan drug status for our current and future product candidates, or to maintain the benefits associated with orphan drug status, including market exclusivity, which may cause our revenue, if any, to be reduced.\nUnder the Orphan Drug Act, the FDA may grant orphan designation to a drug or biologic intended to treat a rare disease or condition, defined as a disease or condition with a patient population of fewer than 200,000 in the U.S., or a patient population greater than 200,000 in the U.S. when there is no reasonable expectation that the cost of developing and making available the drug or biologic in the U.S. will be recovered from sales in the U.S. for that drug or biologic. Orphan drug designation must be requested before submitting a BLA or NDA. In the U.S., orphan drug designation entitles a party to financial incentives such as opportunities for grant funding towards clinical trial costs, tax advantages, and user-fee waivers. After the FDA grants orphan drug designation, the generic identity of the drug or biologic and its potential orphan use are disclosed publicly by the FDA. Orphan drug designation does not convey any advantage in, or shorten the duration of, the regulatory review and approval process.\n51\nIf a product that has orphan drug designation subsequently receives the first FDA approval for a particular drug for the disease for which it has such designation, the product is entitled to orphan product exclusivity, which means that the FDA may not approve any other applications, including a BLA or NDA, to market the same drug for the same indication for seven years, except in limited circumstances such as a showing of clinical superiority to the product with orphan drug exclusivity or if the FDA finds that the holder of the orphan drug exclusivity has not shown that it can assure the availability of sufficient quantities of the orphan drug to meet the needs of patients with the disease or condition for which the drug was designated. As a result, even if one of our product candidates receives orphan exclusivity, that exclusivity may not effectively protect the product candidate from competition because different product candidates can be approved for the same condition. In addition, even after an orphan drug is approved, the FDA can subsequently approve a later product candidate that is the same drug as the drug with orphan exclusivity for the same condition if the FDA concludes that the later product candidate is clinically superior in that it is shown to be safer, more effective or makes a major contribution to patient care compared with the product that has orphan exclusivity. Orphan drug exclusivity may also be lost if the FDA determines that the request for designation was materially defective or if the manufacturer is unable to assure sufficient quantity of the product to meet the needs of the patients with the rare disease or condition. The FDA has historically taken the position that the scope of orphan exclusivity aligns with the approved indication or use of a product, rather than the disease or condition for which the product received orphan designation. However, on September 30, 2021, the U.S. Court of Appeals for the Eleventh Circuit issued a decision in Catalyst Pharms., Inc. v. Becerra holding that the scope of orphan drug exclusivity must align with the disease or condition for which the product received orphan designation, even if the product’s approval was for a narrower use or indication.\nWe may not be granted orphan drug designation for some of our current and future product candidates in additional orphan indications in which there is a medically plausible basis for the use of these products. Even if we obtain orphan drug designation, exclusive marketing rights in the U.S. may be limited if we seek approval for an indication broader than the orphan designated indication and may be lost if the FDA later determines that the request for designation was materially defective or if the manufacturer is unable to assure sufficient quantities of the product to meet the needs of patients with the rare disease or condition. In addition, although we intend to seek orphan drug designation for other product candidates, we may never receive such designations. For example, the FDA has expressed concerns regarding the regulatory considerations for orphan drug designation as applied to tumor-agnostic therapies, and the FDA may interpret the federal Food, Drug and Cosmetic Act, as amended (the \"FDCA\"), and regulations promulgated thereunder in a way that limits or blocks our ability to obtain orphan drug designation or orphan drug exclusivity, if our product candidates are approved, for our targeted indications.\nOn August 18, 2017, the FDA Reauthorization Act of 2017 (\"FDARA\") was enacted. FDARA, among other things, codified the FDA’s pre-existing regulatory interpretation, to require that a drug sponsor demonstrate the clinical superiority of an orphan drug that is otherwise the same as a previously approved drug for the same rare disease in order to receive orphan drug exclusivity. The legislation was made in response to a court ruling holding that the Orphan Drug Act unambiguously requires that the FDA recognize the orphan exclusivity period of a company obtains approval of a drug designated as an orphan drug, regardless of a showing of clinical superiority. Moreover, in the Consolidated Appropriations Act, 2021, Congress did not further change this interpretation when it clarified that the interpretation codified in FDARA would apply in cases where the FDA issued an orphan designation before the enactment of FDARA but where product approval came after the enactment of FDARA. Additionally, the Catalyst decision regarding interpretation of the Orphan Drug Act’s exclusivity provisions as applied to drugs and biologics approved for orphan indications being narrower than the product’s orphan designation has the potential to significantly broaden the scope of orphan exclusivity for such products. The FDA announced on January 24, 2023 that despite the Catalyst decision, it will continue to apply its longstanding regulations, which tie the scope of orphan exclusivity to the uses or indications for which the drug is approved, rather than to the designation. The FDA’s application of its orphan drug regulations post-Catalyst could be the subject of future legislation or to further challenges in court, which could impact our ability to obtain or seek to work around orphan exclusivity and might affect our ability to retain orphan exclusivity that the FDA previously has recognized for our product candidates. The FDA and legislators may further reevaluate the Orphan Drug Act and its regulations and policies. We do not know if, when, or how the FDA may change the orphan drug regulations and policies in the future, and it is uncertain how any changes might affect our business. Depending on what changes the FDA may make to its orphan drug regulations and policies, our business could be adversely impacted.\n52\nA Fast Track designation by the FDA, even if granted for any of our current or future product candidates, may not lead to a faster development or regulatory review or approval process, and does not increase the likelihood that our product candidates will receive marketing approval.\nIf a drug or biologic is intended for the treatment of a serious or life-threatening condition and the product demonstrates the potential to address unmet medical needs for this condition, the product sponsor may apply for FDA Fast Track designation for a particular indication. In December 2025, the FDA granted Fast Track designation to CLN-049 for the treatment of relapsed/refractory AML. We may seek Fast Track designation for other current or future product candidates, but there is no assurance that the FDA will grant this status to any of our other proposed product candidates. Marketing applications filed by sponsors of products in Fast Track development may qualify for priority review under the policies and procedures offered by the FDA, but the Fast Track designation does not assure any such qualification or ultimate marketing approval by the FDA. The FDA has broad discretion whether or not to grant Fast Track designation, so even if we believe a particular product candidate is eligible for this designation, there can be no assurance that the FDA would decide to grant it. In any event, the receipt of Fast Track designation for CLN-049 or any other product candidate may not result in a faster development process, review or approval compared to conventional FDA procedures, and it does not provide assurance of ultimate FDA approval. In addition, the FDA may withdraw Fast Track designation if it believes that the designation is no longer supported by data from our clinical development program. In addition, the FDA may withdraw any Fast Track designation at any time."
+}

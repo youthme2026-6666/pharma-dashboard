@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-03-7b73660c",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Phase 1 Clinical Trial in AML and Measurable Residual Disease\nPursuant to a co-development agreement, we are collaborating with a Taiho affiliate to develop zipalertinib for the treatment of a genetically defined subset of patients with NSCLC, and Taiho will commercialize zipalertinib. For the agreed-upon indication, we and Taiho share development costs equally, and each party will receive 50% of any future pre-tax profits from potential U.S. sales of zipalertinib. For any additional indications that Taiho chooses to develop independently, Taiho will bear all development costs until they have sufficient data to support a commercial purpose or submission of zipalertinib for such indication. At such time, 50% of Taiho’s independent development costs, subject to certain adjustments, will be deducted from future pre-tax profits for potential U.S. sales of zipalertinib. Under a separate agreement, we also are eligible to receive up to $130.0 million from Taiho tied to EGFR ex20ins NSCLC U.S. regulatory milestones. The FDA granted Breakthrough Therapy designation to zipalertinib in 2022 for the treatment of patients with locally advanced or metastatic NSCLC harboring EGFR ex20ins who have previously received platinum-based systemic chemotherapy.\nBackground on NSCLC and EGFR ex20ins mutations\nIn the U.S., approximately 16% of NSCLC cases harbor EGFR mutations, with insertions at exon 20 accounting for 12% of those mutations. Patients with EGFR ex20ins have poorer outcomes than those with more common EGFR mutations, such as exon 19 deletions. There remains a significant unmet need for therapies targeting EGFR ex20ins in NSCLC that are safer and more effective.\nClinical Development\nCullinan REZILIENT1: Phase 1/2a Module Results\nThe Phase 1/2a portion of the REZILIENT1 clinical trial enrolled a total of 73 patients across 30, 45, 65, 100, and 150 milligram (\"mg\") twice-daily dose levels. The patient population was heavily pre-treated, with a median of two prior systemic therapies and 66% of patients having received two or more prior therapies at clinical trial entry (i.e., third line of therapy or greater). As of a May 9, 2022 data cutoff, among 39 patients treated at the recommended Phase 2 dose of 100 mg twice daily, 16 patients achieved a confirmed partial response, indicating a 41% confirmed overall objective response rate (“ORR”). At the 100 mg twice-daily dose, median progression free survival (“PFS”) was 12 months.\nCullinan REZILIENT1: Pivotal Phase 2b Clinical Trial\nIn November 2022, we initiated the pivotal Phase 2b portion of the REZILIENT1 clinical trial of zipalertinib 100 mg twice daily in adult patients with locally advanced or metastatic EGFR ex20ins NSCLC who have previously received platinum-based systemic chemotherapy. The clinical trial is evaluating zipalertinib 100 mg twice daily in adult patients with locally advanced or metastatic EGFR ex20ins NSCLC who have previously received platinum-based systemic chemotherapy with or without amivantamab and other ex20ins targeted therapies.\nIn January 2025, we announced the Phase 2b portion of the REZILIENT1 trial met the primary endpoint of overall response rate in patients with locally advanced or metastatic EGFR ex20ins NSCLC who have previously received platinum-based systemic chemotherapy and shared the results at the 2025 American Society of Clinical Oncology (“ASCO”) Annual Meeting. As of a December 2024 data cutoff, among 125 patients who received prior treatment with chemotherapy only, zipalertinib demonstrated a confirmed ORR of 40% and a median duration of response (“mDOR”) of 8.8 months. At the IASLC 2025 WCLC, updated results were shared in patients who received prior treatment with chemotherapy and amivantamab with or without other ex20ins targeted therapies. As of a June 2025 data cutoff, among 84 patients, zipalertinib demonstrated an ORR of 27.4% and a mDOR of 8.5 months. And in 54 patients who received prior treatment with chemotherapy and amivantamab only, zipalertinib demonstrated a 31.5% ORR and a mDOR of 9.5 months. In the 2025 ASCO Annual Meeting and IASLC 2025 WCLC updates, zipalertinib demonstrated a manageable safety profile, consistent with previously reported data.\nIn February 2026, based on the primary efficacy data from the completed REZILIENT1 trial, Taiho completed the rolling submission of an NDA seeking accelerated approval of zipalertinib for the treatment of patients with locally advanced or metastatic EGFR ex20ins NSCLC who have previously received platinum-based systemic chemotherapy.\nTaiho REZILIENT3: Pivotal Phase 3 Clinical Trial\nIn August 2023, Taiho initiated the ongoing global Phase 3 clinical trial testing zipalertinib plus standard-of-care chemotherapy versus standard-of-care chemotherapy alone as a potential first-line treatment for adult patients with locally advanced or metastatic EGFR ex20ins NSCLC. The clinical trial randomizes an estimated 272 patients to receive either the combination of the two treatments or standard-of-care chemotherapy alone. The primary endpoint is PFS. Taiho completed enrollment of the trial in February 2026 and expects to obtain top-line results by the end of 2026.\nTaiho REZILIENT2: Phase 2 Parallel Cohort Trial\nIn August 2023, Taiho initiated the ongoing global Phase 2 parallel cohort clinical trial evaluating zipalertinib in NSCLC patients harboring ex20ins or uncommon non-ex20ins EGFR mutations. Emerging results from certain cohorts were\n6\nshared at IASLC 2025 WCLC and ESMO Congress 2025. As of a March 2025 data cutoff, among 40 patients with NSCLC harboring uncommon non-ex20ins EGFR mutations, zipalertinib demonstrated a confirmed ORR of 30% and a mDOR of 7.75 months. As of a February 2025 data cutoff, among 16 evaluable patients with NSCLC harboring ex20ins or uncommon non-ex20ins EGFR mutations and central nervous system metastases, zipalertinib demonstrated a 31.3% intracranial ORR and 68.8% intracranial disease control rate, and the median intracranial duration of response was 8.1 months. In the IASLC 2025 WCLC and ESMO Congress 2025 updates, the safety profile of zipalertinib was consistent with previously reported data.\nTaiho Independent Clinical Development\nIn November 2025, Taiho independently initiated an ongoing global Phase 3 clinical trial evaluating zipalertinib in an additional NSCLC indication.\nPreclinical Programs\nIn addition to the product candidates described above, we are actively developing several preclinical programs in autoimmune diseases and oncology.\nRecently Discontinued Programs\nCLN-619 is a MICA/B monoclonal antibody that we were previously evaluating in Phase 1 clinical trials. In May 2025, following a review of the CLN-619 data from the disease-specific expansion cohorts for endometrial and cervical cancers, we announced discontinuation of further development of CLN-619 in patients with gynecological cancers as preliminary results did not meet our internal threshold for advancement. In November 2025, after a review of the emerging clinical data in patients with NSCLC and multiple myeloma, we discontinued further development of CLN-619.\nCLN-617 is an interleukin-2 and interleukin-12 fusion protein that we were previously evaluating in a Phase 1 clinical trial. In November 2025, after a review of the emerging clinical data in patients with advanced solid tumors, we discontinued further development of CLN-617.\nCLN-418 is a B7H4x4-1BB bispecific antibody that we licensed from Harbour BioMed US Inc. (“Harbour”) and were previously evaluating in a Phase 1 clinical trial. In August 2024, following a review of the data from the Phase 1 clinical trial in solid tumors, we notified Harbour of our decision to terminate the license and collaboration agreement for CLN-418 (the “Harbour License Agreement”), effective November 2024. In connection with the termination of the Harbour License Agreement, we discontinued development of CLN-418 and returned development and commercial rights for CLN-418 to Harbour.\nCompetition\nThe biotechnology and pharmaceutical industries are characterized by the rapid evolution of technologies and understanding of disease etiology, intense competition, and a strong emphasis on intellectual property. We believe that our differentiated business model, approach, scientific capabilities, know-how, and experience provide us with competitive advantages. However, we face, and will continue to face, competition from companies focused on more traditional therapeutic modalities, such as small-molecule inhibitors. We expect substantial competition from multiple sources, including major pharmaceutical, specialty pharmaceutical, and existing or emerging biotechnology companies, academic research institutions, governmental agencies, and public and private research institutions worldwide.\nMany of our competitors, either alone or through collaborations, have significantly greater financial resources and expertise in research and development, manufacturing, preclinical testing, conducting clinical trials, obtaining regulatory approvals, and marketing approved products than we do. Smaller or early-stage companies may also prove to be significant competitors, particularly through collaborative arrangements with large and established companies. These companies also compete with us in recruiting and retaining qualified scientific and management personnel, establishing clinical trial sites, and recruiting patients in clinical trials, as well as in acquiring technologies complementary to, or necessary for, our programs. As a result, our competitors may discover, develop, license, or commercialize products before or more successfully than we do.\nWith respect to our CLN-978 program, we are aware of multiple companies with development-stage CD19 T cell engager programs for the treatment of autoimmune diseases, including but not limited to Amgen Inc., Roche Holdings AG, AstraZeneca plc, Merck & Co., Inc., Novartis AG, GSK plc., and Xencor, Inc. There are also companies with development stage CD19 monoclonal T cell engager programs for the treatment of autoimmune diseases, including but not limited to Zenas BioPharma, Inc., Eli Lilly and Company, and Climb Bio, Inc.\nWith respect to velinotamig, we are aware of multiple companies with development-stage BCMA T cell engager programs for the treatment of autoimmune diseases, including but not limited to Regeneron Pharmaceuticals, Inc., Candid Therapeutics, Inc., and Ouro Medicines, Inc.\n7\nWith respect to CLN-978 and velinotamig there may also be competition from companies with marketed therapies or product candidates, leveraging other mechanisms of action, including but not limited to modalities such as cell therapies, immune cell engaging bispecifics, and monoclonal antibodies, which deplete or modulate B cells or other immune related pathways.\nWith respect to CLN-049, we are not aware of other FLT3xCD3 T cell engagers in clinical development. However, there are companies with targeted small-molecule therapies approved for the treatment of AML with FLT3 mutations, such as Astellas Pharma Inc., Daiichi Sankyo Co. Ltd., and Novartis AG. There are companies with development-stage FLT3 targeted small-molecule and monoclonal T cell engager programs, including but not limited to Aptose Biosciences Inc. and Veraxa Biotech GmbH. There are companies with development-stage FLT3 targeted cell therapy programs, including but not limited to Hemogenyx Pharmaceuticals plc and Senti Biosciences, Inc. There are also companies with development-stage programs for other AML related targets, leveraging other mechanisms of action such as T cell or immune engaging bispecifics or cell therapies for the treatment of AML, including but not limited to Amgen Inc., Aptevo Therapeutics, Inc., Johnson & Johnson, Gilead Sciences, Inc., Macrogenics, Sanofi S.A., and Molecular Partners AG."
+}

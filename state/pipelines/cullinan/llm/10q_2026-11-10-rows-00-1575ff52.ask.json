@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-10-rows-00-1575ff52",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "Item 4. | Mine Safety Disclosures | | 21\nItem 5. | Other Information | | 21\nItem 6. | Exhibits | | 22\n| Signatures | | 23\ni\nSPECIAL NOTE REGARDING FORWARD-LOOKING STATEMENTS\nThis Quarterly Report on Form 10-Q contains forward-looking statements which are made pursuant to the safe harbor provisions of Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended, that involve risks, uncertainties, and other factors that may cause actual results, levels of activity, performance, or achievements to be materially different from the information expressed or implied by these forward-looking statements. All statements, other than statements of historical facts, contained in this Quarterly Report on Form 10-Q, including statements regarding our strategy, future operations, future financial position, future revenue, projected costs, prospects, plans and objectives of management, the design, timing, progress, and results of our and our collaborators’ preclinical studies and clinical trials, the timing and content of anticipated data disclosures, the timing and outcome of regulatory submissions and reviews, and expected market growth are forward-looking statements. The words “anticipate,” “believe,” “continue,” “could,” “estimate,” “expect,” “forecast,” “goal,” “intend,” “may,” “plan,” “potential,” “predict,” “project,” “seek,” “should,” “target,” “would,” and similar expressions are intended to identify forward-looking statements, although not all forward-looking statements contain these identifying words.\nAny forward-looking statements in this Quarterly Report on Form 10-Q reflect our current views with respect to future events or to our future financial performance and involve known and unknown risks, uncertainties, and other factors that may cause our actual results, performance or achievements to be materially different from any future results, performance or achievements expressed or implied by these forward-looking statements. Factors that may cause actual results to differ materially from current expectations include, among other things, those listed under “Part I, Item 1A. Risk Factors” in our Annual Report on Form 10-K for the year ended December 31, 2025 (the \"2025 10-K\"), under “Part II, Item 1A. Risk Factors” in this Quarterly Report on Form 10-Q and in our other filings with the Securities and Exchange Commission (the “SEC”), including the following:\n•\nthe commercial success, cost of development, and timing of the approval of our clinical-stage product candidates;\n•\nthe initiation, timing, progress, results, and cost of our research and development programs, and our current and future preclinical studies and clinical trials, including statements regarding the timing of initiation and completion of studies or clinical trials and related preparatory work, and the period during which the results of the trials will become available;\n•\nour ability to submit, and obtain clearance of, any global regulatory filings, including new drug applications or investigational new drug applications, on our expected timelines, or at all;\n•\nour ability to initiate, recruit, and enroll patients in and conduct our clinical trials at the pace that we project;\n•\nour ability to obtain and maintain regulatory approval of our product candidates, and any related restrictions, limitations, or warnings in the label of any of our product candidates, if approved;\n•\nthe impacts of governmental legislation and regulations, including adverse effects from any potential future United States government shutdown;\n•\nthe effect of changes in global economic conditions, including uncertainties related to international trade policies, tariffs and supply chain dynamics, on our business and operations, including our expenses, supply chain, manufacturing processes, preclinical studies, and clinical trials;\n•\nour ability to compete with companies currently marketing therapies or developing product candidates with targets or indications similar to our product candidates’ targets or indications;\n•\n…\nIn June 2025, the Company and Chongqing Genrix Biopharmaceutical Co., Ltd. (“Genrix”) entered into a license agreement (the “Genrix License Agreement”), pursuant to which Genrix granted Cullinan a global (excluding mainland China, Hong Kong, Macau and Taiwan), exclusive license to develop and commercialize velinotamig, a BCMAxCD3 T cell engager, in all fields of use.\nUnder the terms of the Genrix License Agreement, Cullinan paid Genrix an upfront license fee of $20.0 million. Genrix will be eligible to receive up to $292.0 million in milestone payments based on the achievement of development and regulatory milestones. Genrix is also eligible to receive up to an additional $400.0 million in net sales-based milestones as well as tiered royalties ranging from mid-single digit to mid-teens, as a percentage of net sales of licensed products.\nUnless earlier terminated, the Genrix License Agreement will continue in effect on a country-by-country basis until the expiration of Cullinan’s royalty obligations in such country. The Genrix License Agreement may be terminated by either party for a material breach by the other party, subject to notice and cure provisions, or in the event of the other party’s insolvency. Additionally, subject to a notice period, Cullinan may terminate the Genrix License Agreement for convenience. In the Genrix License Agreement, each party made customary representations and warranties and agreed to customary covenants, including, without limitation, with respect to indemnification, for transactions of this type.\nCullinan evaluated the Genrix License Agreement and determined that the exclusive license to develop and commercialize velinotamig represented an asset acquisition of in-process research and development. The Company also determined that the asset had no alternative future use at the time of acquisition, and therefore, the upfront license fee of $20.0 million was recorded within research and development expenses in June 2025. As of September 30, 2026, no milestone obligations have been incurred under the Genrix License Agreement.\n8\nTaiho Agreements\nCullinan has a co-development agreement with an affiliate of Taiho Pharmaceutical Co., Ltd (\"Taiho\"), pursuant to which the Company is collaborating to develop zipalertinib for the treatment of a genetically defined subset of patients with non-small cell lung cancer (“NSCLC”), and Taiho will commercialize zipalertinib. For the agreed-upon indication, Taiho and Cullinan share development costs equally, and each party will receive 50% of any future pre-tax profits from potential U.S. sales of zipalertinib, subject to certain adjustments. For any additional indications that Taiho chooses to develop independently, Taiho will bear all development costs until it has sufficient data from such indication to support a commercial purpose or submission of zipalertinib for such indication. At such time, 50% of Taiho’s independent development costs, subject to certain adjustments, will be deducted from future pre-tax profits for potential U.S. sales of zipalertinib. In November 2025, Taiho independently initiated an ongoing global Phase 3 clinical trial evaluating zipalertinib in an additional indication.\nThe Company concluded that the co-development agreement with Taiho is a collaborative arrangement because Cullinan is an active participant in both the development of zipalertinib and the oversight of commercialization for zipalertinib. Amounts due to or from Taiho for zipalertinib development activities after the execution of the co-development agreement are recorded within research and development expenses or general and administrative expenses based on the nature of the activity. The following table summarizes each party’s respective share of costs incurred and paid by the other party for zipalertinib development activities for the three and nine months ended September 30, 2026 and 2025 (in thousands):\n| | Three Months Ended September 30, | | | | | | | | Nine Months Ended September 30,\n| | 2026 | | | | 2025 | | | | 2026 | | | | 2025\nCullinan's share of zipalertinib research and development costs incurred by Taiho | | $ | 8,965 | | | $ | 6,130 | | | $ | 21,393 | | | $ | 19,519\nCullinan’s share of general and administrative costs incurred by Taiho | | $ | 1,278 | | | $ | 836 | | | $ | 2,949 | | | $ | 1,899\nTaiho’s share of research and development costs incurred by Cullinan | | $ | 2,140 | | | $ | 1,726 | | | $ | 3,613 | | | $ | 6,212"
+}

@@ -1,0 +1,80 @@
+{
+ "key": "10q_2026-11-10-rows-02-9ced52bc",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-Q（截至 2026-09-30）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nWe are subject to risks and uncertainties common to clinical stage companies in the biotechnology industry including, but not limited to, new technological innovations, protection of proprietary technology, dependence on key personnel, reliance on third parties, compliance with government regulations and the ability to obtain additional capital to fund operations. Our current and future product candidates will require significant additional research and development efforts, including preclinical and clinical testing and regulatory approval prior to commercialization. These efforts require additional capital, adequate personnel and extensive compliance-reporting capabilities. There can be no assurance that our research and development will be successfully completed, that adequate protection for our intellectual property will be obtained, that any products developed will obtain necessary government regulatory approval or that any approved products will be commercially viable.\nGlobal Economic Conditions\nAs we continue to pursue commercial opportunities in both U.S. and international markets, we remain attentive to evolving global economic conditions, including uncertainties related to international trade policies, tariffs, and supply chain dynamics. Although these factors have not had a material impact on our business to date, future changes in trade regulations or tariff structures could have an impact on our business and operations, including our expenses, supply chain, manufacturing processes, preclinical studies and clinical trials. We continue to monitor these developments closely.\nComponents of Our Results of Operations\nRevenue\nWe have not generated any revenue from the sale of products since our inception.\n…\nResearch and development expenses consist primarily of costs incurred in connection with the research and development of our product candidates and programs. These expenses include:\n•\ncompensation costs for employees engaged in research and development functions;\n•\nexpenses incurred under agreements with organizations that support our drug discovery and development activities;\n•\nexpenses incurred in connection with the preclinical and clinical development of our product candidates and programs, including under agreements with contract research organizations (\"CROs\");\n•\ncosts related to contract manufacturing organizations that are primarily engaged to provide drug substance, raw materials, and drug product for our clinical trials, research and development programs, as well as investigative sites and consultants that conduct our clinical trials, nonclinical studies, and other scientific development services;\n•\nthe costs of acquiring and manufacturing nonclinical and clinical trial materials, including manufacturing registration and validation batches;\n•\ncosts related to compliance with quality and regulatory requirements;\n•\npayments made under third-party licensing agreements; and\n•\ndirect and allocated costs related to facilities, information technology, personnel and other overhead.\nPursuant to our co-development agreement, we are collaborating with a Taiho affiliate to develop zipalertinib for the treatment of a genetically defined subset of patients with NSCLC, and Taiho will commercialize zipalertinib. For the agreed-upon indication, Taiho and we share development costs equally, and each party will receive 50% of any future potential pre-tax profits from U.S. sales of zipalertinib. For any additional indications that Taiho chooses to develop independently, Taiho will bear all development costs until it has sufficient data from such indication to support a commercial purpose or submission of zipalertinib for the additional indication. At such time, 50% of Taiho’s independent development costs, subject to certain adjustments, will be deducted from future pre-tax profits for potential U.S. sales of zipalertinib. In November 2025, Taiho independently initiated an ongoing global Phase 3 clinical trial evaluating zipalertinib in an additional indication.\n15\nGeneral and Administrative Expenses\nGeneral and administrative expenses consist primarily of compensation costs for personnel in executive management, finance, legal, corporate and business development, and other administrative functions. General and administrative expenses also include legal fees relating to patent and corporate matters; professional fees for accounting, auditing, tax, and administrative consulting services; insurance costs; administrative travel expenses; marketing expenses; and other operating costs.\n…\nClinical-stage product candidates | | | 25,825 | | | | 26,165 | | | | 83,387 | | | | 77,826\nEarly-stage programs | | | 956 | | | | 2,112 | | | | 2,781 | | | | 5,120\nResearch and development personnel and operations | | | 9,197 | | | | 9,717 | | | | 28,106 | | | | 29,289\nLicense agreement obligations | | | — | | | | 75 | | | | — | | | | 20,228\nEquity-based compensation | | | 4,191 | | | | 3,899 | | | | 12,455 | | | | 11,994\nTotal research and development expenses | | $ | 40,169 | | | $ | 41,968 | | | $ | 126,729 | | | $ | 144,457\nThe $1.8 million decrease in research and development expenses in the three months ended September 30, 2026 compared to the same period in 2025 was primarily due to decreases in chemistry, manufacturing and controls (\"CMC\") costs ($1.5 million), preclinical costs ($1.2 million), and personnel related costs ($0.5 million), offset partially by increases in clinical development costs ($1.4 million).\nThe $17.7 million decrease in research and development expenses in the nine months ended September 30, 2026 compared to the same period in 2025 was primarily due to a one-time upfront in-licensing fee for velinotamig ($20.0 million) paid in 2025, and decreases in CMC costs ($1.9 million), personnel related costs ($0.9 million), and preclinical costs ($0.9 million), offset partially by increases in clinical development costs ($6.6 million).\nGeneral and Administrative Expenses\nThe following table summarizes our general and administrative expenses for the three and nine months ended September 30, 2026 and 2025 (in thousands):\n| | Three Months Ended September 30, | | | | | | | | Nine Months Ended September 30,\n| | 2026 | | | | 2025 | | | | 2026 | | | | 2025\nGeneral and administrative expenses | | $ | 12,431 | | | $ | 13,627 | | | $ | 36,822 | | | $ | 41,932\n…\n•\nseek regulatory approvals for our current and future product candidates that successfully complete clinical trials;\n•\nhire and retain additional personnel, such as nonclinical, clinical, pharmacovigilance, quality assurance, regulatory affairs, manufacturing, distribution, legal, compliance, medical affairs, finance, general and administrative, commercial, and scientific personnel; and\n•\ndevelop, maintain, expand, and protect our intellectual property portfolio.\nBased on our current operational plans and assumptions, we expect that our current cash, cash equivalents, investments, and interest receivable will be sufficient to fund operations through at least twelve months from the date of issuance of our consolidated financial statements. We have based these estimates on assumptions that may prove to be wrong, and we could utilize our available capital resources sooner than we expect. As we progress with our development programs and the regulatory review process, we expect to incur significant expenses related to product manufacturing, pre-commercial activities and commercialization. We may also require additional capital to pursue in-licenses or acquisitions of other programs to further expand our pipeline.\nBecause of the numerous risks and uncertainties associated with research, development and commercialization of our product candidates and programs, we are unable to estimate the exact amount of our working capital requirements. Our future funding requirements will depend on and could increase significantly as a result of many factors, including:\n•\nthe scope, progress, results, and costs of drug discovery, laboratory testing, and preclinical and clinical development for our current and future product candidates;\n•\ntimely completion of our preclinical studies and clinical trials, which may be significantly slower or cost more than we currently anticipate and will depend substantially upon the performance of third-party contractors;\n•\nthe prevalence, duration, and severity of potential side effects or other safety issues experienced by patients receiving our current and future product candidates;\n•\n…\n•\nthe sales price and availability of adequate third-party coverage and reimbursement for our product candidates, if and when approved; and\n•\nthe ongoing costs of operating as a public company.\nUntil such time, if ever, that we can generate product revenue sufficient to achieve profitability, we expect to finance our cash needs through equity offerings, debt financings, government or other third-party funding, marketing and distribution arrangements, and other collaborations, strategic alliances and licensing arrangements. To the extent that we raise additional capital through the sale of equity, current ownership interests will be diluted. If we raise additional funds through government or third-party funding, collaboration agreements, strategic alliances, licensing arrangements, or marketing and distribution arrangements, we may have to relinquish valuable rights to our technologies, future revenue streams, research programs or product candidates, or grant licenses on terms that may not be favorable to us. Debt financing, if available, may involve agreements that include covenants limiting or restricting our ability to take specific actions, such as incurring additional debt, making capital expenditures, or declaring dividends. If we are unable to raise additional funds when needed, we may be required to delay, limit, reduce, or terminate our product development or future commercialization efforts or grant rights to develop and market products or product candidates that we would otherwise prefer to develop and market ourselves.\nContractual Obligations and Other Commitments\nWe have certain contractual obligations under various license and collaboration agreements. Under these agreements, we will be required to make milestone payments upon successful completion and achievement of certain intellectual property, clinical, regulatory, and sales milestones, and we will be required to make milestone and royalty payments in connection with the sale of products developed under these agreements. In addition, under our co-development agreement, if Taiho generates sufficient data to support commercial purposes or a regulatory submission for new zipalertinib indications that it independently develops, half of Taiho’s independent development costs, subject to certain adjustments, will be deducted from future pre-tax profits related to potential U.S. sales of zipalertinib. As the achievement and timing of these future contractual obligations are not probable or estimable, such amounts have not been included in our consolidated balance sheets as of September 30, 2026 and December 31, 2025.\nAs of September 30, 2026, we had total future minimum lease payments of $2.3 million, of which $1.0 million were payable within twelve months. See Note 9 to our consolidated financial statements included in this Quarterly Report on Form 10-Q for further detail on our lease obligations and the timing of expected future payments.\nIn addition, we enter into agreements in the normal course of business with CROs for clinical trials and with other vendors for preclinical studies, manufacturing services, and other services and products for operating purposes, which are generally cancelable upon written notice.\nCritical Accounting Policies and Estimates\nOur critical accounting policies have not materially changed from those described in the 2025 10-K.\nRecently Issued Accounting Pronouncements"
+}

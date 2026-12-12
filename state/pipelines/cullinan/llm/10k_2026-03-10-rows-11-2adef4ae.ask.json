@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-11-2adef4ae",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nWe may experience delays in initiating or completing preclinical studies or clinical trials, including as a result of delays in obtaining, or failure to obtain, the FDA’s clearance to initiate clinical trials under future investigational new drug applications (\"INDs\"). Additionally, we cannot be certain that preclinical studies or clinical trials for our product candidates will not require a redesign, enroll an adequate number of subjects on time, or be completed on schedule, if at all. We may experience numerous adverse or unforeseen events during, or as a result of, preclinical studies and clinical trials that could delay or terminate our clinical trials, or delay or prevent our ability to receive marketing approval or commercialize our product candidates, including:\n•\nwe may receive feedback from regulatory authorities that requires us to modify the design or implementation of our preclinical studies or clinical trials, including our ability to commence a clinical trial;\n31\n•\nwe may fail or be delayed in reaching agreement on acceptable terms with prospective contract research organizations (“CROs\"), and clinical trial sites, the terms of which can be subject to extensive negotiation and may vary significantly among different CROs and clinical trial sites;\n•\nwe may be unable to add or be delayed in adding a sufficient number of clinical trial sites and obtaining institutional review board (“IRB\"), or research ethics committee (“REC”) approval at each clinical trial site;\n•\npreclinical studies or clinical trials of our product candidates may fail to show safety or efficacy or otherwise produce negative or inconclusive results, and we may decide, or regulators may require us, to conduct additional preclinical studies or clinical trials or abandon our research efforts for our other product candidates;\n•\npreclinical studies or clinical trials of our product candidates may not produce differentiated or clinically significant results across indications or tumor types;\n•\nthe number of patients required for clinical trials of our product candidates may be larger than we anticipate, enrollment in these clinical trials may be slower than we anticipate or participants may drop out of our clinical trials or fail to return for post-treatment follow-up at a higher rate than we anticipate;\n•\nour third-party contractors may fail to comply with regulatory requirements, fail to maintain adequate quality controls or be unable to provide us with sufficient product supply to conduct and complete preclinical studies or clinical trials of our product candidates in a timely manner, or at all;\n•\nwe or our investigators might have to suspend or terminate clinical trials of our product candidates for various reasons, including non-compliance with regulatory requirements, a finding that our product candidates have undesirable side effects or other unexpected characteristics, or a finding that the participants are being exposed to unacceptable health risks;\n•\nthe cost of clinical trials of our product candidates may be greater than we anticipate, for example, if we experience delays or challenges in identifying patients with the mutations required for our clinical trials, we may have to reimburse sites for genetic sequencing costs in order to encourage sequencing of additional patients;\n•\nclinical trial sites may deviate from the clinical trial protocol or drop out of a clinical trial;\n•\nwe may be unable to obtain or be delayed in obtaining sufficient product supply of a product candidate for use in preclinical studies or clinical trials from third-party suppliers;\n•\nthe quality of our product candidates or other materials necessary to conduct preclinical studies or clinical trials of our product candidates may be insufficient or inadequate, and any transfer of manufacturing activities may require unforeseen manufacturing or formulation changes;\n•\nreports from clinical testing of other therapies may raise safety or efficacy concerns about our product candidates;\n•\nregulators may revise the requirements for development, approval and marketing our product candidates, or such requirements may not be as we anticipate; and\n•\ncollaborators may conduct clinical trials in ways they view as advantageous to them but that are suboptimal for us.\nIf we are required to conduct additional preclinical studies or clinical trials or other testing of our product candidates beyond those that we currently contemplate, if we are unable to successfully complete clinical trials of our product candidates or other testing, if the results of these studies, trials or tests are not positive or are only moderately positive or if there are safety concerns, our business and results of operations may be adversely affected and we may incur significant additional costs.\nWe could also encounter delays if a clinical trial is suspended or terminated by us, by the IRBs, or RECs of the institutions in which such clinical trials are being conducted, by the data safety monitoring board, if any, for such clinical trial or by the FDA or other comparable regulatory authorities. Such authorities may suspend, place on clinical hold, or terminate a clinical trial due to a number of factors, including failure to conduct the clinical trial in accordance with regulatory requirements or our clinical trial protocols, inspection of the clinical trial operations or trial site by the FDA or other comparable regulatory authorities, unforeseen safety issues or adverse side effects, failure to demonstrate a benefit from the product candidates, changes in governmental regulations or administrative actions or lack of adequate funding to continue the clinical trial.\n32\nWe are early in our development efforts, with the exception of zipalertinib, and are substantially dependent on our lead product candidates. If we are unable to advance these or any of our other current and future product candidates through clinical development, or to obtain regulatory approval and ultimately commercialize any such product candidates, either by ourselves or with or by third parties or if we experience significant delays in doing so, our business may be materially harmed.\nWe are early in our development efforts with the exception of zipalertinib. We are developing CLN-978 for patients with autoimmune diseases through an ongoing Phase 1 clinical trial in patients with moderate-to-severe SLE in the U.S., Europe, and Australia, an ongoing Phase 1 clinical trial in patients with active, difficult-to-treat RA in Europe, and an ongoing Phase 1 clinical trial in patients with active, moderate SjD in the U.S. and Europe. In collaboration with an affiliate of Taiho Pharmaceutical Co., Ltd (“Taiho”), we are evaluating zipalertinib in the pivotal Phase 2b portion of the REZILIENT1 clinical trial in patients with EGFR ex20ins non-small cell lung cancer (\"NSCLC\") who progressed after prior systemic therapy. In February 2026, Taiho completed a rolling submission of a new drug application (“NDA”) seeking accelerated approval of zipalertinib for the treatment of patients with relapsed EGFR ex20ins NSCLC. Taiho is also evaluating zipalertinib in a global Phase 3 clinical trial in combination with chemotherapy as a potential first-line treatment for EGFR ex20ins NSCLC adult patients and in a Phase 2 parallel cohort trial. Additionally, CLN-049 is in an ongoing Phase 1 clinical trial in patients with relapsed or refractory acute myeloid leukemia or myelodysplastic syndrome. Our ability to generate product revenues, which we do not expect will occur for years, if ever, and our ability to generate collaboration revenue will depend heavily on the successful clinical development and eventual commercialization of our current and future product candidates, if approved. The success of our current and future product candidates will depend on several factors, including the following:\n•\nsufficiency of our financial and other resources to complete the necessary preclinical studies and clinical trials;\n•\nsuccessful completion of preclinical studies;\n•\nregulator acceptance of and maintenance of INDs, clinical trial authorizations (“CTAs”), or comparable foreign applications that allow commencement and continuation of our planned clinical trials or future clinical trials;\n•\nsuccessful initiation of clinical trials;\n•\nsuccessful patient enrollment in and completion of clinical trials;\n•\npositive results from our preclinical data and clinical trials that support a demonstration of safety and effectiveness and an acceptable risk-benefit profile for our product candidates that are satisfactory to the FDA or any foreign regulatory authority for marketing approval in the intended population;\n•\nreceipt of marketing approvals for our product candidates and any companion diagnostics from applicable regulatory authorities;\n•"
+}

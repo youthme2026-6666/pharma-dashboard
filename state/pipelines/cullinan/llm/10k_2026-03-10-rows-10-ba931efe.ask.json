@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-10-ba931efe",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nOur corporate website address is https://cullinantherapeutics.com. Information contained on or accessible through our website is not a part of this Annual Report on Form 10-K, and the inclusion of our website address in this Annual Report on Form 10-K is as an inactive textual reference only.\nOur Annual Reports on Form 10-K, Quarterly Reports on Form 10-Q, Current Reports on Form 8-K, including exhibits, proxy and information statements and amendments to those reports filed or furnished pursuant to Sections 13(a), 14, and 15(d) of the Securities Exchange Act of 1934 (as amended, the \"Exchange Act\"), are available through the “Investors” portion of our website free of charge as soon as reasonably practicable after we electronically file such material with, or furnish it to, the SEC. Information on our website is not part of this Annual Report on Form 10-K or any of our other securities filings unless specifically incorporated herein by reference. In addition, our filings with the SEC may be accessed through the SEC’s Electronic Data Gathering, Analysis and Retrieval system at https://www.sec.gov. All statements made in any of our securities filings, including all forward-looking statements or information, are made as of the date of the document in which the statement is included, and we do not assume or undertake any obligation to update any of those statements or documents unless we are required to do so by law.\n29\nItem 1A. Risk Factors.\nThe following information should be read in conjunction with the other information in this Annual Report on Form 10-K, including our consolidated financial statements and related notes appearing elsewhere in this Annual Report on Form 10-K. The occurrence of any of the events or developments described below could harm our business, financial condition or future results, and such risk factors may not be the only risks we face. Additional risks and uncertainties not presently known to us or that we currently believe to be immaterial also may adversely affect our business, financial condition or future results. See “Special Note Regarding Forward-Looking Statements” in this Annual Report on Form 10-K.\nRisks Related to the Development of Our Product Candidates\nOur preclinical studies and clinical trials may fail to demonstrate adequately the safety and efficacy of any of our product candidates, which would prevent or delay development, regulatory approval, and commercialization.\nBefore obtaining regulatory approvals for the commercial sale of our current and future product candidates, we must demonstrate the safety and efficacy of our investigational product candidates for use in each target indication through lengthy, complex, and expensive preclinical studies and clinical trials. If the results of our ongoing or future preclinical studies and clinical trials are inconclusive with respect to the safety and efficacy of our product candidates, if we do not meet the clinical endpoints with statistical and clinically meaningful significance, or if there are safety concerns associated with our product candidates, we may be prevented or delayed in obtaining marketing approval for such product candidates. In some instances, there can be significant variability in safety or efficacy results between different preclinical studies and clinical trials of the same product candidate due to numerous factors, including changes in and adherence to clinical trial procedures set forth in protocols, differences in the size and type of the patient populations, and the rate of dropout among clinical trial participants.\nAdditionally, we and third parties may have limited preclinical and clinical data, and a more limited understanding generally, with respect to certain indications for which our product candidates are being developed, including autoimmune diseases, and we cannot predict the extent to which the safety and efficacy of a product candidate may vary across indications. We may encounter significant challenges creating appropriate models and assays for evaluating the safety and efficacy of our product candidates and may not be able to provide sufficient data or other evidence, to the satisfaction of regulatory authorities, that certain unexpected results observed in preclinical and clinical testing of our product candidates are not indicative of the potential safety issues of such product candidates. We may develop program plans and timelines for certain product candidates based on our experience with such product candidates in different indications or with other product candidates that incorporate or were developed with the same technologies based on our expectation that such product candidates will perform and act similarly. However, our product candidates may reveal unexpected, important differences, including with respect to safety or efficacy, when developed in different indications or as compared to such other product candidates, including differences that may require changes to the manufacturing process or clinical development plan that require additional time and resources beyond what we initially anticipated. Any such occurrence could require us to adjust or alter our development plans, which could delay, harm, or prevent our ability to develop and commercialize or receive regulatory approval for such product candidates.\nIn addition to our ongoing clinical trials of zipalertinib, patients have been, and will likely continue to be, treated with zipalertinib under an expanded access or “compassionate use” program. To the extent the experiences of patients being treated in this program are inconsistent with or less favorable than the results of our ongoing or planned company-sponsored clinical trials with zipalertinib, it may negatively affect perceptions of zipalertinib, our other product candidates, or our business. In addition, the United States (\"U.S.\") Food and Drug Administration (the “FDA\"), or foreign regulatory authorities may require us to obtain and submit additional clinical data due to these inconsistent or unfavorable results, which could delay clinical development or marketing approval of zipalertinib or potentially our other product candidates.\n30\nPreclinical and clinical development involves a lengthy and expensive process with an uncertain outcome, and results of earlier studies and trials may not be predictive of future preclinical studies or clinical trial results. If our preclinical studies and clinical trials are not sufficient to support regulatory approval of any of our product candidates, we may incur additional costs or experience delays in completing, or ultimately be unable to complete, the development of such product candidate.\nOur preclinical studies and future clinical trials may not be successful. It is impossible to predict when or if any of our product candidates will prove effective and safe in humans or will receive regulatory approval. Before obtaining marketing approval from regulatory authorities for the sale of any product candidate, we must complete preclinical studies and then conduct extensive clinical trials to demonstrate the safety and efficacy of our product candidates in humans. A failure of one or more clinical trials can occur at any stage of testing. The outcome of preclinical development testing and early clinical trials may not be predictive of the success of later clinical trials, and interim results of a clinical trial do not necessarily predict final results. A number of companies in the pharmaceutical and biotechnology industries have suffered significant setbacks in later stage clinical trials even after achieving promising results in earlier stage clinical trials. Moreover, preclinical and clinical data are often susceptible to varying interpretations and analyses, and many companies that have believed their product candidates performed satisfactorily in preclinical studies and clinical trials have nonetheless failed to obtain marketing approval of their product candidates.\nAdditionally, some of the clinical trials we conduct are, and in the future may be, open-label in trial design and may be conducted at a limited number of clinical sites on a limited number of patients. An “open-label” clinical trial is one where both the patient and investigator know whether the patient is receiving the investigational product candidate or either an existing approved drug or placebo. Most typically, open-label clinical trials test only the investigational product candidate and sometimes may do so at different dose levels. Open-label clinical trials are subject to various limitations that may exaggerate any therapeutic effect, as investigators and patients in open-label clinical trials are aware when patients are receiving treatment. Open-label clinical trials may be subject to a “patient bias” where patients perceive their symptoms to have improved merely due to their awareness of receiving an experimental treatment. Moreover, patients selected for early clinical studies often include the most severe sufferers and their symptoms may have been bound to improve notwithstanding the new treatment. In addition, open-label clinical trials may be subject to an “investigator bias” where those assessing and reviewing the physiological outcomes of the clinical trials are aware of which patients have received treatment and may interpret the information of the treated group more favorably given this knowledge. Because some of our clinical trials are open-label in clinical trial design, the results from these clinical trials may not be predictive of future clinical trial results with this or other product candidates for which we conduct an open-label clinical trial when studied in a controlled environment with a placebo or active control.\nMoreover, principal investigators for our current and future clinical trials may serve as scientific advisors or consultants to us from time to time and receive compensation in connection with such services. Under certain circumstances, we may be required to report some of these relationships to the FDA or comparable foreign regulatory authorities. The FDA or comparable foreign regulatory authority may conclude that a financial relationship between us and a principal investigator has created a conflict of interest or otherwise affected interpretation of the study. The FDA or comparable foreign regulatory authority may therefore question the integrity of the data generated at the applicable clinical trial site and the utility of the clinical trial itself may be jeopardized. This could result in a delay in approval, or rejection, of our marketing applications by the FDA or comparable foreign regulatory authority, as the case may be, and may ultimately lead to the denial of marketing approval of one or more of our product candidates.\nIf a sufficient number of our product candidates generally prove to be ineffective, unsafe or commercially unviable, our entire pipeline may have little, if any, value, which would have a material and adverse effect on our business, financial condition, results of operations and prospects.\nWe may encounter substantial delays in preclinical studies and clinical trials or may not be able to conduct or complete preclinical studies or clinical trials on the expected timelines, if at all."
+}

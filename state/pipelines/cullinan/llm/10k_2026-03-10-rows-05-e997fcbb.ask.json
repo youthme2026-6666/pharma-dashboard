@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-05-e997fcbb",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\npreparation and submission to the FDA of an NDA or BLA;\n•\npayment of user fees for FDA review of the NDA or BLA, unless waived;\n•\na determination by the FDA within 60 days of its receipt of an NDA or BLA to file the application for review;\n•\nsatisfactory completion of one or more FDA pre-approval inspections of the manufacturing facility or facilities where the product will be produced to assess compliance with cGMPs to assure that the facilities, methods, and controls are adequate to ensure and preserve the drug or biological product’s identity, strength, quality and purity;\n•\nsatisfactory completion of any FDA audits of the clinical trial sites that generated the data in support of the NDA or BLA; and\n•\nFDA review and approval of the NDA or BLA, including, where applicable, consideration of the views of any FDA advisory committee, prior to any commercial marketing or sale of the drug or biologic in the U.S.\nBefore testing any drug or biologic in humans, the product candidate must undergo rigorous preclinical testing. Preclinical studies include in vitro and animal studies to assess preliminary safety and, in some cases, to establish the rationale for therapeutic use. The conduct of preclinical studies is subject to federal and state regulations and requirements, including GLP requirements for safety and toxicology studies. In the U.S., the results of the preclinical studies, together with manufacturing information and analytical data must be submitted to the FDA as part of an IND.\nAn IND is a request for authorization from the FDA to administer an investigational product to humans and must become effective before clinical trials may begin. The central focus of an IND submission is on the general investigational plan and the protocol(s) for clinical studies. The IND also includes results of animal and in vitro studies assessing the toxicology, pharmacokinetics, pharmacology, and pharmacodynamic characteristics of the product; chemistry, manufacturing, and controls information; and any available human data or literature to support the use of the investigational product. The IND will become effective 30 days after receipt by the FDA, unless the FDA raises concerns or questions about the supportive data, or the study design, particularly regarding potential safety issues with conducting the clinical trial as described in the protocol. In this situation, the trials are placed on clinical hold, and the IND sponsor must resolve any outstanding FDA concerns before clinical trials can proceed.\nClinical trials involve the administration of the product candidate to healthy volunteers or patient participants under the supervision of qualified investigators, generally physicians not employed by or under the trial sponsor’s control, in accordance with GCP requirements, which include the requirements that all research subjects provide their informed consent for their participation in any clinical trial. Clinical trials are conducted under protocols detailing, among other things, the objectives of the clinical trial, dosing procedures, subject selection and exclusion criteria, and the parameters and criteria to be used in monitoring safety and evaluating effectiveness, including stopping rules that assure a clinical study will be stopped if certain adverse events should occur. Each protocol, and any subsequent amendments to the protocol, must be submitted to the FDA as part of the IND. Furthermore, each clinical trial must be reviewed and approved by an IRB or EC, either centrally or at each institution at which the clinical trial will be conducted, to ensure that the risks to individuals participating in the clinical trials are minimized and are reasonable related to the anticipated benefits. The IRB also approves the informed consent form that must be provided to each clinical trial subject or his or her legal representative and must monitor the clinical trial until completed.\n13\nThe FDA may, at any time during the initial 30-day IND review period or while clinical trials are ongoing under the IND, impose a partial or complete clinical hold based on concerns for patient safety and/or noncompliance with regulatory requirements. This order issued by the FDA would delay a proposed clinical study or cause suspension of an ongoing study until all outstanding concerns have been adequately addressed, and the FDA has notified us that investigations may proceed. Imposition of a clinical hold could cause significant delays or difficulties in completing planned clinical studies in a timely manner. In addition, the IRB or the sponsor may suspend or discontinue a clinical trial at any time on various grounds, including a finding that the subjects are being exposed to an unacceptable health risk. Some studies also include oversight by an independent group of qualified experts organized by the clinical study sponsor, known as a data safety monitoring board, which provides authorization for whether or not a study may move forward at designated check points based on access to certain data from the study and may halt the clinical trial if it determines that there is an unacceptable safety risk for subjects or other grounds, such as no demonstration of efficacy. There also are requirements governing the reporting of ongoing clinical trials and completed clinical trials to public registries. In the U.S., information about applicable clinical trials, including clinical trials results, must be submitted within a specific timeframe for publication on the www.clinicaltrials.gov website.\nA sponsor who wishes to conduct a clinical trial outside of the U.S. may, but need not, obtain FDA authorization to conduct the clinical trial under an IND. When a foreign clinical study is not conducted under an IND, the sponsor must ensure that the study complies with certain regulatory requirements, including GCP requirements, of the FDA in order to use the study as support for an IND or application for marketing approval. The GCP requirements encompass both ethical and data integrity standards for clinical studies. The FDA’s regulations are intended to help ensure the protection of human subjects enrolled in non-IND foreign clinical studies, as well as the quality and integrity of the resulting data. They further help ensure that non-IND foreign studies are conducted in a manner comparable to that required for IND studies.\nClinical trials to evaluate therapeutic indications to support NDAs and BLAs for marketing approval are typically conducted in three sequential phases, which may overlap or be combined.\n•\nPhase 1—Phase 1 clinical trials involve initial introduction of the investigational product in a limited population of healthy human volunteers or patients with the target disease or condition in the case of some products for severe or life-threatening diseases. These studies are typically designed to test the safety, dosage tolerance, absorption, metabolism, and distribution of the investigational product in humans, evaluate the side effects associated with increasing doses, and, if possible, to gain early evidence of effectiveness.\n•\nPhase 2—Phase 2 clinical trials typically involve administration of the investigational product to a limited patient population with a specified disease or condition to evaluate the preliminary efficacy, optimal dosages and dosing schedule and to identify possible adverse side effects and safety risks. Multiple Phase 2 clinical trials may be conducted to obtain information prior to beginning larger and more expensive Phase 3 clinical trials.\n•\nPhase 3—Phase 3 clinical trials typically involve administration of the investigational product to an expanded patient population to further evaluate dosage, to provide substantial evidence of clinical efficacy and to further test for safety, generally at multiple geographically dispersed clinical trial sites. These clinical trials are intended to establish the overall risk/benefit ratio of the investigational product and to provide an adequate basis for product approval. Generally, two adequate and well-controlled Phase 3 clinical trials are required by the FDA for approval of an NDA or BLA.\nPost-approval clinical trials, sometimes referred to as Phase 4 clinical trials, may be conducted after initial marketing approval. These clinical trials are used to gain additional experience from the treatment of patients in the intended therapeutic indication and are commonly intended to generate additional safety data regarding use of the product in a clinical setting. In certain instances, the FDA may mandate the performance of Phase 4 clinical trials as a condition of approval of an NDA or BLA. The mandatory studies are used to confirm clinical benefit in the case of drugs approved under the accelerated approval regulations or to provide additional clinical safety or efficacy data for “full” approvals. Failure to exhibit due diligence with regard to conducting required Phase 4 clinical trials could result in withdrawal of approval for products approved under accelerated approval regulations.\nProgress reports detailing the results of clinical trials must be submitted at least annually to the FDA and more frequently if serious adverse events occur. In addition, IND safety reports must be submitted to the FDA for any of the following: serious and unexpected suspected adverse reactions; findings from other studies or animal or in vitro testing that suggest a significant risk in humans exposed to the product; and any clinically important increase in the case of a serious suspected adverse reaction over that listed in the protocol or investigator brochure. Phase 1, Phase 2, and Phase 3 clinical trials may not be completed successfully within any specified period, or at all. The FDA will typically inspect one or more clinical sites to assure compliance with GCP and the integrity of the clinical data submitted.\n14\nConcurrent with clinical trials, companies usually complete additional animal studies and must also develop additional information about the drug or biological characteristics of the product candidate and finalize a process for manufacturing the drug product in commercial quantities in accordance with cGMP requirements. The manufacturing process must be capable of consistently producing quality batches of the product candidate and manufacturers must develop, among other things, methods for testing the identity, strength, quality, and purity of the final drug product. Additionally, appropriate packaging must be selected and tested, and stability studies must be conducted to demonstrate that the product candidate does not undergo unacceptable deterioration over its shelf life and to identify appropriate storage conditions for the product candidates.\nExpanded Access\nExpanded access, also known as compassionate use, is the use of investigational products outside of clinical trials to treat patients with serious or immediately life-threatening diseases or conditions when there are no comparable or satisfactory alternative treatment options. FDA regulations allow access to investigational products on a case-by-case basis for the following groups: individual patients (single-patient INDs for treatment in emergency settings and non-emergency settings); intermediate-size patient populations; and larger populations for use of the investigational product under a treatment protocol or treatment IND.\nUnder the FDCA, sponsors of one or more investigational products for the treatment of a serious disease or condition must make publicly available their policy for evaluating and responding to requests for expanded access for individual patients. Sponsors are required to make such policies publicly available upon the earlier of initiation of a Phase 2 or Phase 3 clinical trial, or 15 days after the investigational drug or biologic receives designation as a Breakthrough Therapy, Fast Track product, or regenerative medicine advanced therapy."
+}

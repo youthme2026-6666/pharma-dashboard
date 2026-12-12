@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-15-2e4caa98",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nthe date of licensure and the application number;\n•\nthe licensure status and, as available, the marketing status; and\n•\nexclusivity periods.\nIf the FDA or comparable foreign regulatory authorities approve generic versions of any of our small-molecule investigational products that receive marketing approval, or such authorities do not grant our products appropriate periods of exclusivity before approving generic versions of those products, the sales of our products, if approved, could be adversely affected.\nOnce an NDA is approved, the product covered thereby becomes a “reference listed drug” in the FDA’s publication, “Approved Drug Products with Therapeutic Equivalence Evaluations,” commonly known as the Orange Book. Manufacturers may seek approval of generic versions of reference listed drugs through submission of abbreviated new drug applications (\"ANDAs\"), in the U.S. In support of an ANDA, a generic manufacturer need not conduct clinical trials to assess safety and efficacy. Rather, the applicant generally must show that its product has the same active ingredient(s), dosage form, strength, route of administration and conditions of use or labeling as the reference listed drug and that the generic version is bioequivalent to the reference listed drug, meaning it is absorbed in the body at the same rate and to the same extent. Generic products may be significantly less costly to bring to market than the reference listed drug and companies that produce generic products are generally able to offer them at lower prices. Thus, following the introduction of a generic drug, a significant percentage of the sales of any branded product or reference listed drug is typically lost to the generic product.\nThe FDA may not approve an ANDA for a generic product until any applicable period of non-patent exclusivity for the reference listed drug has expired. The FDCA provides a period of five years of non-patent exclusivity for a new drug containing a new chemical entity. Specifically, in cases where such exclusivity has been granted, an ANDA may not be submitted to the FDA until the expiration of five years unless the submission is accompanied by a Paragraph IV certification that a patent covering the reference listed drug is either invalid or will not be infringed by the generic product, in which case the applicant may submit its application four years following approval of the reference listed drug.\nGeneric drug manufacturers may seek to launch generic products following the expiration of any applicable exclusivity period we obtain if our products are approved, even if we still have patent protection for such products. Competition that our products could face from generic versions of our products could materially and adversely affect our future revenue, profitability, and cash flows and substantially limit our ability to obtain a return on the investments we have made in those product candidates.\n55\nObtaining and maintaining regulatory approval of our product candidates in one jurisdiction does not mean that we will be successful in obtaining regulatory approval of our product candidates in other jurisdictions.\nObtaining and maintaining regulatory approval of our product candidates in one jurisdiction does not guarantee that we will be able to obtain or maintain regulatory approval in any other jurisdiction, while a failure or delay in obtaining regulatory approval in one jurisdiction may have a negative effect on the regulatory approval process in others. For example, even if the FDA grants marketing approval of a product candidate, comparable regulatory authorities in foreign jurisdictions must also approve the manufacturing, marketing, and promotion of the product candidate in those countries. Approval procedures vary among jurisdictions and can involve requirements and administrative review periods different from, and greater than, those in the U.S., including additional preclinical studies or clinical trials as clinical trials conducted in one jurisdiction may not be accepted by regulatory authorities in other jurisdictions. In many jurisdictions outside the U.S., a product candidate must be approved for reimbursement before it can be approved for sale in that jurisdiction. In some cases, the price that we intend to charge for our products is also subject to approval.\nWe may also submit marketing applications in other countries. Regulatory authorities in jurisdictions outside of the U.S. have requirements for approval of product candidates with which we must comply prior to marketing in those jurisdictions. Obtaining foreign regulatory approvals and compliance with foreign regulatory requirements could result in significant delays, difficulties, and costs for us and could delay or prevent the introduction of our products in certain countries. If we fail to comply with the regulatory requirements in international markets and/or receive applicable marketing approvals, our target market will be reduced and our ability to realize the full market potential of our product candidates will be harmed.\nEven if we receive regulatory approval of our product candidates, we will be subject to ongoing regulatory obligations and continued regulatory review, which may result in significant additional expense and we may be subject to penalties if we fail to comply with regulatory requirements or experience unanticipated problems with our product candidates.\nAny product candidate for which we obtain marketing approval will be subject to extensive and ongoing regulatory requirements governing, among other things, the research, development, testing, manufacturing, labeling, packaging, distribution, storage, advertising, promotion, import, export, recordkeeping, monitoring, and reporting of our products. These requirements include submissions of safety and other post-marketing information and reports, facility registration and drug listing requirements, as well as continued compliance with cGMPs, good laboratory practices, regulations, and GCPs, for any clinical trials that we conduct post-approval. Even if marketing approval of a product candidate is granted, the approval may be subject to limitations on the indicated uses for which the product may be marketed or to the conditions of approval, or contain requirements for costly post-marketing testing and surveillance to monitor the safety or efficacy of the product.\nThe FDA may require a REMS in order to approve our product candidates, which could entail requirements for a medication guide, physician communication plans or additional elements to ensure safe use, such as restricted distribution methods, patient registries and other risk minimization tools. Later discovery of previously unknown problems with our product candidates, including adverse events of unanticipated severity or frequency, or with our third-party manufacturers or manufacturing processes, or failure to comply with regulatory requirements, may result in, among other things:\n•\nrestrictions on the marketing or manufacturing of our product candidates, withdrawal of the product from the market or voluntary or mandatory product recalls;\n•"
+}

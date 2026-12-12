@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-07-827201c0",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nUnder PREA, certain NDAs and BLAs and certain supplements to an NDA or BLA must contain data to assess the safety and effectiveness of the drug or biological product candidate for the claimed indications in all relevant pediatric subpopulations and to support dosing and administration for each pediatric subpopulation for which the product is safe and effective. The Food and Drug Administration Safety and Innovation Act requires that a sponsor that is planning to submit a marketing application or supplement to an application for a drug or biological product that includes a new active ingredient or clinically active component, new indication, new dosage form, new dosing regimen, or new route of administration submit an initial Pediatric Study Plan (“PSP”) within 60 days after an end-of-Phase 2 meeting or as may be agreed between the sponsor and the FDA. The initial PSP must include an outline of the pediatric study or studies that the sponsor plans to conduct, including study objectives and design, age groups, relevant endpoints, and statistical approach, or a justification for not including such detailed information, and any request for a deferral of pediatric assessments or a full or partial waiver of the requirement to provide data from pediatric studies along with supporting information. The FDA and the sponsor must reach agreement on the PSP prior to submission of a marketing application. A sponsor can submit amendments to an agreed-upon initial PSP at any time if changes to the pediatric plan need to be considered based on data collected from nonclinical studies, early phase clinical trials, and/or other clinical development programs. The FDA may, on its own initiative or at the request of the applicant, grant deferrals for submission of data or full or partial waivers for pediatric studies. Unless otherwise required by regulation, PREA does not apply to a drug or biological product for an indication for which orphan designation has been granted.\nExpedited Development and Review Programs\nThe FDA maintains several programs intended to facilitate and expedite development and review of new drugs and biologics to address unmet medical needs in the treatment of serious or life-threatening diseases or conditions. These programs include Fast Track designation, Breakthrough Therapy designation, priority review and accelerated approval. Fast Track designation, Breakthrough Therapy designation, priority review and accelerated approval do not change the standards for approval but may expedite the development or approval process.\nA new drug or biologic is eligible for Fast Track designation if it is intended to treat a serious or life-threatening disease or condition and demonstrates the potential to address unmet medical needs for such disease or condition. Fast Track designation applies to the combination of the product and the specific indication for which it is being studied. Fast Track designation provides increased opportunities for sponsor interactions with the FDA during preclinical and clinical development, in addition to the potential for rolling review once a marketing application is filed, meaning that the FDA may initiate review of sections of a Fast Track product’s application before the application is complete upon satisfaction of certain conditions.\nIn addition, a new drug or biological product may be eligible for Breakthrough Therapy designation if it is intended to treat a serious or life-threatening disease or condition and preliminary clinical evidence indicates that the drug or biologic, alone or in combination with or more other drugs or biologics, may demonstrate substantial improvement over existing therapies on one or more clinically significant endpoints, such as substantial treatment effects observed early in clinical development. Breakthrough Therapy designation provides all the features of Fast Track designation in addition to intensive guidance on an efficient development program beginning as early as Phase 1, and FDA organizational commitment to expedited development, including involvement of senior managers and experienced review staff in a cross-disciplinary review, where appropriate.\nAny product submitted to the FDA for approval, including a product with Fast Track or Breakthrough Therapy designation, may also be eligible for priority review. A product is eligible for priority review if it is intended to treat a serious or life-threatening disease or condition, and if approved, would provide a significant improvement in safety or effectiveness. For original NDAs and BLAs, priority review designation means the FDA’s goal is to take action on the marketing application within six months of the 60-day filing date (compared with ten months under standard review).\n17\nThe FDA may grant accelerated approval to a product intended to treat a serious or life-threatening disease or condition that generally provides a meaningful therapeutic advantage to patients over available treatments, and demonstrates an effect on a surrogate endpoint that is reasonably likely to predict clinical benefit or on a clinical endpoint that can be measured earlier than irreversible morbidity or mortality (\"IMM\") that is reasonably likely to predict an effect on IMM or other clinical benefit, taking into account the severity, rarity, or prevalence of the condition and the availability or lack of alternative treatments.\nFor drugs granted accelerated approval, the FDA generally requires sponsors to conduct, in a diligent manner, adequate and well-controlled post-approval confirmatory studies to verify and describe the product’s clinical benefit. Failure to conduct required post-approval studies with due diligence, failure to confirm a clinical benefit during the post-approval studies, or dissemination of false or misleading promotional materials would allow the FDA to withdraw the product approval on an expedited basis. The Food and Drug Omnibus Reform Act of 2022 (“FDORA”), enacted on December 29, 2022, as part of the Consolidated Appropriations Act, 2023, includes numerous reforms to the accelerated approval process for drugs and biologics and enables the FDA to require, as appropriate, that a post-approval study be underway prior to granting accelerated approval. FDORA also expands the expedited withdrawal procedures available to the FDA to allow the agency to use expedited procedures if a sponsor fails to conduct any required post-approval study of the product with due diligence. FDORA also adds the failure of a sponsor of a product approved under accelerated approval to conduct with due diligence any required post-approval study with respect to such product or to submit timely reports with respect to such product to the list of prohibited acts in the FDCA. All promotional materials for product candidates approved under accelerated approval are subject to prior review by the FDA unless the FDA informs the applicant otherwise.\nFDA Approval or Clearance of Companion Diagnostics\nIn August 2014, the FDA issued final guidance clarifying the requirements that will apply to the development and approval of therapeutic products intended for use with in vitro companion diagnostics. According to the guidance, for novel drugs and biologics, a companion diagnostic device and its corresponding therapeutic should be approved or cleared contemporaneously by the FDA for the use indicated in the therapeutic product’s labeling. Approval or clearance of the companion diagnostic device will ensure that the device has been adequately evaluated and has adequate performance characteristics in the intended population. In July 2016, the FDA issued a draft guidance intended to assist sponsors of the therapeutic products and in vitro companion diagnostic devices on issues related to co-development of the products. In April 2020, the FDA issued a final guidance on the development and labeling of in vitro companion diagnostic devices for oncology therapeutics products.\nUnder the FDCA, in vitro diagnostics, including companion diagnostics, are regulated as medical devices. In the U.S., the FDCA and its implementing regulations, and other federal and state statutes and regulations govern, among other things, medical device design and development, preclinical and clinical testing, premarket clearance or approval, registration and listing, manufacturing, labeling, storage, advertising and promotion, sales and distribution, export and import, and post-market surveillance. Unless an exemption applies, diagnostic tests require marketing clearance or approval from the FDA prior to commercial distribution.\nThe FDA previously has required in vitro companion diagnostics intended to select the patients who will respond to a product candidate to obtain premarket approval (\"PMA\"), simultaneously with approval of the therapeutic product candidate. The PMA process, including the gathering of clinical and preclinical data and the submission to and review by the FDA, can take several years or longer. It involves a rigorous premarket review during which the applicant must prepare and provide the FDA with reasonable assurance of the device’s safety and effectiveness and information about the device and its components regarding, among other things, device design, manufacturing and labeling. PMA applications are subject to an application fee.\nA clinical trial is typically required for a PMA application and, in a small percentage of cases, the FDA may require a clinical study in support of a Premarket Notification under Section 510(k) of the FDCA. A manufacturer that wishes to conduct a clinical study involving the device is subject to the FDA’s investigational device exemption (\"IDE\") regulations. The IDE regulations distinguish between significant and non-significant risk device studies and the procedures for obtaining approval to begin the study differ accordingly. Also, some types of studies are exempt from the IDE regulations. A significant risk device presents a potential for serious risk to the health, safety, or welfare of a subject. Significant risk devices are devices that are substantially important in diagnosing, curing, mitigating, or treating disease or in preventing impairment to human health. Studies of devices that pose a significant risk require both FDA and an IRB approval prior to initiation of a clinical study. Many companion diagnostics are considered significant risk devices due to their role in diagnosing a disease or condition. Non-significant risk devices are devices that do not pose a significant risk to the human subjects. A non-significant risk device study requires only IRB approval prior to initiation of a clinical study.\nAfter a device is placed on the market, it remains subject to significant regulatory requirements. Medical devices may be marketed only for the uses and indications for which they are cleared or approved. Device manufacturers must also establish registration and device listings with the FDA.\n18"
+}

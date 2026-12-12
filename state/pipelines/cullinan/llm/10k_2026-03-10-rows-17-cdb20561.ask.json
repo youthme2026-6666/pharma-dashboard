@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-17-cdb20561",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nResearch and development expenses consist primarily of costs incurred in connection with the research and development of our product candidates and programs. These expenses include:\n•\ncompensation costs for employees engaged in research and development functions;\n•\nexpenses incurred under agreements with organizations that support our drug discovery and development activities;\n•\nexpenses incurred in connection with the preclinical and clinical development of our product candidates and programs, including under agreements with contract research organizations (\"CROs\");\n•\ncosts related to contract manufacturing organizations that are primarily engaged to provide drug substance, raw materials, and drug product for our clinical trials, research and development programs, as well as investigative sites and consultants that conduct our clinical trials, nonclinical studies, and other scientific development services;\n•\nthe costs of acquiring and manufacturing nonclinical and clinical trial materials, including manufacturing registration and validation batches;\n•\ncosts related to compliance with quality and regulatory requirements;\n•\npayments made under third-party licensing agreements; and\n•\ndirect and allocated costs related to facilities, information technology, personnel and other overhead.\nPursuant to a co-development agreement, we are collaborating with a Taiho affiliate to develop zipalertinib for the treatment of a genetically defined subset of patients with NSCLC, and Taiho will commercialize zipalertinib. For the agreed-upon indication, we and Taiho share development costs equally, and each party will receive 50% of any future potential pre-tax profits from U.S. sales of zipalertinib. For any additional indications that Taiho chooses to develop independently, Taiho will bear all development costs until they have sufficient data from such indication to support a commercial purpose or submission of zipalertinib for the additional indication. At such time, 50% of Taiho’s independent development costs, subject to certain adjustments, will be deducted from future pre-tax profits for potential U.S. sales of zipalertinib. In November 2025, Taiho independently initiated an ongoing global Phase 3 clinical trial evaluating zipalertinib in an additional indication.\nGeneral and Administrative Expenses\nGeneral and administrative expenses consist primarily of compensation costs for personnel in executive management, finance, legal, corporate and business development, and other administrative functions. General and administrative expenses also include legal fees relating to patent and corporate matters; professional fees for accounting, auditing, tax, and administrative consulting services; insurance costs; administrative travel expenses; marketing expenses; and other operating costs.\nOther Income\n…\n•\nseek regulatory approvals for our current and future product candidates that successfully complete clinical trials;\n•\nhire and retain additional personnel, such as nonclinical, clinical, pharmacovigilance, quality assurance, regulatory affairs, manufacturing, distribution, legal, compliance, medical affairs, finance, general and administrative, commercial, and scientific personnel; and\n•\ndevelop, maintain, expand, and protect our intellectual property portfolio.\nBased on our current operational plans and assumptions, we expect that our current cash, cash equivalents, investments, and interest receivable will be sufficient to fund operations into 2029. We have based these estimates on assumptions that may prove to be wrong, and we could utilize our available capital resources sooner than we expect. As we progress with our development programs and the regulatory review process, we expect to incur significant expenses related to product manufacturing, pre-commercial activities and commercialization. We may also require additional capital to pursue in-licenses or acquisitions of other programs to further expand our pipeline.\n92\nBecause of the numerous risks and uncertainties associated with research, development and commercialization of our product candidates and programs, we are unable to estimate the exact amount of our working capital requirements. Our future funding requirements will depend on and could increase significantly as a result of many factors, including:\n•\nthe scope, progress, results, and costs of drug discovery, laboratory testing, and preclinical and clinical development for our current and future product candidates;\n•\ntimely completion of our preclinical studies and clinical trials, which may be significantly slower or cost more than we currently anticipate and will depend substantially upon the performance of third-party contractors;\n•\nthe prevalence, duration, and severity of potential side effects or other safety issues experienced by patients receiving our current and future product candidates;\n•"
+}

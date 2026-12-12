@@ -1,0 +1,80 @@
+{
+ "key": "10k_2026-03-10-rows-16-b98683a6",
+ "company": "pipelines/cullinan",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (cullinan; document: 10-K（截至 2025-12-31）) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Preclinical Programs\nItem 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations.\nYou should read the following discussion and analysis of our financial condition and results of operations together with our consolidated financial statements and the related notes appearing elsewhere in this Annual Report on Form 10-K. This discussion and other parts of this Annual Report on Form 10-K contain forward-looking statements that involve risks and uncertainties, such as statements regarding our plans, objectives, expectations, intentions and projections. Our actual results could differ materially from those discussed in these forward-looking statements. Factors that could cause or contribute to such differences include, but are not limited to, those discussed in the “Risk Factors” section of this Annual Report on Form 10-K.\nOverview\nWe are a biopharmaceutical company developing potential first- or best-in-class, high-impact therapies for autoimmune diseases and cancer. We pursue promising therapeutic targets while leveraging core expertise in T cell engagers, which are established in oncology and are now advancing into autoimmune diseases. With a clinical-stage pipeline built on a rigorous scientific approach and purposeful innovation, we are advancing our mission to deliver new standards of care for patients.\nImmunology\n•\nCLN-978 is a CD19xCD3 bispecific T cell engager that we are developing for autoimmune diseases. In the Phase 1 OUTRACE Program, CLN-978 is being evaluated in patients with systemic lupus erythematosus (“SLE”), rheumatoid arthritis (“RA”), and Sjögren’s disease (“SjD”). The OUTRACE SLE Study is an ongoing global Phase 1 clinical trial in patients with moderate to severe SLE. The OUTRACE RA Study is a Phase 1 clinical trial in patients with active, difficult-to-treat RA, which is ongoing in Europe. We plan to share initial clinical data in SLE RA in the second quarter of 2026 and repeat dosing data in RA in the third quarter of 2026. The OUTRACE SjD Study is an ongoing global Phase 1 clinical trial in patients with active, moderate to severe Sjögren’s disease. We plan to share initial clinical data in Sjögren’s disease in the fourth quarter of 2026.\n•\nVelinotamig is a BCMAxCD3 bispecific T cell engager that we are developing for autoimmune diseases. Chongqing Genrix Biopharmaceutical Co., Ltd. (\"Genrix\"), from which we licensed velinotamig, is enrolling a Phase 1 clinical trial in China in patients with autoimmune diseases, initially in patients with SLE, followed by planned future expansion into other indications, and initial clinical data will be shared in the fourth quarter of 2026. We intend to use the data generated from this Phase 1 clinical trial to accelerate global clinical development. Following the completion of the Genrix Phase 1 clinical trial, we will conduct all further development of velinotamig in autoimmune diseases.\nOncology\n•\nCLN-049 is a FLT3xCD3 bispecific T cell engager. CLN-049 is being evaluated in an ongoing Phase 1 clinical trial in patients with relapsed/refractory acute myeloid leukemia (\"AML\") or myelodysplastic syndrome (“MDS”). At the 2025 American Society for Hematology (“ASH”) Annual Meeting, we shared monotherapy efficacy data from the ongoing dose escalation portion of the trial in a heavily pretreated all-comer population of patients with relapsed/refractory AML. We plan to share a clinical data update from the dose escalation portion of the trial in the second half of 2026. We also plan to begin enrolling dose expansion cohorts in the second quarter of 2026 and expect to complete enrollment in the fourth quarter of 2026 to determine the recommended Phase 2 dose for an expected single-arm pivotal registrational trial.\n•\nZipalertinib (CLN-081/TAS6417), on which we are collaborating with an affiliate of Taiho Pharmaceutical Co., Ltd. (\"Taiho\"), is an orally-available small-molecule, irreversible epidermal growth factor receptor (\"EGFR\") inhibitor that is designed to selectively target cells expressing EGFR exon 20 insertion mutations (“EGFR ex20ins”) with relative sparing of cells expressing wild-type EGFR.\no\nWe are evaluating zipalertinib in the pivotal Phase 2b portion of the REZILIENT1 clinical trial in patients with EGFR ex20ins non-small cell lung cancer (\"NSCLC\") who progressed after prior systemic therapy. In February 2026, based on the primary efficacy data from REZILIENT1, Taiho completed a rolling submission of a new drug application (“NDA”) seeking accelerated approval of zipalertinib for the treatment of patients with locally advanced or metastatic EGFR ex20ins NSCLC who have previously received platinum-based systemic chemotherapy.\no\nTaiho is evaluating zipalertinib in a global Phase 3 clinical trial (“REZILIENT3”) in combination with chemotherapy as a potential first-line treatment for locally advanced or metastatic EGFR ex20ins NSCLC adult patients. Taiho completed enrollment of the trial in February 2026 and expects to obtain top-line results by the end of 2026.\n87\no\nTaiho is also evaluating zipalertinib in a Phase 2 parallel cohort trial (“REZILIENT2”). Taiho shared emerging data from certain REZILIENT2 cohorts at the International Association for the Study of Lung Cancer (“IASLC”) 2025 World Conference on Lung Cancer (“WCLC”) and European Society for Medical Oncology (“ESMO”) Congress 2025.\nPreclinical Programs\nIn addition to the product candidates described above, we are actively developing several preclinical programs in autoimmune diseases and oncology.\nRecently Discontinued Program\nCLN-619 is a MICA/B monoclonal antibody that we were previously evaluating in Phase 1 clinical trials. In May 2025, following a review of the CLN-619 data from the disease-specific expansion cohorts for endometrial and cervical cancers, we announced discontinuation of further development of CLN-619 in patients with gynecological cancers as preliminary results did not meet our internal threshold for advancement. In November 2025, after a review of the emerging clinical data in patients with NSCLC and multiple myeloma, we discontinued further development of CLN-619.\nCLN-617 is an interleukin-2 and interleukin-12 fusion protein that we were previously evaluating in a Phase 1 clinical trial. In November 2025, after a review of the emerging clinical data in patients with advanced solid tumors, we discontinued further development of CLN-617.\nCLN-418 is a B7H4x4-1BB bispecific antibody that we licensed from Harbour BioMed US Inc. (“Harbour”) and were previously evaluating in a Phase 1 clinical trial. In August 2024, following a review of the data from the Phase 1 clinical trial in solid tumors, we notified Harbour of our decision to terminate the license and collaboration agreement for CLN-418 (the “Harbour License Agreement”), effective November 2024. In connection with the termination of the Harbour License Agreement, we discontinued development of CLN-418 and returned development and commercial rights for CLN-418 to Harbour.\nIntellectual Property\nWe directly hold the worldwide intellectual property rights for CLN-978. We hold the worldwide, excluding mainland China, Hong Kong, Macau and Taiwan (collectively referred to as “greater China”), intellectual property rights for velinotamig. We hold the worldwide intellectual property rights for CLN-049 through a development subsidiary that we had a 98% ownership interest in as of December 31, 2025. We are co-developing zipalertinib, for which Taiho holds the intellectual property rights, with an affiliate of Taiho. We hold the worldwide intellectual property rights or exclusive options for worldwide intellectual property for our early-stage programs.\nFinancing and Business Operations\nSince our inception in 2016, we have focused all of our efforts and financial resources on raising capital, organizing and staffing our company, identifying, acquiring or in-licensing and developing product and technology rights, establishing and protecting our intellectual property portfolio, and developing and advancing our programs. We do not have any products approved for sale and have not generated any revenue from product sales.\nWe have funded our operations primarily through the sale of equity securities and from licensing or selling the rights to our product candidates. As of December 31, 2025, we have received net proceeds of $842.2 million from equity financings, $275.0 million from the sale of our equity interest in our zipalertinib development subsidiary to Taiho, and $18.9 million in revenue from a previous license agreement.\nAs of December 31, 2025, we had cash, cash equivalents, and short-term investments of $377.9 million, and long-term investments and interest receivable of $61.1 million. Interest receivable is included in prepaid expenses and other current assets on the consolidated balance sheets and represents accrued and unpaid interest on our marketable securities. We have a history of significant operating losses and have had negative cash flows from operations since our inception. As of December 31, 2025, we had an accumulated deficit of $588.1 million. We expect to continue to generate operating losses for the foreseeable future. Our future viability is dependent on the success of our research and development and our ability to access additional capital to fund our operations. There can be no assurance that our current operating plan will be achieved or that additional funding will be available on terms acceptable to us, or at all.\n88\nWe are subject to risks and uncertainties common to early-stage companies in the biotechnology industry including, but not limited to, new technological innovations, protection of proprietary technology, dependence on key personnel, compliance with government regulations and the ability to obtain additional capital to fund operations. Our current and future product candidates will require significant additional research and development efforts, including preclinical and clinical testing and regulatory approval prior to commercialization. These efforts require additional capital, adequate personnel and extensive compliance-reporting capabilities. There can be no assurance that our research and development will be successfully completed, that adequate protection for our intellectual property will be obtained, that any products developed will obtain necessary government regulatory approval or that any approved products will be commercially viable.\nComponents of Our Results of Operations\nRevenue\nWe have not generated any revenue from the sale of products since our inception."
+}
