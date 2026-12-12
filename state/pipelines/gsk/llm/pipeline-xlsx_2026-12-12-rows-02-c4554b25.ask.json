@@ -1,0 +1,80 @@
+{
+ "key": "pipeline-xlsx_2026-12-12-rows-02-c4554b25",
+ "company": "pipelines/gsk",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (gsk; document: 3q2026-pipeline-list.xlsx) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "\nGSK5733584 | mocertatug rezetecan | | Oncology | 2L Platinum-resistant ovarian cancer | Phase III | ADC targeting B7-H4 | Yes | No |\nGSK5733584 | mocertatug rezetecan | | Oncology | 1L Endometrial cancer after platinum-based chemotherapy and immunotherapy | Phase III | ADC targeting B7-H4 | Yes | No |\nGSK5733584 | mocertatug rezetecan | | Oncology | Gynaecologic malignancies | Phase I | ADC targeting B7-H4 | Yes | No\nGSK5733584 | mocertatug rezetecan | | Oncology | Gynaecologic malignancies combination with anticancer therapies | Phase I | ADC targeting B7-H4 | Yes | No |\nGSK5926371 | | | Oncology | Relapsed or refractory B-Cell Non-Hodgkin Lymphoma | Phase I | Anti CD19-CD20-CD3 trispecific antibody | Yes | Yes |\nGSK6739059 | zidesamtinib | | Oncology | TKI pre-treated ROS1+ NSCLC | Registration | Brain-penetrant ROS1-selective tyrosine kinase inhibitor (TKI) | Yes | No |\nGSK6739059 | zidesamtinib | | Oncology | TKI treatment naïve ROS1+ NSCLC | Phase II | Brain-penetrant ROS1-selective tyrosine kinase inhibitor (TKI) | Yes | No |\nGSK6739060 | neladalkib | | Oncology | TKI pre-treated ALK+ NSCLC | Registration | Brain-penetrant anaplastic lymphoma kinase (ALK)-selective tyrosine kinase inhibitor (TKI) | Yes | No |\nGSK6739060 | neladalkib | | Oncology | TKI treatment naïve ALK+ NSCLC | Phase II | Brain-penetrant anaplastic lymphoma kinase (ALK)-selective tyrosine kinase inhibitor (TKI) | Yes | No |\nGSK6855547 | | | Oncology | HER2-altered NSCLC | Phase I | Brain-penetrant HER2-selective tyrosine kinase inhibitor (TKI) that avoids wild-type EGFR | Yes | No |\nGSK1265744 | cabotegravir | | HIV (ViiV) | HIV treatment | Phase III Phase II | HIV integrase inhibitor with rilpivirine | | No |\nGSK1265744 | cabotegravir | | HIV (ViiV) | HIV pre-exposure prophylaxis | Phase II | HIV integrase inhibitor | | No | | HIV sign not included\nVH3810109 | | | HIV (ViiV) | HIV treatment | Phase II | HIV broadly neutralizing antibody | Yes | No |\nVH4011499 | | | HIV (ViiV) | HIV treatment | Phase II | HIV capsid protein inhibitor | | No |\nVH4524184 | | | HIV (ViiV) | HIV treatment | Phase II | HIV integrase inhibitor | Yes | No |\nVH4527079 | | | HIV (ViiV) | HIV treatment | Phase I | HIV entry inhibitor | | No |\nVH4770359 | | | HIV (ViiV) | HIV treatment | Phase I | Capsid protein inhibitor | | No | | HIV sign not included\nGSK3844766 | RSV vaccine | Arexvy | Infectious Diseases | Respiratory syncytial virus prophylaxis, adults 60+ years of age in China | Registration | Recombinant protein, adjuvanted vaccine | Yes | Yes |\nGSK3228836 | bepirovirsen | | Infectious Diseases | Chronic hepatitis B virus infection | Registration | HBV antisense oligonucleotide | Yes | No |\nGSK3228836 | bepirovirsen | | Infectious Diseases | Human immunodeficiency virus (HIV)/hepatitis B virus (HBV) co-infection | Phase II | HBV antisense oligonucleotide | Yes | No |\nGSK3778712 | tebipenem pivoxil | | Infectious Diseases | Complicated urinary tract infection (cUTI) | Registration | Antibacterial carbapenem | Yes | No |\nGSK1437173 | | Shingrix | Infectious Diseases | Reduction of the risk of major adverse cardiovascular events (MACE) | Phase III | Recombinant protein, adjuvanted vaccine | Yes | Yes |\nGSK3536829 | Men B vaccine | Bexsero | Infectious Diseases | Meningitis B (infants US) | Phase III | Recombinant protein and outer membrance vesicle vaccine | | Yes |\nGSK4178116 | Varicella new seed | | Infectious Diseases | Varicella | Phase III | Live, attenuated vaccine | | Yes | | Remove in license Key\nGSK4406371 | Measles, mumps, rubella & varicella new seed vaccine | | Infectious Diseases | Measles, mumps, rubella, and varicella | Phase III Phase II | Live, attenuated vaccine | | Yes |\nBVL-GSK3729098 | alpibectir | | Infectious Diseases | Tuberculosis | Phase II | Ethionamide booster | Yes | No |\nGSK3036656 | ganfeborole | | Infectious Diseases | Tuberculosis | Phase II | Leucyl t-RNA synthetase inhibitor | Yes | No |\nGSK4077164 | iNTS (S. typhimurium + S. enteritidis + S.Typhi) | | Infectious Diseases | Invasive non-typhoidal salmonella and typhoid fever | Phase II | Bivalent Generalized Modules for Membrane Antigens (GMMA) vaccine and typhoid conjugate vaccine (TCV) | Yes | Yes\nGSK4382276 | mRNA Seasonal Flu | | Infectious Diseases | Seasonal flu | Phase II | mRNA vaccine | Yes | Yes |\nGSK4396687 | mRNA COVID-19 | | Infectious Diseases | COVID-19 | Phase II | mRNA vaccine | Yes | Yes |\nGSK5102188 | Urinary tract infection | | Infectious Diseases | Urinary tract infection (UTI) | Phase II | Adjuvanted recombinant subunit vaccine | | Yes | In Phase I/II study\nGSK5637608 | daplusiran + tomligisiran | | Infectious Diseases | Chronic hepatitis B virus infection | Phase II | Hepatitis B virus-targeted siRNA sequential combination | Yes | No |\nGSK3772701 | | | Infectious Diseases | Malaria | Phase I | P. falciparum whole cell inhibitor | Yes | No |\nGSK3882347 | | | Infectious Diseases | Uncomplicated urinary tract infection (uUTI) | Phase I | FimH antagonist | Yes | No |\nGSK3923868 | | | Infectious Diseases | Rhinovirus disease | Phase I | PI4K beta inhibitor | | No |\nGSK3965193 | | | Infectious Diseases | Chronic hepatitis B virus infection | Phase I | PAPD5/PAPD7 inhibitor | | No | In Phase I/II study\nGSK4024484 | | | Infectious Diseases | Malaria | Phase I | P. falciparum whole cell inhibitor | Yes | No |\nGSK4424989 | | | Infectious Diseases | Group A streptococcal infections | Phase I | Recombinant/glycoconjugate vaccine | Yes | Yes |\nGSK5459248 | Pneumococcal 30+ valent - adults | | Infectious Diseases | Pneumococcal disease | Phase I | MAPS Pneumococcal 30+ valent adults | Yes | Yes |\nGSK5459248 | Pneumococcal 30+ valent - paediatric | | Infectious Diseases | Pneumococcal disease | Phase I | MAPS Pneumococcal 30+ valent paediatric | Yes | Yes |\nGSK5475152 | mRNA Seasonal Flu/COVID-19 | | Infectious Diseases | Seasonal flu and COVID-19 | Phase I | mRNA vaccine | Yes | Yes | In Phase I/II study\nGSK5893818 | RSV Combo | | Infectious Diseases | Respiratory syncytial virus (RSV) and Human metapneumovirus (hMPV) infections | Phase I | Recombinant protein, adjuvanted vaccine | Yes | Yes | In Phase I/II study\nGSK6015384 | | | Infectious Diseases | Salmonella infections | Phase I | Quadrivalent GMMA/glyconjugate vaccine | | Yes |\n"
+}

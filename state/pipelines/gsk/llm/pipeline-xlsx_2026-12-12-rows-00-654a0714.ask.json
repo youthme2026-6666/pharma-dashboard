@@ -1,0 +1,80 @@
+{
+ "key": "pipeline-xlsx_2026-12-12-rows-00-654a0714",
+ "company": "pipelines/gsk",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (gsk; document: 3q2026-pipeline-list.xlsx) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "=== sheet 1\nCompound Number | INN / Generic Name | Brand Name | Therapeutic Area | Indication | Current Phase | Mode of Action / Vaccine Type | In-license or other alliance relationship with third party | Footnotes\nAH3365 | salbutamol | Ventolin | Respiratory, Immunology and Inflammation | Asthma, low carbon version of metered dose inhaler | Registration | Beta 2 adrenergic receptor agonist | |\nGSK1550188 | belimumab | Benlysta | Respiratory, Immunology and Inflammation | Systemic sclerosis associated interstitial lung disease | Phase III | Anti-B lymphocyte stimulator (BLys) monoclonal antibody | | In Phase II/III study\nGSK1550188 | belimumab | Benlysta | Respiratory, Immunology and Inflammation | Interstitial lung disease associated with connective tissue disease | Phase III | Anti-B lymphocyte stimulator (BLys) monoclonal antibody | |\nGSK6519754 | efimosfermin alfa | | Respiratory, Immunology and Inflammation | Metabolic dysfunction-associated steatohepatitis (MASH) with moderate-advanced fibrosis (consistent with stage F2 or F3) | Phase III | Fibroblast growth factor 21 (FGF21) analog | Yes |\nGSK6519754 | efimosfermin alfa | | Respiratory, Immunology and Inflammation | Metabolic dysfunction-associated steatohepatitis (MASH) with compensated cirrhosis | Phase III | Fibroblast growth factor 21 (FGF21) analog | Yes |\nGSK6519754 | efimosfermin alfa | | Respiratory, Immunology and Inflammation | Alcohol-related liver disease (ALD) | Phase II | Fibroblast growth factor 21 (FGF21) analog | Yes |\nGSK3511294 | depemokimab | Exdensur | Respiratory, Immunology and Inflammation | Chronic obstructive pulmonary disease (COPD) | Phase III | Long-acting anti-interleukin 5 (IL5) antibody | Yes |\nGSK3511294 | depemokimab | Exdensur | Respiratory, Immunology and Inflammation | Chronic rhinosinusitis with nasal polyps (CRSwNP) | Registration | Long-acting anti-interleukin 5 (IL5) antibody | Yes |\nGSK3511294 | depemokimab | Exdensur | Respiratory, Immunology and Inflammation | Eosinophilic granulomatosis with polyangiitis (EGPA) | Phase III | Long-acting anti-interleukin 5 (IL5) antibody | Yes |\nGSK3511294 | depemokimab | Exdensur | Respiratory, Immunology and Inflammation | Hypereosinophilic syndrome (HES) | Phase III | Long-acting anti-interleukin 5 (IL5) antibody | Yes |\nGSK5784283 | felcorekibart | | Respiratory, Immunology and Inflammation | Asthma | Phase III | Ultra long-acting anti-thymic stromal lymphopoietin (TSLP) monoclonal antibody | Yes |\nGSK5784283 | felcorekibart | | Respiratory, Immunology and Inflammation | Chronic rhinosinusitis with nasal polyps | Phase III | Ultra long-acting anti-thymic stromal lymphopoietin (TSLP) monoclonal antibody | Yes |\nGSK5784283 | felcorekibart | | Respiratory, Immunology and Inflammation | Chronic obstructive pulmonary disease | Phase III | Ultra long-acting anti-thymic stromal lymphopoietin (TSLP) monoclonal antibody | Yes |\nGSK4532990 | gatuzosiran | | Respiratory, Immunology and Inflammation | Alcohol-related liver disease (ALD) | Phase II | HSD17B13 RNA interference | Yes |\nGSK5464714 | camlipixant | | Respiratory, Immunology and Inflammation | Irritable bowel syndrome | Phase II | P2X3 receptor antagonist | |\nGSK6775388 | ozureprubart | | Respiratory, Immunology and Inflammation | anti-IgE antibody | Phase II | Food allergies | Yes |\nGSK3862995 | | | Respiratory, Immunology and Inflammation | Chronic obstructive pulmonary disease (COPD) | Phase I | Long acting anti-interleukin 33 (IL33) antibody | |\nGSK3862995 | | | Respiratory, Immunology and Inflammation | Non-cystic fibrosis bronchiectasis (NCFB) | Phase II | Long acting anti-interleukin 33 (IL33) antibody | |\nGSK4347859 | | | Respiratory, Immunology and Inflammation | Systemic lupus erythematosus | Phase I | Interferon pathway modulator | |\nGSK4527363 | | | Respiratory, Immunology and Inflammation | Systemic lupus erythematosus | Phase I | B-cell modulator | Yes |\nGSK4528287 | | | Respiratory, Immunology and Inflammation | Inflammatory bowel disease | Phase I | Anti IL23-IL18 bispecific antibody | Yes |\nGSK4771261 | | | Respiratory, Immunology and Inflammation | Autosomal dominant polycystic kidney disease | Phase I | Monoclonal antibody against novel kidney target | |\nGSK5926371 | | | Respiratory, Immunology and Inflammation | Autoimmune disease | Phase I | Anti CD19-CD20-CD3 trispecific antibody | Yes |\nGSK6582701 | | | Respiratory, Immunology and Inflammation | Chronic obstructive pulmonary disease (COPD) | Phase I | PDE3/4 inhibitor | Yes |\nGSK6759821 | | | Respiratory, Immunology and Inflammation | Chronic obstructive pulmonary disease (COPD) | Phase I | siRNA | Yes |\nGSK6792070 | | | Respiratory, Immunology and Inflammation | Pulmonary arterial hypertension (PAH) | Phase I | Activin signaling inhibitor | | In Phase I/II study\nGSK6792070 | | | Respiratory, Immunology and Inflammation | Combined post- and pre-capillary pulmonary hypertension with heart failure with preserved ejection fraction (cpcPH–HFpEF) | Phase I | Activin signaling inhibitor | | In Phase I/II study\nGSK6792538 | | | Respiratory, Immunology and Inflammation | Glomerular nephropathies | Phase I | Complement inhibitor | Yes\nGSK2857916 | belantamab mafodotin | Blenrep | Oncology | 2L+ Multiple myeloma combination with Pomalyst and dexamethasone | Registration | ADC targeting B-cell maturation antigen | Yes |\nGSK2857916 | belantamab mafodotin | Blenrep | Oncology | 1L Multiple myeloma combination with Revlimid and dexamethasone | Phase III | ADC targeting B-cell maturation antigen | Yes |\nGSK2857916 | belantamab mafodotin | Blenrep | Oncology | Newly diagnosed amyloid light chain amyloidosis | Phase II | ADC targeting B-cell maturation antigen | Yes |\nGSK2857916 | belantamab mafodotin | Blenrep | Oncology | 1L Multiple myeloma combination with Velcade, Revlimid and dexamethasone | Phase I | ADC targeting B-cell maturation antigen | Yes |\nGSK4057190 (TSR-042) | dostarlimab | Jemperli | Oncology | Neoadjuvant dMMR/MSI-H rectal cancer | Registration | Anti-programmed cell death protein 1 receptor (PD-1) antibody | Yes |\nGSK4057190 (TSR-042) | dostarlimab | Jemperli | Oncology | Peri-operative dMMR/MSI-H colon cancer | Phase III | Anti-programmed cell death protein 1 receptor (PD-1) antibody | Yes |\nGSK4057190 (TSR-042) | dostarlimab | Jemperli | Oncology | Unresected head and neck squamous cell carcinoma | Phase III | Anti-programmed cell death protein 1 receptor (PD-1) antibody | Yes |\nGSK4057190 (TSR-042) | dostarlimab | Jemperli | Oncology | 1L endometrial cancer | Phase III | Anti-programmed cell death protein 1 receptor (PD-1) antibody | Yes |\nGSK4057190 (TSR-042) | dostarlimab | Jemperli | Oncology | Previously untreated neoadjuvant MMRp/MSS colon cancer | Phase II | Anti-programmed cell death protein 1 receptor (PD-1) antibody | Yes |\nGSK6739059 | zidesamtinib | Jideytro | Oncology | TKI pre-treated ROS1+ NSCLC | Registration | Brain-penetrant ROS1-selective tyrosine kinase inhibitor (TKI) | |\nGSK6739059 | zidesamtinib | Jideytro | Oncology | TKI treatment naïve ROS1+ NSCLC | Phase II | Brain-penetrant ROS1-selective tyrosine kinase inhibitor (TKI) | | In Phase I/II study\nGSK6739060 | neladalkib | | Oncology | TKI pre-treated ALK+ NSCLC | Registration | Brain-penetrant anaplastic lymphoma kinase (ALK)-selective tyrosine kinase inhibitor (TKI) | |\nGSK6739060 | neladalkib | | Oncology | TKI treatment naïve ALK+ NSCLC | Phase III | Brain-penetrant anaplastic lymphoma kinase (ALK)-selective tyrosine kinase inhibitor (TKI) | |\nGSK5733584 | mocertatug rezetecan | | Oncology | 1L Non-homologous recombination deficient ovarian cancer | Phase III | ADC targeting B7-H4 | Yes |\nGSK5733584 | mocertatug rezetecan | | Oncology | 1L MMRp endometrial cancer maintenance treatment | Phase III | ADC targeting B7-H4 | Yes |\nGSK5733584 | mocertatug rezetecan | | Oncology | 2L Platinum-sensitive ovarian cancer | Phase III | ADC targeting B7-H4 | Yes |\nGSK5733584 | mocertatug rezetecan | | Oncology | 2L Platinum-resistant ovarian cancer | Phase III | ADC targeting B7-H4 | Yes |\nGSK5733584 | mocertatug rezetecan | | Oncology | 1L Endometrial cancer after platinum-based chemotherapy and immunotherapy | Phase III | ADC targeting B7-H4 | Yes |\nGSK5733584 | mocertatug rezetecan | | Oncology | Gynaecologic malignancies | Phase I | ADC targeting B7-H4 | Yes\nGSK5733584 | mocertatug rezetecan | | Oncology | Gynaecologic malignancies combination with anticancer therapies | Phase I | ADC targeting B7-H4 | Yes |\nGSK5764227 | risvutatug rezetecan | | Oncology | Extensive-stage small-cell lung cancer | Phase III | ADC targeting B7-H3 | Yes |\nGSK5764227 | risvutatug rezetecan | | Oncology | Metastatic castration-resistant prostate cancer | Phase III | ADC targeting B7-H3 | Yes |\nGSK5764227 | risvutatug rezetecan | | Oncology | PanGI | Phase I | ADC targeting B7-H3 | Yes | In Phase I/II study\nGSK5764227 | risvutatug rezetecan | | Oncology | Solid tumours | Phase I | ADC targeting B7-H3 | Yes | In Phase I/II study\nGSK5764227 | risvutatug rezetecan | | Oncology | 2L Osteosarcoma | Phase I | ADC targeting B7-H3 | Yes | In Phase I/II study\nGSK6042981 | velzatinib | | Oncology | 2L Gastrointestinal stromal tumours | Phase III | KIT inhibitor | Yes |\nGSK6042981 | velzatinib | | Oncology | 1L Gastrointestinal stromal tumours | Phase III | KIT inhibitor | Yes\nGSK3985771 | niraparib | Zejula | Oncology | Newly diagnosed glioblastoma multiforme | Phase III | Poly (ADP-ribose) polymerase (PARP) 1/2 inhibitor | Yes |\nGSK3070785 | momelotinib | Ojjaara/Omjjara | Oncology | Myelodysplastic syndrome | Phase II | JAK1, JAK2 and ACVR1 inhibitor | Yes\nGSK3070785 | momelotinib | Ojjaara/Omjjara | Oncology | Myelofibrosis | Phase II | JAK1, JAK2 and ACVR1 inhibitor | Yes\nGSK3070785 | momelotinib | Ojjaara/Omjjara | Oncology | VEXAS Syndrome | Phase II | JAK1, JAK2 and ACVR1 inhibitor | Yes | In Phase II/III study\nGSK2857914 | belantamab | | Oncology | Multiple myeloma | Phase I | B-cell maturation antigen binder | Yes | In Phase I/II study\nGSK5460025 | | | Oncology | Solid tumours | Phase I | Nucleotide excision repair targeting agent | | In Phase I/II study\nGSK5471713 | | | Oncology | Prostate cancer | Phase I | AR degrader | | In Phase I/II study\nGSK5533524 | | | Oncology | Solid tumours | Phase I | ADC targeting MUC-16\nGSK5926371 | | | Oncology | Relapsed or refractory B-Cell Non-Hodgkin Lymphoma | Phase I | Anti CD19-CD20-CD3 trispecific antibody | Yes |\nGSK6855547 | | | Oncology | HER2-altered NSCLC | Phase I | Brain-penetrant HER2-selective tyrosine kinase inhibitor (TKI) that avoids wild-type EGFR | |\nGSK1265744 | cabotegravir | | HIV (ViiV) | HIV treatment | Phase III | HIV integrase inhibitor with rilpivirine | |\nGSK1265744 | cabotegravir | | HIV (ViiV) | HIV pre-exposure prophylaxis | Phase II | HIV integrase inhibitor | |\nVH3810109 | | | HIV (ViiV) | HIV treatment | Phase II | HIV broadly neutralizing antibody | Yes |\nVH4011499 | | | HIV (ViiV) | HIV treatment | Phase II | HIV capsid protein inhibitor | |\nVH4524184 | | | HIV (ViiV) | HIV treatment | Phase II | HIV integrase inhibitor | Yes |\nVH4367310 | | | HIV (ViiV) | HIV treatment | Phase I | HIV integrase inhibitor | Yes |\nVH4770359 | | | HIV (ViiV) | HIV treatment | Phase I | Capsid protein inhibitor | |\nGSK3844766 | RSV vaccine | Arexvy | Infectious Diseases | Respiratory syncytial virus prophylaxis, adults 60+ years of age in China | Registration | Recombinant protein, adjuvanted vaccine | Yes |\nGSK3228836 | bepirovirsen | Hibsago | Infectious Diseases | Chronic hepatitis B virus infection | Registration | HBV antisense oligonucleotide | Yes |\nGSK3228836 | bepirovirsen | Hibsago | Infectious Diseases | Human immunodeficiency virus (HIV)/hepatitis B virus (HBV) co-infection | Phase II | HBV antisense oligonucleotide | Yes |\nGSK1437173 | | Shingrix | Infectious Diseases | Reduction of the risk of major adverse cardiovascular events (MACE) | Phase III | Recombinant protein, adjuvanted vaccine | Yes |\n"
+}
