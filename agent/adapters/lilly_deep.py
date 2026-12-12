@@ -33,7 +33,8 @@ def update(company, ctx):
     _bind(company, ctx)
     rep = R.Report("auto")
     args = argparse.Namespace(today=ctx.today.isoformat(), events=ctx.force_events, quarters=[])
-    R.auto(args, ctx.cfg, rep, site=False, gpt=ctx.gpt, allow_events=ctx.gpt_ok("events"))
+    llm = ctx.llm(company["id"], "mapping")     # 排队给 Claude；GPT 开着时才问 GPT（事件检索还要看每月预算）
+    R.auto(args, ctx.cfg, rep, site=False, gpt=llm, allow_events=llm.available and (not llm.gpt_on or ctx.gpt_ok("events")))
     res = Result(company["id"])
     _absorb(res, rep)
     if res.ok:

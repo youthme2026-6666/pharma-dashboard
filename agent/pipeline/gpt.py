@@ -3,6 +3,9 @@
 GPT 只做需要判断的事：找重大事件、读新闻稿写一句中文说明、给新产品归类、读出第四季度的价格/销量拆分。
 所有输出都要经过 verify.py 的确定性核对；核对不过就丢弃，不会写进数据。
 密钥从环境变量 OPENAI_API_KEY 读取；模型用 OPENAI_MODEL，没设置时从可用模型里按 config.json 的偏好挑一个。
+
+总开关（2026-12 起默认关）：config.json 的 gpt.enabled，环境变量 USE_GPT（1/true/on 或 0/false/off）优先。
+关着时 available 为 False、任何请求都不发出去（连模型列表也不读）；模型的活全部排队给 Claude 会话回答（agent/core/llmq.py）。
 """
 import json
 import os
@@ -19,9 +22,23 @@ class GPTError(RuntimeError):
     pass
 
 
+def gpt_enabled(cfg=None):
+    """GPT 总开关：环境变量 USE_GPT 优先，其次 config.json 的 gpt.enabled；都没写就是关。"""
+    env = os.environ.get("USE_GPT", "").strip().lower()
+    if env in ("1", "true", "yes", "on"):
+        return True
+    if env in ("0", "false", "no", "off"):
+        return False
+    return bool(((cfg or {}).get("gpt") or {}).get("enabled", False))
+
+
+DISABLED = "GPT 已停用（config.json 的 gpt.enabled 或环境变量 USE_GPT），模型的活排队给 Claude 会话回答"
+
+
 class GPT:
-    def __init__(self, cfg=None, api_key=None, model=None, opener=None):
+    def __init__(self, cfg=None, api_key=None, model=None, opener=None, enabled=None):
         self.cfg = (cfg or {}).get("gpt", {})
+        self.enabled = gpt_enabled(cfg) if enabled is None else bool(enabled)
         self.key = (api_key if api_key is not None else os.environ.get("OPENAI_API_KEY", "")).strip()
         self.model = (model if model is not None else os.environ.get("OPENAI_MODEL", "")).strip() or None
         self._open = opener or urllib.request.urlopen
@@ -31,10 +48,21 @@ class GPT:
 
     @property
     def available(self):
-        return bool(self.key) and not self.exhausted
+        return self.enabled and bool(self.key) and not self.exhausted
+
+    @property
+    def status(self):
+        """一句话说明 GPT 现在能不能用（报告里写）。"""
+        if not self.enabled:
+            return DISABLED
+        if not self.key:
+            return "没有设置 OPENAI_API_KEY"
+        return self.exhausted or "可用"
 
     # ---------- HTTP ----------
     def _request(self, method, path, payload=None, timeout=None):
+        if not self.enabled:            # 总开关关着：一个请求都不发
+            raise GPTError(DISABLED)
         if not self.key:
             raise GPTError("没有设置 OPENAI_API_KEY")
         if self.exhausted:

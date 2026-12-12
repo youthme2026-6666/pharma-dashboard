@@ -11,11 +11,11 @@ python -m unittest discover -s agent/tests -t .      # 全部测试，不访问�
 python -m agent.core.run check                        # 核对公司清单和每家公司的数据
 python -m agent.core.run site                         # 生成网站 _site/
 python -m agent.core.run backtest --company lly       # 回测解析器（需要 SEC_USER_AGENT 和网络）
-python -m agent.core.run selftest                     # 检查 OpenAI、SEC、港交所、巨潮能否访问
-python -m agent.pipelines.run --company lilly         # 公司管线：写原始记录（需要 SEC_USER_AGENT、OPENAI_API_KEY）；然后 (cd disease_pyramid && python3 pyr.py pipeline-build)
+python -m agent.core.run selftest                     # 检查 SEC、港交所、巨潮能否访问（GPT 停用时 OpenAI 一项只报“已停用”）
+python -m agent.pipelines.run --company lilly         # 公司管线：每段排队给 Claude（state/pipelines/<公司>/llm/），答完再跑一次写原始记录（需要 SEC_USER_AGENT）；然后 (cd disease_pyramid && python3 pyr.py pipeline-build)
 python -m agent.core.run auto --company <id>          # 只更新一家公司
 (cd disease_pyramid && python3 -m unittest discover -s tests)   # 疾病金字塔自测
-python -m agent.core.llmq list                        # GPT 不能用时排队的问题；show <公司> <key> 看材料，answer <公司> <key> <文件> 存答案（下次更新时照样核对）
+python -m agent.core.llmq list                        # 排队给 Claude 的模型问题（GPT 已停用，所有模型的活都在这里）；show <公司> <key> 看材料，answer <公司> <key> <文件> 存答案（下次更新时照样核对）
 python -m agent.core.coverage                         # 每家公司的覆盖情况和缺的原因
 python -m agent.search.names 'K药' 'MK-3475'          # 检索名录把一个叫法认成什么
 ```
@@ -26,7 +26,7 @@ python -m agent.search.names 'K药' 'MK-3475'          # 检索名录把一个�
 2. 不要手工修改 `data/` 里已核对的数据（礼来 2026Q3 及以前是回测的标准答案）。新数据只能由流程写入。
 3. 适配器遵守 `agent/adapters/base.py` 的接口和 `agent/core/schema.py` 的统一格式：只返回行和核对结果，不直接写统一格式文件；金额单位百万、注明币种和出处、推算的数标 `derived`；没披露的留空。
 4. 解析规则改动后，测试和回测都必须通过。不要为了让核对通过而放宽容差；核对不过说明数据或规则有问题。容差只能按可解释的原因设定（例如按参与计算的四舍五入项数），并写明理由。
-5. GPT 的输出必须经过确定性核对（`agent/pipeline/verify.py`、`tasks.py` 和各适配器的核对）才能写入；不要删掉这些核对。GPT 不能用时由 Claude 会话回答排队的问题（`agent/core/llmq.py`），答案同样只是提议、同样要过这些核对；回答时只抄材料里有的，不补、不猜。
+5. 模型的输出必须经过确定性核对（`agent/pipeline/verify.py`、`tasks.py` 和各适配器的核对）才能写入；不要删掉这些核对。2026-12 起 GPT 默认停用（`agent/config.json` 的 `gpt.enabled`、环境变量 `USE_GPT`），所有模型的活由 Claude 会话回答排队的问题（`agent/core/llmq.py`），答案同样只是提议、同样要过这些核对；回答时只抄材料里有的，不补、不猜。新加要模型判断的地方也走 `ctx.llm()` / `llmq.Responder` 排队，不要直接调 OpenAI（只有 `agent/pipeline/gpt.py` 能连 OpenAI）。
 6. 公司清单 `companies/registry.json` 的格式规则在 `agent/core/registry.py`；代码、代码号、orgId 要能在官方清单（SEC、港交所、巨潮）里查到。
 7. 页面：样式只用设计变量；公司页面（礼来为标准）的 CSS 类以 `ly-` 开头，首页以 `hm-` 开头，全景页以 `hb-` 开头；改公司页面后礼来不能变样、其他公司不能报错，带 `data-co` 的元素不要删（见 SPEC 0.5）；静态文字写在 HTML 里，脚本只在 `data-draw` 元素里写内容；不写死任何财务数字。所有指标、报表行、图例都要中英对照，英文取自 `agent/glossary.json`（新术语先加进术语表）。
 8. 一家公司出问题不能影响其他公司：适配器里的网络、GPT 偶发失败只记提醒；可能写错数据时才算“必过”项失败。

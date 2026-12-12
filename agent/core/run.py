@@ -148,7 +148,7 @@ def _get(url, ua, timeout=20):
 
 def selftest(cfg, gpt):
     """检查四个外部来源：OpenAI、SEC、港交所披露易、巨潮资讯。"""
-    out = {"openai": T.selftest(gpt) if gpt.available else "没有设置 OPENAI_API_KEY"}
+    out = {"openai": T.selftest(gpt) if gpt.available else gpt.status}
     ua = os.environ.get("SEC_USER_AGENT", "")
     try:
         subs = SEC(cache_dir=os.path.join(ROOT, "agent", ".cache", "sec")).submissions(cfg["company"]["cik"])
@@ -212,6 +212,16 @@ def main(argv=None, root=None):
             report.section("待接入", ["%d 家公司在清单里等待接入（适配器完成后自动开始）" % len(planned)])
         if args.mode == "auto":
             ctx.budget.save()
+            from . import llmq
+            asks = llmq.list_asks(root)
+            waiting = [a for a in asks if not a[4]]
+            kinds = {}
+            for a in waiting:
+                kinds[a[2]] = kinds.get(a[2], 0) + 1
+            report.section("模型的活", [
+                "GPT：%s；这次调用 GPT %d 次" % (gpt.status, gpt.usage["calls"]),
+                "排队等 Claude 回答 %d 个%s，已回答待用 %d 个" % (len(waiting), "（%s）" % "、".join("%s %d" % kv for kv in sorted(kinds.items())) if kinds else "",
+                                                     len(asks) - len(waiting))])
             report.section("GPT 预算", ["本月已用约 %.2f 美元，上限 %.0f 美元" % (ctx.budget.spent(), ctx.budget.limit)])
     if args.mode in ("auto", "site") and not probs:
         info = build_site(root, os.path.join(root, "_site"), reg, today.isoformat())

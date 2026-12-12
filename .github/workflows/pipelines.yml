@@ -2,7 +2,8 @@
 #   每天：各公司查有没有新文件，有新的才整理成原始记录 → 整体重算 → 核对清单同步到“管线核对”issue。
 #   回补：手动运行时填 years（例如 5），按公司并行读过去几年的年报、季报、业绩公告。
 #   在“管线核对”issue 里回复处理意见：只跑重算和同步，回复会转成裁定。
-#   Secrets：SEC_USER_AGENT、OPENAI_API_KEY；Variables（可选）：OPENAI_MODEL
+#   模型整理（每段管线文字）默认排队给 Claude 维护任务回答（state/pipelines/<公司>/llm/），答案齐了下次运行才写原始记录；不调 GPT。
+#   Secrets：SEC_USER_AGENT（OPENAI_API_KEY 只在重新打开 GPT 时用）；Variables（可选）：USE_GPT（设成 1 才调 GPT）、OPENAI_MODEL
 name: 公司管线
 on:
   schedule:
@@ -73,6 +74,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          USE_GPT: ${{ vars.USE_GPT }}
           YEARS: ${{ inputs.years || '0' }}
           FORCE: ${{ inputs.force }}
         run: |
@@ -84,6 +86,7 @@ jobs:
           git config user.name "pharma-dashboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add disease_pyramid/research/pipeline/${{ matrix.company }} disease_pyramid/research/milestones/${{ matrix.company }} state/pipelines/${{ matrix.company }}.json 2>/dev/null || true
+          git add -A state/pipelines/${{ matrix.company }} 2>/dev/null || true     # 排队给 Claude 的问题和用掉后删除的答案（目录可能不存在，单独加）
           if git diff --cached --quiet; then echo "没有新文件"; exit 0; fi
           git commit -m "管线原始记录：${{ matrix.company }} $(date -u +%F)"
           for i in 1 2 3 4 5; do git -c rebase.autoStash=true pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done

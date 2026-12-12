@@ -38,6 +38,11 @@ _REFERENCE = {}                   # 礼来回测结果（每次运行只做一�
 
 
 # ---------------- 工具 ----------------
+def _key(text):
+    """排队问题 key 里用的短指纹（维度名太长、含冒号）。"""
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+
+
 def code_hash():
     """解析程序的指纹：sec*.py 有改动就变，用来决定要不要重新回测、重新生成数据。"""
     h = hashlib.sha1()
@@ -716,35 +721,48 @@ class Run:
         return n
 
     def resolve_pending(self):
-        """收入构成拆不开的：让 GPT 判断合计成员，核对通过就记下来，并把相关申报重新拆。返回是否有新的判定。"""
-        gpt = self.ctx.gpt
-        if gpt is None or not self.ctx.gpt_ok("segments"):
+        """收入构成拆不开的：让模型（排队给 Claude；GPT 开着时问 GPT）判断合计成员，核对通过就记下来，并把相关申报重新拆。
+        返回是否有新的判定。排队还没回答的方向这次不写，下次再看。"""
+        from ..core import llmq
+        llm = self.ctx.llm(self.cid, "segments")
+        if not llm.available:
             return False
         learned = self.state.setdefault("segment_exclude", {})
         changed = False
-        tried = set()
+        tried, queued = set(), []
         for accn, ext in sorted((self.seg.get("filings") or {}).items(), key=lambda x: x[1].get("filed", ""), reverse=True):
             for item in ext.get("pending") or []:
                 fam = item["family"]
                 if fam in tried or any(q in set(learned.get(fam, [])) for q, n, v in item["members"]):
                     continue
                 tried.add(fam)
-                ok, why, proposal = False, "", []
-                for attempt in range(2):            # 没通过核对时，把原因告诉 GPT 再判断一次
+                ok, why, proposal, waiting = False, "", [], False
+                base = "seg-%s-" % _key(fam)
+                for attempt in range(2):            # 没通过核对时，把原因告诉模型再判断一次
                     try:
-                        proposal = gpt_aggregates(gpt, self.co, item, feedback=why or None)
+                        proposal = gpt_aggregates(llm.with_key(base + str(attempt + 1), "sec-segments"), self.co, item, feedback=why or None)
+                    except llmq.Pending:            # 排队等回答：这一方向下次再看
+                        waiting = True
+                        break
                     except Exception as e:  # GPT 偶发失败只提醒
                         why = "调用失败：%s" % e
                         break
                     ok, why = verify_aggregates(item, proposal)
                     if ok:
                         break
+                if waiting:
+                    queued.append(fam)
+                    continue
+                llm.clear(base)                     # 用完了（通过或问了 2 次没通过）
                 if ok:
                     learned[fam] = sorted(set(learned.get(fam, [])) | set(proposal))
                     changed = True
-                    self.res.notes.append(("GPT 判定（已核对）", ["%s 方向去掉合计成员：%s" % (fam, "、".join(proposal))]))
+                    self.res.notes.append(("%s 判定（已核对）" % llm.who(), ["%s 方向去掉合计成员：%s" % (fam, "、".join(proposal))]))
                 else:
-                    self.res.warnings.append("GPT 提议的收入构成拆法没有通过核对（%s），这一方向本次不写" % why)
+                    self.res.warnings.append("模型提议的收入构成拆法没有通过核对（%s），这一方向本次不写" % why)
+        if queued:
+            self.res.warnings.append("收入构成有 %d 个方向拆不开，已排队等 Claude 判断（%s），这些方向本次不写" % (
+                len(queued), "、".join(queued[:5])))
         if changed:
             for ext in (self.seg.get("filings") or {}).values():
                 if ext.get("pending"):
@@ -785,23 +803,32 @@ class Run:
             need_group = bool(r["axis"] == "product" and not r["group"] and allowed and r["member"] not in groups)
             if k not in names or need_group:
                 todo[k] = (k, r["axis"], r["name_en"], need_group)
-        gpt = self.ctx.gpt
-        if todo and gpt is not None and self.ctx.gpt_ok("classify"):
+        from ..core import llmq
+        llm = self.ctx.llm(self.cid, "classify")
+        if todo and llm.available:
             items = sorted(todo.values())
-            got_n, got_g, bad = 0, 0, 0
+            got_n, got_g, bad, waiting = 0, 0, 0, 0
             for i in range(0, len(items), 120):
                 part = items[i:i + 120]
+                key = "labels-%d" % (i // 120)      # 答案按成员 id 逐个核对：材料后来多了少了也能用，没答到的下次再问
                 try:
-                    zh, grp, b = verify_labels(part, gpt_labels(gpt, self.co, part, allowed), allowed)
+                    zh, grp, b = verify_labels(part, gpt_labels(llm.with_key(key, "sec-labels"), self.co, part, allowed), allowed)
+                except llmq.Pending:
+                    waiting += len(part)
+                    continue
                 except Exception as e:  # GPT 偶发失败只提醒
-                    self.res.warnings.append("GPT 给收入构成成员命名、归类失败：%s" % e)
+                    self.res.warnings.append("模型给收入构成成员命名、归类失败：%s" % e)
                     break
+                llm.clear(key + ".")
                 names.update(zh)
                 groups.update({k.split("|", 1)[1]: g for k, g in grp.items()})
                 got_n, got_g, bad = got_n + len(zh), got_g + len(grp), bad + b
             self.state["names_zh"], self.state["product_groups"] = names, groups
-            self.res.notes.append(("GPT 判定（已核对）", ["收入构成成员中文名 %d 个、产品归组 %d 个%s" % (
-                got_n, got_g, "；%d 处没通过核对，留空" % bad if bad else "")]))
+            if got_n or got_g or bad:
+                self.res.notes.append(("%s 判定（已核对）" % llm.who(), ["收入构成成员中文名 %d 个、产品归组 %d 个%s" % (
+                    got_n, got_g, "；%d 处没通过核对，留空" % bad if bad else "")]))
+            if waiting:
+                self.res.warnings.append("收入构成有 %d 个成员的中文名或分组已排队等 Claude 回答，先留空" % waiting)
         for r in seg_rows:
             if r["axis"] == "product" and not r["group"]:
                 r["group"] = groups.get(r["member"], "")
@@ -846,18 +873,26 @@ class Run:
             sig = ",".join(cands)
             if not cands or tried.get(field) == sig:
                 continue
-            tried[field] = sig
             pick = cands[0] if len(cands) == 1 else ""
-            if len(cands) > 1 and self.ctx.gpt is not None and self.ctx.gpt_ok("mapping"):
+            llm = self.ctx.llm(self.cid, "mapping")
+            if len(cands) > 1 and llm.available:
+                from ..core import llmq
                 info = []
                 for t in cands:
                     latest = max(((k[1], recs) for k, recs in facts.by_tag[t].items()), key=lambda x: x[0])
                     info.append({"id": t, "label": labels[t], "value": round(latest[1][-1][3] / 1e6, 3)})
+                key = "concept-%s" % field
                 try:
-                    pick = gpt_pick_concept(self.ctx.gpt, self.co, field, desc, info)
-                except Exception as e:  # GPT 偶发失败只提醒
-                    self.res.warnings.append("GPT 选科目失败：%s" % e)
+                    pick = gpt_pick_concept(llm.with_key(key, "sec-concept"), self.co, field, desc, info)
+                except llmq.Pending:            # 排队等回答：先不记 tried，下次再看
+                    self.res.warnings.append("%s 有 %d 个公司自定义科目都像，已排队等 Claude 选" % (field, len(cands)))
                     continue
+                except Exception as e:  # GPT 偶发失败只提醒
+                    tried[field] = sig
+                    self.res.warnings.append("模型选科目失败：%s" % e)
+                    continue
+                llm.clear(key + ".")
+            tried[field] = sig
             if pick not in cands:
                 continue
             trial = dict(mapping, **{field: [pick]})
@@ -907,7 +942,9 @@ def build(company, ctx, sec, res, write_state=True, force=False):
     new = [f["accn"] for f in filings if f["accn"] not in known]
     h = code_hash()
     have_data = os.path.exists(os.path.join(ctx.data_dir(company["id"]), "income.csv"))
-    if not new and run.state.get("code_hash") == h and have_data and not force:
+    from ..core import llmq
+    answered = llmq.has_answers(os.path.dirname(ctx.state_dir("_")), company["id"], ("seg-", "labels-", "concept-"))
+    if not new and run.state.get("code_hash") == h and have_data and not force and not answered:
         res.notes.append(("SEC", ["没有新的 10-K/10-Q（最近一份：%s）" % (filings[-1]["filed"] if filings else "无")]))
         run.state["last_check"] = ctx.today.isoformat()
         if write_state:

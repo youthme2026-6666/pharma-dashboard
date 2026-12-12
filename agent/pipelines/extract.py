@@ -1,4 +1,4 @@
-"""从文字里挑出管线相关的段落，交给 GPT 整理成行，再逐行核对原文。
+"""从文字里挑出管线相关的段落，交给模型（排队给 Claude 会话；GPT 开着时问 GPT）整理成行，再逐行核对原文。
 
 核对规则（verify）：
 - quote（GPT 抄下的原文行或句子）必须一字不差地出现在这段文字里（大小写、空白、表格分隔符不计）；
@@ -7,6 +7,7 @@
 - 药名（asset / code / inn / brand 之一）必须出现在 quote 里，或出现在它前面不远处（表格里同一药物的后续行常省略药名）。
 任何一条不满足就丢弃这一行，并记下原因。
 """
+import hashlib
 import re
 from concurrent.futures import ThreadPoolExecutor
 
@@ -333,17 +334,33 @@ def verify(row, chunk_n, kind="rows"):
     return True, ""
 
 
-def run_gpt(gpt, chunks, company, title, kind="rows", log=None, workers=1):
-    """各段并行调用 GPT（结果按段的顺序处理，输出是确定的）；返回 (通过核对的行, 丢弃统计)。"""
+def run_gpt(gpt, chunks, company, title, kind="rows", log=None, workers=1, key_base=None, pending=None):
+    """各段并行交给模型（结果按段的顺序处理，输出是确定的）；返回 (通过核对的行, 丢弃统计)。
+    gpt 是排队的回答者（llmq.Responder）时要给 key_base：每段一个问题，key = key_base + 段号 + 这段文字的指纹；
+    还在排队的段号放进 pending（调用方这次不写原始记录，等答案齐了再整理）。"""
+    from ..core import llmq
     prompt, schema, key = {"rows": (ROWS_PROMPT, ROWS_SCHEMA, "rows"), "events": (EVENTS_PROMPT, EVENTS_SCHEMA, "events"),
                            "milestones": (MS_PROMPT, MS_SCHEMA, "milestones")}[kind]
     out, dropped, seen, samples = [], {}, set(), []
-    ask = lambda ch: gpt.respond(prompt.format(company=company, title=title), ch, schema=schema, max_tokens=16000)
+
+    def ask(job):
+        i, ch = job
+        g = gpt
+        if key_base is not None and hasattr(gpt, "with_key"):
+            sha = hashlib.sha1(ch.encode("utf-8")).hexdigest()[:8]
+            g = gpt.with_key("%s%02d-%s" % (key_base, i, sha), "pipeline-" + kind, supersede="%s%02d-" % (key_base, i))
+        try:
+            return g.respond(prompt.format(company=company, title=title), ch, schema=schema, max_tokens=16000)
+        except llmq.Pending:
+            if pending is not None:
+                pending.append(i)
+            return {}
+    jobs = list(enumerate(chunks))
     if workers > 1 and len(chunks) > 1:
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            answers = list(pool.map(ask, chunks))
+            answers = list(pool.map(ask, jobs))
     else:
-        answers = [ask(ch) for ch in chunks]
+        answers = [ask(j) for j in jobs]
     for i, (ch, r) in enumerate(zip(chunks, answers)):
         items = ((r.get("data") or {}).get(key)) or []
         if log is not None:

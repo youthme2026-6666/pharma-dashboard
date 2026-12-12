@@ -402,9 +402,10 @@ class TestMemberRenames(unittest.TestCase):
         run = object.__new__(A.Run)
         run.state = {"names_zh": {"product|WainuaRoyalties": "WAINUA 特许权使用费"},
                      "product_groups": {"WainusRoyalties": "Rare Disease", "WainuaRoyalties": "Cardiometabolic Health"}}
-        run.co = {"categories": ["rna"], "name_en": "Ionis"}
+        run.co, run.cid = {"categories": ["rna"], "name_en": "Ionis"}, "ions"
         run.seg = {"filings": {k: v for k, v in self.filings().items() if k in "cd"}}
-        run.ctx = type("C", (), {"gpt": None})()
+        from agent.core import llmq
+        run.ctx = type("C", (), {"gpt": None, "llm": lambda self, cid, kind: llmq.Responder("/nonexistent", cid, None, queue=False)})()
         run.res = type("R", (), {"notes": [], "warnings": []})()
         rows = [{"fiscal_year": "2025", "fiscal_period": q, "period_end": e, "axis": "product", "member": "WainusRoyalties",
                  "name_en": "WAINUA Royalties", "group": "", "name_zh": ""} for q, e in (("Q1", "2025-03-31"), ("Q2", "2025-06-30"))]

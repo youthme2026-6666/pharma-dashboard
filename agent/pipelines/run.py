@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.request
 
+from agent.core import llmq
 from agent.pipeline.gpt import GPT
 from agent.pipeline.sec import SEC
 from agent.pipelines import extract as X
@@ -30,6 +31,7 @@ OUT_MS = os.path.join(PYR, "research", "milestones")   # 公司说的“预计�
 STATE = os.path.join(ROOT, "state", "pipelines")
 UA = "pharma-dashboard research bot (+https://github.com/youthme2026-6666/pharma-dashboard)"
 EVENT_YEARS_CAP = 3                              # 回补时业绩公告最多回看 3 年（太老的研发事件用处不大）
+MAX_QUEUED = 60                                  # 排队给 Claude 时：一家公司待回答的段超过这么多就先不排新文件（回补时不一下子排几千段）
 
 
 def load_json(path, default):
@@ -251,8 +253,18 @@ def process_doc(co, src, doc, ctx, st):
         chunks = X.whole(text)              # 公司自己的管线文件通篇都是管线（图表式 PDF 里阶段只写在页眉），整份都读
     else:
         chunks = X.sections(text, hint=X.EVENT_HINT if mode == "events" else X.MS_HINT if mode == "milestones" else X.PIPE_HINT)
-    log = []
-    items, dropped = X.run_gpt(ctx["gpt"], chunks, co, doc["title"], kind=mode, log=log, workers=ctx["workers"])
+    log, waiting = [], []
+    gpt = ctx["gpt"]
+    base = None
+    if hasattr(gpt, "with_key"):          # 排队的回答者：问题放在 state/pipelines/<公司>/llm/
+        gpt = llmq.Responder(gpt.state_root, "pipelines/%s" % co, gpt.today, gpt.gpt, gpt.use_gpt, gpt.queue, used=gpt.used)
+        base = "%s_%s-%s-" % (re.sub(r"[^A-Za-z0-9_-]+", "-", series.split(":", 1)[-1]), doc["date"], mode)
+    items, dropped = X.run_gpt(gpt, chunks, co, doc["title"], kind=mode, log=log, workers=ctx["workers"], key_base=base, pending=waiting)
+    if waiting:                           # 还有段在排队：这次不写原始记录、不记“处理过”，答案齐了下次再整理
+        ctx.setdefault("queued", []).append("%s@%s" % (series, doc["date"]))
+        return "排队等 Claude 回答：%d 段里还有 %d 段" % (len(chunks), len(waiting))
+    if base:
+        gpt.clear(base)
     samples = log.pop() if log and isinstance(log[-1], list) else []
     rows = obs_rows(items, mode)
     save_json(path, {"v": 2, "series": series, "kind": kind, "source": {k: doc[k] for k in ("url", "title", "date", "kind", "format")},
@@ -279,11 +291,11 @@ def main(argv=None):
         return 0
     cfg = load_json(os.path.join(ROOT, "agent", "config.json"), {})
     now = datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
-    ctx = {"sec": SEC(cache_dir=os.path.join(ROOT, "agent", ".cache", "pipelines")), "web": Web(), "gpt": GPT(cfg),
+    gpt = GPT(cfg)                       # GPT 关着（默认）或不能用时，每段排队给 Claude 会话回答（agent/core/llmq.py）
+    ctx = {"sec": SEC(cache_dir=os.path.join(ROOT, "agent", ".cache", "pipelines")), "web": Web(),
+           "gpt": llmq.Responder(os.path.join(ROOT, "state"), "pipelines", datetime.date.today(), gpt=gpt, use_gpt=gpt.available),
            "today": datetime.date.today().isoformat(), "now": now, "force": a.force, "workers": a.workers}
-    if not ctx["gpt"].available:
-        print("没有 OPENAI_API_KEY，无法整理管线")
-        return 1
+    print("GPT：%s" % gpt.status)
     t0, failed, done, stopped = time.time(), [], 0, False
     for co, srcs in sources.items():
         if a.company and co not in a.company:
@@ -304,9 +316,12 @@ def main(argv=None):
                 if a.max_minutes and time.time() - t0 > a.max_minutes * 60:
                     stopped = True
                     break
+                if not ctx["gpt"].gpt_on and llmq.pending_in(os.path.join(ROOT, "state"), "pipelines/%s" % co) >= MAX_QUEUED:
+                    print("[%s] 排队等 Claude 回答的段已有 %d 个以上，剩下的文件等回答后再整理" % (src["series"], MAX_QUEUED), flush=True)
+                    break
                 try:
                     msg = process_doc(co, src, doc, ctx, st)
-                    if msg:
+                    if msg and not msg.startswith("排队"):
                         done += 1
                     print("[%s] %s %s" % (src["series"], doc["date"], msg or "没变"), flush=True)
                 except Exception as e:  # noqa: BLE001 —— 一份文件失败不影响其他
@@ -319,7 +334,8 @@ def main(argv=None):
             print("到了 %s 分钟的上限，剩下的下次再跑" % a.max_minutes)
             break
     u = ctx["gpt"].usage
-    print("新整理 %d 份文件；GPT %d 次调用，输入 %d、输出 %d tokens；失败：%s" % (done, u["calls"], u["input_tokens"], u["output_tokens"], "、".join(failed) or "无"))
+    print("新整理 %d 份文件；排队等 Claude 回答 %d 份；GPT %d 次调用，输入 %d、输出 %d tokens；失败：%s" % (
+        done, len(ctx.get("queued", [])), u["calls"], u["input_tokens"], u["output_tokens"], "、".join(failed) or "无"))
     return 0
 
 
