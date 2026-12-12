@@ -1,0 +1,80 @@
+{
+ "key": "pipeline-pdf_2026-12-12-rows-00-423b8a70",
+ "company": "pipelines/merck",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (merck; document: Public-Pipeline-4Q2026-Merck.pdf) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "=== page 1\nMerck Pipeline\n4Q2026 Reflecting Pipeline to 2-Nov-2026\n2-Nov-2026\n\n=== page 2\nLead-in language\n2\nThe chart below reflects the company’s research pipeline as of 2-Nov-2026. Candidates shown in Phase 3\ninclude specific products and the date such candidate entered into Phase 3 development. Candidates shown in\nPhase 2 include the most advanced compound with a specific mechanism or, if listed compounds have the\nsame mechanism, they are each currently intended for commercialization in a given therapeutic area. Small\nmolecules and biologics generally are given MK-number designations and vaccine candidates generally are\ngiven V-number designations. Except as otherwise noted, candidates in Phase 1, additional indications in the\nsame therapeutic area (other than with respect to cancer, immunology and certain other indications) and\nadditional claims, line extensions or formulations for in-line products are not shown.\n\n=== page 3\n3\nMerck pipeline as of 2-Nov-2026\n1. Being developed in a collaboration.\nMoved forward since last pipeline update.\nPhase 2 Phase 2 Phase 2 Phase 2 Phase 2 Phase 2\nCancer\nBladder\nCervical\nEsophageal\nGastric\nMelanoma\nNSCLC\npatritumab deruxtecan\nMK-1022\n1\nCancer\nHeme\nMK-1045\nCancer\nSolid Tumors\ncalderasib\nMK-1084\nCancer\nSolid Tumors\nMK-2010\nAlzheimer’s Disease\nMK-2214\nCancer\nBladder\nEndometrial\nHCC\nHNSCC\nMelanoma\nNSCLC\nOvarian\nSolid Tumors\nifinatamab deruxtecan\nMK-2400\n1\nCancer\nBiliary\nEsophageal\nNeoplasm Malignant\nsacituzumab tirumotecan\nMK-2870\nCancer\nProstate\nKEYTRUDA®\nMK-3475\nCancer\nHeme (US)\nKEYTRUDA QLEX\nMK-3475A\nCancer\nBreast\nEndometrial\nOvarian\nopevesostat\nMK-5684\nCancer\nCervical\nEndometrial\nGastric\nNSCLC\nSCLC\nraludotatug deruxtecan\nMK-59091\nMASH\nefinopegdutide\nMK-6024\n\n=== page 4\n4\nMerck pipeline as of 2-Nov-2026\n1. Being developed in a collaboration.\nMoved forward since last pipeline update.\nPhase 2 Phase 2 Phase 2 Phase 2 Phase 2 Phase 2\nCancer\nSCLC\ngocatamig\nMK-60701\nCancer\nBreast\nWELIREG\nMK-6482\nImmunology\nAxial Spondyloarthritis\nHidradenitis Suppurativa\nPsoriatic Arthritis\nRheumatoid Arthritis\ntulisokibart\nMK-7240\nAtherosclerosis\nMK-7262\nPulmonary Hypertension due\nto Left Heart Disease\nWINREVAIR\nMK-7962\nHIV-1 Infection\nislatravir (+) ulonivirine\nMK-8591B\nImmunology\nUlcerative Colitis\nMK-8690\nCancer\nBladder\nRCC\nintismeran autogene\nV9401\nCOPD\nensifentrine (+)\nglycopyrrolate\nMK-5884A\n\n=== page 5\n5\nMerck pipeline as of 2-Nov-2026 Moved forward since last pipeline update.\nPhase 3 Phase 3 Phase 3 Phase 3 Phase 3 Phase 3\nCancer\nBreast\npatritumab deruxtecan\nMK-1022\n1\nCancer\nHeme\nnemtabrutinib\nMK-1026\nCancer\nCRC\nNSCLC\ncalderasib\nMK-1084\nInfluenza\nefitazanamivir alfa\nMK-1406\nCancer\nHeme\nzilovertamab vedotin\nMK-2140\nCancer\nEsophageal\nProstate\nSCLC\nifinatamab deruxtecan\nMK-2400\n1\nCancer\nBladder\nBreast\nCervical\nEndometrial (EU)\nGastric\nNSCLC\nOvarian\nsacituzumab tirumotecan\nMK-2870\nDiabetic Macular Edema\nremigromig\nMK-3000\n4\nCancer\nSCLC\nKEYTRUDA®\nMK-3475\nCancer\nMyeloproliferative Disorders\nbomedemstat\nMK-3543\nCOVID-19\nLAGEVRIO®\nMK-4482\n3\n(US)\nCancer\nProstate\nopevesostat\nMK-5684\nCOPD (EU)\nOHTUVAYRE®\nMK-5884\nCancer\nOvarian\nraludotatug deruxtecan\nMK-59091\nImmunology\nCrohn's Disease\nUlcerative Colitis\ntulisokibart\nMK-7240\nCancer\nNSCLC\nSCLC\nLYNPARZA®\nMK-7339\n1\nHIV-1 PrEP\nalimatravir\nMK-8527\nHIV-1 Infection\nislatravir (+) lenacapavir\nMK-8591D\n1 ,2\nNeovascular Age-Related\nMacular Degeneration\nMK-8748\n4\nDengue Fever Virus Vaccine\nV181\nCancer\nMelanoma\nNSCLC\nintismeran autogene\nV940\n1\n1. Being developed in a collaboration.\n2. On FDA partial clinical hold for higher doses of islatravir than those used in current clinical trials.\n3. LAGEVRIO\nis available in the U.S under Emergency Use Authorization, which will terminate\neffective June 29, 2027.\n4. Program is in Phase 2/3 studies.\n\n=== page 6\n6\nMerck pipeline as of 2-Nov-2026\nMoved forward since last pipeline update.\nNew Molecular Entities\nUnder Review\nNew Molecular Entities\nUnder Review\nHypercholesterolemia\nLIPFENDRA®\nMK-0616\n(EU, JPN)\nPreviously Treated\nEndometrial Cancer\nsacituzumab tirumotecan\nMK-2870\n(US)\nHIV-1 Infection\nIDVYNSO\nMK-8591A\n(EU)\nCertain Supplemental\nFilings\nUnder Review\nCertain Supplemental\nFilings\nUnder Review\nCertain Supplemental\nFilings\nUnder Review\nCertain Supplemental\nFilings\nUnder Review\nRespiratory Syncytial Virus\n(2nd Season)\nMK-1654\nENFLONSIA\n(US, EU, JPN)\nCisplatin Eligible Muscle\nInvasive Bladder Cancer\n(KNB15)\nKEYTRUDA®\nMK-3475\n(JPN)\nCisplatin Ineligible Muscle\nInvasive Bladder Cancer\n(KN905)\nKEYTRUDA®\nMK-3475\n(JPN)\nNewly Diagnosed High-Risk\nEndometrial Cancer\n(KNB21)\nKEYTRUDA®\nMK-3475\n(EU)\nClear Cell Renal Cell\nCarcinoma Following\nNephrectomy\n(LITESPARK-022)\nWELIREG®\nMK-6482\n2\n(EU, JPN)\nPreviously Treated\nAdvanced Renal Cell\nCarcinoma\n(LITESPARK-011)\nWELIREG®\nMK-6482\n1,3\n(EU, JPN)\nHIV-1 Infection (Treatment\nNaive)\nIDVYNSO\nMK-8591A\n(US)\n1. Being developed in a collaboration.\n2. Under review for combination use with KEYTRUDA®.\n3. Under review in Japan for Lenvima, used in combination with\nWELIREG®.\n\n=== page 7\n7\nNew Molecular Entities\nApprovals1\nCancer\nPreviously Approved\nIndications\n(3475A-D77)\nKEYTRUDA QLEX\nMK-3475A\n3\n(JPN, CHN)\nCertain Supplemental\nApprovals1\nCertain Supplemental\nApprovals1\nCertain Supplemental\nApprovals1\nCertain Supplemental\nApprovals1\nCisplatin Eligible Muscle\nInvasive Bladder Cancer\n(KNB15)\nKEYTRUDA® and\nKEYTRUDA QLEX\nMK-3475/A\n4\n(EU)\nPlatinum-Resistant\nRecurrent Ovarian Cancer\n(KNB96)\nKEYTRUDA®\nMK-3475\n(JPN)\nResectable Locally Advanced\nHead and Neck Squamous\nCell Carcinoma\n(KN689)\nKEYTRUDA®\nMK-3475\n(CHN)\nAdvanced, Unresectable, or\nMetastatic\nPheochromocytoma and\nParaganglioma (PPGL)\n(LITESPARK-015)\nWELIREG®\nMK-6482\n(CHN)\nPreviously Treated Advanced\nRenal Cell Carcinoma\n(LITESPARK-011)\nWELIREG®\nMK-6482\n2\n(US)\nPulmonary Arterial\nHypertension\n(HYPERION)\nWINREVAIR\nMK-7962\n(US)\nChildren and Adolescents\nAged 2 through 17 at\nIncreased Risk for\nPneumococcal Disease\n(STRIDE-13)\nCAPVAXIVE\nV116\n(JPN)\nMerck pipeline as of 2-Nov-2026\n1. Approvals obtained within the last 3 months.\n2. Being developed in a collaboration.\n3. MK-3475A to be marketed under the trade\nname KEYJECT in Japan.\n4. MK-3475A to be marketed under the trade\nname KEYTRUDA SC in the EU.\nMoved forward since last pipeline update.\n\n=== page 8\nForward-looking statement\n8\nThis presentation of Merck & Co., Inc., Rahway, N.J., USA (the “company”) includes “forward-looking statements” within the meaning of the\nsafe harbor provisions of the U.S. Private Securities Litigation Reform Act of 1995. These statements are based upon thecurrent beliefs and\nexpectations of the company’s management and are subject to significant risks and uncertainties. There can be noguarantees with respect to\npipeline candidates that the candidates will receive the necessary regulatory approvals or that they willprove to be commercially successful. If\nunderlying assumptions prove inaccurate or risks or uncertainties materialize, actual resultsmay differ materially from those set forth in the\nforward-looking statements.\nRisks and uncertainties include but are not limited to, general industry conditions and competition; general economic factors,\nincluding interest rate and currency exchange rate fluctuations; the impact of pharmaceutical industry regulation and health care legislation in\nthe United States and internationally; global trends toward health care cost containment; technological advances, new products and patents\nattained by competitors; challenges inherent in new product development, including obtaining regulatory approval; the company’s ability to\naccurately predict future market conditions; manufacturing difficulties or delays; financial instability of international economies and sovereign\nrisk; dependence on the effectiveness of the company’s patents and other protections for innovative products; and the exposure to litigation,\nincluding patent litigation, and/or regulatory actions.\nThe company undertakes no obligation to publicly update any forward-looking statement, whether as a result of new information, future\nevents or otherwise. Additional factors that could cause results to differ materially from those described in the forward-looking statements\ncan be found in the company’s Annual Report on Form 10-K for the year ended 2025 and the company’s other filings with the Securities and\nExchange Commission (SEC) available at the SEC’s Internet site (www.sec.gov).\n\n=== page 9\nNo duty to update\n9\nThe information contained in the presentation set forth below was current as of 2-Nov-2026. While this presentation remains on the\ncompany’s website the company assumes no duty to update the information to reflect subsequent developments. Consequently, the\ncompany will not update the information contained in the presentation and investors should not rely upon the information as current or\naccurate after 2-Nov-2026.\nThe chart reflects the Merck research pipeline as of 2-Nov-2026.\nCandidates shown in Phase 3 include specific products. Candidates shown in Phase 2 include the most advanced compound with a specific\nmechanism in a given therapeutic area. Phase 1 candidates are not shown.\n"
+}
