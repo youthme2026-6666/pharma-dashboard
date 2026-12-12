@@ -1,0 +1,80 @@
+{
+ "key": "web_2026-12-12-rows-01-f453dc59",
+ "company": "pipelines/novartis",
+ "task": "pipeline-rows",
+ "created": "2026-12-12",
+ "instructions": "You read excerpts of a pharmaceutical company's own disclosure (novartis; document: novartis-pipeline) and list its development pipeline.\nReturn one row per compound x indication whose CURRENT development status the text states.\nRules:\n- When the excerpt has a pipeline table, take the rows from the table. Do not add extra rows from narrative sentences\n  that restate a table row in other words (e.g. \"submitted in the U.S., the EU and Japan for the treatment of obesity\" when the table already has the row).\n- One row per compound x indication even if several regions are mentioned; put the regions in region (e.g. \"U.S., EU, Japan\").\n- Copy strings exactly as written in the excerpt; never translate, expand abbreviations or invent.\n- Chart-style pipeline PDFs list, for each compound, the therapeutic area and one or more indications, then the compound name and code;\n  the phase is in the page or column header (e.g. \"Phase 2 Phase 2 Phase 2\"). Make one row per listed indication; the quote can span those lines.\n- asset: the compound or regimen name only, as written (e.g. \"Retatrutide\", \"MK-1022\", \"Imfinzi + Imjudo\", \"BPL-003\"): no trial name,\n  no description such as \"an oral GLP-1 agonist\" (put descriptions of the mechanism in mechanism).\n  code / inn / brand: fill only if written; otherwise \"\". trial: the trial or study name if written in the row (e.g. \"SERENA-6\"); else \"\".\n- indication: as written (abbreviations allowed, e.g. \"1L HER2+ mBC\").\n- phase: the status text exactly as written for this row: e.g. \"Phase 3\", \"Phase II\", \"Submitted\", \"Registration\", \"Approved\", \"Ⅲ期\".\n  If the table puts the phase in a column header or page header instead of the row, copy that header text.\n- mechanism / partner: only if written for this row; else \"\".\n- status: \"discontinued\" only if the text says this compound x indication was discontinued, terminated or removed; else \"active\".\n- quote: the exact line or sentence that shows this row (one table row or one sentence, max 400 characters), copied verbatim.\n- Skip marketed products that only appear in sales tables, competitors' products, and generic statements without a specific compound and indication.\n- Phase 1 and preclinical rows count too if listed.\nReturn JSON: {\"rows\": [...]}; an empty list if the excerpt has no pipeline entries.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "rows"
+  ],
+  "properties": {
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "asset",
+      "code",
+      "inn",
+      "brand",
+      "indication",
+      "phase",
+      "region",
+      "mechanism",
+      "partner",
+      "trial",
+      "status",
+      "quote"
+     ],
+     "properties": {
+      "asset": {
+       "type": "string"
+      },
+      "code": {
+       "type": "string"
+      },
+      "inn": {
+       "type": "string"
+      },
+      "brand": {
+       "type": "string"
+      },
+      "indication": {
+       "type": "string"
+      },
+      "phase": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "mechanism": {
+       "type": "string"
+      },
+      "partner": {
+       "type": "string"
+      },
+      "trial": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "active",
+        "discontinued"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "（上文标题）Phase 3\n\nThis information was factually accurate on the date it was published. Novartis assumes no duty to update the information to reflect subsequent developments. Readers should not rely upon the information on this page as current or accurate after its publication date. For the latest information on the Novartis' pipeline, readers should visit the News and Investors sections of our website. This information constitutes forward-looking statements relating to Novartis AG's business, including express or implied discussions regarding potential new products, potential new indications for existing products, or regarding potential future revenues from any such products. Such forward-looking statements reflect the current views of Novartis AG regarding future events, and involve known and unknown risks, uncertainties and other factors that may cause actual results to be materially different from any future results, performance or achievements expressed or implied by such statements. There can be no guarantee that any new products will be approved for sale in any market, or that any new indications will be approved for existing products in any market, or that such products will achieve any particular revenue levels.\nIn particular, management's expectations could be affected by, among other things, uncertainties involved in the development of new pharmaceutical products; unexpected clinical trial results, including additional analysis of existing clinical data or unexpected new clinical data; unexpected regulatory actions or delays or government regulation generally; the Novartis Group's ability to obtain or maintain patent or other proprietary intellectual property protection, including the uncertainties involved in the US litigation process; competition in general; government, industry, and general public pricing and other political pressures; and other risks and factors referred to in Novartis AG's current Form 20-F on file with the US Securities and Exchange Commission. Should one or more of these risks or uncertainties materialize, or should underlying assumptions prove incorrect, actual results may vary materially from those described herein as anticipated, believed, estimated or expected.\nNovartis\nWorking together\nWorking together\nPatients and caregivers\nHealthcare professionals\nResearchers\nJob seekers\nJournalists\nInvestors\nTopics\nTopics\nQ3 2026\n30 years of Novartis\nAccess\nESG\nSpeakUp\nExplore\nExplore\nPipeline\nProducts\nClinical trials\nPartnering\nEvents\nTherapeutic areas\nTherapeutic areas\nCardiovascular, renal and metabolic\nImmunology\nNeuroscience\nOncology\nFooter Site Search\nFooter Bottom\nFooter Bottom\n© 2026 Novartis AG\nTerms of use\nPrivacy\nCookie settings\nContacts\nLocations\nSite map\nOpen source\nWeb accessibility\nNovartis Site Directory\nThis site is intended for a global audience\n"
+}
