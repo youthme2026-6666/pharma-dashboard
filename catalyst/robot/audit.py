@@ -12,7 +12,7 @@
   prod_unlinked 财报里的产品对不上药物库的药，也对不上公司管线采集的资产（产品详情“没对上”）     → 材料不全（缺商品名↔通用名）
   regimen       金字塔的“治疗方案”混进了公司的药物清单                                       → 计算 / 渲染
   mark          资产名里还留着商标、脚注符号或半个括号（同一个药会被拆成两个资产）              → 计算 / 渲染
-  phase_mismatch 公司申报里的阶段比药物库更靠后（药物库没跟上）                                     → 材料不全（待核）
+  phase_mismatch 药物库阶段落后：公司申报里更靠后，或已有批准事件                                     → 材料不全（待核）
   approved_code 公司申报里“已上市”的资产名字是研发代号（多半是抽取把阶段读错了）               → 提示（待核）
 """
 import argparse
@@ -29,7 +29,7 @@ OUT_JSON = os.path.join(ROOT, "dist", "audit_report.json")
 
 KIND = {"no_event": ("材料没找到", "三期 / 已申报药没有接下来的揭晓"),
         "prod_unlinked": ("材料不全", "财报产品对不上药"),
-        "phase_mismatch": ("材料不全", "药物库阶段落后于公司申报"),
+        "phase_mismatch": ("材料不全", "药物库阶段落后（公司申报更靠后或已批准）"),
         "regimen": ("计算 / 渲染", "治疗方案混进药物清单"),
         "mark": ("计算 / 渲染", "资产名残留商标符号或半个括号"),
         "no_event_appr": ("提示", "已上市药一条揭晓都没有"),
@@ -38,6 +38,9 @@ PH_RANK = {"preclin": 0, "p1": 1, "p2": 2, "p3": 3, "filed": 4, "approved": 5}
 # 财报里不对应单个药的行：合计、其他、分成、服务、地区、业务分部
 NOT_A_DRUG = re.compile(r"other|其他|royalt|特许|许可|服务|service|收入$|revenue|未单列|合同|contract|分部|segment|业务|销售$|产品$|"
                         r"疫苗$|药物$|产品销售|goods|collaboration|license|licen", re.I)
+NO_DRUG_CATS = {"devices", "supply_chain", "computing"}          # 器械、供应链、软件公司的产品行不是药，不查
+# 治疗领域、业务大类（“肿瘤学”“免疫学”“外科手术”）也不是单个药
+NOT_A_DRUG_ZH = re.compile(r"(学|领域|手术|产品|制品|设备|器械|诊断|护理|营养|疫苗|胰岛素)$")
 MARK = re.compile(r"[®™ªº^]|[a-z]TM\b|\([^)]*$")
 CODE = re.compile(r"^[A-Z]{2,6}-?\d{3,}[A-Z]?$")
 
@@ -92,8 +95,13 @@ def audit(d, only=None, coassets=None):
             dr = drugs.get(a["id"]) or {}
             if a["id"].startswith("reg_"):
                 add("regimen", t, a["n"], "“%s”是试验里的治疗方案，不是公司的一个药" % a["n"], "d-" + a["id"])
-            if a["ph"] in ("p3", "filed") and not any(not e.get("past") for e in evs):
-                add("no_event", t, a["n"], "%s药“%s”（%s）没有接下来的读出、递交或审批" % ({"p3": "III 期", "filed": "已申报"}[a["ph"]], a["n"], dr.get("en") or ""), "d-" + a["id"])
+            appr = [e for e in evs if e.get("past") and e.get("kind") == "decision" and e.get("res") == "approved"]
+            if a["ph"] != "approved" and appr:
+                add("phase_mismatch", t, a["n"], "“%s”药物库写%s，但已有批准事件（%s）" % (a["n"], a["ph"], appr[-1].get("date") or ""), "d-" + a["id"])
+            elif a["ph"] in ("p3", "filed") and not any(not e.get("past") for e in evs):
+                last = max((e.get("date") or "" for e in evs if e.get("past")), default="")
+                add("no_event", t, a["n"], "%s药“%s”（%s）没有接下来的读出、递交或审批%s" % ({"p3": "III 期", "filed": "已申报"}[a["ph"]], a["n"], dr.get("en") or "",
+                                                                                 "（最近一次已揭晓 %s）" % last if last else ""), "d-" + a["id"])
             elif a["ph"] == "approved" and not evs:
                 add("no_event_appr", t, a["n"], "已上市药“%s”没有任何揭晓（接下来、已揭晓都没有）" % a["n"], "d-" + a["id"])
         # 公司申报里的阶段（只看归并到药物库的）和药物库阶段
@@ -103,12 +111,12 @@ def audit(d, only=None, coassets=None):
             if x.get("ph") == "approved" and CODE.match(x.get("n") or "") and not x.get("al"):
                 add("approved_code", t, x["n"], "“%s”在公司申报里标“已上市”，名字却是研发代号" % x["n"], "x-" + x["id"])
         F = (d.get("fin") or {}).get(t["id"])
-        if F and F.get("prod") and F["prod"].get("axis") == "product":
+        if F and F.get("prod") and F["prod"].get("axis") == "product" and t.get("cat") not in NO_DRUG_CATS:
             dk = {a["id"]: keys(a.get("n"), (drugs.get(a["id"]) or {}).get("en"), *(a.get("al") or [])) for a in assets}
             xk = [keys(x.get("n"), x.get("g"), *(x.get("al") or [])) for x in xa]
             for it in F["prod"].get("items") or []:
                 txt = (it.get("n") or "") + " " + (it.get("en") or "")
-                if NOT_A_DRUG.search(txt) and not re.search(r"联盟收入|alliance revenue", txt, re.I):
+                if (NOT_A_DRUG.search(txt) or NOT_A_DRUG_ZH.search(it.get("n") or "")) and not re.search(r"联盟收入|alliance revenue", txt, re.I):
                     continue
                 pk = prod_keys(it)
                 if not pk or any(pk & v for v in dk.values()) or any(pk & v for v in xk):
@@ -124,6 +132,8 @@ def audit(d, only=None, coassets=None):
                 cph[x["drug"]] = max(cph.get(x["drug"], x["ph"]), x["ph"], key=PH_RANK.get)
         for a in t.get("assets") or []:
             cp = cph.get(a["id"])
+            if any(i["k"] == "phase_mismatch" and i["co"] == t["id"] and i["where"].endswith("d-" + a["id"]) for i in out):
+                continue
             if cp and a["ph"] in PH_RANK and PH_RANK[cp] > PH_RANK[a["ph"]]:     # 公司申报走得更远 = 药物库落后（反过来多半是管线图不列已上市的老适应症）
                 add("phase_mismatch", t, a["n"], "“%s”药物库写%s，公司申报最新写%s" % (a["n"], a["ph"], cp), "d-" + a["id"])
     return out
@@ -144,7 +154,8 @@ def render(items, d):
         for i in xs:
             by[(i["co"], i["coname"])].append(i)
         for (co, cn), ys in sorted(by.items(), key=lambda kv: -len(kv[1])):
-            lines.append("- **%s %s**（%d）：%s" % (co, cn or "", len(ys), "；".join("%s `%s`" % (y["name"], y["where"]) for y in ys[:12]) + ("…" if len(ys) > 12 else "")))
+            show = (lambda y: y["what"]) if k in ("no_event", "phase_mismatch") else (lambda y: y["name"])   # 这两类要看阶段和日期
+            lines.append("- **%s %s**（%d）：%s" % (co, cn or "", len(ys), "；".join("%s `%s`" % (show(y), y["where"]) for y in ys[:12]) + ("…" if len(ys) > 12 else "")))
     return "\n".join(lines) + "\n"
 
 

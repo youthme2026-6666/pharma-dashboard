@@ -4,7 +4,7 @@
 
 ## 提醒：0
 
-## 信息：52
+## 信息：57
 - `milvexian_librexia_af` LIBREXIA-AF 顶线：milvexian 房颤卒中预防 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
 - `t.maritime.readout` MARITIME 读出 — 时间未公布
@@ -56,4 +56,9 @@
 - `g.sarepta.a_arrowhead_srp_1003.readout.cd0fb6` ARO-DM1 数据读出（DM1） — 窗口只剩 19 天
 - `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 19 天
 - `g.vertex.a_vertex_vx_670.readout.9bcc71` VX-670 数据读出（DM1） — 窗口只剩 19 天
-- `reg.NCT06052059` tulisokibart NCT06052059 读出（登记推算） — 窗口只剩 19 天
+- `neladalkib_appr` FDA 批准 neladalkib（ALK 阳性、ALK TKI 经治 NSCLC） — 药物库里 neladalkib 还是 filed，已有批准事件（2026-11-17），按已上市显示；金字塔待更新
+- `efsitora_us_appr` FDA 批准 Onswik（insulin efsitora alfa，每周一次基础胰岛素） — 药物库里 insulin efsitora alfa 还是 filed，已有批准事件（2026-09-24），按已上市显示；金字塔待更新
+- `sovleplenib_cn_appr` NMPA 批准 SYVIK（索乐匹尼布）：ITP 和温抗体型自身免疫性溶血性贫血 — 药物库里 sovleplenib 还是 filed，已有批准事件（2026-11-19），按已上市显示；金字塔待更新
+- `rusfertide_us_appr` FDA 批准 Mimrylo（rusfertide）：真性红细胞增多症 — 药物库里 rusfertide 还是 filed，已有批准事件（2026-08-28），按已上市显示；金字塔待更新
+- `cemdisiran_us_appr` FDA 批准 Livsayis（cemdisiran）：全身型重症肌无力 — 药物库里 cemdisiran 还是 filed，已有批准事件（2026-11-18），按已上市显示；金字塔待更新
+- `gefurulimab_us_appr` FDA 批准 Klygefa（gefurulimab）：全身型重症肌无力 — 药物库里 gefurulimab 还是 filed，已有批准事件（2026-11-16），按已上市显示；金字塔待更新

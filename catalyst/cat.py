@@ -1361,8 +1361,23 @@ def ticker_json(cx, t):
     return o
 
 
+def promote_approved(cx, ev):
+    """药物库（金字塔）的阶段跟不上时，已经有“已批准”的审批事件（人工核对或官方来源）就按已上市显示，
+    免得药物详情一边写“已申报”一边列着批准事件；同时记一条信息，提醒金字塔那边更新。"""
+    for e in ev.values():
+        d = cx.drugs.get(e.get("drug") or "")
+        if not d or not e.get("past") or e.get("kind") != "decision" or e.get("res") != "approved" or e.get("basis") not in ("official", "company"):
+            continue
+        if d.get("phase") in ("filed", "p3", "p2", "p1", "preclin"):
+            cx.issue("info", e["id"], "药物库里 %s 还是 %s，已有批准事件（%s），按已上市显示；金字塔待更新" % (d.get("name") or e["drug"], d.get("phase"), iso(e.get("s")) or e.get("date") or ""))
+            d["phase"] = "approved"
+        if (e.get("region") or "us") == "us" and e.get("from") != "dashboard":
+            cx.us_approved.add(e["drug"])
+
+
 def to_json(cx, ev):
     T = cx.today
+    promote_approved(cx, ev)
     evs = []
     for e in sorted(ev.values(), key=lambda x: (x.get("s") or dt.date(2100, 1, 1), x["id"])):
         o = {k: v for k, v in e.items() if k not in ("ex_extra", "arm_rx", "ctrl_rx", "phase", "n", "pop", "from") and v not in (None, [], "", False)}
