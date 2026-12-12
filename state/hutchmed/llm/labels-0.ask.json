@@ -1,0 +1,40 @@
+{
+ "key": "labels-0",
+ "company": "hutchmed",
+ "task": "sec-labels",
+ "created": "2026-12-12",
+ "instructions": "给美国上市医药公司 XBRL 收入构成里的每个成员写中文名，必要时归组。中文名：药品和器械用中国大陆通用的中文商品名或通用名（拿不准就保留英文原名，不要编造）；地区、业务分部、收入类型直接意译；不超过 20 个汉字。need_group 为 true 的成员再从给定的 groups 里选一个组（产品所属的治疗领域或业务线），合作收入、特许权使用费、其他收入选 Other（如果 groups 里有）；need_group 为 false 的 group 填空字符串。只输出 JSON。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "items"
+  ],
+  "properties": {
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "name_zh",
+      "group"
+     ],
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "name_zh": {
+       "type": "string"
+      },
+      "group": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "{\"company\": \"HUTCHMED\", \"groups\": [\"Oncology\", \"Immunology\", \"Neuroscience\", \"Cardiometabolic Health\", \"Cardiovascular\", \"Infectious Disease\", \"Vaccines\", \"Hematology\", \"Rare Disease\", \"Ophthalmology\", \"Respiratory\", \"Women's Health\", \"Animal Health\", \"Aesthetics\", \"Established Products\", \"Other\"], \"items\": [{\"id\": \"geography|CN\", \"axis\": \"geography\", \"name\": \"PRC\", \"need_group\": false}, {\"id\": \"geography|UnitedStatesAndOthers\", \"axis\": \"geography\", \"name\": \"United States And Others\", \"need_group\": false}, {\"id\": \"product|CollaborationResearchAndDevelopment\", \"axis\": \"product\", \"name\": \"License & Collaborations-Services\", \"need_group\": false}, {\"id\": \"product|CommercializationServices\", \"axis\": \"product\", \"name\": \"Services-Commercialization of Marketed Products\", \"need_group\": false}, {\"id\": \"product|GoodsDistribution\", \"axis\": \"product\", \"name\": \"Invoiced Goods-Distribution\", \"need_group\": false}, {\"id\": \"product|LicenseAndCollaborationsManufacturingSupply\", \"axis\": \"product\", \"name\": \"License & Collaborations-Manufacturing supply\", \"need_group\": true}, {\"id\": \"product|MarketedProducts\", \"axis\": \"product\", \"name\": \"Invoiced Goods-Marketed Products\", \"need_group\": false}, {\"id\": \"product|OtherCollaborationLicensingRevenue\", \"axis\": \"product\", \"name\": \"Other collaboration revenue -licensing\", \"need_group\": false}, {\"id\": \"product|OtherCollaborationRoyaltiesRevenue\", \"axis\": \"product\", \"name\": \"Other collaboration revenue -royalties\", \"need_group\": false}, {\"id\": \"product|ResearchAndDevelopmentServices\", \"axis\": \"product\", \"name\": \"Services-Research and development\", \"need_group\": false}, {\"id\": \"segment|OncologyOrImmunologySegment\", \"axis\": \"segment\", \"name\": \"Oncology/Immunology segment\", \"need_group\": false}, {\"id\": \"segment|OtherVenturesSegment\", \"axis\": \"segment\", \"name\": \"Other Ventures segment\", \"need_group\": false}], \"output_format\": {\"items\": [{\"id\": \"<item id>\", \"name_zh\": \"中文名\", \"group\": \"<one of groups or empty>\"}]}}"
+}

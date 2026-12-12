@@ -1,0 +1,27 @@
+{
+ "key": "seg-38a007151a-1",
+ "company": "zlab",
+ "task": "sec-segments",
+ "created": "2026-12-12",
+ "instructions": "你在核对美国上市公司 XBRL 里的收入构成。同一个维度上常常同时列了几组成员：具体项目（单个产品、地区）、它们的合计（例如“Net product sales”“Gross product sales”“某某 Portfolio”“International”）、以及按另一种口径的拆分（例如按收入类型：Alliance revenues、Other revenues）。请选出应该去掉的成员，使剩下的成员互不重叠、合起来等于总收入，并且尽量细：有具体产品时保留产品，去掉产品的合计和其他口径的拆分；像“Other Growth products”“Other revenue”这类明细里的“其他”项要保留。毛收入（gross）不是收入的组成部分，要去掉。只能从给定成员里选，用它们的 id。只输出 JSON。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "exclude",
+   "reason"
+  ],
+  "properties": {
+   "exclude": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "reason": {
+    "type": "string"
+   }
+  }
+ },
+ "input": "{\"company\": \"Zai Lab\", \"total_revenue_millions\": 36.935, \"members\": [{\"id\": \"zlab:ZejulaMember\", \"name\": \"ZEJULA\", \"value_millions\": 23.366}, {\"id\": \"zlab:OptuneMember\", \"name\": \"Optune\", \"value_millions\": 9.535}, {\"id\": \"zlab:QinlockMember\", \"name\": \"QINLOCK\", \"value_millions\": 0.004}], \"output_format\": {\"exclude\": [\"<member id>\"], \"reason\": \"一句话\"}}"
+}

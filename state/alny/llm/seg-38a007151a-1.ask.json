@@ -1,0 +1,27 @@
+{
+ "key": "seg-38a007151a-1",
+ "company": "alny",
+ "task": "sec-segments",
+ "created": "2026-12-12",
+ "instructions": "你在核对美国上市公司 XBRL 里的收入构成。同一个维度上常常同时列了几组成员：具体项目（单个产品、地区）、它们的合计（例如“Net product sales”“Gross product sales”“某某 Portfolio”“International”）、以及按另一种口径的拆分（例如按收入类型：Alliance revenues、Other revenues）。请选出应该去掉的成员，使剩下的成员互不重叠、合起来等于总收入，并且尽量细：有具体产品时保留产品，去掉产品的合计和其他口径的拆分；像“Other Growth products”“Other revenue”这类明细里的“其他”项要保留。毛收入（gross）不是收入的组成部分，要去掉。只能从给定成员里选，用它们的 id。只输出 JSON。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "exclude",
+   "reason"
+  ],
+  "properties": {
+   "exclude": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "reason": {
+    "type": "string"
+   }
+  }
+ },
+ "input": "{\"company\": \"Alnylam Pharmaceuticals\", \"total_revenue_millions\": 492.853, \"members\": [{\"id\": \"us-gaap:ProductMember\", \"name\": \"Net product revenues\", \"value_millions\": 361.52}, {\"id\": \"us-gaap:RoyaltyMember\", \"name\": \"Royalty revenue\", \"value_millions\": 0.0}, {\"id\": \"alny:ONPATTROMember\", \"name\": \"ONPATTRO\", \"value_millions\": 306.081}, {\"id\": \"alny:AmvuttraMember\", \"name\": \"AMVUTTRA\", \"value_millions\": 0.0}, {\"id\": \"alny:GIVLAARIMember\", \"name\": \"GIVLAARI\", \"value_millions\": 55.106}, {\"id\": \"alny:OXLUMOMember\", \"name\": \"OXLUMO\", \"value_millions\": 0.333}], \"output_format\": {\"exclude\": [\"<member id>\"], \"reason\": \"一句话\"}}"
+}
