@@ -15,7 +15,6 @@
    ],
    "short_term_investments": [
     "Financial assets measured at fair value through profit or loss (\"FVPL\")",
-    "Financial assets measured at FVOCI",
     "Financial assets measured at amortized cost"
    ],
    "total_assets": [
@@ -25,14 +24,14 @@
    "total_current_assets": [
     "[小计] Current assets"
    ],
-   "total_current_liabilities": [
-    "869,5"
-   ],
    "total_equity": [
     "TOTAL EQUITY"
    ],
    "total_liabilities": [
-    "869,5",
+    "Trade and other payables",
+    "Amounts due to related parties",
+    "Contract liabilities",
+    "Lease liabilities",
     "[小计] Non-current liabilities"
    ]
   },
@@ -68,12 +67,12 @@
   }
  },
  "kind": "announcement",
- "mapping_source": "沿用 2026-H1-rep 的对照（版式相同）；GPT 对照",
+ "mapping_source": "沿用 2026-H1-rep 的对照（版式相同）；Claude Sonnet 5.5 对照",
  "months": 6,
  "parse_version": 2,
  "period_end": "2026-06-30",
  "problems": [
-  "GPT 的对照没通过核对（问了 2 次）：资产负债表有 1 行行名是乱码（例如“869,5”），无法核对对照"
+  "Claude Sonnet 5.5 的对照没通过核对（问了 2 次）：资产负债表有 1 行行名是乱码（例如“869,5”），无法核对对照"
  ],
  "processed": "2026-12-07",
  "published": "2026-08-17",
