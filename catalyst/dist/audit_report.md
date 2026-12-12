@@ -4,7 +4,7 @@
 
 | 归类 | 检查项 | 条数 |
 |---|---|---|
-| 材料没找到 | 三期 / 已申报药没有接下来的揭晓（`no_event`） | 35 |
+| 材料没找到 | 三期 / 已申报药没有接下来的揭晓（`no_event`） | 24 |
 | 材料不全 | 财报产品对不上药（`prod_unlinked`） | 276 |
 | 材料不全 | 药物库阶段落后于公司申报（`phase_mismatch`） | 15 |
 | 计算 / 渲染 | 治疗方案混进药物清单（`regimen`） | 0 |
@@ -12,21 +12,18 @@
 | 提示 | 已上市药一条揭晓都没有（`no_event_appr`） | 153 |
 | 提示 | 研发代号标成已上市（`approved_code`） | 5 |
 
-## 材料没找到 · 三期 / 已申报药没有接下来的揭晓（35）
-- **JNJ 强生**（5）：JNJ-4804 `#companies/c-jnj/d-a_jnj_co_antibody_therapy`；bleximenib `#companies/c-jnj/d-a_jnj_jnj_75276617`；erdafitinib intravesical delivery system `#companies/c-jnj/d-a_jnj_erda_idrs`；ramantamig `#companies/c-jnj/d-a_jnj_jnj_79635322`；seltorexant `#companies/c-jnj/d-a_jnj_jnj_42847922`
+## 材料没找到 · 三期 / 已申报药没有接下来的揭晓（24）
 - **AZN 阿斯利康**（3）：anselamimab `#companies/c-azn/d-a_az_cael_101`；cliramitug `#companies/c-azn/d-a_az_alxn2220`；eneboparatide `#companies/c-azn/d-a_az_azp_3601`
-- **TAK 武田**（3）：rusfertide `#companies/c-tak/d-a_takeda_tak_121`；arcotatug tavatecan `#companies/c-tak/d-a_takeda_tak_921_ibi343`；fazirsiran `#companies/c-tak/d-a_arrowhead_aro_aat`
 - **IONS Ionis**（3）：salanersen `#companies/c-ions/d-a_ionis_ion306_biib115`；sefaxersen `#companies/c-ions/d-a_ionis_ionis_fb_lrx`；ulefnersen `#companies/c-ions/d-a_ionis_ion363`
 - **LLY 礼来**（2）：insulin efsitora alfa `#companies/c-lly/d-a_lilly_ly3209590`；ixoberogene soroparvovec `#companies/c-lly/d-a_lilly_ly5389922_ixo_vec`
-- **MRK 默沙东**（2）：islatravir + lenacapavir `#companies/c-mrk/d-a_merck_mk_8591d`；remigromig `#companies/c-mrk/d-a_merck_mk_3000`
 - **NVO 诺和诺德**（2）：coramitug `#companies/c-nvo/d-a_novo_coramitug`；efruxifermin `#companies/c-nvo/d-a_novo_efruxifermin`
 - **NOVN 诺华**（2）：del-brax `#companies/c-novn/d-a_novartis_dwh213`；del-desiran `#companies/c-novn/d-a_novartis_ewf980`
-- **BNTX BioNTech**（2）：elfetabart drozuntecan `#companies/c-bntx/d-a_biontech_bnt324_db_1311`；gotistobart `#companies/c-bntx/d-a_biontech_bnt316_onc_392`
-- **ARWR Arrowhead**（2）：fazirsiran `#companies/c-arwr/d-a_arrowhead_aro_aat`；olpasiran `#companies/c-arwr/d-a_arrowhead_amg890`
-- **AMGN 安进**（1）：olpasiran `#companies/c-amgn/d-a_arrowhead_amg890`
+- **TAK 武田**（2）：rusfertide `#companies/c-tak/d-a_takeda_tak_121`；arcotatug tavatecan `#companies/c-tak/d-a_takeda_tak_921_ibi343`
+- **MRK 默沙东**（1）：remigromig `#companies/c-mrk/d-a_merck_mk_3000`
+- **JNJ 强生**（1）：erdafitinib intravesical delivery system `#companies/c-jnj/d-a_jnj_erda_idrs`
 - **VRTX 福泰制药**（1）：atumelnant `#companies/c-vrtx/d-a_vertex_crn04894`
 - **ROG 罗氏**（1）：vamikibart `#companies/c-rog/d-a_roche_rg6179`
-- **4568.T 第一三共**（1）：patritumab deruxtecan `#companies/c-4568.t/d-a_daiichi_her3_dxd_u3_1402`
+- **BNTX BioNTech**（1）：elfetabart drozuntecan `#companies/c-bntx/d-a_biontech_bnt324_db_1311`
 - **600276.SH 恒瑞医药**（1）：口服瑞普泊肽 `#companies/c-600276.sh/d-oral_ribupatide`
 - **0013.HK 和黄医药**（1）：sovleplenib `#companies/c-0013.hk/d-a_hutchmed_hmpl_523`
 - **300558.SZ 贝达药业**（1）：DURAVYU `#companies/c-300558.sz/d-a_betta_eyp_1901`
