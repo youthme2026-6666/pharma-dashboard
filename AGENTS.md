@@ -2,7 +2,7 @@
 
 这个仓库是医药行业财务看板（多公司）：`companies/` 是公司清单，`data/<公司>/` 是数据，`agent/core/` 是多公司框架，`agent/adapters/` 是各数据来源的适配器，`agent/pipeline/` 是礼来细数据流程，`page/` 是公司详情页（以礼来为标准，所有公司共用，其他公司的数据由 `agent/core/pagedata.py` 换算）。完整说明见 `agent/SPEC.md`（第 0 部分是框架），动手之前先读它。
 
-网站上还有独立维护的 `disease_pyramid/`（疾病金字塔，规则见它自己的 `AGENTS.md`，数据只用它的 `pyr.py` 改）、`catalyst/`（临床催化剂，规则见它的 `README.md`，数据只用它的 `cat.py` 改；`cat.py build` 0 错误、单元测试和 `tests/walk_nav.py` 通过才提交 `catalyst/dist/site/`，网站只复制这两个文件到 `/catalyst/`），以及把金字塔和看板连起来的全景页 `/hub/`（`agent/core/hub.py`，见 SPEC 0.6）、检索页 `/search/` 和每个页面右下角的检索入口（`agent/search/`，临时版，见 SPEC 0.7；待核叫法只用于认名字，不写进任何模块的数据）。资金层在 `agent/funding/`（只用标准库；`out/` 和 `raw/` 由 `funding.yml` 写，不要手改）。临床竞争页、药城统一空间、空间盒子已下线，代码在分支 `archive/space-box-clinical`；没有用户要求不要加回来。
+网站上还有独立维护的 `disease_pyramid/`（疾病金字塔，规则见它自己的 `AGENTS.md`，数据只用它的 `pyr.py` 改）、`catalyst/`（临床催化剂，规则见它的 `README.md`，数据只用它的 `cat.py` 改；`cat.py build` 0 错误、单元测试和 `tests/walk_nav.py` 通过才提交 `catalyst/dist/site/`，网站只复制这两个文件到 `/catalyst/`），以及把金字塔和看板连起来的全景页 `/hub/`（`agent/core/hub.py`，见 SPEC 0.6）、检索页 `/search/` 和每个页面右下角的检索入口（`agent/search/`，临时版，见 SPEC 0.7；待核叫法只用于认名字，不写进任何模块的数据）。统一对象表（主数据）的设计在 `master/SPEC.md`（设计稿、尚未实现）：改公司 / 药 / 疾病的编号、名字配对、跨模块对照之前先读，新逻辑照它做。资金层在 `agent/funding/`（只用标准库；`out/` 和 `raw/` 由 `funding.yml` 写，不要手改）。临床竞争页、药城统一空间、空间盒子已下线，代码在分支 `archive/space-box-clinical`；没有用户要求不要加回来。
 
 ## 常用命令（在仓库根目录运行）
 
