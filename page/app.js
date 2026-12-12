@@ -365,7 +365,7 @@ dash.draw('kpinum', (el) => {
   if (!guard(el, ['kpi'])) return;
   const k = el.dataset.k, p = selPer(), row = kpiRow(p), v = row ? row[k] : null;
   if (v == null) {
-    el.replaceChildren(document.createTextNode('—'));
+    el.replaceChildren(document.createTextNode(row && row[`${k}_nm`] ? '不适用' : '—'));
     return;
   }
   el.replaceChildren(markEl('span', 'kpi', k, whereOf({ period: p }), (KFMT[k] || fYi)(Number(v))));

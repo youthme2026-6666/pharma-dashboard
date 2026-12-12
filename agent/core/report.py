@@ -43,7 +43,10 @@ class RunReport:
                 res = r.skipped or ("需要处理" if not r.ok else ("有提醒" if r.warnings else "通过"))
                 out.append("| %s %s | %s | %s | %s |" % (c["name_zh"], c["id"].upper(), c["source"], res, "、".join(r.changed) or "—"))
             out.append("")
-        errs = list(self.global_errors) + ["%s：%s%s" % (c["name_zh"], e["name"], "（%s）" % e["detail"] if e["detail"] else "")
+        # 核对项的名字写的是应当成立的事（“data/ 里的数与报告一致”），没通过时前面加“未通过：”，免得读起来像通过了；
+        # Result.error 报的问题本身就是问题描述，照原样写
+        errs = list(self.global_errors) + ["%s：%s%s%s" % (c["name_zh"], "" if e.get("error") else "未通过：", e["name"],
+                                                           "（%s）" % e["detail"] if e["detail"] else "")
                                            for c, r in self.items for e in r.errors]
         if errs:
             out += ["## 需要处理的问题", ""] + ["- " + m for m in errs] + [""]

@@ -14,6 +14,8 @@
   function num(v) { return v == null || v === '' || isNaN(+v) ? null : +v; }
   function div(a, b) { return a == null || b == null || b === 0 ? null : a / b; }
   function growth(a, b) { return a == null || b == null || b <= 0 ? null : a / b - 1; }
+  var OP_MARGIN_CAP = 10;   // 营业利润率超过 ±1000% 写“不适用”（与首页 agent/core/site.py 的 OP_MARGIN_CAP 相同）
+  function capped(v) { return v != null && Math.abs(v) > OP_MARGIN_CAP ? 'nm' : v; }
   function pct(v, s) { return v == null || !isFinite(v) ? '—' : (s && v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%'; }
   function fmtYi(v) { return v == null ? '—' : (v / 100).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
   function t(d) { return Date.parse(d + 'T00:00:00Z'); }
@@ -78,7 +80,7 @@
     var b = bsNear(c, end), cash = null;
     if (b) { cash = num(b.cash_and_sti); if (cash == null && num(b.cash) != null) cash = b.cash + (num(b.short_term_investments) || 0); }
     return { c: c, end: end, label: label, months: months, revenue: r.revenue, yoy: growth(r.revenue, p && p.revenue),
-      gross_margin_pct: div(r.gross_profit, r.revenue), rnd_ratio: div(r.rnd, r.revenue), op_margin: div(r.operating_income, r.revenue), net_margin: div(r.net_income, r.revenue),
+      gross_margin_pct: div(r.gross_profit, r.revenue), rnd_ratio: div(r.rnd, r.revenue), op_margin: capped(div(r.operating_income, r.revenue)), net_margin: div(r.net_income, r.revenue),
       cash: cash, debt: b ? num(b.total_debt) : null, liab_ratio: b ? div(num(b.total_liabilities), num(b.total_assets)) : null };
   }
 
@@ -106,14 +108,14 @@
     { k: 'yoy', f: function (m) { return pct(m.yoy, true); }, cls: function (m) { return m.yoy == null ? '' : m.yoy >= 0 ? 'co-up' : 'co-down'; } },
     { k: 'gross_margin_pct', f: function (m) { return pct(m.gross_margin_pct); } },
     { k: 'rnd_ratio', f: function (m) { return pct(m.rnd_ratio); } },
-    { k: 'op_margin', f: function (m) { return pct(m.op_margin); } },
+    { k: 'op_margin', f: function (m) { return m.op_margin === 'nm' ? lab('not_meaningful') : pct(m.op_margin); } },
     { k: 'net_margin', f: function (m) { return pct(m.net_margin); } },
     { k: 'liab_ratio', f: function (m) { return pct(m.liab_ratio); } }
   ];
   function rows() {
     var out = [], miss = [];
     CO.forEach(function (c) { if (S.cat && c.cats.indexOf(S.cat) < 0) return; var m = measure(c); (m ? out : miss).push(m || c); });
-    out.sort(function (a, b) { var x = a[S.sort], y = b[S.sort]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x - y) * S.dir; });
+    out.sort(function (a, b) { var x = a[S.sort], y = b[S.sort]; if (x === 'nm') x = null; if (y === 'nm') y = null; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x - y) * S.dir; });
     return { out: out, miss: miss };
   }
   function renderTable(R) {
@@ -136,7 +138,7 @@
   }
   function renderChart(R) {
     var el = draw('cp-chart'); if (!el) return;
-    var k = S.metric, list = R.out.filter(function (m) { return m[k] != null; }).sort(function (a, b) { return b[k] - a[k]; });
+    var k = S.metric, list = R.out.filter(function (m) { return m[k] != null && m[k] !== 'nm'; }).sort(function (a, b) { return b[k] - a[k]; });
     var W = Math.max(360, el.clientWidth || 720), rowH = 22, P = { l: 150, r: 64, t: 8, b: 24 }, H = P.t + P.b + list.length * rowH;
     var vals = list.map(function (m) { return m[k]; });
     var lo = Math.max(-1, Math.min(0, Math.min.apply(null, vals.concat([0])))), hi = Math.min(1.5, Math.max(0.05, Math.max.apply(null, vals.concat([0]))));

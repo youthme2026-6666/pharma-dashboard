@@ -36,7 +36,10 @@ class Result:
         return ok
 
     def error(self, msg, detail=""):
-        return self.check(msg, False, detail)
+        """直接报一个问题（msg 本身描述问题）；check 的 name 描述的是“应当成立的事”，报告里没通过时前面加“未通过：”。"""
+        self.check(msg, False, detail)
+        self.checks[-1]["error"] = True
+        return False
 
     @property
     def errors(self):
