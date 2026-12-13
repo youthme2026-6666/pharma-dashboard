@@ -1,0 +1,24 @@
+{
+ "key": "concept-acquired_iprd",
+ "company": "bmrn",
+ "task": "sec-concept",
+ "created": "2026-12-13",
+ "instructions": "你在给美国上市公司的财务报表做科目映射。下面是这家公司 XBRL 里的自定义科目（公司自己的标签和最近一期的数，百万美元）。选出就是“外购在研项目费用”这一行本身的那个科目（不要合计，不要其中的一部分）；都不是就返回空字符串。只输出 JSON。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "concept",
+   "reason"
+  ],
+  "properties": {
+   "concept": {
+    "type": "string"
+   },
+   "reason": {
+    "type": "string"
+   }
+  }
+ },
+ "input": "{\"company\": \"BioMarin Pharmaceutical\", \"field\": \"acquired_iprd\", \"candidates\": [{\"id\": \"ext:bmrn:InProcessResearchAndDevelopmentExpenseAcquiredInAssetAcquisitions\", \"label\": \"Acquired IPR&D expense\", \"value\": 282.258}, {\"id\": \"ext:bmrn:PaymentsForAssetAcquisitionsNetOfCashAcquired\", \"label\": \"Payments For Asset Acquisitions, Net Of Cash Acquired\", \"value\": 5067.63}], \"output_format\": {\"concept\": \"<candidate id or empty>\", \"reason\": \"一句话\"}}"
+}

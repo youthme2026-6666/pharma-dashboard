@@ -1,0 +1,24 @@
+{
+ "key": "concept-receivables",
+ "company": "bbio",
+ "task": "sec-concept",
+ "created": "2026-12-13",
+ "instructions": "你在给美国上市公司的财务报表做科目映射。下面是这家公司 XBRL 里的自定义科目（公司自己的标签和最近一期的数，百万美元）。选出就是“应收账款”这一行本身的那个科目（不要合计，不要其中的一部分）；都不是就返回空字符串。只输出 JSON。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "concept",
+   "reason"
+  ],
+  "properties": {
+   "concept": {
+    "type": "string"
+   },
+   "reason": {
+    "type": "string"
+   }
+  }
+ },
+ "input": "{\"company\": \"BridgeBio Pharma\", \"field\": \"receivables\", \"candidates\": [{\"id\": \"ext:bbio:GainFromRecognitionOfReceivableFromLicensingAndCollaborationAgreements\", \"label\": \"Gain From Recognition Of Receivable From Licensing And Collaboration Agreements\", \"value\": 0.0}, {\"id\": \"ext:bbio:IncreaseDecreaseReceivableFromLicensingAndCollaborationAgreements\", \"label\": \"Increase Decrease Receivable From Licensing And Collaboration Agreements\", \"value\": -1.273}, {\"id\": \"ext:bbio:ReceivableCurrentFromLicensingAndCollaborationAgreements\", \"label\": \"Receivable from licensing and collaboration agreements\", \"value\": 7.71}], \"output_format\": {\"concept\": \"<candidate id or empty>\", \"reason\": \"一句话\"}}"
+}

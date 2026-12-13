@@ -1,0 +1,24 @@
+{
+ "key": "concept-cost_of_sales",
+ "company": "tem",
+ "task": "sec-concept",
+ "created": "2026-12-13",
+ "instructions": "你在给美国上市公司的财务报表做科目映射。下面是这家公司 XBRL 里的自定义科目（公司自己的标签和最近一期的数，百万美元）。选出就是“营业成本（销售成本）”这一行本身的那个科目（不要合计，不要其中的一部分）；都不是就返回空字符串。只输出 JSON。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "concept",
+   "reason"
+  ],
+  "properties": {
+   "concept": {
+    "type": "string"
+   },
+   "reason": {
+    "type": "string"
+   }
+  }
+ },
+ "input": "{\"company\": \"Tempus AI\", \"field\": \"cost_of_sales\", \"candidates\": [{\"id\": \"ext:tem:DepreciationOnCostOfRevenueDataAndApplications\", \"label\": \"Cost of revenue, data and applications\", \"value\": 0.0}, {\"id\": \"ext:tem:DepreciationOnCostOfRevenueDataAndServices\", \"label\": \"Cost of revenue, data and services\", \"value\": 0.145}], \"output_format\": {\"concept\": \"<candidate id or empty>\", \"reason\": \"一句话\"}}"
+}
