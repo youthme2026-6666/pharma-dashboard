@@ -1652,10 +1652,11 @@
   "series": "novartis:20f"
  },
  {
-  "id": "novartis.tisagen_lecleucel.x_follicular_lymphoma_2l",
+  "id": "novartis.tisagenlecleucel.x_follicular_lymphoma_2l",
   "co": "novartis",
-  "aid": "novartis.tisagen_lecleucel",
+  "aid": "novartis.tisagenlecleucel",
   "asset": "tisagen- lecleucel",
+  "drug": "tisagenlecleucel",
   "ind": "Relapsed/refractory follicular lymphoma",
   "ikey": "x:follicular_lymphoma|2L+",
   "phase": "filed",
@@ -2141,123 +2142,10 @@
   "series": "novo:20f"
  },
  {
-  "id": "novo.nn9536.obesity",
+  "id": "novo.oral_semaglutide.obesity",
   "co": "novo",
-  "aid": "novo.nn9536",
-  "asset": "NN9536",
-  "ind": "Obesity",
-  "ikey": "obesity",
-  "dis": "obesity",
-  "phase": "p3",
-  "status": "unlisted",
-  "first": "2022-02-02",
-  "last": "2022-02-02",
-  "since": "2023-02-01",
-  "hist": [
-   [
-    "2022-02-02",
-    "p3",
-    "novo:20f"
-   ]
-  ],
-  "regions": [
-   "US, UK, EU"
-  ],
-  "areaId": "meta",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm",
-   "title": "20-F（截至 2021-12-31）",
-   "date": "2022-02-02",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "novo:20f"
- },
- {
-  "id": "novo.nn9535.x_diabetes",
-  "co": "novo",
-  "aid": "novo.nn9535",
-  "asset": "NN9535",
-  "ind": "Diabetes",
-  "ikey": "x:diabetes",
-  "phase": "p3",
-  "status": "unlisted",
-  "first": "2022-02-02",
-  "last": "2022-02-02",
-  "since": "2023-02-01",
-  "hist": [
-   [
-    "2022-02-02",
-    "p3",
-    "novo:20f"
-   ]
-  ],
-  "regions": [
-   "EU, U.S."
-  ],
-  "areaId": "meta",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm",
-   "title": "20-F（截至 2021-12-31）",
-   "date": "2022-02-02",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "novo:20f"
- },
- {
-  "id": "novo.nn9924.x_diabetes",
-  "co": "novo",
-  "aid": "novo.nn9924",
-  "asset": "NN9924",
-  "ind": "Diabetes",
-  "ikey": "x:diabetes",
-  "phase": "p3",
-  "status": "unlisted",
-  "first": "2022-02-02",
-  "last": "2025-02-05",
-  "since": "2026-02-04",
-  "hist": [
-   [
-    "2022-02-02",
-    "p3",
-    "novo:20f"
-   ],
-   [
-    "2023-02-01",
-    "p3",
-    "novo:20f"
-   ],
-   [
-    "2024-01-31",
-    "p3",
-    "novo:20f"
-   ],
-   [
-    "2025-02-05",
-    "p3",
-    "novo:20f"
-   ]
-  ],
-  "combos": [
-   "50 mg diabetes",
-   "50 mg"
-  ],
-  "areaId": "meta",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828025003920/nvo-20241231.htm",
-   "title": "20-F（截至 2024-12-31）",
-   "date": "2025-02-05",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "novo:20f"
- },
- {
-  "id": "novo.nn9924.obesity",
-  "co": "novo",
-  "aid": "novo.nn9924",
-  "asset": "NN9924",
+  "aid": "novo.oral_semaglutide",
+  "asset": "oral semaglutide",
   "ind": "Obesity",
   "ikey": "obesity",
   "dis": "obesity",
@@ -2294,6 +2182,7 @@
    ]
   ],
   "regions": [
+   "US, UK, EU",
    "US"
   ],
   "combos": [
@@ -2304,6 +2193,57 @@
    "url": "https://www.sec.gov/Archives/edgar/data/353278/000035327826000012/nvo-20251231.htm",
    "title": "20-F（截至 2025-12-31）",
    "date": "2026-02-04",
+   "kind": "sec"
+  },
+  "conf": "A",
+  "series": "novo:20f"
+ },
+ {
+  "id": "novo.oral_semaglutide.x_diabetes",
+  "co": "novo",
+  "aid": "novo.oral_semaglutide",
+  "asset": "oral semaglutide",
+  "ind": "Diabetes",
+  "ikey": "x:diabetes",
+  "phase": "p3",
+  "status": "unlisted",
+  "first": "2022-02-02",
+  "last": "2025-02-05",
+  "since": "2026-02-04",
+  "hist": [
+   [
+    "2022-02-02",
+    "p3",
+    "novo:20f"
+   ],
+   [
+    "2023-02-01",
+    "p3",
+    "novo:20f"
+   ],
+   [
+    "2024-01-31",
+    "p3",
+    "novo:20f"
+   ],
+   [
+    "2025-02-05",
+    "p3",
+    "novo:20f"
+   ]
+  ],
+  "regions": [
+   "EU, U.S."
+  ],
+  "combos": [
+   "50 mg diabetes",
+   "50 mg"
+  ],
+  "areaId": "meta",
+  "src": {
+   "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828025003920/nvo-20241231.htm",
+   "title": "20-F（截至 2024-12-31）",
+   "date": "2025-02-05",
    "kind": "sec"
   },
   "conf": "A",
@@ -12098,10 +12038,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_solid_tumors",
+  "id": "az.durvalumab.x_solid_tumors",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "solid tumours",
   "ikey": "x:solid_tumors",
   "phase": "p2",
@@ -12272,10 +12213,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.tagrisso.nsclc_advanced_egfrm",
+  "id": "az.osimertinib.nsclc_advanced_egfrm",
   "co": "az",
-  "aid": "az.tagrisso",
+  "aid": "az.osimertinib",
   "asset": "Tagrisso",
+  "drug": "osimertinib",
   "ind": "advanced EGFRm NSCLC",
   "ikey": "nsclc|advanced,egfrm",
   "dis": "nsclc",
@@ -12321,6 +12263,7 @@
    "SAFFRON"
   ],
   "mech": "EGFR TKI +METi",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm",
@@ -13393,10 +13336,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_microsatellite_stable_colorectal_cance",
+  "id": "az.durvalumab.x_microsatellite_stable_colorectal_cance",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1st-line metastatic microsatellite-stable colorectal cancer",
   "ikey": "x:microsatellite_stable_colorectal_cancer|1L,advanced",
   "phase": "p2",
@@ -13431,10 +13375,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.nsclc_1l_advanced",
+  "id": "az.durvalumab.nsclc_1l_advanced",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1st-line metastatic NSCLC",
   "ikey": "nsclc|1L,advanced",
   "dis": "nsclc",
@@ -14586,10 +14531,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.nsclc_1l",
+  "id": "az.durvalumab.nsclc_1l",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1L NSCLC",
   "ikey": "nsclc|1L",
   "dis": "nsclc",
@@ -14654,10 +14600,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.hcc_1l",
+  "id": "az.durvalumab.hcc_1l",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1st-line hepatocellular carcinoma",
   "ikey": "hcc|1L",
   "dis": "hcc",
@@ -14712,10 +14659,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_urothelial_cancer_1l",
+  "id": "az.durvalumab.x_urothelial_cancer_1l",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1L urothelial cancer",
   "ikey": "x:urothelial_cancer|1L",
   "phase": "p3",
@@ -14774,10 +14722,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_limited_stage_small_cell_lung_cancer_1",
+  "id": "az.durvalumab.x_limited_stage_small_cell_lung_cancer_1",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1st-line limited-stage SCLC",
   "ikey": "x:limited_stage_small_cell_lung_cancer|1L",
   "phase": "approved",
@@ -14884,10 +14833,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.lynparza.x_ovarian_cancer_1l",
+  "id": "az.olaparib.x_ovarian_cancer_1l",
   "co": "az",
-  "aid": "az.lynparza",
+  "aid": "az.olaparib",
   "asset": "Lynparza",
+  "drug": "olaparib",
   "ind": "1st-line ovarian cancer",
   "ikey": "x:ovarian_cancer|1L",
   "phase": "p3",
@@ -14929,6 +14879,7 @@
    "DUO-O"
   ],
   "mech": "PARP inhibitor + PD-L1 mAb + VEGF inhibitor",
+  "mod": "sm",
   "areaId": "onc",
   "partner": "(PP)",
   "src": {
@@ -14941,10 +14892,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.lynparza.x_endometrial_cancer_1l",
+  "id": "az.olaparib.x_endometrial_cancer_1l",
   "co": "az",
-  "aid": "az.lynparza",
+  "aid": "az.olaparib",
   "asset": "Lynparza",
+  "drug": "olaparib",
   "ind": "1st-line endometrial cancer",
   "ikey": "x:endometrial_cancer|1L",
   "phase": "approved",
@@ -14995,6 +14947,7 @@
    "DUO-E"
   ],
   "mech": "PARP inhibitor + PD-L1 mAb",
+  "mod": "sm",
   "areaId": "onc",
   "partner": "(PP)",
   "src": {
@@ -15053,16 +15006,36 @@
   "aid": "az.savolitinib",
   "asset": "savolitinib",
   "drug": "savolitinib",
-  "ind": "1st-line papillary renal cell carcinoma",
+  "ind": "1L papillary renal cell carcinoma",
   "ikey": "x:papillary_renal_cell_carcinoma|1L",
   "phase": "p3",
-  "status": "unlisted",
+  "status": "active",
   "first": "2022-02-22",
-  "last": "2022-02-22",
-  "since": "2023-02-21",
+  "last": "2026-02-24",
+  "since": "2022-02-22",
   "hist": [
    [
     "2022-02-22",
+    "p3",
+    "az:20f"
+   ],
+   [
+    "2023-02-21",
+    "p3",
+    "az:20f"
+   ],
+   [
+    "2024-02-20",
+    "p3",
+    "az:20f"
+   ],
+   [
+    "2025-02-18",
+    "p3",
+    "az:20f"
+   ],
+   [
+    "2026-02-24",
     "p3",
     "az:20f"
    ]
@@ -15076,14 +15049,14 @@
   "trials": [
    "SAMETA"
   ],
-  "mech": "MET inhibitor + PD-L1 mAb",
+  "mech": "METi + PD-L1 mAb",
   "mod": "ab",
   "areaId": "onc",
   "partner": "(PP)",
   "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm",
-   "title": "20-F（截至 2021-12-31）",
-   "date": "2022-02-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm",
+   "title": "20-F（截至 2025-12-31）",
+   "date": "2026-02-24",
    "kind": "sec"
   },
   "conf": "A",
@@ -16630,10 +16603,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_locally_stage_iii_non_small_cell_lung_",
+  "id": "az.durvalumab.x_locally_stage_iii_non_small_cell_lung_",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "locally advanced stage III NSCLC",
   "ikey": "x:locally_stage_iii_non_small_cell_lung_ca|advanced",
   "phase": "p3",
@@ -16729,10 +16703,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_locally_stage_ii_iii_non_small_cell_lu",
+  "id": "az.durvalumab.x_locally_stage_ii_iii_non_small_cell_lu",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "locally-advanced (Stage II-III) NSCLC",
   "ikey": "x:locally_stage_ii_iii_non_small_cell_lung|advanced",
   "phase": "approved",
@@ -16789,10 +16764,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_stage_ii_iii_non_small_cell_lung_cance",
+  "id": "az.durvalumab.x_stage_ii_iii_non_small_cell_lung_cance",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "stage II-III adjuvant non-small cell lung cancer",
   "ikey": "x:stage_ii_iii_non_small_cell_lung_cancer|adjuvant",
   "phase": "p3",
@@ -16826,10 +16802,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_stage_ii_iii_pre_non_small_cell_lung_c",
+  "id": "az.durvalumab.x_stage_ii_iii_pre_non_small_cell_lung_c",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "stage I/II NSCLC",
   "ikey": "x:stage_ii_iii_pre_non_small_cell_lung_can|advanced",
   "phase": "p3",
@@ -16887,10 +16864,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_locally_esophageal_squamous_cell_carci",
+  "id": "az.durvalumab.x_locally_esophageal_squamous_cell_carci",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "locally advanced ESCC",
   "ikey": "x:locally_esophageal_squamous_cell_carcino|advanced",
   "phase": "p3",
@@ -16947,10 +16925,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.btc_1l",
+  "id": "az.durvalumab.btc_1l",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1st-line biliary tract cancer",
   "ikey": "btc|1L",
   "dis": "btc",
@@ -16995,10 +16974,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_neo_gastric_cancer_adjuvant",
+  "id": "az.durvalumab.x_neo_gastric_cancer_adjuvant",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "neo-adjuvant/adjuvant gastric cancer",
   "ikey": "x:neo_gastric_cancer|adjuvant",
   "phase": "p3",
@@ -17040,10 +17020,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_locoregional_hepatocellular_carcinoma",
+  "id": "az.durvalumab.x_locoregional_hepatocellular_carcinoma",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "locoregional HCC",
   "ikey": "x:locoregional_hepatocellular_carcinoma",
   "phase": "p3",
@@ -17104,10 +17085,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.hcc_adjuvant",
+  "id": "az.durvalumab.hcc_adjuvant",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "adjuvant HCC",
   "ikey": "hcc|adjuvant",
   "dis": "hcc",
@@ -17166,10 +17148,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_locally_cervical_cancer_advanced",
+  "id": "az.durvalumab.x_locally_cervical_cancer_advanced",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "locally-advanced cervical cancer",
   "ikey": "x:locally_cervical_cancer|advanced",
   "phase": "p3",
@@ -17203,10 +17186,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_muscle_invasive_bladder_cancer",
+  "id": "az.durvalumab.x_muscle_invasive_bladder_cancer",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "muscle invasive bladder cancer (cis-eligible)",
   "ikey": "x:muscle_invasive_bladder_cancer",
   "phase": "approved",
@@ -17270,10 +17254,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_non_muscle_invasive_bladder_cancer",
+  "id": "az.durvalumab.x_non_muscle_invasive_bladder_cancer",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "non-muscle invasive bladder cancer",
   "ikey": "x:non_muscle_invasive_bladder_cancer",
   "phase": "p3",
@@ -17330,10 +17315,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.lynparza.x_gbrca_breast_cancer_adjuvant",
+  "id": "az.olaparib.x_gbrca_breast_cancer_adjuvant",
   "co": "az",
-  "aid": "az.lynparza",
+  "aid": "az.olaparib",
   "asset": "Lynparza",
+  "drug": "olaparib",
   "ind": "gBRCA adjuvant breast cancer",
   "ikey": "x:gbrca_breast_cancer|adjuvant",
   "phase": "filed",
@@ -17370,6 +17356,7 @@
    "OlympiA"
   ],
   "mech": "PARP inhibitor",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm",
@@ -17381,10 +17368,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.lynparza.x_hrrm_cancer",
+  "id": "az.olaparib.x_hrrm_cancer",
   "co": "az",
-  "aid": "az.lynparza",
+  "aid": "az.olaparib",
   "asset": "Lynparza",
+  "drug": "olaparib",
   "ind": "HRRm cancer",
   "ikey": "x:hrrm_cancer",
   "phase": "p3",
@@ -17414,6 +17402,7 @@
    "LYNK002"
   ],
   "mech": "PARP inhibitor",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm",
@@ -17425,10 +17414,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.lynparza.x_prostate_cancer",
+  "id": "az.olaparib.x_prostate_cancer",
   "co": "az",
-  "aid": "az.lynparza",
+  "aid": "az.olaparib",
   "asset": "Lynparza",
+  "drug": "olaparib",
   "ind": "prostate cancer",
   "ikey": "x:prostate_cancer",
   "phase": "approved",
@@ -17473,6 +17463,7 @@
    "PROpel"
   ],
   "mech": "PARP inhibitor + NHA",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm",
@@ -17484,10 +17475,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.lynparza.x_platinum_sensitive_colorectal_cancer_1",
+  "id": "az.olaparib.x_platinum_sensitive_colorectal_cancer_1",
   "co": "az",
-  "aid": "az.lynparza",
+  "aid": "az.olaparib",
   "asset": "Lynparza",
+  "drug": "olaparib",
   "ind": "platinum sensitive 1st-line colorectal cancer",
   "ikey": "x:platinum_sensitive_colorectal_cancer|1L",
   "phase": "p3",
@@ -17509,6 +17501,7 @@
    "LYNK-003"
   ],
   "mech": "PARP inhibitor",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm",
@@ -17520,10 +17513,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.lynparza.x_ovarian_cancer_1l_brca",
+  "id": "az.olaparib.x_ovarian_cancer_1l_brca",
   "co": "az",
-  "aid": "az.lynparza",
+  "aid": "az.olaparib",
   "asset": "Lynparza",
+  "drug": "olaparib",
   "ind": "1L BRCAwt ovarian cancer",
   "ikey": "x:ovarian_cancer|1L,brca",
   "phase": "p3",
@@ -17565,6 +17559,7 @@
    "MONO-OLA1"
   ],
   "mech": "PARP inhibitor",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm",
@@ -17576,10 +17571,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.tagrisso.x_stage_iii_non_small_cell_lung_cancer_e",
+  "id": "az.osimertinib.x_stage_iii_non_small_cell_lung_cancer_e",
   "co": "az",
-  "aid": "az.tagrisso",
+  "aid": "az.osimertinib",
   "asset": "Tagrisso",
+  "drug": "osimertinib",
   "ind": "Stage III EGFRm non-small cell lung cancer",
   "ikey": "x:stage_iii_non_small_cell_lung_cancer|egfrm",
   "phase": "approved",
@@ -17621,6 +17617,7 @@
    "LAURA"
   ],
   "mech": "EGFR inhibitor",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm",
@@ -17632,10 +17629,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.tagrisso.nsclc_1l_advanced_egfrm",
+  "id": "az.osimertinib.nsclc_1l_advanced_egfrm",
   "co": "az",
-  "aid": "az.tagrisso",
+  "aid": "az.osimertinib",
   "asset": "Tagrisso",
+  "drug": "osimertinib",
   "ind": "1st-line advanced EGFRm NSCLC",
   "ikey": "nsclc|1L,advanced,egfrm",
   "dis": "nsclc",
@@ -17673,6 +17671,7 @@
    "FLAURA2"
   ],
   "mech": "EGFR inhibitor + CTx",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm",
@@ -17684,10 +17683,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.tagrisso.x_stage_ii_iii_non_small_cell_lung_cance",
+  "id": "az.osimertinib.x_stage_ii_iii_non_small_cell_lung_cance",
   "co": "az",
-  "aid": "az.tagrisso",
+  "aid": "az.osimertinib",
   "asset": "Tagrisso",
+  "drug": "osimertinib",
   "ind": "neoadjuvant stage II/III resectable EGFRm NSCLC",
   "ikey": "x:stage_ii_iii_non_small_cell_lung_cancer|early,egfrm",
   "phase": "p3",
@@ -17732,6 +17732,7 @@
    "NeoADAURA"
   ],
   "mech": "EGFR TKI +/- CTx",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm",
@@ -17743,10 +17744,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.tagrisso.nsclc_adjuvant_egfrm",
+  "id": "az.osimertinib.nsclc_adjuvant_egfrm",
   "co": "az",
-  "aid": "az.tagrisso",
+  "aid": "az.osimertinib",
   "asset": "Tagrisso",
+  "drug": "osimertinib",
   "ind": "adjuvant EGFRm non-small cell lung cancer",
   "ikey": "nsclc|adjuvant,egfrm",
   "dis": "nsclc",
@@ -17769,6 +17771,7 @@
    "ADAURA"
   ],
   "mech": "EGFR inhibitor",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm",
@@ -17849,10 +17852,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.farxiga.x_renal_outcomes_cardiovascular_mortalit",
+  "id": "az.dapagliflozin.x_renal_outcomes_cardiovascular_mortalit",
   "co": "az",
-  "aid": "az.farxiga",
-  "asset": "Farxiga",
+  "aid": "az.dapagliflozin",
+  "asset": "dapagliflozin",
+  "drug": "dapagliflozin",
   "ind": "renal outcomes and cardiovascular mortality in patients with chronic kidney disease",
   "ikey": "x:renal_outcomes_cardiovascular_mortality_",
   "phase": "p3",
@@ -17874,6 +17878,7 @@
    "DAPA-CKD"
   ],
   "mech": "SGLT-2 inhibitor",
+  "mod": "sm",
   "areaId": "cv",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm",
@@ -17885,10 +17890,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.farxiga.x_prevention_heart_failue_cv_death_follo",
+  "id": "az.dapagliflozin.x_prevention_heart_failue_cv_death_follo",
   "co": "az",
-  "aid": "az.farxiga",
-  "asset": "Farxiga",
+  "aid": "az.dapagliflozin",
+  "asset": "dapagliflozin",
+  "drug": "dapagliflozin",
   "ind": "prevention of heart failure and CV death following a myocardial infarction",
   "ikey": "x:prevention_heart_failue_cv_death_followi",
   "phase": "p3",
@@ -17920,6 +17926,7 @@
    "DAPA-MI"
   ],
   "mech": "SGLT-2 inhibitor",
+  "mod": "sm",
   "areaId": "cv",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm",
@@ -17931,10 +17938,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.farxiga.x_worsening_hf_cv_death_chronic_hf",
+  "id": "az.dapagliflozin.x_worsening_hf_cv_death_chronic_hf",
   "co": "az",
-  "aid": "az.farxiga",
-  "asset": "Farxiga",
+  "aid": "az.dapagliflozin",
+  "asset": "dapagliflozin",
+  "drug": "dapagliflozin",
   "ind": "worsening HF or CV death in patients with chronic heart failure (HFpEF)",
   "ikey": "x:worsening_hf_cv_death_chronic_hf",
   "phase": "p3",
@@ -17961,6 +17969,7 @@
    "DELIVER"
   ],
   "mech": "SGLT-2 inhibitor",
+  "mod": "sm",
   "areaId": "cv",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm",
@@ -18857,10 +18866,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_hormone_receptor_hr",
+  "id": "gilead.sacituzumab_govitecan.x_hormone_receptor_hr",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "hormone receptor positive (“HR+”)",
   "ikey": "x:hormone_receptor|hr+",
   "phase": "p3",
@@ -18888,10 +18898,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_human_epidermal_growth_factor_receptor",
+  "id": "gilead.sacituzumab_govitecan.x_human_epidermal_growth_factor_receptor",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "human epidermal growth factor receptor 2 negative (“HER2-”)",
   "ikey": "x:human_epidermal_growth_factor_receptor_2|her2-",
   "phase": "p3",
@@ -18919,10 +18930,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.breast_advanced",
+  "id": "gilead.sacituzumab_govitecan.breast_advanced",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "metastatic breast cancer",
   "ikey": "breast|advanced",
   "dis": "breast",
@@ -18951,10 +18963,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_non_small_cell_lung_cancer_as_treatmen",
+  "id": "gilead.sacituzumab_govitecan.x_non_small_cell_lung_cancer_as_treatmen",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "second- or third-line treatment for non-small cell lung cancer (“NSCLC”)",
   "ikey": "x:non_small_cell_lung_cancer_as_treatment|2L+",
   "phase": "p3",
@@ -27823,10 +27836,11 @@
   "series": "beone:10k"
  },
  {
-  "id": "beone.xgeva.x_skeletally_mature_s_giant_cell_tumor_b",
+  "id": "beone.a_amgen_denosumab.x_skeletally_mature_s_giant_cell_tumor_b",
   "co": "beone",
-  "aid": "beone.xgeva",
+  "aid": "beone.a_amgen_denosumab",
   "asset": "XGEVA",
+  "drug": "a_amgen_denosumab",
   "ind": "adults and skeletally mature adolescents with giant cell tumor of the bone (GCTB) that is unresectable or where surgical resection is likely to result in severe morbidity",
   "ikey": "x:skeletally_mature_s_giant_cell_tumor_bon|advanced,pediatric",
   "phase": "approved",
@@ -27844,6 +27858,7 @@
   "regions": [
    "China"
   ],
+  "mod": "ab",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130822000032/bgne-20211231.htm",
@@ -27855,10 +27870,11 @@
   "series": "beone:10k"
  },
  {
-  "id": "beone.xgeva.x_prevention_skeletal_related_events_bon",
+  "id": "beone.a_amgen_denosumab.x_prevention_skeletal_related_events_bon",
   "co": "beone",
-  "aid": "beone.xgeva",
+  "aid": "beone.a_amgen_denosumab",
   "asset": "XGEVA",
+  "drug": "a_amgen_denosumab",
   "ind": "prevention of skeletal-related events (SREs) in patients with bone metastases from solid tumors and in patients with multiple myeloma",
   "ikey": "x:prevention_skeletal_related_events_bone_",
   "phase": "approved",
@@ -27876,6 +27892,7 @@
   "regions": [
    "China"
   ],
+  "mod": "ab",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130822000032/bgne-20211231.htm",
@@ -28887,10 +28904,11 @@
   "series": "lilly:10q"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_breast_cancer_advanced_her2_hr",
+  "id": "gilead.sacituzumab_govitecan.x_breast_cancer_advanced_her2_hr",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "HR+/HER2- metastatic breast cancer",
   "ikey": "x:breast_cancer|advanced,her2-,hr+",
   "phase": "p3",
@@ -37708,10 +37726,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_un_stage_iii_non_small_cell_lung_cance",
+  "id": "az.durvalumab.x_un_stage_iii_non_small_cell_lung_cance",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "unresectable stage III NSCLC",
   "ikey": "x:un_stage_iii_non_small_cell_lung_cancer|early",
   "phase": "approved",
@@ -38326,62 +38345,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.orpathys.x_papillary_renal_cell_carcinoma_1l",
+  "id": "az.osimertinib.x_non_small_cell_lung_cancer_stage_ia2_i",
   "co": "az",
-  "aid": "az.orpathys",
-  "asset": "Orpathys",
-  "ind": "1L papillary renal cell carcinoma",
-  "ikey": "x:papillary_renal_cell_carcinoma|1L",
-  "phase": "p3",
-  "status": "active",
-  "first": "2023-02-21",
-  "last": "2026-02-24",
-  "since": "2023-02-21",
-  "hist": [
-   [
-    "2023-02-21",
-    "p3",
-    "az:20f"
-   ],
-   [
-    "2024-02-20",
-    "p3",
-    "az:20f"
-   ],
-   [
-    "2025-02-18",
-    "p3",
-    "az:20f"
-   ],
-   [
-    "2026-02-24",
-    "p3",
-    "az:20f"
-   ]
-  ],
-  "combos": [
-   "Imfinzi"
-  ],
-  "trials": [
-   "SAMETA"
-  ],
-  "mech": "METi + PD-L1 mAb",
-  "mod": "ab",
-  "areaId": "onc",
-  "src": {
-   "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm",
-   "title": "20-F（截至 2025-12-31）",
-   "date": "2026-02-24",
-   "kind": "sec"
-  },
-  "conf": "A",
-  "series": "az:20f"
- },
- {
-  "id": "az.tagrisso.x_non_small_cell_lung_cancer_stage_ia2_i",
-  "co": "az",
-  "aid": "az.tagrisso",
+  "aid": "az.osimertinib",
   "asset": "Tagrisso",
+  "drug": "osimertinib",
   "ind": "EGFRm NSCLC stage Ia2-Ia3 following complete tumour resection",
   "ikey": "x:non_small_cell_lung_cancer_stage_ia2_ia3|adjuvant,egfrm",
   "phase": "p3",
@@ -38415,6 +38383,7 @@
    "ADAURA2"
   ],
   "mech": "EGFR TKI",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm",
@@ -38973,10 +38942,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_treatment_breast_cancer_1l_advanced_pd",
+  "id": "gilead.sacituzumab_govitecan.x_treatment_breast_cancer_1l_advanced_pd",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "first-line treatment for PD-L1 negative metastatic TNBC",
   "ikey": "x:treatment_breast_cancer|1L,advanced,pd-l1,tnbc",
   "phase": "filed",
@@ -39022,10 +38992,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_treatment_urothelial_cancer_2l_advance",
+  "id": "gilead.sacituzumab_govitecan.x_treatment_urothelial_cancer_2l_advance",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "second-line treatment for metastatic urothelial cancer",
   "ikey": "x:treatment_urothelial_cancer|2L+,advanced",
   "phase": "p3",
@@ -39246,10 +39217,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_un_locally_breast_cancer_have_received",
+  "id": "gilead.sacituzumab_govitecan.x_un_locally_breast_cancer_have_received",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "treatment of adult patients with unresectable locally advanced or metastatic HR+/HER2- breast cancer who have received endocrine-based therapy and at least two additional systemic therapies in the metastatic setting",
   "ikey": "x:un_locally_breast_cancer_have_received_e|advanced,early,her2-,hr+",
   "phase": "approved",
@@ -50578,10 +50550,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.sprycel.cml_1l",
+  "id": "bms.dasatinib.cml_1l",
   "co": "bms",
-  "aid": "bms.sprycel",
+  "aid": "bms.dasatinib",
   "asset": "SPRYCEL",
+  "drug": "dasatinib",
   "ind": "1L CML",
   "ikey": "cml|1L",
   "dis": "cml",
@@ -50607,6 +50580,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
@@ -50618,10 +50592,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.sprycel.x_acute_lymphoblastic_leukemia_pediatric",
+  "id": "bms.dasatinib.x_acute_lymphoblastic_leukemia_pediatric",
   "co": "bms",
-  "aid": "bms.sprycel",
+  "aid": "bms.dasatinib",
   "asset": "SPRYCEL",
+  "drug": "dasatinib",
   "ind": "Pediatric ALL",
   "ikey": "x:acute_lymphoblastic_leukemia|pediatric",
   "phase": "approved",
@@ -50636,6 +50611,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm",
@@ -50647,10 +50623,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.sprycel.cml_2l",
+  "id": "bms.dasatinib.cml_2l",
   "co": "bms",
-  "aid": "bms.sprycel",
+  "aid": "bms.dasatinib",
   "asset": "SPRYCEL",
+  "drug": "dasatinib",
   "ind": "Refractory CML",
   "ikey": "cml|2L+",
   "dis": "cml",
@@ -50676,6 +50653,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "other",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
@@ -55352,10 +55330,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_gastric_cancer_adjuvant_neoadjuvant",
+  "id": "az.durvalumab.x_gastric_cancer_adjuvant_neoadjuvant",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "neoadjuvant/adjuvant gastric cancer",
   "ikey": "x:gastric_cancer|adjuvant,neoadjuvant",
   "phase": "p3",
@@ -55432,10 +55411,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.tagrisso.x_osimertinib_resistant_non_small_cell_l",
+  "id": "az.osimertinib.x_osimertinib_resistant_non_small_cell_l",
   "co": "az",
-  "aid": "az.tagrisso",
+  "aid": "az.osimertinib",
   "asset": "Tagrisso",
+  "drug": "osimertinib",
   "ind": "2L EGFRm osimertinib-resistant NSCLC",
   "ikey": "x:osimertinib_resistant_non_small_cell_lun|2L+,egfrm",
   "phase": "p2",
@@ -55465,6 +55445,7 @@
    "ORCHARD"
   ],
   "mech": "EGFR TKI + multiple novel ONC therapies",
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm",
@@ -56630,10 +56611,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_chemo_naive_breast_cancer_advanced_her",
+  "id": "gilead.sacituzumab_govitecan.x_chemo_naive_breast_cancer_advanced_her",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "HR+/HER2- chemo-naive metastatic breast cancer",
   "ikey": "x:chemo_naive_breast_cancer|advanced,her2-,hr+",
   "phase": "p3",
@@ -56665,10 +56647,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_treatment_ulcerative_colitis_2l_advanc",
+  "id": "gilead.sacituzumab_govitecan.x_treatment_ulcerative_colitis_2l_advanc",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "second-line treatment for metastatic UC",
   "ikey": "x:treatment_ulcerative_colitis|2L+,advanced",
   "phase": "p3",
@@ -56695,10 +56678,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.nsclc_2l_advanced",
+  "id": "gilead.sacituzumab_govitecan.nsclc_2l_advanced",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "previously treated metastatic NSCLC",
   "ikey": "nsclc|2L+,advanced",
   "dis": "nsclc",
@@ -66751,10 +66735,11 @@
   "series": "bms:10k"
  },
  {
-  "id": "bms.sprycel.x_acute_lymphoblastic_leukemia_resistanc",
+  "id": "bms.dasatinib.x_acute_lymphoblastic_leukemia_resistanc",
   "co": "bms",
-  "aid": "bms.sprycel",
+  "aid": "bms.dasatinib",
   "asset": "SPRYCEL",
+  "drug": "dasatinib",
   "ind": "Acute Lymphoblastic Leukemia with Resistance or Intolerance to Prior Therapy",
   "ikey": "x:acute_lymphoblastic_leukemia_resistance_",
   "phase": "approved",
@@ -66774,6 +66759,7 @@
     "bms:10k"
    ]
   ],
+  "mod": "sm",
   "areaId": "onc",
   "src": {
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
@@ -75158,10 +75144,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_treatment_breast_cancer_adjuvant_early",
+  "id": "gilead.sacituzumab_govitecan.x_treatment_breast_cancer_adjuvant_early",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "adjuvant treatment for early TNBC",
   "ikey": "x:treatment_breast_cancer|adjuvant,early,tnbc",
   "phase": "p3",
@@ -75189,10 +75176,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_treatment_non_small_cell_lung_cancer_1",
+  "id": "gilead.sacituzumab_govitecan.x_treatment_non_small_cell_lung_cancer_1",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "first-line treatment for PD-L1 positive metastatic non-small cell lung cancer (“NSCLC”)",
   "ikey": "x:treatment_non_small_cell_lung_cancer|1L,pd-l1",
   "phase": "p3",
@@ -75228,10 +75216,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_treatment_endometrial_cancer_2l_advanc",
+  "id": "gilead.sacituzumab_govitecan.x_treatment_endometrial_cancer_2l_advanc",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "second-line treatment for metastatic endometrial cancer",
   "ikey": "x:treatment_endometrial_cancer|2L+,advanced",
   "phase": "p3",
@@ -78720,10 +78709,11 @@
   "series": "vertex:10q"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_pd_l1_un_locally_breast_cancer_1l_adva",
+  "id": "gilead.sacituzumab_govitecan.x_pd_l1_un_locally_breast_cancer_1l_adva",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "previously untreated PD-L1+ unresectable locally advanced or metastatic triple-negative breast cancer",
   "ikey": "x:pd_l1_un_locally_breast_cancer|1L,advanced,early,tnbc",
   "phase": "approved",
@@ -79835,10 +79825,11 @@
   "series": "amgen:10q"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_breast_cancer_pd_1_pd_l1_checkpoint_in",
+  "id": "gilead.sacituzumab_govitecan.x_breast_cancer_pd_1_pd_l1_checkpoint_in",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "1L metastatic triple-negative breast cancer (\"mTNBC\") patients who are not candidates for PD-1/PD-L1 checkpoint inhibitors",
   "ikey": "x:breast_cancer_pd_1_pd_l1_checkpoint_inhi|1L,advanced,tnbc",
   "phase": "p3",
@@ -79878,10 +79869,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_pd_l1_mtnbc_1l",
+  "id": "gilead.sacituzumab_govitecan.x_pd_l1_mtnbc_1l",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "1L PD-L1+ mTNBC",
   "ikey": "x:pd_l1_mtnbc|1L",
   "phase": "p3",
@@ -80946,10 +80938,11 @@
   "series": "amgen:10q"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_treatment_post_endocrine_therapy_hormo",
+  "id": "gilead.sacituzumab_govitecan.x_treatment_post_endocrine_therapy_hormo",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "first-line treatment post-endocrine therapy in hormone receptor-positive, human epidermal growth factor receptor 2-negative (\"HR+/HER2-\") metastatic breast cancer patients",
   "ikey": "x:treatment_post_endocrine_therapy_hormone|1L,advanced,her2-,hr+",
   "phase": "p3",
@@ -80984,10 +80977,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.nsclc_1l_advanced",
+  "id": "gilead.sacituzumab_govitecan.nsclc_1l_advanced",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "first-line metastatic NSCLC patients",
   "ikey": "nsclc|1L,advanced",
   "dis": "nsclc",
@@ -81020,10 +81014,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_treatment_post_endocrine_therapy_breas",
+  "id": "gilead.sacituzumab_govitecan.x_treatment_post_endocrine_therapy_breas",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "first-line treatment post-endocrine therapy in HR+/HER2- metastatic breast cancer patients",
   "ikey": "x:treatment_post_endocrine_therapy_breast_|1L,advanced,her2-,hr+",
   "phase": "p3",
@@ -93566,10 +93561,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_un_hepatocellular_carcinoma_1l_early",
+  "id": "az.durvalumab.x_un_hepatocellular_carcinoma_1l_early",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1L unresectable HCC",
   "ikey": "x:un_hepatocellular_carcinoma|1L,early",
   "phase": "approved",
@@ -94538,10 +94534,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_endometrial_cancer_1l",
+  "id": "az.durvalumab.x_endometrial_cancer_1l",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1L endometrial cancer",
   "ikey": "x:endometrial_cancer|1L",
   "phase": "p3",
@@ -94575,10 +94572,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_muscle_invasive_bladder_cancer_cis_ine",
+  "id": "az.durvalumab.x_muscle_invasive_bladder_cancer_cis_ine",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "muscle invasive bladder cancer (cis-ineligible/refusal)",
   "ikey": "x:muscle_invasive_bladder_cancer_cis_ineli",
   "phase": "p3",
@@ -94613,10 +94611,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_gastric_cancer_early",
+  "id": "az.durvalumab.x_gastric_cancer_early",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "resectable early gastric cancer",
   "ikey": "x:gastric_cancer|early",
   "phase": "p3",
@@ -94650,10 +94649,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.breast_1l_tnbc",
+  "id": "az.durvalumab.breast_1l_tnbc",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "1L TNBC",
   "ikey": "breast|1L,tnbc",
   "dis": "breast",
@@ -94685,10 +94685,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.x_post_io_non_small_cell_lung_cancer",
+  "id": "az.durvalumab.x_post_io_non_small_cell_lung_cancer",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "post-IO NSCLC",
   "ikey": "x:post_io_non_small_cell_lung_cancer",
   "phase": "p2",
@@ -94719,10 +94720,11 @@
   "series": "az:20f"
  },
  {
-  "id": "az.imfinzi.nsclc_early",
+  "id": "az.durvalumab.nsclc_early",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "asset": "Imfinzi",
+  "drug": "durvalumab",
   "ind": "resectable NSCLC",
   "ikey": "nsclc|early",
   "dis": "nsclc",
@@ -95609,10 +95611,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.breast_adjuvant_tnbc",
+  "id": "gilead.sacituzumab_govitecan.breast_adjuvant_tnbc",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "high-risk adjuvant TNBC",
   "ikey": "breast|adjuvant,tnbc",
   "dis": "breast",
@@ -95641,10 +95644,11 @@
   "series": "gilead:10k"
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy.x_extensive_stage_small_cell_lung_cancer",
+  "id": "gilead.sacituzumab_govitecan.x_extensive_stage_small_cell_lung_cancer",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "asset": "Sacituzumab govitecan-hziy",
+  "drug": "sacituzumab_govitecan",
   "ind": "extensive stage small cell lung cancer",
   "ikey": "x:extensive_stage_small_cell_lung_cancer",
   "phase": "p3",
@@ -117202,10 +117206,11 @@
   "series": "merck:pipeline-pdf"
  },
  {
-  "id": "merck.mk_3475.x_prostate",
+  "id": "merck.pembrolizumab.x_prostate",
   "co": "merck",
-  "aid": "merck.mk_3475",
-  "asset": "MK-3475",
+  "aid": "merck.pembrolizumab",
+  "asset": "pembrolizumab",
+  "drug": "pembrolizumab",
   "ind": "Prostate",
   "ikey": "x:prostate",
   "phase": "p2",
@@ -117235,6 +117240,7 @@
     "merck:pipeline-pdf"
    ]
   ],
+  "mod": "ab",
   "areaId": "other",
   "src": {
    "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/11/Public-Pipeline-4Q2026-Merck.pdf",
@@ -119107,10 +119113,11 @@
   "series": "merck:pipeline-pdf"
  },
  {
-  "id": "merck.mk_3475.sclc",
+  "id": "merck.pembrolizumab.sclc",
   "co": "merck",
-  "aid": "merck.mk_3475",
-  "asset": "MK-3475",
+  "aid": "merck.pembrolizumab",
+  "asset": "pembrolizumab",
+  "drug": "pembrolizumab",
   "ind": "SCLC",
   "ikey": "sclc",
   "dis": "sclc",
@@ -119141,6 +119148,7 @@
     "merck:pipeline-pdf"
    ]
   ],
+  "mod": "ab",
   "areaId": "onc",
   "src": {
    "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/11/Public-Pipeline-4Q2026-Merck.pdf",
@@ -119429,10 +119437,11 @@
   "series": "merck:pipeline-pdf"
  },
  {
-  "id": "merck.mk_7339.nsclc",
+  "id": "merck.olaparib.nsclc",
   "co": "merck",
-  "aid": "merck.mk_7339",
+  "aid": "merck.olaparib",
   "asset": "MK-7339",
+  "drug": "olaparib",
   "ind": "NSCLC",
   "ikey": "nsclc",
   "dis": "nsclc",
@@ -119463,6 +119472,7 @@
     "merck:pipeline-pdf"
    ]
   ],
+  "mod": "sm",
   "areaId": "onc",
   "partner": "1",
   "src": {
@@ -119475,10 +119485,11 @@
   "series": "merck:pipeline-pdf"
  },
  {
-  "id": "merck.mk_7339.sclc",
+  "id": "merck.olaparib.sclc",
   "co": "merck",
-  "aid": "merck.mk_7339",
+  "aid": "merck.olaparib",
   "asset": "MK-7339",
+  "drug": "olaparib",
   "ind": "SCLC",
   "ikey": "sclc",
   "dis": "sclc",
@@ -119509,6 +119520,7 @@
     "merck:pipeline-pdf"
    ]
   ],
+  "mod": "sm",
   "areaId": "onc",
   "partner": "1",
   "src": {
@@ -119948,10 +119960,11 @@
   "series": "merck:pipeline-pdf"
  },
  {
-  "id": "merck.mk_3475.x_cisplatin_eligible_muscle_invasive_bla",
+  "id": "merck.pembrolizumab.x_cisplatin_eligible_muscle_invasive_bla",
   "co": "merck",
-  "aid": "merck.mk_3475",
-  "asset": "MK-3475",
+  "aid": "merck.pembrolizumab",
+  "asset": "pembrolizumab",
+  "drug": "pembrolizumab",
   "ind": "Cisplatin Eligible Muscle Invasive Bladder Cancer (KNB15)",
   "ikey": "x:cisplatin_eligible_muscle_invasive_bladd",
   "phase": "approved",
@@ -119988,6 +120001,7 @@
   "trials": [
    "KNB15"
   ],
+  "mod": "ab",
   "areaId": "onc",
   "src": {
    "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/11/Public-Pipeline-4Q2026-Merck.pdf",
@@ -119999,10 +120013,11 @@
   "series": "merck:pipeline-pdf"
  },
  {
-  "id": "merck.mk_3475.x_cisplatin_ineligible_muscle_invasive_b",
+  "id": "merck.pembrolizumab.x_cisplatin_ineligible_muscle_invasive_b",
   "co": "merck",
-  "aid": "merck.mk_3475",
-  "asset": "MK-3475",
+  "aid": "merck.pembrolizumab",
+  "asset": "pembrolizumab",
+  "drug": "pembrolizumab",
   "ind": "Cisplatin Ineligible Muscle Invasive Bladder Cancer (KN905)",
   "ikey": "x:cisplatin_ineligible_muscle_invasive_bla",
   "phase": "filed",
@@ -120039,6 +120054,7 @@
   "trials": [
    "KN905"
   ],
+  "mod": "ab",
   "areaId": "onc",
   "src": {
    "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/11/Public-Pipeline-4Q2026-Merck.pdf",
@@ -120050,10 +120066,11 @@
   "series": "merck:pipeline-pdf"
  },
  {
-  "id": "merck.mk_3475.x_newly_diagnosed_high_risk_endometrial_",
+  "id": "merck.pembrolizumab.x_newly_diagnosed_high_risk_endometrial_",
   "co": "merck",
-  "aid": "merck.mk_3475",
-  "asset": "MK-3475",
+  "aid": "merck.pembrolizumab",
+  "asset": "pembrolizumab",
+  "drug": "pembrolizumab",
   "ind": "Newly Diagnosed High-Risk Endometrial Cancer (KNB21)",
   "ikey": "x:newly_diagnosed_high_risk_endometrial_ca",
   "phase": "filed",
@@ -120090,6 +120107,7 @@
   "trials": [
    "KNB21"
   ],
+  "mod": "ab",
   "areaId": "onc",
   "src": {
    "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/11/Public-Pipeline-4Q2026-Merck.pdf",
@@ -120149,10 +120167,11 @@
   "series": "merck:pipeline-pdf"
  },
  {
-  "id": "merck.mk_3475.x_platinum_resistant_recurrent_ovarian_c",
+  "id": "merck.pembrolizumab.x_platinum_resistant_recurrent_ovarian_c",
   "co": "merck",
-  "aid": "merck.mk_3475",
-  "asset": "MK-3475",
+  "aid": "merck.pembrolizumab",
+  "asset": "pembrolizumab",
+  "drug": "pembrolizumab",
   "ind": "Platinum-Resistant Recurrent Ovarian Cancer (KNB96)",
   "ikey": "x:platinum_resistant_recurrent_ovarian_can",
   "phase": "approved",
@@ -120189,6 +120208,7 @@
   "trials": [
    "KNB96"
   ],
+  "mod": "ab",
   "areaId": "onc",
   "src": {
    "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/11/Public-Pipeline-4Q2026-Merck.pdf",
@@ -120200,10 +120220,11 @@
   "series": "merck:pipeline-pdf"
  },
  {
-  "id": "merck.mk_3475.x_locally_head_neck_squamous_cell_carcin",
+  "id": "merck.pembrolizumab.x_locally_head_neck_squamous_cell_carcin",
   "co": "merck",
-  "aid": "merck.mk_3475",
-  "asset": "MK-3475",
+  "aid": "merck.pembrolizumab",
+  "asset": "pembrolizumab",
+  "drug": "pembrolizumab",
   "ind": "Resectable Locally Advanced Head and Neck Squamous Cell Carcinoma (KN689)",
   "ikey": "x:locally_head_neck_squamous_cell_carcinom|advanced,early",
   "phase": "approved",
@@ -120240,6 +120261,7 @@
   "trials": [
    "KN689"
   ],
+  "mod": "ab",
   "areaId": "onc",
   "src": {
    "url": "https://www.merck.com/wp-content/uploads/sites/124/2026/11/Public-Pipeline-4Q2026-Merck.pdf",

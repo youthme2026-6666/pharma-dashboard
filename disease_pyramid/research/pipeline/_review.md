@@ -1,6 +1,6 @@
 # 管线核对清单
 
-共 533 份原始文件、1498 个资产、3198 条资产 × 适应证（在研 1602、已上市 586、未再列出 977、已终止 33）。
+共 533 份原始文件、1488 个资产、3195 条资产 × 适应证（在研 1602、已上市 586、未再列出 974、已终止 33）。
 
 待确认：别名冲突 8；疑似同一资产 12；疑似重复适应证 257；阶段倒退 66；未再列出 154；来源说法不一 8；读取质量 139
 
@@ -20,10 +20,6 @@
   - 2023-02-09 amgen:10k：“AMG 133 | | | | | | Obesity” [原文](https://www.sec.gov/Archives/edgar/data/318154/000031815423000017/amgn-20221231.htm)
   - 2024-05-03 amgen:10q：“On May 2, 2024, the Company provided an update on the interim analysis of the maridebart cafraglutide (MariTide) Phase 2 study in adults with overweight or obesity, with or without type 2 diabetes mel” [原文](https://www.sec.gov/Archives/edgar/data/318154/000031815424000020/amgn-20240331.htm)
   - 建议：如果其实是两个药，回复“不是”，我把它们分开
-- [ ] `25e205c7` **datopotamab deruxtecan 的名字被归成一个资产，但对到多个金字塔药物：a_daiichi_datopotamab_deruxtecan_ds_10、datopotamab_deruxtecan**
-  - 2022-02-22 az:20f：“datopotamab deruxtecan TROPION-Lung01 | | TROP2 targeting antibody drug conjugate | | 2L+ NSCLC without actionable genomic mutations | | (PP)” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm)
-  - 2023-02-21 az:20f：“datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1st-line NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) | | >2024” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm)
-  - 建议：如果其实是两个药，回复“不是”，我把它们分开
 - [ ] `b64fe7f1` **telisotuzumab vedotin 的名字被归成一个资产，但出现了多个通用名：telisotuzumab vedotin、telisotuzumab-vedotin**
   - 2022-08-04 abbvie:10q：“In May 2022, AbbVie initiated a Phase 3 clinical trial to evaluate Teliso-V versus docetaxel for the treatment of patients with previously treated c-Met overexpressing, epidermal growth factor recepto” [原文](https://www.sec.gov/Archives/edgar/data/1551152/000155115222000030/abbv-20220630.htm)
   - 2022-08-04 abbvie:10q：“In May 2022, AbbVie initiated a Phase 3 clinical trial to evaluate Teliso-V versus docetaxel for the treatment of patients with previously treated c-Met overexpressing, epidermal growth factor recepto” [原文](https://www.sec.gov/Archives/edgar/data/1551152/000155115222000030/abbv-20220630.htm)
@@ -35,6 +31,10 @@
 - [ ] `83541d9c` **ritonavir 的名字被归成一个资产，但出现了多个通用名：nirmatrelvir、ritonavir**
   - 2021-11-12 pfizer:10q：“In August 2021, we initiated the pivotal Phase 2/3 EPIC-SR (Evaluation of Protease Inhibition for COVID-19 in Standard-Risk Patients) study to evaluate Paxlovid (PF-07321332; ritonavir) in patients wi” [原文](https://www.sec.gov/Archives/edgar/data/78003/000007800321000107/pfe-20211003.htm)
   - 2021-11-12 pfizer:10q：“In September 2021, we initiated the Phase 2/3 EPIC-PEP (Evaluation of Protease Inhibition for COVID-19 in Post-Exposure Prophylaxis) study to evaluate Paxlovid (PF-07321332; ritonavir) for the prevent” [原文](https://www.sec.gov/Archives/edgar/data/78003/000007800321000107/pfe-20211003.htm)
+  - 建议：如果其实是两个药，回复“不是”，我把它们分开
+- [ ] `e02f6df9` **oral semaglutide 的名字被归成一个资产，但对到多个金字塔药物：oral_semaglutide、semaglutide**
+  - 2022-02-02 novo:20f：“Semaglutide 2.4 mg obesity (NN9536) / Obesity | | | Phase 3 completed in 2020. Regulatory approval was received in the US and UK in 2021. A positive opinion was received by the EU's regulatory agency,” [原文](https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm)
+  - 2022-02-02 novo:20f：“Semaglutide 2.0 mg diabetes (NN9535) / Diabetes | | | Phase 3 completed in 2020 and submitted for regulatory review in 2020 in the EU and filed twice in 2021 in the U.S. due to a refusal to file recei” [原文](https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm)
   - 建议：如果其实是两个药，回复“不是”，我把它们分开
 - [ ] `6837a43e` **del-desiran 的名字被归成一个资产，但出现了多个通用名：del-desiran、delpacibart etedesiran**
   - 建议：如果其实是两个药，回复“不是”，我把它们分开
@@ -195,7 +195,7 @@
   - 2024-02-26 beone:10k：“Clinical trials with registration-potential have already been initiated in R/R MCL globally (NCT05471843), R/R WM globally (NCT05952037) and R/R CLL/SLL for China only (NCT05479994).” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000165130824000014/bgne-20231231.htm)
   - 2025-02-27 beone:10k：“Enrollment for Phase 2 trial in R/R WM (NCT05952037) is ongoing.” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000165130825000031/bgne-20241231.htm)
   - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
-- [ ] `d2166b4d` **Tagrisso · 2L EGFRm osimertinib-resistant NSCLC：az:20f 的 2024-02-20 写 p3，2025-02-18 写 p2**
+- [ ] `046be33b` **Tagrisso · 2L EGFRm osimertinib-resistant NSCLC：az:20f 的 2024-02-20 写 p3，2025-02-18 写 p2**
   - 2024-02-20 az:20f：“Tagrisso ORCHARD platform study | | EGFR inhibitor + multiple novel oncology therapies | | 2nd-line EGFRm osimertinib-resistant NSCLC | | (PP) Phase II LCM | | |” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm)
   - 2025-02-18 az:20f：“Tagrisso ORCHARD platform study | | EGFR inhibitor + multiple novel oncology therapies | | 2nd-line EGFRm osimertinib-resistant NSCLC | | (PP) Phase II LCM | | |” [原文](https://www.sec.gov/Archives/edgar/data/901832/000110465925014750/azn-20241231x20f.htm)
   - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
@@ -260,7 +260,7 @@
 - [ ] `e6b8ea82` **Sonrotoclax · R/R WM（p3）在 2026-12-09 的清单里不见了，没看到终止的说法**
   - 2026-02-26 beone:10k：“A Phase 2 study of sonrotoclax as monotherapy and in combinations with zanubrutinib in patients with R/R WM (NCT05952037)” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
-- [ ] `3a73f8e2` **Sacituzumab govitecan-hziy · previously treated metastatic NSCLC（p3）在 2026-02-24 的清单里不见了，没看到终止的说法**
+- [ ] `48bddb97` **Sacituzumab govitecan-hziy · previously treated metastatic NSCLC（p3）在 2026-02-24 的清单里不见了，没看到终止的说法**
   - 2025-08-07 gilead:10q：“In January 2024, we received data from our Phase 3 EVOKE-01 study of Trodelvy evaluating SG indicating that the study did not meet its primary endpoint of overall survival in previously treated metast” [原文](https://www.sec.gov/Archives/edgar/data/882095/000088209525000032/gild-20250630.htm)
   - 建议：知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法
 

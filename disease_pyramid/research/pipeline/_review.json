@@ -102,59 +102,6 @@
   "cmd": "add ruling --json '{\"co\":\"amgen\",\"type\":\"different-asset\",\"a\":\"maridebart cafraglutide\",\"b\":\"maritide\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
  },
  {
-  "id": "25e205c7",
-  "type": "alias-conflict",
-  "co": "az",
-  "aid": "az.datopotamab_deruxtecan",
-  "title": "datopotamab deruxtecan 的名字被归成一个资产，但对到多个金字塔药物：a_daiichi_datopotamab_deruxtecan_ds_10、datopotamab_deruxtecan",
-  "names": [
-   [
-    [
-     "Dato-DXd",
-     "brand"
-    ],
-    [
-     "Datroway",
-     "brand"
-    ],
-    [
-     "datopotamab deruxtecan",
-     "inn"
-    ],
-    [
-     "datopotamab deruxtecan or Dato-DXd",
-     "inn"
-    ]
-   ]
-  ],
-  "evidence": [
-   {
-    "date": "2022-02-22",
-    "series": "az:20f",
-    "quote": "datopotamab deruxtecan TROPION-Lung01 | | TROP2 targeting antibody drug conjugate | | 2L+ NSCLC without actionable genomic mutations | | (PP)",
-    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465922025720/azn-20211231x20f.htm"
-   },
-   {
-    "date": "2023-02-21",
-    "series": "az:20f",
-    "quote": "datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1st-line NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) | | >2024",
-    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
-   },
-   {
-    "date": "2023-02-21",
-    "series": "az:20f",
-    "quote": "datopotamab deruxtecan AVANZAR | | TROP2 ADC | | 1st-line NSCLC, squamous and non-squamous 1L NSCLC, TROP2 BM+ | | (PP) | | >2024",
-    "url": "https://www.sec.gov/Archives/edgar/data/901832/000110465923023818/azn-20221231x20f.htm"
-   }
-  ],
-  "suggest": "如果其实是两个药，回复“不是”，我把它们分开",
-  "pair": {
-   "a": "dato-dxd",
-   "b": "datroway"
-  },
-  "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"different-asset\",\"a\":\"dato-dxd\",\"b\":\"datroway\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
- },
- {
   "id": "d5ec5bd2",
   "type": "alias-conflict",
   "co": "beone",
@@ -370,6 +317,93 @@
    "b": "lutetium vipivotide tetraxetan"
   },
   "cmd": "add ruling --json '{\"co\":\"novartis\",\"type\":\"different-asset\",\"a\":\"lutetium oxodotreotide\",\"b\":\"lutetium vipivotide tetraxetan\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
+ },
+ {
+  "id": "e02f6df9",
+  "type": "alias-conflict",
+  "co": "novo",
+  "aid": "novo.oral_semaglutide",
+  "title": "oral semaglutide 的名字被归成一个资产，但对到多个金字塔药物：oral_semaglutide、semaglutide",
+  "names": [
+   [
+    [
+     "NN9535",
+     "code"
+    ],
+    [
+     "NN9536",
+     "code"
+    ],
+    [
+     "NN9924",
+     "code"
+    ],
+    [
+     "Ozempic",
+     "brand"
+    ],
+    [
+     "Rybelsus",
+     "brand"
+    ],
+    [
+     "Semaglutide 2.0 mg diabetes",
+     "other"
+    ],
+    [
+     "Semaglutide 2.4 mg obesity",
+     "other"
+    ],
+    [
+     "Semaglutide 25 mg",
+     "other"
+    ],
+    [
+     "Semaglutide 50 mg",
+     "other"
+    ],
+    [
+     "Wegovy",
+     "brand"
+    ],
+    [
+     "Wegovy pill",
+     "other"
+    ],
+    [
+     "oral",
+     "other"
+    ],
+    [
+     "oral semaglutide",
+     "inn"
+    ],
+    [
+     "semaglutide",
+     "inn"
+    ]
+   ]
+  ],
+  "evidence": [
+   {
+    "date": "2022-02-02",
+    "series": "novo:20f",
+    "quote": "Semaglutide 2.4 mg obesity (NN9536) / Obesity | | | Phase 3 completed in 2020. Regulatory approval was received in the US and UK in 2021. A positive opinion was received by the EU's regulatory agency, EMA CHMP, in 2021.",
+    "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm"
+   },
+   {
+    "date": "2022-02-02",
+    "series": "novo:20f",
+    "quote": "Semaglutide 2.0 mg diabetes (NN9535) / Diabetes | | | Phase 3 completed in 2020 and submitted for regulatory review in 2020 in the EU and filed twice in 2021 in the U.S. due to a refusal to file received from the FDA after the first submission.",
+    "url": "https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm"
+   }
+  ],
+  "suggest": "如果其实是两个药，回复“不是”，我把它们分开",
+  "pair": {
+   "a": "nn9535",
+   "b": "wegovy pill"
+  },
+  "cmd": "add ruling --json '{\"co\":\"novo\",\"type\":\"different-asset\",\"a\":\"nn9535\",\"b\":\"wegovy pill\",\"by\":\"<确认人>\",\"note\":\"<依据>\"}'"
  },
  {
   "id": "83541d9c",
@@ -1741,10 +1775,10 @@
   "cmd": "add ruling --json '{\"co\":\"arrowhead\",\"type\":\"same-indication\",\"asset\":\"ARO-MAPT\",\"a\":\"tauopathies including Alzheimer’s disease\",\"b\":\"Alzheimer’s disease and other tauopathies\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "e3469efe",
+  "id": "1abbc5a9",
   "type": "dup-indication?",
   "co": "az",
-  "aid": "az.tagrisso",
+  "aid": "az.osimertinib",
   "title": "Tagrisso：“adjuvant EGFRm non-small cell lung cancer”（未再列出）和“EGFRm NSCLC stage Ia2-Ia3 following complete tumour resection”（在研）可能是同一个适应证",
   "evidence": [
    {
@@ -4765,10 +4799,10 @@
   "cmd": "add ruling --json '{\"co\":\"gilead\",\"type\":\"same-indication\",\"asset\":\"Bulevirtide\",\"a\":\"chronic hepatitis delta virus (“HDV”) infection\",\"b\":\"treatment of adults living with chronic hepatitis delta virus infection\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "c0191f8a",
+  "id": "621f24e3",
   "type": "dup-indication?",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "title": "Sacituzumab govitecan-hziy：“HR+/HER2- metastatic breast cancer”（在研）和“HR+/HER2- chemo-naive metastatic breast cancer”（未再列出）可能是同一个适应证",
   "evidence": [
    {
@@ -4793,10 +4827,10 @@
   "cmd": "add ruling --json '{\"co\":\"gilead\",\"type\":\"same-indication\",\"asset\":\"Sacituzumab govitecan-hziy\",\"a\":\"HR+/HER2- metastatic breast cancer\",\"b\":\"HR+/HER2- chemo-naive metastatic breast cancer\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "f8acef8c",
+  "id": "91140777",
   "type": "dup-indication?",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "title": "Sacituzumab govitecan-hziy：“second-line treatment for metastatic urothelial cancer”（未再列出）和“second-line treatment for metastatic endometrial cancer”（在研）可能是同一个适应证",
   "evidence": [
    {
@@ -7957,10 +7991,10 @@
   "cmd": "add ruling --json '{\"co\":\"vertex\",\"type\":\"same-indication\",\"asset\":\"zimislecel\",\"a\":\"people with type 1 diabetes (“T1D”)\",\"b\":\"potential treatment for type 1 diabetes (“T1D”)\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "d2166b4d",
+  "id": "046be33b",
   "type": "regression",
   "co": "az",
-  "aid": "az.tagrisso",
+  "aid": "az.osimertinib",
   "title": "Tagrisso · 2L EGFRm osimertinib-resistant NSCLC：az:20f 的 2024-02-20 写 p3，2025-02-18 写 p2",
   "evidence": [
    {
@@ -10171,10 +10205,10 @@
   }
  },
  {
-  "id": "7c3858b5",
+  "id": "69f26aa8",
   "type": "unlisted",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "title": "Imfinzi · 1st-line hepatocellular carcinoma（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
   "evidence": [
    {
@@ -10192,10 +10226,10 @@
   }
  },
  {
-  "id": "76d204dd",
+  "id": "0d8b3b93",
   "type": "unlisted",
   "co": "az",
-  "aid": "az.imfinzi",
+  "aid": "az.durvalumab",
   "title": "Imfinzi · neoadjuvant/adjuvant gastric cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
   "evidence": [
    {
@@ -10213,10 +10247,10 @@
   }
  },
  {
-  "id": "f6546817",
+  "id": "68db6c22",
   "type": "unlisted",
   "co": "az",
-  "aid": "az.lynparza",
+  "aid": "az.olaparib",
   "title": "Lynparza · 1st-line ovarian cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
   "evidence": [
    {
@@ -11956,10 +11990,10 @@
   }
  },
  {
-  "id": "6e0f4f07",
+  "id": "4a841daa",
   "type": "unlisted",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "title": "Sacituzumab govitecan-hziy · HR+/HER2- chemo-naive metastatic breast cancer（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
   "evidence": [
    {
@@ -11977,10 +12011,10 @@
   }
  },
  {
-  "id": "e7559e70",
+  "id": "669f42d3",
   "type": "unlisted",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "title": "Sacituzumab govitecan-hziy · adjuvant treatment for early TNBC（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
   "evidence": [
    {
@@ -11998,10 +12032,10 @@
   }
  },
  {
-  "id": "3a73f8e2",
+  "id": "48bddb97",
   "type": "unlisted",
   "co": "gilead",
-  "aid": "gilead.sacituzumab_govitecan_hziy",
+  "aid": "gilead.sacituzumab_govitecan",
   "title": "Sacituzumab govitecan-hziy · previously treated metastatic NSCLC（p3）在 2026-02-24 的清单里不见了，没看到终止的说法",
   "evidence": [
    {
@@ -12418,11 +12452,11 @@
   }
  },
  {
-  "id": "d958f524",
+  "id": "f674eb36",
   "type": "unlisted",
   "co": "novo",
-  "aid": "novo.nn9924",
-  "title": "NN9924 · Diabetes（p3）在 2026-02-04 的清单里不见了，没看到终止的说法",
+  "aid": "novo.oral_semaglutide",
+  "title": "oral semaglutide · Diabetes（p3）在 2026-02-04 的清单里不见了，没看到终止的说法",
   "evidence": [
    {
     "date": "2024-01-31",
@@ -12434,7 +12468,7 @@
   "suggest": "知道已终止就回复“终止”；换了名字或适应证写法请告诉我新的写法",
   "cmd": "",
   "pair": {
-   "asset": "NN9924",
+   "asset": "oral semaglutide",
    "a": "Diabetes"
   }
  },

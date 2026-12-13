@@ -4149,6 +4149,14 @@
   "name": "dapagliflozin",
   "names": [
    [
+    "Farxiga",
+    "brand"
+   ],
+   [
+    "Forxiga",
+    "brand"
+   ],
+   [
     "balcinrenone",
     "other"
    ],
@@ -4164,13 +4172,13 @@
   "drug": "dapagliflozin",
   "mech": "MR antagonist/modulator + SGLT2 inhibitor",
   "mod": "sm",
-  "areaId": "other",
+  "areaId": "cv",
   "first": "2022-02-22",
   "last": "2026-02-24",
-  "n": 4
+  "n": 7
  },
  {
-  "id": "az.lynparza",
+  "id": "az.olaparib",
   "co": "az",
   "name": "Lynparza",
   "names": [
@@ -4183,7 +4191,9 @@
     "other"
    ]
   ],
+  "drug": "olaparib",
   "mech": "PARP inhibitor",
+  "mod": "sm",
   "areaId": "onc",
   "partner": "(PP)",
   "first": "2022-02-22",
@@ -4557,26 +4567,6 @@
   "n": 3
  },
  {
-  "id": "az.farxiga",
-  "co": "az",
-  "name": "Farxiga",
-  "names": [
-   [
-    "Farxiga",
-    "brand"
-   ],
-   [
-    "Forxiga",
-    "brand"
-   ]
-  ],
-  "mech": "SGLT-2 inhibitor",
-  "areaId": "cv",
-  "first": "2022-02-22",
-  "last": "2024-02-20",
-  "n": 3
- },
- {
   "id": "az.fasenra",
   "co": "az",
   "name": "Fasenra",
@@ -4641,7 +4631,7 @@
   "n": 1
  },
  {
-  "id": "az.imfinzi",
+  "id": "az.durvalumab",
   "co": "az",
   "name": "Imfinzi",
   "names": [
@@ -4650,6 +4640,7 @@
     "brand"
    ]
   ],
+  "drug": "durvalumab",
   "mech": "PD-L1 mAb +/- CTLA-4 mAb + CTx",
   "mod": "ab",
   "areaId": "onc",
@@ -5115,19 +5106,25 @@
   "n": 1
  },
  {
-  "id": "az.orpathys",
+  "id": "az.savolitinib",
   "co": "az",
-  "name": "Orpathys",
+  "name": "savolitinib",
   "names": [
    [
     "Orpathys",
     "brand"
+   ],
+   [
+    "savolitinib",
+    "inn"
    ]
   ],
+  "drug": "savolitinib",
   "mech": "METi + PD-L1 mAb",
   "mod": "ab",
   "areaId": "onc",
-  "first": "2023-02-21",
+  "partner": "(PP)",
+  "first": "2022-02-22",
   "last": "2026-07-27",
   "n": 1
  },
@@ -5215,25 +5212,6 @@
   "n": 7
  },
  {
-  "id": "az.savolitinib",
-  "co": "az",
-  "name": "savolitinib",
-  "names": [
-   [
-    "savolitinib",
-    "inn"
-   ]
-  ],
-  "drug": "savolitinib",
-  "mech": "MET inhibitor + PD-L1 mAb",
-  "mod": "ab",
-  "areaId": "onc",
-  "partner": "(PP)",
-  "first": "2022-02-22",
-  "last": "2022-02-22",
-  "n": 1
- },
- {
   "id": "az.surovatamig",
   "co": "az",
   "name": "surovatamig",
@@ -5251,7 +5229,7 @@
   "n": 7
  },
  {
-  "id": "az.tagrisso",
+  "id": "az.osimertinib",
   "co": "az",
   "name": "Tagrisso",
   "names": [
@@ -5260,7 +5238,9 @@
     "brand"
    ]
   ],
+  "drug": "osimertinib",
   "mech": "EGFR TKI +METi",
+  "mod": "sm",
   "areaId": "onc",
   "first": "2022-02-22",
   "last": "2026-10-30",
@@ -7238,7 +7218,7 @@
   "n": 1
  },
  {
-  "id": "beone.xgeva",
+  "id": "beone.a_amgen_denosumab",
   "co": "beone",
   "name": "XGEVA",
   "names": [
@@ -7247,6 +7227,8 @@
     "other"
    ]
   ],
+  "drug": "a_amgen_denosumab",
+  "mod": "ab",
   "areaId": "onc",
   "first": "2022-02-28",
   "last": "2022-02-28",
@@ -9821,7 +9803,7 @@
   "n": 1
  },
  {
-  "id": "bms.sprycel",
+  "id": "bms.dasatinib",
   "co": "bms",
   "name": "SPRYCEL",
   "names": [
@@ -9830,6 +9812,8 @@
     "inn"
    ]
   ],
+  "drug": "dasatinib",
+  "mod": "sm",
   "areaId": "other",
   "first": "2024-02-13",
   "last": "2026-02-11",
@@ -11492,7 +11476,7 @@
   "n": 3
  },
  {
-  "id": "gilead.sacituzumab_govitecan_hziy",
+  "id": "gilead.sacituzumab_govitecan",
   "co": "gilead",
   "name": "Sacituzumab govitecan-hziy",
   "names": [
@@ -11517,6 +11501,7 @@
     "other"
    ]
   ],
+  "drug": "sacituzumab_govitecan",
   "mech": "a Trop-2 directed antibody and topoisomerase inhibitor conjugate",
   "mod": "ab",
   "areaId": "onc",
@@ -17869,9 +17854,9 @@
   "n": 4
  },
  {
-  "id": "merck.mk_3475",
+  "id": "merck.pembrolizumab",
   "co": "merck",
-  "name": "MK-3475",
+  "name": "pembrolizumab",
   "names": [
    [
     "KEYTRUDA",
@@ -17880,8 +17865,14 @@
    [
     "MK-3475",
     "code"
+   ],
+   [
+    "pembrolizumab",
+    "inn"
    ]
   ],
+  "drug": "pembrolizumab",
+  "mod": "ab",
   "areaId": "onc",
   "first": "2024-02-01",
   "last": "2026-12-10",
@@ -17941,7 +17932,7 @@
   "n": 1
  },
  {
-  "id": "merck.mk_7339",
+  "id": "merck.olaparib",
   "co": "merck",
   "name": "MK-7339",
   "names": [
@@ -17954,6 +17945,8 @@
     "code"
    ]
   ],
+  "drug": "olaparib",
+  "mod": "sm",
   "areaId": "onc",
   "partner": "1",
   "first": "2025-02-04",
@@ -18305,22 +18298,6 @@
   ],
   "first": "2025-07-29",
   "last": "2025-07-29",
-  "n": 0
- },
- {
-  "id": "merck.pembrolizumab",
-  "co": "merck",
-  "name": "pembrolizumab",
-  "names": [
-   [
-    "pembrolizumab",
-    "inn"
-   ]
-  ],
-  "drug": "pembrolizumab",
-  "mod": "ab",
-  "first": "2025-02-04",
-  "last": "2025-04-24",
   "n": 0
  },
  {
@@ -18887,6 +18864,10 @@
    [
     "BYL719",
     "code"
+   ],
+   [
+    "Vijoice",
+    "brand"
    ],
    [
     "Vijoyce",
@@ -19467,7 +19448,7 @@
   "n": 0
  },
  {
-  "id": "novartis.tisagen_lecleucel",
+  "id": "novartis.tisagenlecleucel",
   "co": "novartis",
   "name": "tisagen- lecleucel",
   "names": [
@@ -19480,6 +19461,7 @@
     "inn"
    ]
   ],
+  "drug": "tisagenlecleucel",
   "mech": "CD19 CAR-T",
   "mod": "cell",
   "areaId": "onc",
@@ -19681,20 +19663,6 @@
   ],
   "first": "2025-04-29",
   "last": "2026-10-27",
-  "n": 0
- },
- {
-  "id": "novartis.vijoice",
-  "co": "novartis",
-  "name": "Vijoice",
-  "names": [
-   [
-    "Vijoice",
-    "brand"
-   ]
-  ],
-  "first": "2025-04-29",
-  "last": "2025-04-29",
   "n": 0
  },
  {
@@ -20451,51 +20419,37 @@
   "n": 1
  },
  {
-  "id": "novo.nn9535",
+  "id": "novo.oral_semaglutide",
   "co": "novo",
-  "name": "NN9535",
+  "name": "oral semaglutide",
   "names": [
    [
     "NN9535",
     "code"
    ],
    [
-    "Semaglutide 2.0 mg diabetes",
-    "other"
-   ]
-  ],
-  "areaId": "meta",
-  "first": "2022-02-02",
-  "last": "2022-02-02",
-  "n": 1
- },
- {
-  "id": "novo.nn9536",
-  "co": "novo",
-  "name": "NN9536",
-  "names": [
-   [
     "NN9536",
     "code"
    ],
    [
-    "Semaglutide 2.4 mg obesity",
-    "other"
-   ]
-  ],
-  "areaId": "meta",
-  "first": "2022-02-02",
-  "last": "2022-02-02",
-  "n": 1
- },
- {
-  "id": "novo.nn9924",
-  "co": "novo",
-  "name": "NN9924",
-  "names": [
-   [
     "NN9924",
     "code"
+   ],
+   [
+    "Ozempic",
+    "brand"
+   ],
+   [
+    "Rybelsus",
+    "brand"
+   ],
+   [
+    "Semaglutide 2.0 mg diabetes",
+    "other"
+   ],
+   [
+    "Semaglutide 2.4 mg obesity",
+    "other"
    ],
    [
     "Semaglutide 25 mg",
@@ -20506,12 +20460,24 @@
     "other"
    ],
    [
+    "Wegovy",
+    "brand"
+   ],
+   [
     "Wegovy pill",
     "other"
    ],
    [
     "oral",
     "other"
+   ],
+   [
+    "oral semaglutide",
+    "inn"
+   ],
+   [
+    "semaglutide",
+    "inn"
    ]
   ],
   "areaId": "meta",
@@ -20693,26 +20659,6 @@
   "n": 0
  },
  {
-  "id": "novo.oral_semaglutide",
-  "co": "novo",
-  "name": "oral semaglutide",
-  "names": [
-   [
-    "Rybelsus",
-    "brand"
-   ],
-   [
-    "oral semaglutide",
-    "inn"
-   ]
-  ],
-  "drug": "oral_semaglutide",
-  "mod": "pep",
-  "first": "2024-11-06",
-  "last": "2026-11-04",
-  "n": 0
- },
- {
   "id": "novo.oral_semaglutide_14_mg",
   "co": "novo",
   "name": "oral semaglutide 14 mg",
@@ -20752,20 +20698,6 @@
   ],
   "first": "2024-01-31",
   "last": "2024-01-31",
-  "n": 0
- },
- {
-  "id": "novo.ozempic",
-  "co": "novo",
-  "name": "Ozempic",
-  "names": [
-   [
-    "Ozempic",
-    "brand"
-   ]
-  ],
-  "first": "2025-08-06",
-  "last": "2026-11-04",
   "n": 0
  },
  {
@@ -20838,22 +20770,6 @@
     "brand"
    ]
   ],
-  "first": "2026-02-04",
-  "last": "2026-02-04",
-  "n": 0
- },
- {
-  "id": "novo.semaglutide",
-  "co": "novo",
-  "name": "semaglutide",
-  "names": [
-   [
-    "semaglutide",
-    "inn"
-   ]
-  ],
-  "drug": "semaglutide",
-  "mod": "pep",
   "first": "2026-02-04",
   "last": "2026-02-04",
   "n": 0
@@ -20987,20 +20903,6 @@
   ],
   "first": "2026-02-03",
   "last": "2026-08-04",
-  "n": 0
- },
- {
-  "id": "novo.wegovy",
-  "co": "novo",
-  "name": "Wegovy",
-  "names": [
-   [
-    "Wegovy",
-    "brand"
-   ]
-  ],
-  "first": "2024-05-02",
-  "last": "2026-05-06",
   "n": 0
  },
  {
