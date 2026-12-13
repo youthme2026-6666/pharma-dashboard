@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>催化剂</title>
+<link rel="icon" href="data:,">
 <meta name="description" content="催化剂：以今天为界，左边已揭晓、右边待揭晓；时间是区间，精度与依据写明；同系试验、同机制、同一群病人、同一条揭晓链互相关联；按股票追踪">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
@@ -2154,10 +2155,16 @@ function drugEvents(id){ return EV.filter(e => e.drug === id).sort((a, b) => (a.
 const prodKeys = it => [it.n, it.en, it.m, ...String(it.n || '').split(/[（()）/]/)].map(nk).filter(okKey);
 const drugKeys = a => [a.n, (a.d || {}).en, ...(a.al || [])].map(nk).filter(okKey);
 const xaKeys = x => [x.n, x.g, ...(x.al || [])].map(nk).filter(okKey);
-function prodDrug(t, it){ const ks = prodKeys(it); return coAssets(t).find(a => drugKeys(a).some(x => ks.includes(x))); }
-function prodXa(t, it){ const ks = prodKeys(it); return coXAssets(t).find(x => xaKeys(x).some(k => ks.includes(k))); }
-function drugProd(F, a){ if (!F || !F.prod) return null; const ks = drugKeys(a); return ks.length ? F.prod.items.find(it => prodKeys(it).some(x => ks.includes(x))) : null; }
-function xaProd(F, x){ if (!F || !F.prod) return null; const ks = xaKeys(x); return ks.length ? F.prod.items.find(it => prodKeys(it).some(k => ks.includes(k))) : null; }
+function sameProduct(it, a, names){
+  if ('mid' in it) return !!it.mid && it.mid === a.mid;
+  // Legacy, single-name snapshots only. No splitting combinations.
+  return !/[+＋/、]/.test(it.en || it.n) && names.includes(nk(it.en || it.n));
+}
+function only(items){ return items.length === 1 ? items[0] : null; }
+function prodDrug(t, it){ return only(coAssets(t).filter(a => sameProduct(it, a, drugKeys(a)))); }
+function prodXa(t, it){ return only(coXAssets(t).filter(a => sameProduct(it, a, xaKeys(a)))); }
+function drugProducts(F, a){ return (F?.prod?.items || []).filter(it => sameProduct(it, a, drugKeys(a))); }
+function xaProd(F, x){ return only((F?.prod?.items || []).filter(it => sameProduct(it, x, xaKeys(x)))); }
 function coTabBtn(k, nm){ return el('button', { role: 'tab', 'aria-selected': (S.cot || 'ov') === k, 'data-co-tab': k, onclick: () => { S.cot = k; S.cod = null; writeHash(); coPanel(); } }, nm); }
 function coGo(k, id){ S.cod = { k, id }; CO.pushed = true; writeHash(true); coPanel(); const c = $('#card'); if (c) c.scrollTop = 0; }
 function coBack(){ if (CO.pushed) { CO.pushed = false; history.back(); return; } S.cod = null; writeHash(); coPanel(); }
@@ -2409,8 +2416,7 @@ function coDetail(box, id, t, f, F){
   box.append(el('div', { class: 'sec' }, `已揭晓（${past.length}）`));
   if (past.length) for (const e of past.slice(0, 12)) { box.append(evRow(e)); if (e.rk && RESULTS[e.rk]) box.append(el('button', { class: 'openr ghost', onclick: () => openResult(e.rk) }, '结果页 →')); }
   else box.append(empty('没有登记已揭晓的读出或审批'));
-  const it = drugProd(F, a);
-  if (it) { box.append(el('div', { class: 'sec' }, '销售额'), el('button', { class: 'crow coprow', 'data-co-prod': it.m, onclick: () => coGo('p', it.m) }, el('span', { class: 'cn' }, it.n), el('span', { class: 'num' }, money(it.v[it.v.length - 1], F.ccy)), el('span', { class: 'num' }, pct(lastYoy(it.v, finN(F)))), el('span', { class: 'num' }, '→'))); }
+  for (const it of drugProducts(F, a)) { box.append(el('div', { class: 'sec' }, '销售额'), el('button', { class: 'crow coprow', 'data-co-prod': it.m, onclick: () => coGo('p', it.m) }, el('span', { class: 'cn' }, it.n), el('span', { class: 'num' }, money(it.v[it.v.length - 1], F.ccy)), el('span', { class: 'num' }, pct(lastYoy(it.v, finN(F)))), el('span', { class: 'num' }, '→'))); }
 }
 function selectCo(id){
   const was = !!S.co; S.co = id; S.cot = 'ov'; S.cod = null; CO.pushed = false; writeHash();
