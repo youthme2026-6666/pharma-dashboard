@@ -14,6 +14,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+from master.catalog import Catalog
+from master.m import export as export_registry, put
+from .company_modules import prepare
 
 from ..pipeline.site import build_site as build_deep_page
 from . import registry as RG
@@ -141,6 +146,15 @@ def build(root, out_dir, reg, updated, data_root=None):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
     glossary = load_glossary(root)
+    catalog = None
+    # The finance-only checkout can be built without the optional research modules.
+    if (Path(root) / "master").is_dir():
+        catalog = Catalog(root).add_sales(data_root)
+        errors = catalog.check()
+        if errors:
+            raise ValueError("主数据校验失败 %s" % errors[:3])
+        export_registry(catalog, Path(out_dir) / "master")
+    modules = []
     pages, total, problems, linked = [], 0, [], set()
     try:
         funding, funding_common = FD.load_funding(root)
@@ -166,12 +180,16 @@ def build(root, out_dir, reg, updated, data_root=None):
             hub = ("../../hub/#" + hub_keys[co["id"]]) if co["id"] in hub_keys else None
             funds = FD.page_rows(src, FD.match(co, funding, funding_common), funding_common)
             if co["source"] == "lilly_deep":
-                info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary, hub=hub, funds=funds)
+                disclosure = {"currency": co["currency"], "cik": str(int(co["sec_cik"])), "filings": PG.company_data(src)}
+                info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
+                                       hub=hub, funds=funds, disclosure=disclosure)
             else:
                 page = company_page(src, co, glossary)
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
                                        company=page, hub=hub, funds=funds)
                 problems += ["%s：%s" % (co["id"], w) for w in page.get("warnings", [])]
+            if catalog:
+                modules.append(prepare(root, page_dir, src, co, catalog))
         except Exception as ex:  # noqa: BLE001 — 一家公司的页面出错不影响其他公司
             if os.path.isdir(page_dir):
                 shutil.rmtree(page_dir)
@@ -185,6 +203,8 @@ def build(root, out_dir, reg, updated, data_root=None):
         for fn in ("income.csv", "balance.csv", "cashflow.csv", "segments.csv", "events.json", "meta.json"):
             if os.path.exists(os.path.join(src, fn)):
                 copy_download(os.path.join(src, fn), os.path.join(dl, fn))
+    if catalog:
+        put(Path(out_dir) / "master/companies.json", modules)
     features = []
     try:
         doc = PG.render_compare(root, reg, data_root, glossary, updated, currency_yi, {cid: "../c/%s/" % cid for cid in linked})
@@ -213,7 +233,7 @@ def build(root, out_dir, reg, updated, data_root=None):
         total += pyr["bytes"]
         features.append(PYRAMID_LINK)
         have.update(("hub_m_pyr", "hub_m_pipe"))       # 公司管线在金字塔里（#pl-公司）
-    cat = copy_catalyst(root, out_dir)
+    cat = copy_catalyst(root, out_dir, catalog)
     if cat.get("error"):
         problems.append("临床催化剂没有放上网站：%s" % cat["error"])
     elif cat:
@@ -222,6 +242,15 @@ def build(root, out_dir, reg, updated, data_root=None):
         features.append(CATALYST_LINK)
     if idx:
         try:
+            for entity in idx["entities"].values() if catalog else ():
+                module = {"co": "pyramid_companies", "drug": "pyramid_drugs", "tgt": "targets", "dis": "diseases"}.get(entity["k"])
+                mid = catalog.maps.get(module, {}).get(entity["id"])
+                if not mid:
+                    continue
+                entity["mid"] = mid
+                aliases = [a["text"] for a in catalog.names_for(mid)]
+                aliases += [a["text"] for a in catalog.objects[mid]["names"] if a["status"] == "verified"]
+                entity["al"] = list(dict.fromkeys(entity.get("al", []) + aliases))
             doc = HB.render_hub(root, idx, glossary, updated, CURRENCY_YI, STATUS, have)
         except Exception as ex:  # noqa: BLE001
             problems.append("全景页没有生成：%s" % ex)
@@ -232,7 +261,7 @@ def build(root, out_dir, reg, updated, data_root=None):
             pages.append("hub/index.html")
             total += len(doc.encode("utf-8"))
             features.insert(0, HUB_LINK)
-    sr = SEARCH.build(root, os.path.join(out_dir, "search"), data_root=data_root)
+    sr = SEARCH.build(root, os.path.join(out_dir, "search"), data_root=data_root, catalog=catalog)
     if sr.get("error"):
         problems.append("检索页没有生成：%s" % sr["error"])
     else:
@@ -254,7 +283,7 @@ def build(root, out_dir, reg, updated, data_root=None):
 CATALYST_FILES = ("index.html", "catalysts.json")
 
 
-def copy_catalyst(root, out_dir):
+def copy_catalyst(root, out_dir, catalog=None):
     """把 catalyst/dist/site/ 的两个文件复制到 _site/catalyst/。页面由催化剂自己的工作流（catalyst-daily.yml）
     或维护会话用 cat.py build 生成、核对通过后提交；这里不重新生成，没有就不放（返回 {}）。"""
     src = os.path.join(root, "catalyst", "dist", "site")
@@ -269,6 +298,20 @@ def copy_catalyst(root, out_dir):
     for f in CATALYST_FILES:
         shutil.copyfile(os.path.join(src, f), os.path.join(dst, f))
         size += os.path.getsize(os.path.join(dst, f))
+    if catalog:
+        from catalyst import cat
+        from master.bridge import connect_catalyst
+        data = json.loads((Path(dst) / "catalysts.json").read_text(encoding="utf8"))
+        for t in data["tickers"]:
+            if t.get("dash"):
+                fresh = cat.dashboard_fin(root, t["dash"])
+                if fresh:
+                    data["fin"][t["id"]] = fresh
+        connect_catalyst(data, catalog)
+        (Path(dst) / "catalysts.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+        template = (Path(root) / "catalyst/web/template.html").read_text(encoding="utf8")
+        (Path(dst) / "index.html").write_text(template.replace("/*__CAT_DATA__*/null", "null"), encoding="utf8")
+        size = sum((Path(dst) / f).stat().st_size for f in CATALYST_FILES)
     return {"bytes": size}
 
 

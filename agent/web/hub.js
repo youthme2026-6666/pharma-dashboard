@@ -15,14 +15,15 @@
   const draw = n => document.querySelector(`[data-draw="${n}"]`);
 
   /* ---------- 搜索 ---------- */
+  const compact = s => s.normalize('NFKC').toLowerCase().replace(/[\s‐‑–—_®™-]/g,'');
   const LIST = Object.keys(E).map(k => {
     const e = E[k];
-    return { k, e, hay: [e.n, e.en, e.id].concat(e.al || []).filter(Boolean).join(' ').toLowerCase(), cov: e.mods.length };
+    return { k, e, hay: [e.n, e.en, e.id, e.mid].concat(e.al || []).filter(Boolean).join(' ').toLowerCase(), cov: e.mods.length };
   });
   const S = { q: '', kind: '', key: null };
   function results() {
     const q = S.q.trim().toLowerCase();
-    let r = LIST.filter(x => (!S.kind || x.e.k === S.kind) && (!q || x.hay.includes(q)));
+    let r = LIST.filter(x => (!S.kind || x.e.k === S.kind) && (!q || x.hay.includes(q) || compact(x.hay).includes(compact(q))));
     const score = x => {
       if (!q) return 0;
       const n = (x.e.n || '').toLowerCase(), en = (x.e.en || '').toLowerCase();

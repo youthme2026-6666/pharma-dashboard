@@ -31,6 +31,14 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(ROOT)
+if os.path.exists(os.path.join(REPO, "master", "bridge.py")):
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    from master.bridge import LegacyDrugs, connect_catalyst
+    from agent.core.segment_names import public_zh, public_en
+else:
+    LegacyDrugs = None
 D = lambda *p: os.path.join(ROOT, *p)
 VERSION = "1.0.0"
 
@@ -1337,6 +1345,10 @@ def asset_aliases(cx, t, assets):
     药物库按通用名（tirzepatide、nivolumab），页面靠这些别名把产品和药连起来。写进每个资产的 al。"""
     cos = list(t.get("pyr") or []) + sorted(c for c, tid in cx.co2t.items() if tid == t["id"] and c not in (t.get("pyr") or []))
     by = {a["id"]: a for a in assets}
+    if LegacyDrugs:
+        master = LegacyDrugs("catalyst_drugs", by)
+        for did, a in by.items():
+            a["al"] = master.names(did)
     for c in cos:
         for x in (cx.coassets.get(c) or {}).get("a", []):
             a = by.get(x.get("drug"))
@@ -1512,6 +1524,9 @@ def cmd_build(args):
     cx = Ctx(args.today)
     ev = assemble(cx)
     data = to_json(cx, ev)
+    if LegacyDrugs:
+        from master.catalog import Catalog
+        connect_catalyst(data, Catalog(REPO).add_sales(os.path.join(REPO, "data")))
     os.makedirs(D("dist"), exist_ok=True)
     save("dist/catalysts.json", data, indent=None)
     tpl = open(D("web/template.html"), encoding="utf-8").read()
@@ -1808,7 +1823,16 @@ def dashboard_fin(repo, dash):
            "src": rows[-1].get("source")}
     seg = _csv(os.path.join(d, "segments.csv"))
     ends = [r["period_end"] for r in rows]
-    for axis, label in (("product", "产品"), ("segment", "业务分部")):
+    if LegacyDrugs:
+        for row in seg:
+            row["name_zh"] = public_zh(row)
+            row["name_en"] = public_en(row)
+    elif any(r.get("axis") == "product" and (r.get("source") or "").startswith("SEC ") for r in seg):
+        for row in seg:
+            if row.get("axis") == "product" and (row.get("source") or "").startswith("SEC "):
+                row["name_zh"] = ""
+    axes = (("product", "产品"),) if any(r.get("axis") == "product" and r.get("value") for r in seg) else (("segment", "业务分部"),)
+    for axis, label in axes:
         xs = [r for r in seg if r.get("axis") == axis and r["period_end"] in ends and r.get("months") == rows[-1].get("months")]
         if not xs:
             continue
@@ -1820,7 +1844,7 @@ def dashboard_fin(repo, dash):
         for months, per2 in (("6", "H"), ("12", "Y")):
             if months == rows[-1].get("months"):
                 continue
-            for axis, label in (("product", "产品"), ("segment", "业务分部")):
+            for axis, label in axes:
                 xs = [r for r in seg if r.get("axis") == axis and r.get("months") == months]
                 if not xs:
                     continue

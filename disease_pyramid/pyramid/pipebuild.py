@@ -374,7 +374,7 @@ def build(db, root, rules=None):
                 keys.append(k)
                 seen_names[(d['co'], k)][n] += 1
                 uf.find((d['co'], k))
-                dr = R.drug(n)[0]
+                dr = R.drug(n, company=d['co'])[0]
                 if dr:
                     name_drug[(d['co'], k)].add(dr)
                 fl = first_last.setdefault((d['co'], k), [d['date'], d['date']])

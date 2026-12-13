@@ -54,168 +54,150 @@ dash.calc('kpi', {
   },
 });
 
-dash.calc('area_p', {
-  title: '治疗领域收入',
-  description: '把分产品收入按治疗领域加总（百万美元）：季度值，以及按自然年加总的年度值；附美国与国际收入（领域里有产品只披露合计时留空）、占比，以及与去年同期（年度只比较相同季度）和上一季度的变化。',
-  inputs: ['product_revenue'],
-  fn: (product_revenue) => {
-    const sums = new Map(), totals = new Map();
+// 所有产品图共用期间与比较基数。原生全年、半年、季度分别存放，不把年度数据摊进单季。
+dash.calc('product_metrics', {
+  title: '产品与分组收入',
+  description: '优先用原生全年数据。仅在没有全年记录且各期连续时按同一频率合计，年初至今与利润表月数一致。同比基数取上年同一期间，缺期不填零；占比用同一期间的总营收。',
+  inputs: ['product_revenue', 'income_annual'],
+  fn: (product_revenue, income_annual) => {
+    const num = (v) => (v == null || v === '' ? null : Number(v));
+    const amount = (v) => Math.round(v * 1000) / 1000;
+    const ratio = (v, base) => (base > 0 ? Math.round(v / base * 10000) / 10000 : null);
+    const rate = (v, base) => (v >= 0 && base > 0 ? ratio(v - base, base) : null);
+    const lastYear = (p) => String(Number(p.slice(0, 4)) - 1) + p.slice(4);
+    const previous = (p) => (p.endsWith('1') ? lastYear(p).slice(0, 5) + (p[4] === 'H' ? '2' : '4') : p.slice(0, 5) + (Number(p[5]) - 1));
+    const raw = new Map();
     for (const r of product_revenue) {
-      const key = `${r.quarter}|${r.area}`;
-      const s = sums.get(key) || { total: 0, us: 0, intl: 0, split: true };
-      s.total += Number(r.total);
-      if (r.us == null || r.us === '' || r.intl == null || r.intl === '') s.split = false;
-      else { s.us += Number(r.us); s.intl += Number(r.intl); }
-      sums.set(key, s);
-      totals.set(r.quarter, (totals.get(r.quarter) || 0) + Number(r.total));
+      if (r.placeholder || num(r.total) == null) continue;
+      const p = String(r.quarter);
+      if (!raw.has(p)) raw.set(p, []);
+      raw.get(p).push(r);
     }
-    const quarters = [...totals.keys()].sort(), areas = [...new Set(product_revenue.map((r) => r.area))];
-    const r1 = (x) => Math.round(x * 10) / 10, r4 = (x) => Math.round(x * 10000) / 10000;
-    const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
-    const prevQ = (q) => (q.endsWith('H1') ? Number(q.slice(0, 4)) - 1 + 'H2' : q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
-    const rate = (t, b) => (b != null && b > 0 && t >= 0 ? r4(t / b - 1) : null);
-    const out = [];
-    for (const q of quarters) for (const area of areas) {
-      const s = sums.get(`${q}|${area}`);
-      if (!s) continue;
-      const py = sums.get(`${lastYear(q)}|${area}`), pq = sums.get(`${prevQ(q)}|${area}`);
-      out.push({ period: q, kind: 'q', quarters: 1, area, total: r1(s.total), us: s.split ? r1(s.us) : null, intl: s.split ? r1(s.intl) : null, share: r4(s.total / totals.get(q)), delta: py ? r1(s.total - py.total) : null, yoy: rate(s.total, py ? py.total : null), qoq: rate(s.total, pq ? pq.total : null) });
-    }
-    for (const y of [...new Set(quarters.map((q) => q.slice(0, 4)))]) {
-      const qs = quarters.filter((q) => q.startsWith(y)), base = qs.map(lastYear), hasBase = base.every((q) => totals.has(q));
-      const yearTotal = qs.reduce((a, q) => a + totals.get(q), 0);
-      const sum = (list, area) => list.reduce((a, q) => {
-        const s = sums.get(`${q}|${area}`);
-        return s ? { total: a.total + s.total, us: a.us + s.us, intl: a.intl + s.intl, n: a.n + 1, split: a.split && s.split } : a;
-      }, { total: 0, us: 0, intl: 0, n: 0, split: true });
-      for (const area of areas) {
-        const c = sum(qs, area);
-        if (!c.n) continue;
-        const b = hasBase ? sum(base, area) : null;
-        out.push({ period: y, kind: 'y', quarters: qs.length, area, total: r1(c.total), us: c.split ? r1(c.us) : null, intl: c.split ? r1(c.intl) : null, share: r4(c.total / yearTotal), delta: b ? r1(c.total - b.total) : null, yoy: b ? rate(c.total, b.total) : null, qoq: null });
+    const periods = [...raw.keys()].sort();
+    const parts = periods.filter((p) => p.length > 4);
+    const native = parts.some((p) => p[4] === 'Q') ? 'Q' : 'H';
+    const span = (ps) => ps.length * (ps[0].length === 4 ? 12 : ps[0][4] === 'Q' ? 3 : 6);
+    const ytd = new Map();
+    for (const r of income_annual) ytd.set(String(r.year), Math.max(ytd.get(String(r.year)) || 0, Number(r.months)));
+    const windows = new Map(periods.map((p) => [p, [p]]));
+    for (const y of new Set(parts.map((p) => p.slice(0, 4)))) {
+      if (raw.has(y)) continue;
+      // 一年同时有季度和半年记录时，至多选一套连续覆盖的期间。
+      for (const fp of ['Q', 'H']) {
+        const ps = parts.filter((p) => p.startsWith(y + fp));
+        if (!ps.length || !ps.every((p, i) => p === y + fp + (i + 1))) continue;
+        const months = span(ps);
+        if (months === 12 || ytd.get(y) === months) {
+          windows.set(y, ps);
+          break;
+        }
       }
     }
-    return out;
+
+    // 主要产品按最近四季、两个半年或最近全年排名，只纳入最近一期仍有记录的产品。
+    const recent = parts.length ? parts.filter((p) => p[4] === native).slice(native === 'Q' ? -4 : -2) : periods.slice(-1);
+    const live = new Set((raw.get(recent[recent.length - 1]) || []).map((r) => r.product));
+    const trailing = new Map();
+    for (const p of recent) for (const r of raw.get(p)) {
+      if (live.has(r.product) && !/^Other\b/i.test(r.product)) trailing.set(r.product, (trailing.get(r.product) || 0) + Number(r.total));
+    }
+    const top = [...trailing].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([p]) => p);
+    const groups = (ps) => {
+      if (!ps || !ps.every((p) => raw.has(p))) return new Map();
+      const map = new Map();
+      for (const p of ps) for (const r of raw.get(p)) {
+        const rank = top.indexOf(r.product);
+        const series = rank < 0 ? '其他产品' : r.product;
+        for (const [level, name] of [['product', r.product], ['area', r.area], ['series', series]]) {
+          const key = level + '|' + name;
+          const g = map.get(key) || { level, area: r.area, name, rank: rank < 0 ? top.length : rank, total: 0, us: 0, intl: 0, split: true, coverage: new Set() };
+          g.total += Number(r.total);
+          g.coverage.add(p.slice(4));
+          if (num(r.us) == null || num(r.intl) == null) g.split = false;
+          else { g.us += Number(r.us); g.intl += Number(r.intl); }
+          map.set(key, g);
+        }
+      }
+      return map;
+    };
+    const result = [];
+    for (const [period, ps] of windows) {
+      const annual = period.length === 4;
+      const months = span(ps);
+      const prior = annual && months === 12 ? windows.get(lastYear(period)) : ps.map(lastYear);
+      // 上年只有年初至今时，不能用它与完整年度相比。
+      const comparable = prior && span(prior) === months;
+      const py = groups(comparable ? prior : null);
+      const prev = groups(annual ? null : [previous(period)]);
+      // 礼来原始产品表已逐期核对合计。其余公司仅用原生同期利润表作分母，缺少时留空。
+      const denominators = ps.map((p) => {
+        const rows = raw.get(p);
+        return 'revenue' in rows[0] ? num(rows[0].revenue) : rows.reduce((a, r) => a + Number(r.total), 0);
+      });
+      const revenue = denominators.includes(null) ? null : amount(denominators.reduce((a, b) => a + b, 0));
+      for (const [key, g] of groups(ps)) {
+        const before = py.get(key), last = prev.get(key);
+        const partial = g.coverage.size !== ps.length;
+        const base = before && !partial && before.coverage.size === prior.length ? amount(before.total) : null;
+        const total = amount(g.total);
+        const kind = annual ? 'y' : period[4] === native ? 'q' : 'h';
+        const row = { period, kind, months, quarters: months / 3, total, revenue, partial,
+          us: g.split ? amount(g.us) : null, intl: g.split ? amount(g.intl) : null, share: ratio(total, revenue),
+          delta: base == null ? null : amount(total - base), yoy: rate(total, base), qoq: last ? rate(total, last.total) : null };
+        if (g.level === 'product') Object.assign(row, { product: g.name, area: g.area, total_yi: Math.round(total / 10) / 10 });
+        else if (g.level === 'area') row.area = g.area;
+        else Object.assign(row, { series: g.name, rank: g.rank });
+        result.push(row);
+      }
+    }
+    return result;
   },
+});
+
+dash.calc('area_p', {
+  title: '治疗领域收入',
+  description: '按公司披露的分组汇总产品收入。分组内有产品未拆分美国与国际收入时，该项留空。',
+  inputs: ['product_metrics'],
+  fn: (rows) => rows.filter((r) => r.product == null && r.area != null),
 });
 
 dash.calc('series_p', {
   title: '主要产品收入',
-  description: '最近四个季度收入最高的 8 个产品各自一组（只在最新季度仍单独披露的产品里选），其余产品（含各领域的“其他”）合并为“其他产品”：季度值和按自然年加总的年度值（百万美元），附占比与同比变化（年度只比较相同季度）。',
-  inputs: ['product_revenue'],
-  fn: (product_revenue) => {
-    const quarters = [...new Set(product_revenue.map((r) => r.quarter))].sort();
-    const recent = new Set(quarters.slice(-4)), ttm = new Map();
-    const live = new Set(product_revenue.filter((r) => r.quarter === quarters[quarters.length - 1]).map((r) => r.product));
-    for (const r of product_revenue) if (recent.has(r.quarter) && live.has(r.product) && !r.product.startsWith('Other')) ttm.set(r.product, (ttm.get(r.product) || 0) + Number(r.total));
-    const top = [...ttm.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map((e) => e[0]);
-    const names = [...top, '其他产品'];
-    const sums = new Map(), totals = new Map();
-    for (const r of product_revenue) {
-      const key = `${r.quarter}|${top.includes(r.product) ? r.product : '其他产品'}`;
-      sums.set(key, (sums.get(key) || 0) + Number(r.total));
-      totals.set(r.quarter, (totals.get(r.quarter) || 0) + Number(r.total));
-    }
-    const r1 = (x) => Math.round(x * 10) / 10, r4 = (x) => Math.round(x * 10000) / 10000;
-    const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
-    const out = [];
-    for (const q of quarters) {
-      const py = lastYear(q), hasPy = totals.has(py);
-      names.forEach((series, rank) => {
-        if (!sums.has(`${q}|${series}`) && !(hasPy && sums.has(`${py}|${series}`))) return;
-        const t = sums.get(`${q}|${series}`) || 0, p = sums.get(`${py}|${series}`) || 0;
-        out.push({ period: q, kind: 'q', quarters: 1, series, rank, total: r1(t), share: r4(t / totals.get(q)), delta: hasPy ? r1(t - p) : null, yoy: hasPy && p > 0 && t >= 0 ? r4(t / p - 1) : null });
-      });
-    }
-    for (const y of [...new Set(quarters.map((q) => q.slice(0, 4)))]) {
-      const qs = quarters.filter((q) => q.startsWith(y)), base = qs.map(lastYear), hasBase = base.every((q) => totals.has(q));
-      const yearTotal = qs.reduce((a, q) => a + totals.get(q), 0);
-      names.forEach((series, rank) => {
-        const sum = (list) => list.reduce((a, q) => a + (sums.get(`${q}|${series}`) || 0), 0);
-        if (!qs.some((q) => sums.has(`${q}|${series}`)) && !(hasBase && base.some((q) => sums.has(`${q}|${series}`)))) return;
-        const t = sum(qs), p = hasBase ? sum(base) : null;
-        out.push({ period: y, kind: 'y', quarters: qs.length, series, rank, total: r1(t), share: r4(t / yearTotal), delta: p == null ? null : r1(t - p), yoy: p != null && p > 0 && t >= 0 ? r4(t / p - 1) : null });
-      });
-    }
-    return out;
-  },
+  description: '最近四个季度、两个半年或最近全年收入最高且最近一期仍单列的八项，其余汇总为其他产品。',
+  inputs: ['product_metrics'],
+  fn: (rows) => rows.filter((r) => r.series != null),
 });
 
 dash.calc('product_p', {
   title: '产品收入',
-  description: '每个产品的季度收入和按自然年加总的年度收入（百万美元）、美国与国际收入（只披露合计的季度留空）、占总收入的比例，以及同比（年度只比较相同季度）和环比增速。',
-  inputs: ['product_revenue'],
-  fn: (product_revenue) => {
-    const totals = new Map(), byKey = new Map(), areaOf = new Map();
-    const num = (v) => (v === '' || v == null ? null : Number(v));
-    for (const r of product_revenue) {
-      totals.set(r.quarter, (totals.get(r.quarter) || 0) + Number(r.total));
-      byKey.set(`${r.quarter}|${r.product}`, { total: Number(r.total), us: num(r.us), intl: num(r.intl) });
-      areaOf.set(r.product, r.area);
-    }
-    const quarters = [...totals.keys()].sort();
-    const r1 = (x) => Math.round(x * 10) / 10, r4 = (x) => Math.round(x * 10000) / 10000;
-    const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
-    const prevQ = (q) => (q.endsWith('H1') ? Number(q.slice(0, 4)) - 1 + 'H2' : q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
-    const rate = (t, p) => (p != null && p > 0 && t >= 0 ? r4(t / p - 1) : null);
-    const out = product_revenue.map((r) => {
-      const t = Number(r.total), py = byKey.get(`${lastYear(r.quarter)}|${r.product}`), pq = byKey.get(`${prevQ(r.quarter)}|${r.product}`);
-      return { period: r.quarter, kind: 'q', area: r.area, product: r.product, total: t, us: num(r.us), intl: num(r.intl), total_yi: Math.round(t / 10) / 10, share: r4(t / totals.get(r.quarter)), yoy: rate(t, py ? py.total : null), qoq: rate(t, pq ? pq.total : null) };
-    });
-    for (const y of [...new Set(quarters.map((q) => q.slice(0, 4)))]) {
-      const qs = quarters.filter((q) => q.startsWith(y)), base = qs.map(lastYear), hasBase = base.every((q) => totals.has(q));
-      const yearTotal = qs.reduce((a, q) => a + totals.get(q), 0);
-      for (const product of areaOf.keys()) {
-        const got = qs.map((q) => byKey.get(`${q}|${product}`)).filter(Boolean);
-        if (!got.length) continue;
-        const t = r1(got.reduce((a, v) => a + v.total, 0));
-        const prior = hasBase ? base.map((q) => byKey.get(`${q}|${product}`)).filter(Boolean) : [];
-        const p = prior.length ? prior.reduce((a, v) => a + v.total, 0) : null;
-        const split = got.every((v) => v.us != null && v.intl != null);
-        out.push({ period: y, kind: 'y', area: areaOf.get(product), product, total: t, us: split ? r1(got.reduce((a, v) => a + v.us, 0)) : null, intl: split ? r1(got.reduce((a, v) => a + v.intl, 0)) : null, total_yi: Math.round(t / 10) / 10, share: r4(t / yearTotal), yoy: rate(t, p), qoq: null });
-      }
-    }
-    return out;
-  },
+  description: '原生产品收入、全年或年初至今合计，占同期总营收比例及同比、环比增速。部分期间单列的产品仅合计已列收入。',
+  inputs: ['product_metrics'],
+  fn: (rows) => rows.filter((r) => r.product != null),
 });
 
 dash.calc('mix_p', {
   title: '收入结构',
-  description: '每个季度和年度：美国收入占总收入的比例，以及重点产品的合计收入（亿美元）和占比。重点产品：数据里有替尔泊肽（Mounjaro 与 Zepbound）时取这两个产品（礼来）；否则取最近四个季度收入最高的单个产品（名字以 Other 开头的“其他”项除外）。美国收入按产品加总；某个期间有产品只披露合计时，改用分地区收入里的美国收入。',
-  inputs: ['product_revenue', 'price_volume'],
-  fn: (product_revenue, price_volume) => {
+  description: '礼来汇总 Mounjaro 与 Zepbound，其他公司取所选期间收入最高的单列产品。占比分母为同期总营收。',
+  inputs: ['product_p', 'price_volume'],
+  fn: (rows, price_volume) => {
     const usRev = new Map();
     for (const r of price_volume) if (r.region === 'U.S.' && r.revenue != null && r.revenue !== '') usRev.set(r.quarter, Number(r.revenue));
-    const TIRZ = ['Mounjaro', 'Zepbound'];
-    let focus = TIRZ.filter((p) => product_revenue.some((r) => r.product === p)), focusName = '替尔泊肽';
-    if (!focus.length) {
-      const quarters = [...new Set(product_revenue.map((r) => r.quarter))].sort(), recent = new Set(quarters.slice(-4)), ttm = new Map();
-      for (const r of product_revenue) if (recent.has(r.quarter) && !r.product.startsWith('Other')) ttm.set(r.product, (ttm.get(r.product) || 0) + Number(r.total));
-      const top = [...ttm.entries()].sort((a, b) => b[1] - a[1])[0];
-      focus = top ? [top[0]] : [];
-      focusName = top ? top[0] : null;
+    const tirz = ['Mounjaro', 'Zepbound'];
+    const lilly = tirz.every((p) => rows.some((r) => r.product === p));
+    const by = new Map();
+    for (const r of rows) {
+      if (!by.has(r.period)) by.set(r.period, []);
+      by.get(r.period).push(r);
     }
-    const m = new Map();
-    const add = (period, kind, r) => {
-      const s = m.get(period) || { period, kind, total: 0, us: 0, focus: 0, split: true, qs: new Set() };
-      const t = Number(r.total);
-      s.total += t; s.qs.add(r.quarter);
-      if (r.us == null || r.us === '') s.split = false;
-      else s.us += Number(r.us);
-      if (focus.includes(r.product)) s.focus += t;
-      m.set(period, s);
-    };
-    for (const r of product_revenue) {
-      add(r.quarter, 'q', r);
-      add(r.quarter.slice(0, 4), 'y', r);
-    }
-    const r4 = (x) => Math.round(x * 10000) / 10000;
-    return [...m.values()].map((s) => {
-      const qs = [...s.qs];
-      const us = s.split ? s.us : qs.every((q) => usRev.has(q)) ? qs.reduce((a, q) => a + usRev.get(q), 0) : null;
-      const yi = Math.round(s.focus / 10) / 10, share = r4(s.focus / s.total);
-      // tirz_* 是礼来页面原有的字段名，保留；focus_* 对所有公司通用
-      return { period: s.period, kind: s.kind, us_share: us == null ? null : r4(us / s.total), tirz_yi: yi, tirz_share: share, focus_name: focusName, focus_yi: yi, focus_share: share };
+    return [...by].map(([period, here]) => {
+      const { kind, revenue } = here[0];
+      const focus = lilly ? here.filter((r) => tirz.includes(r.product)) :
+        here.filter((r) => !/^Other\b/i.test(r.product)).sort((a, b) => b.total - a.total).slice(0, 1);
+      const total = focus.length ? focus.reduce((v, r) => v + r.total, 0) : null;
+      const us = here.every((r) => r.us != null) ? here.reduce((v, r) => v + r.us, 0) : usRev.get(period);
+      const ratio = (v) => (v == null || !(revenue > 0) ? null : Math.round(v / revenue * 10000) / 10000);
+      const yi = total == null ? null : Math.round(total / 10) / 10, share = ratio(total);
+      return { period, kind, us_share: ratio(us), tirz_yi: yi, tirz_share: share, focus_name: lilly ? '替尔泊肽' : focus.length ? focus[0].product : null, focus_yi: yi, focus_share: share };
     });
   },
 });
@@ -314,8 +296,9 @@ dash.calc('is_lines', {
 dash.calc('bs_kpi', {
   title: '资产负债表核心指标',
   description: '每个季度末（年度取年末，当年未满四个季度时取最近一个季度末）的总资产、现金及短期投资、有息负债（短期借款加长期债务；没有拆分时用公司披露的债务合计 total_debt）、净负债、股东权益（亿美元），资产负债率、流动比率，以及与去年同期相比的变化；liab_ratio_pp 是资产负债率变化的百分点。没披露的项目留空。',
-  inputs: ['balance_sheet'],
-  fn: (balance_sheet) => {
+  inputs: ['balance_sheet', 'income_annual'],
+  fn: (balance_sheet, income_annual = []) => {
+    const ends = new Map(income_annual.map((r) => [String(r.year), r.period_end]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))));
     const rows = [...balance_sheet].sort((a, b) => (a.quarter < b.quarter ? -1 : 1));
     const byQ = new Map(rows.map((r) => [r.quarter, r]));
     const v = (r, k) => (r[k] == null || r[k] === '' ? null : Number(r[k]));
@@ -347,7 +330,8 @@ dash.calc('bs_kpi', {
     const out = rows.map((r) => build(r.quarter, 'q', r.quarter));
     for (const y of [...new Set(rows.map((r) => r.quarter.slice(0, 4)))]) {
       const qs = rows.filter((r) => r.quarter.startsWith(y)).map((r) => r.quarter);
-      out.push(build(y, 'y', qs[qs.length - 1]));
+      const q = qs[qs.length - 1];
+      if (!ends.get(y) || ends.get(y) === byQ.get(q).period_end) out.push(build(y, 'y', q));
     }
     return out;
   },
@@ -356,8 +340,9 @@ dash.calc('bs_kpi', {
 dash.calc('bs_lines', {
   title: '资产负债表逐项对比',
   description: '资产负债表各项在每个季度末（年度取年末，当年未满四个季度时取最近一个季度末）的金额（百万美元）、占总资产的比例，以及与去年同期、上一季度末相比的变化率；非流动资产、非流动负债由合计数相减得出。公司没有单独披露的项目不列出。',
-  inputs: ['balance_sheet'],
-  fn: (balance_sheet) => {
+  inputs: ['balance_sheet', 'income_annual'],
+  fn: (balance_sheet, income_annual = []) => {
+    const ends = new Map(income_annual.map((r) => [String(r.year), r.period_end]).sort((a, b) => String(a[1]).localeCompare(String(b[1]))));
     const lines = ['cash_and_sti', 'accounts_receivable', 'inventories', 'other_current_assets', 'total_current_assets', 'investments', 'goodwill_intangibles', 'ppe', 'other_noncurrent_assets', 'noncurrent_assets', 'total_assets', 'short_term_debt', 'accounts_payable', 'sales_rebates', 'other_current_liabilities', 'total_current_liabilities', 'long_term_debt', 'other_noncurrent_liabilities', 'noncurrent_liabilities', 'total_liabilities', 'temporary_equity', 'total_equity', 'total_liabilities_equity'];
     const raw = (r, k) => (r[k] == null || r[k] === '' ? null : Number(r[k]));
     const diff = (a, b) => (a == null || b == null ? null : a - b);
@@ -381,7 +366,8 @@ dash.calc('bs_lines', {
     rows.forEach((r) => emit(r.quarter, 'q', r.quarter, true));
     for (const y of [...new Set(rows.map((r) => r.quarter.slice(0, 4)))]) {
       const qs = rows.filter((r) => r.quarter.startsWith(y)).map((r) => r.quarter);
-      emit(y, 'y', qs[qs.length - 1], false);
+      const q = qs[qs.length - 1];
+      if (!ends.get(y) || ends.get(y) === byQ.get(q).period_end) emit(y, 'y', q, false);
     }
     return out;
   },

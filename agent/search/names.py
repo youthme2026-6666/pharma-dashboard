@@ -1,6 +1,6 @@
-"""检索用的名录（临时版）：把各模块里同一个药、公司、疾病、靶点、试验的所有叫法收成一张表。
+"""检索用的主数据适配层：把各模块里同一个药、公司、疾病、靶点、试验的所有叫法收成一张表。
 
-这是统一对象表（主数据）建好之前的过渡做法：只读各模块已经导出的数据，不写它们的 data/：
+保留旧链接与搜索变体。正式名称与跨模块匹配在 master/catalog.py 核验。
 - 催化剂：catalyst/dist/site/catalysts.json（cat.py 生成）
 - 疾病金字塔：disease_pyramid/data/*.json（只读）
 - 财务看板：companies/registry.json、data/<公司>/segments.csv
@@ -15,6 +15,7 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+from pathlib import Path
 
 GREEK = {"α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "κ": "kappa", "λ": "lambda", "μ": "mu", "ω": "omega"}
 PUNCT = re.compile(r"[\s\-‐-―_.,·・/\\()（）\[\]【】'’‘\"“”:：;；+®™©*、，。]+")
@@ -206,17 +207,33 @@ def latin_type(s):
     return "name_en"
 
 
-def build(root, seed_path=None):
+def build(root, seed_path=None, catalog=None):
     L = Lexicon()
     cat = load(os.path.join(root, "catalyst/dist/site/catalysts.json"))
     pyr = lambda f: load(os.path.join(root, "disease_pyramid/data", f))
     reg = load(os.path.join(root, "companies/registry.json"))
-    links = load(os.path.join(root, "disease_pyramid/config/dashboard_links.json"))["companies"]
+    # 旧配置仅用于识别曾经发过的检索编号，不能覆盖主数据的合并或拆分决定。
+    old_links = load(os.path.join(root, "disease_pyramid/config/dashboard_links.json"))["companies"]
+    if catalog is None:
+        # 独立命令也必须走相同的主数据规则；registry 本身复用本文件的 key()。
+        from master.registry import collect
+        objects, maps, _ = collect(Path(root))
+    else:
+        objects, maps = catalog.objects, catalog.maps
 
-    # ---- 公司：看板 id 优先，其次催化剂代码，其次金字塔 id ----
+    def company(module, old, legacy, zh, en, had_legacy=True, **meta):
+        mid = maps[module].get(old)
+        # 旧公司组（如 Illumina / MGI）仍有独立检索入口，不沿用指向单家看板的导航链接。
+        cid = mid[3:] if mid else legacy
+        entry = L.add("co", cid, zh, en, mid=mid, **meta)
+        if had_legacy and mid and cid != legacy:
+            L.redirect["co:" + legacy] = entry["eid"]
+        return entry
+
+    # ---- 公司：先按主数据对照，再挂每个模块本来的链接 ----
     tick2co = {}
     for c in reg["companies"]:
-        e = L.add("co", c["id"], c.get("name_zh"), c.get("name_en"), region=c.get("region"))
+        e = company("dashboard", c["id"], c["id"], c.get("name_zh"), c.get("name_en"), region=c.get("region"))
         L.alias(e, c.get("name_zh"), "name_zh", "看板:registry")
         L.alias(e, c.get("name_en"), "name_en", "看板:registry")
         for li in c.get("listings", []):
@@ -224,25 +241,36 @@ def build(root, seed_path=None):
                 L.alias(e, v, vt, "看板:registry")
         e["links"]["dash"] = c["id"]
     for t in cat["tickers"]:
-        cid = t.get("dash") or ("t-" + t["id"].lower())
-        e = L.add("co", cid, t.get("name"), t.get("en"))
+        e = company("catalyst_companies", t["id"], "t-" + t["id"].lower(), t.get("name"), t.get("en"),
+                    had_legacy=not t.get("dash"))
         L.alias(e, t.get("name"), "name_zh" if is_cjk(t.get("name")) else "name_en", "催化剂:tickers")
         L.alias(e, t.get("en"), "name_en", "催化剂:tickers")
         L.alias(e, t["id"], "ticker", "催化剂:tickers")
-        for code in re.split(r"[,/ ]+", t.get("codes") or ""):
+        # “AZN（纳斯达克 · 伦敦）”里的交易所或城市名不属于股票代码。
+        codes = re.sub(r"[（(][^()（）]*[）)]", "", t.get("codes") or "")
+        for code in re.split(r"[,/·\s]+", codes):
             if code:
                 L.alias(e, code, "ticker", "催化剂:tickers")
         e["links"]["cat"] = t["id"]
         tick2co[t["id"]] = e["eid"]
     pyr_co = {}
     for c in pyr("companies.json"):
-        dash = links.get(c["id"])
-        cid = dash or ("p-" + c["id"])
-        e = L.add("co", cid, c.get("name"), c.get("en"))
+        e = company("pyramid_companies", c["id"], "p-" + c["id"], c.get("name"), c.get("en"),
+                    had_legacy=c["id"] not in old_links)
         L.alias(e, c.get("name"), "name_zh" if is_cjk(c.get("name")) else "name_en", "金字塔:companies")
         L.alias(e, c.get("en"), "name_en", "金字塔:companies")
         e["links"]["pyr"] = c["id"]
         pyr_co[c["id"]] = e["eid"]
+
+    for e in L.ent.values():
+        if not e.get("mid"):
+            continue
+        for name in objects[e["mid"]]["names"]:
+            # 候选叫法只供搜索。Merck / 默克等歧义词同时列出两个对象，不能首选其一。
+            if name["source"] == "agent/search/aliases_pending.json":
+                continue  # apply_seed 根据 seed_path 单独处理
+            src = "主数据:" if name["status"] == "verified" else "待核:"
+            L.alias(e, name["text"], name["type"], src + name["source"])
 
     # ---- 疾病 ----
     for d in pyr("diseases.json") + pyr("catalog.json"):

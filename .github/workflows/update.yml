@@ -11,7 +11,7 @@ on:
     - cron: "23 13 * * *"   # 每天 13:23 UTC（北京时间 21:23；美股公司多在美东早上发布业绩）
   push:                     # 合并改动到 main（页面、程序、公司清单、金字塔与药城模块）后马上跑一次，不用等第二天；机器人自己的数据提交不会触发
     branches: [main]
-    paths: ["page/**", "agent/**", "companies/**", "disease_pyramid/**", ".github/workflows/update.yml"]
+    paths: ["master/**", "page/**", "agent/**", "companies/**", "disease_pyramid/**", ".github/workflows/update.yml"]
   workflow_dispatch:
     inputs:
       mode:
@@ -59,6 +59,12 @@ jobs:
         env:
           DASH_QUIET: "1"
 
+      - name: 主数据核对与药名检索回归
+        run: |
+          python -m unittest discover -s master/tests -t .
+          python master/m.py check
+          python master/m.py eval
+
       - name: 疾病金字塔自测（数据规则、构建、全景页导出）
         run: python -m unittest discover -s tests
         working-directory: disease_pyramid
@@ -88,7 +94,8 @@ jobs:
         run: |
           git config user.name "pharma-dashboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data state companies
+          python master/m.py sync
+          git add data state companies master/data master/dist master/queue/issues.json
           if git diff --cached --quiet; then
             echo "数据没有变化"
           else
@@ -114,6 +121,7 @@ jobs:
         if: always() && steps.persist.outcome == 'success'
         run: |
           if [ -f _site/index.html ]; then
+            python -m master.check_site _site
             printf '{"sha":"%s","trigger":"%s","run":"%s"}\n' "$(git rev-parse HEAD)" "$GITHUB_SHA" "$GITHUB_RUN_ID" > _site/version.json
             echo "built=true" >> "$GITHUB_OUTPUT"
           fi

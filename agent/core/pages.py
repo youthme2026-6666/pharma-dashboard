@@ -9,7 +9,7 @@ import os
 
 from . import registry as RG
 from .store import UnifiedStore
-from .segment_names import public_zh
+from .segment_names import public_zh, public_en
 from .schema import INCOME, BALANCE, CASHFLOW
 
 SOURCES = {"sec": ("美国证券交易委员会（SEC）申报文件", "SEC filings (10-K, 10-Q, 8-K)"),
@@ -55,7 +55,7 @@ def company_data(data_dir, segments=True, sources=True):
     if segments:
         for r in st.rows["segments"]:
             seg.append({"fy": str(r["fiscal_year"]), "fp": r["fiscal_period"], "pe": r["period_end"], "axis": r["axis"], "member": r["member"],
-                        "en": r.get("name_en") or r.get("member") or "", "zh": public_zh(r), "v": _n(r.get("value")), "basis": r.get("basis", ""),
+                        "en": public_en(r) or r.get("member") or "", "zh": public_zh(r), "v": _n(r.get("value")), "basis": r.get("basis", ""),
                         "group": r.get("group") or "", "src": r.get("source", "") if sources else "", "currency": r.get("currency")})
     if not sources:
         for rows in (inc, cf, bs):

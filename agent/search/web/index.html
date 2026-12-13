@@ -39,7 +39,7 @@ h1 .en{font-family:var(--serif);font-size:1.05rem}
 </style>
 <header class="top">
   <div>
-    <div class="crumb"><a href="../">药城首页</a> · 检索（临时版，数据截至 <span id="asof">—</span>）</div>
+    <div class="crumb"><a href="../">药城首页</a> · 检索（数据截至 <span id="asof">—</span>）</div>
     <h1>问一个问题<span class="en">Search &amp; ask</span></h1>
     <p class="lede">一个输入框：先认出你说的是哪个药、哪类药、哪个病、哪家公司，再看你想知道哪一方面（销售、进展、读出、结果、交易），从财报、管线、催化剂和结果页里拼出回答。</p>
   </div>
@@ -336,7 +336,7 @@ function renderAsk() {
   const chips = c.items.map(it => {
     const e = E[it.eid];
     const alts = (S.parsed.items.find(x => x.eid === it.eid || S.swap[x.eid] === it.eid) || it).alts || [];
-    return `<span class="chip"><span class="muted">${KIND[e.k]}</span><b>${esc(e.n)}</b>${it.via && key(it.via) !== key(e.n) ? `<span class="muted">← “${esc(it.said || it.via)}” 是${esc(TYPE[it.typ] || '别名')}${it.how ? '（' + it.how + '）' : ''}</span>` : ''}<button class="x" data-rm="${esc(it.eid)}" aria-label="去掉">×</button></span>`
+    return `<span class="chip"><span class="muted">${KIND[e.k]}</span><b>${esc(e.n)}</b>${e.a.some(a=>a[2] && key(a[0])===key(it.via||it.said)) ? '<span class="muted">待核叫法</span>':''}${it.via && key(it.via) !== key(e.n) ? `<span class="muted">← “${esc(it.said || it.via)}” 是${esc(TYPE[it.typ] || '别名')}${it.how ? '（' + it.how + '）' : ''}</span>` : ''}<button class="x" data-rm="${esc(it.eid)}" aria-label="去掉">×</button></span>`
       + alts.slice(0, 3).map(a => `<span class="chip alt" data-swap="${esc(it.eid)}" data-to="${esc(a)}" title="换成这个理解">也可能是 ${KIND[E[a].k]} · ${esc(E[a].n)}</span>`).join('');
   }).join('');
   pe.innerHTML = '<span>我理解成：</span>' + (chips || '<span class="left">还没认出对象</span>') + `<span class="chip f"><span class="muted">想看</span><b>${FACETS[c.facet].n}</b>${S.parsed.facet || S.facet ? '' : '<span class="muted">（没说，先给概览）</span>'}</span>`
@@ -349,8 +349,18 @@ function fmtMoney(v, ccy) {
   const a = Math.abs(v), u = CCY[ccy] || ccy || '';
   return a >= 100 ? (v / 100).toFixed(a >= 1000 ? 0 : 1) + ' 亿' + u : v.toFixed(a >= 10 ? 0 : 1) + ' 百万' + u;
 }
-const sum4 = s => { const v = s.v.filter(x => x != null); return s.per === 'Q' ? v.slice(-4).reduce((a, b) => a + b, 0) : s.per === 'H' ? v.slice(-2).reduce((a, b) => a + b, 0) : v.slice(-1)[0] || 0; };
-const yoy = s => { const n = s.per === 'Q' ? 4 : s.per === 'H' ? 2 : 1, v = s.v; const a = v[v.length - 1], b = v[v.length - 1 - n]; return a != null && b ? a / b - 1 : null; };
+function fullYear(s) {
+  const n = {Q:4,H:2,Y:1}[s.per], tags = s.p.slice(-n);
+  const pos = p => Number(p.slice(0,4)) * n + (Number(p[5]) || 1);
+  if (tags.length !== n || pos(tags[n-1]) - pos(tags[0]) !== n-1 || s.v.slice(-n).some(v => v == null)) return null;
+  return s.v.slice(-n).reduce((a,b) => a+b, 0);
+}
+const sum4 = s => fullYear(s) ?? 0;
+const yoy = s => {
+  const p = s.p[s.p.length-1], prior = String(Number(p.slice(0,4))-1) + p.slice(4);
+  const a = s.v[s.v.length-1], b = s.v[s.p.indexOf(prior)];
+  return a != null && b > 0 ? a / b - 1 : null;
+};
 function evWin(v) {
   const [, , s, e, p, , , , , , past] = v;
   if (past) return (e || s);
@@ -426,14 +436,11 @@ function summary(c, g) {
   if (g.res.length) parts.push(`已揭晓结果 ${g.res.length} 个`);
   return parts.join('；') + '。';
 }
-// 销售合计：优先美元；没有美元就用这组里最多的币种（只选公司时用公司报表全部拆分项）
+// Do not add incomplete or differently dated results, partner revenues or unrelated brands.
 function salesTotal(g) {
-  const rows = g.st.onlyCo ? g.sales.filter(s => s.per === 'Q' || s.per === 'H' || s.per === 'Y') : g.sales.filter(s => s.e);
-  if (!rows.length) return null;
-  const cnt = {}; for (const s of rows) cnt[s.ccy] = (cnt[s.ccy] || 0) + 1;
-  const ccy = cnt.USD ? 'USD' : Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
-  const xs = rows.filter(s => s.ccy === ccy); const per = xs.some(s => s.per === 'Q') ? 'Q' : xs.some(s => s.per === 'H') ? 'H' : 'Y';
-  return { v: xs.filter(s => s.per === per).reduce((a, s) => a + sum4(s), 0), ccy, per };
+  if (g.sales.length !== 1) return null;
+  const s = g.sales[0], v = fullYear(s);
+  return v == null ? null : { v, ccy:s.ccy, per:s.per };
 }
 function kpi(k, v, unit, s, facet) { return `<button class="kpi" data-facet="${facet}"><span class="k">${k}</span><span class="v">${v}${unit ? `<small>${unit}</small>` : ''}</span><span class="s">${s || ''}</span></button>`; }
 function viewOverview(c, g) {
@@ -441,7 +448,7 @@ function viewOverview(c, g) {
   const T = salesTotal(g), tot = T ? T.v : 0, tccy = T ? T.ccy : 'USD';
   const y1 = g.up.filter(v => v[2] <= String(+B.asof.slice(0, 4) + 1) + B.asof.slice(4));
   let h = `<div class="kpis">${kpi('药 / 资产', st.pool.length, '个', `已上市 ${ph.approved || 0} · 已申报 ${ph.filed || 0} · III 期 ${ph.p3 || 0}`, 'progress')}
-    ${kpi('销售（' + (T && T.per === 'H' ? '近两个半年' : T && T.per === 'Y' ? '最近一年' : '近四季') + '）', tot ? fmtMoney(tot, tccy).replace(/ .*/, '') : '—', tot ? fmtMoney(tot, tccy).replace(/^[^ ]+ /, '') : '', g.st.onlyCo ? '公司报表产品拆分合计' : `${new Set(g.sales.filter(s => s.e).map(s => R(s.e))).size} 个有单独披露`, 'sales')}
+    ${kpi('销售（' + (T && T.per === 'H' ? '近两个半年' : T && T.per === 'Y' ? '最近一年' : '近四季') + '）', T ? fmtMoney(tot, tccy).replace(/ .*/, '') : '—', T ? fmtMoney(tot, tccy).replace(/^[^ ]+ /, '') : '', g.sales.length > 1 ? '多项收入分别列示，点此查看' : g.st.onlyCo ? '公司披露项目' : `${new Set(g.sales.filter(s => s.e).map(s => R(s.e))).size} 个有单独披露`, 'sales')}
     ${kpi('未来 12 个月', y1.length, '个读出 / 决定', g.up[0] ? '最近：' + esc(g.up[0][1]).slice(0, 22) : '没有登记', 'catalysts')}
     ${kpi('已揭晓结果', g.res.length, '个', `过去的读出和决定 ${g.past.length} 个`, 'results')}
     ${kpi('交易', g.deals.length, '笔', '授权 / 合作', 'deals')}</div>`;
@@ -455,7 +462,7 @@ let CHARTS = [];
 function viewSales(c, g, mini) {
   const rows = g.sales.slice().sort((a, b) => sum4(b) - sum4(a));
   let h = `<section class="panel"><div class="ph"><h2>销售<span class="en">Sales</span></h2>${mini ? '<button class="lk" data-facet="sales">看全部 →</button>' : ''}</div>
-    <p class="note">来自公司财报里的产品拆分，按报表里的产品名（多是品牌名）认到药上：同一个药的几个品牌会合在一起看。单位是报表币种，不换算。${g.st.onlyCo ? '只选了公司时，列出这家公司报表里的全部拆分项（有些是治疗领域合计）。' : ''}</p>`;
+    <p class="note">来自公司财报里的产品拆分，按报表里的产品名（多是品牌名）认到药上：不同公司和品牌分开列示，期间不足一年的合计留空。单位是报表币种，不换算。${g.st.onlyCo ? '只选了公司时，列出这家公司报表里的全部拆分项（有些是治疗领域合计）。' : ''}</p>`;
   if (!rows.length) {
     const noDisc = g.st.pool.filter(e => topPhase(e) === 'approved');
     return h + `<div class="empty">这组里没有单独披露销售的产品。${noDisc.length ? `已上市的 ${noDisc.length} 个（${noDisc.slice(0, 6).map(e => esc(e.n)).join('、')}${noDisc.length > 6 ? ' 等' : ''}）公司没有拆分披露，或报表里的产品名还没认到药上（见「名录体检」）。` : ''}</div></section>`;
@@ -467,20 +474,20 @@ function viewSales(c, g, mini) {
   for (const gk of (mini ? ccys.slice(0, 1) : ccys)) {
     const [ccy, per] = gk.split('|');
     h += `<p class="note" style="margin:10px 0 0"><b>${CCY[ccy] || ccy} · ${{ Q: '按季度', H: '按半年', Y: '按年' }[per] || per}</b>（百万${CCY[ccy] || ccy}）</p>`;
-    // 同一个药的几个品牌合成一条线
+    // One line per company and reported member.
     const lines = new Map();
     for (const s of byCcy[gk]) {
-      const k = s.e ? R(s.e) : 'item:' + s.t + ':' + s.item;
-      if (!lines.has(k)) lines.set(k, { name: s.e ? nm(s.e) : s.item, items: [], co: s.co, per: s.per, pts: new Map() });
+      const k = JSON.stringify([s.t,s.member]);
+      if (!lines.has(k)) lines.set(k, { name: s.item + ' · ' + nm(s.co), items: [], co: s.co, per: s.per, pts: new Map() });
       const L = lines.get(k); L.items.push(s.item);
       s.p.forEach((p, i) => { if (s.v[i] != null) L.pts.set(p, (L.pts.get(p) || 0) + s.v[i]); });
     }
-    const arr = [...lines.values()].map(L => Object.assign(L, { last: [...L.pts.values()].slice(-4).reduce((a, b) => a + b, 0) })).sort((a, b) => b.last - a.last);
+    const arr = [...lines.values()].map(L => Object.assign(L, { last: [...L.pts.values()].slice(-({Q:4,H:2,Y:1}[L.per])).reduce((a, b) => a + b, 0) })).sort((a, b) => b.last - a.last);
     const top = arr.slice(0, 8);
     const id = 'ch' + CHARTS.length; CHARTS.push({ id, lines: top, ccy });
     h += `<div class="legend">${top.map((L, i) => `<span><i style="background:${COLORS[i]}"></i>${esc(L.name)}</span>`).join('')}${arr.length > 8 ? `<span class="muted">另有 ${arr.length - 8} 条没画</span>` : ''}</div>
       <div class="fig" id="${id}" style="position:relative;height:${mini ? 200 : 260}px"></div>`;
-    if (!mini) h += `<div class="scroll"><table class="t"><thead><tr><th>药</th><th>报表里的名字</th><th>公司</th><th class="n">最新一期</th><th class="n">同比</th><th class="n">近四季 / 最近一年</th></tr></thead><tbody>${byCcy[gk].map(s => { const y = yoy(s); return `<tr><td class="nm">${s.e ? esc(nm(s.e)) : '<span class="muted">未认到药</span>'}</td><td>${esc(s.item)}${s.zh && s.zh !== s.item ? ' <span class="muted">' + esc(s.zh) + '</span>' : ''}${s.g ? `<div class="muted">${esc(s.g)}</div>` : ''}</td><td>${esc(nm(s.co))}</td><td class="n">${fmtMoney(s.v[s.v.length - 1], s.ccy)}<div class="muted">${esc(s.p[s.p.length - 1] || '')}</div></td><td class="n" style="color:${y == null ? '' : y >= 0 ? 'var(--ok)' : 'var(--bad)'}">${y == null ? '—' : (y >= 0 ? '+' : '') + (y * 100).toFixed(0) + '%'}</td><td class="n">${fmtMoney(sum4(s), s.ccy)}</td></tr>`; }).join('')}</tbody></table></div>`;
+    if (!mini) h += `<div class="scroll"><table class="t"><thead><tr><th>药</th><th>报表里的名字</th><th>公司</th><th class="n">最新一期</th><th class="n">同比</th><th class="n">近四季 / 最近一年</th></tr></thead><tbody>${byCcy[gk].map(s => { const y = yoy(s); return `<tr><td class="nm">${s.e ? esc(nm(s.e)) : '<span class="muted">未认到药</span>'}</td><td><a href="../c/${encodeURIComponent(s.t)}/#view=products&amp;member=${encodeURIComponent(s.member)}">${esc(s.item)} ↗</a>${s.zh && s.zh !== s.item ? ' <span class="muted">' + esc(s.zh) + '</span>' : ''}${s.g ? `<div class="muted">${esc(s.g)}</div>` : ''}</td><td>${esc(nm(s.co))}</td><td class="n">${fmtMoney(s.v[s.v.length - 1], s.ccy)}<div class="muted">${esc(s.p[s.p.length - 1] || '')}</div></td><td class="n" style="color:${y == null ? '' : y >= 0 ? 'var(--ok)' : 'var(--bad)'}">${y == null ? '—' : (y >= 0 ? '+' : '') + (y * 100).toFixed(0) + '%'}</td><td class="n">${fullYear(s) == null ? '—' : fmtMoney(fullYear(s), s.ccy)}</td></tr>`; }).join('')}</tbody></table></div>`;
   }
   if (!mini) {
     const has = new Set(rows.filter(s => s.e).map(s => R(s.e)));
@@ -592,12 +599,13 @@ function viewDeals(c, g) {
 }
 // ---- 名字 ----
 function viewNames(c) {
-  let h = `<section class="panel"><div class="ph"><h2>它们都叫什么<span class="en">Names</span></h2></div><p class="note">名录里每个对象的所有叫法和来源。来源：看板 / 催化剂 / 金字塔是各模块数据；标“待核”的是还没附官方出处的常用叫法（只用来认名字，不写进任何数据）；“名字的一部分”是程序从原名拆出来的（例如把“A / B”拆开）。</p>`;
+  let h = `<section class="panel"><div class="ph"><h2>它们都叫什么<span class="en">Names</span></h2></div><p class="note">名录里每个对象的叫法和来源。来源：看板 / 催化剂 / 金字塔是各模块数据；标“待核”的是还没附官方出处的常用叫法（只用来认名字，不写进任何数据）；“名字的一部分”是程序从原名拆出来的（例如把“A / B”拆开）。</p>`;
   for (const it of c.items) {
     const e = E[it.eid], merged = Object.entries(B.redirect).filter(([, v]) => R(v) === e.i).map(([k]) => k);
     const groups = {}; for (const [t, typ, pend] of e.a) (groups[TYPE[typ] || typ] = groups[TYPE[typ] || typ] || []).push(pend ? t + '（待核）' : t);
     h += `<div style="margin:10px 0 16px"><div class="nm" style="font-size:var(--h)">${esc(e.n)} <span class="muted" style="font-weight:400">${KIND[e.k]} · ${esc(e.i)}</span></div>
       <table class="t" style="margin-top:6px"><tbody>${Object.entries(groups).map(([k, ts]) => `<tr><td style="width:6rem" class="muted">${esc(k)}</td><td><div class="al">${ts.map(t => `<span>${esc(t)}</span>`).join('')}</div></td></tr>`).join('')}
+      ${e.evidence ? `<tr><td>药名依据</td><td>${e.evidence.map(([n,url])=>`<a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${esc(n)} ↗</a>`).join('　')}</td></tr>` : ''}
       <tr><td class="muted">数据来自</td><td>${esc((e.s || []).join('、'))}</td></tr>
       ${merged.length ? `<tr><td class="muted">并进来的</td><td>${merged.map(esc).join('、')}<div class="muted">这些原来是单独的条目（例如公司管线原文里的同一个药），名录把它们认成了同一个</div></td></tr>` : ''}
       ${modLinks(e).length ? `<tr><td class="muted">在各模块</td><td>${modHtml(e)}</td></tr>` : ''}</tbody></table></div>`;
@@ -609,7 +617,7 @@ function viewNames(c) {
 function startPage() {
   const k = {}; for (const e of B.ents) k[e.k] = (k[e.k] || 0) + 1;
   const nal = B.ents.reduce((a, e) => a + e.a.length, 0);
-  return `<section class="panel"><p class="sum">名录里有 <b>${k.drug}</b> 个药、<b>${k.asset}</b> 个管线原文里的在研资产、<b>${k.co}</b> 家公司、<b>${k.dis}</b> 个疾病和亚型、<b>${k.tgt}</b> 个靶点、<b>${k.trial}</b> 个试验，一共 <b>${nal}</b> 个叫法。输入任何一种叫法都能认到同一个对象；再加上一个方面词（销售、进展、读出、结果、交易），就得到一张专门回答这个问题的页。</p></section>
+  return `<section class="panel"><p class="sum">名录里有 <b>${k.drug}</b> 个药、<b>${k.asset}</b> 个管线原文里的在研资产、<b>${k.co}</b> 家公司、<b>${k.dis}</b> 个疾病和亚型、<b>${k.tgt}</b> 个靶点、<b>${k.trial}</b> 个试验，一共 <b>${nal}</b> 个叫法。重名时请核对候选对象。再加上一个方面词（销售、进展、读出、结果、交易），就得到一张专门回答这个问题的页。</p></section>
   <div class="grid2"><section class="panel"><div class="ph"><h2>可以怎么问</h2></div><table class="t"><tbody>
   <tr><td class="nm">一个药，任何叫法</td><td>替尔泊肽 · tirzepatide · Mounjaro · LY3298176 · K药 · MK-3475</td></tr>
   <tr><td class="nm">一类药</td><td>GLP-1 · PD-1×VEGF · TROP2 ADC · KRAS · 口服 GLP-1</td></tr>
@@ -631,15 +639,15 @@ function renderHealth() {
   const k = {}; for (const e of B.ents) k[e.k] = (k[e.k] || 0) + 1;
   const mg = {}; for (const m of H.merges) mg[m[0]] = (mg[m[0]] || 0) + 1;
   const coll = H.coll.filter(([kk, ids]) => new Set(ids.map(i => i.split(':')[0])).size === 1);
-  $('#main').innerHTML = `<section class="panel"><p class="sum">名录把三个模块里的名字收到一起之后，发现 <b>${(H.translation || []).length}</b> 个产品的中文名译成了别的药，<b>${H.merges.length}</b> 处本来该是同一个对象却分成了几条（已自动认成一个），<b>${H.dupes.length}</b> 处疑似重复需要人看，<b>${coll.length}</b> 个叫法同时指向同类的几个对象；财报产品拆分 ${H.n_sales} 项里认到药上的 <b>${H.n_sales_ok}</b> 项。</p></section>
+  $('#main').innerHTML = `<section class="panel"><p class="sum">名录把三个模块里的名字收到一起之后，发现 <b>${(H.translation || []).length}</b> 个合并披露或存在名称冲突的项目，<b>${H.merges.length}</b> 处已按主数据编号关联，<b>${H.dupes.length}</b> 处疑似重复需要人看，<b>${coll.length}</b> 个叫法同时指向同类的几个对象；财报产品拆分 ${H.n_sales} 项里认到药上的 <b>${H.n_sales_ok}</b> 项。</p></section>
   <div class="kpis">${Object.entries(k).map(([kk, n]) => `<div class="kpi" style="cursor:default"><span class="k">${KIND[kk] || kk}</span><span class="v">${n}</span></div>`).join('')}</div>
-  <section class="panel"><div class="ph"><h2>自动认成同一个<span class="en">Merged</span></h2></div><p class="note">${Object.entries(mg).map(([a, b]) => a + ' ' + b + ' 处').join('，')}。公司：三个模块各有一套 id（看板 lly、催化剂 LLY、金字塔 lilly），全名一致才并。资产：管线原文里的名字和药物库的通用名 / 品牌 / 代号完全一致才连；组合药不连单个成分。正式版里这些先进待确认清单。</p>
+  <section class="panel"><div class="ph"><h2>自动认成同一个<span class="en">Merged</span></h2></div><p class="note">${Object.entries(mg).map(([a, b]) => a + ' ' + b + ' 处').join('，')}。公司使用跨模块编号，药物采用有出处且唯一的名称匹配。复方与单一成分分开。</p>
   <div class="scroll"><table class="t"><thead><tr><th>规则</th><th>留下</th><th>并进来</th><th>凭什么</th></tr></thead><tbody>${H.merges.filter(m => m[0] !== '公司全名一致').concat(H.merges.filter(m => m[0] === '公司全名一致')).map(m => `<tr><td>${esc(m[0])}</td><td>${esc(nm(m[1]))} <span class="muted">${esc(m[1])}</span></td><td class="muted">${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="panel"><div class="ph"><h2>疑似重复，需要人看<span class="en">Suspected duplicates</span></h2></div><p class="note">药物库里两条记录共用同一个通用名或研发代号（同一个药被录了两次），或一个管线原文资产同时对上两个药。修在上游（金字塔 / 催化剂的数据），不在检索层硬并。</p>
   <table class="t"><tbody>${H.dupes.map(d => `<tr><td style="width:12rem">${esc(d[0])}</td><td>${esc(Array.isArray(d[1]) ? d[1].join('、') : d[1])}</td><td>${(Array.isArray(d[2]) ? d[2] : []).map(i => esc(nm(i)) + ' <span class="muted">' + esc(i) + '</span>').join('；')}</td></tr>`).join('')}</tbody></table></section>
-  <section class="panel"><div class="ph"><h2>财报里没认到药的产品<span class="en">Unmapped product lines</span></h2></div><p class="note">按金额排前 80。有的是治疗领域合计（“肿瘤”“基层医疗”），本来就不是药；有的是品牌名还不在名录里（例如 Tresiba、Imfinzi），补上一个品牌名，这个药的销售就能进所有相关的回答页。也能顺带发现翻译问题：同一行的英文品牌和中文品牌应该认到同一个药。</p>
+  <section class="panel"><div class="ph"><h2>财报里没认到药的产品<span class="en">Unmapped product lines</span></h2></div><p class="note">包括治疗领域、业务线、复方、多品牌合计及待核对名称。各项保留原始披露币种。</p>
   <div class="scroll"><table class="t"><thead><tr><th>公司</th><th>报表里的名字</th><th class="n">近四季 / 最近一年</th></tr></thead><tbody>${H.sales_um.map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td class="n">${fmtMoney(x[2], x[3])}</td></tr>`).join('')}</tbody></table></div></section>
-  ${H.translation && H.translation.length ? `<section class="panel"><div class="ph"><h2>中英文对不上的产品名<span class="en">Translation conflicts</span></h2></div><p class="note">财报产品拆分里，英文名和中文名认到了不同的药：多半是中文名译错了。修在财务看板的翻译上。</p><table class="t"><thead><tr><th>公司</th><th>英文名 → 认到</th><th>中文名 → 认到</th></tr></thead><tbody>${H.translation.map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])} → <b>${x[3].map(i => esc(nm(i))).join('、')}</b></td><td>${esc(x[2])} → <b style="color:var(--bad)">${x[4].map(i => esc(nm(i))).join('、')}</b></td></tr>`).join('')}</tbody></table></section>` : ''}
+  ${H.translation?.length ? `<section class="panel"><h2>合并披露与名称冲突</h2><p class="note">保留原始收入，不分摊到单一品牌。</p><table class="t"><tbody>${H.translation.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')}</tbody></table></section>` : ''}
   <section class="panel"><div class="ph"><h2>同一个叫法指向几个对象<span class="en">Ambiguous names</span></h2></div><p class="note">检索时会把第一个当默认，其余作为“也可能是”给你换。同类撞名多是重复录入或合作方各录一条；跨类撞名（例如 EGFR 既是靶点也是亚型）是正常的。</p>
   <table class="t"><tbody>${coll.slice(0, 80).map(([kk, ids]) => `<tr><td style="width:10rem" class="nm">${esc(kk)}</td><td>${ids.map(i => esc(nm(i)) + ' <span class="muted">' + esc(i) + '</span>').join('；')}</td></tr>`).join('')}</tbody></table></section>`;
   bindMain();
@@ -689,7 +697,7 @@ $('#main').innerHTML = '<section class="panel"><p class="note" id="prog">正在�
     const txt = new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
     B = JSON.parse(txt); prep();
     $('#asof').textContent = B.asof;
-    $('#foot').innerHTML = `数据：催化剂库（cat.py 生成）、疾病金字塔（药物、管线、获批、交易）、财务看板（公司清单、产品拆分）。名录是临时版：由程序从这些数据里收集叫法，另有一小份待核叫法；程序认成同一个的条目和待核叫法都标了出来，统一对象表建好后替换。认不出的、疑似重复的列在「名录体检」。本页只读，不改任何模块的数据。`;
+    $('#foot').innerHTML = `数据：催化剂库（cat.py 生成）、疾病金字塔（药物、管线、获批、交易）、财务看板（公司清单、产品拆分）。各模块通过主数据编号关联。待核叫法只用于查找。认不出的、疑似重复的列在「名录体检」。本页只读，不改任何模块的数据。`;
     let q0 = ''; try { q0 = new URLSearchParams(location.search).get('q') || localStorage.getItem('yc-search-q') || ''; } catch (e) { }
     if (q0) { qEl.value = q0; S.q = q0; S.parsed = parse(q0); }
     route();

@@ -24,11 +24,17 @@ const PER_ZH = CO.half ? '半年' : '季度';
 const termEn = (k) => enOf('terms', TERM[k] || k);
 const TYPE_ORDER = ['获批', '并购', '业绩说明', '定价与可及', '临床', '产能'];
 const TYPE_SYMBOL = { 获批: d3.symbolCircle, 并购: d3.symbolDiamond, 业绩说明: d3.symbolSquare, 定价与可及: d3.symbolTriangle, 临床: d3.symbolStar, 产能: d3.symbolCross };
-const DEFAULTS = { tv: 'area', tm: 'total', tg: 'q', ol: 'margin', cv: 'area', rg: 'Total Revenue', hm: 'rev', hg: 'q', cmp: 'yoy', et: '全部', bsv: 'assets', bg: 'q' };
+const annualOnly = CO.product_mode === 'y';
+const mixedProducts = CO.product_mode === 'q' && CO.product_periods.some((p) => p[4] === 'H');
+const halfTrend = mixedProducts || (CO.product_mode === 'h' && !CO.half);
+const productKind = (period) => isYear(period) ? 'y' : mixedProducts && period?.[4] === 'H' ? 'h' : 'q';
+const byProduct = CO.product_mode && AREAS.length === 1;
+const DEFAULTS = { tv: byProduct ? 'series' : 'area', tm: 'total', tg: annualOnly ? 'y' : halfTrend && !mixedProducts ? 'h' : 'q', ol: 'margin',
+  cv: CO.product_mode === null ? 'region' : byProduct ? 'product' : 'area', rg: 'Total Revenue', hm: 'rev', hg: annualOnly ? 'y' : 'q', hs: CO.id ? 'all' : 'top', cmp: 'yoy', et: '全部', bsv: 'assets', bg: 'q' };
 const FLOW = { cost_of_sales: ['营业成本', 4], rnd: ['研发', 1], msa: [lbl('flow_msa', '销售及管理'), 2], acquired_iprd: ['外购在研项目', 3], impairment_restructuring: ['减值与重组', 6], other_opex: ['其他营业费用', 6], other_expense: ['其他净支出', 7], income_tax: ['所得税', 5], net_income: ['净利润', 0] };
 const PRV_KEYS = [['volume', '销量', 0], ['price', '价格', 3], ['rate', '汇率', 6]];
-// 热力图只列出最近 HEAT_WINDOW 个季度收入合计不少于 HEAT_MIN（百万美元）的产品。
-const HEAT_WINDOW = 4;
+// 主要产品门槛按最近四季、两个半年或一个全年计算；全部视图保留历史产品和小额项目。
+const HEAT_WINDOW = annualOnly ? 1 : CO.product_mode === 'h' ? 2 : 4;
 const HEAT_MIN = 100;
 const YTD_ZH = { 3: '第一季度', 6: '上半年', 9: '前三季度', 12: '全年' };
 const STMT = [
@@ -98,7 +104,12 @@ const yiText = (m) => fYi(m / 100);
 const signYi = (m) => (m >= 0 ? '+' : '') + fYi(m / 100);
 
 const color = (i) => dash.colors[((i % dash.colors.length) + dash.colors.length) % dash.colors.length];
-const areaColor = (a) => (AREAS.includes(a) ? color(AREAS.indexOf(a)) : 'var(--cds-chart-muted)');
+// 礼来的五个治疗领域在所有公司固定用同一组颜色，其他分组按剩余色序分配。
+const areaIndex = new Map([['Cardiometabolic Health', 0], ['Oncology', 1], ['Immunology', 2], ['Neuroscience', 3], ['Other', 4]]);
+const used = new Set(AREAS.map((a) => areaIndex.get(a)));
+const remaining = dash.colors.map((_, i) => i).filter((i) => !used.has(i));
+for (const a of AREAS) if (!areaIndex.has(a)) areaIndex.set(a, remaining.shift() ?? AREAS.indexOf(a));
+const areaColor = (a) => (areaIndex.has(a) ? color(areaIndex.get(a)) : 'var(--cds-chart-muted)');
 const seriesColor = (name, rank) => (name === '其他产品' ? 'var(--cds-chart-muted)' : color(Number(rank) || 0));
 const bsColor = (ci) => (ci == null ? 'var(--cds-chart-muted)' : color(ci));
 
@@ -107,6 +118,10 @@ const rowsOf = (id) => {
   return d.status === 'ok' && Array.isArray(d.data) ? d.data : null;
 };
 const param = (k) => {
+  if (k === 'hg' && annualOnly) return 'y';
+  if (k === 'hg' && !mixedProducts && dash.params().hg === 'h') return 'q';
+  if (k === 'tg' && !halfTrend && dash.params().tg === 'h') return 'q';
+  if (k === 'cv' && CO.product_mode === null) return 'region';
   const v = dash.params()[k];
   return v == null || v === '' ? DEFAULTS[k] : v;
 };
@@ -122,14 +137,17 @@ const monthsOf = (y) => {
 const isYear = (p) => /^\d{4}$/.test(String(p || ''));
 const latestQ = () => {
   const q = allQ();
-  return q.length ? q[q.length - 1] : null;
+  return q.length ? q[q.length - 1] : allY().slice(-1)[0] || null;
 };
 const selPer = () => {
   const p = dash.params().q;
   return p && (allQ().includes(p) || allY().includes(p)) ? p : latestQ();
 };
 const viewPer = () => (L.hoverQ && allQ().includes(L.hoverQ) ? L.hoverQ : selPer());
-const pickPer = (p) => dash.setParams({ q: p === latestQ() ? null : p, detail: null, detailFor: null });
+const pickPer = (p) => {
+  L.hoverQ = null;
+  dash.setParams({ q: p === latestQ() ? null : p, pp: null, detail: null, detailFor: null });
+};
 const quartersIn = (p) => (isYear(p) ? allQ().filter((q) => q.startsWith(p)) : p ? [p] : []);
 const inPer = (q, p) => (isYear(p) ? String(q).startsWith(p) : q === p);
 const perName = (p) => {
@@ -169,7 +187,7 @@ const withEn = (node, en) => {
 // 纯文字的场合（提示框标题和行名）用“中文 English”
 const zhEn = (zh, en) => (en ? `${zh} ${en}` : zh);
 // 分组、地区的英文：术语表里有就用术语表；没有时（其他公司自己的分组名）用数据里的英文原名。
-const areaEn = (a) => enOf('areas', a) || (AREA_ZH[a] && AREA_ZH[a] !== a ? a : '');
+const areaEn = (a) => a === '营收合计' ? termEn('revenue') : enOf('areas', a) || (AREA_ZH[a] && AREA_ZH[a] !== a ? a : '');
 const regionEn = (r) => enOf('regions', r) || (REGION_ZH[r] && REGION_ZH[r] !== r ? r : '');
 
 // 加载与失败状态：图表留空并显示骨架，文字放回“—”，失败时显示一行提示。
@@ -224,7 +242,7 @@ const showTip = (tip, host, x, y, build) => {
   if (left + tw > hw) left = Math.max(0, x - tw - 14);
   let top = y - th - 10;
   if (top < 0) top = Math.min(y + 16, Math.max(0, host.clientHeight - th));
-  tip.style.left = `${left}px`;
+  tip.style.left = `${left + host.scrollLeft}px`;
   tip.style.top = `${top}px`;
 };
 const tipHead = (tip, text) => tip.append(make('div', 'ly-tip-head', text));
@@ -246,13 +264,13 @@ const tipEvents = (tip, list) => {
 };
 const yearLabels = (g, periods, x, y) => {
   periods.forEach((p) => {
-    if (!p.endsWith('Q1')) return;
+    if (p !== periods.find((q) => q.slice(0, 4) === p.slice(0, 4))) return;
     g.append('text').attr('x', x(p)).attr('y', y).attr('text-anchor', 'start').text(p.slice(0, 4));
   });
 };
 // 在按季度排列的横轴上标出所选期间（季度一格，年度多格）
 const markPeriod = (g, x, per, y0, y1) => {
-  const qs = quartersIn(per).filter((q) => x(q) != null);
+  const qs = x.domain().filter((q) => inPer(q, per));
   if (!qs.length) return;
   const off = (x.step() - x.bandwidth()) / 2;
   const x0 = x(qs[0]) - off, x1 = x(qs[qs.length - 1]) + x.bandwidth() + off;
@@ -274,6 +292,7 @@ const markYear = (g, x, per, y0, y1) => {
 const refreshHover = () => {
   dash.draw('mixdonut');
   dash.draw('mixlist');
+  dash.draw('mixperiod');
   dash.draw('flow');
   dash.draw('qtext');
 };
@@ -290,22 +309,58 @@ document.querySelectorAll('[data-param]').forEach((b) => {
 document.querySelectorAll('[data-param-check]').forEach((c) => {
   c.addEventListener('change', () => dash.setParams({ [c.dataset.paramCheck]: c.checked ? 'margin' : 'none' }));
 });
-document.querySelectorAll('.ly-latest').forEach((b) => b.addEventListener('click', () => dash.setParams({ q: null })));
+document.querySelectorAll('.ly-latest').forEach((b) => b.addEventListener('click', () => pickPer(latestQ())));
 
+// 产品和主报表的披露频率可能不同。pp 仅在产品期间无法用页头 q 表示时单独记录。
+const productRows = () => rowsOf('product_p') || [];
+const productPeriods = () => [...new Set(productRows().map((r) => r.period))];
+const periodEnd = (p) => Number(String(p).slice(0, 4)) * 12 + (isYear(p) ? monthsOf(p) : Number(p[5]) * (p[4] === 'H' ? 6 : 3));
+const closest = (periods, target) => {
+  if (periods.includes(target)) return target;
+  const list = [...periods].sort((a, b) => periodEnd(b) - periodEnd(a) || a.length - b.length);
+  return list.find((p) => !target || periodEnd(p) <= periodEnd(target)) || list[list.length - 1];
+};
+const productPeriod = () => {
+  const periods = productPeriods(), pp = dash.params().pp;
+  return periods.includes(pp) ? pp : closest(periods, selPer());
+};
+const pickProductPeriod = (period, extra = {}) => {
+  L.hoverQ = null;
+  const state = { detail: null, detailFor: null, hg: productKind(period), ...extra };
+  if (allQ().includes(period) || allY().includes(period)) {
+    state.q = period === latestQ() ? null : period;
+    state.pp = null;
+  } else state.pp = period;
+  dash.setParams(state);
+};
+const selectProduct = (product) => {
+  const periods = productRows().filter((r) => r.product === product).map((r) => r.period);
+  const current = productPeriod();
+  if (periods.includes(current)) dash.setParams({ p: product, hg: productKind(current) });
+  else if (periods.length) pickProductPeriod(closest(periods, current), { p: product });
+};
+document.addEventListener('ly-select-product', (e) => selectProduct(e.detail));
+const shareText = (v) => v == null ? '—' : fPct(Number(v));
 const selP = () => {
   const rows = rowsOf('product_p');
   if (!rows) return null;
   const p = dash.params().p;
   if (p && rows.some((r) => r.product === p)) return p;
-  const per = selPer();
+  const per = productPeriod();
   const top = rows.filter((r) => r.period === per).sort((a, b) => b.total - a.total)[0];
   return top ? top.product : null;
 };
 
 dash.onData(() => {
   const yearSel = isYear(selPer());
+  const hasYear = productRows().some((r) => r.kind === 'y');
+  document.querySelectorAll('[data-param="hg"][data-value="y"]').forEach((b) => { b.disabled = !hasYear; });
+  document.querySelectorAll('[data-co="focus"]').forEach((n) => {
+    n.hidden = CO.product_mode !== undefined && !(rowsOf('mix_p') || []).some((r) => r.period === selPer() && r.focus_share != null);
+  });
   document.querySelectorAll('[data-param]').forEach((b) => {
     const val = b.dataset.param === 'cmp' ? effCmp() : param(b.dataset.param);
+    if (b.dataset.value === 'h') b.hidden = b.dataset.param === 'tg' ? !halfTrend : !mixedProducts;
     b.setAttribute('aria-pressed', String(val === b.dataset.value));
     if (b.dataset.param === 'cmp' && b.dataset.value === 'qoq') b.disabled = yearSel;
   });
@@ -314,7 +369,7 @@ dash.onData(() => {
   });
   const q = dash.params().q;
   document.querySelectorAll('.ly-latest').forEach((b) => {
-    b.hidden = !q || q === latestQ();
+    b.hidden = (!q || q === latestQ()) && !dash.params().pp;
   });
   const ev = rowsOf('events'), p = selP();
   const has = !!(ev && p && ev.some((e) => e.product && e.product.split('、').includes(p)));
@@ -356,7 +411,8 @@ dash.draw('psel', (sel) => {
 dash.draw('qtext', (el) => {
   if (!guard(el, ['kpi'])) return;
   const k = el.dataset.k, q = allQ();
-  el.textContent = k === 'range' ? `${q[0]} 至 ${q[q.length - 1]}` : perName(k === 'view' ? viewPer() : selPer());
+  const periods = q.length ? q : allY();
+  el.textContent = k === 'range' ? `${periods[0]} 至 ${periods[periods.length - 1]}` : perName(k === 'view' ? viewPer() : selPer());
 });
 
 // ---------- 核心指标 ----------
@@ -396,10 +452,10 @@ dash.draw('mixnum', (el) => {
   }
   el.replaceChildren(markEl('span', 'mix_p', k, whereOf({ period: p }), k.endsWith('_share') ? fPct(Number(v)) : fYi(Number(v))));
 });
-// 重点产品的名字（礼来以外的公司：最近四个季度收入最高的产品）
+// 重点产品的名字（礼来以外的公司取当期收入最高的产品）
 dash.draw('mixname', (el) => {
   if (!guard(el, ['mix_p'])) return;
-  const row = rowsOf('mix_p').find((r) => r.focus_name);
+  const row = rowsOf('mix_p').find((r) => r.period === selPer() && r.focus_name);
   el.textContent = row ? row.focus_name : '—';
 });
 
@@ -430,10 +486,29 @@ dash.draw('spark', (el) => {
 // ---------- 收入趋势 ----------
 const trendSetup = () => {
   const byArea = param('tv') === 'area', yearly = param('tg') === 'y';
-  return { byArea, yearly, src: byArea ? 'area_p' : 'series_p', sk: byArea ? 'area' : 'series', kind: yearly ? 'y' : 'q' };
+  return { byArea, yearly, src: byArea ? 'area_p' : 'series_p', sk: byArea ? 'area' : 'series', kind: param('tg') };
+};
+// 仅有全年产品拆分时，季度趋势仍展示利润表总营收。该列不会进入产品列表。
+const trendRows = (src, kind) => {
+  const raw = rowsOf(src).filter((r) => halfTrend && r.period[4] === 'H' ? kind === 'h' : r.kind === kind);
+  if (kind === 'h') return raw;
+  const periods = new Set(raw.map((r) => r.period));
+  const totals = new Map();
+  for (const r of rowsOf(kind === 'y' ? 'income_annual' : 'income_statement') || []) {
+    const p = kind === 'y' ? String(r.year) : r.quarter;
+    if (r.revenue == null || r.revenue === '' || (kind === 'y' && monthsOf(p) !== Number(r.months))) continue;
+    totals.set(p, Number(r.revenue));
+  }
+  for (const [period, total] of totals) {
+    if (periods.has(period)) continue;
+    const py = String(Number(period.slice(0, 4)) - 1) + period.slice(4);
+    const base = kind === 'q' || monthsOf(py) === monthsOf(period) ? totals.get(py) : null;
+    raw.push({ period, kind, months: kind === 'y' ? monthsOf(period) : 12 / PPY, area: '营收合计', series: '营收合计', rank: 10, total, delta: base == null ? null : total - base });
+  }
+  return raw;
 };
 const trendKeys = (raw, byArea) => {
-  if (byArea) return AREAS.filter((a) => raw.some((r) => r.area === a));
+  if (byArea) return [...new Set([...AREAS, '营收合计'])].filter((a) => raw.some((r) => r.area === a));
   const rank = new Map(raw.map((r) => [r.series, Number(r.rank)]));
   return [...rank.entries()].sort((a, b) => a[1] - b[1]).map((e) => e[0]);
 };
@@ -441,7 +516,7 @@ const trendKeys = (raw, byArea) => {
 dash.draw('trendlegend', (el) => {
   const { byArea, yearly, src, kind } = trendSetup();
   if (!guard(el, [src], 'chart')) return;
-  const raw = rowsOf(src).filter((r) => r.kind === kind), keys = trendKeys(raw, byArea);
+  const raw = trendRows(src, kind), keys = trendKeys(raw, byArea);
   const rank = new Map(raw.map((r) => [r.series, r.rank]));
   const items = keys.map((k) => {
     const it = make('span', 'ly-leg');
@@ -451,12 +526,12 @@ dash.draw('trendlegend', (el) => {
     if (byArea) withEn(it, areaEn(k));
     return it;
   });
-  if (!yearly && param('ol') === 'margin') {
+  if (!yearly && param('ol') === 'margin' && raw.some((r) => kpiRow(r.period)?.op_margin != null)) {
     const it = make('span', 'ly-leg');
     it.append(make('span', 'ly-sw ly-sw-line'), document.createTextNode('营业利润率（右轴）'));
     items.push(it);
   }
-  if (yearly && raw.some((r) => Number(r.quarters) < PPY)) items.push(make('span', 'ly-leg ly-leg-note', CO.half ? '* 当年只有上半年' : '* 当年未满四个季度'));
+  if (yearly && raw.some((r) => Number(r.months) < 12)) items.push(make('span', 'ly-leg ly-leg-note', CO.half ? '* 当年只有上半年' : '* 当年未满四个季度'));
   el.replaceChildren(...items);
 });
 
@@ -464,7 +539,7 @@ dash.draw('trend', (el) => {
   const { byArea, yearly, src, sk, kind } = trendSetup();
   const tm = param('tm'), withLine = !yearly && param('ol') === 'margin';
   if (!guard(el, [src, 'kpi', 'events'], 'chart')) return;
-  const raw = rowsOf(src).filter((r) => r.kind === kind), kpi = kpiRows(), events = rowsOf('events');
+  const raw = trendRows(src, kind), kpi = kpiRows(), events = rowsOf('events');
   const vk = tm === 'delta' ? 'delta' : 'total';
   const keys = trendKeys(raw, byArea);
   const rank = new Map(raw.map((r) => [r.series, r.rank]));
@@ -478,13 +553,13 @@ dash.draw('trend', (el) => {
     });
     raw.filter((r) => r.period === p).forEach((r) => {
       o[r[sk]] = r[vk] == null ? null : Number(r[vk]);
-      o.n = Number(r.quarters);
+      o.n = Number(r.months) * PPY / 12;
     });
     return o;
   });
   if (tm === 'delta') table = table.filter((o) => keys.some((k) => o[k] != null));
   el.replaceChildren();
-  if (!table.length) return;
+  if (!table.length) { el.append(make('p', 'ly-card-note', tm === 'delta' ? '暂无可与上年同期比较的收入。' : '暂无这一期间的收入。')); return; }
 
   const W = Math.max(320, el.clientWidth || 640), H = 300, bottom = H - 26, topY = 28;
   const layers = d3.stack().keys(keys).value((d, k) => (d[k] == null ? 0 : d[k] / 100)).offset(tm === 'delta' ? d3.stackOffsetDiverging : d3.stackOffsetNone)(table);
@@ -511,7 +586,7 @@ dash.draw('trend', (el) => {
   g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => fInt(t));
   g.append('text').attr('class', 'ly-tick').attr('x', 0).attr('y', 10).attr('text-anchor', 'start').text(`亿${CUR}`);
 
-  const per = selPer();
+  const per = CO.product_mode && (!annualOnly || yearly) ? productPeriod() : selPer();
   if (yearly) {
     const yp = per.slice(0, 4);
     if (x(yp) != null) g.append('rect').attr('x', x(yp) - off).attr('width', step).attr('y', topY - 6).attr('height', bottom - topY + 6).style('fill', 'var(--color-fg)').attr('fill-opacity', 0.07).attr('rx', 3);
@@ -573,9 +648,12 @@ dash.draw('trend', (el) => {
         if (withLine && marginAll.get(o.period) != null) tipLine(t, null, '营业利润率', fPct(marginAll.get(o.period)));
         if (!yearly) tipEvents(t, events.filter((e) => e.quarter === o.period));
       });
-      if (!yearly) setHover(o.period);
+      setHover(o.period);
     })
-    .on('click', (event, o) => pickPer(o.period));
+    .on('click', (event, o) => {
+      if (productPeriods().includes(o.period)) pickProductPeriod(o.period);
+      else pickPer(o.period);
+    });
   svg.on('pointerleave', () => {
     tip.hidden = true;
     hoverBand.attr('fill-opacity', 0);
@@ -584,15 +662,24 @@ dash.draw('trend', (el) => {
 });
 
 // ---------- 收入构成 ----------
-const mixSource = () => (param('cv') === 'region' ? 'region_p' : param('cv') === 'product' ? 'series_p' : 'area_p');
+const mixSource = () => (param('cv') === 'region' ? 'region_p' : param('cv') === 'product' ? 'product_p' : 'area_p');
+const mixPeriod = () => {
+  const periods = [...new Set((rowsOf(mixSource()) || []).map((r) => r.period))];
+  return closest(periods, L.hoverQ || (param('cv') === 'region' ? selPer() : productPeriod()));
+};
+dash.draw('mixperiod', (el) => {
+  const p = mixPeriod();
+  el.textContent = p ? perName(p) + (!L.hoverQ && p !== selPer() ? '（与页头期间不同）' : '') : '暂无可比期间';
+});
 const mixItems = () => {
   const cv = param('cv'), rows = rowsOf(mixSource());
   if (!rows) return null;
-  const here = rows.filter((r) => r.period === viewPer());
-  if (cv === 'area') return AREAS.map((a) => here.find((r) => r.area === a)).filter(Boolean).map((r) => ({ key: r.area, name: AREA_ZH[r.area] || r.area, en: areaEn(r.area), value: Number(r.total), share: Number(r.share), change: r.yoy == null ? null : Number(r.yoy), color: areaColor(r.area) }));
-  if (cv === 'product') return here.slice().sort((a, b) => a.rank - b.rank).filter((r) => Number(r.total) !== 0).map((r) => ({ key: r.series, name: r.series, value: Number(r.total), share: Number(r.share), change: r.yoy == null ? null : Number(r.yoy), color: seriesColor(r.series, r.rank), product: r.series !== '其他产品' }));
-  // 同比：公司公布的增速优先（礼来）；没有时用 region_p 算出的 yoy。
-  return here.map((r, i) => ({ key: r.region, name: REGION_ZH[r.region] || r.region, en: regionEn(r.region), value: Number(r.revenue), share: Number(r.share), change: r.total_change != null ? Number(r.total_change) : r.yoy != null ? Number(r.yoy) : null, color: color(i) }));
+  const p = mixPeriod(), here = rows.filter((r) => r.period === p);
+  if (cv === 'area') return AREAS.map((a) => here.find((r) => r.area === a)).filter(Boolean).map((r) => ({ key: r.area, name: AREA_ZH[r.area] || r.area, en: areaEn(r.area), value: Number(r.total), share: r.share, change: r.yoy, color: areaColor(r.area) }));
+  if (cv === 'product') return here.sort((a, b) => b.total - a.total).map((r, i) => ({
+    key: r.product, name: r.product, value: Number(r.total), share: r.share, change: r.yoy, color: color(i), product: true
+  }));
+  return here.map((r, i) => ({ key: r.region, name: REGION_ZH[r.region] || r.region, en: regionEn(r.region), value: Number(r.revenue), share: r.share, change: r.total_change != null ? Number(r.total_change) : r.yoy, color: color(i) }));
 };
 const highlightMix = (key) => {
   document.querySelectorAll('.ly-donut path[data-key]').forEach((p) => p.classList.toggle('ly-dim', key != null && p.dataset.key !== key));
@@ -601,17 +688,20 @@ const highlightMix = (key) => {
 
 dash.draw('mixdonut', (el) => {
   if (!guard(el, [mixSource(), 'kpi'], 'chart')) return;
-  const items = mixItems(), p = viewPer(), k = kpiRow(p);
+  const items = mixItems(), p = mixPeriod(), k = kpiRow(p);
+  const revenue = param('cv') === 'region' ? k?.revenue_yi : productRows().find((r) => r.period === p)?.revenue;
   el.replaceChildren();
-  if (!items || !items.length) return;
+  if (!items || !items.length || !items.some((d) => d.value > 0)) return;
   const size = 200, R = size / 2;
   const svg = svgIn(el, size, size).attr('height', null).attr('aria-label', `${perName(p)}收入构成`);
   const arc = d3.arc().innerRadius(R * 0.64).outerRadius(R - 2).padAngle(0.012).cornerRadius(2);
   const pie = d3.pie().value((d) => Math.max(0, d.value)).sort(null);
   const gd = svg.append('g').attr('transform', `translate(${R},${R})`);
   gd.selectAll('path').data(pie(items)).join('path').attr('d', arc).attr('data-key', (d) => d.data.key).style('fill', (d) => d.data.color)
+    .style('cursor', (d) => d.data.product ? 'pointer' : 'default')
+    .on('click', (event, d) => { if (d.data.product) selectProduct(d.data.key); })
     .on('pointerenter', (event, d) => highlightMix(d.data.key)).on('pointerleave', () => highlightMix(null));
-  gd.append('text').attr('class', 'ly-donut-num').attr('text-anchor', 'middle').attr('y', -4).text(k ? fYi(Number(k.revenue_yi)) : '—');
+  gd.append('text').attr('class', 'ly-donut-num').attr('text-anchor', 'middle').attr('y', -4).text(revenue == null ? '—' : param('cv') === 'region' ? fYi(revenue) : yiText(revenue));
   gd.append('text').attr('class', 'ly-donut-cap').attr('text-anchor', 'middle').attr('y', 16).text(`亿${CUR}`);
   gd.append('text').attr('class', 'ly-donut-cap').attr('text-anchor', 'middle').attr('y', 32).text(perTick(p));
 });
@@ -630,12 +720,12 @@ dash.draw('mixlist', (el) => {
     row.dataset.key = it.key;
     if (it.product) {
       row.type = 'button';
-      row.addEventListener('click', () => dash.setParams({ p: it.key }));
+      row.addEventListener('click', () => selectProduct(it.key));
     }
     const sw = make('span', 'ly-sw');
     sw.style.background = it.color;
     const chg = make('span', `ly-num${it.change == null ? '' : it.change >= 0 ? ' ly-up' : ' ly-down'}`, it.change == null ? '—' : fSPct(it.change));
-    row.append(sw, withEn(make('span', 'ly-mixname', it.name), it.en), make('span', 'ly-num', yiText(it.value)), make('span', 'ly-num', fPct(it.share)), chg);
+    row.append(sw, withEn(make('span', 'ly-mixname', it.name), it.en), make('span', 'ly-num', yiText(it.value)), make('span', 'ly-num', shareText(it.share)), chg);
     row.addEventListener('pointerenter', () => highlightMix(it.key));
     row.addEventListener('pointerleave', () => highlightMix(null));
     el.append(row);
@@ -746,12 +836,34 @@ dash.draw('bsasof', (el) => {
 });
 
 const bsValues = (p) => new Map((rowsOf('bs_lines') || []).filter((r) => r.period === p).map((r) => [r.line, r]));
+const missingBalance = (el) => {
+  const periods = allQ().filter((p) => bsValues(p).has('total_assets'));
+  const per = selPer(), near = closest(periods, per);
+  const note = make('div', 'ly-qrow');
+  note.append(make('span', 'ly-card-note', `${perName(per)}末暂未收录资产负债表。`));
+  if (near) {
+    const button = make('button', 'ly-btn', '查看 ' + bsValues(near).get('total_assets').as_of + ' 期末数据');
+    button.type = 'button';
+    button.onclick = () => pickPer(near);
+    note.append(button);
+  }
+  if (CO.filings?.balance?.length) {
+    const link = make('button', 'ly-btn', '查看财报明细与出处');
+    link.type = 'button';
+    link.onclick = () => {
+      dash.setParams({ report: 'balance', detail: null, detailFor: null });
+      document.getElementById('filings')?.scrollIntoView({ block: 'start' });
+    };
+    note.append(link);
+  }
+  el.replaceChildren(note);
+};
 dash.draw('bsbars', (el) => {
   if (!guard(el, ['bs_lines'], 'chart')) return;
   const p = selPer(), vals = bsValues(p);
   el.replaceChildren();
   const ta = vals.get('total_assets');
-  if (!ta) return;
+  if (!ta) return missingBalance(el);
   const total = Number(ta.value);
   const tip = makeTip(el);
   const segMap = new Map(), legMap = new Map();
@@ -827,7 +939,7 @@ dash.draw('bstrend', (el) => {
   const asOf = new Map(rows.map((r) => [r.period, r.as_of]));
   const ratio = new Map(rowsOf('bs_kpi').filter((r) => r.kind === kind && r.liab_ratio != null && r.liab_ratio !== '').map((r) => [r.period, Number(r.liab_ratio)]));
   el.replaceChildren();
-  if (!quarters.length) return;
+  if (!quarters.length) return missingBalance(el);
   const table = quarters.map((q) => {
     const o = { period: q };
     defs.forEach(([key]) => {
@@ -903,6 +1015,7 @@ dash.draw('bslegend', (el) => {
 dash.draw('bsstmt', (el) => {
   if (!guard(el, ['bs_lines'], 'chart')) return;
   const p = selPer(), cmp = effCmp(), vals = bsValues(p);
+  if (!vals.size) return missingBalance(el);
   const box = make('div', 'ly-srows');
   const cell = (key) => {
     const r = vals.get(key), w = whereOf({ period: p, line: key });
@@ -1057,43 +1170,79 @@ dash.draw('prvreg', (el) => {
 dash.draw('swatch', (el) => {
   el.style.background = color(Number(el.dataset.k) || 0);
 });
-dash.draw('heatwin', (el) => {
-  el.textContent = String(HEAT_WINDOW);
+dash.draw('productperiod', (el) => {
+  const periods = productPeriods().sort((a, b) => periodEnd(b) - periodEnd(a) || a.length - b.length);
+  el.replaceChildren(...periods.map((p) => new Option(perName(p) + (isYear(p) && monthsOf(p) < 12 ? '（年初至今）' : ''), p)));
+  el.value = productPeriod() || '';
+  el.onchange = () => pickProductPeriod(el.value);
 });
-dash.draw('heatmin', (el) => {
-  el.textContent = String(HEAT_MIN / 100);
+dash.draw('productnote', (el) => {
+  const p = productPeriod();
+  const note = annualOnly ? '仅收录年度产品收入，未拆分到季度。' : CO.product_mode === 'h' ? '产品以半年或全年列示。' : '';
+  el.textContent = note + (p && p !== selPer() ? `产品图表显示${perName(p)}，页头为${perName(selPer())}。` : '');
 });
+dash.draw('pperiod', (el) => { el.textContent = perName(productPeriod()); });
 
 // ---------- 产品热力图 ----------
+const heatSetup = () => {
+  const kind = param('hg');
+  const rows = productRows().filter((r) => r.kind === kind);
+  const periods = [...new Set(rows.map((r) => r.period))].sort();
+  const native = productRows().filter((r) => r.kind === (annualOnly ? 'y' : kind === 'h' ? 'h' : 'q'));
+  const recent = new Set([...new Set(native.map((r) => r.period))].sort().slice(kind === 'h' ? -2 : -HEAT_WINDOW));
+  const ttm = d3.rollup(native.filter((r) => recent.has(r.period)), (v) => d3.sum(v, (r) => Number(r.total)), (r) => r.product);
+  const areaOf = new Map(rows.map((r) => [r.product, r.area]));
+  const all = [...areaOf.keys()].sort((a, b) => AREAS.indexOf(areaOf.get(a)) - AREAS.indexOf(areaOf.get(b)) || (ttm.get(b) || 0) - (ttm.get(a) || 0));
+  const top = all.filter((p) => ttm.get(p) >= HEAT_MIN && !/^Other\b/i.test(p));
+  const selected = selP();
+  const prods = param('hs') === 'top' && top.length ? all.filter((p) => top.includes(p) || p === selected) : all;
+  return { rows, periods, areaOf, prods, count: all.length, top: top.length };
+};
+dash.draw('heatinfo', (el) => {
+  const { prods, count, top } = heatSetup();
+  const term = CO.product_mode === 'h' || param('hg') === 'h' ? '半年' : '季度';
+  const label = annualOnly ? '最近一个全年' : term === '半年' ? '最近两个半年' : '最近四个季度';
+  const desc = param('hs') === 'all' ? '全部项目' : top ? `主要产品为${label}收入合计不少于 ${HEAT_MIN / 100} 亿${CUR}的单列产品，保留当前选项` : '无项目达到主要产品门槛，显示全部';
+  el.textContent = `${param('hg') === 'y' ? '年度' : term} · ${prods.length} / ${count} 项 · ${desc}`;
+});
 dash.draw('heat', (el) => {
   if (!guard(el, ['product_p'], 'chart')) return;
   const hm = param('hm'), yearly = param('hg') === 'y';
-  const qrows = rowsOf('product_p').filter((r) => r.kind === 'q');
-  const quarters = [...new Set(qrows.map((r) => r.period))].sort();
-  const recent = new Set(quarters.slice(-HEAT_WINDOW));
-  // 列哪些产品：两种视图都按最近几个季度的收入选，切换时行不变
-  const ttm = d3.rollup(qrows.filter((r) => recent.has(r.period)), (v) => d3.sum(v, (r) => Number(r.total)), (r) => r.product);
-  const areaOf = new Map(qrows.map((r) => [r.product, r.area]));
-  const rows = yearly ? rowsOf('product_p').filter((r) => r.kind === 'y') : qrows;
-  const periods = yearly ? [...new Set(rows.map((r) => r.period))].sort() : quarters;
-  const prods = [...ttm.entries()].filter(([p, v]) => v >= HEAT_MIN && !p.startsWith('Other')).sort((a, b) => AREAS.indexOf(areaOf.get(a[0])) - AREAS.indexOf(areaOf.get(b[0])) || b[1] - a[1]).map((e) => e[0]);
+  const { rows, periods, areaOf, prods } = heatSetup();
   el.replaceChildren();
-  if (!prods.length) return;
+  if (!prods.length) {
+    el.append(make('p', 'ly-card-note', '尚无此频率的产品明细，请切换到已收录的期间。'));
+    return;
+  }
+  if (hm === 'yoy' && !rows.some((r) => r.yoy != null)) {
+    el.append(make('p', 'ly-card-note', '缺少同一产品的上年同期可比收入，暂无同比增速。'));
+    return;
+  }
   const cell = new Map(rows.map((r) => [`${r.period}|${r.product}`, r]));
   const rowMax = new Map(prods.map((p) => [p, d3.max(periods, (q) => Math.max(0, Number((cell.get(`${q}|${p}`) || {}).total || 0))) || 1]));
-  const W = Math.max(320, el.clientWidth || 720), rowH = 20, top = 20, H = top + prods.length * rowH + 4;
+  const rowH = 20, top = 20, H = top + prods.length * rowH + 4;
+  const W = Math.max(320, el.clientWidth || 720, periods.length * 16 + 186);
   const svg = svgIn(el, W, H);
-  const labW = Math.ceil(textWidth(svg, prods, 'ly-tick')) + 20;
+  svg.style('min-width', W + 'px');
+  const labW = Math.min(Math.floor(W * 0.43), 284, Math.ceil(textWidth(svg, prods, 'ly-tick')) + 20);
   const x = d3.scaleBand(periods, [labW, W - 2]).paddingInner(0.08);
   const y = d3.scaleBand(prods, [top, top + prods.length * rowH]).paddingInner(0.14);
   const g = svg.append('g');
-  if (yearly) g.append('g').attr('class', 'ly-tick').selectAll('text').data(periods).join('text').attr('x', (p) => x(p) + x.bandwidth() / 2).attr('y', 12).attr('text-anchor', 'middle').text(yearTick);
-  else yearLabels(g.append('g').attr('class', 'ly-tick'), quarters, x, 12);
-  const p0 = selP(), yp0 = selPer().slice(0, 4);
-  const qs0 = yearly ? (x(yp0) != null ? [yp0] : []) : quartersIn(selPer()).filter((q) => x(q) != null);
+  if (yearly || (CO.product_mode === 'h' && x.bandwidth() >= 40)) g.append('g').attr('class', 'ly-tick').selectAll('text').data(periods).join('text').attr('x', (p) => x(p) + x.bandwidth() / 2).attr('y', 12).attr('text-anchor', 'middle').text((p) => yearly ? p + (monthsOf(p) < 12 ? '*' : '') : qTick(p));
+  else yearLabels(g.append('g').attr('class', 'ly-tick'), periods, x, 12);
+  const p0 = selP(), pp = productPeriod(), yp0 = pp.slice(0, 4);
+  const qs0 = yearly ? (x(yp0) != null ? [yp0] : []) : periods.filter((q) => inPer(q, pp));
   prods.forEach((p) => {
     g.append('circle').attr('cx', 5).attr('cy', y(p) + y.bandwidth() / 2).attr('r', 3.5).style('fill', areaColor(areaOf.get(p)));
-    const t = g.append('text').attr('class', 'ly-tick ly-heat-label').attr('x', 14).attr('y', y(p) + y.bandwidth() / 2).attr('dy', '0.32em').text(p).style('cursor', 'pointer').on('click', () => dash.setParams({ p }));
+    const t = g.append('text').attr('class', 'ly-tick ly-heat-label').attr('x', 14).attr('y', y(p) + y.bandwidth() / 2).attr('dy', '0.32em').text(p).style('cursor', 'pointer').attr('role', 'button').attr('tabindex', 0).attr('aria-label', p)
+      .on('click', () => selectProduct(p)).on('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectProduct(p); }
+      });
+    if (t.node().getComputedTextLength() > labW - 20) {
+      let n = p.length;
+      while (n > 1 && t.node().getComputedTextLength() > labW - 20) t.text(p.slice(0, --n) + '…');
+      t.append('title').text(p);
+    }
     if (p === p0) t.style('fill', 'var(--color-fg)').style('font-weight', 600);
   });
   if (qs0.length) {
@@ -1107,10 +1256,11 @@ dash.draw('heat', (el) => {
   }));
   const tip = makeTip(el);
   g.append('g').selectAll('rect').data(cells).join('rect')
+    .attr('data-period', (c) => c.period).attr('data-product', (c) => c.product)
     .attr('x', (c) => x(c.period)).attr('width', x.bandwidth()).attr('y', (c) => y(c.product)).attr('height', y.bandwidth()).attr('rx', 2)
     .style('fill', (c) => {
       if (hm === 'yoy') return c.yoy == null ? 'none' : Number(c.yoy) >= 0 ? 'var(--color-ok)' : 'var(--color-bad)';
-      return Number(c.total) > 0 ? areaColor(c.area) : 'none';
+      return Number(c.total) < 0 ? 'var(--color-bad)' : areaColor(c.area);
     })
     .attr('fill-opacity', (c) => {
       if (hm === 'yoy') {
@@ -1119,30 +1269,30 @@ dash.draw('heat', (el) => {
       }
       return 0.1 + 0.9 * Math.pow(Math.max(0, Number(c.total)) / rowMax.get(c.product), 0.75);
     })
-    .style('stroke', (c) => (c.product === p0 ? 'var(--color-fg)' : 'none')).attr('stroke-opacity', 0.35)
+    .attr('pointer-events', 'all').style('stroke', (c) => (c.product === p0 ? 'var(--color-fg)' : 'none')).attr('stroke-opacity', 0.35)
     .style('cursor', 'pointer')
     .on('pointerenter pointermove', (event, c) => {
       const [px, py] = d3.pointer(event, el);
       showTip(tip, el, px, py, (t) => {
-        tipHead(t, `${c.product} · ${yearly ? yearTip(c.period) : perName(c.period)}`);
+        tipHead(t, `${c.product} · ${perName(c.period)}${c.partial ? '（仅含单列期间）' : ''}`);
         tipLine(t, areaColor(c.area), '收入', `${fNum(Number(c.total))} 百万${CUR}`);
-        tipLine(t, null, yearly && periodsInYear(c.period) < PPY ? '同比（相同期间）' : '同比', c.yoy == null ? '—' : fSPct(Number(c.yoy)));
-        tipLine(t, null, '占总营收', fPct(Number(c.share)));
+        tipLine(t, null, yearly && c.months < 12 ? '同比（相同期间）' : '同比', c.yoy == null ? '—' : fSPct(Number(c.yoy)));
+        tipLine(t, null, '占总营收', shareText(c.share));
       });
     })
     .on('pointerleave', () => {
       tip.hidden = true;
     })
-    .on('click', (event, c) => dash.setParams({ q: c.period === latestQ() ? null : c.period, p: c.product }));
+    .on('click', (event, c) => pickProductPeriod(c.period, { p: c.product }));
 });
 
 // ---------- 产品版图 ----------
 dash.draw('tree', (el) => {
   if (!guard(el, ['product_p'], 'chart')) return;
-  const per = selPer(), p0 = selP();
+  const per = productPeriod(), p0 = selP();
   const rows = rowsOf('product_p').filter((r) => r.period === per && Number(r.total) > 0);
   el.replaceChildren();
-  if (!rows.length) return;
+  if (!rows.length) { el.append(make('p', 'ly-card-note', '本期没有正收入项目，零值和负值可在产品热力图中查看。')); return; }
   const data = { children: AREAS.map((a) => ({ area: a, children: rows.filter((r) => r.area === a).map((r) => ({ name: r.product, area: a, value: Number(r.total), row: r })) })).filter((d) => d.children.length) };
   const W = Math.max(300, el.clientWidth || 520), H = 340;
   const root = d3.hierarchy(data).sum((d) => d.value || 0).sort((a, b) => b.value - a.value);
@@ -1169,7 +1319,7 @@ dash.draw('tree', (el) => {
       return;
     }
     if (h >= 34) {
-      const t2 = node.append('text').attr('class', 'ly-tree-value').attr('x', 5).attr('y', 29).text(`${yiText(d.value)} 亿 · ${fPct(Number(d.data.row.share))}`);
+      const t2 = node.append('text').attr('class', 'ly-tree-value').attr('x', 5).attr('y', 29).text(`${yiText(d.value)} 亿 · ${shareText(d.data.row.share)}`);
       if (t2.node().getComputedTextLength() > w - 8) t2.remove();
     }
   });
@@ -1178,22 +1328,40 @@ dash.draw('tree', (el) => {
     showTip(tip, el, px, py, (t) => {
       tipHead(t, `${d.data.name} · ${perName(per)}`);
       tipLine(t, areaColor(d.data.area), zhEn(AREA_ZH[d.data.area] || d.data.area, areaEn(d.data.area)), `${fNum(d.value)} 百万${CUR}`);
-      tipLine(t, null, '占总营收', fPct(Number(d.data.row.share)));
+      tipLine(t, null, '占总营收', shareText(d.data.row.share));
       tipLine(t, null, '同比', d.data.row.yoy == null ? '—' : fSPct(Number(d.data.row.yoy)));
     });
   }).on('pointerleave', () => {
     tip.hidden = true;
-  }).on('click', (event, d) => dash.setParams({ p: d.data.name }));
+  }).on('click', (event, d) => selectProduct(d.data.name));
 });
 
 // ---------- 产品详情 ----------
 const productRow = () => {
-  const rows = rowsOf('product_p'), p = selP(), per = selPer();
+  const rows = rowsOf('product_p'), p = selP(), per = productPeriod();
   return rows && p ? rows.find((r) => r.product === p && r.period === per) : null;
 };
+dash.draw('pcoverage', (el) => {
+  const row = productRow();
+  if (!row) {
+    el.textContent = ' · 该产品本期没有单列金额。';
+    const found = productRows().filter((r) => r.product === selP());
+    const period = closest(found.map((r) => r.period), productPeriod());
+    if (period) {
+      const button = make('button', 'ly-btn', '查看' + perName(period));
+      button.type = 'button';
+      button.onclick = () => pickProductPeriod(period, { p: selP() });
+      el.append(button);
+    }
+    return;
+  }
+  el.textContent = (row.partial ? ' · 仅合计单列收入的期间' : '') + (row.share == null ? ' · 同期总营收无法核对，占比留空' : '') +
+    (Math.abs(row.total) < 5 && row.total !== 0 ? ` · 收入 ${fNum(row.total)} 百万${CUR}` : '');
+});
 dash.draw('pname', (el) => {
   if (!guard(el, ['product_p'])) return;
   const p = selP(), row = productRow();
+  document.getElementById('product').dataset.selected = p || '';
   if (!p) {
     el.replaceChildren(document.createTextNode('—'));
     return;
@@ -1220,11 +1388,12 @@ dash.draw('pnum', (el) => {
 });
 dash.draw('pchart', (el) => {
   if (!guard(el, ['product_p', 'events'], 'chart')) return;
-  const p = selP(), all = rowsOf('product_p').filter((r) => r.kind === 'q'), events = rowsOf('events');
+  const period = productPeriod(), p = selP(), events = rowsOf('events');
+  const all = productRows().filter((r) => r.kind === productKind(period));
   const quarters = [...new Set(all.map((r) => r.period))].sort();
   const by = new Map(all.filter((r) => r.product === p).map((r) => [r.period, r]));
   el.replaceChildren();
-  if (!p || !by.size) return;
+  if (!p || !by.size) { el.append(make('p', 'ly-card-note', '该频率下没有这一产品的收入，请切换产品期间。')); return; }
   // 只披露合计、没有美国/国际拆分的季度，画一根中性色的整柱。
   const data = quarters.map((q) => {
     const r = by.get(q), split = !!r && r.us != null && r.intl != null;
@@ -1244,8 +1413,8 @@ dash.draw('pchart', (el) => {
   g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => fYi(t));
   g.append('text').attr('class', 'ly-tick').attr('x', 0).attr('y', 10).attr('text-anchor', 'start').text(`亿${CUR}`);
   const step = x.step(), off = (step - x.bandwidth()) / 2;
-  markPeriod(g, x, selPer(), topY - 4, bottom);
-  const cols = { us: color(0), intl: color(2), whole: 'var(--cds-chart-muted)' };
+  markPeriod(g, x, period, topY - 4, bottom);
+  const cols = { us: color(0), intl: color(2), whole: areaColor(by.values().next().value.area) };
   layers.forEach((layer) => {
     g.append('g').style('fill', cols[layer.key]).selectAll('rect').data(layer).join('rect')
       .attr('x', (d) => x(d.data.quarter)).attr('width', x.bandwidth()).attr('y', (d) => y(Math.max(d[0], d[1]) / 100)).attr('height', (d) => Math.abs(y(d[0] / 100) - y(d[1] / 100)));
@@ -1255,17 +1424,19 @@ dash.draw('pchart', (el) => {
   d3.group(mine, (e) => e.quarter).forEach((list, q) => {
     [...new Set(list.map((e) => e.type))].slice(0, 2).forEach((t, i) => lane.append('path').attr('d', d3.symbol(TYPE_SYMBOL[t] || d3.symbolCircle, 26)()).attr('transform', `translate(${x(q) + x.bandwidth() / 2},${topY - 10 - i * 7})`));
   });
-  yearLabels(g.append('g').attr('class', 'ly-tick'), quarters, x, H - 6);
+  const axis = g.append('g').attr('class', 'ly-tick');
+  if (isYear(period)) axis.selectAll('text').data(quarters).join('text').attr('x', (q) => x(q) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((q) => q + (monthsOf(q) < 12 ? '*' : ''));
+  else yearLabels(axis, quarters, x, H - 6);
   const tip = makeTip(el);
   g.append('g').selectAll('rect').data(data).join('rect').attr('x', (d) => x(d.quarter) - off).attr('width', step).attr('y', 0).attr('height', bottom).attr('fill', 'transparent').style('cursor', 'pointer')
     .on('pointerenter pointermove', (event, d) => {
       const [px, py] = d3.pointer(event, el);
       showTip(tip, el, px, py, (t) => {
         tipHead(t, `${p} · ${perName(d.quarter)}`);
-        if (d.total == null) tipLine(t, null, '收入', '当季无数据');
+        if (d.total == null) tipLine(t, null, '收入', '当期无数据');
         else if (!d.split) {
           tipLine(t, cols.whole, '合计', `${fNum(d.total)} 百万${CUR}`);
-          tipLine(t, null, '美国 / 国际', '未单独披露');
+          tipLine(t, null, '美国 / 国际', '未收录拆分');
         } else {
           tipLine(t, cols.us, '美国', `${fNum(d.us)} 百万${CUR}`);
           tipLine(t, cols.intl, '国际', `${fNum(d.intl)} 百万${CUR}`);
@@ -1277,7 +1448,7 @@ dash.draw('pchart', (el) => {
     .on('pointerleave', () => {
       tip.hidden = true;
     })
-    .on('click', (event, d) => pickPer(d.quarter));
+    .on('click', (event, d) => pickProductPeriod(d.quarter, { p }));
 });
 dash.draw('secfrom', (el) => {
   // 数据说明里的“从哪个季度起改用 SEC 口径”：第一个出现“(combined)”产品的季度；还没有时写“下一个新季度”。
@@ -1292,15 +1463,16 @@ dash.draw('secfrom', (el) => {
 dash.draw('pwhole', (el) => {
   // 图例里的“只有合计”：所选产品有只披露合计的季度时才显示。
   const rows = rowsOf('product_p'), p = selP();
-  const has = !!rows && rows.some((r) => r.kind === 'q' && r.product === p && (r.us == null || r.intl == null));
+  const whole = rows && rows.find((r) => r.kind === productKind(productPeriod()) && r.product === p && (r.us == null || r.intl == null));
+  const has = !!whole;
   el.hidden = !has;
   if (!has) {
     el.replaceChildren();
     return;
   }
   const sw = make('span', 'ly-sw');
-  sw.style.background = 'var(--cds-chart-muted)';
-  el.replaceChildren(sw, document.createTextNode('只有合计（未拆分美国/国际）'));
+  sw.style.background = areaColor(whole.area);
+  el.replaceChildren(sw, document.createTextNode('合计 Total（未收录美国 / 国际拆分）'));
 });
 dash.draw('pevents', (el) => {
   if (!guard(el, ['events', 'product_p'], 'table')) return;
@@ -1350,7 +1522,7 @@ dash.draw('stmt', (el) => {
     const where = whereOf({ period: per, line });
     const row = make('div', `ly-srow${kind === 'sum' || kind === 'rev' ? ' ly-srow-sum' : ''}`);
     const lab = make('span', 'ly-slabel');
-    if (kind === 'rev') lab.append(toggle(label, L.openRev, () => {
+    if (kind === 'rev' && CO.product_mode !== null && prods.length) lab.append(toggle(label, L.openRev, () => {
       L.openRev = !L.openRev;
       dash.draw('stmt');
     }));
@@ -1368,7 +1540,7 @@ dash.draw('stmt', (el) => {
     if (r.pct_rev != null) pct.className = 'ly-num';
     row.append(lab, amt, pct, changeCell('is_lines', r, where, GOOD_UP.has(line)));
     box.append(row);
-    if (kind === 'rev' && L.openRev) {
+    if (kind === 'rev' && CO.product_mode !== null && L.openRev) {
       AREAS.forEach((a) => {
         const ar = areas.find((x) => x.area === a);
         if (!ar) return;
@@ -1383,7 +1555,7 @@ dash.draw('stmt', (el) => {
         withEn(alab, areaEn(a));
         const aAmt = markEl('span', 'area_p', 'total', aw, fNum(Number(ar.total)));
         aAmt.className = 'ly-num';
-        const aPct = markEl('span', 'area_p', 'share', aw, fPct(Number(ar.share)));
+        const aPct = markEl('span', 'area_p', 'share', aw, shareText(ar.share));
         aPct.className = 'ly-num';
         arow.append(alab, aAmt, aPct, changeCell('area_p', ar, aw, true));
         box.append(arow);
@@ -1393,10 +1565,10 @@ dash.draw('stmt', (el) => {
           const prow = make('div', 'ly-srow ly-srow-l2');
           const plab = make('button', 'ly-slabel ly-slink', pr.product);
           plab.type = 'button';
-          plab.addEventListener('click', () => dash.setParams({ p: pr.product }));
+          plab.addEventListener('click', () => pickProductPeriod(per, { p: pr.product }));
           const pAmt = markEl('span', 'product_p', 'total', pw, fNum(Number(pr.total)));
           pAmt.className = 'ly-num';
-          const pPct = markEl('span', 'product_p', 'share', pw, fPct(Number(pr.share)));
+          const pPct = markEl('span', 'product_p', 'share', pw, shareText(pr.share));
           pPct.className = 'ly-num';
           prow.append(plab, pAmt, pPct, changeCell('product_p', pr, pw, true));
           box.append(prow);
@@ -1846,8 +2018,9 @@ dash.draw('filings', (el) => {
   const periods = [...new Map(rows.map((r) => [key(r), r])).values()]
     .sort((a, b) => b.pe.localeCompare(a.pe) || Number(b.fp === 'FY') - Number(a.fp === 'FY'));
   const matches = (r) => key(r) === target || (tab === 'balance' && r.pe === end);
+  const pp = param('pp'), productKey = pp && (isYear(pp) ? pp + 'FY' : pp);
   const selected = periods.find((r) => param('detailFor') === p && key(r) === param('detail'))
-    || periods.find(matches) || periods.find((r) => end && r.pe <= end);
+    || periods.find((r) => tab === 'product' && key(r) === productKey) || periods.find(matches) || periods.find((r) => end && r.pe <= end);
   const tools = make('div', 'ly-card-head'), group = make('div', 'ly-chips');
   group.setAttribute('role', 'group');
   group.setAttribute('aria-label', '选择明细表');

@@ -15,7 +15,7 @@
 - 资产负债表：SEC 标准科目只有几个大项，其余由合计相减归入“其他”或“（未细分）”。
 - 币种：金额单位跟着公司的报告币种（人民币写“亿元”“百万元”，港元写“亿港元”）。
 - 只有半年报的公司（港股）：期间写成 2026H1、2026H2，一年两期；A 股有季报，照常按季度。
-- 没有产品拆分的公司：用总营收画趋势，产品相关的卡片（收入构成、热力图、产品版图和详情）整块不出现。
+- 产品拆分保留原生季度、半年及全年；没有产品拆分的公司用总营收画趋势，并注明缺项。
 """
 import csv
 import html
@@ -24,6 +24,7 @@ import os
 import re
 
 from .pages import company_data
+from .segment_names import public_en, public_zh
 
 QUARTERS = ("Q1", "Q2", "Q3", "Q4")
 HALVES = ("H1", "H2")
@@ -184,7 +185,7 @@ def income_rows(income):
 
 # ---------- 产品与分组 ----------
 def _canon_group(g, glossary_areas, spellings):
-    g = re.sub(r"\s+segment$", "", (g or "").strip(), flags=re.I)
+    g = re.sub(r"\s+segment$", "", (g or "").strip().rstrip(":"), flags=re.I)
     if not g:
         return "Other"
     for k in glossary_areas:
@@ -193,15 +194,16 @@ def _canon_group(g, glossary_areas, spellings):
     return spellings.get(g.lower(), g)
 
 
-def product_rows(segments, glossary_areas):
-    """返回 (product_revenue, 分组顺序)。"""
-    rows = [r for r in segments if r.get("axis") == "product" and r.get("fiscal_period") in QUARTERS and _num(r.get("value")) is not None]
+def product_rows(segments, glossary_areas, names=None):
+    """返回产品收入与分组顺序。沿用 quarter 列名，值为 2025Q1、2025H1 或 2025（全年）。"""
+    rows = [r for r in segments if r.get("axis") == "product"
+            and r.get("fiscal_period") in QUARTERS + HALVES + ("FY",) and _num(r.get("value")) is not None]
     if not rows:
         return [], []
     # 分组名的写法：同一个分组大小写不同时取出现最多的写法
     count = {}
     for r in rows:
-        g = re.sub(r"\s+segment$", "", (r.get("group") or "").strip(), flags=re.I)
+        g = re.sub(r"\s+segment$", "", (r.get("group") or "").strip().rstrip(":"), flags=re.I)
         if g:
             count.setdefault(g.lower(), {}).setdefault(g, 0)
             count[g.lower()][g] += 1
@@ -211,7 +213,7 @@ def product_rows(segments, glossary_areas):
     for r in sorted(rows, key=lambda r: (r.get("period_end") or "", r.get("fiscal_year"), r.get("fiscal_period"))):
         m = r["member"]
         info = latest.setdefault(m, {"name": None, "group": None})
-        info["name"] = clean_name(r.get("name_en")) or m
+        info["name"] = clean_name(public_en(r)) or clean_name(public_zh(r)) or m
         if (r.get("group") or "").strip():
             info["group"] = r["group"]
     # 不同分部都可能有“耗材”“订阅”等同名收入。同时出现时不能把两笔收入
@@ -230,24 +232,34 @@ def product_rows(segments, glossary_areas):
         if name in conflicts:
             suffix = group if group and len(groups[name, group]) == 1 else m
             info["name"] = name + " · " + suffix
+    if names is not None:
+        names.update({m: item["name"] for m, item in latest.items()})
     sums, area_of, last_q = {}, {}, {}
     for r in rows:
         info = latest[r["member"]]
         name = info["name"]
-        ql = _qlabel(r["fiscal_year"], r["fiscal_period"])
-        sums[(ql, name)] = sums.get((ql, name), 0.0) + _num(r["value"])
+        ql = _qlabel(r["fiscal_year"], "" if r["fiscal_period"] == "FY" else r["fiscal_period"])
+        if (ql, name) in sums:
+            raise ValueError("同一期间产品重复：%s %s" % (ql, name))
+        sums[(ql, name)] = _num(r["value"])
         # 名字相同的成员：分组跟最近一期出现的那个成员走
-        if ql >= last_q.get(name, ""):
-            last_q[name] = ql
+        end = r.get("period_end") or ql
+        if end >= last_q.get(name, ""):
+            last_q[name] = end
             area_of[name] = _canon_group(info["group"], glossary_areas, spellings)
     out = [{"quarter": ql, "area": area_of[name], "product": name, "us": None, "intl": None, "total": _r(v)} for (ql, name), v in sums.items()]
     out.sort(key=lambda r: (r["quarter"], r["area"], -(r["total"] or 0), r["product"]))
-    # 分组顺序：最近四个季度收入从高到低，Other 放最后
-    quarters = sorted({r["quarter"] for r in out})
-    recent = set(quarters[-4:])
+    # 分组顺序按最近四季、两半年或一个全年，各粒度不能相加。
+    periods = sorted({r["quarter"] for r in out})
+    code = next((c for c in ("Q", "H") if any(p[4:5] == c for p in periods)), "")
+    native = [p for p in periods if p[4:5] == code]
+    window = {"Q": 4, "H": 2, "": 1}[code]
+    recent = set(native[-window:])
     tot_recent, tot_all = {}, {}
     for r in out:
-        tot_all[r["area"]] = tot_all.get(r["area"], 0.0) + (r["total"] or 0)
+        tot_all.setdefault(r["area"], 0.0)
+        if r["quarter"] in native:
+            tot_all[r["area"]] += r["total"]
         if r["quarter"] in recent:
             tot_recent[r["area"]] = tot_recent.get(r["area"], 0.0) + (r["total"] or 0)
     areas = sorted(tot_all, key=lambda a: (a == "Other", -tot_recent.get(a, 0.0), -tot_all[a]))
@@ -327,14 +339,18 @@ def region_rows(segments, stmt, annual):
 
 
 # ---------- 资产负债表 ----------
-def balance_rows(balance, mode="q", warnings=None):
+def balance_rows(balance, mode="q", warnings=None, stmt=()):
     """mode：q 按季度末（全年末记为 Q4）；h 按半年末（全年末记为 H2）。
     现金及短期投资 + 应收 + 存货 超过流动资产合计时（取数口径有问题，例如把长期存款算进了短期投资），
     “其他流动资产”不列出，并在 warnings 里记一条，生成网站时写进报告的提醒。"""
     per = QUARTERS if mode == "q" else HALVES
+    quarter_ends = {(r["quarter"][:4], r["period_end"]): r["quarter"][4:] for r in stmt if r["period_end"]}
     by = {}
     for r in balance:
         fp = r.get("fiscal_period")
+        # 资产负债表是时点数。利润表有季报但资产负债表只披露半年时，以同一财年、同一日对齐。
+        if fp in HALVES and mode == "q":
+            fp = quarter_ends.get((str(r["fiscal_year"]), r.get("period_end")))
         if fp not in per and fp != "FY":
             continue
         ql = _qlabel(r["fiscal_year"], per[-1] if fp == "FY" else fp)
@@ -412,18 +428,42 @@ def company_page(data_dir, co, glossary):
     g_areas = (glossary or {}).get("areas", {})
     stmt, annual = income_rows(income)
     mode = period_mode(income)
-    products, areas = product_rows(segments, g_areas)
+    names = {}
+    products, areas = product_rows(segments, g_areas, names)
     has_products = bool(products)
+    native = sorted({r["quarter"] for r in products})
+    cadence = "q" if any("Q" in p for p in native) else "h" if any("H" in p for p in native) else "y" if products else None
+    # A 股的产品拆分常以半年为单位，主报表却按季度绘制。分母只用同期、同币种且能核对的利润表。
+    def key(r):
+        return _qlabel(r["fiscal_year"], "" if r["fiscal_period"] == "FY" else r["fiscal_period"])
+
+    reports = {key(r): r for r in income}
+    totals, unmatched = {}, set()
+    for r in segments:
+        if r.get("axis") != "product":
+            continue
+        period = key(r)
+        report = reports.get(period, {})
+        value = _num(r.get("value"))
+        if value is None or any(report.get(k) != r.get(k) for k in ("period_end", "currency", "unit")):
+            unmatched.add(period)
+        else:
+            totals[period] = totals.get(period, 0) + value
+    for row in products:
+        period = row["quarter"]
+        revenue = _num(reports.get(period, {}).get("revenue"))
+        checked = period not in unmatched and revenue and abs(totals[period] - revenue) <= max(2.0, abs(revenue) * REGION_TOL)
+        row["revenue"] = revenue if checked else None
     if not has_products:
-        # 没有产品拆分：每期一行“营收合计”，趋势图照常画总营收；产品相关的卡片整块不出现
-        products = [{"quarter": r["quarter"], "area": "Total", "product": "营收合计", "us": None, "intl": None, "total": r["revenue"]}
+        # 没有产品拆分：每期一行“营收合计”，趋势图照常画总营收；其余卡片说明缺项
+        products = [{"quarter": r["quarter"], "area": "Total", "product": "营收合计", "placeholder": True, "us": None, "intl": None, "total": r["revenue"]}
                     for r in stmt if r["revenue"] is not None]
         areas = ["Total"]
     pv, pva, region_zh = region_rows(segments, stmt, annual)
     bs_warn = []
     rows = {
         "income_statement": stmt, "income_annual": annual, "product_revenue": products,
-        "price_volume": pv, "price_volume_annual": pva, "balance_sheet": balance_rows(balance, mode, bs_warn), "events": events,
+        "price_volume": pv, "price_volume_annual": pva, "balance_sheet": balance_rows(balance, mode, bs_warn, stmt), "events": events,
     }
     fiscal = int(co.get("fiscal_year_end_month") or 12) != 12
     zh, en = co["name_zh"], co["name_en"]
@@ -438,7 +478,7 @@ def company_page(data_dir, co, glossary):
         "id": co["id"], "name_zh": zh, "name_en": en, "fiscal": fiscal, "fiscal_year_end_month": int(co.get("fiscal_year_end_month") or 12),
         "currency": cur, "currency_zh": cz, "half": mode == "h",
         "areas": areas, "area_zh": {a: ("营收合计" if a == "Total" and not has_products else (g_areas.get(a) or {}).get("zh") or a) for a in areas},
-        "region_zh": region_zh,
+        "region_zh": region_zh, "product_names": names, "product_mode": cadence, "product_periods": native,
         "labels": {"msa": "销售、一般及管理费用", "flow_msa": "销售管理", "acquired_iprd": "外购在研项目"},
         "terms": {"msa": "sga", "other_noncurrent_assets": "noncurrent_assets", "other_current_liabilities": "total_current_liabilities",
                   "other_noncurrent_liabilities": "noncurrent_liabilities"},
@@ -464,7 +504,7 @@ def company_page(data_dir, co, glossary):
     axes = {r.get("axis") for r in segments if _num(r.get("value")) is not None}
     missing = [x for x in src["missing"] if x != "分产品、分业务和分地区的收入"]
     missing.extend(name for key, name in (("product", "分产品收入"), ("segment", "业务分部收入"), ("geography", "分地区收入")) if key not in axes)
-    product_note = PRODUCT_NOTE if has_products else ("产品拆分见「财报明细与出处」，保留原报告期间。趋势图显示总营收。" if "product" in axes else NO_PRODUCT_NOTE)
+    product_note = PRODUCT_NOTE if has_products else NO_PRODUCT_NOTE
     if "product" in axes and co.get("source") == "sec":
         product_note += " 产品中文名只采用已核实的公司用名，其他产品保留申报原名。"
     fy_note = ("财年截至 %d 月，季度和年份都按财年编号（例如 %s 财年第一季度）。" % (profile["fiscal_year_end_month"], "2027")) if fiscal else ""
@@ -476,11 +516,12 @@ def company_page(data_dir, co, glossary):
         "filings": "KEEP", "segments-link": "KEEP" if axes else None,
         "eyebrow": eyebrow,
         "title": title,
-        "focus": ('；近四季主要收入项 <b data-draw="mixname" data-source="mix_p">—</b> 占总营收的 <b data-draw="mixnum" data-k="focus_share" data-source="mix_p">—</b>'
+        "focus": ('；当期主要收入项 <b data-draw="mixname" data-source="mix_p">—</b> 占总营收的 <b data-draw="mixnum" data-k="focus_share" data-source="mix_p">—</b>'
                   if has_products else None),
         "eps-ng": None,
         "tv-area": '按分组 <span class="ly-en">By group</span>',
-        "cv-area": "分组",
+        "cv-area": "分组" if has_products else None,
+        "cv-product": "KEEP" if has_products else None,
         "cv-region": "地区" if has_region else None,
         "bs-note": "季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债取公司披露的债务合计，净负债再减去现金及短期投资。",
         "growth": "KEEP" if has_prv else None,
@@ -493,26 +534,32 @@ def company_page(data_dir, co, glossary):
         "notes": NOTES.format(zh=e(zh), fy_note=fy_note, mz_note=MZ_NOTE if has_mz else "", source=src["notes"].format(zh=e(zh)),
                               basis=src["basis"], update=src["update"], products=product_note,
                               missing="".join("<li>%s</li>" % x for x in missing)),
-        "mix": "KEEP" if has_products else None,
+        "mix": "KEEP" if has_products or has_region else None,
+        "mix-ctrl": "KEEP" if has_products or has_region else None,
+        "growth-ctrl": "KEEP" if has_prv else None,
+        "heat-ctrl": "KEEP" if has_products else None,
+        "p-heading": "KEEP" if has_products else None,
+        "p-pill": "KEEP" if has_products else None,
+        "product-detail": "KEEP" if has_products else None,
         "heat": "KEEP" if has_products else None,
         "products": "KEEP" if has_products else None,
         "tv-seg": "KEEP" if has_products else None,
+        "trend-note": "按原报告期间展示收入，未收录产品拆分的期间只列总营收。切换到同比变化可查看相对上年同期的增减。点击柱子选择期间。",
     }
     if mode == "h":
         subs.update({
             "tg-q": "半年",
             "bg-q": "半年",
-            "heat-note": '每行一个产品（最近 <span data-draw="heatwin">—</span> 期收入合计不少于 <span data-draw="heatmin">—</span> 亿美元），每格半年，年度视图每格一年（标 * 的年份只有上半年，同比只与上年上半年比较）。“收入”模式下，颜色深浅按该产品自己最高的一格换算；“同比增速”模式下绿色为增长、红色为下降。点击格子查看该产品和期间。',
             "bst-note": "每根柱子是一个半年末的资产（或负债与股东权益）构成，单位亿美元；折线是资产负债率。年度视图每根柱子是年末（标 * 的年份只有上半年，取上半年末）。点击柱子把整页切换到该期间。",
             "latest-btn": "回到最新一期",
             "range-note": '数据范围 <span data-draw="qtext" data-k="range" data-source="kpi">—</span>。' + src.get("half_why", "这家公司只发布中期报告和年报，一年两期（上半年、下半年）") + '；可以按年份看全年（当年为年初至今），也可以看单个半年；点击图表里的期间或年份，整页都会切换过去。',
-            "trend-note": "每根柱子是半年（或一年）的收入，下半年为全年减去上半年。“同比变化”显示比去年同期多了或少了多少，横线是合计变化。悬停查看明细，点击柱子把整页切换到该期间（年度柱子切换到该年）。",
             "bs-note": "半年视图取半年末，年度视图取年末（当年只有上半年时取上半年末）。同比是与去年同一时点相比；有息负债取公司披露的借款合计，净负债再减去现金及短期投资。",
         })
-        if has_products:                     # 热力图卡片只在有分产品收入时保留（否则整张卡片已删掉，里面的文字不用换）
+    if has_products:
+        if cadence == "y":
+            subs["hg-q"] = None
+        elif cadence == "h":
             subs["hg-q"] = "半年"
-        else:
-            subs.pop("heat-note")
     replace = [] if cur == "USD" else [("美元", cz)]
     downloads = [(fn, label) for fn, label in (("income.csv", "利润表"), ("balance.csv", "资产负债表"), ("cashflow.csv", "现金流量表"),
                                                 ("segments.csv", "收入构成"), ("events.json", "重大事件"))
@@ -573,8 +620,8 @@ SOURCES = {
         "missing": ["价格、汇率与销量拆分", "非国际财务报告准则（经调整）数字"],
     },
 }
-PRODUCT_NOTE = "产品按公司在收入附注里给出的分组归类（业务分部或治疗领域），同一产品取最近一期的名称和分组，历史期间也按这个归类；没有分组的归入“其他”。有的公司只按业务线或收入类型披露，这里照样列出。"
-NO_PRODUCT_NOTE = "这家公司的分产品收入还没有读取，趋势图只画总营收，产品相关的卡片暂不显示。"
+PRODUCT_NOTE = "产品按公司在收入附注里给出的分组归类（业务分部或治疗领域），同一产品取最近一期的名称和分组，历史期间也按这个归类；没有分组的归入“其他”。有的公司只按业务线或收入类型披露，这里照样列出。年度优先采用年报，未收录全年数字时仅合计连续完整期间。半年或全年数不平摊至季度。"
+NO_PRODUCT_NOTE = "暂未收录分产品收入。趋势图展示总营收。"
 
 NOTES = """<summary>数据来源与口径</summary>
     <dl>

@@ -1,17 +1,4 @@
-"""检索页的数据和页面（临时版，统一对象表建好后替换名录部分）。
-
-python -m agent.search.build --out _site/search   生成 _site/search/：index.html（问一个问题）、widget.js（每个页面右下角的检索入口）、
-                                                  names.json（入口用的轻量名录）、bundle.json（问题页用的全部数据）、health.json（名录体检）。
-
-做四件事：
-1. 名录（names.build）+ 待核叫法；
-2. 去重：公司三套 id 按全名并；管线原文资产按通用名 / 品牌 / 代号连到药物库（组合药不连单个成分）；合作方同一个 INN 并成一个。
-   这些合并只用于检索显示，不写回任何模块；页面上标“程序认成同一个（待确认）”；
-3. 给每个药 / 资产挂上属性（靶点、机制类、形态、疾病、公司、阶段），供「一组对象」筛选；
-4. 挂上各方面的数据：产品销售（看板 data/<公司>/segments.csv 的产品拆分，按报表产品名认药）、管线（金字塔 pipeline + indications）、
-   催化剂事件、结果页、交易。
-只用标准库（Python 3.9）。
-"""
+"""Build the cross-module search index, retaining historical URLs and raw financial lines."""
 import csv
 import glob
 import json
@@ -23,18 +10,75 @@ from collections import Counter, defaultdict
 
 from . import names
 from .names import key, is_cjk, CODE_RE
-from ..core.segment_names import public_zh
+from ..core.segment_names import public_zh, public_en
+from master.catalog import Catalog, links
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PENDING = os.path.join(HERE, "aliases_pending.json")
 
 
-def make_bundle(root, data_root=None):
+def attach_master(L, catalog, report):
+    """Bridge legacy search IDs through the registry without fuzzy or first-hit merges."""
+    groups = defaultdict(list)
+    maps = catalog.maps
+    for e in list(L.ent.values()):
+        lookups = {
+            "co": [("dashboard", "dash"), ("catalyst_companies", "cat"), ("pyramid_companies", "pyr")],
+            "trial": [("catalyst_trials", "cat"), ("studies", "pyr")],
+            "drug": [("pyramid_drugs", "pyr"), ("catalyst_drugs", "cat")]
+        }.get(e["k"], [])
+        ids = {maps[m].get(e["links"].get(k)) for m, k in lookups} - {None}
+        if e["k"] in ("dis", "tgt", "asset"):
+            module = {"dis": "diseases", "tgt": "targets", "asset": "assets"}[e["k"]]
+            mid = maps[module].get(e["id"])
+            if mid:
+                ids.add(mid)
+        if len(ids) != 1:
+            continue
+        mid = next(iter(ids))
+        e["mid"] = mid
+        if e["k"] == "asset":
+            connected = links(catalog.objects[mid], "contains")
+            if len(connected) == 1:
+                groups[connected[0]].append(e["eid"])
+        elif e["k"] in ("co", "drug", "trial"):
+            groups[mid].append(e["eid"])
+    for mid in catalog.aliases:
+        eid = catalog.eids[mid]
+        if not L.get(eid):
+            als = list(catalog.names_for(mid))
+            inn = next(a["text"] for a in als if a["type"] == "inn")
+            cn = next((a["text"] for a in als if a["type"] == "name_zh"), None)
+            L.add("drug", eid[5:], cn or inn, inn, mid=mid)
+        for a in catalog.names_for(mid):
+            L.alias(L.get(eid), a["text"], a["type"], "主数据:" + a["source"])
+    for mid, members in groups.items():
+        keep = catalog.eids.get(mid, mid if mid in members else members[0])
+        if not L.get(keep):
+            continue
+        for drop in members:
+            if keep == drop:
+                continue
+            a, b = L.get(keep), L.get(drop)
+            if not a or not b or a is b:
+                continue
+            if mid.startswith("sub:") and catalog.objects[mid]["status"] != "verified":
+                continue
+            a["cos"] = sorted(set(filter(None, (a.get("cos") or []) + (b.get("cos") or []))))
+            report["merges"].append(["主数据对照", keep, drop, mid])
+            L.merge(keep, drop)
+    for old, mid in catalog.redirects.items():
+        if not L.get(old) and L.get(catalog.eids.get(mid)):
+            L.redirect[old] = catalog.eids[mid]
+
+
+def make_bundle(root, data_root=None, catalog=None):
     """返回 (bundle, report)。data_root 默认 <root>/data。读不到某个模块的数据时抛异常，由调用方记提醒。"""
     load = names.load
     P = lambda f: load(os.path.join(root, "disease_pyramid/data", f))
 
-    L = names.build(root)
+    catalog = catalog or Catalog(root).add_sales(data_root or os.path.join(root, "data"))
+    L = names.build(root, catalog=catalog)
     cat = load(os.path.join(root, "catalyst/dist/site/catalysts.json"))
     report = {"merges": [], "dupes": [], "seed_missing": [], "sales_unmapped": [], "notes": []}
 
@@ -60,90 +104,10 @@ def make_bundle(root, data_root=None):
     seed = load(PENDING)
     report["seed_missing"] = names.apply_seed(L, seed)
 
-    # ---------- 去重 1：公司按全名并 ----------
-    def pref(eid):
-        i = eid.split(":", 1)[1]
-        return 2 if i.startswith("p-") else 1 if i.startswith("t-") else 0
-    cos = [e for e in L.ent.values() if e["k"] == "co"]
-    full = defaultdict(set)
-    for e in cos:
-        for t, typ, srcs in e["al"]:
-            if typ in ("name_zh", "name_en") and not any("变体" in s for s in srcs):
-                full[key(t)].add(e["eid"])
-    for k, ids in sorted(full.items()):
-        ids = [i for i in ids if L.get(i)]
-        ids = sorted({L.get(i)["eid"] for i in ids}, key=lambda i: (pref(i), i))
-        if len(ids) > 1 and sum(pref(i) == 0 for i in ids) <= 1:
-            for d in ids[1:]:
-                report["merges"].append(["公司全名一致", ids[0], d, k])
-                L.merge(ids[0], d)
-
-    # ---------- 去重 2：资产 → 药物库；同 INN 资产合并 ----------
-    def strong_keys(e, types=("inn", "brand", "code", "name_en")):
-        out = set()
-        for t, typ, srcs in e["al"]:
-            k = key(t)
-            if typ in types and len(k) >= 5 and not any("变体" in s for s in srcs):
-                out.add((k, typ))
-        return out
-    def is_combo(e):
-        inns = set()
-        for t, typ, srcs in e["al"]:
-            if re.search(r"[+＋]| and |、", t) and typ not in ("abbr", "nick"):
-                return True
-            if typ == "inn" and not any("变体" in x for x in srcs):
-                inns.add(key(t))
-        inns = {a for a in inns if not any(a != b and a in b for b in inns)}
-        return len(inns) >= 2
-    COMBO = {e["eid"] for e in L.ent.values() if e["k"] == "drug" and is_combo(e)}
-    report["notes"].append("组合药 %d 个：单个成分的资产不并进去" % len(COMBO))
-    drug_by_key = defaultdict(set)
-    for e in L.ent.values():
-        if e["k"] == "drug" and not e["id"].startswith("reg_") and e["eid"] not in COMBO:
-            for k, typ in strong_keys(e, ("inn", "brand", "code", "name_en", "symbol")):
-                drug_by_key[k].add(e["eid"])
-    for e in [x for x in L.ent.values() if x["k"] == "asset"]:
-        if L.get(e["eid"]) is not e:
-            continue
-        cands = Counter()
-        for k, typ in strong_keys(e):
-            for d in drug_by_key.get(k, ()):
-                cands[d] += 2 if typ in ("inn", "code") else 1
-        if len(cands) == 1:
-            d = next(iter(cands))
-            report["merges"].append(["资产连到药物库", d, e["eid"], e["n"]])
-            dcos = L.get(d).setdefault("cos", [])
-            for c in e.get("cos") or []:
-                if c and c not in dcos:
-                    dcos.append(c)
-            L.merge(d, e["eid"])
-        elif len(cands) > 1:
-            report["dupes"].append(["资产对上多个药", e["eid"], sorted(cands)])
-    inn_assets = defaultdict(list)
-    for e in L.ent.values():
-        if e["k"] == "asset":
-            for k, typ in strong_keys(e, ("inn",)):
-                inn_assets[k].append(e["eid"])
-    for k, ids in inn_assets.items():
-        ids = sorted({L.get(i)["eid"] for i in ids if L.get(i)})
-        if len(ids) > 1:
-            keep = ids[0]
-            for d in ids[1:]:
-                kc = L.get(keep).setdefault("cos", [])
-                for c in L.get(d).get("cos") or []:
-                    if c and c not in kc:
-                        kc.append(c)
-                report["merges"].append(["合作方同一个 INN", keep, d, k])
-                L.merge(keep, d)
-    # 药物库内部同名（只报告，不自动并：可能是不同剂型 / 方案）
-    dk = defaultdict(set)
-    for e in L.ent.values():
-        if e["k"] == "drug" and not e["id"].startswith("reg_") and e["eid"] not in COMBO:
-            for k, typ in strong_keys(e, ("inn", "code")):
-                dk[k].add(e["eid"])
-    for k, ids in sorted(dk.items()):
-        if len(ids) > 1:
-            report["dupes"].append(["药物库里同一个名字有几条", k, sorted(ids)])
+    attach_master(L, catalog, report)
+    COMBO = {e["eid"] for e in L.ent.values() if (e.get("mid") or "").startswith("rgm:")}
+    report["dupes"] = [x for x in catalog.issues if isinstance(x, list) and x[0] in ("program_conflict", "drug_conflict")]
+    report["notes"].append("财报金额按公司和原始披露行保留。仅有通用名、复方或歧义的项目不会归入某一品牌。")
 
     # ---------- 属性 ----------
     cdrug = cat["drugs"]
@@ -182,7 +146,11 @@ def make_bundle(root, data_root=None):
     pipe = []
     asset_tg = defaultdict(set)
     for r in P("pipeline.json"):
-        e = L.get("drug:" + r["drug"]) if r.get("drug") else None
+        program = catalog.objects.get(catalog.maps["pipeline"].get(r["id"]))
+        targets = links(program, "contains") if program else []
+        e = L.get(catalog.eids.get(targets[0])) if len(targets) == 1 else None
+        if e is None and r.get("drug"):
+            e = L.get("drug:" + r["drug"])
         e = e or L.get("asset:" + r["aid"])
         if e is None:
             continue
@@ -211,20 +179,6 @@ def make_bundle(root, data_root=None):
 
     # ---------- 销售：看板 data/<公司>/segments.csv 的产品拆分，按报表里的产品名认药 ----------
 
-    IX = names.Index(L)
-    def resolve_item(texts, co):
-        cand = []
-        for txt in texts:
-            if not txt:
-                continue
-            for i in IX.by_key.get(key(txt), []):
-                eid = IX.rows[i][1]
-                if L.ent[eid]["k"] in ("drug", "asset") and eid not in cand:
-                    cand.append(eid)
-        if len(cand) > 1 and co:
-            own = [c for c in cand if co in (L.ent[c].get("cos") or [])]
-            cand = own or cand
-        return cand
     sales = []
     report["translation"] = []
     for f in sorted(glob.glob(os.path.join(data_root or os.path.join(root, "data"), "*", "segments.csv"))):
@@ -235,7 +189,7 @@ def make_bundle(root, data_root=None):
         meta = {}
         with open(f, encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
-                if r["axis"] != "product" or not r["value"]:
+                if r.get("axis") != "product" or not r.get("value") or not r.get("member"):
                     continue
                 fp = r["fiscal_period"]
                 per = "Q" if fp.startswith("Q") else "H" if fp.startswith("H") else "Y" if fp == "FY" else None
@@ -243,23 +197,26 @@ def make_bundle(root, data_root=None):
                     continue
                 label = r["fiscal_year"] + (fp if per != "Y" else "")
                 try:
-                    series[r["member"]][per][label] = float(r["value"])
+                    member = catalog.history[dash + "/" + r["member"]]
+                    series[member][per][label] = float(r["value"])
                 except ValueError:
                     continue
-                meta[r["member"]] = (r["name_en"], public_zh(r), r["group"], r["currency"])
+                meta[member] = (public_en(r), public_zh(r), r["group"], r["currency"])
         for m, byper in series.items():
             per = "Q" if len(byper.get("Q", {})) >= 4 else "H" if len(byper.get("H", {})) >= 2 else "Y" if byper.get("Y") else next(iter(byper))
             pts = byper[per]
             labels = sorted(pts)[-12:]
             en, zh, grp, ccy = meta[m]
-            cand = resolve_item([m, en], co)
-            cz = resolve_item([zh], co) if zh else []
-            if cand and cz and set(cz) != set(cand) and not (set(cz) & set(cand)):
-                report["translation"].append([dash, en, zh, cand, cz])
-            if not cand and cz:
-                cand = cz
+            relation = catalog.sales[dash + "/" + m]
+            entity = L.get(catalog.eids.get(relation["sub"])) if relation["sub"] else None
+            cand = [entity["eid"]] if entity else []
+            if relation["status"] == "conflict":
+                report["translation"].append([dash, en, zh, relation["labels"]])
+            if not zh and relation["product"]:
+                zh = next((a["text"] for a in catalog.names_for(relation["sub"], relation["product"])
+                           if a["type"] == "brand" and is_cjk(a["text"])), "")
             v = [pts[x] for x in labels]
-            row = {"co": co, "t": dash, "item": en or m, "zh": zh, "g": grp, "ccy": ccy, "per": per, "p": labels, "v": v,
+            row = {"co": co, "t": dash, "member": m, "product": relation["product"], "match": relation["status"], "item": en or m, "zh": zh, "g": grp, "ccy": ccy, "per": per, "p": labels, "v": v,
                    "e": cand[0] if len(cand) == 1 else None, "amb": cand if len(cand) > 1 else None}
             sales.append(row)
             if not row["e"]:
@@ -272,7 +229,9 @@ def make_bundle(root, data_root=None):
         if not x.get("s"):
             continue
         d = x.get("drug")
-        eid = L.get("drug:" + d)["eid"] if d and L.get("drug:" + d) else None
+        mapped = catalog.maps["events"].get(x["id"])
+        entity = L.get("drug:" + d) if d else L.get(catalog.eids.get(mapped))
+        eid = entity["eid"] if entity else None
         own = [co_of_ticker(z["t"]) for z in (x.get("ex") or []) if z.get("k") in ("own", "partner")]
         ev.append([x["id"], x.get("title", ""), x["s"], x.get("e") or x["s"], x.get("p", ""), x.get("cat", ""), x.get("kind", ""), eid, x.get("dis") or "",
                    sorted({o for o in own if o}), 1 if x.get("past") else 0, x.get("res") or "", (x.get("rt") or "")[:160], x.get("grade", ""), x.get("rk") or "", x.get("q") or ""])
@@ -310,9 +269,11 @@ def make_bundle(root, data_root=None):
                 return "part"
             return typ
         o = {"i": e["eid"], "n": e["n"], "en": e["en"], "a": [[t, ty(typ, srcs)] + ([1] if all(x.startswith("待核:") for x in srcs) else []) for t, typ, srcs in e["al"]], "s": sorted(e["src"])}
+        if e.get("mid") in catalog.aliases:
+            o["evidence"] = [[a["text"], a["source"]] for a in catalog.names_for(e["mid"])]
         if e["eid"] in COMBO:
             e["combo"] = 1
-        for f in ("ph", "tg", "cls", "mod", "oral", "dis", "subs", "cos", "parent", "area", "nct", "drug", "tg_from", "combo"):
+        for f in ("mid", "ph", "tg", "cls", "mod", "oral", "dis", "subs", "cos", "parent", "area", "nct", "drug", "tg_from", "combo"):
             if e.get(f) not in (None, "", [], False):
                 o[f] = e[f]
         if e["links"]:
@@ -320,28 +281,30 @@ def make_bundle(root, data_root=None):
         ents.append(o)
     um_sorted = sorted(report["sales_unmapped"], key=lambda x: -(x[2] or 0))
     health = {"merges": report["merges"], "dupes": report["dupes"], "coll": [[k, ids] for k, ids in L.collisions()][:200],
-              "sales_um": um_sorted[:80], "translation": report["translation"], "n_sales": len(sales), "n_sales_ok": sum(1 for x in sales if x["e"]), "notes": report["notes"]}
+              "sales_um": um_sorted, "translation": report["translation"], "n_sales": len(sales), "n_sales_ok": sum(1 for x in sales if x["e"]), "notes": report["notes"]}
     bundle = {"health": health, "asof": cat["meta"]["asof"], "ents": ents, "redirect": L.redirect, "pipe": pipe, "inds": inds, "sales": sales, "ev": ev, "res": res, "deals": deals,
               "dashpage": {e["eid"]: cat["fin"][t].get("page") for t, e in ((t, L.get(tick2co.get(t, ""))) for t in cat["fin"]) if e and cat["fin"][t].get("page")}}
 
     report["counts"] = dict(Counter(e["k"] for e in L.ent.values()))
     report["aliases"] = sum(len(e["al"]) for e in L.ent.values())
     report["collisions"] = [[k, ids] for k, ids in L.collisions()]
+    report["master"] = catalog.coverage()
     report["sales_items"] = {"mapped": sum(1 for x in sales if x["e"]), "all": len(sales)}
+    # Pending and ambiguous names cannot change the sales mapping above.
     return bundle, report
 
 
 def light_names(bundle):
     """入口用的轻量名录：只要对象、叫法和最少的属性。"""
-    keep = ("ph", "cos", "parent", "L")
+    keep = ("mid", "ph", "cos", "parent", "L")
     return {"asof": bundle["asof"], "redirect": bundle["redirect"],
             "ents": [dict({"i": e["i"], "n": e["n"], "en": e["en"], "a": e["a"]}, **{k: e[k] for k in keep if k in e}) for e in bundle["ents"]]}
 
 
-def build(root, out_dir, data_root=None):
+def build(root, out_dir, data_root=None, catalog=None):
     """生成 out_dir（通常是 _site/search）。返回 {"pages": [...], "counts": {...}, "bytes": n} 或 {"error": ...}。"""
     try:
-        bundle, report = make_bundle(root, data_root)
+        bundle, report = make_bundle(root, data_root, catalog)
     except Exception as ex:  # 一个模块的数据读不到不能拖垮整个网站
         return {"error": "检索数据没生成：%s: %s" % (type(ex).__name__, ex)}
     os.makedirs(out_dir, exist_ok=True)

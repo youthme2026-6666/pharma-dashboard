@@ -100,6 +100,16 @@ def apply(co, res, ctx):
         # 以前有的期间没了、以前有数的格子变空：多半是这次取数出了问题（网络、提取规则改版），不是公司改了报表
         res.error("和上次相比少了数据，本次不写入（请检查取数）", "；".join(lost[:8]))
         return
+    if "segments" in res.rows and os.path.isfile(os.path.join(ctx.root, "master/dist/sales.json")):
+        from master.intake import Intake
+        if not hasattr(ctx, "intake"):
+            ctx.intake = Intake(os.path.join(ctx.root, "master/dist"))
+        conflicts, pending = ctx.intake.check(co["id"], st.rows["segments"])
+        if conflicts:
+            res.error("产品名称与历史归属冲突，本次不写入", "，".join(conflicts[:8]))
+            return
+        if pending:
+            res.notes.append(("新披露项目待核", ["保留原名和金额，暂不归入品牌 " + "、".join(pending[:12])]))
     changed = st.save()
     latest = st.latest("income")
     meta = {"id": co["id"], "name_zh": co["name_zh"], "name_en": co["name_en"], "source": co["source"],
@@ -249,6 +259,16 @@ def main(argv=None, root=None):
             report.warning("财报空值巡检未完成，需复核输入文件（%s）" % exc)
     if args.mode in ("auto", "site") and not probs:
         info = build_site(root, os.path.join(root, "_site"), reg, today.isoformat())
+        registry_report = os.path.join(root, "_site/master/coverage.json")
+        if os.path.isfile(registry_report):
+            with open(registry_report, encoding="utf8") as source:
+                cov = json.load(source)
+            sales = cov["modules"]["sales"]
+            report.section("跨模块名称核对", [
+                "已核验看板公司 %d 家，已核验成分 %d 个，产品 %d 个" %
+                (cov["dashboard_verified"], cov["objects"]["sub"]["verified"], cov["objects"]["prd"]["verified"]),
+                "已明确品牌 %d / %d 个收入拆分项目。未归并项含业务线、汇总、复方和待核名称。详见 master/dist/sales.json。" %
+                (sales["mapped"], sales["total"])])
         report.section("网页", ["已生成 %d 个页面（共 %.0f KB）" % (len(info["pages"]), info["bytes"] / 1024)] + ["提醒：" + p for p in info.get("problems", [])])
     report.write(os.path.join(root, "agent", "output"))
     return 1 if report.failed else 0

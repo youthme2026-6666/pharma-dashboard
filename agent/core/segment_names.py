@@ -19,6 +19,39 @@ CN_BRANDS = {
 }
 
 
+# SEC 收入、成本会复用 ProductMember / ServiceMember。成员的简短标签有时取自成本行。
+# state/{crl,gehc}/sec_segments.json 对应 0001100682-26-000157、0001932393-24-000034
+# 等申报，两个成员的数值都在 RevenueFromContractWithCustomerExcludingAssessedTax 下。
+_COST_LABELS = {
+    "Product": {"Cost of products", "Cost of products sold (excluding amortization of intangible assets)"},
+    "Service": {"Cost of services", "Cost of services provided (excluding amortization of intangible assets)"},
+}
+
+
+# Only the reviewed accession and the exact source member. Preserve member and amount.
+# The amounts also appear in the next annual report under the corrected spelling.
+# https://www.sec.gov/Archives/edgar/data/901832/000110465924025553/azn-20211231x20f.htm
+# https://www.sec.gov/Archives/edgar/data/353278/000035327826000006/caq42025.htm
+# https://www.sec.gov/Archives/edgar/data/353278/000162828025003924/caq42024.htm
+_FILING_LABELS = {
+    ("SEC 20-F 0001104659-24-025553", "Orphatys"): "Orpathys",
+    ("SEC 20-F 0000353278-26-000012", "Awigli"): "Awiqli",
+    ("SEC 20-F 0001628280-25-003920", "Awigli"): "Awiqli",
+}
+
+
+def public_en(row):
+    """SEC 收入拆分中的成本标签回退到申报成员名。只匹配已核对的成员与标签组合。"""
+    text = row.get("name_en") or ""
+    member = row.get("member")
+    if (row.get("axis") == "product" and (row.get("source") or "").startswith("SEC ")
+            and text in _COST_LABELS.get(member, ())):
+        return member
+    if row.get("axis") == "product" and text == member:
+        return _FILING_LABELS.get((row.get("source"), member), text)
+    return text
+
+
 def public_zh(row):
     """历史 SEC 数据的产品中文名仅有模型提议，不能据此识别或展示药物。回退到申报原名。
 
@@ -35,7 +68,7 @@ def public_zh(row):
 
 
 def copy_download(src, dst):
-    """全站和公司页面提供同一版下载，保留原名、金额、申报编号及列序。"""
+    """全站和公司页使用相同的公开名称，保留成员编号、金额、申报编号及列序。"""
     if os.path.basename(src) != "segments.csv":
         shutil.copy(src, dst)
         return
@@ -48,4 +81,6 @@ def copy_download(src, dst):
         for row in reader:
             if "name_zh" in row:
                 row["name_zh"] = public_zh(row)
+            if "name_en" in row:
+                row["name_en"] = public_en(row)
             writer.writerow(row)

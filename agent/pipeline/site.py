@@ -48,7 +48,7 @@ def _wrap(code, name):
     return "(function () {\n" + code + "\n}).call(this);\n//# sourceURL=" + name + "\n"
 
 
-def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None, company=None, hub=None, funds=None):
+def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None, company=None, hub=None, funds=None, disclosure=None):
     """home：首页的相对地址（多公司网站里显示“返回全部公司”）；hub：这家公司在全景页的地址（显示“在整个项目里看”）；
     glossary：中英术语表（agent/glossary.json），页面据此显示英文；
     company：其他公司的页面内容（见 agent/core/pagedata.py），不传时生成礼来页面；
@@ -73,7 +73,10 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
         links = " · ".join('<a href="data/%s">%s</a>' % (fn, html.escape(t)) for fn, t in company["downloads"])
     else:
         from ..core.pagedata import apply_subs
-        body = apply_subs(body, {"filings": None})
+        if disclosure:
+            copy_download(os.path.join(data_dir, "segments.csv"), os.path.join(out_dir, "data", "segments.csv"))
+        else:
+            body = apply_subs(body, {"filings": None})
         rows = load_rows(data_dir)
         for n in NAMES:
             fn = n + (".json" if n == "events" else ".csv")
@@ -97,8 +100,8 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
         return "<script>\n" + code.replace("</script", "<\\/script") + "\n</script>"
 
     data_js = "window.__DASH_DATA__ = " + json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
-    if company:
-        data_js += "\nwindow.__COMPANY__ = " + json.dumps(company["profile"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
+    if company or disclosure:
+        data_js += "\nwindow.__COMPANY__ = " + json.dumps(company["profile"] if company else disclosure, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
     if glossary:
         data_js += "\nwindow.__GLOSSARY__ = " + json.dumps(glossary, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
     hub_a = ('<a class="site-hub" href="%s">在整个项目里看 <span class="site-en">Project hub</span></a>' % html.escape(hub)) if hub else ""

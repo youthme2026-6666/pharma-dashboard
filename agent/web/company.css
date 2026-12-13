@@ -1,0 +1,19 @@
+.ly-module-nav,.ly-module-links,.ly-drug-line,.ly-drug-names {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ly-module-nav {justify-content:space-between;margin-top:-4px}
+.ly-module-nav summary,.ly-drug-names,.ly-drug-results {font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ly-module-nav summary {cursor:pointer;padding:6px}
+.ly-module-more[open] {width:100%}
+.ly-module-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(162px,100%),1fr));gap:6px;margin-top:6px}
+.ly-module-grid button {text-align:left}
+.ly-module-grid small,.ly-drug-results small {margin-left:8px;color:var(--color-fg-muted)}
+.ly-module-nav button:hover,.ly-drug-results button:hover,.ly-drug-search:focus {border-color:var(--cds-chart-categorical-1)}
+.ly-page article {scroll-margin-top:14px}
+.ly-drug {margin:10px 0}
+.ly-drug-search {min-width:0;width:min(100%,336px);background:var(--color-bg);color:var(--color-fg);border-radius:var(--cds-radius);border:1px solid var(--color-border-line);padding:7px 11px;font:inherit;font-size:14px}
+.ly-drug-line .ly-card-note {margin:0}
+.ly-drug-results:not(:empty) {display:grid;gap:6px;max-height:240px;overflow:auto;margin:8px 0}
+.ly-drug-results button {text-align:left;overflow-wrap:anywhere}
+.ly-drug-results span,.ly-drug-names a {color:var(--color-fg-muted)}
+.ly-drug-names:not(:empty) {margin:6px 0 12px;gap:5px 14px}
+.ly-drug-names a {text-underline-offset:3px}
+.ly-drug-names a:last-child,.ly-drug-results a {color:var(--cds-chart-categorical-1)}

@@ -7,6 +7,16 @@
 import csv, datetime, hashlib, io, json, os, re
 from collections import defaultdict
 from .store import key_of
+from pathlib import Path
+import sys
+
+_repo = Path(__file__).resolve().parents[2]
+if (_repo / "master/bridge.py").exists():
+    if str(_repo) not in sys.path:
+        sys.path.insert(0, str(_repo))
+    from master.bridge import LegacyDrugs
+else:
+    LegacyDrugs = None
 
 COLS = ['drug', 'drug_name', 'drug_en', 'drug_mod', 'disease', 'disease_name', 'disease_area', 'subtype', 'setting', 'population',
         'partners', 'partners_text', 'us_status', 'us_date', 'cn_status', 'cn_date', 'trial', 'nct', 'sources', 'conf', 'note']
@@ -115,6 +125,7 @@ class Resolver:
     def __init__(self, db):
         self.db = db
         al = db.aliases.get('ids', {})
+        self.master = LegacyDrugs("pyramid_drugs", (r["id"] for r in db.recs["drug"])) if LegacyDrugs else None
         self.drug_names = defaultdict(set)
         for r in db.recs['drug']:
             for nm in (r.get('id'), r.get('name'), r.get('en'), r.get('asset')):
@@ -131,11 +142,14 @@ class Resolver:
             for old, new in al.get(k, {}).items():
                 self.dis_names[low(old)].add((k, new))
 
-    def drug(self, *cands):
+    def drug(self, *cands, company=None):
         for c in cands:
             if not norm(c):
                 continue
-            hit = self.drug_names.get(low(c)) or set()
+            hit = set(self.drug_names.get(low(c), ()))
+            if self.master:
+                co = self.master.maps.get("pyramid_companies", {}).get(company)
+                hit.update(self.master.resolve(c, co))
             if len(hit) == 1:
                 return next(iter(hit)), None
             if len(hit) > 1:
