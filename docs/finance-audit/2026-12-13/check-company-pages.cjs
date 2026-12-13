@@ -93,7 +93,7 @@ async function verifyMix(p,r,expected) {
   }
 }
 async function verifyHeat(p,r,expected) {
-  const buttons=await p.locator('#heat button:enabled[data-param]').evaluateAll(a=>a.map(x=>[x.dataset.param,x.dataset.value]));
+  const buttons=await p.locator('#heat button:enabled[data-param]:visible').evaluateAll(a=>a.map(x=>[x.dataset.param,x.dataset.value]));
   const available=(k,v)=>buttons.some(([a,b])=>a===k&&b===v);
   const toggle=async(k,v)=>{
     await clickPressed(p,'#heat [data-param="'+k+'"][data-value="'+v+'"]');
@@ -114,7 +114,7 @@ async function verifyHeat(p,r,expected) {
   await toggle('hm','yoy');
   r.yoyCells=(await cells()).length; // Can be zero if only one period was reported.
   await toggle('hm','rev');
-  const periods=['y','q'].filter(v=>available('hg',v));
+  const periods=['y','h','q'].filter(v=>available('hg',v));
   assert(periods.length,'no active heatmap frequency');
   if(expected.native.some(x=>x.length===4))assert(periods.includes('y'),'missing FY view');
   if(expected.native.some(x=>x.length>4))assert(periods.includes('q'),'missing native period view');
@@ -125,7 +125,7 @@ async function verifyHeat(p,r,expected) {
       if(period)count[period]=(count[period]||0)+1;
       return count;
     },{}));
-    for(const period of expected.native.filter(x=>(x.length===4)===(freq==='y'))){
+    for(const period of expected.native.filter(x=>x.length===4 ? freq==='y' : x[4]==='H' && periods.includes('h') ? freq==='h' : freq==='q')){
       if(byPeriod[period]!==expected.rows[period])r.errors.push('CSV vs heat '+period+' '+expected.rows[period]+' / '+(byPeriod[period]||0));
     }
     await p.waitForFunction(()=>Array.from(document.querySelectorAll('#heat [data-draw=heat] svg rect[data-period]')).some(x=>x.getBoundingClientRect().width>1 && getComputedStyle(x).cursor==='pointer' && getComputedStyle(x).fill!=='none'));

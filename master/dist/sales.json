@@ -5063,6 +5063,84 @@
   "status": "unmatched",
   "sub": null
  },
+ "hengrui/ExcludingInnovativeSales": {
+  "labels": [
+   [
+    "Revenue less reported innovative drug sales",
+    "营收减上述创新药销售（差额）"
+   ]
+  ],
+  "member": "ExcludingInnovativeSales",
+  "product": null,
+  "rows": 3,
+  "status": "unmatched",
+  "sub": null
+ },
+ "hengrui/GoodsSales": {
+  "labels": [
+   [
+    "Sale of goods",
+    "销售商品"
+   ]
+  ],
+  "member": "GoodsSales",
+  "product": null,
+  "rows": 2,
+  "status": "unmatched",
+  "sub": null
+ },
+ "hengrui/H1Antitumor": {
+  "labels": [
+   [
+    "Antitumor products",
+    "抗肿瘤"
+   ]
+  ],
+  "member": "H1Antitumor",
+  "product": null,
+  "rows": 1,
+  "status": "unmatched",
+  "sub": null
+ },
+ "hengrui/H1Contrast": {
+  "labels": [
+   [
+    "Contrast media",
+    "造影剂"
+   ]
+  ],
+  "member": "H1Contrast",
+  "product": null,
+  "rows": 1,
+  "status": "unmatched",
+  "sub": null
+ },
+ "hengrui/H1Other": {
+  "labels": [
+   [
+    "Other product categories",
+    "其他类别"
+   ]
+  ],
+  "member": "H1Other",
+  "product": null,
+  "rows": 1,
+  "status": "unmatched",
+  "sub": null
+ },
+ "hengrui/H1Pain": {
+  "labels": [
+   [
+    "Analgesia and anesthesia products",
+    "镇痛麻醉"
+   ]
+  ],
+  "member": "H1Pain",
+  "product": null,
+  "rows": 1,
+  "status": "conflict",
+  "sub": null
+ },
  "hengrui/ImmunologyAndRespiratorySystem": {
   "labels": [
    [
@@ -5074,6 +5152,45 @@
   "product": null,
   "rows": 2,
   "status": "conflict",
+  "sub": null
+ },
+ "hengrui/InnovativeNonOncology": {
+  "labels": [
+   [
+    "Other innovative drugs",
+    "非肿瘤创新药"
+   ]
+  ],
+  "member": "InnovativeNonOncology",
+  "product": null,
+  "rows": 3,
+  "status": "unmatched",
+  "sub": null
+ },
+ "hengrui/InnovativeOncology": {
+  "labels": [
+   [
+    "Innovative oncology drugs",
+    "抗肿瘤创新药"
+   ]
+  ],
+  "member": "InnovativeOncology",
+  "product": null,
+  "rows": 3,
+  "status": "unmatched",
+  "sub": null
+ },
+ "hengrui/License": {
+  "labels": [
+   [
+    "Licensing revenue",
+    "许可收入"
+   ]
+  ],
+  "member": "License",
+  "product": null,
+  "rows": 2,
+  "status": "unmatched",
   "sub": null
  },
  "hengrui/MetabolismAndCardiovascular": {
@@ -5141,6 +5258,19 @@
   "status": "unmatched",
   "sub": null
  },
+ "hengrui/OtherServices": {
+  "labels": [
+   [
+    "Other income from contracts",
+    "其他收入"
+   ]
+  ],
+  "member": "OtherServices",
+  "product": null,
+  "rows": 2,
+  "status": "unmatched",
+  "sub": null
+ },
  "hengrui/Others": {
   "labels": [
    [
@@ -5167,7 +5297,7 @@
   ],
   "member": "CollaborationResearchAndDevelopment",
   "product": null,
-  "rows": 5,
+  "rows": 16,
   "status": "conflict",
   "sub": null
  },
@@ -5188,7 +5318,7 @@
   ],
   "member": "CommercializationServices",
   "product": null,
-  "rows": 5,
+  "rows": 16,
   "status": "conflict",
   "sub": null
  },
@@ -5205,7 +5335,7 @@
   ],
   "member": "GoodsDistribution",
   "product": null,
-  "rows": 5,
+  "rows": 16,
   "status": "conflict",
   "sub": null
  },
@@ -5218,7 +5348,7 @@
   ],
   "member": "LicenseAndCollaborationsManufacturingSupply",
   "product": null,
-  "rows": 3,
+  "rows": 9,
   "status": "conflict",
   "sub": null
  },
@@ -5235,7 +5365,7 @@
   ],
   "member": "MarketedProducts",
   "product": null,
-  "rows": 5,
+  "rows": 16,
   "status": "conflict",
   "sub": null
  },
@@ -5256,7 +5386,7 @@
   ],
   "member": "OtherCollaborationLicensingRevenue",
   "product": null,
-  "rows": 5,
+  "rows": 14,
   "status": "conflict",
   "sub": null
  },
@@ -5277,7 +5407,7 @@
   ],
   "member": "OtherCollaborationRoyaltiesRevenue",
   "product": null,
-  "rows": 5,
+  "rows": 16,
   "status": "conflict",
   "sub": null
  },
@@ -5298,7 +5428,7 @@
   ],
   "member": "ResearchAndDevelopmentServices",
   "product": null,
-  "rows": 4,
+  "rows": 12,
   "status": "conflict",
   "sub": null
  },
@@ -10395,11 +10525,15 @@
    [
     "Maintenance services",
     "提供维修服务"
+   ],
+   [
+    "Maintenance services",
+    "维修服务"
    ]
   ],
   "member": "MaintenanceServices",
   "product": null,
-  "rows": 3,
+  "rows": 10,
   "status": "unmatched",
   "sub": null
  },
@@ -10408,16 +10542,24 @@
    [
     "Other (not itemized)",
     "其他（未单列）"
+   ],
+   [
+    "Other business",
+    "其他业务"
    ]
   ],
   "member": "OtherNotItemized",
   "product": null,
-  "rows": 3,
-  "status": "unmatched",
+  "rows": 10,
+  "status": "conflict",
   "sub": null
  },
  "unitedimaging/SalesOfMedicalImagingDiagnosticAndRadiotherapyEquipment": {
   "labels": [
+   [
+    "Medical imaging and radiotherapy equipment",
+    "影像诊断及放疗设备"
+   ],
    [
     "Sales of medical imaging diagnostic and radiotherapy equipment",
     "销售医学影像诊断设备及放射治疗设备"
@@ -10425,7 +10567,7 @@
   ],
   "member": "SalesOfMedicalImagingDiagnosticAndRadiotherapyEquipment",
   "product": null,
-  "rows": 3,
+  "rows": 10,
   "status": "conflict",
   "sub": null
  },
@@ -10438,7 +10580,7 @@
   ],
   "member": "Software",
   "product": null,
-  "rows": 3,
+  "rows": 10,
   "status": "unmatched",
   "sub": null
  },

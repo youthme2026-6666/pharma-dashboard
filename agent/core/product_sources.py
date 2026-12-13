@@ -21,6 +21,14 @@ def supplement(cid):
 
 def merge_segments(directory, native):
     cid = Path(directory).name
+    if cid in ('hengrui', 'unitedimaging'):
+        from agent.supplement.half_year import cn_disclosures
+        rows = list(native)
+        return rows + cn_disclosures(directory, rows)
+    if cid == 'hutchmed':
+        from agent.supplement.half_year import hutchmed
+        rows = list(native)
+        return rows + hutchmed(directory, rows)
     extra, _, _ = supplement(cid)
     if not extra:
         return list(native)

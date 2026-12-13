@@ -8,11 +8,17 @@
 - 非流动资产核对同一期末、币种及来源。明细和剩余差额需与合计相符。缺少分项时交代计算依据和可查期间。无拆分的公司只能转查已收录的业务、地区或财务数据。
 - 执行 `python3 -m agent.core.run site` 后运行 `python3 -m master.check_site _site` 和 `BASE=http://127.0.0.1:8000/ node docs/finance-audit/2026-12-13/check-company-pages.cjs`。后者需要本地站点、Playwright 与 Chromium。省略 BASE 可验线上，SITE 指向同次发布的解包目录，LIVE_REV 指向发布版本。
 
+## 覆盖范围
+
+84 家中，45 家有季度拆分，21 家最细到半年，18 家暂未收录可用的产品拆分。季度或半年仅表示至少有该频率的一期可查。按相同口径用累计值相减所得的单季和用全年减上半年所得的下半年均标作推算，未按月数均摊。恒瑞 2026 年一至三季度按创新药分类及营收差额列示，不能与半年或年度的商品分类逐行对比。和黄医药、联影医疗的半年数据按收入附注分类。
+
+非流动资产覆盖 1,555 个期末。验收分别检查有无可追溯分项、分项合计与总额的差额。存在差额时保留余额并展示已知科目，不把余额当成已披露的其他资产。标明了出处的季度业绩表和中报附注以本次归档为准，未来报告发布后需补录并再次核验。
+
 ## 逐家公司
 
-下表按产品或业务收入拆分的最细原始频率统计，期数不含其他频率及前端合计。链接直达产品区。事件列包括单列的财报披露。
+下表按产品或业务收入拆分的最细可查频率统计，期数不含其他频率及前端合计。链接直达产品区。事件列包括单列的财报披露。
 
-| 公司 | 最细频率或替代查询 | 原始期数 | 首期至末期 | 事件记录 |
+| 公司 | 最细频率或替代查询 | 分期数 | 首期至末期 | 事件记录 |
 |---|---|---:|---|---:|
 | [礼来](https://youthme2026-6666.github.io/pharma-dashboard/c/lly/#view=products) | 季度 | 23 | 2021Q1 至 2026Q3 | 32 |
 | [强生](https://youthme2026-6666.github.io/pharma-dashboard/c/jnj/#view=products) | 季度 | 13 | 2023Q1 至 2026Q3 | 80 |
@@ -43,7 +49,7 @@
 | [Beam](https://youthme2026-6666.github.io/pharma-dashboard/c/beam/#view=products) | 利润表 | 0 | — | 30 |
 | [Krystal](https://youthme2026-6666.github.io/pharma-dashboard/c/krys/#view=products) | 地区 | 0 | — | 26 |
 | [Insmed](https://youthme2026-6666.github.io/pharma-dashboard/c/insm/#view=products) | 季度 | 9 | 2024Q3 至 2026Q3 | 50 |
-| [恒瑞医药](https://youthme2026-6666.github.io/pharma-dashboard/c/hengrui/#view=products) | 年度 | 3 | 2023FY 至 2025FY | 16 |
+| [恒瑞医药](https://youthme2026-6666.github.io/pharma-dashboard/c/hengrui/#view=products) | 季度（创新药及营收差额） | 3 | 2026Q1 至 2026Q3 | 16 |
 | [百济神州](https://youthme2026-6666.github.io/pharma-dashboard/c/beone/#view=products) | 季度 | 20 | 2021Q1 至 2026Q3 | 301 |
 | [信达生物](https://youthme2026-6666.github.io/pharma-dashboard/c/innovent/#view=products) | 半年 | 5 | 2023H1 至 2025H2 | 8 |
 | [康方生物](https://youthme2026-6666.github.io/pharma-dashboard/c/akeso/#view=products) | 半年 | 2 | 2024H1 至 2025H1 | 8 |
@@ -53,7 +59,7 @@
 | [科伦博泰](https://youthme2026-6666.github.io/pharma-dashboard/c/kelunbio/#view=products) | 半年 | 6 | 2023H1 至 2026H1 | 10 |
 | [映恩生物](https://youthme2026-6666.github.io/pharma-dashboard/c/duality/#view=products) | 利润表 | 0 | — | 5 |
 | [再鼎医药](https://youthme2026-6666.github.io/pharma-dashboard/c/zlab/#view=products) | 季度 | 23 | 2021Q1 至 2026Q3 | 33 |
-| [和黄医药](https://youthme2026-6666.github.io/pharma-dashboard/c/hutchmed/#view=products) | 年度 | 5 | 2021FY 至 2025FY | 8 |
+| [和黄医药](https://youthme2026-6666.github.io/pharma-dashboard/c/hutchmed/#view=products) | 半年 | 11 | 2021H1 至 2026H1 | 8 |
 | [君实生物](https://youthme2026-6666.github.io/pharma-dashboard/c/junshi/#view=products) | 半年 | 1 | 2026H1 至 2026H1 | 16 |
 | [荣昌生物](https://youthme2026-6666.github.io/pharma-dashboard/c/remegen/#view=products) | 半年 | 6 | 2023H1 至 2026H1 | 8 |
 | [三生制药](https://youthme2026-6666.github.io/pharma-dashboard/c/3sbio/#view=products) | 半年 | 6 | 2023H1 至 2026H1 | 8 |
@@ -70,7 +76,7 @@
 | [德康医疗](https://youthme2026-6666.github.io/pharma-dashboard/c/dxcm/#view=products) | 地区 | 0 | — | 27 |
 | [GE 医疗](https://youthme2026-6666.github.io/pharma-dashboard/c/gehc/#view=products) | 季度 | 19 | 2022Q1 至 2026Q3 | 31 |
 | [迈瑞医疗](https://youthme2026-6666.github.io/pharma-dashboard/c/mindray/#view=products) | 半年 | 4 | 2023H1 至 2026H1 | 16 |
-| [联影医疗](https://youthme2026-6666.github.io/pharma-dashboard/c/unitedimaging/#view=products) | 年度 | 3 | 2023FY 至 2025FY | 16 |
+| [联影医疗](https://youthme2026-6666.github.io/pharma-dashboard/c/unitedimaging/#view=products) | 半年 | 7 | 2023H1 至 2026H1 | 16 |
 | [微创医疗](https://youthme2026-6666.github.io/pharma-dashboard/c/microport/#view=products) | 半年 | 1 | 2023H1 至 2023H1 | 7 |
 | [赛默飞世尔](https://youthme2026-6666.github.io/pharma-dashboard/c/tmo/#view=products) | 季度 | 23 | 2021Q1 至 2026Q3 | 33 |
 | [丹纳赫](https://youthme2026-6666.github.io/pharma-dashboard/c/dhr/#view=products) | 季度 | 23 | 2021Q1 至 2026Q3 | 29 |

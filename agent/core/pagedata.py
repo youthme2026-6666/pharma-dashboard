@@ -519,6 +519,14 @@ def company_page(data_dir, co, glossary):
     missing = [x for x in src["missing"] if x != "分产品、分业务和分地区的收入"]
     missing.extend(name for key, name in (("product", "分产品收入"), ("segment", "业务分部收入"), ("geography", "分地区收入")) if key not in axes)
     product_note = PRODUCT_NOTE if has_products else NO_PRODUCT_NOTE
+    if co["id"] == "hengrui":
+        profile["cadence_note"] = "季度按创新药销售及营收差额。半年按商品类型（2024）或收入类型（2025 起），年报按全品种治疗领域。各口径不相加。"
+        product_note += profile["cadence_note"] + " 创新药季度收入按本年累计分类逐期相减，原表按亿元保留两位小数。"
+    if co["id"] == "unitedimaging":
+        profile["cadence_note"] = "半年按收入附注的设备、维修、软件及其他业务列示。下半年为全年减上半年。"
+        product_note += profile["cadence_note"]
+    if co["id"] == "hutchmed":
+        product_note += " 半年按 6-K 收入附注的销售、分销、服务和许可等类别列示，下半年由年报减上半年取得。"
     if product_sources:
         product_note += " 季度产品取自公司季度业绩表，年度优先采用原始年报。单季销售额不含单列的其他收入，产品归类和四舍五入可造成跨期差异。"
         if has_split:

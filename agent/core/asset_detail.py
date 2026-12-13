@@ -19,7 +19,18 @@ from ..pipeline.sec import SEC, SecError
 ROOT = Path(__file__).resolve().parents[2]
 OTHER = "other_noncurrent_assets"
 NAMES = {
+    "equity_method_investments": ("权益法投资", "Equity method investments"),
+    "restricted_cash_and_other_assets": ("受限现金及其他资产", "Restricted cash and other assets"),
+    "right_of_use_and_other": ("使用权资产及其他非流动资产", "Right-of-use assets and other non-current assets"),
+    "debt_securities": ("非流动可供出售债券", "Available-for-sale debt securities, noncurrent"),
+    "ppe_and_finance_leases": ("固定资产及融资租赁使用权资产", "Property, plant, equipment and finance lease assets"),
+    "equity_investees": ("股权投资", "Investment in equity investees"),
+    "related_parties": ("应收关联方款", "Amounts due from related parties"),
     "investments": ("长期投资", "Long-term investments"),
+    "marketable_securities": ("非流动有价证券", "Marketable securities"),
+    "restricted_investments": ("受限投资", "Restricted investments"),
+    "operating_lease_assets": ("经营租赁使用权资产", "Operating lease right-of-use assets"),
+    "deposits": ("押金", "Deposits"),
     "associates": ("联营及合营投资", "Investments in associates and joint ventures"),
     "other_investments": ("其他投资", "Other investments"),
     "goodwill_intangibles": ("商誉及无形资产", "Goodwill and intangible assets"),
@@ -64,9 +75,10 @@ REPORT_ZH = {
     "Other assets": "其他资产", "Term deposits and other deposits": "定期及其他存款",
     "Trade receivables": "应收账款",
 }
-GROUPS = {"investments": ("investments", "associates", "other_investments"),
+GROUPS = {"investments": ("investments", "equity_investees", "associates", "other_investments",
+                           "marketable_securities", "restricted_investments", "equity_method_investments", "debt_securities"),
           "goodwill_intangibles": ("goodwill_intangibles", "goodwill", "intangibles"),
-          "ppe": ("ppe",)}
+          "ppe": ("ppe", "ppe_and_finance_leases")}
 ACC = re.compile(r"^SEC [^ ]+ (\d{10}-\d{2}-\d{6})")
 # 只取合并、净额、非流动口径。不把寿命有限的无形资产当成所有无形资产，
 # 不将递延税项、使用权资产等与可能包含它们的 OtherAssetsNoncurrent 相加。
@@ -76,6 +88,9 @@ TAGS = {
         "intangibles": "IntangibleAssetsNetExcludingGoodwill",
         "goodwill_intangibles": "IntangibleAssetsNetIncludingGoodwill",
         "investments": "LongTermInvestments",
+        "marketable_securities": "MarketableSecuritiesNoncurrent",
+        "debt_securities": "AvailableForSaleSecuritiesDebtSecuritiesNoncurrent",
+        "ppe_and_finance_leases": "PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization",
         "deferred_tax": "DeferredIncomeTaxAssetsNetNoncurrent",
         "right_of_use": "OperatingLeaseRightOfUseAsset",
     },
@@ -214,6 +229,15 @@ def _sec_items(facts, row, taxonomy):
     if not _matches(row, controls):
         return []
     amounts = {key: amount(tag) for key, tag in TAGS[taxonomy].items()}
+    if taxonomy == "us-gaap":
+        # 只有上层合计缺失时才使用替代标签，避免投资或租赁重复计入。
+        for choices in (("investments", "marketable_securities", "debt_securities"), ("ppe", "ppe_and_finance_leases")):
+            used = False
+            for k in choices:
+                if used:
+                    amounts.pop(k, None)
+                elif (amounts.get(k) or 0) > 0:
+                    used = True
     combined = amounts.pop("goodwill_intangibles")
     if combined is not None and (None in (amounts["goodwill"], amounts["intangibles"])
                                  or abs(amounts["goodwill"] + amounts["intangibles"] - combined) > 1e-6):

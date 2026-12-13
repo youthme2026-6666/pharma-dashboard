@@ -1272,6 +1272,7 @@ dash.draw('productnote', (el) => {
   const periods = native.filter((x) => annualOnly || x[4] === (CO.product_mode === 'h' ? 'H' : 'Q')).sort();
   el.textContent = note + (periods.length ? `${frequency}记录 ${periods.length} 期 · ${periods[0]} 至 ${periods[periods.length - 1]}。` : '')
     + (p && p !== selPer() ? `产品图表显示${perName(p)}，页头为${perName(selPer())}。` : '');
+  if (CO.cadence_note) el.append(' ' + CO.cadence_note);
   if (CO.product_sources?.[p]?.startsWith('https://')) {
     const urls = CO.product_sources[p].split(' − ');
     urls.forEach((url, index) => {

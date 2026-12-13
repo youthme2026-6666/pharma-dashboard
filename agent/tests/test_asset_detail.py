@@ -14,6 +14,7 @@ class AssetDetailTests(unittest.TestCase):
     def test_original_reports(self):
         # 同时覆盖中英文、百万/千元/元、二重小计和上年末比较列。
         for cid, date, key, value in [
+            ("hutchmed", "2026-06-30", "related_parties", 44.021),
             ("azn", "2026-06-30", "goodwill", 21181),
             ("azn", "2021-06-30", "ppe", 8357),
             ("hengrui", "2026-03-31", "ppe", None),

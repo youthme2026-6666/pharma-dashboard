@@ -59,3 +59,19 @@ class Periods(unittest.TestCase):
             here = [r for r in merged if (r['fiscal_year'],r['fiscal_period']) == (first['fiscal_year'], first['fiscal_period'])]
             self.assertEqual(here, [first])
             self.assertEqual(merge_segments(cid, merged), merged)
+
+    def test_supplemental_period_mix(self):
+        for cid, n_half, n_quarters in [('hengrui', 3, 3), ('unitedimaging', 7, 0), ('hutchmed', 11, 0)]:
+            folder = ROOT / 'data' / cid
+            with (folder/'segments.csv').open(encoding='utf8') as f:
+                rows = merge_segments(folder, csv.DictReader(f))
+            self.assertEqual(rows, merge_segments(folder, rows))
+            periods = {r['fiscal_year']+r['fiscal_period'] for r in rows if r['axis']=='product'}
+            self.assertEqual(sum(p[4]=='H' for p in periods), n_half)
+            self.assertEqual(sum(p[4]=='Q' for p in periods), n_quarters)
+            for r in rows:
+                if r['fiscal_period']=='H2':
+                    self.assertEqual(r['basis'], 'derived')
+                    self.assertIn(' − ', r['source'])
+                if r['member']=='InnovativeOncology' and r['fiscal_period']=='Q3':
+                    self.assertEqual(float(r['value']),3600)
