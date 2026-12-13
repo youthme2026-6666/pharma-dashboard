@@ -67,6 +67,17 @@ async function verifyFilings(p,r,expected) {
     }
     const values=await p.locator('#filings tbody tr td:nth-child(2)').allInnerTexts();
     assert(values.length,'empty '+tab+' filing');
+    const {series,current} = await p.locator('#filings').evaluate(f=>({
+      current:f.querySelector('select').value,
+      series:Array.from(f.querySelectorAll('tbody [data-series]'),strip=>({
+        selected:strip.querySelector('[aria-pressed=true]')?.dataset.period,
+        rects:strip.querySelectorAll('[data-period][data-amount] .ly-filing-bar').length,
+        width:strip.getBoundingClientRect().width
+      }))
+    }));
+    assert.equal(series.length, values.length, 'every row needs history or a missing-data label');
+    assert(series.some(x=>x.selected===current && x.rects && x.width>10),tab+' missing current period marker');
+    assert(series.every(x=>!x.selected||x.selected===current),tab+' selected periods disagree');
     assert(values.some(x=>/\d/.test(x)),'no reported values in '+tab);
     const body=await p.locator('#filings .ly-filings').innerText();
     assert(body.includes('来源'),'missing provenance in '+tab);

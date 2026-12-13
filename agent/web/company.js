@@ -49,6 +49,7 @@
     const name = profile.product_names?.[member] || member;
     if (active.has(name)) options.push({...item, name, member});
   }
+  if (dash.params().view === 'filings') requestAnimationFrame(()=>find('filings').scrollIntoView());
   if (dash.params().view === 'products') requestAnimationFrame(()=>find('heat').scrollIntoView());
   if (!options.length) {
     // Keep the three product anchors. Only offer classifications actually present

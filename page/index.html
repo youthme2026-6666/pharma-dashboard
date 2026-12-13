@@ -168,21 +168,52 @@
   .ly-chips button { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--color-border-line); border-radius: 999px; }
   .ly-chips button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); border-color: var(--color-fg-muted); }
   .ly-glyph { display: inline-flex; width: 10px; height: 10px; }
-  .ly-filings { display: grid; gap: var(--cds-gap-sm); min-width: 0; }
-  .ly-filings table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
-  .ly-filings th, .ly-filings td { padding: var(--cds-pad-sm); text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
-  .ly-filings th { background: var(--color-panel); color: var(--color-fg-muted); position: sticky; top: 0; font-weight: var(--cds-font-weight-medium); }
-  .ly-filings tr > :first-child { text-align: left; white-space: normal; min-width: 9rem; overflow-wrap: anywhere; }
-  .ly-filings tbody tr:hover { background: var(--color-bg); }
-  .ly-filings .ly-en { display: block; }
+  .ly-filings { position: relative; display: grid; grid-template-columns: minmax(0,1fr); gap: var(--cds-gap-sm); min-width: 0; }
+  .ly-reports { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--cds-font-size-caption); }
+  .ly-reports th, .ly-reports td { padding: var(--cds-pad-xs) var(--cds-pad-sm); text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
+  .ly-reports th { background: var(--color-panel); color: var(--color-fg-muted); position: sticky; top: 0; z-index: 1; font-weight: var(--cds-font-weight-medium); }
+  .ly-reports tr > :first-child { text-align: left; white-space: normal; min-width: 9rem; width: 20%; overflow-wrap: anywhere; }
+  .ly-reports tbody tr:hover, .ly-reports .ly-metric-on { background: var(--color-bg); }
+  .ly-reports .ly-en { display: block; }
+  .ly-reports .ly-timeline { width: 52%; padding-inline: var(--cds-pad-xs); }
+  .ly-reports button { font: inherit; color: inherit; cursor: pointer; border: 0; background: transparent; padding: 0; min-width: 0; }
+  .ly-reports button:focus-visible,.ly-period-hit:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+  .ly-period-hit { cursor: pointer; }
+  .ly-reports .ly-metric-name { text-align: left; display: block; overflow-wrap: anywhere; width: 100%; }
+  .ly-reports .ly-metric-name:hover,.ly-metric-name[aria-pressed=true],.ly-reports .ly-time-grid button[aria-pressed=true] { color: var(--cds-chart-categorical-1); }
+  .ly-time-grid { display:grid; align-items:center; min-height: 1.75rem; }
+  .ly-time-grid button { height: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .ly-bars { height: 2.5rem; display: flex; position: relative; }
+  .ly-empty-series { align-items:center; justify-content:center; color:var(--color-fg-muted); }
+  #cashflow [hidden] { display:none; }
+  .ly-bars:not(.ly-empty-series)::before { position: absolute; content: ''; width:100%; top: var(--ly-zero); border-top: 1px solid var(--cds-chart-grid); }
+  .ly-filing-point { position:relative; flex:1 1 0; display: grid; align-items: center; text-align: center; min-width: 0; color:var(--color-fg-muted); }
+  .ly-filing-bar { position:absolute; width: min(70%,3rem); min-height:2px; left:50%; transform:translateX(-50%); background:var(--ly-ink); opacity:0.65; border-radius: 2px; }
+  .ly-reports .ly-selected { background: color-mix(in srgb, var(--cds-chart-categorical-1) 9%,transparent); }
+  .ly-reports .ly-hover-period { background: color-mix(in srgb, var(--cds-chart-categorical-1) 18%,transparent); }
+  .ly-selected .ly-filing-bar,.ly-hover-period .ly-filing-bar { opacity: 1; }
+  .ly-reports.ly-values .ly-timeline { min-width:calc(var(--ly-periods) * 7.25rem); }
+  .ly-reports.ly-values tr > :first-child { position:sticky; left:0; z-index:1; background:var(--color-panel); max-width:12rem; border-right:1px solid var(--color-border-line); }
+  .ly-reports.ly-values thead tr > :first-child { z-index:2; }
+  .ly-values .ly-filing-bar { width:96%; opacity:0.16; }
+  .ly-bar-number { position:relative; }
   .ly-filings a { color: inherit; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
-  .ly-filings .ly-tablebox { max-height: 20rem; }
-  @media (max-width: 40rem) {
-    .ly-filings td, .ly-filings th { padding: var(--cds-pad-xs); white-space: normal; }
-    .ly-filings tr > :first-child { min-width: 5rem; }
-    .ly-filings td:nth-child(2) { white-space: nowrap; }
-    .ly-filings td:last-child { min-width: 4rem; }
-    .ly-filings th { overflow-wrap: anywhere; }
+  .ly-filings .ly-tablebox { max-height: 27rem; }
+  .ly-filings .ly-tip { max-width:min(100%,24rem); }
+  .ly-filings .ly-tip-name, .ly-filings .ly-tip-head { white-space: normal; overflow-wrap:anywhere; }
+  .ly-metric-values { display:flex; gap:var(--cds-gap-xs); align-items:center; overflow:auto; white-space:nowrap; padding-block: var(--cds-pad-xs); }
+  .ly-metric-values button[aria-pressed=true] { border-color:var(--cds-chart-categorical-1); }
+  @media (max-width: 48rem) {
+    .ly-reports:not(.ly-values), .ly-reports:not(.ly-values) :is(thead,tbody) { display:block; }
+    .ly-reports:not(.ly-values) tr { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; padding-block:var(--cds-pad-xs); border-bottom:1px solid var(--color-border-line); }
+    .ly-reports:not(.ly-values) tr:has(> :nth-child(5)) { grid-template-columns:minmax(0,1fr) auto auto auto; }
+    .ly-reports:not(.ly-values) tr > :is(th,td) { min-width:0; width:auto; padding:var(--cds-pad-xs); border:0; position:static; }
+    .ly-reports:not(.ly-values) .ly-timeline { grid-column:1 / -1; }
+    .ly-reports:not(.ly-values) thead { position:sticky; top:0; z-index:1; background:var(--color-panel); }
+    .ly-reports:not(.ly-values) th .ly-en { display:none; }
+    .ly-filings .ly-tablebox { max-height: min(33rem,70vh); }
+    .ly-reports.ly-values tr > :first-child { min-width:6rem; max-width:7.5rem; }
+    .ly-filings select { max-width:100%; }
   }
   .ly-tablebox { max-height: 27rem; overflow: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
   .ly-etable { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
@@ -227,12 +258,6 @@
   .ly-fundtext a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 2px; }
   .ly-fundwarn { border-left: 3px solid var(--color-bad); padding-left: var(--cds-pad-sm); }
   .ly-fundflags { margin: 0; padding-left: 1.1rem; color: var(--color-fg-muted); }
-  .ly-cftable { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
-  .ly-cftable th, .ly-cftable td { padding: 4px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
-  .ly-cftable th:first-child, .ly-cftable td:first-child { text-align: left; }
-  .ly-cftable thead th { color: var(--color-fg-muted); font-weight: 400; }
-  .ly-cftable td.ly-on, .ly-cftable th.ly-on { background: var(--color-bg); }
-  .ly-cfbox { overflow-x: auto; }
   .ly-fundev summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 </style>
 
@@ -349,7 +374,7 @@
       <a class="ly-btn" href="data/segments.csv" target="_blank" rel="noopener noreferrer" download data-co="segments-link">下载收入拆分 CSV</a>
     </div>
     <div class="ly-filings" data-draw="filings"></div>
-    <p class="ly-card-note">明细可单独选期，切换页头期间后重新匹配。各拆分维度分别列示，不能跨表相加。空白项用“—”表示，可能尚未提取或未单列。报表的取值方式按整期标注，个别科目的计算见来源说明。</p>
+    <p class="ly-card-note">每行按自身金额范围绘制，零线下为负值。悬停看金额，点柱子切换整表期间，点项目名展开逐期数值。同比只比较上年同期，基数非正或缺数时显示“—”。不同拆分维度不可相加。</p>
   </article>
 
   <article class="ly-card" id="flow">
@@ -412,9 +437,9 @@
   <article class="ly-card" id="cashflow" data-co="cashflow">
     <div class="ly-card-head">
       <h2 class="ly-card-title">现金流量 <span class="ly-en">Cash flow</span></h2>
-      <span class="ly-card-note"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span></span>
+      <div class="ly-ctrls" data-draw="cfperiod"></div>
     </div>
-    <p class="ly-card-note">经营现金流、资本开支、自由现金流（经营现金流减资本开支）、分红和回购取自现金流量表，单位亿美元；单季由年初至今相减得出，年度视图为全年（当年为年初至今）。美股公司另列股权融资和借款所得（资金层按 SEC 申报算出）。点击柱子把整页切换到该期间。</p>
+    <p class="ly-card-note">自由现金流为经营现金流减资本开支。点击柱子同步上方现金流量表，页头有相同期间时同步切换。股权融资和借款所得取自资金数据，单独列示。</p>
     <div class="ly-bskpis">
       <div class="ly-bskpi"><p class="ly-kpi-label">经营现金流 <span class="ly-en">Cash flow from operations</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="cfo">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="cfdelta" data-k="cfo">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">资本开支 <span class="ly-en">Capital expenditures</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="capex">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="cfdelta" data-k="capex">—</span></p></div>
@@ -425,7 +450,6 @@
     </div>
     <div class="ly-legend" data-draw="cflegend" data-source="cf"></div>
     <div class="ly-chart ly-chart-cf" data-draw="cfchart" data-source="cf"></div>
-    <div class="ly-cfbox"><table class="ly-cftable" data-draw="cftable" data-source="cf"></table></div>
   </article>
 
   <article class="ly-card" id="funds" data-co="funds">
@@ -433,7 +457,7 @@
       <h2 class="ly-card-title">现金与资金 <span class="ly-en">Cash and funding</span></h2>
       <span class="ly-card-note" data-draw="fdasof" data-source="funding">—</span>
     </div>
-    <p class="ly-card-note">可用资金 = 现金及等价物 + 短期投资 + 长期有价证券（不含受限现金）；最新定期报告写明报表日后已到账的融资另加，并附原话。月消耗是经营活动现金净流出，按近四季平均（只有半年报的公司按最近两个半年）。现金跑道 = 可用资金 ÷ 月消耗，从报表日算起；公司在定期报告里说的“资金足够支撑到……”更长时取公司指引。净现金 = 可用资金 − 有息负债（不含出售未来特许权的负债）。<span data-draw="fdrules" data-source="funding">—</span></p>
+    <p class="ly-card-note">资金指标按本栏所示日期计算，独立于现金流选期。可用资金 = 现金及等价物 + 短期投资 + 长期有价证券（不含受限现金）；最新定期报告写明报表日后已到账的融资另加，并附原话。月消耗是经营活动现金净流出，按近四季平均（只有半年报的公司按最近两个半年）。现金跑道 = 可用资金 ÷ 月消耗，从报表日算起；公司在定期报告里说的“资金足够支撑到……”更长时取公司指引。净现金 = 可用资金 − 有息负债（不含出售未来特许权的负债）。<span data-draw="fdrules" data-source="funding">—</span></p>
     <div class="ly-bskpis">
       <div class="ly-bskpi"><p class="ly-kpi-label">可用资金 <span class="ly-en">Available liquidity</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="liquidity">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="liquidity">—</p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">月消耗 <span class="ly-en">Monthly cash burn</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="burn_4q">—</span><span class="ly-kpi-unit">百万美元 / 月</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="burn_4q">—</p></div>

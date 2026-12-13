@@ -1874,102 +1874,213 @@ dash.draw('erows', (tb) => {
 // ---------- 现金流量 ----------
 // 这几块的数据集只在独立网页里有（agent/core/funds.py）；没有时只显示“—”，不触发计算。
 const hasRaw = (id) => dash.data(id).status === 'ok';
-const CF_SERIES = [['cfo', 0], ['fcf', 2]];
-const cfRow = (p) => (hasRaw('cash_flow') ? (rowsOf('cf') || []).find((r) => r.period === p) : null);
 // 小公司的金额常常不到 10 亿：少于 10 亿时多留一位小数，免得都显示成 0.x
 const fYs = (v) => (Math.abs(v) < 10 ? LOC.format(',.2f')(v) : fYi(v));
 const yiOrDash = (m) => (m == null ? '—' : fYs(m / 100));
 const tickFmt = (ticks) => (d3.max(ticks.map(Math.abs)) < 10 ? LOC.format(',.1f') : fInt);
+// 一张原表、一套期间键。FY 是全年，H2 不能让同日的 Q4 或 FY 代替。
+const filingKey = (r) => r.fy + r.fp;
+const filingKind = (period) => period.slice(4, 5);
+const filingLabel = (period) => period.endsWith('FY') ? period.slice(0, 4) : period;
+const filingNum = (value) => value == null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 6 });
+const filingYoY = (value, prior) => value == null || !(prior > 0) ? null : value / prior - 1;
+const fiscalPrior = (period) => String(Number(period.slice(0, 4)) - 1) + period.slice(4);
+const reportTarget = (p) => isYear(p) ? p + ({3:'Q1', 6:'H1', 9:'9M', 12:'FY'}[monthsOf(p)]) : p;
+const chooseReport = (tab, period, metric) => {
+  dash.setParams({report:tab, detail:period, detailFor:selPer(), metric});
+};
+function goToSection(id) {
+  // 先让受期间切换影响的图表完成重绘，再定位新高度。
+  setTimeout(() => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }, 0);
+}
+
+// 金额图共用零基线、负值、缺数与键盘操作。values 的单位是百万，除非是每股或股数。
+function periodBars(host, rows, series, current, unit, scale, choose) {
+  host.replaceChildren();
+  const amounts = rows.flatMap(r => series.map(s => r[s.id]).filter(Number.isFinite));
+  if (!amounts.length) {
+    host.append(make('p', 'ly-card-note', '这些期间尚无该项金额。'));
+    return;
+  }
+  const W = Math.max(260, host.clientWidth || 500), H = 224, bottom = H - 28, top = 18;
+  const lo = Math.min(0, ...amounts) / scale, hi = Math.max(0, ...amounts) / scale;
+  const y = d3.scaleLinear([lo, hi || (lo ? 0 : 1)], [bottom, top]).nice(4);
+  const ticks = y.ticks(4), fmt = d3.format(',.6~g');
+  const svg = svgIn(host, W, H);
+  const left = Math.ceil(textWidth(svg, ticks.map(fmt), 'ly-tick')) + 10;
+  const x = d3.scaleBand(rows.map(r => r.period), [left, W - 5]);
+  const slot = x.step(), mid = r => x(r.period) + slot / 2;
+  const bw = Math.min(48, slot * 0.72 / series.length);
+  const band = svg.append('g');
+  band.selectAll('rect').data(rows.filter(r => r.period === current)).join('rect')
+    .attr('x', r => x(r.period)).attr('width', slot).attr('y', top-6).attr('height',bottom-top+6)
+    .attr('fill', color(0)).attr('opacity',0.09).attr('rx',3);
+  const grid = svg.append('g').attr('class','ly-tick');
+  for (const tick of ticks) {
+    grid.append('line').attr('x1',left).attr('x2',W-5).attr('y1',y(tick)).attr('y2',y(tick))
+      .style('stroke',tick ? 'var(--cds-chart-grid)' : 'var(--color-fg-muted)');
+    grid.append('text').attr('x',left-7).attr('y',y(tick)).attr('dy','0.32em').attr('text-anchor','end').text(fmt(tick));
+  }
+  const selected = rows.findIndex(r => r.period === current), stride = Math.max(1,Math.ceil(54 / slot));
+  const tip = makeTip(host);
+  rows.forEach((r,i) => {
+    const center = mid(r), active = current === r.period;
+    const label = r.label || filingLabel(r.period);
+    const values = series.filter(s => Number.isFinite(r[s.id]));
+    const display = s => filingNum(r[s.id] / scale) + ' ' + unit;
+    if ((i - Math.max(0,selected)) % stride === 0) {
+      const tx = Math.max(left + 12,Math.min(W-28,center));
+      grid.append('text').attr('x',tx).attr('y',H-8).attr('text-anchor','middle')
+        .style('fill',active ? 'var(--color-fg)' : null).text(label);
+    }
+    series.forEach((s,j) => {
+      if (!Number.isFinite(r[s.id])) return;
+      const v = r[s.id]/scale;
+      svg.append('rect').attr('x',center + (j-series.length/2)*bw + bw*0.04)
+        .attr('width',bw*0.92).attr('y',y(Math.max(0,v))-(v===0 ? 1 : 0))
+        .attr('height',Math.max(1.5, Math.abs(y(v)-y(0)))).attr('rx',Math.min(2,bw/4))
+        .attr('fill',s.color).attr('opacity',active ? 1 : 0.65);
+    });
+    if (!values.length) {
+      grid.append('text').attr('x',center).attr('y',y(0)-5).attr('text-anchor','middle').text('—');
+    }
+    if (r.gap) return;
+    const describe = (px,py) => showTip(tip,host,px,py,t => {
+      tipHead(t, label + (r.pe ? ' · ' + r.pe : ''));
+      if (!values.length) t.append(make('div','ly-tip-sub','未列金额'));
+      for (const s of values) tipLine(t,s.color,s.name,display(s));
+      if (r.cfo_yoy != null && series[0].id==='cfo') tipLine(t,null,'经营现金流同比',fSPct(r.cfo_yoy));
+    });
+    svg.append('rect').attr('class','ly-period-hit').attr('x',x(r.period)).attr('width',slot)
+      .attr('y',0).attr('height',bottom+4).attr('fill','transparent').attr('role','button').attr('tabindex',0)
+      .attr('data-period',r.period).attr('data-amount',r[series[0].id] ?? null).attr('aria-pressed',active)
+      .attr('aria-label',label + ' ' + (values.map(s=>s.name + ' ' + display(s)).join('，') || '未列金额'))
+      .on('pointerenter pointermove',e=>describe(...d3.pointer(e,host)))
+      .on('pointerleave blur',()=>{tip.hidden=true;}).on('focus',()=>describe(center,top))
+      .on('click',()=>choose(r.period)).on('keydown',e=>{
+        if (e.key==='Enter'||e.key===' ') { e.preventDefault(); choose(r.period); }
+      });
+  });
+}
+
+const cfGroups = [
+  {name:'经营与自由现金流', keys:[['cfo',0],['fcf',2]]},
+  {name:'开支与股东回报', keys:[['capex',1],['dividends_paid',3],['buybacks',6]]},
+  {name:'股权与债务融资', keys:[['equity_in',5],['debt_in',4]]}
+];
+const cfTerm = k => ({equity_in:'equity_raised', debt_in:'debt_raised'}[k] || k);
+function cashView() {
+  const p = selPer(), raw = CO.filings?.cashflow || [], calc = rowsOf('cf') || [];
+  const target = reportTarget(p);
+  const explicit = param('report') === 'cashflow' && param('detailFor') === p && param('detail');
+  const picked = raw.find(r=>filingKey(r)===explicit);
+  const pageRow = calc.find(r=>r.period===p);
+  // 年度视图保留年初至今的可核对累计金额。仅在缺少该跨度时，标出最近一期实际披露。
+  const cumulative = isYear(p) && !picked && pageRow && pageRow.cfo != null && monthsOf(p)<12;
+  const end = pageRow?.period_end || CO.filings?.income.find(r=>filingKey(r)===target)?.pe ||
+    CO.filings?.income.filter(r=>r.fy===p && r.m===3).map(r=>r.pe).sort().pop();
+  const prior = raw.filter(r=>end && r.pe<=end).sort((a,b)=>b.pe.localeCompare(a.pe)||a.m-b.m)[0];
+  const selected = picked || raw.find(r=>filingKey(r)===target) || prior;
+  const annual = r => ({...r, period:r.period + (r.months===12 ? 'FY' : 'YTD'),
+    label:r.period+(r.months===12 ? '' : '*'), pe:r.period_end});
+  let current, rows;
+  if (cumulative || !raw.length) {
+    rows = calc.filter(r=>r.kind===(isYear(p)?'y':'q')).map(r=>isYear(p)?annual(r):r);
+    current = isYear(p) && pageRow ? annual(pageRow).period : p;
+  } else {
+    current = selected ? filingKey(selected) : target;
+    const kind = filingKind(current);
+    const by = new Map(calc.map(r=>[r.kind==='y'?r.period+'FY':r.period,r]));
+    const rawBy = new Map(raw.map(r=>[filingKey(r),r]));
+    rows = raw.filter(r=>r.fp[0]===kind).map(r=>{
+      const period = filingKey(r), extra = by.get(period);
+      const before = rawBy.get(fiscalPrior(period));
+      const inc = CO.filings.income.find(s=>filingKey(s)===period && s.pe===r.pe);
+      const other = extra && extra.period_end===r.pe && (kind!=='F'||extra.months===12) ? extra : {};
+      return {...other,...r,period, cfo_yoy:filingYoY(r.cfo,before?.cfo), capex_yoy:filingYoY(r.capex,before?.capex),
+        fcf_margin:r.fcf!=null && inc?.revenue ? r.fcf/inc.revenue : null};
+    }).sort((a,b)=>a.period.localeCompare(b.period));
+  }
+  const active = rows.find(r=>r.period===current);
+  const groups = cfGroups.map(g=>({...g, keys:g.keys.filter(([k])=>rows.some(r=>r[k]!=null))})).filter(g=>g.keys.length);
+  const group = groups.find(g=>g.keys.some(([k])=>k===param('cfmetric'))) || groups[0];
+  return {rows,current,active,groups,group,cumulative,target};
+}
+function pickCash(period) {
+  const p = period.endsWith('YTD') || period.endsWith('FY') ? period.slice(0,4) : period;
+  if (allQ().includes(p) || allY().includes(p)) pickPer(p);
+  if (period.endsWith('YTD')) return;
+  chooseReport('cashflow', period, param('report')==='cashflow' ? param('metric') : null);
+}
+
+dash.draw('cfperiod', el=>{
+  if (!hasRaw('cash_flow')) return;
+  const {current,active,cumulative,target} = cashView();
+  el.dataset.period = current;
+  el.replaceChildren(make('span','ly-card-note', !active ? '所选期间尚无现金流量表' :
+    (cumulative ? perName(selPer()) : current) + ' · ' + (active.pe || active.period_end) +
+    (!cumulative && current!==target ? ' · 与页头期间不同' : '')));
+  if (!CO.filings?.cashflow?.length) return;
+  const button = make('button','ly-btn',cumulative ? '查看分期明细与出处 ↑' : '查看逐期金额与出处 ↑');
+  button.type = 'button';
+  button.onclick = ()=>{
+    chooseReport('cashflow', cumulative ? null : current, 'cfo');
+    goToSection('filings');
+  };
+  el.append(button);
+});
 dash.draw('cfnum', (el) => {
-  if (!hasRaw('cash_flow')) return el.replaceChildren(document.createTextNode('—'));
-  const k = el.dataset.k, p = selPer(), r = cfRow(p), v = r ? r[k] : null;
-  if (v == null) return el.replaceChildren(document.createTextNode('—'));
-  el.replaceChildren(markEl('span', 'cf', k, whereOf({ period: p }), k === 'fcf_margin' ? fPct(v) : fYs(v / 100)));
+  if (!hasRaw('cash_flow')) return;
+  const k = el.dataset.k, view = cashView(), v = view.active?.[k];
+  if (k!=='fcf_margin') el.closest('.ly-bskpi').hidden = !view.rows.some(r=>r[k]!=null);
+  if (v==null) { el.textContent = '—'; return; }
+  const p = view.current.replace(/(YTD|FY)$/, '');
+  const multi = p[4]==='H' && !CO.half;
+  el.replaceChildren(markEl('span',multi ? 'cash_flow' : 'cf',k,
+    whereOf(multi ? {quarter:p} : {period:p}),k==='fcf_margin' ? fPct(v) : fYs(v/100)));
 });
 dash.draw('cfdelta', (el) => {
-  if (!hasRaw('cash_flow')) return el.replaceChildren(document.createTextNode('—'));
-  const k = el.dataset.k, p = selPer(), r = cfRow(p), v = r ? r[k + '_yoy'] : null;
-  if (v == null) return el.replaceChildren(document.createTextNode('—'));
-  const s = markEl('span', 'cf', k + '_yoy', whereOf({ period: p }), fSPct(v));
-  if (k !== 'capex') s.className = v >= 0 ? 'ly-up' : 'ly-down';
-  el.replaceChildren(s);
+  if (!hasRaw('cash_flow')) return;
+  const k = el.dataset.k, v = cashView().active?.[k+'_yoy'];
+  el.replaceChildren(make('span', k==='capex'|| !v ? null : v>0?'ly-up':'ly-down', v==null?'—':fSPct(v)));
 });
 dash.draw('cflegend', (el) => {
-  if (!hasRaw('cash_flow')) return el.replaceChildren();
-  el.replaceChildren(...CF_SERIES.map(([k, ci]) => {
-    const it = make('span', 'ly-leg'), sw = make('span', 'ly-sw');
+  if (!hasRaw('cash_flow')) return;
+  const {groups,group,current,active} = cashView();
+  el.replaceChildren();
+  if (!group) return;
+  if (groups.length>1) {
+    const switches = make('div','ly-seg');
+    groups.forEach(g=>{
+      const button = make('button',null,g.name);
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(g===group));
+      button.onclick = ()=>dash.setParams({cfmetric:g.keys[0][0]});
+      switches.append(button);
+    });
+    el.append(switches);
+  }
+  el.append(make('span','ly-card-note','亿'+CUR));
+  group.keys.forEach(([k,ci])=>{
+    const it = make('span','ly-leg'), sw = make('span','ly-sw'), term = cfTerm(k);
     sw.style.background = color(ci);
-    it.append(sw, withEn(make('span', null, (GLOSS && GLOSS.terms[k] && GLOSS.terms[k].zh) || k), enOf('terms', k)));
-    return it;
-  }));
+    it.append(sw, withEn(make('span',null,GLOSS?.terms[term]?.zh || k),enOf('terms',term)));
+    if (active?.[k]!=null) it.append(make('span','ly-num',filingNum(active[k]/100)));
+    el.append(it);
+  });
+  if (current.endsWith('YTD')) el.append(make('span','ly-card-note','* 年初至今'));
 });
 dash.draw('cfchart', (el) => {
-  if (!hasRaw('cash_flow') || !guard(el, ['cf'], 'chart')) return;
-  const yearly = isYear(selPer());
-  const rows = rowsOf('cf').filter((r) => r.kind === (yearly ? 'y' : 'q')).slice(yearly ? -8 : -16);
-  el.replaceChildren();
-  if (!rows.length) return;
-  const W = Math.max(320, el.clientWidth || 600), H = 230, bottom = H - 24, topY = 12;
-  const vals = rows.flatMap((r) => CF_SERIES.map(([k]) => r[k]).filter((v) => v != null).map((v) => v / 100));
-  const y = d3.scaleLinear([Math.min(0, d3.min(vals) || 0), Math.max(0, d3.max(vals) || 1)], [bottom, topY]).nice(5);
-  const svg = svgIn(el, W, H);
-  const ticks = y.ticks(5), tf = tickFmt(ticks);
-  const leftW = Math.ceil(textWidth(svg, ticks.map((t) => tf(t)), 'ly-tick')) + 12;
-  const periods = rows.map((r) => r.period);
-  const x = d3.scaleBand(periods, [leftW, W - 8]).paddingInner(0.25).paddingOuter(0.1);
-  const xi = d3.scaleBand(CF_SERIES.map((d) => d[0]), [0, x.bandwidth()]).padding(0.08);
-  const g = svg.append('g');
-  g.append('g').selectAll('line').data(ticks).join('line').attr('x1', leftW).attr('x2', W - 8).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
-  g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => tf(t));
-  if (yearly) markYear(g, x, selPer(), topY - 4, bottom);
-  else markPeriod(g, x, selPer(), topY - 4, bottom);
-  CF_SERIES.forEach(([k, ci]) => {
-    g.append('g').style('fill', color(ci)).selectAll('rect').data(rows.filter((r) => r[k] != null)).join('rect')
-      .attr('x', (r) => x(r.period) + xi(k)).attr('width', xi.bandwidth())
-      .attr('y', (r) => y(Math.max(0, r[k] / 100))).attr('height', (r) => Math.max(1, Math.abs(y(r[k] / 100) - y(0)))).attr('rx', 2);
-  });
-  g.append('line').attr('x1', leftW).attr('x2', W - 8).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--color-fg-muted)');
-  const lab = g.append('g').attr('class', 'ly-tick');
-  if (yearly) lab.selectAll('text').data(periods).join('text').attr('x', (p) => x(p) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(yearTick);
-  else periods.forEach((p, i) => { if (i === 0 || p.slice(0, 4) !== periods[i - 1].slice(0, 4)) lab.append('text').attr('x', x(p)).attr('y', H - 6).text(p.slice(0, 4)); });
-  const tip = makeTip(el), step = x.step(), off = (step - x.bandwidth()) / 2;
-  g.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.period) - off).attr('width', step).attr('y', 0).attr('height', bottom).attr('fill', 'transparent').style('cursor', 'pointer')
-    .on('pointerenter pointermove', (event, r) => {
-      const [px, py] = d3.pointer(event, el);
-      showTip(tip, el, px, py, (t) => {
-        tipHead(t, yearly ? yearTip(r.period) : perName(r.period));
-        [['cfo', 0], ['capex', null], ['fcf', 2], ['dividends_paid', null], ['buybacks', null], ['equity_in', null], ['debt_in', null]].forEach(([k, ci]) => {
-          if (r[k] == null) return;
-          const tk = { equity_in: 'equity_raised', debt_in: 'debt_raised' }[k] || k;
-          tipLine(t, ci == null ? null : color(ci), zhEn(GLOSS && GLOSS.terms[tk] ? GLOSS.terms[tk].zh : tk, enOf('terms', tk)), `${fYs(r[k] / 100)} 亿`);
-        });
-      });
-    })
-    .on('click', (event, r) => pickPer(r.period));
-  svg.on('pointerleave', () => { tip.hidden = true; });
-});
-dash.draw('cftable', (el) => {
-  if (!hasRaw('cash_flow') || !guard(el, ['cf'], 'table')) return;
-  const yearly = isYear(selPer()), sel = selPer();
-  const rows = rowsOf('cf').filter((r) => r.kind === (yearly ? 'y' : 'q')).slice(-8);
-  const lines = [['cfo', '经营现金流'], ['capex', '资本开支'], ['fcf', '自由现金流'], ['dividends_paid', '分红'], ['buybacks', '回购'], ['equity_in', '股权融资'], ['debt_in', '借款所得']]
-    .filter(([k]) => rows.some((r) => r[k] != null));
-  const termKey = { equity_in: 'equity_raised', debt_in: 'debt_raised' };
-  const thead = document.createElement('thead'), hr = document.createElement('tr');
-  hr.append(make('th', null, '百万'));
-  rows.forEach((r) => {
-    const th = make('th', r.period === sel ? 'ly-on' : null, yearly ? yearTick(r.period) : qTick(r.period));
-    hr.append(th);
-  });
-  thead.append(hr);
-  const tbody = document.createElement('tbody');
-  lines.forEach(([k, zh]) => {
-    const tr = document.createElement('tr');
-    tr.append(withEn(make('td', null, zh), enOf('terms', termKey[k] || k)));
-    rows.forEach((r) => tr.append(make('td', r.period === sel ? 'ly-on' : null, r[k] == null ? '—' : fInt(r[k]))));
-    tbody.append(tr);
-  });
-  el.replaceChildren(thead, tbody);
+  if (!hasRaw('cash_flow') || !guard(el,['cf'],'chart')) return;
+  const {rows,group,current} = cashView();
+  const series = (group?.keys || []).map(([k,ci])=>({id:k,color:color(ci),name:GLOSS?.terms[cfTerm(k)]?.zh||k}));
+  periodBars(el, rows, series, current, '亿'+CUR, 100, pickCash);
 });
 
 // ---------- 现金与资金 ----------
@@ -2126,7 +2237,7 @@ dash.draw('fdchart', (el) => {
       showTip(tip, el, px, py, (t) => {
         tipHead(t, `${s.period}（${s.end}）`);
         tipLine(t, color(0), zhEn('可用资金', enOf('terms', 'liquidity')), `${fYs(s.v)} 亿`);
-        if (s.cfo != null) tipLine(t, null, zhEn('经营现金流', enOf('terms', 'cfo')), `${fYs(s.cfo / 100)} 亿`);
+        if (s.cfo != null) tipLine(t, null, zhEn('经营现金流（资金口径）', enOf('terms', 'cfo')), `${fYs(s.cfo / 100)} 亿`);
         if (s === last && f.post_amount) tipLine(t, null, zhEn('报表日后到账', enOf('terms', 'post_period_proceeds')), `${fYs(f.post_amount / 100)} 亿`);
       });
     });
@@ -2254,12 +2365,12 @@ dash.draw('filings', (el) => {
   const term = (k) => GLOSS.terms[k] || { zh: k, en: '' };
   const text = (k) => zhEn(term(k).zh, term(k).en);
   const p = selPer();
-  const target = !isYear(p) ? p : p + ({ 3: 'Q1', 6: 'H1', 9: '9M', 12: 'FY' }[monthsOf(p)]);
-  const key = (r) => r.fy + r.fp;
+  const target = reportTarget(p);
+  const key = filingKey;
   const end = (data.income.find((r) => key(r) === target) || {}).pe ||
     (isYear(p) && data.income.filter((r) => r.fy === p && r.m === 3).map((r) => r.pe).sort().pop());
   const tab = tabs.includes(param('report')) ? param('report') : tabs[0];
-  const segment = !data[tab];
+
   const rows = available(tab);
   const periods = [...new Map(rows.map((r) => [key(r), r])).values()]
     .sort((a, b) => b.pe.localeCompare(a.pe) || Number(b.fp === 'FY') - Number(a.fp === 'FY'));
@@ -2276,7 +2387,9 @@ dash.draw('filings', (el) => {
     button.title = text(labels[k]);
     button.dataset.report = k;
     button.setAttribute('aria-pressed', String(k === tab));
-    button.onclick = () => dash.setParams({ report: k, detail: null, detailFor: null });
+    button.onclick = () => {
+      if (k !== tab) dash.setParams({ report: k, detail: null, detailFor: null, metric: null });
+    };
     group.append(button);
   });
   const select = make('select', 'dash-select');
@@ -2284,59 +2397,285 @@ dash.draw('filings', (el) => {
   if (!selected) select.add(new Option('选择明细期间', ''));
   periods.forEach((r) => select.add(new Option(r.fy + ' ' + r.fp + ' · ' + r.pe, key(r))));
   select.value = selected ? key(selected) : '';
-  select.onchange = () => dash.setParams({ detail: select.value, detailFor: p });
+  select.onchange = () => chooseReport(tab, select.value, param('metric'));
   tools.append(group, select);
+  const old = el.querySelector('.ly-tablebox');
+  const wasKeys = document.activeElement?.matches(':focus-visible');
   const focused = el.contains(document.activeElement) ? document.activeElement : null;
   el.replaceChildren(tools);
-  if (focused) (focused.tagName === 'SELECT' ? select : group.querySelector('[aria-pressed="true"]')).focus({ preventScroll: true });
+
   if (!selected) {
     el.append(make('p', 'ly-card-note', '截至所选期间没有对应明细，可单独选择其他报告期。'));
     return;
   }
-  const period = key(selected), here = rows.filter((r) => key(r) === period);
+  const period = key(selected);
   const headline = make('p', 'ly-card-note');
   headline.setAttribute('aria-live', 'polite');
   headline.append(make('b', null, period + ' · ' + text(labels[tab])), ' · 百万' + CUR);
   if (tab === 'income') headline.append('，每股收益为' + CUR + '，股数为百万股');
   if (!matches(selected)) headline.append(' · 此表与页头 ' + perName(p) + ' 期间不同');
-  el.append(headline);
-  const box = make('div', 'ly-tablebox'), table = make('table', 'ly-num');
+  reportTable(el, data, tab, rows, selected, periods, headline, text);
+  const box = el.querySelector('.ly-tablebox');
+  if (old && old.dataset.tab===tab) {
+    box.scrollTop = old.scrollTop;
+    box.scrollLeft = old.scrollLeft;
+  }
+  box.dataset.tab = tab;
+  if (box && param('values')==='1' && !old?.querySelector('.ly-values')) {
+    const focus = box.querySelector('.ly-selected');
+    if (focus) box.scrollLeft = focus.getBoundingClientRect().left - box.getBoundingClientRect().left - box.clientWidth*0.6;
+  }
+  if (focused && (wasKeys || focused.tagName==='SELECT')) {
+    const tr = focused.closest('tr');
+    const match = Array.from(el.querySelectorAll('button')).find(b=>{
+      if (tr && b.closest('tr')?.dataset.metric!==tr.dataset.metric) return false;
+      if (focused.classList.contains('ly-metric-name')) return b.classList.contains('ly-metric-name');
+      return ['period','report','values','frequency','when'].some(k=>focused.dataset[k] && focused.dataset[k]===b.dataset[k]);
+    });
+    (focused.tagName==='SELECT' ? select : match || group.querySelector('[aria-pressed="true"]')).focus({preventScroll:true});
+  }
+});
+
+// 每行一条原始期间序列。只用报表科目或拆分成员编号匹配，不能用显示名拼接。
+function reportTable(el, data, tab, rows, selected, periods, headline, text) {
+  const period = filingKey(selected), segment = !data[tab], stock = tab==='balance';
+  const kind = filingKind(period), prev = fiscalPrior(period);
+  const key = filingKey;
+  const series = periods.filter(r=>stock || r.fp[0]===kind).reverse();
+  const byPeriod = d3.group(rows, key);
+  const here = byPeriod.get(period);
+  const term = id => GLOSS.terms[id] || {zh:id,en:''};
+  const amounts = param('values')==='1';
+  const select = (when,metric) => chooseReport(tab,when,metric);
+  const controls = make('div','ly-ctrls');
+  const group = make('div','ly-seg');
+  if (!stock) {
+    for (const [k,name] of [['Q','季度'],['H','半年'],['F','年度']]) {
+      const options = periods.filter(r=>r.fp[0]===k);
+      if (!options.length) continue;
+      const button = make('button',null,name);
+      button.type = 'button';
+      button.dataset.frequency = k;
+      button.setAttribute('aria-pressed',String(kind===k));
+      button.onclick = () => {
+        if (kind===k) return;
+        const close = options.find(r=>r.fy===selected.fy && r.pe<=selected.pe) ||
+          options.find(r=>r.fy===selected.fy) || options.find(r=>r.pe<=selected.pe) || options[0];
+        select(key(close),param('metric'));
+      };
+      group.append(button);
+    }
+    controls.append(group);
+  }
+  const toggle = make('div','ly-seg');
+  for (const [mode,name] of [['0','趋势'],['1','逐期金额']]) {
+    const button = make('button',null,name);
+    button.type = 'button';
+    button.dataset.values = mode;
+    button.setAttribute('aria-pressed',String((mode==='1')===amounts));
+    button.onclick = ()=>dash.setParams({values:mode==='1'?mode:null});
+    toggle.append(button);
+  }
+  controls.append(toggle);
+  if (tab==='cashflow' && document.getElementById('cashflow')) {
+    const go = make('button','ly-btn','现金流对比图 ↓');
+    go.type = 'button';
+    go.onclick = ()=>{
+      const k = param('metric');
+      dash.setParams({cfmetric:cfGroups.some(g=>g.keys.some(([id])=>k===id))?k:null});
+      goToSection('cashflow');
+    };
+    controls.append(go);
+  }
+  const line = make('div','ly-card-head');
+  line.append(headline,controls);
+  el.append(line);
+  const box = make('div','ly-tablebox'), table = make('table','ly-num ly-reports');
+  table.classList.toggle('ly-values',amounts);
+  if (amounts) table.style.setProperty('--ly-periods',series.length);
   table.setAttribute('aria-label', headline.textContent);
   const head = table.createTHead().insertRow();
-  const cols = ['disclosure_label', 'disclosure_value'];
-  if (segment) cols.push('revenue_share', 'disclosure_basis');
-  cols.forEach((k) => head.append(withEn(make('th', null, term(k).zh), term(k).en)));
-  const body = table.createTBody();
-  function add(zh, en, value) {
+  const col = id=>withEn(make('th',null,term(id).zh),term(id).en);
+  head.append(col('disclosure_label'),col('disclosure_value'),col('yoy'));
+  if (segment) head.append(col('revenue_share'));
+  const timeline = make('th','ly-timeline');
+  const dates = make('div','ly-time-grid');
+  const n = series.length;
+  const compact = !amounts && n*56 > Math.max(260,el.clientWidth*0.47);
+  const groups = compact ? [...d3.group(series,r=>r.fy).values()] : series.map(r=>[r]);
+  groups.forEach(parts=>{
+    const chosen = parts.find(r=>key(r)===period), t = chosen || parts[parts.length-1];
+    const id = key(t), label = compact ? t.fy : stock ? t.pe.slice(0,7) : filingLabel(id);
+    const date = make('button',null,label);
+    date.type = 'button';
+    date.title = id + ' · ' + t.pe;
+    date.dataset.when = id;
+    date.style.gridColumn = 'span '+parts.length;
+    date.setAttribute('aria-label',date.title);
+    date.setAttribute('aria-pressed',String(!!chosen));
+    date.onclick = ()=>select(id,param('metric'));
+    dates.append(date);
+  });
+  dates.style.gridTemplateColumns = 'repeat('+n+',minmax(0,1fr))';
+  timeline.append(dates);
+  head.append(timeline);
+  const body = table.createTBody(), tip = makeTip(el);
+  const columns = new Map(series.map(t=>[key(t),[]]));
+  const maxHeight = 87;
+  let highlight = [];
+  function clear() {
+    tip.hidden = true;
+    highlight.forEach(node=>node.classList.remove('ly-hover-period'));
+    highlight = [];
+  }
+  function add(id,zh,en,valueAt,ci,share,basis) {
     const tr = body.insertRow();
-    tr.append(withEn(make('td', null, zh || en), zh && en !== zh ? en : ''));
-    tr.append(make('td', null, value == null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 6 })));
-    return tr;
+    tr.dataset.metric = id;
+    const active = param('metric') === id;
+    const label = make('td'), button = make('button','ly-metric-name');
+    button.type = 'button';
+    button.setAttribute('aria-pressed',String(active));
+    withEn(button,zh && en!==zh ? en : '');
+    button.prepend(zh || en);
+    button.title = '突出显示此行，查看逐期金额';
+    button.onclick = ()=>select(period,active?null:id);
+    tr.classList.toggle('ly-metric-on',active);
+    label.append(button);
+    if (basis) label.append(make('small','ly-muted',text(basis)));
+    const value = valueAt(period), prior = valueAt(prev), yoy = filingYoY(value,prior);
+    const diff = make('td',yoy==null||!yoy?'ly-muted':yoy>0?'ly-up':'ly-down',yoy==null?'—':fSPct(yoy));
+    diff.title = prev+' · '+filingNum(prior)+(prior!=null&&prior<=0?' · 基数非正，不计算同比':'');
+    tr.append(label,make('td',null,filingNum(value)),diff);
+    if (segment) tr.append(make('td',null,share==null?'—':fPct(share)));
+    const cell = make('td','ly-timeline'), strip = make('div','ly-bars');
+    strip.dataset.series = id;
+    const vals = series.map(t=>valueAt(key(t))).filter(Number.isFinite);
+    const hi = Math.max(0,...vals), low = Math.min(0,...vals), span = hi-low || 1;
+    const zero = 6 + maxHeight*hi/span;
+    const unit = id.startsWith('eps_')?CUR:id.startsWith('shares_')?'百万股':'百万'+CUR;
+    strip.style.setProperty('--ly-ink',ci);
+    strip.style.setProperty('--ly-zero',(hi || low ? zero : 94)+'%');
+    for (const t of series) {
+      const when = key(t), v = valueAt(when), has = Number.isFinite(v);
+      const point = make(has?'button':'span','ly-filing-point');
+      columns.get(when).push(point);
+      if (when===period) point.classList.add('ly-selected');
+      if (!has) {
+        point.textContent = '—';
+        point.title = when+' · 本期未列金额';
+        strip.append(point);
+        continue;
+      }
+      point.type = 'button';
+      point.dataset.period = when;
+      point.dataset.amount = v;
+      point.setAttribute('aria-pressed',String(when===period));
+      point.setAttribute('aria-label',[zh||en,when,filingNum(v),unit].join(' '));
+      const mark = make('span','ly-filing-bar');
+      const height = Math.abs(v)/span*maxHeight;
+      mark.style.top = (hi||low ? zero-(v>0?height:0) : 94)+'%';
+      mark.style.height = height+'%';
+      if (v<0) mark.style.background = 'var(--color-bad)';
+      point.append(mark);
+      if (amounts) point.append(make('span','ly-bar-number',filingNum(v)));
+      const show = (x,y)=>{
+        if (!point.classList.contains('ly-hover-period')) {
+          clear();
+          highlight = columns.get(when);
+          highlight.forEach(node=>node.classList.add('ly-hover-period'));
+        }
+        showTip(tip,el,x,y,root=>{
+          tipHead(root,when+' · '+t.pe);
+          tipLine(root,ci,zh||en,filingNum(v)+' '+unit);
+          const change = filingYoY(v,valueAt(fiscalPrior(when)));
+          if (change!=null) tipLine(root,null,'同比',fSPct(change));
+        });
+      };
+      point.onpointerenter = point.onpointermove = e=>show(...d3.pointer(e,el));
+      point.onpointerleave = point.onblur = clear;
+      point.onfocus = ()=>{
+        const rect = point.getBoundingClientRect(), host=el.getBoundingClientRect();
+        show(rect.left-host.left,rect.top-host.top);
+      };
+      point.tabIndex = when===period ? 0 : -1;
+      point.onkeydown = e=>{
+        if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+        const buttons = [...strip.querySelectorAll('button')];
+        const to = buttons[buttons.indexOf(point)+(e.key==='ArrowLeft'?-1:1)];
+        if (to) { e.preventDefault(); to.focus(); }
+      };
+      point.onclick = ()=>select(when,param('metric') ? id : null);
+      strip.append(point);
+    }
+    if (!vals.length && !amounts) {
+      strip.classList.add('ly-empty-series');
+      strip.textContent = '所选频率暂无数据';
+    }
+    cell.append(strip);
+    tr.append(cell);
   }
   if (segment) {
     const income = data.income.find((r) => key(r) === period && r.pe === selected.pe);
-    const rev = income && income.revenue;
+    // 季度产品公告可早于半年利润表。与产品版图共用同一期、同币种的总营收，
+    // 不能用产品销售小计代替含合作收入的公司总营收。
+    const related = tab==='product' ? (rowsOf('product_revenue') || []).filter(r =>
+      !r.placeholder && r.quarter===filingLabel(period)) : [];
+    const base = related[0]?.revenue;
+    const hasBase = base>0 && related.every(r=>r.revenue===base) &&
+      (income?.revenue==null || income.revenue===base);
+    const rev = hasBase ? base : income?.revenue;
     const sum = here.reduce((a, r) => a + r.v, 0);
     const checked = rev > 0 && here.every((r) => r.v != null && r.currency === CO.currency && r.pe === selected.pe)
-      && Math.abs(sum - rev) <= Math.max(2, 0.005 * rev);
-    if (!checked) headline.append(' · 未能与同期间营收核对，暂不计算占比');
-    here.sort((a, b) => b.v - a.v).forEach((r) => {
-      // SEC 的产品中文译名可能未经核实。源表名称作为标识，不把模型译名当成财报原文。
-      const same = here.filter((s) => s.en === r.en);
-      const suffix = r.group && same.filter((s) => s.group === r.group).length === 1 ? r.group : r.member;
-      const tr = add(r.zh, same.length > 1 ? r.en + ' · ' + suffix : r.en, r.v);
-      tr.append(make('td', null, checked ? fPct(r.v / rev) : '—'), withEn(make('td', 'ly-muted', term(r.basis).zh), term(r.basis).en));
+      && (hasBase || Math.abs(sum - rev) <= Math.max(2, 0.005 * rev));
+    if (!checked) headline.append(' · 无法核对同口径营收，暂不显示占比');
+    const byMember = d3.index(rows,r=>r.member,key);
+    const colors = new Map([...byMember.keys()].sort().map((id,i)=>[id,color(i)]));
+    here.slice().sort((a,b)=>b.v-a.v).forEach(r=>{
+      const same = here.filter(s=>s.en===r.en);
+      const suffix = r.group && same.filter(s=>s.group===r.group).length===1 ? r.group : r.member;
+      const byKey = byMember.get(r.member);
+      const valueAt = when=>byKey.get(when)?.currency===r.currency ? byKey.get(when).v : null;
+      add(r.member,r.zh,same.length>1?r.en+' · '+suffix:r.en,valueAt,
+        tab==='product' && r.group ? areaColor(r.group) : colors.get(r.member),checked?r.v/rev:null,r.basis);
     });
   } else {
-    if (selected.basis) headline.append(' · 期间口径为' + text(selected.basis));
-    if (tab === 'cashflow' && selected.fcf != null) headline.append(' · 自由现金流按经营现金流减资本开支计算');
-    const fields = Object.keys(selected).filter((k) => GLOSS.terms[k] && k !== 'after_tax_items');
-    if (selected.after_tax_items != null) fields.splice(fields.indexOf('net_income'), 0, 'after_tax_items');
-    fields.forEach((k) => {
-      add(term(k).zh, term(k).en, selected[k]);
+    if (selected.basis) headline.append(' · ' + text(selected.basis));
+    if (tab==='cashflow') {
+      headline.append(' · 自由现金流为经营现金流减资本开支');
+      if (cashView().cumulative && period!==cashView().target) {
+        headline.append(' · 下方累计金额由本年连续各期汇总，本表按单期查看出处');
+      }
+    }
+    const fields = Object.keys(selected).filter(k=>GLOSS.terms[k] && k!=='after_tax_items');
+    if (series.some(t=>t.after_tax_items!=null)) fields.splice(fields.indexOf('net_income'),0,'after_tax_items');
+    fields.forEach((k,i)=>{
+      const ci = cfGroups.flatMap(g=>g.keys).find(([key])=>key===k)?.[1] ?? i;
+      add(k,term(k).zh,term(k).en,when=>byPeriod.get(when)?.[0]?.[k],color(ci));
     });
   }
   box.append(table);
   el.append(box);
-  [...new Set(here.map((r) => r.src).filter(Boolean))].forEach((s) => el.append(filingSource(s)));
-});
+  box.onscroll = clear;
+  const highlighted = Array.from(body.rows).find(tr=>tr.classList.contains('ly-metric-on'));
+  if (highlighted && !amounts) {
+    const detail = make('div','ly-metric-values');
+    const points = highlighted.querySelectorAll('[data-period]');
+    if (points.length) {
+      const m = highlighted.dataset.metric;
+      const unit = m.startsWith('eps_') ? CUR : m.startsWith('shares_') ? '百万股' : '百万'+CUR;
+      detail.append(make('span','ly-card-note',highlighted.querySelector('button').firstChild.textContent+' · '+unit));
+      for (const pt of points) {
+        const button = make('button','ly-btn',pt.dataset.period+' · '+filingNum(Number(pt.dataset.amount)));
+        button.type = 'button';
+        button.setAttribute('aria-pressed',String(pt.dataset.period===period));
+        button.onclick = ()=>pt.click();
+        detail.append(button);
+      }
+      el.append(detail);
+      const picked = detail.querySelector('[aria-pressed=true]');
+      if (picked) detail.scrollLeft = picked.offsetLeft - detail.clientWidth + picked.offsetWidth + 8;
+    }
+  }
+  const sources = [...new Set(here.map(r=>r.src).filter(Boolean))];
+  for (const source of sources) el.append(filingSource(source));
+}
