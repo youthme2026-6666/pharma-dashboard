@@ -80,6 +80,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           USE_GPT: ${{ vars.USE_GPT }}          # 空 = 按 agent/config.json（默认停用 GPT，模型的活排队给 Claude）
+          REFRESH_ASSET_DETAIL: "1"
           MODE: ${{ inputs.mode || 'auto' }}
           COMPANIES: ${{ inputs.company }}
         run: |

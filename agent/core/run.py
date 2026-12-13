@@ -258,6 +258,13 @@ def main(argv=None, root=None):
         except (ValueError, KeyError, TypeError, OSError) as exc:
             report.warning("财报空值巡检未完成，需复核输入文件（%s）" % exc)
     if args.mode in ("auto", "site") and not probs:
+        if os.environ.get("REFRESH_ASSET_DETAIL") == "1":
+            from pathlib import Path
+            from .asset_detail import refresh
+            try:
+                refresh(Path(root))
+            except SecError as exc:
+                report.warning("本次未刷新 SEC 非流动资产明细（%s）" % exc)
         info = build_site(root, os.path.join(root, "_site"), reg, today.isoformat())
         registry_report = os.path.join(root, "_site/master/coverage.json")
         if os.path.isfile(registry_report):

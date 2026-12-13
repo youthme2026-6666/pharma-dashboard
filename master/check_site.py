@@ -1,5 +1,6 @@
 """Release gate for all active company pages. Checks actual artifacts, not a fixed page count."""
 import csv
+from agent.core.product_sources import merge_segments
 import sys
 from collections import Counter
 from pathlib import Path
@@ -26,7 +27,7 @@ def check(repo, site):
         axes = Counter()
         if f.is_file():
             with f.open(encoding="utf8", newline="") as fh:
-                axes.update(r["axis"] for r in csv.DictReader(fh) if r["value"])
+                axes.update(r["axis"] for r in merge_segments(f.parent, csv.DictReader(fh)) if r["value"])
         if dict(axes) != row["rows"] or bool(axes["product"]) != ('data-draw="heat"' in doc):
             raise ValueError(cid + " 收入拆分与页面不符")
     print("发布检查通过，共 %s 家公司，%s 家有产品明细" % (len(companies), sum(bool(r["items"]) for r in companies)))

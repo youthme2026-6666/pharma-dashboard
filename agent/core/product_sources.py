@@ -1,0 +1,56 @@
+"""One read-only product series for charts, downloads, search and company indexing.
+
+Supplementary quarter tables can be narrower than company revenue. Keep them
+out of the balanced statement store. Never stack two sources for a period.
+"""
+from functools import lru_cache
+from pathlib import Path
+
+from agent.supplement import products, workbooks
+
+
+@lru_cache(None)
+def supplement(cid):
+    if cid in ('sny', 'nvo'):
+        return workbooks.load(cid)
+    if cid == 'gsk':
+        from agent.supplement.gsk_data import load
+        return load()
+    return products.quarterly_products(cid), products.quarterly_totals(cid), products.quarterly_regions(cid)
+
+
+def merge_segments(directory, native):
+    cid = Path(directory).name
+    extra, _, _ = supplement(cid)
+    if not extra:
+        return list(native)
+    rows = list(native)  # public_en corrects reviewed labels while retaining the original filing member IDs.
+    taken = {(r['fiscal_year'], r['fiscal_period']) for r in rows if r.get('axis') == 'product'}
+    # Only supplement this issuer's actual reporting currency.
+    if not any(r.get('currency') == extra[0]['currency'] for r in rows):
+        return rows
+    rows.extend(dict(r) for r in extra if (r['fiscal_year'], r['fiscal_period']) not in taken)
+    return rows
+
+
+def attach_quarters(cid, segments, names, chart):
+    extra, totals, regions = supplement(cid)
+    if not extra:
+        return {}
+    source_keys = {(r['fiscal_year'] + r['fiscal_period'], r['member'], r['source']) for r in extra}
+    lookup = {}
+    sources = {}
+    for r in segments:
+        p, key = r['fiscal_year'] + r['fiscal_period'], r['member']
+        if (p, key, r['source']) in source_keys:
+            lookup[p, names[key]] = key
+            sources.setdefault(p, r['source'])
+    for row in chart:
+        p = row['quarter']
+        key = lookup.get((p, row['product']))
+        if key:
+            if p in totals:
+                row['revenue'] = totals[p]
+            if (p, key) in regions:
+                row['us'], row['intl'] = regions[p, key]
+    return sources

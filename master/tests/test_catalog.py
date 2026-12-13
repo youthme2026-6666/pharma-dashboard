@@ -95,8 +95,17 @@ class Identities(unittest.TestCase):
         self.assertEqual({s["product"] for s in rows}, {"prd:mounjaro", "prd:zepbound"})
         az = [s for s in b["sales"] if s["t"] == "azn" and s["product"] == "prd:orpathys"]
         self.assertEqual(len(az), 1)
-        self.assertEqual(az[0]["v"][az[0]["p"].index("2023")], 44)
-        self.assertTrue(all(s["per"] == "Y" for s in b["sales"] if s["t"] == "azn"))
+        self.assertEqual(az[0]["per"], "Q")
+        self.assertIn("2023Q1", az[0]["p"])
+        self.assertTrue(any(s["t"] == "azn" and "2026Q3" in s["p"] for s in b["sales"]))
+        self.assertTrue(all("Q" in p for p in az[0]["p"]))
+        from agent.core.product_sources import merge_segments
+        with (ROOT / "data/azn/segments.csv").open(encoding="utf8") as f:
+            raw = merge_segments(ROOT / "data/azn", csv.DictReader(f))
+        history = {r["fiscal_period"]: float(r["value"]) for r in raw
+                   if r["fiscal_year"] == "2023" and public_en(r) == "Orpathys"}
+        self.assertEqual(history["FY"], 44)
+        self.assertLessEqual(abs(sum(history["Q%d" % i] for i in range(1, 5)) - 44), 2)
         cat = read(ROOT / "catalyst/dist/site/catalysts.json")
         connect_catalyst(cat, self.c)
         items = [it for it in cat["fin"]["LLY"]["prod"]["items"] if it.get("mid") == "sub:tirzepatide"]

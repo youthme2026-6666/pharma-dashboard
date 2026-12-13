@@ -78,7 +78,8 @@ def copy_download(src, dst):
             return
         writer = csv.DictWriter(out, fieldnames=reader.fieldnames, lineterminator="\n")
         writer.writeheader()
-        for row in reader:
+        from .product_sources import merge_segments
+        for row in merge_segments(os.path.dirname(src), reader):
             if "name_zh" in row:
                 row["name_zh"] = public_zh(row)
             if "name_en" in row:

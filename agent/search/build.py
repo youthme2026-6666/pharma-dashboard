@@ -1,5 +1,6 @@
 """Build the cross-module search index, retaining historical URLs and raw financial lines."""
 import csv
+from agent.core.product_sources import merge_segments
 import glob
 import json
 import os
@@ -188,7 +189,7 @@ def make_bundle(root, data_root=None, catalog=None):
         series = defaultdict(lambda: defaultdict(dict))   # member -> per -> {label: value}
         meta = {}
         with open(f, encoding="utf-8") as fh:
-            for r in csv.DictReader(fh):
+            for r in merge_segments(os.path.dirname(f), csv.DictReader(fh)):
                 if r.get("axis") != "product" or not r.get("value") or not r.get("member"):
                     continue
                 fp = r["fiscal_period"]

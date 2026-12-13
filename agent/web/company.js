@@ -50,7 +50,123 @@
     if (active.has(name)) options.push({...item, name, member});
   }
   if (dash.params().view === 'products') requestAnimationFrame(()=>find('heat').scrollIntoView());
-  if (!options.length) return;
+  if (!options.length) {
+    // Keep the three product anchors. Only offer classifications actually present
+    // in the filings, with their own periods and a link back to the same table.
+    const filings = profile.filings;
+    if (!filings?.income?.length) return;
+    const terms = window.__GLOSSARY__.terms;
+    const labels = {segment:'segment', geography:'geography', income:'income_statement'};
+    const records = {income:filings.income};
+    for (const axis of ['segment','geography']) {
+      records[axis] = filings.segments.filter(r=>r.axis===axis && r.v!=null);
+    }
+    const axes = Object.keys(labels).filter(a=>records[a].length);
+    const period = r => r.fy + r.fp;
+    const amount = v => v == null ? '未列金额' : v.toLocaleString('zh-CN',{maximumFractionDigits:6});
+    const unit = '百万' + profile.currency_zh;
+    const native = axis => [...new Map(records[axis].map(r=>[period(r),r])).values()]
+      .sort((a,b)=>b.pe.localeCompare(a.pe) || Number(b.fp==='FY')-Number(a.fp==='FY'));
+    const sheetRows = (axis, p) => {
+      const here = records[axis].filter(r=>period(r)===p);
+      if (axis !== 'income') return here.map(r=>({...r, id:JSON.stringify([r.member,r.group])})).sort((a,b)=>b.v-a.v);
+      if (!here.length) return [];
+      const r = here[0];
+      return ['revenue','rnd','net_income'].filter(k=>k==='revenue'||r[k]!=null)
+        .map(k=>({...r, id:k, zh:terms[k].zh, en:terms[k].en, v:r[k]}));
+    };
+    const panel = id => {
+      const box = el('div','ly-reported');
+      find(id).append(box);
+      return box;
+    };
+    const tools = panel('heat'), choices = panel('tree'), detail = panel('product');
+    tools.dataset.draw = 'reportedExplorer';
+    detail.setAttribute('aria-live','polite');
+    const tabs = el('div','ly-chips'), select = el('select','dash-select');
+    tabs.setAttribute('role','group');
+    tabs.setAttribute('aria-label','查看已披露的报表口径');
+    select.setAttribute('aria-label','选择已披露的报表期间');
+    const line = el('div','ly-card-head');
+    line.append(tabs,select);
+    const note = el('p','ly-card-note');
+    tools.append(line,note);
+    const buttons = axes.map(axis=>{
+      const term = terms[labels[axis]];
+      const b = el('button','',term.zh);
+      b.type = 'button';
+      b.dataset.axis = axis;
+      b.append(el('span','ly-en',term.en));
+      b.onclick = () => dash.setParams({revenueAxis:axis,revenuePeriod:null,revenueItem:null});
+      tabs.append(b);
+      return b;
+    });
+    // An older segment table can be years behind the current income statement.
+    const recent = native('income')[0];
+    const initial = axes.find(a=>Number(native(a)[0].fy)>=Number(recent.fy)-1) || 'income';
+    dash.draw('reportedExplorer', () => {
+      const params = dash.params(), kpis = dash.data('kpi').data;
+      const latest = kind => kpis.filter(r=>r.kind===kind).map(r=>r.period).sort().pop();
+      const header = kpis.some(r=>r.period===params.q) ? params.q : latest('q') || latest('y');
+      const axis = axes.includes(params.revenueAxis) ? params.revenueAxis : initial;
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.axis===axis)));
+      const periods = native(axis), target = /^\d{4}$/.test(header) ? header+'FY' : header;
+      const end = records.income.find(r=>period(r)===target)?.pe;
+      const picked = periods.find(r=>params.revenueFor===header && period(r)===params.revenuePeriod)
+        || periods.find(r=>period(r)===target) || periods.find(r=>r.pe<=end) || periods[0];
+      const current = period(picked);
+      select.replaceChildren(...periods.map(r=>new Option(r.fy+' '+r.fp+' · '+r.pe, period(r))));
+      select.value = current;
+      select.onchange = () => dash.setParams({revenuePeriod:select.value, revenueFor:header});
+      const rows = sheetRows(axis,current);
+      const selected = rows.find(r=>r.id===params.revenueItem) || rows[0];
+      const label = terms[labels[axis]].zh;
+      note.textContent = label+' · '+current+' · '+unit+(target!==current ? ' · 与页头 '+header+' 期间不同' : '');
+      if (axis==='income' && rows[0].v==null) note.append(' · 当期营收未列金额，不能按零计算。');
+      if (axis==='income' && rows[0].v===0) note.append(' · 当期营收为零。');
+      const heading = el('h3','ly-sub',label+' · '+current+'（'+unit+'）');
+      const list = el('div','ly-reported-list');
+      const focused = choices.contains(document.activeElement);
+      const max = Math.max(...rows.map(r=>Math.abs(r.v||0)));
+      for (const r of rows) {
+        const b = el('button','ly-btn');
+        b.type = 'button';
+        b.setAttribute('aria-pressed',String(r===selected));
+        b.setAttribute('aria-controls','product');
+        const name = el('span','',r.zh||r.en||r.member);
+        if (r.zh && r.en && r.zh!==r.en) name.append(el('small','ly-en',r.en));
+        b.append(name,el('b','ly-num',amount(r.v)));
+        if (max && r.v>0) b.style.setProperty('--ly-width',(100*r.v/max)+'%');
+        b.onclick = () => dash.setParams({revenueItem:r.id});
+        list.append(b);
+      }
+      choices.replaceChildren(heading,list);
+      if (focused) list.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      const prev = String(Number(selected.fy)-1)+selected.fp;
+      const base = sheetRows(axis,prev).find(r=>r.id===selected.id && r.currency===selected.currency);
+      const name = selected.zh || selected.en || selected.member;
+      detail.replaceChildren(el('h3','ly-sub',label+' · '+name));
+      const value = el('p','ly-kpi-value',amount(selected.v));
+      if (selected.v!=null) value.append(el('span','ly-kpi-unit',unit));
+      detail.append(el('p','ly-card-note',current+' · '+selected.pe+' · '+(terms[selected.basis]?.zh||selected.basis)),value);
+      if (base?.v!=null) {
+        const cmp = el('p','ly-card-note',prev+' 同期 · '+amount(base.v)+' '+unit);
+        if (base.v>0 && selected.v!=null) {
+          const change = (selected.v/base.v-1)*100;
+          cmp.append(el('span',change>0?'ly-up':change<0?'ly-down':'',' · 同比 '+(change>0?'+':'')+change.toFixed(1)+'%'));
+        }
+        detail.append(cmp);
+      }
+      const source = jump('filings','查看 '+current+' 财报明细与出处');
+      const navigate = source.onclick;
+      source.onclick = () => {
+        dash.setParams({report:axis,detail:current,detailFor:header});
+        requestAnimationFrame(navigate);
+      };
+      detail.append(source);
+    });
+    return;
+  }
   const search = el('div', 'ly-drug');
   const field = el('input', 'ly-drug-search');
   field.type = 'search';

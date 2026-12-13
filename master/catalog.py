@@ -2,6 +2,7 @@
 Only the evidence ledger and explicitly reviewed additions can establish a new identity.
 """
 import csv
+from agent.core.product_sources import merge_segments
 import hashlib
 import json
 import re
@@ -303,7 +304,7 @@ class Catalog:
         records = defaultdict(list)
         for path in sorted(Path(directory).glob("*/segments.csv")):
             with path.open(encoding="utf8", newline="") as f:
-                for r in csv.DictReader(f):
+                for r in merge_segments(path.parent, csv.DictReader(f)):
                     if r.get("axis") == "product" and r.get("member") and (r.get("value") or "").strip():
                         records[path.parent.name, r["member"]].append(r)
         series = defaultdict(list)

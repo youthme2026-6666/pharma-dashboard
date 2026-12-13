@@ -58,7 +58,20 @@
   .ly-seg button:disabled { opacity: 0.55; cursor: default; }
   .ly-pick { min-width: 0; max-width: 100%; }
   .ly-pick select { min-width: 0; max-width: 100%; }
-  .ly-chart-tree { min-height: 340px; }
+  .ly-chart-tree { min-height: 0; }
+  .ly-map-nav, .ly-nca-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cds-gap-sm); margin: 8px 0; }
+  .ly-map-nav select { min-width: 0; max-width: 100%; }
+  .ly-map-list { overflow: auto; max-height: 18rem; margin-top: 6px; }
+  .ly-map-list .ly-mixname, .ly-nca-row span { overflow-wrap: anywhere; white-space: normal; }
+  .ly-map-list [aria-pressed="true"] { font-weight: 600; background: var(--color-bg); }
+  .ly-map-list .ly-mixhead { position: sticky; z-index: 1; top: 0; background: var(--color-bg); }
+  .ly-map-list .ly-num { overflow-wrap: anywhere; white-space: normal; }
+  .ly-chart-tree g[role="button"]:focus-visible rect { stroke: var(--color-fg); stroke-width: 3px; }
+  .ly-nca { border-top: 1px solid var(--color-border-line); margin-top: 12px; padding-top: 6px; }
+  .ly-nca-grid { display: grid; gap: 2px 24px; grid-template-columns: repeat(auto-fit,minmax(min(24rem,100%),1fr)); }
+  .ly-nca-row { display: grid; grid-template-columns: .65rem minmax(0,1fr) auto 4.2rem; gap: var(--cds-gap-sm); align-items: center; padding: 5px 0; border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
+  .ly-nca-row .ly-num { text-align: right; }
+  .ly-nca a, .ly-p-source { color: inherit; text-decoration: underline; }
   .ly-chart-pchart { min-height: 190px; }
   .ly-svg { display: block; }
   .ly-tick { font-size: var(--cds-font-size-caption); fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
@@ -180,6 +193,20 @@
   .ly-etable tbody tr:hover td { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
   .ly-etable tbody tr.ly-hl td { background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
   @media (max-width: 40rem) { .ly-etable th:nth-child(2), .ly-etable td:nth-child(2), .ly-etable th:nth-child(4), .ly-etable td:nth-child(4) { display: none; } }
+
+  #events [hidden] { display: none; }
+  #events .ly-ev-find { flex: 1 1 17rem; min-width: 0; cursor: text; }
+  #events .ly-etable td { overflow-wrap: anywhere; }
+  #events .ly-etable td:nth-child(4) { max-width: 14rem; }
+  #events .ly-etable tbody tr:not([data-linked]) { cursor: default; }
+  #events .ly-etable .ly-slink { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  #events .ly-etable small { display: block; color: var(--color-fg-muted); }
+  #events .ly-etable .ly-ev-mobile { display: none; }
+  @media (max-width: 40rem) {
+    #events .ly-etable .ly-ev-mobile { display: block; margin-bottom: var(--cds-gap-xs); }
+    #events .ly-etable td:nth-child(3) { white-space: normal; }
+    #events .ly-etable td { padding-inline: var(--cds-pad-xs); }
+  }
 
   .ly-notes { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.65; }
   .ly-notes summary { cursor: pointer; color: var(--color-fg); font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
@@ -346,6 +373,7 @@
       <div class="ly-bskpi"><p class="ly-kpi-label">流动比率 <span class="ly-en">Current ratio</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="current_ratio">—</span><span class="ly-kpi-unit">倍</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="current_ratio_chg">—</span></p></div>
     </div>
     <div class="ly-chart" data-draw="bsbars" data-source="bs_lines"></div>
+    <section class="ly-nca" data-draw="noncurrent" data-source="bs_lines" aria-label="非流动资产明细"></section>
   </article>
 
   <section class="ly-row">
@@ -492,7 +520,11 @@
     <article class="ly-card" id="tree">
       <div class="ly-card-head"><h2 class="ly-card-title">产品版图 <span class="ly-en">Product map</span></h2></div>
       <div class="ly-body" data-co="products">
-        <p class="ly-card-note"><span data-draw="pperiod" data-source="product_p">—</span>正收入产品的相对大小，按<span data-co="area-word">治疗领域</span>分组。点击方块查看产品详情。</p>
+        <p class="ly-card-note"><span data-draw="pperiod" data-source="product_p">—</span> · 颜色对应<span data-co="area-word">治疗领域</span>，面积按图中各项收入比例绘制。选择方块或明细行查看产品。</p>
+        <div class="ly-map-nav">
+          <select class="dash-select" aria-label="版图期间" data-draw="productperiod" data-source="product_p"></select>
+          <select class="dash-select" aria-label="版图分组" data-draw="maparea" data-source="product_p"></select>
+        </div>
         <div class="ly-chart ly-chart-tree" data-draw="tree" data-source="product_p"></div>
       </div>
       <p class="ly-card-note ly-absent">暂无分产品收入，无法按收入大小绘制产品版图。</p>
@@ -509,7 +541,7 @@
           <div><p class="ly-kpi-label">当期收入 <span class="ly-en">Revenue</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="total_yi">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
           <div><p class="ly-kpi-label">同比 <span class="ly-en">YoY</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="yoy">—</span></p></div>
           <div><p class="ly-kpi-label">占总营收 <span class="ly-en">Share of revenue</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="share">—</span></p></div>
-          <div data-co="p-split"><p class="ly-kpi-label">美国 / 国际（百万美元） <span class="ly-en">U.S. / International ($M)</span></p><p class="ly-kpi-value ly-small"><span class="ly-num" data-draw="pnum" data-k="us">—</span> / <span class="ly-num" data-draw="pnum" data-k="intl">—</span></p></div>
+          <div data-co="p-split"><p class="ly-kpi-label">美国 / 国际（百万美元） <span class="ly-en">U.S. / International</span></p><p class="ly-kpi-value ly-small"><span class="ly-num" data-draw="pnum" data-k="us">—</span> / <span class="ly-num" data-draw="pnum" data-k="intl">—</span></p></div>
         </div>
         <div class="ly-legend">
           <span class="ly-leg" data-co="p-us"><span class="ly-sw" data-draw="swatch" data-k="0"></span>美国 <span class="ly-en">U.S.</span></span>
@@ -540,7 +572,7 @@
     </article>
 
     <article class="ly-card" id="events">
-      <div class="ly-card-head"><h2 class="ly-card-title">关键事件 <span class="ly-en">Key events</span></h2></div>
+      <div class="ly-card-head"><h2 class="ly-card-title">关键事件 <span class="ly-en">Key events</span></h2><a class="ly-btn" href="data/events.json" download>下载事件 JSON</a></div>
       <div class="ly-chips" role="group" aria-label="事件类型">
         <button type="button" data-param="et" data-value="全部">全部 <span data-draw="ecount" data-k="全部">—</span></button>
         <button type="button" data-param="et" data-value="获批"><span class="ly-glyph" data-draw="glyph" data-k="获批"></span>获批 <span class="ly-en">Approval</span> <span data-draw="ecount" data-k="获批">—</span></button>
@@ -549,11 +581,24 @@
         <button type="button" data-param="et" data-value="定价与可及"><span class="ly-glyph" data-draw="glyph" data-k="定价与可及"></span>定价与可及 <span class="ly-en">Pricing &amp; access</span> <span data-draw="ecount" data-k="定价与可及">—</span></button>
         <button type="button" data-param="et" data-value="临床"><span class="ly-glyph" data-draw="glyph" data-k="临床"></span>临床 <span class="ly-en">Clinical</span> <span data-draw="ecount" data-k="临床">—</span></button>
         <button type="button" data-param="et" data-value="产能"><span class="ly-glyph" data-draw="glyph" data-k="产能"></span>产能 <span class="ly-en">Manufacturing</span> <span data-draw="ecount" data-k="产能">—</span></button>
+        <button type="button" data-param="et" data-value="申报"><span class="ly-glyph" data-draw="glyph" data-k="申报"></span>申报 <span class="ly-en">Regulatory</span> <span data-draw="ecount" data-k="申报">—</span></button>
+        <button type="button" data-param="et" data-value="管线"><span class="ly-glyph" data-draw="glyph" data-k="管线"></span>管线 <span class="ly-en">Pipeline</span> <span data-draw="ecount" data-k="管线">—</span></button>
+        <button type="button" data-param="et" data-value="合作"><span class="ly-glyph" data-draw="glyph" data-k="合作"></span>合作 <span class="ly-en">Partnership</span> <span data-draw="ecount" data-k="合作">—</span></button>
+        <button type="button" data-param="et" data-value="重大事项"><span class="ly-glyph" data-draw="glyph" data-k="重大事项"></span>重大事项 <span class="ly-en">Corporate</span> <span data-draw="ecount" data-k="重大事项">—</span></button>
+        <button type="button" data-param="et" data-value="融资"><span class="ly-glyph" data-draw="glyph" data-k="融资"></span>融资 <span class="ly-en">Financing</span> <span data-draw="ecount" data-k="融资">—</span></button>
+        <button type="button" data-param="et" data-value="财报披露"><span class="ly-glyph" data-draw="glyph" data-k="财报披露"></span>财报披露 <span class="ly-en">Results</span> <span data-draw="ecount" data-k="财报披露">—</span></button>
       </div>
       <p class="ly-card-note" data-co="ev-note">取自礼来官网新闻稿，所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。</p>
+      <div class="ly-qrow">
+        <input class="ly-btn ly-ev-find" type="search" aria-label="检索关键事件" placeholder="搜索药名、研发代号、事件或日期">
+        <label class="ly-check"><input type="checkbox" data-ev-period><span></span></label>
+        <label class="ly-check"><input type="checkbox" data-ev-product><span></span></label>
+        <button type="button" class="ly-btn" data-ev-clear>清除筛选</button>
+        <span class="ly-card-note" role="status" data-ev-count></span>
+      </div>
       <div class="ly-tablebox">
         <table class="ly-etable" data-source="events" data-row-key="id">
-          <thead><tr><th data-field="date">日期 <span class="ly-en">Date</span></th><th data-field="quarter">季度 <span class="ly-en">Quarter</span></th><th data-field="type">类型 <span class="ly-en">Type</span></th><th data-field="product">产品 <span class="ly-en">Product</span></th><th data-field="title">事件 <span class="ly-en">Event</span></th></tr></thead>
+          <thead><tr><th data-field="date">日期 <span class="ly-en">Date</span></th><th data-field="quarter">期间 <span class="ly-en">Period</span></th><th data-field="type">类型 <span class="ly-en">Type</span></th><th data-field="product">产品 / 项目 <span class="ly-en">Product</span></th><th data-field="title">事件 <span class="ly-en">Event</span></th></tr></thead>
           <tbody data-draw="erows"></tbody>
         </table>
       </div>

@@ -19,6 +19,7 @@ from pathlib import Path
 from master.catalog import Catalog
 from master.m import export as export_registry, put
 from .company_modules import prepare
+from .company_events import CompanyEvents, EVENT_NOTE
 
 from ..pipeline.site import build_site as build_deep_page
 from . import registry as RG
@@ -154,6 +155,7 @@ def build(root, out_dir, reg, updated, data_root=None):
         if errors:
             raise ValueError("主数据校验失败 %s" % errors[:3])
         export_registry(catalog, Path(out_dir) / "master")
+    event_source = CompanyEvents(root, catalog)
     modules = []
     pages, total, problems, linked = [], 0, [], set()
     try:
@@ -180,13 +182,17 @@ def build(root, out_dir, reg, updated, data_root=None):
             hub = ("../../hub/#" + hub_keys[co["id"]]) if co["id"] in hub_keys else None
             funds = FD.page_rows(src, FD.match(co, funding, funding_common), funding_common)
             if co["source"] == "lilly_deep":
-                disclosure = {"currency": co["currency"], "cik": str(int(co["sec_cik"])), "filings": PG.company_data(src)}
+                disclosure = {"currency": co["currency"], "cik": str(int(co["sec_cik"])), "filings": PG.company_data(src),
+                              "event_aliases": event_source.archive_aliases(co["id"], src)}
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
                                        hub=hub, funds=funds, disclosure=disclosure)
             else:
                 page = company_page(src, co, glossary)
+                page["rows"]["events"] = event_source.for_company(co, src, page)
+                page["subs"]["ev-note"] = EVENT_NOTE
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
                                        company=page, hub=hub, funds=funds)
+                put(Path(page_dir) / "data/events.json", page["rows"]["events"])
                 problems += ["%s：%s" % (co["id"], w) for w in page.get("warnings", [])]
             if catalog:
                 modules.append(prepare(root, page_dir, src, co, catalog))
@@ -200,9 +206,18 @@ def build(root, out_dir, reg, updated, data_root=None):
             linked.add(co["id"])
         dl = os.path.join(out_dir, "data", co["id"])
         os.makedirs(dl, exist_ok=True)
-        for fn in ("income.csv", "balance.csv", "cashflow.csv", "segments.csv", "events.json", "meta.json"):
+        if co["id"] in linked:
+            shutil.copyfile(Path(page_dir) / "data/events.json", Path(dl) / "events.json")
+        for fn in ("income.csv", "balance.csv", "cashflow.csv", "segments.csv", "meta.json"):
             if os.path.exists(os.path.join(src, fn)):
                 copy_download(os.path.join(src, fn), os.path.join(dl, fn))
+        if co["id"] in linked and co["source"] != "lilly_deep":
+            meta = Path(dl) / "meta.json"
+            if meta.exists():
+                download_meta = json.loads(meta.read_text(encoding="utf8"))
+                download_meta["events"] = len(page["rows"]["events"])
+                download_meta.setdefault("rows", {})["segments"] = len(page["profile"]["filings"]["segments"])
+                put(meta, download_meta)
     if catalog:
         put(Path(out_dir) / "master/companies.json", modules)
     features = []

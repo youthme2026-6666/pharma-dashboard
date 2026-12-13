@@ -419,7 +419,8 @@ def company_page(data_dir, co, glossary):
     e = html.escape
     income = _read_csv(os.path.join(data_dir, "income.csv"))
     balance = _read_csv(os.path.join(data_dir, "balance.csv"))
-    segments = _read_csv(os.path.join(data_dir, "segments.csv"))
+    from .product_sources import merge_segments, attach_quarters
+    segments = merge_segments(data_dir, _read_csv(os.path.join(data_dir, "segments.csv")))
     events = []
     ev_path = os.path.join(data_dir, "events.json")
     if os.path.exists(ev_path):
@@ -454,6 +455,7 @@ def company_page(data_dir, co, glossary):
         revenue = _num(reports.get(period, {}).get("revenue"))
         checked = period not in unmatched and revenue and abs(totals[period] - revenue) <= max(2.0, abs(revenue) * REGION_TOL)
         row["revenue"] = revenue if checked else None
+    product_sources = attach_quarters(co["id"], segments, names, products)
     if not has_products:
         # 没有产品拆分：每期一行“营收合计”，趋势图照常画总营收；其余卡片说明缺项
         products = [{"quarter": r["quarter"], "area": "Total", "product": "营收合计", "placeholder": True, "us": None, "intl": None, "total": r["revenue"]}
@@ -465,6 +467,8 @@ def company_page(data_dir, co, glossary):
         "income_statement": stmt, "income_annual": annual, "product_revenue": products,
         "price_volume": pv, "price_volume_annual": pva, "balance_sheet": balance_rows(balance, mode, bs_warn, stmt), "events": events,
     }
+    from .asset_detail import enrich
+    asset_detail = enrich(data_dir, rows["balance_sheet"])
     fiscal = int(co.get("fiscal_year_end_month") or 12) != 12
     zh, en = co["name_zh"], co["name_en"]
     meta = {}
@@ -480,11 +484,21 @@ def company_page(data_dir, co, glossary):
         "areas": areas, "area_zh": {a: ("营收合计" if a == "Total" and not has_products else (g_areas.get(a) or {}).get("zh") or a) for a in areas},
         "region_zh": region_zh, "product_names": names, "product_mode": cadence, "product_periods": native,
         "labels": {"msa": "销售、一般及管理费用", "flow_msa": "销售管理", "acquired_iprd": "外购在研项目"},
-        "terms": {"msa": "sga", "other_noncurrent_assets": "noncurrent_assets", "other_current_liabilities": "total_current_liabilities",
+        "asset_detail": asset_detail, "product_sources": product_sources,
+        "product_basis": {
+            "azn": "单季按产品销售额列示，不含另列的合作收入。占比以当季总营收为分母。",
+            "nvo": "2026 年采用 IFRS 报告收入。未将调整后销售额的地区比例套用到报告收入。",
+            "sny": "产品列净销售额，营收占比的分母还包括其他收入。",
+            "gsk": "季度按品牌及组合列示，年报按业务类别列示。2022 年上半年有少量销售未分配到品牌。",
+            "nvs": "按持续经营业务列示，2023 年采用次年重述的可比口径。",
+            "bntx": "按疫苗、许可等业务类别列示，未将合并收入分配给单个品牌。",
+            "arwr": "按业务类别拆分。产品净收入为营收扣除合作及许可收入的差额。",
+        }.get(co["id"]),
+        "terms": {"msa": "sga", "other_current_liabilities": "total_current_liabilities",
                   "other_noncurrent_liabilities": "noncurrent_liabilities"},
-        "bs_labels": {"other_current_assets": "其他流动资产（流动资产合计减去已列项目）", "other_noncurrent_assets": "非流动资产（未细分）",
+        "bs_labels": {"other_current_assets": "其他流动资产（流动资产合计减去已列项目）", "other_noncurrent_assets": "非流动资产余额（合计减已列类别）",
                       "other_current_liabilities": "流动负债（未细分，含短期债务）", "other_noncurrent_liabilities": "非流动负债（未细分，含长期债务）"},
-        "bs_short": {"other_noncurrent_assets": "非流动资产（未细分）", "other_current_liabilities": "流动负债（未细分）",
+        "bs_short": {"other_noncurrent_assets": "非流动资产余额", "other_current_liabilities": "流动负债（未细分）",
                      "other_noncurrent_liabilities": "非流动负债（未细分）"},
     }
     has_region = bool(pv or pva)
@@ -505,6 +519,10 @@ def company_page(data_dir, co, glossary):
     missing = [x for x in src["missing"] if x != "分产品、分业务和分地区的收入"]
     missing.extend(name for key, name in (("product", "分产品收入"), ("segment", "业务分部收入"), ("geography", "分地区收入")) if key not in axes)
     product_note = PRODUCT_NOTE if has_products else NO_PRODUCT_NOTE
+    if product_sources:
+        product_note += " 季度产品取自公司季度业绩表，年度优先采用原始年报。单季销售额不含单列的其他收入，产品归类和四舍五入可造成跨期差异。"
+        if has_split:
+            missing = [x for x in missing if x != "分产品的美国与国际拆分"]
     if "product" in axes and co.get("source") == "sec":
         product_note += " 产品中文名只采用已核实的公司用名，其他产品保留申报原名。"
     fy_note = ("财年截至 %d 月，季度和年份都按财年编号（例如 %s 财年第一季度）。" % (profile["fiscal_year_end_month"], "2027")) if fiscal else ""
@@ -548,7 +566,7 @@ def company_page(data_dir, co, glossary):
     }
     if mode == "h":
         subs.update({
-            "tg-q": "半年",
+            "tg-q": "季度" if cadence == "q" else "半年",
             "bg-q": "半年",
             "bst-note": "每根柱子是一个半年末的资产（或负债与股东权益）构成，单位亿美元；折线是资产负债率。年度视图每根柱子是年末（标 * 的年份只有上半年，取上半年末）。点击柱子把整页切换到该期间。",
             "latest-btn": "回到最新一期",
@@ -584,7 +602,7 @@ SOURCES = {
         "missing": ["价格、汇率与销量拆分", "分产品的美国与国际拆分", "公司自己公布的非 GAAP 数字"],
     },
     "sec_foreign": {
-        "half_why": "这家公司向 SEC 提交的结构化财务数据（XBRL）只有中期报告和年报，一年两期（上半年、下半年）；季度业绩只在新闻稿里，暂未读取",
+        "half_why": "这家公司向 SEC 提交的结构化财务数据（XBRL）只有中期报告和年报，一年两期（上半年、下半年）；主报表按半年列示，产品收入按可核实的原始披露期间独立展示",
         "notes": "{zh}向美国证监会（SEC）提交的 20-F 年报和随 6-K 提交的中期报告：利润表、资产负债表和现金流量表取自申报里的 XBRL 标准科目（国际财务报告准则）。下半年为全年减去上半年；按季度申报的公司，第四季度为全年减去前三季度。",
         "basis": "国际财务报告准则口径",
         "footer": "数据来自{zh}向美国证监会（SEC）提交的 20-F 和 6-K（XBRL 财务数据）。",
@@ -630,7 +648,7 @@ NOTES = """<summary>数据来源与口径</summary>
       <dt>分组与产品</dt><dd>{products}</dd>
       <dt>其他营业费用</dt><dd>毛利减去研发、销售管理、外购在研和营业利润后的差额，由营业利润倒算得出，通常包括无形资产摊销、减值和重组费用。其他收支净额为税前利润减营业利润。</dd>
       <dt>年度口径</dt><dd>利润表用公司公布的全年数字；当年未满一年时，把已公布的期间相加得到年初至今，只与上年相同期间之和比较（每股收益只取相同期间原表，不按季度相加）。</dd>
-      <dt>资产负债表</dt><dd>只取现金及短期投资、应收账款、存货、流动资产和流动负债合计、总资产、总负债、债务合计和股东权益这几项；其余部分归入“其他流动资产”和“未细分”的非流动资产、流动负债、非流动负债，由合计数相减得出。有息负债取债务合计。{mz_note}</dd>
+      <dt>资产负债表</dt><dd>非流动资产合计取总资产减流动资产。明细按同一期末、同一币种的财报科目列示，余额按合计扣除已列项计算。长期投资、商誉及无形资产、固定资产在结构图中分别汇总。流动负债、非流动负债按合计列示。有息负债取债务合计。{mz_note}</dd>
       <dt>现金流量</dt><dd>经营现金流、资本开支、自由现金流、分红和回购取自统一格式的现金流量表（来源同上），单季（半年）由年初至今相减得出。</dd>
       <dt data-co="fund-dt">现金与资金</dt><dd data-co="fund-dd">资金层（仓库 agent/funding，每个工作日）计算可用资金、月消耗、现金跑道和分级；美股 10-K / 10-Q 申报人另读 SEC 的 XBRL 财务数据和申报正文（公司指引原话、持续经营存疑、报表日后到账的融资、融资申报、股本变化），其余公司的现金与经营现金流取自本看板的报表。分级规则见“现金与资金”卡片。</dd>
       <dt data-co="mk-dt">股价与估值</dt><dd data-co="mk-dd">行情取自腾讯行情（免费第三方，C 级），美股市值用 10-Q / 10-K 封面上的流通股数核对；汇率为欧洲央行参考汇率。</dd>

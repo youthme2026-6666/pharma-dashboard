@@ -1,5 +1,6 @@
 """Common navigation and disclosure coverage for every company, including Lilly."""
 import csv
+from .product_sources import merge_segments
 import json
 from collections import Counter
 from pathlib import Path
@@ -47,7 +48,7 @@ def prepare(root, page_dir, src, co, catalog):
     modes = set()
     if seg.exists():
         with seg.open(encoding="utf8", newline="") as f:
-            for r in csv.DictReader(f):
+            for r in merge_segments(src, csv.DictReader(f)):
                 if not r["value"]:
                     continue
                 counts[r["axis"]] += 1

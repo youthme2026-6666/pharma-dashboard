@@ -27,7 +27,7 @@ from .base import Result  # noqa: F401  (保持和其他来源一样的导入)
 SOURCE_ZH = "SEC 6-K 业绩公告"
 STYLE = "ifrs"
 MARKET = "A"            # 季度公告：资产负债表按季度编号（和 A 股一样）
-ANALYSIS_VERSION = 4    # HTML → 报表文字 的规则；改了就重新分析（下载的原文不用重下）
+ANALYSIS_VERSION = 5    # HTML → 报表文字 的规则；改了就重新分析（下载的原文不用重下）
 RESULTS = re.compile(r"result|quarter|interim|half[- ]?year|\bcaq\d|q[1-4]\s*20\d\d|q[1-4]20\d\d|quarterlyre|earnings|"
                      r"financial report|annual report|\bq[1-4]\b|q4fy|fy\s*20\d\d|full[- ]?year", re.I)     # q4fy：BioNTech 的全年业绩
 NOT_RESULTS = re.compile(r"phase|trial|agm|general meeting|date confirmed|block listing|holding|director|dealing|transaction in own|"
@@ -313,6 +313,12 @@ def statement_pages(analysed, currency):
     prior = next((i for i, c in enumerate(inc["cols"]) if c[0] == fy - 1 and c[1] == months), None)
     if months not in (3, 6, 9, 12) or cur is None or prior is None:
         return [], None
+    # 这里只接收年初至今的列。单列 12 月末三个月的 Q4 快报不能当作 3 月末 Q1。
+    chosen = inc["cols"][cur]
+    if chosen[2] and chosen[2].month != months:
+        return [], None
+    if months == 3 and re.search(r"\b(?:q[234]|(?:second|third|fourth) quarter)\b", chosen[3], re.I):
+        return [], None
     pages = []
     for a in analysed:
         if a["kind"] in ("income", "cashflow"):
@@ -447,6 +453,10 @@ def discover(company, ctx, http, state, res):
             if not pages or not period:
                 continue
             fy, months = period["fiscal_year"], period["months"]
+            # 有些跨行表头只剩两个年份，用公告标题与文件名交叉检查单季。
+            if months == 3 and re.search(r"(?:q[234](?:20\d\d|fy|\b)|(?:second|third|fourth) quarter)",
+                                         desc + " " + url.rsplit("/", 1)[-1], re.I):
+                continue
             if fy < P.FIRST_YEAR:
                 continue
             d = {"id": "%d-%s" % (fy, P.SPAN_ID[months]), "title": H.unescape(desc.strip()) or url.rsplit("/", 1)[-1],

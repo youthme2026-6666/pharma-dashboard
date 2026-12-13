@@ -1806,6 +1806,15 @@ def finish_record(rec, company, ctx, records):
     if not unit["scale"]:
         rec.update(status="failed", problems=["认不出金额单位"], mapping_source="；".join(how))
         return rec
+    # 6-K 里商业收入与研发收入是并列项。仅当两列均可加总时才自动纠正分项误配。
+    inc = stmts.get("income")
+    if inc and style == "ifrs" and mapping.get("income", {}).get("revenue") == [0]:
+        head = inc["lines"][:3]
+        if [r["label"].lower() for r in head] == ["commercial revenues", "research & development revenues", "total revenues"]:
+            amounts = [[line_value(r, col) for r in head] for col in (0, 1)]
+            if all(None not in nums and abs(nums[0] + nums[1] - nums[2]) <= _step(inc, [0, 1, 2]) + 1e-9 for nums in amounts):
+                mapping["income"] = dict(mapping["income"], revenue=[2])
+                how.append("商业收入与研发收入两列均核对到总收入")
     values, probs, warns = evaluate(meta, stmts, mapping, unit, style)
     currency = unit.get("currency") or ("CNY" if style == "cas" else company.get("currency"))
     if unit.get("currency") is None and style != "cas":

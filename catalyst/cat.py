@@ -37,6 +37,7 @@ if os.path.exists(os.path.join(REPO, "master", "bridge.py")):
         sys.path.insert(0, REPO)
     from master.bridge import LegacyDrugs, connect_catalyst
     from agent.core.segment_names import public_zh, public_en
+    from agent.core.product_sources import merge_segments, supplement
 else:
     LegacyDrugs = None
 D = lambda *p: os.path.join(ROOT, *p)
@@ -1824,6 +1825,7 @@ def dashboard_fin(repo, dash):
     seg = _csv(os.path.join(d, "segments.csv"))
     ends = [r["period_end"] for r in rows]
     if LegacyDrugs:
+        seg = merge_segments(d, seg)
         for row in seg:
             row["name_zh"] = public_zh(row)
             row["name_en"] = public_en(row)
@@ -1841,7 +1843,7 @@ def dashboard_fin(repo, dash):
     if "prod" not in out:
         # 收入构成比利润表粗（例如 20-F 公司只有全年的产品拆分、季度数来自业绩公告；A 股只有年报、中报里有产品）：
         # 产品栏用收入构成自己的期间（半年，没有就全年），营收取同样期间的利润表行
-        for months, per2 in (("6", "H"), ("12", "Y")):
+        for months, per2 in (("3", "Q"), ("6", "H"), ("12", "Y")):
             if months == rows[-1].get("months"):
                 continue
             for axis, label in axes:
@@ -1851,6 +1853,11 @@ def dashboard_fin(repo, dash):
                 ends2 = sorted({r["period_end"] for r in xs})[-FIN_KEEP:]
                 incm = {r["period_end"]: r for r in inc if r.get("months") == months}
                 lab = {r["period_end"]: r["fiscal_year"] + r["fiscal_period"] for r in xs}
+                if months == "3" and LegacyDrugs:
+                    verified = supplement(dash)[1]
+                    for end in ends2:
+                        if lab[end] in verified:
+                            incm.setdefault(end, {"revenue": verified[lab[end]]})
                 out["prod"] = {"axis": axis, "label": label, "items": _prod_items([r for r in xs if r["period_end"] in ends2], ends2),
                                "per": per2, "p": [[lab[e], e] for e in ends2], "rev": [_num((incm.get(e) or {}).get("revenue")) for e in ends2]}
                 break
