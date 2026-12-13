@@ -24,8 +24,8 @@ us-gaap 标准科目，每个数带期间、申报编号（accn）和申报日�
 - 营收不全的年份（研发阶段公司早年列过合作收入、后来不再列）：按净利润所在的期间建行，营收留空。
 - 夹层权益：负债和权益合计 − 负债 − 权益 的差额恰好等于申报里列出的夹层权益科目（一项或几项之和；含公司自定义的夹层权益科目，可能为负）时填入 temporary_equity；否则留空，资产负债表不平照样报错。
 - 公司自定义科目（不在 companyfacts 里）：从每份申报的 XBRL 实例补进来（键 “ext:前缀:本地名”），经核对的覆盖映射才会用到。
-- 净利润 ≠ 税前利润 − 所得税、差额恰好是原文列出的税后项目（终止经营损益、税后列示的权益法投资损益）时：净利润照原文，
-  所得税留空（统一格式没有放税后项目的列，留空表示这一期不能用“税前 − 所得税”核对），并在报告里列出；差额解释不了就判为错误。
+- 净利润 ≠ 税前利润 − 所得税、差额恰好是原文列出的税后项目（终止经营损益、税后列示的权益法投资损益）时：
+  保留所得税，税后项目另记 after_tax_items，来源列标明组成。差额解释不了就判为错误。
 - 金额换算成百万（股数为百万股，每股收益不变）。四舍五入的容差：每个数最多差半个舍入单位，舍入单位从数值本身推断
   （能整除它的最大单位：100 万、10 万、1 万、1000、1 元），参与计算的数各算一次。
 """
@@ -792,7 +792,7 @@ def build_statements(facts, first_year=2021, overrides=None, gp_off=None):
         notes.append("外购在研项目没有在利润表上单独扣减（含在研发费用里，或是收购时确认为资产的在研项目）的 %d 期，"
                      "外购在研项目留空：%s" % (len(op_calc_rows["iprd"]), "、".join(op_calc_rows["iprd"])))
     if after_tax_rows:
-        notes.append("净利润含终止经营或税后列示的权益法投资损益、不等于“税前利润 − 所得税”的期间，所得税留空：%s" % "、".join(after_tax_rows))
+        notes.append("已保留所得税并单列核实的税后项目：%s" % "、".join(after_tax_rows))
     b = Built()
     b.rows = {"income": income, "balance": balance, "cashflow": cashflow}
     b.notes, b.warns, b.errors, b.used, b.calendar, b.mapper = notes, warns, errors, used, cal, m
@@ -822,17 +822,28 @@ def _fill_income(row, vals, after_tax_rows, errors, op_calc_rows=None):
     if None in (pt, tax, ni):
         return row
     gap = ni.v - (pt.v - tax.v)
-    if abs(gap) <= max(2, abs(pt.v) * 0.002):        # 统一格式的核对容差（agent/core/schema.py）
+    if abs(gap) < 1e-6:
         return row
     disc, eq = vals.get("_discontinued"), vals.get("_equity_method")
-    for combo in ([disc], [eq], [disc, eq]):
-        items = [x for x in combo if x is not None]
-        if len(items) != len(combo):
+    # 只采用申报中有独立科目支撑的金额，不把净利润差额写成税后项目。
+    # 同时出现两项时优先选最能解释差额的组合，避免把已计入税前利润的权益法投资再加一次。
+    matches = []
+    for label, items in (("终止经营损益", [disc]), ("权益法投资损益", [eq]), ("终止经营损益及权益法投资损益", [disc, eq])):
+        if None in items:
             continue
-        if abs(gap - sum(x.v for x in items)) <= total_tol(pt, tax, ni, *items):
-            row["income_tax"] = None
-            after_tax_rows.append("%s %s" % (row["fiscal_year"], row["fiscal_period"]))
-            return row
+        amount = _sum(items)
+        diff = abs(gap - amount.v)
+        if diff <= total_tol(pt, tax, ni, *items) and diff < abs(gap):
+            matches.append((diff, label, amount))
+    if matches:
+        diff, label, amount = min(matches, key=lambda x: x[0])
+        row["after_tax_items"] = _num(amount)
+        row["_tol"]["after_tax_items"] = amount.tol
+        row["source"] += "；税后单列项目：" + label
+        after_tax_rows.append("%s %s" % (row["fiscal_year"], row["fiscal_period"]))
+        return row
+    if abs(gap) <= max(2, abs(pt.v) * 0.002):        # 统一格式的核对容差（agent/core/schema.py）
+        return row
     errors.append("%s %s：净利润 %.1f ≠ 税前利润 %.1f − 所得税 %.1f，差额 %.1f 无法用终止经营或权益法投资损益解释" % (
         row["fiscal_year"], row["fiscal_period"], ni.v, pt.v, tax.v, gap))
     return row
@@ -910,7 +921,7 @@ def split_tol(rows):
 
 # ---------------- 与已核对数据对比（回测） ----------------
 COMPARE_INCOME = ["revenue", "cost_of_sales", "gross_profit", "rnd", "sga", "acquired_iprd", "operating_income", "pretax_income",
-                  "income_tax", "net_income", "eps_diluted", "shares_diluted"]
+                  "income_tax", "after_tax_items", "net_income", "eps_diluted", "shares_diluted"]
 COMPARE_BALANCE = ["cash_and_sti", "receivables", "inventories", "total_current_assets", "total_assets", "total_current_liabilities",
                    "total_debt", "total_liabilities", "total_equity"]
 CORE = {"revenue", "gross_profit", "rnd", "operating_income", "net_income", "eps_diluted", "total_assets", "total_liabilities",

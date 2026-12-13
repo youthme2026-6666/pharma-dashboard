@@ -44,6 +44,7 @@ const STMT = [
   ['other_net', '其他收支净额', ''],
   ['pretax_income', '税前利润', 'sum'],
   ['income_tax', '所得税', ''],
+  ['after_tax_items', '税后单列项目', ''],
   ['net_income', '净利润', 'sum', 'ng_net_income'],
   ['eps_diluted', `稀释每股收益（${CUR}）`, 'sum', 'ng_eps_diluted'],
 ];
@@ -55,7 +56,7 @@ const BS_ASSETS = [
 ];
 const BS_CLAIMS = [
   ['short_term_debt', '短期借款', 3, 0.55], ['accounts_payable', '应付账款', 7, 1], ['sales_rebates', '应付销售返利', 1, 1], ['other_current_liabilities', '其他流动负债', null, 1],
-  ['long_term_debt', '长期债务', 3, 1], ['other_noncurrent_liabilities', '其他非流动负债', null, 0.55], ['total_equity', '股东权益', 0, 1],
+  ['long_term_debt', '长期债务', 3, 1], ['other_noncurrent_liabilities', '其他非流动负债', null, 0.55], ['temporary_equity', '夹层权益', 5, 1], ['total_equity', '股东权益', 0, 1],
 ];
 const BS_TREE = [
   { key: 'total_current_assets', label: '流动资产', kids: ['cash_and_sti', 'accounts_receivable', 'inventories', 'other_current_assets'] },
@@ -64,6 +65,7 @@ const BS_TREE = [
   { key: 'total_current_liabilities', label: '流动负债', kids: ['short_term_debt', 'accounts_payable', 'sales_rebates', 'other_current_liabilities'] },
   { key: 'noncurrent_liabilities', label: '非流动负债', kids: ['long_term_debt', 'other_noncurrent_liabilities'] },
   { key: 'total_liabilities', label: '负债合计', sum: true },
+  { key: 'temporary_equity', label: '夹层权益', sum: true },
   { key: 'total_equity', label: '股东权益', sum: true },
   { key: 'total_liabilities_equity', label: '负债和股东权益合计', sum: true },
 ];
@@ -127,7 +129,7 @@ const selPer = () => {
   return p && (allQ().includes(p) || allY().includes(p)) ? p : latestQ();
 };
 const viewPer = () => (L.hoverQ && allQ().includes(L.hoverQ) ? L.hoverQ : selPer());
-const pickPer = (p) => dash.setParams({ q: p === latestQ() ? null : p });
+const pickPer = (p) => dash.setParams({ q: p === latestQ() ? null : p, detail: null, detailFor: null });
 const quartersIn = (p) => (isYear(p) ? allQ().filter((q) => q.startsWith(p)) : p ? [p] : []);
 const inPer = (q, p) => (isYear(p) ? String(q).startsWith(p) : q === p);
 const perName = (p) => {
@@ -323,7 +325,7 @@ dash.onData(() => {
 
 // ---------- 期间选择与文字 ----------
 dash.draw('ysel', (sel) => {
-  const ys = allY(), p = selPer();
+  const ys = [...new Set([...allY(), ...allQ().map((q) => q.slice(0, 4))])].sort(), p = selPer();
   if (!ys.length || !p) {
     sel.replaceChildren();
     return;
@@ -332,7 +334,7 @@ dash.draw('ysel', (sel) => {
   sel.value = p.slice(0, 4);
   sel.onchange = () => {
     const y = sel.value, cur = selPer();
-    if (isYear(cur)) return pickPer(y);
+    if (allY().includes(y) && (isYear(cur) || !allQ().some((q) => q.startsWith(y)))) return pickPer(y);
     const qs = allQ().filter((q) => q.startsWith(y)), same = `${y}${cur.slice(4)}`;
     pickPer(qs.includes(same) ? same : qs[qs.length - 1]);
   };
@@ -346,6 +348,7 @@ dash.draw('psel', (sel) => {
   }
   const y = p.slice(0, 4);
   sel.replaceChildren(new Option(CO.half && monthsOf(y) === 6 ? '年初至今' : YTD_ZH[monthsOf(y)] || '全年', y), ...allQ().filter((q) => q.startsWith(y)).map((q) => new Option(q[4] === 'H' ? (q[5] === '1' ? '上半年' : '下半年') : `第 ${q.slice(5)} 季度`, q)));
+  if (!allY().includes(y)) sel.remove(0);
   sel.value = p;
   sel.onchange = () => pickPer(sel.value);
 });
@@ -537,7 +540,7 @@ dash.draw('trend', (el) => {
 
   // 横轴：放得下就逐季标注，否则只在每年第一季度标年份
   const xl = g.append('g').attr('class', 'ly-tick');
-  if (yearly) table.forEach((o) => xl.append('text').attr('x', x(o.period) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(o.n < 4 ? `${o.period}*` : o.period));
+  if (yearly) table.forEach((o) => xl.append('text').attr('x', x(o.period) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(o.n < PPY ? `${o.period}*` : o.period));
   else {
     const lw = textWidth(svg, table.map((o) => qTick(o.period)), 'ly-tick');
     if (lw + 6 <= step) table.forEach((o) => xl.append('text').attr('x', x(o.period) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(qTick(o.period)));
@@ -646,7 +649,7 @@ dash.draw('flow', (el) => {
   const rows = rowsOf('cost_flow').filter((r) => r.period === p).sort((a, b) => a.order - b.order);
   el.replaceChildren();
   const rev = rows.find((r) => r.item === 'revenue');
-  if (!rev) return;
+  if (!rev || !(rev.amount > 0)) { el.textContent = '本期没有可用的正营收，无法计算占比。'; return; }
   const revenue = Number(rev.amount);
   const outs = rows.filter((r) => FLOW[r.item] && Number(r.amount) > 0);
   const inflow = rows.find((r) => r.item === 'other_income' && Number(r.amount) > 0);
@@ -705,6 +708,9 @@ dash.draw('flow', (el) => {
   });
   el.append(legend);
   const notes = [];
+  const afterTax = rows.find((r) => r.item === 'after_tax_items');
+  if (afterTax) notes.push('税后单列项目 ' + signYi(afterTax.amount) + ' 亿' + CUR + '，已计入净利润');
+  if (!rows.some((r) => r.item === 'income_tax')) notes.push('本期所得税尚无数据，图中仅列已有项目');
   if (net && Number(net.amount) < 0) notes.push(`当期净亏损 ${yiText(-Number(net.amount))} 亿${CUR}：各项支出合计超过营收，竖线右侧的斜纹部分即超出的金额。`);
   const what = rows.some((r) => r.item === 'other_opex') ? '其他收支和其他营业收益合计' : '其他收支';
   if (inflow) notes.push(`当期${what}为净收益 ${yiText(Number(inflow.amount))} 亿${CUR}，所以各项去向合计略高于营收（竖线右侧的斜纹部分）。`);
@@ -1795,4 +1801,123 @@ dash.draw('pxchart', (el) => {
       });
     });
   svg.on('pointerleave', () => { tip.hidden = true; cross.attr('visibility', 'hidden'); dot.attr('visibility', 'hidden'); });
+});
+
+// 财报明细保留独立原生期间。例如 Q3 不能充当半年，也不能从年报均摊产品销售额。
+function filingSource(text) {
+  const note = make('p', 'ly-card-note');
+  note.append('来源 · ');
+  const parts = text.split(/(https?:\/\/[^\s；（]+|\d{10}-\d\d-\d{6})/g);
+  parts.forEach((s) => {
+    let url = null;
+    if (/^https?:\/\/(?:www\.sec\.gov|(?:www\d*\.)?hkexnews\.hk|static\.cninfo\.com\.cn)\//i.test(s)) url = s;
+    if (CO.cik && /^\d{10}-\d\d-\d{6}$/.test(s)) {
+      url = 'https://www.sec.gov/Archives/edgar/data/' + CO.cik + '/' + s.replace(/-/g, '') + '/' + s + '-index.html';
+    }
+    if (url) {
+      const a = make('a', null, s.startsWith('http') ? s.split('/').pop() : s);
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      note.append(a);
+    } else note.append(s);
+  });
+  return note;
+}
+
+dash.draw('filings', (el) => {
+  const data = CO.filings;
+  if (!data || !GLOSS) return el.replaceChildren();
+  const labels = { product: 'product_revenue', segment: 'segment', geography: 'geography',
+    income: 'income_statement', balance: 'balance_sheet', cashflow: 'cash_flow_statement' };
+  const available = (k) => data[k] || data.segments.filter((r) => r.axis === k);
+  const tabs = Object.keys(labels).filter((k) => available(k).length);
+  if (!tabs.length) return el.replaceChildren();
+  const term = (k) => GLOSS.terms[k] || { zh: k, en: '' };
+  const text = (k) => zhEn(term(k).zh, term(k).en);
+  const p = selPer();
+  const target = !isYear(p) ? p : p + ({ 3: 'Q1', 6: 'H1', 9: '9M', 12: 'FY' }[monthsOf(p)]);
+  const key = (r) => r.fy + r.fp;
+  const end = (data.income.find((r) => key(r) === target) || {}).pe ||
+    (isYear(p) && data.income.filter((r) => r.fy === p && r.m === 3).map((r) => r.pe).sort().pop());
+  const tab = tabs.includes(param('report')) ? param('report') : tabs[0];
+  const segment = !data[tab];
+  const rows = available(tab);
+  const periods = [...new Map(rows.map((r) => [key(r), r])).values()]
+    .sort((a, b) => b.pe.localeCompare(a.pe) || Number(b.fp === 'FY') - Number(a.fp === 'FY'));
+  const matches = (r) => key(r) === target || (tab === 'balance' && r.pe === end);
+  const selected = periods.find((r) => param('detailFor') === p && key(r) === param('detail'))
+    || periods.find(matches) || periods.find((r) => end && r.pe <= end);
+  const tools = make('div', 'ly-card-head'), group = make('div', 'ly-chips');
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', '选择明细表');
+  tabs.forEach((k) => {
+    const button = make('button', null, term(labels[k]).zh);
+    button.type = 'button';
+    button.title = text(labels[k]);
+    button.dataset.report = k;
+    button.setAttribute('aria-pressed', String(k === tab));
+    button.onclick = () => dash.setParams({ report: k, detail: null, detailFor: null });
+    group.append(button);
+  });
+  const select = make('select', 'dash-select');
+  select.setAttribute('aria-label', '明细期间');
+  if (!selected) select.add(new Option('选择明细期间', ''));
+  periods.forEach((r) => select.add(new Option(r.fy + ' ' + r.fp + ' · ' + r.pe, key(r))));
+  select.value = selected ? key(selected) : '';
+  select.onchange = () => dash.setParams({ detail: select.value, detailFor: p });
+  tools.append(group, select);
+  const focused = el.contains(document.activeElement) ? document.activeElement : null;
+  el.replaceChildren(tools);
+  if (focused) (focused.tagName === 'SELECT' ? select : group.querySelector('[aria-pressed="true"]')).focus({ preventScroll: true });
+  if (!selected) {
+    el.append(make('p', 'ly-card-note', '截至所选期间没有对应明细，可单独选择其他报告期。'));
+    return;
+  }
+  const period = key(selected), here = rows.filter((r) => key(r) === period);
+  const headline = make('p', 'ly-card-note');
+  headline.setAttribute('aria-live', 'polite');
+  headline.append(make('b', null, period + ' · ' + text(labels[tab])), ' · 百万' + CUR);
+  if (tab === 'income') headline.append('，每股收益为' + CUR + '，股数为百万股');
+  if (!matches(selected)) headline.append(' · 此表与页头 ' + perName(p) + ' 期间不同');
+  el.append(headline);
+  const box = make('div', 'ly-tablebox'), table = make('table', 'ly-num');
+  table.setAttribute('aria-label', headline.textContent);
+  const head = table.createTHead().insertRow();
+  const cols = ['disclosure_label', 'disclosure_value'];
+  if (segment) cols.push('revenue_share', 'disclosure_basis');
+  cols.forEach((k) => head.append(withEn(make('th', null, term(k).zh), term(k).en)));
+  const body = table.createTBody();
+  function add(zh, en, value) {
+    const tr = body.insertRow();
+    tr.append(withEn(make('td', null, zh || en), zh && en !== zh ? en : ''));
+    tr.append(make('td', null, value == null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 6 })));
+    return tr;
+  }
+  if (segment) {
+    const income = data.income.find((r) => key(r) === period && r.pe === selected.pe);
+    const rev = income && income.revenue;
+    const sum = here.reduce((a, r) => a + r.v, 0);
+    const checked = rev > 0 && here.every((r) => r.v != null && r.currency === CO.currency && r.pe === selected.pe)
+      && Math.abs(sum - rev) <= Math.max(2, 0.005 * rev);
+    if (!checked) headline.append(' · 未能与同期间营收核对，暂不计算占比');
+    here.sort((a, b) => b.v - a.v).forEach((r) => {
+      // SEC 的产品中文译名可能未经核实。源表名称作为标识，不把模型译名当成财报原文。
+      const same = here.filter((s) => s.en === r.en);
+      const suffix = r.group && same.filter((s) => s.group === r.group).length === 1 ? r.group : r.member;
+      const tr = add(r.zh, same.length > 1 ? r.en + ' · ' + suffix : r.en, r.v);
+      tr.append(make('td', null, checked ? fPct(r.v / rev) : '—'), withEn(make('td', 'ly-muted', term(r.basis).zh), term(r.basis).en));
+    });
+  } else {
+    if (selected.basis) headline.append(' · 期间口径为' + text(selected.basis));
+    if (tab === 'cashflow' && selected.fcf != null) headline.append(' · 自由现金流按经营现金流减资本开支计算');
+    const fields = Object.keys(selected).filter((k) => GLOSS.terms[k] && k !== 'after_tax_items');
+    if (selected.after_tax_items != null) fields.splice(fields.indexOf('net_income'), 0, 'after_tax_items');
+    fields.forEach((k) => {
+      add(term(k).zh, term(k).en, selected[k]);
+    });
+  }
+  box.append(table);
+  el.append(box);
+  [...new Set(here.map((r) => r.src).filter(Boolean))].forEach((s) => el.append(filingSource(s)));
 });

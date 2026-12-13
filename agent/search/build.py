@@ -23,6 +23,7 @@ from collections import Counter, defaultdict
 
 from . import names
 from .names import key, is_cjk, CODE_RE
+from ..core.segment_names import public_zh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PENDING = os.path.join(HERE, "aliases_pending.json")
@@ -245,7 +246,7 @@ def make_bundle(root, data_root=None):
                     series[r["member"]][per][label] = float(r["value"])
                 except ValueError:
                     continue
-                meta[r["member"]] = (r["name_en"], r["name_zh"], r["group"], r["currency"])
+                meta[r["member"]] = (r["name_en"], public_zh(r), r["group"], r["currency"])
         for m, byper in series.items():
             per = "Q" if len(byper.get("Q", {})) >= 4 else "H" if len(byper.get("H", {})) >= 2 else "Y" if byper.get("Y") else next(iter(byper))
             pts = byper[per]

@@ -17,6 +17,7 @@
 """
 import csv
 import json
+import math
 import os
 from collections import defaultdict
 
@@ -315,7 +316,7 @@ def supply(inp, rows):
                         "local_m": round(v), "ccy": ccy, "src": "看板 data/%s/cashflow.csv（已核对）" % path})
     for (y, qq), d in sorted(q.items()):
         out.append({"type": "季度收入", "company": "礼来", "quarter": "%dQ%d" % (y, qq),
-                    "usd_m": round(sum(sum(v) for p, v in d.items())), "tirzepatide_usd_m": round(sum(sum(d.get(p, (0, 0))) for p in ("Mounjaro", "Zepbound"))),
+                    "usd_m": round(math.fsum(x for parts in d.values() for x in parts)), "tirzepatide_usd_m": round(sum(sum(d.get(p, (0, 0))) for p in ("Mounjaro", "Zepbound"))),
                     "src": LLY_SRC})
     return out
 

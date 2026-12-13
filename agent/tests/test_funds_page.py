@@ -36,7 +36,8 @@ class FundsPage(unittest.TestCase):
                          "2026,Q3,2026-07-01,2026-09-30,3,USD,millions,derived,s,-60,2,-62,,\n"
                          "2026,FY,2026-01-01,2026-12-31,12,USD,millions,reported,s,-200,8,-208,,\n")
             cf = FD.cash_flow_rows(d, f["metrics"]["series"])
-        self.assertEqual(len(cf), 1)                  # 全年行不进（页面上年度由各期相加）
+        self.assertEqual(len(cf), 2)
+        self.assertEqual((cf[1]["quarter"], cf[1]["cumulative"], cf[1]["cfo"], cf[1]["equity_in"]), ("2026FY", 1, -200, None))
         self.assertEqual((cf[0]["quarter"], cf[0]["cfo"], cf[0]["equity_in"]), ("2026Q3", -60.0, 50.0))
 
     def test_universe_from_registry(self):

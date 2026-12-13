@@ -85,6 +85,30 @@ class TestPieces(unittest.TestCase):
 
 
 class TestVerify(unittest.TestCase):
+    def test_swapped_amounts_still_reconcile_but_fail_row_check(self):
+        ans = hengrui_answer()
+        a, b = ans["breakdowns"][0]["items"][:2]
+        a["value"], b["value"] = b["value"], a["value"]
+        got, probs = SG.verify(ans, {58: HENGRUI}, HENGRUI_REV, 0.5e-6)
+        self.assertNotIn("product", got)
+        self.assertIn("待核", probs[0])
+        self.assertEqual(got["geography"]["evidence"][0], {"page": 58, "name": "国内", "value": "26,665,508,213.69"})
+
+    def test_amount_must_be_a_whole_cell_used_once(self):
+        page = {10: "药品 A 60 30\n药品 B 40 400\n药品 C 15 5\n药品 D — 3"}
+        for items in ([item("药品 A", "30")], [item("药品 B", "4")], [item("药品 C", "—")],
+                      [item("药品 A", "60")] * 2):
+            self.assertTrue(SG._row_evidence(items, page)[1])
+        self.assertIsNone(SG._row_evidence([item("药品 D", "—")], page)[1])
+
+    def test_unit_can_be_on_previous_page_only_if_adjacent(self):
+        page = HENGRUI.replace("单位：元", "")
+        got, probs = SG.verify(hengrui_answer(), {1: "单位：元", 58: page}, HENGRUI_REV, 0.5e-6)
+        self.assertEqual(got, {})
+        self.assertIn("待核", probs[0])
+        got, probs = SG.verify(hengrui_answer(), {57: "单位：元", 58: page}, HENGRUI_REV, 0.5e-6)
+        self.assertEqual(got["product"]["page"], 58)
+
     def test_a_share_main_business(self):
         got, probs = SG.verify(hengrui_answer(), {58: HENGRUI}, HENGRUI_REV, 0.5e-6)
         self.assertEqual(probs, [])
@@ -246,7 +270,8 @@ class TestQueue(unittest.TestCase):
         self.assertTrue(any("排队" in w for w in res.warnings), res.warnings)
         asks = llmq.list_asks(self.root)
         self.assertEqual([(a[0], a[1], a[4]) for a in asks], [("hengrui", "segments-2025-FY", False)])
-        q = json.load(open(os.path.join(self.root, "state", "hengrui", "llm", "segments-2025-FY.ask.json")))
+        with open(os.path.join(self.root, "state", "hengrui", "llm", "segments-2025-FY.ask.json")) as f:
+            q = json.load(f)
         self.assertIn("主营业务分产品情况", q["input"])
         # Claude 回答：格式不对不保存
         bad = os.path.join(self.root, "bad.json")

@@ -4,7 +4,7 @@
 1. 在已经通过核对的年报、中报（港股没有报告时用业绩公告）里，按关键词找收入拆分表所在的几页；
 2. GPT 只“抄表”：每个方向（product / segment / geography）一张表，名称原文、数字原文、金额单位原文、
    表是全部营业收入还是只有主营业务（A 股“主营业务分产品情况”）；不换算、不相加、不补“其他”；
-3. 程序逐项核对：名称和数字在这几页原文里能找到；单位认得；没有重复的名称；各项之和 = 这份报告利润表的营业收入
+3. 程序逐项核对：名称后紧跟本期金额，不能把别行的数配过来或重复用同一格；单位认得；各项之和 = 这份报告利润表的营业收入
    （容差：每一项和营收各半个印刷单位）。只列了一部分时：之和小于营收且至少占九成，差额列为“其他（未单列）”；
    A 股主营业务表的差额是其他业务收入（至少占八成），列为“其他业务收入”。之和大于营收（把小计也抄进来了）不收。
 4. 成员的 member 键：同一公司同一方向下，原文名称（去空白）→ 第一次见到时由英文译名生成的 ASCII 键，记在 state 里，
@@ -19,8 +19,9 @@ import unicodedata
 
 from . import sec_xbrl as X
 
-SEG_VERSION = 3            # 2：名称跨行、表头 + 子项的名称，同一方向几张表取能核对上的；英文名必须是英文
+SEG_VERSION = 4            # 2：名称跨行、表头 + 子项的名称，同一方向几张表取能核对上的；英文名必须是英文
                            # 3：页面文字先做 NFKC（有的中报抽出来是康熙部首“⾏”，关键词找不到页）；上次没拆出的重拆
+                           # 4：逐项配对名称和金额，保留印刷值与页码，无法定位时标待核
 MIN_OK_VERSION = 2         # 这个版本以后拆出、核对通过的继续用（成员键稳定），不重拆
 MAX_QUEUE = 12             # GPT 不能用时每家公司每次最多排队几份
 MAX_PER_RUN = 8            # 每家公司每次最多新问 GPT 几份报告（首次补齐分几天完成）
@@ -149,10 +150,32 @@ def name_in(name, blob):
     return len(parts) > 1 and all(len(_key(p)) >= 2 and _key(p) in blob for p in parts)
 
 
+def _row_evidence(items, pages):
+    """把每个名称绑到其后第一格金额。跨行名称可含空格，复合名可用最后一级子项定位。
+
+    返回实际页码和印刷值。仅在整表合计核对之后调用，防止金额互换、数字子串、
+    凭空补横线、同一格重复抄写。页面未保留足够的排版信息时转为待核。
+    """
+    seen, evidence = set(), []
+    for item in items:
+        name, value = clean_name(item["name"]), _squash(item["value"])
+        suffix = _PARTS.split(name)[-1].strip()
+        # 子项可能跨行或一个字一格。金额保留数字边界，不将相邻列拼在一起。
+        label = r"\s*".join(re.escape(c) for c in _key(suffix))
+        regex = re.compile(r"(?<![a-z])" + label + r"\s*[:：]?\s*(" + re.escape(value) + r")(?![\d,.%])", re.I)
+        pos = next(((p, m.start(1)) for p, text in pages.items() for m in regex.finditer(text) if (p, m.start(1)) not in seen), None)
+        if not suffix or pos is None:
+            return [], "待核，无法在同一行确认“%s”的本期金额“%s”" % (name, value)
+        seen.add(pos)
+        evidence.append({"page": pos[0], "name": name, "value": value})
+    return evidence, None
+
+
 def verify(ans, texts, revenue, revenue_half):
     """GPT 的回答 → ({方向: {"scope", "unit", "page", "items": [[名称原文, 英文, 中文, 百万值, 半个单位]], "other": 差额或 None,
     "other_kind"}}, 问题列表)。texts：给 GPT 的那几页（页码 → 文字）；revenue：本期营业收入（百万）。"""
     blob = _squash("\n".join(texts.values())).lower()
+    pages = {p: norm_text(t) for p, t in texts.items()}
     out, probs = {}, []
     for b in (ans or {}).get("breakdowns") or []:
         axis = b.get("axis")
@@ -212,6 +235,15 @@ def verify(ans, texts, revenue, revenue_half):
         if any(x[3] < -1e-6 for x in items):
             probs.append("%s：有负数" % tag)
             continue
+        # 表头的金额单位须在本页或紧邻的上一页，不能借用另一份表的单位。
+        unit = _squash(b["unit"]).lower()
+        candidates = {p: t for p, t in pages.items()
+                      if unit in _squash(t).lower() or unit in _squash(pages.get(p - 1, "")).lower()}
+        evidence, problem = _row_evidence(b["items"], candidates)
+        if problem:
+            probs.append("%s：%s" % (tag, problem))
+            continue
+        rec.update(page=evidence[0]["page"], evidence=evidence)
         rank = (rec["other"] is None, len(items))           # 同一方向几张表都核对上：要覆盖全部营收的、再要细的
         if axis not in out or rank > out[axis][0]:
             out[axis] = (rank, rec)
@@ -324,6 +356,8 @@ def update(company, ctx, http, records, state, res, save_record, pdf_pages):
                     for it in b["items"]:
                         it.insert(0, member_of(members, axis, it[0], it[1]))
                 rec.update(status="ok" if got else "none", axes=got, problems=probs[:8], by=who)
+                if any("待核" in p for p in probs):
+                    res.warnings.append("%s 收入构成：%s" % (r["title"], "；".join(p for p in probs if "待核" in p)))
                 llmq.clear(ctx, cid, key)
             r["segments"] = rec
             save_record(r)

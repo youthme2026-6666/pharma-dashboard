@@ -16,15 +16,39 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 from agent.adapters import sec as A  # noqa: E402
+from agent.adapters import sec_backfill  # noqa: E402
 from agent.adapters import sec_facts as F  # noqa: E402
 from agent.adapters import sec_xbrl as X  # noqa: E402
-from agent.adapters.base import Context  # noqa: E402
+from agent.adapters.base import Context, Result  # noqa: E402
 from agent.core import registry as RG  # noqa: E402
 from agent.core import run as CR  # noqa: E402
 from agent.core import schema as S  # noqa: E402
+from agent.core.segment_names import public_zh, copy_download  # noqa: E402
 from agent.pipeline.sec import SecError  # noqa: E402
 
 FIX = os.path.join(ROOT, "agent", "tests", "fixtures", "sec")
+
+
+class CurrentAssetReconciliation(unittest.TestCase):
+    def test_use_current_securities_and_reject_mismatches(self):
+        row = dict(period_end="2022-06-30", cash="265.623", cash_and_sti="1200",
+                   total_current_assets="1179.89", source="SEC 10-Q 0000950170-22-015755",
+                   currency="USD", unit="millions")
+        data = dict(cash=265623, marketable_securities=900492, prepaid_and_other=13775,
+                    total_current_assets=1179890, period_end=row["period_end"],
+                    url="https://www.sec.gov/Archives/edgar/data/1745999/000095017022015755/beam-20220630.htm")
+        archive = dict(rows=[data], table="Consolidated Balance Sheets / Current assets", unit="USD thousands")
+        fixed, = A.current_asset_changes([row], "1745999", archive)
+        self.assertEqual((fixed["short_term_investments"], fixed["cash_and_sti"]), (900.492, 1166.115))
+        self.assertEqual(A.current_asset_changes([fixed], "1745999", archive), [])
+        for changed in (dict(source="SEC 10-Q 0000950170-22-015756"), dict(cash_and_sti="1198"),
+                        dict(short_term_investments="901"), dict(currency="EUR"), dict(cash=266)):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                A.current_asset_changes([dict(row, **changed)], "1745999", archive)
+        for wrong in (dict(archive, unit="USD millions"), dict(archive, rows=[dict(data, prepaid_and_other=13770)]),
+                      dict(archive, rows=[data, data])):
+            with self.assertRaises(ValueError):
+                A.current_asset_changes([row], "1745999", wrong)
 
 
 def fixture(name):
@@ -186,8 +210,9 @@ class TestStatements(unittest.TestCase):
         self.assertEqual(A.nominal_month("2026-04-24"), 4)
 
     def test_restatements_and_after_tax_items(self):
-        """强生：2022 年中剥离消费者健康业务（改列终止经营）——2022 用首次申报的一套数，2023 用重述后的；
-        净利润含终止经营损益的期间，所得税留空（统一格式没有税后项目的列），并在说明里列出。"""
+        """强生剥离消费者健康业务后，2022 用首次申报口径，2023 用重述口径，原文所得税及终止经营损益均保留。
+        2023Q3 比较列见 https://www.sec.gov/Archives/edgar/data/200406/000020040624000096/jnj-20240929.htm
+        """
         built = F.build_statements(F.Facts(fixture("jnj_companyfacts.json")), 2021)
         rows, _ = F.split_tol(built.rows)
         self.assertEqual(S.problems("income", rows["income"]), [])
@@ -197,11 +222,68 @@ class TestStatements(unittest.TestCase):
         self.assertEqual(row(rows["income"], "2023", "Q1")["revenue"], 20894.0)      # 重述后（不含）
         q3 = row(rows["income"], "2023", "Q3")
         self.assertEqual(q3["net_income"], 26028.0)
-        self.assertIsNone(q3["income_tax"])
+        self.assertEqual((q3["pretax_income"], q3["income_tax"], q3["after_tax_items"]), (5217, 908, 21719))
+        self.assertIn("终止经营损益", q3["source"])
+        for fp, tax, items in (("Q1", -796, 423), ("Q2", 930, -232), ("Q4", 694, -83), ("FY", 1736, 21827)):
+            r = row(rows["income"], "2023", fp)
+            self.assertEqual((r["income_tax"], r["after_tax_items"]), (tax, items))
+        for bad in (None, -21719, 21600, "NaN", "bad"):
+            self.assertTrue(S.problems("income", [dict(q3, after_tax_items=bad)]))
+        self.assertTrue(S.problems("income", [dict(q3, income_tax=None)]))
         text = " ".join(built.notes)
         self.assertIn("2022 财年在年中有重述", text)
-        self.assertIn("所得税留空：2023 Q1", text)
+        self.assertIn("单列核实的税后项目：2023 Q1", text)
         self.assertEqual(row(rows["income"], "2022", "FY")["period_end"], "2023-01-01")
+
+    def test_after_tax_requires_disclosed_items(self):
+        row = F._row_base(2025, "Q1", "2025-01-01", "2025-03-31", 3, "USD", "reported", "SEC")
+        vals = {"pretax_income": F.Value(200), "income_tax": F.Value(30), "net_income": F.Value(185),
+                "_discontinued": F.Value(25), "_equity_method": F.Value(-10)}
+        errors = []
+        result = F._fill_income(dict(row), vals, [], errors)
+        self.assertEqual(errors, [])
+        self.assertEqual(result["after_tax_items"], 15)
+        self.assertIn("权益法投资", result["source"])
+        # 只有净利润差额，缺少对应项目时，必须拦截。
+        result = F._fill_income(dict(row), dict(vals, _equity_method=None), [], errors)
+        self.assertTrue(errors)
+        self.assertIsNone(result.get("after_tax_items"))
+
+    def test_offline_tax_recovery_requires_same_source_and_numbers(self):
+        cf = fixture("jnj_companyfacts.json")
+        co = {"id": "jnj", "source": "sec", "name_zh": "强生", "name_en": "Johnson & Johnson"}
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = Context(tmp, {})
+            ctx.save_state(co["id"], {"cik": "0000200406", "form_type": "10-K"})
+            store = CR.UnifiedStore(ctx.data_dir(co["id"]))
+            built = F.build_statements(F.Facts(cf))
+            rows, _ = F.split_tol(built.rows)
+            for r in rows["income"]:
+                if r.pop("after_tax_items", None) is not None:
+                    r["income_tax"] = None
+                    r["source"] = r["source"].split("；税后单列项目：")[0]
+            store.replace("income", rows["income"])
+            store.save()
+            self.assertNotIn("after_tax_items", store.dump("income"))
+            self.assertEqual(CR.UnifiedStore(store.dir).upsert("income", rows["income"]), 0)
+            with self.assertRaises(ValueError):
+                sec_backfill.proposals(co, ctx, dict(cf, cik=1))
+            q3 = row(store.rows["income"], "2023", "Q3")
+            for key, bad in (("source", "SEC 10-Q 0000000000-24-000001"), ("rnd", "100")):
+                orig = q3[key]
+                q3[key] = bad
+                store.save()
+                with self.assertRaises(ValueError):
+                    sec_backfill.proposals(co, ctx, cf)
+                q3[key] = orig
+            store.save()
+            result = Result("jnj")
+            result.rows["income"] = sec_backfill.proposals(co, ctx, cf)
+            self.assertEqual(len(result.rows["income"]), 5)
+            CR.apply(co, result, ctx)
+            self.assertTrue(result.ok)
+            self.assertEqual(sec_backfill.proposals(co, ctx, cf), [])
+            self.assertIn("after_tax_items", CR.UnifiedStore(store.dir).dump("income"))
 
     def test_rounding_units(self):
         self.assertAlmostEqual(F.rounding_unit(6805600000), 0.1)
@@ -577,6 +659,55 @@ class TestAdapter(unittest.TestCase):
         self.assertEqual((res2.ok, res2.rows), (True, {}))
         self.assertIn("没有新的 10-K/10-Q", " ".join(l for t, ls in res2.notes for l in ls))
 
+    def test_failed_write_does_not_advance_parser_version(self):
+        co, ctx = RG.get(self.reg, "amgn"), self.ctx()
+        CR.run_company(co, "auto", ctx)
+        st = ctx.load_state("amgn")
+        self.assertEqual(st["code_hash"], A.code_hash())
+        st["code_hash"] = "previous"
+        ctx.save_state("amgn", st)
+        ctx.save_state("amgn", {"key": "labels-99"}, "llm/labels-99.ask.json")
+        ctx.save_state("amgn", {"data": {}}, "llm/labels-99.answer.json")
+        res = A.update(co, ctx)
+        # 解析成功后，框架仍可能因历史少了一期而拒收。不能把新版本记为已处理。
+        res.rows["income"].pop()
+        CR.apply(co, res, ctx)
+        self.assertFalse(res.ok)
+        self.assertEqual(ctx.load_state("amgn")["code_hash"], "previous")
+        self.assertTrue(ctx.load_state("amgn", "llm/labels-99.answer.json"))
+        retried = CR.run_company(co, "auto", ctx)
+        self.assertTrue(retried.ok and retried.rows)
+        self.assertEqual(ctx.load_state("amgn")["code_hash"], A.code_hash())
+        self.assertFalse(ctx.load_state("amgn", "llm/labels-99.answer.json"))
+
+    def test_retry_only_unanswered_mappings_without_new_filing(self):
+        co, ctx = RG.get(self.reg, "amgn"), self.ctx()
+        tags = ["ext:test:ReceivableA", "ext:test:ReceivableB"]
+        run = A.Run(co, ctx, self.sec, Result("amgn"))
+        run.seg = {"filings": {"f": {"ext_labels": {t: "current receivable" for t in tags}}}}
+        run.state["mapping_tried"] = {"receivables": ",".join(tags)}  # 旧版没有问也会留下标记
+        facts = F.Facts({})
+        facts.add_instance("f", "10-Q", "2025-04-30", {t: {(None, "2025-03-31"): (1e6, "money")} for t in tags})
+        built = F.Built()
+        built.rows = {"income": [], "balance": [{"period_end": "2025-03-31", "receivables": None}], "cashflow": []}
+        for gpt in (None, FakeGPT({"concept": "unlisted"}), FakeGPT({})):
+            ctx.gpt = gpt
+            self.assertFalse(run.map_extensions(facts, built))
+            self.assertEqual(run.state["pending_mapping"], ["receivables"])
+        ctx.gpt = FakeGPT({"concept": ""})
+        self.assertFalse(run.map_extensions(facts, built))
+        self.assertNotIn("pending_mapping", run.state)
+        self.assertFalse(run.map_extensions(facts, built))
+        self.assertEqual(len(ctx.gpt.calls), 1)
+        # 已有数据、申报未变，仍需处理上次暂缓的问题。
+        self.assertTrue(CR.run_company(co, "auto", self.ctx()).ok)
+        state = ctx.load_state("amgn")
+        state["pending_mapping"] = ["receivables"]
+        ctx.save_state("amgn", state)
+        self.assertFalse(CR.run_company(co, "auto", self.ctx()).rows)
+        self.assertTrue(CR.run_company(co, "auto", ctx).rows)
+        self.assertNotIn("pending_mapping", ctx.load_state("amgn"))
+
     def test_foreign_issuer_annual_only_reads_releases(self):
         """20-F 公司走 sec_foreign：诺和诺德的 6-K 没有 XBRL，只有全年数，季度数要从业绩公告读（sec_release）；
         这里没有公告样本（discover 换成空的），数据不写、不算失败。"""
@@ -618,9 +749,25 @@ class TestAdapter(unittest.TestCase):
                     "geography|US": {"name_zh": "美国", "group": ""},
                     "product|Foo": {"name_zh": "a very long made up name that is clearly not chinese", "group": "Other"}}
         names, groups, bad = A.verify_labels(items, proposed, A.AREAS)
-        self.assertEqual(names, {"product|Repatha": "瑞百安", "product|Prolia": "Prolia", "geography|US": "美国"})
+        self.assertEqual(names, {"geography|US": "美国"})
         self.assertEqual(groups, {"product|Repatha": "Cardiovascular", "product|Foo": "Other"})
-        self.assertEqual(bad, 2)
+        self.assertEqual(bad, 4)  # 三条未经核实的产品译名和一个无效分组
+
+    def test_only_sourced_brand_names_are_published(self):
+        r = dict(axis="product", member="Ozempic", name_zh="欧唐静", name_en="Ozempic", source="SEC 20-F 1", value="100")
+        self.assertEqual(public_zh(r), "诺和泰")
+        self.assertEqual(public_zh(dict(r, member="Zejula", name_en="ZEJULA")), "则乐")
+        self.assertEqual(public_zh(dict(r, name_en="Ozempic / Rybelsus")), "")
+        self.assertEqual(public_zh(dict(r, member="Kymriah", name_en="Kymriah", name_zh="可瑞达")), "")
+        self.assertEqual(public_zh(dict(r, source="https://example.com", name_zh="原文")), "原文")
+        src, dst = os.path.join(self.tmp, "segments.csv"), os.path.join(self.tmp, "published.csv")
+        with open(src, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(r))
+            w.writeheader()
+            w.writerow(r)
+        copy_download(src, dst)
+        self.assertEqual(read_csv(src), [r])
+        self.assertEqual(read_csv(dst), [dict(r, name_zh="诺和泰")])
 
     def test_gpt_names_and_groups_once(self):
         def answer(req):
@@ -632,11 +779,14 @@ class TestAdapter(unittest.TestCase):
         res = A.update(RG.get(self.reg, "amgn"), ctx)
         self.assertTrue(res.ok, res.errors)
         seg = res.rows["segments"]
-        self.assertTrue(seg and all(r["name_zh"] for r in seg))
+        self.assertTrue(seg and all(r["name_zh"] for r in seg if r["axis"] != "product"))
+        self.assertTrue(all(not r["name_zh"] for r in seg if r["axis"] == "product" and r["member"] not in A.FIXED_ZH))
         self.assertTrue(all(r["group"] for r in seg if r["axis"] == "product"))
         calls = gpt.usage["calls"]
+        CR.apply(RG.get(self.reg, "amgn"), res, ctx)
         st = ctx.load_state("amgn")
-        self.assertTrue(st["names_zh"] and st["product_groups"])
+        self.assertTrue(st["product_groups"])
+        self.assertFalse(any(k.startswith("product|") for k in st["names_zh"]))
         res2 = A.backtest(RG.get(self.reg, "amgn"), ctx)          # 以前判定过的直接用，不再问 GPT
         self.assertTrue(res2.ok, res2.errors)
         self.assertEqual(gpt.usage["calls"], calls)

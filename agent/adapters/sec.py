@@ -19,8 +19,10 @@ import hashlib
 import json
 import os
 import re
+from decimal import Decimal, ROUND_HALF_UP
 
 from ..pipeline.sec import SEC, SecError
+from ..core.segment_names import FIXED_ZH, public_zh
 from . import sec_facts as F
 from . import sec_xbrl as X
 from .base import Result
@@ -44,10 +46,11 @@ def _key(text):
 
 
 def code_hash():
-    """解析程序的指纹：sec*.py 有改动就变，用来决定要不要重新回测、重新生成数据。"""
+    """SEC 解析、6-K 公告共用的解析规则、产品名发布和统一格式规则改变时，重新回测并生成数据。"""
     h = hashlib.sha1()
     d = os.path.dirname(os.path.abspath(__file__))
-    for name in ("sec.py", "sec_facts.py", "sec_xbrl.py", "sec_foreign.py", "sec_release.py"):
+    for name in ("sec.py", "sec_facts.py", "sec_xbrl.py", "sec_foreign.py", "sec_release.py",
+                 "cn_pdf.py", "base.py", "../core/llmq.py", "../core/segment_names.py", "../core/schema.py"):
         with open(os.path.join(d, name), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:12]
@@ -409,7 +412,6 @@ def verify_aggregates(item, exclude):
 
 
 PHARMA = {"big_pharma_us", "big_pharma_eu", "rna", "cell_therapy", "gene_rare", "china_innovative"}
-FIXED_ZH = {X.OTHER_MEMBER: "其他（未单列）", X.OTHER_REVENUE: "其他收入"}
 CJK = re.compile(r"[\u3400-\u9fff]")
 MIXED = re.compile(r"[\u3400-\u9fff][a-z]{2,}")      # 汉字后面直接接小写英文（“本ralizumab”）：半译半抄的名字，不要
 
@@ -561,8 +563,8 @@ def harmonize_groups(seg_rows, pharma):
 def gpt_labels(gpt, company, items, groups):
     """收入构成成员的中文名，以及产品的组（治疗领域或业务线）。items: [(键, 方向, 英文名, 要不要组)]。返回 {键: {name_zh, group}}（未核对）。"""
     instructions = (
-        "给美国上市医药公司 XBRL 收入构成里的每个成员写中文名，必要时归组。中文名：药品和器械用中国大陆通用的中文商品名或通用名"
-        "（拿不准就保留英文原名，不要编造）；地区、业务分部、收入类型直接意译；不超过 20 个汉字。"
+        "给美国上市医药公司 XBRL 收入构成里的成员归组。product 只归组，name_zh 填空字符串，不翻译品牌或药物；"
+        "地区、业务分部直接意译，不超过 20 个汉字。"
         "need_group 为 true 的成员再从给定的 groups 里选一个组（产品所属的治疗领域或业务线），合作收入、特许权使用费、其他收入选 Other（如果 groups 里有）；"
         "need_group 为 false 的 group 填空字符串。只输出 JSON。")
     user = {"company": company.get("name_en"), "groups": groups,
@@ -577,7 +579,7 @@ def gpt_labels(gpt, company, items, groups):
 
 
 def verify_labels(items, proposed, groups):
-    """逐个核对：中文名一行、不超过 40 个字，含汉字或就是英文原名；要组的组必须在给定清单里，不要组的组为空。
+    """产品只接收合规分组，不采信无原文的模型译名。其他方向核对中文名格式和长度。
     返回 ({键: 中文名}, {键: 组}, 不通过的个数)。"""
     names, grp, bad = {}, {}, 0
     for k, axis, name, need_group in items:
@@ -586,7 +588,9 @@ def verify_labels(items, proposed, groups):
             bad += 1
             continue
         zh = " ".join(str(p.get("name_zh") or "").split())
-        if zh and len(zh) <= 40 and not MIXED.search(zh) and (CJK.search(zh) or zh.lower() == " ".join(name.split()).lower()):
+        if axis == "product":
+            bad += bool(zh)
+        elif zh and len(zh) <= 40 and not MIXED.search(zh) and (CJK.search(zh) or zh.lower() == " ".join(name.split()).lower()):
             names[k] = zh
         else:
             bad += 1
@@ -646,7 +650,10 @@ def gpt_pick_concept(gpt, company, field, desc, cands):
     schema = {"type": "object", "additionalProperties": False, "required": ["concept", "reason"],
               "properties": {"concept": {"type": "string"}, "reason": {"type": "string"}}}
     r = gpt.respond(instructions, json.dumps(user, ensure_ascii=False), schema=schema, max_tokens=1500)
-    return str((r.get("data") or {}).get("concept") or "")
+    concept = (r.get("data") or {}).get("concept")
+    if not isinstance(concept, str) or (concept and concept not in {c["id"] for c in cands}):
+        raise ValueError("没有返回候选科目编号或明确的空答案")
+    return concept
 
 
 # ---------------- 一家公司 ----------------
@@ -656,6 +663,7 @@ class Run:
     def __init__(self, company, ctx, sec, res):
         self.co, self.ctx, self.sec, self.res = company, ctx, sec, res
         self.cid = company["id"]
+        self.consumed = []
         self.state = ctx.load_state(self.cid)
         self.seg_path = os.path.join(ctx.state_dir(self.cid), SEG_FILE)
         self.seg = _read_json(self.seg_path, {"filings": {}})
@@ -671,7 +679,11 @@ class Run:
         """companyfacts（每次运行下载一次）+ 以前从 XBRL 实例补进来的数。"""
         if refresh or not hasattr(self, "_cf"):
             self._cf = self.sec.json("https://data.sec.gov/api/xbrl/companyfacts/CIK%s.json" % self.info["cik"], ttl=0)
-        self.f = F.Facts(self._cf)
+        return self.with_instances(self._cf)
+
+    def with_instances(self, companyfacts):
+        """实时解析和离线复核使用同一组已核对的 XBRL 补充科目。"""
+        self.f = F.Facts(companyfacts)
         for accn, ext in (self.seg.get("filings") or {}).items():       # 以前从实例补进来的数
             extra = {}
             for tag, start, end, val, kind in ext.get("extra") or []:
@@ -753,7 +765,7 @@ class Run:
                 if waiting:
                     queued.append(fam)
                     continue
-                llm.clear(base)                     # 用完了（通过或问了 2 次没通过）
+                self.consumed.append((llm, base))  # 通过或问了两次没通过，写入成功后清理
                 if ok:
                     learned[fam] = sorted(set(learned.get(fam, [])) | set(proposal))
                     changed = True
@@ -801,10 +813,19 @@ class Run:
                 continue
             k = "%s|%s" % (r["axis"], r["member"])
             need_group = bool(r["axis"] == "product" and not r["group"] and allowed and r["member"] not in groups)
-            if k not in names or need_group:
+            if (r["axis"] != "product" and k not in names) or need_group:
                 todo[k] = (k, r["axis"], r["name_en"], need_group)
         from ..core import llmq
         llm = self.ctx.llm(self.cid, "classify")
+        # 已不再需要的旧批次（例如只问产品译名）仅在拆分完整且落盘后清理。
+        if seg_rows and llm.queue and not self.state.get("retry_segments"):
+            directory = os.path.join(self.ctx.state_dir(self.cid), "llm")
+            batches = (len(todo) + 119) // 120
+            if os.path.isdir(directory):
+                for filename in os.listdir(directory):
+                    match = re.fullmatch(r"labels-(\d+)\.ask\.json", filename)
+                    if match and int(match[1]) >= batches:
+                        self.consumed.append((llm, "labels-%s." % match[1]))
         if todo and llm.available:
             items = sorted(todo.values())
             got_n, got_g, bad, waiting = 0, 0, 0, 0
@@ -819,7 +840,7 @@ class Run:
                 except Exception as e:  # GPT 偶发失败只提醒
                     self.res.warnings.append("模型给收入构成成员命名、归类失败：%s" % e)
                     break
-                llm.clear(key + ".")
+                self.consumed.append((llm, key + "."))
                 names.update(zh)
                 groups.update({k.split("|", 1)[1]: g for k, g in grp.items()})
                 got_n, got_g, bad = got_n + len(zh), got_g + len(grp), bad + b
@@ -835,6 +856,7 @@ class Run:
         harmonize_groups(seg_rows, pharma)         # GPT 新归的组也统一到各期间
         for r in seg_rows:
             r["name_zh"] = FIXED_ZH.get(r["member"]) or names.get("%s|%s" % (r["axis"], r["member"]), "")
+            r["name_zh"] = public_zh(r)
         if hnotes:
             self.res.notes.append(("收入构成分组", hnotes))
         return seg_rows
@@ -842,6 +864,7 @@ class Run:
     def map_extensions(self, facts, built):
         """大半期间都空着的字段，看看公司自定义科目里有没有这一行：标签里要有对应的词，几个都像时让 GPT 选；
         用上以后新填进来的数都要说得通、统一格式核对照样通过，才记进 state.json 的 mapping。返回是否有新映射。"""
+        self.state.pop("pending_mapping", None)
         labels = {}
         for ext in (self.seg.get("filings") or {}).values():
             labels.update(ext.get("ext_labels") or {})
@@ -870,13 +893,17 @@ class Run:
             ex = EXT_FIELD_EXCLUDE.get(field)
             cands = sorted(t for t, lab in labels.items() if t in facts.by_tag and re.search(kw, lab, re.I)
                            and not EXT_EXCLUDE.search(lab) and not (ex and ex.search(lab)))
-            sig = ",".join(cands)
+            # 旧版多候选即使未请求模型也会记为已问过。新版只缓存有明确答案的判断。
+            sig = ("answered:" if len(cands) > 1 else "") + ",".join(cands)
             if not cands or tried.get(field) == sig:
                 continue
             pick = cands[0] if len(cands) == 1 else ""
-            llm = self.ctx.llm(self.cid, "mapping")
-            if len(cands) > 1 and llm.available:
+            if len(cands) > 1:
                 from ..core import llmq
+                llm = self.ctx.llm(self.cid, "mapping")
+                if not llm.available:
+                    self.state.setdefault("pending_mapping", []).append(field)
+                    continue
                 info = []
                 for t in cands:
                     latest = max(((k[1], recs) for k, recs in facts.by_tag[t].items()), key=lambda x: x[0])
@@ -885,13 +912,14 @@ class Run:
                 try:
                     pick = gpt_pick_concept(llm.with_key(key, "sec-concept"), self.co, field, desc, info)
                 except llmq.Pending:            # 排队等回答：先不记 tried，下次再看
+                    self.state.setdefault("pending_mapping", []).append(field)
                     self.res.warnings.append("%s 有 %d 个公司自定义科目都像，已排队等 Claude 选" % (field, len(cands)))
                     continue
                 except Exception as e:  # GPT 偶发失败只提醒
-                    tried[field] = sig
-                    self.res.warnings.append("模型选科目失败：%s" % e)
+                    self.state.setdefault("pending_mapping", []).append(field)
+                    self.res.warnings.append("模型选科目失败，%s 下次重试：%s" % (field, e))
                     continue
-                llm.clear(key + ".")
+                self.consumed.append((llm, key + "."))
             tried[field] = sig
             if pick not in cands:
                 continue
@@ -920,8 +948,63 @@ class Run:
         return F.build_statements(facts, FIRST_YEAR, self.state.get("mapping") if mapping is None else mapping, self.gp_off())
 
     def save(self):
-        self.ctx.save_state(self.cid, self.state)
+        # 答案也属于本次更新。仅在报表、解析缓存和版本号均写入成功后清理。
         _write_json(self.seg_path, self.seg, compact=True)
+        self.ctx.save_state(self.cid, self.state)
+        self.clear_consumed()
+
+    def clear_consumed(self):
+        for llm, prefix in self.consumed:
+            llm.clear(prefix)
+        self.consumed.clear()
+
+
+def current_asset_changes(rows, cik, archive):
+    """用 SEC 合并资产负债表流动资产栏的原值复核正文里取整的合计。
+
+    存档只收录原表的本期列。只接受完整闭合的流动资产小计，绝不用
+    “流动资产减其余项目”反推证券余额。申报变化或与已有精确值冲突时停止。
+    """
+    if not archive:
+        return []
+    if (archive.get("table") != "Consolidated Balance Sheets / Current assets"
+            or archive.get("unit") != "USD thousands" or not cik):
+        raise ValueError("流动资产存档缺少有效身份、表名或单位")
+    by_end = {r["period_end"]: r for r in rows}
+    note = "；现金及短期投资由流动资产栏现金及现金等价物与有价证券相加"
+    changes, seen = [], set()
+    for item in archive["rows"]:
+        end = item["period_end"]
+        r = by_end.get(end)
+        if not r or end in seen or r["currency"] != "USD" or r["unit"] != "millions":
+            raise ValueError("%s 流动资产期间或币种不匹配" % end)
+        seen.add(end)
+        source = r["source"].removesuffix(note)
+        accn = re.fullmatch(r"SEC 10-[KQ] (\d{10}-\d\d-\d{6})", source)
+        if (not accn or not item["url"].endswith(end.replace("-", "") + ".htm")
+                or not item["url"].startswith("https://www.sec.gov/Archives/edgar/data/%d/%s/" %
+                                             (int(cik), accn[1].replace("-", "")))):
+            raise ValueError("%s 流动资产申报不匹配" % end)
+        cash, st, prepaid, total = (item[k] for k in ("cash", "marketable_securities", "prepaid_and_other", "total_current_assets"))
+        ar = item.get("collaboration_receivable")
+        if (any(type(v) is not int or v < 0 for v in (cash, st, prepaid, total, 0 if ar is None else ar))
+                or cash + st + prepaid + (ar or 0) != total):
+            raise ValueError("%s 存档流动资产分项与合计不一致" % end)
+        def thousands(k):
+            return None if r.get(k) in (None, "") else Decimal(str(r[k])) * 1000
+        if (thousands("cash") != cash or thousands("total_current_assets") != total
+                or thousands("short_term_investments") not in (None, st)
+                or thousands("receivables") != ar or thousands("inventories") not in (None, 0)):
+            raise ValueError("%s 流动资产原值与存档不一致" % end)
+        combined = cash + st
+        old = thousands("cash_and_sti")
+        # 正文仅披露到一亿美元或十万美元时，原值必须恰好等于原表合计按该精度四舍五入。
+        rounded = {Decimal(combined).quantize(Decimal(scale), rounding=ROUND_HALF_UP) for scale in ("1e5", "1e2")}
+        if old not in (None, combined) and old not in rounded:
+            raise ValueError("%s 现金及短期投资的差额不能用取整解释" % end)
+        if old != combined or thousands("short_term_investments") is None or not r["source"].endswith(note):
+            changes.append(dict(r, short_term_investments=st / 1000, cash_and_sti=combined / 1000, source=source + note))
+    return changes
 
 
 def build(company, ctx, sec, res, write_state=True, force=False):
@@ -944,7 +1027,8 @@ def build(company, ctx, sec, res, write_state=True, force=False):
     have_data = os.path.exists(os.path.join(ctx.data_dir(company["id"]), "income.csv"))
     from ..core import llmq
     answered = llmq.has_answers(os.path.dirname(ctx.state_dir("_")), company["id"], ("seg-", "labels-", "concept-"))
-    if not new and run.state.get("code_hash") == h and have_data and not force and not answered:
+    retry_mapping = run.state.get("pending_mapping") and ctx.gpt_ok("mapping")
+    if not new and run.state.get("code_hash") == h and have_data and not force and not answered and not retry_mapping:
         res.notes.append(("SEC", ["没有新的 10-K/10-Q（最近一份：%s）" % (filings[-1]["filed"] if filings else "无")]))
         run.state["last_check"] = ctx.today.isoformat()
         if write_state:
@@ -961,6 +1045,11 @@ def build(company, ctx, sec, res, write_state=True, force=False):
     if run.map_extensions(facts, built):
         built = run.statements(facts)
     rows, tols = F.split_tol(built.rows)
+    archive = ctx.load_state(run.cid, "sec_current_assets.json")
+    if archive:
+        changed = current_asset_changes(rows["balance"], info["cik"], archive)
+        by_end = {r["period_end"]: r for r in changed}
+        rows["balance"] = [by_end.get(r["period_end"], r) for r in rows["balance"]]
     seg_rows, seg_notes, seg_probs = build_segments(built, run.seg, facts.currency)
     seg_rows = run.label_members(seg_rows)
     rows["segments"] = seg_rows
@@ -993,8 +1082,8 @@ def build(company, ctx, sec, res, write_state=True, force=False):
     run.state["code_hash"] = h
     run.state["last_check"] = ctx.today.isoformat()
     run.state["periods"] = len(rows["income"])
-    if write_state:
-        run.save()
+    if write_state and res.ok:
+        res.on_applied = run.save  # framework apply 还需检查原有期间、核心字段有无丢失
     run.tols = tols
     res._run = run
     return rows
@@ -1105,7 +1194,18 @@ def check(company, ctx):
     if os.path.exists(p):
         with open(p, encoding="utf-8", newline="") as f:
             seg = list(csv.DictReader(f))
-    return check_segments(seg, inc)
+    problems = check_segments(seg, inc)
+    archive = ctx.load_state(company["id"], "sec_current_assets.json")
+    if archive:
+        with open(os.path.join(d, "balance.csv"), encoding="utf-8", newline="") as f:
+            balance = list(csv.DictReader(f))
+        try:
+            changes = current_asset_changes(balance, ctx.load_state(company["id"])["cik"], archive)
+            if changes:
+                problems.append("流动资产原表还有 %d 期未同步" % len(changes))
+        except (KeyError, ValueError) as exc:
+            problems.append(str(exc))
+    return problems
 
 
 def selftest(company, ctx):

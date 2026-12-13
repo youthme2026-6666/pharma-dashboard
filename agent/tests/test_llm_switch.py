@@ -149,6 +149,7 @@ class TestSecQueued(EnvMixin, unittest.TestCase):
 
         def run():
             r = object.__new__(A.Run)
+            r.consumed = []
             r.co, r.cid, r.state = {"name_en": "Bristol-Myers Squibb"}, "bmy", state
             r.seg = {"filings": {"a1": {"filed": "2026-10-30", "pending": [item]}}}
             r.ctx = type("C", (), {"llm": lambda self, cid, kind: llmq.Responder(state_root, cid, TODAY)})()
@@ -174,6 +175,8 @@ class TestSecQueued(EnvMixin, unittest.TestCase):
         self.assertTrue(r3.resolve_pending())
         self.assertEqual(sorted(state["segment_exclude"][item["family"]]), sorted(good))
         self.assertIn("Claude 判定（已核对）", [t for t, _ in r3.res.notes])
+        self.assertTrue(llmq.has_answers(state_root, "bmy", ("seg-",)))
+        r3.clear_consumed()  # 正式流程在统一报表和缓存写入成功后执行
         self.assertEqual(llmq.list_asks(self.tmp), [])             # 用完删掉
 
 

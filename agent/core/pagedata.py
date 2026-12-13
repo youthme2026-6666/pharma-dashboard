@@ -10,7 +10,7 @@
   other_opex = 毛利 − 研发 − SG&A − 外购在研 − 营业利润（倒算，含无形资产摊销、减值、重组等）；
   other_net = 税前利润 − 营业利润。
 - 年度：公司公布的全年数（FY 行）；当年未满四个季度时把已公布的季度相加得到年初至今，并给出上年相同季度之和用于同比（相加的行没有每股收益）。
-- 产品：segments.csv 里 axis=product 的季度行；同一成员取最近一期的名字和分组，名字相同的成员合并；没有分组的归入 Other。
+- 产品：同一成员取最近一期的名字和分组。同一季度同时出现的同名成员按分组或原始成员编号区分，没有分组的归入 Other。
 - 地区：axis=geography 的行，只用各地区之和等于营收（差额不超过 0.5%）的期间；另加 Total Revenue 行。
 - 资产负债表：SEC 标准科目只有几个大项，其余由合计相减归入“其他”或“（未细分）”。
 - 币种：金额单位跟着公司的报告币种（人民币写“亿元”“百万元”，港元写“亿港元”）。
@@ -23,6 +23,8 @@ import json
 import os
 import re
 
+from .pages import company_data
+
 QUARTERS = ("Q1", "Q2", "Q3", "Q4")
 HALVES = ("H1", "H2")
 CUR_ZH = {"USD": "美元", "CNY": "元", "HKD": "港元", "EUR": "欧元", "GBP": "英镑", "CHF": "瑞士法郎", "DKK": "丹麦克朗", "JPY": "日元"}
@@ -34,9 +36,9 @@ def period_mode(income):
     fps = {r.get("fiscal_period") for r in income}
     return "q" if fps & set(QUARTERS) else "h"
 INCOME_FIELDS = ["revenue", "cost_of_sales", "gross_margin", "rnd", "msa", "acquired_iprd", "impairment_restructuring", "other_opex",
-                 "operating_income", "other_net", "pretax_income", "income_tax", "net_income", "eps_diluted", "diluted_shares_k",
+                 "operating_income", "other_net", "pretax_income", "income_tax", "after_tax_items", "net_income", "eps_diluted", "diluted_shares_k",
                  "ng_gross_margin", "ng_operating_income", "ng_net_income", "ng_eps_diluted"]
-SUMMABLE = ["revenue", "cost_of_sales", "gross_margin", "rnd", "msa", "acquired_iprd", "operating_income", "pretax_income", "income_tax", "net_income"]
+SUMMABLE = ["revenue", "cost_of_sales", "gross_margin", "rnd", "msa", "acquired_iprd", "operating_income", "pretax_income", "income_tax", "after_tax_items", "net_income"]
 REGION_TOL = 0.005
 
 
@@ -89,7 +91,7 @@ def _income_values(r):
     return {
         "revenue": rev, "cost_of_sales": cos, "gross_margin": gp, "rnd": _num(r.get("rnd")), "msa": _num(r.get("sga")),
         "acquired_iprd": _num(r.get("acquired_iprd")), "operating_income": op, "pretax_income": pt,
-        "income_tax": _num(r.get("income_tax")), "net_income": _num(r.get("net_income")),
+        "income_tax": _num(r.get("income_tax")), "after_tax_items": _num(r.get("after_tax_items")), "net_income": _num(r.get("net_income")),
         "eps_diluted": _num(r.get("eps_diluted")), "diluted_shares_k": None if sh is None else sh * 1000,
     }
 
@@ -123,9 +125,11 @@ def income_rows(income):
     """返回 (income_statement, income_annual)。只有半年报的公司，期间写成 2026H1、2026H2。"""
     per = QUARTERS if period_mode(income) == "q" else HALVES
     step = 12 // len(per)
-    q, fy = {}, {}
+    q, fy, h1 = {}, {}, {}
     for r in income:
         fp = r.get("fiscal_period")
+        if fp == "H1":
+            h1[str(r["fiscal_year"])] = r
         if fp in per:
             q[(str(r["fiscal_year"]), fp)] = r
         elif fp == "FY":
@@ -154,22 +158,26 @@ def income_rows(income):
             row = {"year": y, "months": 12, "period_end": got[-1].get("period_end")}
             row.update(_finish(_sum([_income_values(x) for x in got])))
             annual.append(row)
+    def year_to_date(y, got):
+        # 半年报 / 一季报会直接披露 EPS 等不可加项目，优先用同期间合并报表。
+        months = step * len(got)
+        direct = h1.get(y) if months == 6 else got[0] if months == 3 else None
+        values = _sum([_income_values(x) for x in got])
+        if direct and direct.get("period_end") == got[-1].get("period_end") and direct.get("currency") == got[-1].get("currency"):
+            values.update({k: v for k, v in _income_values(direct).items() if v is not None})
+        return dict(_finish(values), year=y, months=months, period_end=got[-1].get("period_end"))
+
     last = max((y for (y, _) in q), default=None)
     if last and last not in fy:
         n = 0
-        while n < len(per) - 1 and (last, per[n]) in q:
+        while n < len(per) and (last, per[n]) in q:
             n += 1
-        if 0 < n < len(per):
-            got = qs_of(last, n)
-            row = {"year": last, "months": step * n, "period_end": got[-1].get("period_end")}
-            row.update(_finish(_sum([_income_values(x) for x in got])))
-            annual.append(row)
+        if 0 < n < len(per) and not any((last, p) in q for p in per[n:]):
+            annual.append(year_to_date(last, qs_of(last, n)))
             prev = str(int(last) - 1)
             pg = qs_of(prev, n)
             if pg:
-                row = {"year": prev, "months": step * n, "period_end": pg[-1].get("period_end")}
-                row.update(_finish(_sum([_income_values(x) for x in pg])))
-                annual.append(row)
+                annual.append(year_to_date(prev, pg))
     annual.sort(key=lambda r: (r["year"], r["months"]))
     return stmt, annual
 
@@ -206,6 +214,22 @@ def product_rows(segments, glossary_areas):
         info["name"] = clean_name(r.get("name_en")) or m
         if (r.get("group") or "").strip():
             info["group"] = r["group"]
+    # 不同分部都可能有“耗材”“订阅”等同名收入。同时出现时不能把两笔收入
+    # 合在一起再全部归给其中一个分部。只换过成员键、没有同期重叠的仍沿用历史序列。
+    seen, conflicts, groups = set(), set(), {}
+    for m, info in latest.items():
+        groups.setdefault((info["name"], info["group"]), set()).add(m)
+    for r in rows:
+        name = latest[r["member"]]["name"]
+        key = (r["fiscal_year"], r["fiscal_period"], name)
+        if key in seen:
+            conflicts.add(name)
+        seen.add(key)
+    for m, info in latest.items():
+        name, group = info["name"], info["group"]
+        if name in conflicts:
+            suffix = group if group and len(groups[name, group]) == 1 else m
+            info["name"] = name + " · " + suffix
     sums, area_of, last_q = {}, {}, {}
     for r in rows:
         info = latest[r["member"]]
@@ -262,7 +286,9 @@ def region_rows(segments, stmt, annual):
         return total and abs(sum(regs.values()) - total) <= max(2.0, abs(total) * REGION_TOL)
 
     pv = []
-    byq = collect(lambda r: _qlabel(r["fiscal_year"], r["fiscal_period"]) if r.get("fiscal_period") in QUARTERS else None, geo)
+    per = HALVES if any(x["quarter"][4] == "H" for x in stmt) else QUARTERS
+    step = 12 // len(per)
+    byq = collect(lambda r: _qlabel(r["fiscal_year"], r["fiscal_period"]) if r.get("fiscal_period") in per else None, geo)
     good_q = {}
     for ql in sorted(byq):
         regs, total = byq[ql], rev_q.get(ql)
@@ -286,8 +312,8 @@ def region_rows(segments, stmt, annual):
         else:
             qs = [q for q in sorted(good_q) if q.startswith(y)]
             n = len(qs)
-            if n and qs == ["%s%s" % (y, QUARTERS[i]) for i in range(n)] and (y, 3 * n) in rev_y and span.get(y) == 3 * n:
-                regs, months = {}, 3 * n
+            if n and qs == ["%s%s" % (y, per[i]) for i in range(n)] and (y, step * n) in rev_y and span.get(y) == step * n:
+                regs, months = {}, step * n
                 for q in qs:
                     for reg, v in good_q[q].items():
                         regs[reg] = regs.get(reg, 0.0) + v
@@ -327,8 +353,6 @@ def balance_rows(balance, mode="q", warnings=None):
         tca, tcl, tl, te = g("total_current_assets"), g("total_current_liabilities"), g("total_liabilities"), g("total_equity")
         if tl is None and te is not None:
             tl = ta - te - (g("temporary_equity") or 0)
-        if tl is not None and g("temporary_equity"):
-            tl += g("temporary_equity")   # 夹层权益（可赎回少数股东权益等）在页面上计入非流动负债（未细分），资产负债表才能配平
         recv, inv = g("receivables"), g("inventories")
         oca = tca - cash - (recv or 0) - (inv or 0) if tca is not None and cash is not None else None
         if oca is not None and oca < -max(2.0, abs(tca) * 0.001):
@@ -343,7 +367,7 @@ def balance_rows(balance, mode="q", warnings=None):
             "other_noncurrent_assets": ta - tca if tca is not None else None, "total_assets": ta,
             "short_term_debt": None, "accounts_payable": None, "sales_rebates": None, "other_current_liabilities": tcl, "total_current_liabilities": tcl,
             "long_term_debt": None, "other_noncurrent_liabilities": tl - tcl if tl is not None and tcl is not None else None,
-            "total_liabilities": tl, "total_equity": te, "total_liabilities_equity": ta, "total_debt": g("total_debt"),
+            "total_liabilities": tl, "temporary_equity": g("temporary_equity"), "total_equity": te, "total_liabilities_equity": ta, "total_debt": g("total_debt"),
         }
         out.append({k: (_r(v) if isinstance(v, float) else v) for k, v in row.items()})
     return out
@@ -427,17 +451,32 @@ def company_page(data_dir, co, glossary):
     has_prv = any(r.get(k) is not None for r in pv + pva for k in ("price", "rate", "volume"))
     has_split = any(r.get("us") is not None for r in products)
     has_mz = any(_num(r.get("temporary_equity")) for r in balance)
-    if has_mz:
-        profile["bs_labels"]["other_noncurrent_liabilities"] = "非流动负债（未细分，含长期债务和夹层权益）"
+    # 保留统一表的原生期间，不能把全年或半年的产品销售额平摊到季度。
+    profile["filings"] = company_data(data_dir)
+    cik = co.get("sec_cik")
+    if not cik and co.get("source") == "sec":
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(data_dir))), "state", co["id"], "state.json")
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                cik = json.load(f).get("cik")
+    if str(cik).isdigit():
+        profile["cik"] = str(int(cik))
+    axes = {r.get("axis") for r in segments if _num(r.get("value")) is not None}
+    missing = [x for x in src["missing"] if x != "分产品、分业务和分地区的收入"]
+    missing.extend(name for key, name in (("product", "分产品收入"), ("segment", "业务分部收入"), ("geography", "分地区收入")) if key not in axes)
+    product_note = PRODUCT_NOTE if has_products else ("产品拆分见「财报明细与出处」，保留原报告期间。趋势图显示总营收。" if "product" in axes else NO_PRODUCT_NOTE)
+    if "product" in axes and co.get("source") == "sec":
+        product_note += " 产品中文名只采用已核实的公司用名，其他产品保留申报原名。"
     fy_note = ("财年截至 %d 月，季度和年份都按财年编号（例如 %s 财年第一季度）。" % (profile["fiscal_year_end_month"], "2027")) if fiscal else ""
     eyebrow = "%s · %s · %s财务，金额为%s" % (e(en), e(_listing(co)), "半年度" if mode == "h" else "季度", cname)
     if fiscal:
         eyebrow += " · 财年截至 %d 月" % profile["fiscal_year_end_month"]
     title = '%s <span class="ly-en">%s Financial Dashboard</span>' % (e(_join_zh(zh, "财务看板")), e(en))
     subs = {
+        "filings": "KEEP", "segments-link": "KEEP" if axes else None,
         "eyebrow": eyebrow,
         "title": title,
-        "focus": ('；最大的收入项 <b data-draw="mixname" data-source="mix_p">—</b> 占总营收的 <b data-draw="mixnum" data-k="focus_share" data-source="mix_p">—</b>'
+        "focus": ('；近四季主要收入项 <b data-draw="mixname" data-source="mix_p">—</b> 占总营收的 <b data-draw="mixnum" data-k="focus_share" data-source="mix_p">—</b>'
                   if has_products else None),
         "eps-ng": None,
         "tv-area": '按分组 <span class="ly-en">By group</span>',
@@ -449,11 +488,11 @@ def company_page(data_dir, co, glossary):
         "p-split": "KEEP" if has_split else None,
         "p-us": "KEEP" if has_split else None,
         "p-intl": "KEEP" if has_split else None,
-        "stmt-note": '<span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，' + src["basis"] + '，单位百万美元（每股收益为美元）。点开“营收”可以逐级看到分组和产品。年度视图用公司公布的全年数字；当年未满四个季度时为已公布季度之和，只与上年相同季度之和比较。基数为负时不计算变化率。',
+        "stmt-note": '<span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，' + src["basis"] + '，单位百万美元（每股收益为美元）。收入拆分见「财报明细与出处」。年度视图用公司公布的全年数字；当年未满四个季度时为已公布季度之和，只与上年相同季度之和比较。基数为负时不计算变化率。',
         "ev-note": "取自公司官网新闻稿（GPT 检索、规则核对后收录），所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。",
         "notes": NOTES.format(zh=e(zh), fy_note=fy_note, mz_note=MZ_NOTE if has_mz else "", source=src["notes"].format(zh=e(zh)),
-                              basis=src["basis"], update=src["update"], products=PRODUCT_NOTE if has_products else NO_PRODUCT_NOTE,
-                              missing="".join("<li>%s</li>" % x for x in src["missing"] + ([] if has_products else ["分产品、分业务和分地区的收入"]))),
+                              basis=src["basis"], update=src["update"], products=product_note,
+                              missing="".join("<li>%s</li>" % x for x in missing)),
         "mix": "KEEP" if has_products else None,
         "heat": "KEEP" if has_products else None,
         "products": "KEEP" if has_products else None,
@@ -494,7 +533,7 @@ SOURCES = {
         "notes": "{zh}向美国证监会（SEC）提交的 10-Q、10-K：利润表和资产负债表取自 SEC 的 XBRL 标准科目，分产品（业务）收入和分地区收入取自每份申报的 XBRL 收入附注。第四季度为全年减去前三季度。",
         "basis": "GAAP 口径",
         "footer": "数据来自{zh}向美国证监会（SEC）提交的 10-Q、10-K（XBRL 财务数据）。",
-        "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，四个季度之和 = 全年，各产品之和 = 营收）才写入。",
+        "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税 + 税后单列项目，资产 = 负债 + 夹层权益 + 股东权益，四个季度之和 = 全年，各产品之和 = 营收）才写入。",
         "missing": ["价格、汇率与销量拆分", "分产品的美国与国际拆分", "公司自己公布的非 GAAP 数字"],
     },
     "sec_foreign": {
@@ -502,21 +541,21 @@ SOURCES = {
         "notes": "{zh}向美国证监会（SEC）提交的 20-F 年报和随 6-K 提交的中期报告：利润表、资产负债表和现金流量表取自申报里的 XBRL 标准科目（国际财务报告准则）。下半年为全年减去上半年；按季度申报的公司，第四季度为全年减去前三季度。",
         "basis": "国际财务报告准则口径",
         "footer": "数据来自{zh}向美国证监会（SEC）提交的 20-F 和 6-K（XBRL 财务数据）。",
-        "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，各期之和 = 全年）才写入。",
+        "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税 + 税后单列项目，资产 = 负债 + 夹层权益 + 股东权益，各期之和 = 全年）才写入。",
         "missing": ["分产品、分业务和分地区的收入", "价格、汇率与销量拆分", "公司自己公布的核心（非国际财务报告准则）数字"],
     },
     "sec_release": {
         "notes": "{zh}随 6-K 向美国证监会（SEC）提交的季度业绩公告：程序读出公告里的利润表、资产负债表和现金流量表（年初至今本期与上年同期两列），第二、三、四季度由年初至今相减得出（例如第四季度 = 全年 − 前三季度）。每个全年都和 20-F 年报里的 XBRL 数核对过。",
         "basis": "国际财务报告准则口径",
         "footer": "数据来自{zh}随 6-K 向美国证监会（SEC）提交的季度业绩公告，全年数与 20-F 年报核对。",
-        "update": "每天检查 SEC 的新公告，核对通过（毛利 = 营收 − 营业成本，从营收逐行加到税前利润，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，同一期间在不同公告里一致，全年 = 20-F）才写入。",
+        "update": "每天检查 SEC 的新公告，核对通过（毛利 = 营收 − 营业成本，从营收逐行加到税前利润，净利润 = 税前利润 − 所得税 + 税后单列项目，资产 = 负债 + 夹层权益 + 股东权益，同一期间在不同公告里一致，全年 = 20-F）才写入。",
         "missing": ["分产品、分业务和分地区的收入", "价格、汇率与销量拆分", "公司自己公布的核心（非国际财务报告准则）数字"],
     },
     "sec_foreign_us": {
         "notes": "{zh}向美国证监会（SEC）提交的 20-F 年报和随 6-K 提交的中期报告：利润表、资产负债表和现金流量表取自申报里的 XBRL 标准科目（美国公认会计准则）。下半年为全年减去上半年。",
         "basis": "GAAP 口径",
         "footer": "数据来自{zh}向美国证监会（SEC）提交的 20-F 和 6-K（XBRL 财务数据）。",
-        "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税，资产 = 负债 + 权益，上半年 + 下半年 = 全年）才写入。",
+        "update": "每天检查 SEC 的新申报，核对通过（毛利 = 营收 − 营业成本，净利润 = 税前利润 − 所得税 + 税后单列项目，资产 = 负债 + 夹层权益 + 股东权益，上半年 + 下半年 = 全年）才写入。",
         "missing": ["分产品、分业务和分地区的收入", "价格、汇率与销量拆分", "公司自己公布的非 GAAP 数字"],
     },
     "cninfo": {
@@ -543,7 +582,7 @@ NOTES = """<summary>数据来源与口径</summary>
       <dt>口径</dt><dd>金额为{basis}、百万美元；“亿美元”是换算后的显示单位。{fy_note}</dd>
       <dt>分组与产品</dt><dd>{products}</dd>
       <dt>其他营业费用</dt><dd>毛利减去研发、销售管理、外购在研和营业利润后的差额，由营业利润倒算得出，通常包括无形资产摊销、减值和重组费用。其他收支净额为税前利润减营业利润。</dd>
-      <dt>年度口径</dt><dd>利润表用公司公布的全年数字；当年未满一年时，把已公布的期间相加得到年初至今，只与上年相同期间之和比较（相加得出的数字没有每股收益）。</dd>
+      <dt>年度口径</dt><dd>利润表用公司公布的全年数字；当年未满一年时，把已公布的期间相加得到年初至今，只与上年相同期间之和比较（每股收益只取相同期间原表，不按季度相加）。</dd>
       <dt>资产负债表</dt><dd>只取现金及短期投资、应收账款、存货、流动资产和流动负债合计、总资产、总负债、债务合计和股东权益这几项；其余部分归入“其他流动资产”和“未细分”的非流动资产、流动负债、非流动负债，由合计数相减得出。有息负债取债务合计。{mz_note}</dd>
       <dt>现金流量</dt><dd>经营现金流、资本开支、自由现金流、分红和回购取自统一格式的现金流量表（来源同上），单季（半年）由年初至今相减得出。</dd>
       <dt data-co="fund-dt">现金与资金</dt><dd data-co="fund-dd">资金层（仓库 agent/funding，每个工作日）计算可用资金、月消耗、现金跑道和分级；美股 10-K / 10-Q 申报人另读 SEC 的 XBRL 财务数据和申报正文（公司指引原话、持续经营存疑、报表日后到账的融资、融资申报、股本变化），其余公司的现金与经营现金流取自本看板的报表。分级规则见“现金与资金”卡片。</dd>
@@ -560,7 +599,7 @@ NOTES = """<summary>数据来源与口径</summary>
     </ul>"""
 
 
-MZ_NOTE = "这家公司有夹层权益（可赎回少数股东权益、上市前的可转换优先股等，列在负债和权益之间），页面上计入非流动负债（未细分）。"
+MZ_NOTE = "这家公司有夹层权益（可赎回少数股东权益、上市前的可转换优先股等，列在负债和权益之间），单独列示，不计入负债合计和资产负债率。"
 
 
 def _element_span(s, key):

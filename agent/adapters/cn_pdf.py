@@ -977,7 +977,7 @@ GUARD = {
     "gross_profit": (r"毛利|gross (?:profit|loss)", None),
     "rnd": (r"研发|研究|research|r&d|development", None),
     "sga": (r"销售|管理|selling|marketing|distribution|administrative|general", r"研发|research|财务|finance|cost of"),
-    "operating_income": (r"营业利润|营业亏损|operating \(?(?:profit|loss|income)|(?:profit|loss) from operations", r"before|税前"),
+    "operating_income": (r"营业利润|营业亏损|operating \(?(?:profit|loss|income)|(?:profit|loss|profit/\(loss\)|\(loss\)/profit) from operations", r"before|税前"),
     "pretax_income": (r"利润总额|亏损总额|before (?:income )?tax", None),
     "income_tax": (r"所得税|income tax|taxation|tax (?:expense|credit)", r"before|税前|利润总额"),
     "net_income": (r"净利润|净亏损|(?:profit|loss)\)?\s*for the (?:period|year)|net (?:profit|income|loss)|(?:profit|loss)\)? after tax",
@@ -1213,7 +1213,8 @@ def check_income(st, m, vals, scale, style):
                 v["income_tax"] = -first
                 probs.append("所得税的正负号与报表格式不一致（%s）" % tag)
             elif _discontinued_explains(lines, col, scale, v["pretax_income"] - first, v["net_income"], step):
-                v["income_tax"] = None   # 差额恰好是报表里列出的终止经营损益：所得税留空（统一格式没有放税后项目的列）
+                # 保留模型对照缓存的历史口径。导出时 _separate_discontinued 另核对税额和税后单列项目。
+                v["income_tax"] = None
             else:
                 probs.append("净利润 ≠ 税前利润 − 所得税（%s：%.3f − %.3f ≠ %.3f）" % (tag, v["pretax_income"], first, v["net_income"]))
         elif m.get("income_tax") is None and None not in (v.get("pretax_income"), v.get("net_income")):
@@ -1756,6 +1757,9 @@ def finish_record(rec, company, ctx, records):
     if used:
         how.append("沿用 %s 的对照（版式相同）" % "、".join(sorted(used)))
     if need:
+        if isinstance(ctx, _NoGPT):
+            # 离线回测只用已通过的对照，不能消费待处理的回答文件。
+            raise NeedGPT("已保存的对照不足以重放这份报告")
         from ..core import llmq
         asker = _Asker(ctx, company["id"], "mapping-%s" % rec["doc"])      # GPT 能用问 GPT，不能用就排队等 Claude 会话回答
         sub = {k: stmts[k] for k in need}
@@ -1938,6 +1942,115 @@ def _fmt(x):
     return "%.2f" % x
 
 
+def _supplement(rec):
+    """在生成统一格式前，按已核对的同一张表、同一列补漏。保留原始对照和缓存供回测。
+
+    只认唯一的明确行名或两列都由明细、合计共同证实的小计，不跨报告拼数。
+    两列都要重新通过原核对，已有数字必须完全一致，才采用新增项。
+    """
+    unit = rec.get("unit") or {}
+    if rec.get("status") != "ok" or not unit.get("scale") or not rec.get("statements") or not rec.get("mapping"):
+        return rec
+    values = dict(rec["values"])
+    for kind, st in load_statements(rec).items():
+        if kind not in values:
+            continue
+        original = values[kind]
+        mapping = dict(rec["mapping"].get(kind) or {})
+        lines = st["lines"]
+        labels = [" ".join(l["label"].lower().split()) for l in lines]
+        used = {i for ids in mapping.values() if isinstance(ids, list) for i in ids}
+
+        def add(field, pattern):
+            ids = [i for i, lab in enumerate(labels) if re.fullmatch(pattern, lab)]
+            if len(ids) == 1 and not mapping.get(field) and ids[0] not in used and not guard_problem(field, lines[ids[0]]):
+                mapping[field] = ids
+
+        if kind == "income" and rec["style"] == "ifrs":
+            if not mapping.get("operating_income"):
+                add("operating_income", r"(?:profit|loss|profit/\(loss\)|\(loss\)/profit) from operations|operating (?:profit|income|loss)")
+                if mapping.get("operating_income") and not (mapping.get("revenue") and mapping.get("pretax_income")
+                                                            and mapping["revenue"][0] < mapping["operating_income"][0] < mapping["pretax_income"][0]):
+                    del mapping["operating_income"]
+            if not mapping.get("eps_diluted"):
+                # 不把 basic 单独当作 diluted。SEC 公告统一到主币种，PDF 另须明确每股单位。
+                add("eps_diluted", r"basic and diluted (?:loss|earnings) per share|(?:loss|earnings) per share [–—-] basic and diluted \((?:usd|rmb|hk\$)\)")
+                ids = mapping.get("eps_diluted")
+                if ids and not (_eps_in_main_unit(st, ids) or st.get("eps_cents") or rec.get("url", "").endswith((".htm", ".html"))):
+                    del mapping["eps_diluted"]
+            if not mapping.get("operating_income") and mapping.get("pretax_income") and labels.count("total segment operating profit") == 1:
+                # 合计分部营业利润只有在两列各自加上财务收支就等于合并税前利润时，才也是合并营业利润。
+                i = labels.index("total segment operating profit")
+                j = mapping["pretax_income"][0]
+                if (j >= 2 and labels[j-2:j] == ["financial income", "financial expenses"] and i not in used
+                        and _subtotal(st, j, [i, j-2, j-1])):
+                    mapping["operating_income"] = [i]
+        elif kind == "balance" and not mapping.get("total_current_assets"):
+            # 双语表换行可能把流动资产小计误标为上一条的行名。只认总资产前的打印小计，
+            # 且必须同时等于流动资产各行之和、总资产减非流动资产小计。
+            totals = mapping.get("total_assets", [])
+            nc = [i for i, lab in enumerate(labels) if lab.startswith("[小计] non-current assets")]
+            if len(nc) == len(totals) == 1:
+                start, end = nc[0] + 1, totals[0] - 1
+                if (start < end and end not in used and labels[end].startswith("[小计]")
+                        and lines[start]["section"].lower().startswith("current assets")
+                        and _subtotal(st, end, range(start, end)) and _subtotal(st, end + 1, [start - 1, end])):
+                    mapping["total_current_assets"] = [end]
+        elif kind == "cashflow" and rec["style"] == "cas" and not mapping.get("capex"):
+            # 购建长期资产一行在“其他长”处换页，且是投资活动唯一的流出项。
+            for i in range(1, len(lines) - 1):
+                if ([cas_core(x) for x in labels[i-1:i+2]] == ["投资活动现金流入小计", "购建固定资产、无形资产和其他长", "投资活动现金流出小计"]
+                        and i not in used and _subtotal(st, i + 1, [i])):
+                    mapping["capex"] = [i]
+
+        tax_gap = kind == "income" and mapping.get("income_tax") and any(v.get("income_tax") is None for v in original.values())
+        if not tax_gap and mapping == rec["mapping"].get(kind):
+            continue
+        trial, probs, _ = evaluate({"period_end_year": int(rec["period_end"][:4])}, {kind: st}, {kind: mapping}, unit, rec["style"])
+        if probs or any(v is not None and trial[kind][col].get(f) != v
+                        for col, old in original.items() for f, v in old.items()):
+            continue
+        if tax_gap:
+            _separate_discontinued(st, mapping, trial["income"], unit["scale"], rec["style"])
+        additions = {f for f, ids in mapping.items() if ids and not rec["mapping"][kind].get(f)}
+        if tax_gap:
+            additions.update(("income_tax", "after_tax_items"))
+        values[kind] = {col: dict(old, **{f: trial[kind][col][f] for f in additions
+                                         if old.get(f) is None and trial[kind][col].get(f) is not None})
+                        for col, old in original.items()}
+    return dict(rec, values=values)
+
+
+def _subtotal(st, total, parts):
+    for col in (0, 1):
+        t = line_value(st["lines"][total], col)
+        xs = [line_value(st["lines"][i], col) for i in parts]
+        if t is None or None in xs or abs(t - sum(xs)) > _tol(len(xs), _step(st)):
+            return False
+    return True
+
+
+def _separate_discontinued(st, mapping, vals, scale, style):
+    """旧版缓存遇终止经营时税额为空。只取税后、合并净利润之前单列的终止经营损益，不取归属拆分。"""
+    ids = mapping["income_tax"]
+    net = mapping.get("net_income")
+    if len(ids) != 1 or not net:
+        return
+    lines = st["lines"]
+    disc = [l for l in lines[ids[0] + 1:net[0]] if _DISCONTINUED.search(l["label"])]
+    if len(disc) != 1:
+        return
+    for col, name in enumerate(("cur", "prior")):
+        v = vals[name]
+        tax = line_value(lines[ids[0]], col)
+        item = line_value(disc[0], col)
+        if v.get("income_tax") is not None or None in (tax, item, v.get("pretax_income"), v.get("net_income")):
+            continue
+        tax *= scale if style == "cas" else -scale
+        if abs(v["pretax_income"] - tax + item * scale - v["net_income"]) <= _tol(4, _step(st) * scale):
+            v.update(income_tax=tax, after_tax_items=item * scale)
+
+
 def build_rows(records, company, market):
     """所有核对通过的报告 → 统一格式的行（income / balance / cashflow；收入构成本阶段不做）。"""
     fye = company.get("fiscal_year_end_month", 12)
@@ -1993,6 +2106,12 @@ def build_rows(records, company, market):
                 if ga and gb:
                     vals = {f: (None if f in NOT_ADDITIVE or ga[0].get(f) is None or gb[0].get(f) is None else ga[0][f] - gb[0][f])
                             for f in FIELDS[kind]}
+                    if kind == "income" and any(x[0].get("after_tax_items") is not None for x in (ga, gb)):
+                        # 某期只列持续经营、另一期重新划分了终止经营时，不把缺少的税后项目当作零。
+                        if all(x[0].get("after_tax_items") is not None for x in (ga, gb)) and vals["income_tax"] is not None:
+                            vals["after_tax_items"] = ga[0]["after_tax_items"] - gb[0]["after_tax_items"]
+                        else:
+                            vals["income_tax"] = None
                     row(fp, a - b, span_end(fy, b, fye) + dt.timedelta(days=1), span_end(fy, a, fye), vals, "derived",
                         "%s − %s" % (_src(ga[1], a, fy), _src(gb[1], b, fy)))
     for pe, (r, col) in sorted(bal.items()):
@@ -2019,6 +2138,8 @@ def _r(x):
 def _unified(kind, v):
     if kind == "income":
         out = {f: _r(v.get(f)) for f in INCOME_FIELDS}
+        if v.get("after_tax_items") is not None:
+            out["after_tax_items"] = _r(v["after_tax_items"])
         out.update(acquired_iprd=None, shares_diluted=None)
         if out.get("gross_profit") is None and None not in (out.get("revenue"), out.get("cost_of_sales")):
             out["gross_profit"] = _r(out["revenue"] - out["cost_of_sales"])
@@ -2206,7 +2327,8 @@ def add_segments(rows, records, company, ctx, res):
 def prefer_reports(records):
     """同一期间有通过核对的完整报告时，业绩公告是它的摘要：报告里也有的表不参与跨报告比对和取数（荣昌生物 2023 年中期公告
     有排印错误，归母净利润少了括号；报告是对的）。报告里没有的表（例如报告的资产负债表没读出来）仍然用公告的。
-    每日更新（finish）和回测、核对（recheck、check_company）都用它，data/ 才能由存下的报告原样重新得出。"""
+    逐表选定文件后才用 _supplement 复核同一文件内的缺项。每日更新（finish）和回测、核对
+    （recheck、check_company）都走这一步，data/ 才能由存下的报告原样重新得出。"""
     rep_kinds = {}
     for r in records.values():
         if r.get("status") == "ok" and r.get("kind") == "report":
@@ -2219,7 +2341,7 @@ def prefer_reports(records):
             if not keep:
                 continue
             r = dict(r, values=keep)
-        trimmed[k] = r
+        trimmed[k] = _supplement(r)
     return trimmed
 
 
@@ -2230,6 +2352,17 @@ def recheck(company, ctx, source):
     if not records:
         res.skipped = "还没有处理过任何报告"
         return res
+    recheck_records(company, ctx, records, res)
+    rows = build_rows(prefer_reports(records), company, source.MARKET)
+    from ..core.store import UnifiedStore
+    st = UnifiedStore(ctx.data_dir(company["id"]))
+    mism = compare_rows(rows, st.rows)
+    res.check("data/ 里的数与报告一致", not mism, "；".join(mism[:8]))
+    return res
+
+
+def recheck_records(company, ctx, records, res):
+    """离线复核所有已通过的报告。不能重放的对照须报错，避免回填时漏检。"""
     diffs = []
     for doc, rec in sorted(records.items()):
         if rec.get("status") != "ok":
@@ -2238,7 +2371,8 @@ def recheck(company, ctx, source):
         tmp["check_version"] = None
         try:
             new = finish_record(tmp, company, _NoGPT(ctx), {k: v for k, v in records.items() if k != doc})
-        except NeedGPT:
+        except NeedGPT as e:
+            res.check("%s 重新核对" % rec["title"], False, str(e))
             continue
         if new.get("status") != "ok":
             res.check("%s 重新核对" % rec["title"], False, "；".join(new.get("problems", [])[:5]))
@@ -2250,12 +2384,6 @@ def recheck(company, ctx, source):
                     if (a is None) != (b is None) or (a is not None and abs(a - b) > 1e-6):
                         diffs.append("%s %s %s %s：%s → %s" % (rec["title"], kind, col, f, a, b))
     res.check("按现在的规则重新核对，结果与存下的一致", not diffs, "；".join(diffs[:8]))
-    rows = build_rows(prefer_reports(records), company, source.MARKET)
-    from ..core.store import UnifiedStore
-    st = UnifiedStore(ctx.data_dir(company["id"]))
-    mism = compare_rows(rows, st.rows)
-    res.check("data/ 里的数与报告一致", not mism, "；".join(mism[:8]))
-    return res
 
 
 class _Asker:

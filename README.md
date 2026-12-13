@@ -9,6 +9,7 @@
 
 - **网址**：https://youthme2026-6666.github.io/pharma-dashboard/
 - **当前进度**：哪些公司已上线、接入中或待接入，以网站首页为准。
+- [2026 年 12 月 12 日财报核查报告和明细](docs/finance-audit/2026-12-12/README.md)
 
 ## 网站上的模块
 

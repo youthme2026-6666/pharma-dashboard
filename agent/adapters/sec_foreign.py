@@ -354,7 +354,7 @@ def build_statements(facts, first_year=2021, overrides=None):
     if other_rev:
         notes.append("利润表分列产品销售净额和其他收入、毛利按两者之和计算的期间，营收取两者之和（总收入）：%s" % "、".join(other_rev))
     if after_tax:
-        notes.append("净利润含终止经营等税后项目、不等于“税前利润 − 所得税”的期间，所得税留空：%s" % "、".join(after_tax))
+        notes.append("已保留所得税并单列核实的税后项目：%s" % "、".join(after_tax))
     later = [str(y) for y, v in sorted(vint.items()) if v == "latest"]
     if later:
         notes.append("%s 财年：年初至今取最新申报（含以后申报里的重述），全年取它之后的第一份 20-F" % "、".join(later))
@@ -479,7 +479,10 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
             added.append("%s %s（%s）" % (fl["form"], fl["accn"], fl["filed"]))
     known = sorted(facts.filings)
     have_data = os.path.exists(os.path.join(ctx.data_dir(co["id"]), "income.csv"))
+    from ..core import llmq
+    answered = llmq.has_answers(os.path.dirname(ctx.state_dir("_")), co["id"], ("labels-",))
     if (run.state.get("foreign_filings") == known and run.state.get("code_hash") == code_hash and have_data
+            and not run.state.get("retry_segments") and not answered
             and not force and run.state.get("cadence") != "y"):      # 季度数来自业绩公告的公司每次都看有没有新公告
         res.notes.append(("SEC", ["没有新的 20-F/6-K"]))
         run.state["last_check"] = ctx.today.isoformat()
@@ -489,11 +492,16 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
     built = build_statements(facts, first_year, run.state.get("mapping"))
     rows, tols = F.split_tol(built.rows)
     rows["segments"] = []
+    run.state.pop("retry_segments", None)
     try:
         rows["segments"], seg_lines = foreign_segments(run, facts, built, cur, first_year, rows["income"], res)
     except Exception as e:  # noqa: BLE001 —— 收入构成拆不出来不影响三张表
         seg_lines = ["收入构成没有拆：%s: %s" % (type(e).__name__, e)]
         res.warnings.append(seg_lines[0])
+        run.state["retry_segments"] = True
+        # 网络或解析偶发失败时保留上次已核对的拆分，禁止用空表覆盖。
+        from ..core.store import UnifiedStore
+        rows["segments"] = UnifiedStore(ctx.data_dir(co["id"])).rows["segments"]
     for name in ("income", "balance", "cashflow"):
         probs = S.problems(name, rows[name])
         res.check("统一格式核对：%s" % name, not probs, "；".join(probs[:6]))
@@ -518,15 +526,27 @@ def build(run, first_year, res, write_state=True, force=False, code_hash=""):
         res.notes.append(("没有披露（留空）", ["%s：XBRL 里没有对应的标准科目" % "、".join(empty)]))
     run.state.update(code_hash=code_hash, last_check=ctx.today.isoformat(), foreign_filings=known, taxonomy=tax,
                      cadence=built.cadence, periods=len(built.rows["income"]))
-    if write_state:
-        run.save()
     run.tols = tols
     res._run = run
     if needs_interim(built):
         if not write_state:
             res.skipped = "只有 20-F 全年数；季度数来自业绩公告（回测不读公告）"
             return None
-        return from_releases(co, ctx, res, rows)
+        # 6-K 公告发现需要先读 CIK；只保存身份、申报类型，不提前标记解析及写入成功。
+        st = ctx.load_state(co["id"])
+        st.update({k: run.state[k] for k in ("cik", "ticker", "form_type", "taxonomy", "cadence")})
+        ctx.save_state(co["id"], st)
+        rows = from_releases(co, ctx, res, rows)
+        if not rows:
+            return None
+        st = ctx.load_state(co["id"])
+        run.state.update({k: st[k] for k in ("documents", "source") if k in st})
+    if run.state.get("retry_segments"):
+        from .sec import check_segments
+        probs = check_segments(rows["segments"], rows["income"])
+        res.check("暂用的收入构成与本次营收一致", not probs, "；".join(probs[:6]))
+    if write_state and res.ok:
+        res.on_applied = run.save
     return rows
 
 
@@ -561,6 +581,7 @@ def foreign_segments(run, facts, built, cur, first_year, income, res):
         done[fl["accn"]] = ext
         n += 1
     if failed:
+        run.state["retry_segments"] = True
         res.warnings.append("收入构成有 %d 份申报这次没下载成功，下次再拆：%s" % (len(failed), "；".join(failed[:3])))
     seg_rows, seg_notes, seg_probs = A.build_segments(built, run.seg, cur)
     if seg_rows:

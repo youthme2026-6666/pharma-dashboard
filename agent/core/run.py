@@ -24,6 +24,7 @@ from ..pipeline import tasks as T
 from ..pipeline.gpt import GPT
 from ..pipeline.sec import SEC, SecError
 from . import registry as RG
+from .coverage import financial_gaps
 from .report import RunReport
 from .site import build as build_site
 from .store import UnifiedStore, write_meta
@@ -42,7 +43,8 @@ META_COLS = {"fiscal_year", "fiscal_period", "period_start", "period_end", "mont
 
 
 CORE_COLS = {"revenue", "cost_of_sales", "gross_profit", "operating_income", "net_income", "net_income_parent",
-             "total_assets", "total_liabilities", "total_equity", "cash_and_sti", "cfo"}
+             "pretax_income", "income_tax", "after_tax_items", "total_current_assets", "total_assets", "total_liabilities",
+             "temporary_equity", "total_equity", "cash_and_sti", "cfo", "capex", "fcf"}
 
 
 def shrinkage(before, after):
@@ -67,6 +69,14 @@ def shrinkage(before, after):
             out.append("%s 有 %d 个核心格子由有数变空（%s）" % (n, len(hard), "、".join(sorted(hard)[:4])))
         if light:
             soft.append("%s 有 %d 个格子由有数变空（%s）" % (n, len(light), "、".join(sorted(light)[:4])))
+    # 分部重命名或拆细时成员键可变，但同一期间的整个方向不能悄悄消失。
+    def axes(tables):
+        return {(str(r["fiscal_year"]), r["fiscal_period"], r["axis"]) for r in tables.get("segments", [])
+                if r.get("value") not in ("", None)}
+
+    missing = sorted(axes(before) - axes(after))
+    if missing:
+        out.append("收入拆分少了 %d 组（%s）" % (len(missing), "、".join(" ".join(k) for k in missing[:4])))
     return out, soft
 
 
@@ -76,7 +86,7 @@ def apply(co, res, ctx):
         return
     d = ctx.data_dir(co["id"])
     st = UnifiedStore(d)
-    before = {n: [dict(r) for r in st.rows[n]] for n in SHRINK_FILES}
+    before = {n: [dict(r) for r in st.rows[n]] for n in SHRINK_FILES + ("segments",)}
     for name, rows in res.rows.items():
         (st.replace if res.replace else st.upsert)(name, rows)
     probs = st.problems()
@@ -100,6 +110,10 @@ def apply(co, res, ctx):
     if write_meta(d, meta):
         changed.append("meta")
     res.changed += ["统一格式 %s" % c for c in changed]
+    # 解析器版本和已处理的申报清单要与真正写入的数据一致。核对、缺失拦截或写入失败时保留旧版本，下次重试。
+    on_applied = getattr(res, "on_applied", None)
+    if on_applied:
+        on_applied()
 
 
 def _usage_delta(gpt, before):
@@ -223,6 +237,16 @@ def main(argv=None, root=None):
                 "排队等 Claude 回答 %d 个%s，已回答待用 %d 个" % (len(waiting), "（%s）" % "、".join("%s %d" % kv for kv in sorted(kinds.items())) if kinds else "",
                                                      len(asks) - len(waiting))])
             report.section("GPT 预算", ["本月已用约 %.2f 美元，上限 %.0f 美元" % (ctx.budget.spent(), ctx.budget.limit)])
+    if args.mode in ("auto", "check") and not args.company and not probs:
+        try:
+            gaps = financial_gaps(root)
+            p1 = sum(g["priority"] == "P1" for g in gaps)
+            report.section("财报字段待核", [
+                "表内有核对线索 %d 格，上年同期有值、本期为空 %d 格。仅供复查，不自动填值。" % (p1, len(gaps) - p1),
+                "逐项出处可用 `python -m agent.core.coverage --gaps-csv gaps.csv` 导出。" if gaps else "",
+            ])
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            report.warning("财报空值巡检未完成，需复核输入文件（%s）" % exc)
     if args.mode in ("auto", "site") and not probs:
         info = build_site(root, os.path.join(root, "_site"), reg, today.isoformat())
         report.section("网页", ["已生成 %d 个页面（共 %.0f KB）" % (len(info["pages"]), info["bytes"] / 1024)] + ["提醒：" + p for p in info.get("problems", [])])

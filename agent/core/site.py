@@ -23,6 +23,7 @@ from . import pages as PG
 from .pagedata import company_page
 from . import funds as FD
 from .store import UnifiedStore
+from .segment_names import copy_download
 
 CURRENCY_YI = {"USD": "亿美元", "CNY": "亿元", "HKD": "亿港元", "EUR": "亿欧元", "GBP": "亿英镑", "DKK": "亿丹麦克朗", "CHF": "亿瑞士法郎", "JPY": "亿日元"}
 STATUS = {"active": ("已上线", "Live"), "onboarding": ("接入中", "Onboarding"), "planned": ("待接入", "Planned"), "paused": ("暂停", "Paused")}
@@ -51,18 +52,17 @@ def summary(data_root, co):
     if not os.path.exists(os.path.join(d, "income.csv")):
         return None
     rows = UnifiedStore(d).rows["income"]
-    for months in (3, 6, 12):
-        rs = sorted((r for r in rows if _f(r["months"]) == months), key=lambda r: r["period_end"])
-        if rs:
-            break
-    else:
+    rs = [r for r in rows if _f(r["months"]) in (3, 6, 12)]
+    if not rs:
         return None
-    cur = rs[-1]
+    cur = max(rs, key=lambda r: (r["period_end"], -_f(r["months"])))
     prior = next((r for r in rs if r["fiscal_period"] == cur["fiscal_period"] and str(int(cur["fiscal_year"]) - 1) == str(r["fiscal_year"])), None)
     rev = _f(cur["revenue"])
     out = {"period": "%s %s" % (cur["fiscal_year"], cur["fiscal_period"]), "period_end": cur["period_end"], "currency": cur["currency"],
-           "revenue": rev, "yoy": (rev / _f(prior["revenue"]) - 1) if rev is not None and prior and _f(prior["revenue"]) else None}
+           "revenue": rev, "yoy": (rev / _f(prior["revenue"]) - 1) if rev is not None and prior and (_f(prior["revenue"]) or 0) > 0 else None}
     gp, oi = _f(cur.get("gross_profit")), _f(cur.get("operating_income"))
+    if gp is None and rev is not None and _f(cur.get("cost_of_sales")) is not None:
+        gp = rev - _f(cur["cost_of_sales"])
     out["gross_margin"] = gp / rev if gp is not None and rev else None
     out["op_margin"] = oi / rev if oi is not None and rev else None
     out["op_margin_nm"] = out["op_margin"] is not None and abs(out["op_margin"]) > OP_MARGIN_CAP
@@ -184,7 +184,7 @@ def build(root, out_dir, reg, updated, data_root=None):
         os.makedirs(dl, exist_ok=True)
         for fn in ("income.csv", "balance.csv", "cashflow.csv", "segments.csv", "events.json", "meta.json"):
             if os.path.exists(os.path.join(src, fn)):
-                shutil.copy(os.path.join(src, fn), os.path.join(dl, fn))
+                copy_download(os.path.join(src, fn), os.path.join(dl, fn))
     features = []
     try:
         doc = PG.render_compare(root, reg, data_root, glossary, updated, currency_yi, {cid: "../c/%s/" % cid for cid in linked})

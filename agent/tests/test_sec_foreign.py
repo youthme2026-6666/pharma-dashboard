@@ -1,7 +1,9 @@
 """外国发行人（20-F/6-K）适配器：节奏判断、推算期间、IFRS 的两条恒等关系、币种、补申报。不访问网络。"""
 import os
 import sys
+import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -110,6 +112,50 @@ class HalfYear(unittest.TestCase):
         b = G.build_statements(G.Facts(cf, "ifrs-full", "EUR"), 2024)
         self.assertEqual(b.cadence, "y")
         self.assertTrue(G.needs_interim(b))
+
+    def test_segments_retry_preserves_previous_data_and_waits_for_apply(self):
+        from agent.adapters import sec
+        from agent.adapters.base import Context, Result
+        from agent.core.run import apply
+        from agent.core.store import UnifiedStore
+        co = dict(id="test", currency="EUR", source="sec", name_en="Test SE", name_zh="测试")
+        prior = dict(fiscal_year="2025", fiscal_period="FY", period_end="2025-12-31", months=12,
+                     axis="product", member="Example", name_en="Example", value=2420, currency="EUR",
+                     unit="millions", basis="reported", source="SEC 20-F a-fy25")
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = Context(tmp, {})
+            store = UnifiedStore(ctx.data_dir("test"))
+            store.upsert("segments", [prior])
+            store.save()
+            client = Mock()
+            client.json.return_value = half_year_company()
+
+            def build():
+                res = Result("test")
+                reader = sec.Run(co, ctx, client, res)
+                reader.subs, reader.info = {}, {"cik": "1", "name": "Test SE"}
+                res.rows = G.build(reader, 2024, res, code_hash="changed")
+                res.replace = True
+                return res
+
+            with patch.object(G, "foreign_segments", side_effect=RuntimeError("暂时不可用")):
+                res = build()
+            self.assertEqual(ctx.load_state("test"), {})
+            self.assertTrue(res.ok)
+            self.assertEqual(res.rows["segments"], store.rows["segments"])
+            apply(co, res, ctx)
+            self.assertTrue(ctx.load_state("test")["retry_segments"])
+            with patch.object(G, "foreign_segments", return_value=([prior], [])) as get_segments:
+                good = build()
+                self.assertTrue(good.rows)
+                apply(co, good, ctx)
+                self.assertNotIn("retry_segments", ctx.load_state("test"))
+                self.assertIsNone(build().rows)
+                get_segments.assert_called_once()
+                # 申报不变时也要消费新到的 20-F 分组答案。
+                ctx.save_state("test", {"data": {}}, "llm/labels-0.answer.json")
+                self.assertTrue(build().rows)
+                self.assertEqual(get_segments.call_count, 2)
 
 
 class Quarterly(unittest.TestCase):

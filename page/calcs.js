@@ -72,7 +72,7 @@ dash.calc('area_p', {
     const quarters = [...totals.keys()].sort(), areas = [...new Set(product_revenue.map((r) => r.area))];
     const r1 = (x) => Math.round(x * 10) / 10, r4 = (x) => Math.round(x * 10000) / 10000;
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
-    const prevQ = (q) => (q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
+    const prevQ = (q) => (q.endsWith('H1') ? Number(q.slice(0, 4)) - 1 + 'H2' : q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
     const rate = (t, b) => (b != null && b > 0 && t >= 0 ? r4(t / b - 1) : null);
     const out = [];
     for (const q of quarters) for (const area of areas) {
@@ -156,7 +156,7 @@ dash.calc('product_p', {
     const quarters = [...totals.keys()].sort();
     const r1 = (x) => Math.round(x * 10) / 10, r4 = (x) => Math.round(x * 10000) / 10000;
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
-    const prevQ = (q) => (q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
+    const prevQ = (q) => (q.endsWith('H1') ? Number(q.slice(0, 4)) - 1 + 'H2' : q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
     const rate = (t, p) => (p != null && p > 0 && t >= 0 ? r4(t / p - 1) : null);
     const out = product_revenue.map((r) => {
       const t = Number(r.total), py = byKey.get(`${lastYear(r.quarter)}|${r.product}`), pq = byKey.get(`${prevQ(r.quarter)}|${r.product}`);
@@ -264,7 +264,11 @@ dash.calc('cost_flow', {
         items.splice(6, 0, ['other_opex', oo > 0 ? oo : 0]);
         if (oo < 0) items[items.length - 1][1] += -oo;
       }
-      items.forEach(([item, amount], order) => out.push({ period, kind, item, order, amount: Math.round(amount * 10) / 10, share: Math.round((amount / revenue) * 10000) / 10000 }));
+      if (r.after_tax_items != null && r.after_tax_items !== '') items.push(['after_tax_items', v('after_tax_items')]);
+      items.forEach(([item, amount], order) => {
+        if (!['other_expense', 'other_income'].includes(item) && (r[item] == null || r[item] === '')) return;
+        out.push({ period, kind, item, order, amount: Math.round(amount * 10) / 10, share: revenue ? Math.round((amount / revenue) * 10000) / 10000 : null });
+      });
     };
     income_statement.forEach((r) => add(r.quarter, 'q', r));
     const months = new Map();
@@ -279,9 +283,9 @@ dash.calc('is_lines', {
   description: '利润表每一行在每个季度和年度的金额（百万美元，每股收益为美元）、占营收的比例，以及与去年同期（年度为上年相同月数）、上一季度相比的变化率；基数为负时不计算变化率。',
   inputs: ['income_statement', 'income_annual'],
   fn: (income_statement, income_annual) => {
-    const lines = ['revenue', 'cost_of_sales', 'gross_margin', 'rnd', 'msa', 'acquired_iprd', 'impairment_restructuring', 'other_opex', 'operating_income', 'other_net', 'pretax_income', 'income_tax', 'net_income', 'eps_diluted', 'ng_gross_margin', 'ng_operating_income', 'ng_net_income', 'ng_eps_diluted'];
+    const lines = ['revenue', 'cost_of_sales', 'gross_margin', 'rnd', 'msa', 'acquired_iprd', 'impairment_restructuring', 'other_opex', 'operating_income', 'other_net', 'pretax_income', 'income_tax', 'after_tax_items', 'net_income', 'eps_diluted', 'ng_gross_margin', 'ng_operating_income', 'ng_net_income', 'ng_eps_diluted'];
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
-    const prevQ = (q) => (q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
+    const prevQ = (q) => (q.endsWith('H1') ? Number(q.slice(0, 4)) - 1 + 'H2' : q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
     const r4 = (x) => Math.round(x * 10000) / 10000;
     const rate = (v, base) => {
       const b = base == null || base === '' ? null : Number(base);
@@ -292,7 +296,7 @@ dash.calc('is_lines', {
       for (const line of lines) {
         if (r[line] === '' || r[line] == null) continue;
         const v = Number(r[line]);
-        out.push({ period, kind, line, value: v, pct_rev: line.includes('eps') ? null : r4(v / Number(r.revenue)), yoy: py ? rate(v, py[line]) : null, qoq: pq ? rate(v, pq[line]) : null });
+        out.push({ period, kind, line, value: v, pct_rev: line.includes('eps') || !Number(r.revenue) ? null : r4(v / Number(r.revenue)), yoy: py ? rate(v, py[line]) : null, qoq: pq ? rate(v, pq[line]) : null });
       }
     };
     const qBy = new Map(income_statement.map((r) => [r.quarter, r]));
@@ -354,14 +358,14 @@ dash.calc('bs_lines', {
   description: '资产负债表各项在每个季度末（年度取年末，当年未满四个季度时取最近一个季度末）的金额（百万美元）、占总资产的比例，以及与去年同期、上一季度末相比的变化率；非流动资产、非流动负债由合计数相减得出。公司没有单独披露的项目不列出。',
   inputs: ['balance_sheet'],
   fn: (balance_sheet) => {
-    const lines = ['cash_and_sti', 'accounts_receivable', 'inventories', 'other_current_assets', 'total_current_assets', 'investments', 'goodwill_intangibles', 'ppe', 'other_noncurrent_assets', 'noncurrent_assets', 'total_assets', 'short_term_debt', 'accounts_payable', 'sales_rebates', 'other_current_liabilities', 'total_current_liabilities', 'long_term_debt', 'other_noncurrent_liabilities', 'noncurrent_liabilities', 'total_liabilities', 'total_equity', 'total_liabilities_equity'];
+    const lines = ['cash_and_sti', 'accounts_receivable', 'inventories', 'other_current_assets', 'total_current_assets', 'investments', 'goodwill_intangibles', 'ppe', 'other_noncurrent_assets', 'noncurrent_assets', 'total_assets', 'short_term_debt', 'accounts_payable', 'sales_rebates', 'other_current_liabilities', 'total_current_liabilities', 'long_term_debt', 'other_noncurrent_liabilities', 'noncurrent_liabilities', 'total_liabilities', 'temporary_equity', 'total_equity', 'total_liabilities_equity'];
     const raw = (r, k) => (r[k] == null || r[k] === '' ? null : Number(r[k]));
     const diff = (a, b) => (a == null || b == null ? null : a - b);
     const val = (r, line) => (line === 'noncurrent_assets' ? diff(raw(r, 'total_assets'), raw(r, 'total_current_assets')) : line === 'noncurrent_liabilities' ? diff(raw(r, 'total_liabilities'), raw(r, 'total_current_liabilities')) : raw(r, line));
     const rows = [...balance_sheet].sort((a, b) => (a.quarter < b.quarter ? -1 : 1));
     const byQ = new Map(rows.map((r) => [r.quarter, r]));
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
-    const prevQ = (q) => (q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
+    const prevQ = (q) => (q.endsWith('H1') ? Number(q.slice(0, 4)) - 1 + 'H2' : q.endsWith('Q1') ? Number(q.slice(0, 4)) - 1 + 'Q4' : q.slice(0, 5) + (Number(q.slice(5)) - 1));
     const r1 = (x) => Math.round(x * 10) / 10, r4 = (x) => Math.round(x * 10000) / 10000;
     const rate = (v, b) => (b != null && b > 0 && v >= 0 ? r4(v / b - 1) : null);
     const out = [];
@@ -396,39 +400,43 @@ dash.calc('event_counts', {
 
 dash.calc('cf', {
   title: '现金流量',
-  description: '由现金流量表（cash_flow）算出每期和每年的经营现金流、资本开支、自由现金流（经营现金流 − 资本开支）、分红、回购，美股另有股权融资和借款所得；金额单位百万。年度为当年各期之和（当年未满一年时为年初至今，同比只与上年相同期数之和比较）。自由现金流率 = 自由现金流 ÷ 同期营收（营收取自利润表）。',
-  inputs: ['cash_flow', 'income_statement'],
-  fn: (cash_flow, income_statement) => {
+  description: '由现金流量表（cash_flow）算出每期和每年的经营现金流、资本开支、自由现金流（经营现金流 − 资本开支）、分红、回购，美股另有股权融资和借款所得；金额单位百万。年度优先采用年报，年初至今优先同跨度半年报，缺少时仅汇总起始期至期末连续完整的期间。自由现金流率 = 自由现金流 ÷ 同期营收（营收取自利润表）。',
+  inputs: ['cash_flow', 'income_statement', 'income_annual'],
+  fn: (cash_flow, income_statement, income_annual) => {
     const num = (v) => (v === '' || v == null ? null : Number(v));
     const KEYS = ['cfo', 'capex', 'fcf', 'dividends_paid', 'buybacks', 'equity_in', 'debt_in'];
     const rev = new Map(income_statement.map((r) => [r.quarter, num(r.revenue)]));
-    const per = [...cash_flow].sort((a, b) => (a.quarter < b.quarter ? -1 : 1)).map((r) => {
+    const per = cash_flow.filter((r) => !Number(r.cumulative)).sort((a, b) => (a.quarter < b.quarter ? -1 : 1)).map((r) => {
       const o = { period: r.quarter, kind: 'q', period_end: r.period_end, revenue: rev.has(r.quarter) ? rev.get(r.quarter) : null };
       KEYS.forEach((k) => { o[k] = num(r[k]); });
       return o;
     });
     const sum = (rows, k) => (rows.length && rows.every((r) => r[k] != null) ? rows.reduce((a, r) => a + r[k], 0) : null);
-    const years = [...new Set(per.map((r) => r.period.slice(0, 4)))].sort();
-    const byYear = new Map(years.map((y) => [y, per.filter((r) => r.period.startsWith(y))]));
-    const yearRows = years.map((y) => {
-      const rows = byYear.get(y);
-      const o = { period: y, kind: 'y', period_end: rows[rows.length - 1].period_end, n: rows.length, revenue: sum(rows, 'revenue') };
-      KEYS.forEach((k) => { o[k] = sum(rows, k); });
-      return o;
-    });
-    const out = per.concat(yearRows);
-    const by = new Map(out.map((r) => [r.period, r]));
+    // 与利润表年度选择使用同一财年、月数和截止日，不能把零散季度当成年初至今。
+    const years = new Map();
+    const yearBySpan = new Map();
+    for (const inc of income_annual) {
+      const y = String(inc.year), months = Number(inc.months);
+      const step = income_statement.some((r) => r.quarter.startsWith(y + 'Q')) ? 3 : 6;
+      const parts = Array.from({ length: months / step }, (_, i) =>
+        per.find((r) => r.period === y + (step === 3 ? 'Q' : 'H') + (i + 1)));
+      const full = parts.length && parts.every(Boolean) && parts[parts.length - 1].period_end === inc.period_end;
+      const direct = cash_flow.find((r) => r.quarter === y + (months === 12 ? 'FY' : months === 6 ? 'H1' : 'Q1')
+        && Number(r.months) === months && r.period_end === inc.period_end);
+      const row = { period: y, kind: 'y', period_end: inc.period_end, months, revenue: num(inc.revenue) };
+      KEYS.forEach((k) => {
+        const v = direct ? num(direct[k]) : null;
+        row[k] = v != null ? v : full ? sum(parts, k) : null;
+      });
+      yearBySpan.set(y + '|' + months, row);
+      if (!years.has(y) || years.get(y).months < months) years.set(y, row);
+    }
+    const out = per.concat([...years.values()].sort((a, b) => a.period.localeCompare(b.period)));
+    const by = new Map(per.map((r) => [r.period, r]));
     const growth = (a, b) => (a == null || b == null || b <= 0 ? null : Math.round((a / b - 1) * 10000) / 10000);
     out.forEach((r) => {
-      let p = null;
-      if (r.kind === 'q') p = by.get(String(Number(r.period.slice(0, 4)) - 1) + r.period.slice(4));
-      else {
-        const prev = byYear.get(String(Number(r.period) - 1));
-        if (prev && prev.length >= r.n) {
-          p = { revenue: sum(prev.slice(0, r.n), 'revenue') };
-          KEYS.forEach((k) => { p[k] = sum(prev.slice(0, r.n), k); });
-        }
-      }
+      const priorYear = String(Number(r.period.slice(0, 4)) - 1);
+      const p = r.kind === 'q' ? by.get(priorYear + r.period.slice(4)) : yearBySpan.get(priorYear + '|' + r.months);
       ['cfo', 'capex', 'fcf'].forEach((k) => { r[k + '_yoy'] = p ? growth(r[k], p[k]) : null; });
       r.raised = r.equity_in == null && r.debt_in == null ? null : (r.equity_in || 0) + (r.debt_in || 0);
       r.fcf_margin = r.fcf == null || !r.revenue ? null : Math.round((r.fcf / r.revenue) * 10000) / 10000;

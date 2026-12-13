@@ -59,7 +59,8 @@ class UnifiedStore:
             r = {k: fmt(r.get(k)) if k in S.NUMERIC else ("" if r.get(k) is None else str(r.get(k))) for k in S.FILES[name]}
             key = tuple(str(r.get(k)) for k in keys)
             if key in index:
-                if self.rows[name][index[key]] != r:
+                old = self.rows[name][index[key]]
+                if any(old.get(k, "") != v for k, v in r.items()):
                     self.rows[name][index[key]] = r
                     changed += 1
             else:
@@ -82,7 +83,10 @@ class UnifiedStore:
 
     def dump(self, name):
         buf = io.StringIO()
-        w = csv.DictWriter(buf, fieldnames=S.FILES[name], lineterminator="\n", extrasaction="ignore")
+        cols = S.FILES[name]
+        if name == "income" and not any(r.get("after_tax_items") not in ("", None) for r in self.rows[name]):
+            cols = [k for k in cols if k != "after_tax_items"]  # 无此项目的公司保留旧文件格式
+        w = csv.DictWriter(buf, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         for r in sorted(self.rows[name], key=lambda r: _sort_key(name, r)):
             w.writerow(r)

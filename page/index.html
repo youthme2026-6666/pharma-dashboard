@@ -148,6 +148,22 @@
   .ly-chips button { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--color-border-line); border-radius: 999px; }
   .ly-chips button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); border-color: var(--color-fg-muted); }
   .ly-glyph { display: inline-flex; width: 10px; height: 10px; }
+  .ly-filings { display: grid; gap: var(--cds-gap-sm); min-width: 0; }
+  .ly-filings table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+  .ly-filings th, .ly-filings td { padding: var(--cds-pad-sm); text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
+  .ly-filings th { background: var(--color-panel); color: var(--color-fg-muted); position: sticky; top: 0; font-weight: var(--cds-font-weight-medium); }
+  .ly-filings tr > :first-child { text-align: left; white-space: normal; min-width: 9rem; overflow-wrap: anywhere; }
+  .ly-filings tbody tr:hover { background: var(--color-bg); }
+  .ly-filings .ly-en { display: block; }
+  .ly-filings a { color: inherit; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+  .ly-filings .ly-tablebox { max-height: 20rem; }
+  @media (max-width: 40rem) {
+    .ly-filings td, .ly-filings th { padding: var(--cds-pad-xs); white-space: normal; }
+    .ly-filings tr > :first-child { min-width: 5rem; }
+    .ly-filings td:nth-child(2) { white-space: nowrap; }
+    .ly-filings td:last-child { min-width: 4rem; }
+    .ly-filings th { overflow-wrap: anywhere; }
+  }
   .ly-tablebox { max-height: 27rem; overflow: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
   .ly-etable { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
   .ly-etable th { position: sticky; top: 0; z-index: 1; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
@@ -288,6 +304,15 @@
       </div>
     </article>
   </section>
+
+  <article class="ly-card" id="filings" data-co="filings">
+    <div class="ly-card-head">
+      <h2 class="ly-card-title">财报明细与出处 <span class="ly-en">Financial disclosures</span></h2>
+      <a class="ly-btn" href="data/segments.csv" target="_blank" rel="noopener noreferrer" download data-co="segments-link">下载收入拆分 CSV</a>
+    </div>
+    <div class="ly-filings" data-draw="filings"></div>
+    <p class="ly-card-note">明细可单独选期，切换页头期间后重新匹配。各拆分维度分别列示，不能跨表相加。空白项用“—”表示，可能尚未提取或未单列。报表的取值方式按整期标注，个别科目的计算见来源说明。</p>
+  </article>
 
   <article class="ly-card" id="flow">
     <div class="ly-card-head"><h2 class="ly-card-title">营收去向 <span class="ly-en">Where revenue goes</span></h2></div>

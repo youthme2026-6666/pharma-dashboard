@@ -31,7 +31,7 @@
   /* 一家公司在期末 pe 附近（前后 46 天内，取最近的）的一期；同一期末有季度就不用半年、全年 */
   function pick(c, pe) {
     var best = null, bd = 1e9, T0 = t(pe);
-    c.inc.forEach(function (r) { if (num(r.revenue) == null) return; var d = Math.abs(t(r.pe) - T0) / DAY; if (d > 46) return;
+    c.inc.forEach(function (r) { var d = Math.abs(t(r.pe) - T0) / DAY; if (d > 46) return;
       if (d < bd - 0.5 || (Math.abs(d - bd) <= 0.5 && r.m < best.m)) { best = r; bd = d; } });
     return best;
   }
@@ -47,14 +47,15 @@
       rs = rs.slice(-n);
       if (rs.length === n && rs[n - 1].pe === end) {
         var span = (t(end) - t(rs[0].ps)) / DAY;
-        if (span > 355 && span < 375) return { rows: rs, end: end };
+        var continuous = rs.slice(1).every(function (r, i) { return t(r.ps) - t(rs[i].pe) === DAY; });
+        if (continuous && span > 355 && span < 375) return { rows: rs, end: end };
       }
     }
     return null;
   }
   function latestEnd(c, pe) {   // 期末 pe 之前（含 31 天内之后）最近的一个报告期末
     var lim = t(pe) + 31 * DAY, e = null;
-    c.inc.forEach(function (r) { if (t(r.pe) <= lim && num(r.revenue) != null) e = r.pe; });
+    c.inc.forEach(function (r) { if (t(r.pe) <= lim && t(r.pe) >= t(pe) - 184 * DAY) e = r.pe; });
     return e;
   }
   function bsNear(c, pe) { var best = null, bd = 21; c.bs.forEach(function (b) { var d = Math.abs(t(b.pe) - t(pe)) / DAY; if (d < bd) { best = b; bd = d; } }); return best; }
@@ -64,22 +65,22 @@
     return o;
   }
   function measure(c) {
-    var r, p, label, months, end;
+    var r, p, label, months, end, period;
     if (S.basis === 'ttm') {
       end = latestEnd(c, S.pe); if (!end) return null;
       var cur = ttm(c, end); if (!cur) return null;
       var py = new Date(t(end) - 365 * DAY).toISOString().slice(0, 10), pend = null;
       c.inc.forEach(function (x) { if (Math.abs(t(x.pe) - t(py)) / DAY <= 20) pend = x.pe; });
       var prev = pend ? ttm(c, pend) : null;
-      r = agg(cur.rows); p = prev ? agg(prev.rows) : null; label = zh('ttm'); months = 12;
+      r = agg(cur.rows); p = prev ? agg(prev.rows) : null; label = zh('ttm'); months = 12; period = pick(c, end);
     } else {
       var row = pick(c, S.pe); if (!row) return null;
-      var pr = priorOf(c, row); r = agg([row]); p = pr ? agg([pr]) : null; end = row.pe;
+      period = row; var pr = priorOf(c, row); r = agg([row]); p = pr ? agg([pr]) : null; end = row.pe;
       label = row.m === 12 ? String(row.fy) : row.fy + ' ' + row.fp; months = row.m;
     }
     var b = bsNear(c, end), cash = null;
     if (b) { cash = num(b.cash_and_sti); if (cash == null && num(b.cash) != null) cash = b.cash + (num(b.short_term_investments) || 0); }
-    return { c: c, end: end, label: label, months: months, revenue: r.revenue, yoy: growth(r.revenue, p && p.revenue),
+    return { c: c, detail: period.fy + (period.fp === 'FY' ? '' : period.fp), end: end, label: label, months: months, revenue: r.revenue, yoy: growth(r.revenue, p && p.revenue),
       gross_margin_pct: div(r.gross_profit, r.revenue), rnd_ratio: div(r.rnd, r.revenue), op_margin: capped(div(r.operating_income, r.revenue)), net_margin: div(r.net_income, r.revenue),
       cash: cash, debt: b ? num(b.total_debt) : null, liab_ratio: b ? div(num(b.total_liabilities), num(b.total_assets)) : null };
   }
@@ -87,7 +88,7 @@
   /* ---------- 期末选项：季末日期，至少 3 家公司有数据 ---------- */
   function quarterEnds() {
     var cnt = {};
-    CO.forEach(function (c) { var seen = {}; c.inc.forEach(function (r) { var d = new Date(t(r.pe) + 10 * DAY), mm = d.getUTCMonth(), y = d.getUTCFullYear();
+    CO.forEach(function (c) { var seen = {}; c.inc.forEach(function (r) { var d = new Date(t(r.pe) + 46 * DAY), mm = d.getUTCMonth(), y = d.getUTCFullYear();
       var qm = Math.floor(mm / 3) * 3, qe = new Date(Date.UTC(y, qm, 0)).toISOString().slice(0, 10);
       if (Math.abs(t(qe) - t(r.pe)) / DAY <= 46 && !seen[qe]) { seen[qe] = 1; cnt[qe] = (cnt[qe] || 0) + 1; } }); });
     return Object.keys(cnt).filter(function (k) { return cnt[k] >= 3; }).sort().reverse().map(function (k) { return { pe: k, n: cnt[k] }; });
@@ -125,7 +126,7 @@
       + '<th class="co-num">' + lab('cash_and_sti') + '</th><th class="co-num">' + lab('total_debt') + '</th></tr>';
     var body = R.out.map(function (m) {
       var c = m.c, name = esc(c.zh) + (c.en !== c.zh ? '<span class="co-en">' + esc(c.en) + '</span>' : '');
-      return '<tr><th>' + (c.href ? '<a href="' + esc(c.href) + '">' + name + '</a>' : name) + '</th>'
+      return '<tr><th>' + (c.href ? '<a href="' + esc(c.href + '#q=' + encodeURIComponent(m.detail)) + '">' + name + '</a>' : name) + '</th>'
         + '<td>' + esc(m.label) + '<span class="co-en">' + esc(m.end) + (m.months !== 3 && S.basis !== 'ttm' ? ' · ' + m.months + ' ' + esc(zh('months')) : '') + '</span></td>'
         + '<td class="co-num">' + fmtYi(m.revenue) + ' <small>' + esc(c.unit_yi) + '</small></td>'
         + COLS.map(function (col) { return '<td class="co-num ' + (col.cls ? col.cls(m) : '') + '">' + col.f(m) + '</td>'; }).join('')

@@ -11,6 +11,7 @@ import re
 import shutil
 
 from .datasets import NAMES
+from ..core.segment_names import copy_download
 
 D3_URL = "https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"
 FILES = {"income_statement": "利润表（季度）", "income_annual": "利润表（年度）", "balance_sheet": "资产负债表",
@@ -68,9 +69,11 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
         for old, new in company.get("replace", []):      # 报告币种不是美元：“亿美元”“百万美元”换成“亿元”“百万港元”等
             body = body.replace(old, new)
         for fn, _ in company["downloads"]:
-            shutil.copy(os.path.join(data_dir, fn), os.path.join(out_dir, "data", fn))
+            copy_download(os.path.join(data_dir, fn), os.path.join(out_dir, "data", fn))
         links = " · ".join('<a href="data/%s">%s</a>' % (fn, html.escape(t)) for fn, t in company["downloads"])
     else:
+        from ..core.pagedata import apply_subs
+        body = apply_subs(body, {"filings": None})
         rows = load_rows(data_dir)
         for n in NAMES:
             fn = n + (".json" if n == "events" else ".csv")

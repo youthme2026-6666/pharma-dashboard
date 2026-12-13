@@ -83,6 +83,7 @@ jobs:
           python -m agent.core.run $args
 
       - name: 提交数据变化
+        id: persist
         if: always() && steps.run.outcome != 'skipped'
         run: |
           git config user.name "pharma-dashboard-bot"
@@ -93,17 +94,29 @@ jobs:
           else
             git commit -m "数据自动更新 $(date -u +%F)"
             # 资金层工作流（funding.yml）也会往 main 提交（只改 agent/funding/），和这里的 data/ state/ 不冲突：被拒时先变基再推
+            original=$(git rev-parse HEAD)
             for i in 1 2 3; do
-              git push && break
+              if git push; then break; fi
+              if [ "$i" = 3 ]; then echo "三次推送都未成功，停止发布未入库的数据"; exit 1; fi
               git -c rebase.autoStash=true pull --rebase origin "$GITHUB_REF_NAME" || exit 1      # 在开发分支上试运行时变基到那个分支
             done
+            if [ -f _site/index.html ] && ! git diff --quiet "$original" HEAD; then
+              # 变基可能带来更新的代码、资金层或财报。保留原维护报告，按实际推送的版本重建。
+              cp agent/output/report.md "$RUNNER_TEMP/maintenance.md"
+              trap 'cp "$RUNNER_TEMP/maintenance.md" agent/output/report.md' EXIT
+              python -m unittest discover -s agent/tests -t .
+              python -m agent.core.run site
+            fi
           fi
 
       - name: 检查网页是否生成
         id: site
-        if: always()
+        if: always() && steps.persist.outcome == 'success'
         run: |
-          if [ -f _site/index.html ]; then echo "built=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -f _site/index.html ]; then
+            printf '{"sha":"%s","trigger":"%s","run":"%s"}\n' "$(git rev-parse HEAD)" "$GITHUB_SHA" "$GITHUB_RUN_ID" > _site/version.json
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: 上传网页
         if: always() && steps.site.outputs.built == 'true'

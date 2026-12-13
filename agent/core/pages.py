@@ -9,6 +9,7 @@ import os
 
 from . import registry as RG
 from .store import UnifiedStore
+from .segment_names import public_zh
 from .schema import INCOME, BALANCE, CASHFLOW
 
 SOURCES = {"sec": ("美国证券交易委员会（SEC）申报文件", "SEC filings (10-K, 10-Q, 8-K)"),
@@ -54,7 +55,8 @@ def company_data(data_dir, segments=True, sources=True):
     if segments:
         for r in st.rows["segments"]:
             seg.append({"fy": str(r["fiscal_year"]), "fp": r["fiscal_period"], "pe": r["period_end"], "axis": r["axis"], "member": r["member"],
-                        "en": r.get("name_en") or "", "zh": r.get("name_zh") or "", "v": _n(r.get("value")), "basis": r.get("basis", "")})
+                        "en": r.get("name_en") or r.get("member") or "", "zh": public_zh(r), "v": _n(r.get("value")), "basis": r.get("basis", ""),
+                        "group": r.get("group") or "", "src": r.get("source", "") if sources else "", "currency": r.get("currency")})
     if not sources:
         for rows in (inc, cf, bs):
             for d in rows:
@@ -134,7 +136,7 @@ COMPARE = """<main class="site-main"><div class="co-wrap">
 <nav class="co-nav"><a href="../">← 医药行业财务看板 <span class="co-en">Pharma Financial Dashboard</span></a></nav>
 <header class="co-head">
 <h1>横向比较 <span class="co-en">Cross-company comparison</span></h1>
-<p class="co-meta">{n} 家已有数据的公司，按报告期末日期对齐：每家取离所选期末最近的一期（前后 46 天内；财年不是自然年的公司按自己的期末）。港股公司只有半年和全年数据，选“{t_ttm}”可以和季度公司放在一起比。</p>
+<p class="co-meta">{n} 家已有数据的公司，按报告期末日期对齐：每家取离所选期末最近的一期（前后 46 天内；财年不是自然年的公司按自己的期末）。单期可能跨越不同月数。“{t_ttm}”取最近报告期末的连续十二个月（最多向前半年或向后 31 天），实际日期见表。营收缺失时仍列出同期资产负债数据。</p>
 </header>
 <section class="co-panel">
 <div class="cp-ctl">
@@ -149,7 +151,7 @@ COMPARE = """<main class="site-main"><div class="co-wrap">
 <section class="co-panel"><h2>比较表 <span class="co-en">Table</span> · <span data-draw="cp-count"></span></h2>
 <div data-draw="cp-table"></div>
 <p class="co-note">营收是各自的报告币种（亿），不同币种没有换算，所以营收一列不排序；点比率列的表头排序。</p>
-<p class="co-note">这个期末没有数据：<span data-draw="cp-missing"></span></p></section>
+<p class="co-note">未匹配到可比期间的公司　<span data-draw="cp-missing"></span></p></section>
 <section class="co-panel co-about"><p>最近更新 {updated}。数据来自各公司向 SEC、港交所、上交所 / 深交所提交的官方文件。非官方看板，仅供参考，不构成投资建议。</p></section>
 </div></main>
 """

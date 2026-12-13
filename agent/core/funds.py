@@ -65,10 +65,12 @@ def cash_flow_rows(data_dir, series=None):
     fin = {s["end"]: s for s in series or []}
     out = []
     for r in rows:
-        if r.get("fiscal_period") not in want:
+        if r.get("fiscal_period") not in want + ("H1", "FY"):
             continue
-        s = fin.get(r.get("period_end"), {})
-        out.append({"quarter": "%s%s" % (str(r["fiscal_year"]).strip(), r["fiscal_period"]), "period_end": r.get("period_end"),
+        # 期末相同不代表跨度相同，不能把单季融资直接配到全年。
+        cumulative = r["fiscal_period"] not in want
+        s = {} if cumulative else fin.get(r.get("period_end"), {})
+        out.append({"cumulative": 1 if cumulative else 0, "quarter": "%s%s" % (str(r["fiscal_year"]).strip(), r["fiscal_period"]), "period_end": r.get("period_end"),
                     "months": _num(r.get("months")), "cfo": _num(r.get("cfo")), "capex": _num(r.get("capex")), "fcf": _num(r.get("fcf")),
                     "dividends_paid": _num(r.get("dividends_paid")), "buybacks": _num(r.get("buybacks")),
                     "equity_in": _num(s.get("equity_in")), "debt_in": _num(s.get("debt_in")), "basis": r.get("basis"), "source": r.get("source")})
@@ -98,7 +100,7 @@ def funding_rows(f, common):
         "currency": m.get("currency"), "half": bool(m.get("half_yearly")),
         "liquidity": m.get("liquidity"), "liquidity_book": m.get("liquidity_book", m.get("liquidity")), "cash": m.get("cash"),
         "sti": m.get("sti"), "lti": m.get("lti"), "debt": m.get("debt"), "debt_note": m.get("debt_note"),
-        "net_cash": None if m.get("liquidity") is None else round(m["liquidity"] - (m.get("debt") or 0), 1),
+        "net_cash": None if m.get("liquidity") is None or m.get("debt") is None else round(m["liquidity"] - m["debt"], 1),
         "burn_q": m.get("burn_q"), "burn_4q": m.get("burn_4q"),
         "runway_q": q.get("months"), "runway_q_end": q.get("end"), "runway_4q": y.get("months"), "runway_4q_end": y.get("end"),
         "runway_left": y.get("left") if y.get("left") is not None else q.get("left"),

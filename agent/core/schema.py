@@ -13,13 +13,16 @@
 - basis：reported（报告原文直接给出）或 derived（推算，例如第四季度 = 全年 − 前三季度，下半年 = 全年 − 上半年，单季现金流 = 年初至今相减）。
 - source：数据出处（文件网址或申报编号），方便追溯。
 - 某项公司没有披露就留空，不填 0。
+- income 可选列 after_tax_items：报表把终止经营、权益法投资损益等列在所得税之后时，按原文正负号记录。
+  净利润 = 税前利润 − 所得税 + 税后单列项目。不能用差额反推该项。
 - balance 的 temporary_equity 是夹层权益（可赎回少数股东权益、上市前的可转换优先股等），恒等式为 资产 = 负债 + 夹层权益 + 权益。
 - 行的唯一键：income/cashflow 为 (fiscal_year, fiscal_period)；balance 为 period_end；segments 为 (fiscal_year, fiscal_period, axis, member)。
 """
+import math
 
 PERIOD = ["fiscal_year", "fiscal_period", "period_start", "period_end", "months", "currency", "unit", "basis", "source"]
 INCOME = ["revenue", "cost_of_sales", "gross_profit", "rnd", "sga", "acquired_iprd", "operating_income", "pretax_income",
-          "income_tax", "net_income", "net_income_parent", "eps_diluted", "shares_diluted"]
+          "income_tax", "net_income", "net_income_parent", "eps_diluted", "shares_diluted", "after_tax_items"]
 BALANCE_PERIOD = ["fiscal_year", "fiscal_period", "period_end", "currency", "unit", "source"]
 BALANCE = ["cash", "short_term_investments", "cash_and_sti", "receivables", "inventories", "total_current_assets", "total_assets",
            "total_current_liabilities", "total_debt", "total_liabilities", "temporary_equity", "total_equity", "equity_parent"]
@@ -49,8 +52,9 @@ def _num(v):
     if v in (None, ""):
         return None
     try:
-        return float(v)
-    except (TypeError, ValueError):
+        x = float(v)
+        return x if math.isfinite(x) else "bad"
+    except (TypeError, ValueError, OverflowError):
         return "bad"
 
 
@@ -84,13 +88,18 @@ def problems(name, rows):
         if name == "segments" and r.get("axis") not in AXES:
             out.append("%s：axis 应为 %s" % (where, "/".join(AXES)))
         n = {k: _num(r.get(k)) for k in cols if k in NUMERIC}
+        if "bad" in n.values():
+            continue   # 上面已记入错误，不再用非法数字做勾稽
         if name == "income":
             rev, cos, gp = n.get("revenue"), n.get("cost_of_sales"), n.get("gross_profit")
             if None not in (rev, cos, gp) and abs(rev - cos - gp) > max(2, abs(rev) * 0.002):
                 out.append("%s：毛利 ≠ 营收 − 营业成本" % where)
             pt, tax, ni = n.get("pretax_income"), n.get("income_tax"), n.get("net_income")
-            if None not in (pt, tax, ni) and abs(pt - tax - ni) > max(2, abs(pt) * 0.002):
-                out.append("%s：净利润 ≠ 税前利润 − 所得税" % where)
+            items = n.get("after_tax_items")
+            if items is not None and None in (pt, tax, ni):
+                out.append("%s：税后单列项目缺少可核对的税前利润、所得税或净利润" % where)
+            if None not in (pt, tax, ni) and abs(pt - tax + (items or 0) - ni) > max(2, abs(pt) * 0.002):
+                out.append("%s：净利润 ≠ 税前利润 − 所得税%s" % (where, " + 税后单列项目" if items is not None else ""))
         if name == "balance":
             ta, tl, te = n.get("total_assets"), n.get("total_liabilities"), n.get("total_equity")
             mz = n.get("temporary_equity") or 0       # 夹层权益（可赎回少数股东权益、上市前的可转换优先股等）列在负债和权益之间
@@ -111,6 +120,6 @@ def _quarters_vs_year(rows):
             for k in ("revenue", "net_income"):
                 vals = [_num(ps[q].get(k)) for q in ("Q1", "Q2", "Q3", "Q4")]
                 tot = _num(ps["FY"].get(k))
-                if None not in vals and tot is not None and abs(sum(vals) - tot) > max(3, abs(tot) * 0.001):
+                if all(v not in (None, "bad") for v in vals + [tot]) and abs(sum(vals) - tot) > max(3, abs(tot) * 0.001):
                     out.append("%s 年四个季度的 %s 之和（%.1f）与全年（%.1f）不符" % (fy, k, sum(vals), tot))
     return out

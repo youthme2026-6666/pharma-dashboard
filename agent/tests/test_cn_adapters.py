@@ -456,6 +456,42 @@ class TestEndToEnd(unittest.TestCase):
         self.assertTrue(res2.ok)
         self.assertEqual(res2.rows["income"], res.rows["income"])
 
+    def test_offline_backfill_is_blank_only_and_idempotent(self):
+        from contextlib import redirect_stderr, redirect_stdout
+        from io import StringIO
+        from pathlib import Path
+        from agent.adapters import cn_backfill
+        root = Path(self.tmp)
+        for rel in ("agent/config.json", "companies/registry.json"):
+            (root / rel).parent.mkdir(exist_ok=True)
+            shutil.copyfile(Path(ROOT) / rel, root / rel)
+        co = RG.get(self.reg, "hengrui")
+        src = FakeSource(["hengrui_2026h1"], "cas", "A")
+        st = self.write(co, P.run_update(co, self.ctx(), src))
+        row = st.rows["income"][0]
+        original = row["rnd"]
+        self.assertTrue(original)
+        row["rnd"] = ""
+        # 存档重放没有此拆分，仍须完整保留已经导出的非空 segments 文件。
+        st.upsert("segments", [dict(row, axis="product", member="Test", value=row["revenue"])])
+        st.save()
+        snap = lambda: {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+        before = snap()
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            self.assertEqual(cn_backfill.main(["--company", co["id"]], root=self.tmp), 0)
+            self.assertEqual(before, snap())
+            self.assertEqual(cn_backfill.main(["--all", "--apply"], root=self.tmp), 0)
+            after = snap()
+            self.assertEqual(before[root / "data/hengrui/segments.csv"], after[root / "data/hengrui/segments.csv"])
+            self.assertEqual(UnifiedStore(st.dir).rows["income"][0]["rnd"], original)
+            self.assertEqual(cn_backfill.main(["--all", "--apply"], root=self.tmp), 0)
+            self.assertEqual(after, snap())
+            row["rnd"] = "100"
+            st.save()
+            changed = snap()
+            self.assertEqual(cn_backfill.main(["--all", "--apply"], root=self.tmp), 1)
+            self.assertEqual(changed, snap())
+
     def test_innovent_with_gpt(self):
         co = RG.get(self.reg, "innovent")
         src = FakeSource(["innovent_2025fy_ann", "innovent_2026h1_ann"], "ifrs", "HK")
@@ -628,6 +664,82 @@ def _st(rows, header=None):
     """简化的报表：rows 为 (行名, 本期, 上期[, 小节])。"""
     return {"header": header or [], "bad": [], "lines": [{"label": r[0], "cur": r[1], "prior": r[2], "section": r[3] if len(r) > 3 else ""}
                                                          for r in rows]}
+
+
+class TestSupplement(unittest.TestCase):
+    """核对通过的原表仍可能少选了行。导出时两列都核对，保留缓存里的原对照。"""
+
+    def record(self, kind, lines, mapping, style="ifrs"):
+        st = _st(lines)
+        unit = {"scale": 1.0, "currency": "USD"}
+        vals, probs, _ = P.evaluate({"period_end_year": 2025}, {kind: st}, {kind: mapping}, unit, style)
+        self.assertEqual(probs, [])
+        saved = {"header": [], "pages": [1], "lines": [[l[k] for k in ("label", "section", "cur", "prior")] for l in st["lines"]]}
+        return {"status": "ok", "style": style, "period_end": "2025-12-31", "unit": unit, "values": vals,
+                "statements": {kind: saved}, "mapping": {kind: mapping}, "url": "report.pdf"}
+
+    def test_loss_and_combined_eps(self):
+        lines = [("Revenue", "100", "80"), ("Expenses", "(120)", "(90)"), ("Loss from operations", "(20)", "(10)"),
+                 ("Finance costs", "(2)", "(2)"), ("Loss before tax", "(22)", "(12)"), ("Loss for the year", "(22)", "(12)"),
+                 ("Loss per share – Basic and diluted (USD)", "(4.40)", "(2.40)")]
+        r = self.record("income", lines, {"revenue": [0], "pretax_income": [4], "net_income": [5]})
+        v = P._supplement(r)["values"]["income"]
+        self.assertEqual((v["cur"]["operating_income"], v["prior"]["eps_diluted"]), (-20, -2.4))
+        self.assertIsNone(r["values"]["income"]["cur"]["operating_income"])
+        r["statements"]["income"]["lines"][6][0] = "Basic loss per share (USD)"
+        self.assertIsNone(P._supplement(r)["values"]["income"]["prior"]["eps_diluted"])
+        r["statements"]["income"]["lines"][2][3] = "(100)"
+        self.assertIsNone(P._supplement(r)["values"]["income"]["cur"]["operating_income"])
+
+    def test_profit_loss_caption_with_opposite_signs(self):
+        lines = [("Revenue", "120", "80"), ("Expenses", "(100)", "(90)"),
+                 ("Profit/(loss) from operations", "20", "(10)"), ("Finance costs", "(2)", "(2)"),
+                 ("Profit/(loss) before taxation", "18", "(12)"), ("Net profit", "18", "(12)")]
+        r = self.record("income", lines, {"revenue": [0], "pretax_income": [4], "net_income": [5]})
+        values = P._supplement(r)["values"]["income"]
+        self.assertEqual((values["cur"]["operating_income"], values["prior"]["operating_income"]), (20, -10))
+        r["statements"]["income"]["lines"][2][0] = "Profit from discontinued operations"
+        self.assertIsNone(P._supplement(r)["values"]["income"]["cur"]["operating_income"])
+
+    def test_segment_profit_reconciles_to_consolidated(self):
+        lines = [("Revenue", "100", "80"), ("Expenses", "(90)", "(75)"), ("Financial income", "2", "1"),
+                 ("Financial expenses", "(4)", "(2)"), ("Profit before tax", "8", "4"), ("Net profit", "8", "4"),
+                 ("Total segment operating profit", "10", "5"), ("Basic and diluted earnings per share", "0.25", "0.12")]
+        r = self.record("income", lines, {"revenue": [0], "pretax_income": [4], "net_income": [5]})
+        r["url"] = "release.htm"
+        v = P._supplement(r)["values"]["income"]["cur"]
+        self.assertEqual((v["operating_income"], v["eps_diluted"]), (10, 0.25))
+        r["statements"]["income"]["lines"][6][3] = "15"
+        self.assertIsNone(P._supplement(r)["values"]["income"]["cur"]["operating_income"])
+
+    def test_current_assets_require_both_subtotals(self):
+        lines = [("[小计] Non-current assets", "40", "30"), ("Cash", "30", "25", "Current assets"),
+                 ("Inventories", "10", "5"), ("[小计] Other receivables", "40", "30"),
+                 ("Total assets", "80", "60"), ("Total liabilities", "60", "40"), ("Total equity", "20", "20")]
+        r = self.record("balance", lines, {"total_assets": [4], "total_liabilities": [5], "total_equity": [6]})
+        self.assertEqual(P._supplement(r)["values"]["balance"]["cur"]["total_current_assets"], 40)
+        for i in (0, 1, 3):
+            bad = copy.deepcopy(r)
+            bad["statements"]["balance"]["lines"][i][3] = "99"
+            self.assertIsNone(P._supplement(bad)["values"]["balance"]["cur"]["total_current_assets"])
+
+    def test_truncated_capex_needs_only_outflow(self):
+        lines = [("经营活动产生的现金流量净额", "100", "90"), ("投资活动现金流入小计", "5", "3"),
+                 ("购建固定资产、无形资产和其他长", "70", "60"), ("投资活动现金流出小计", "70", "60")]
+        r = self.record("cashflow", lines, {"cfo": [0]}, "cas")
+        self.assertEqual(P._supplement(r)["values"]["cashflow"]["cur"]["capex"], 70)
+        r["statements"]["cashflow"]["lines"][3][3] = "70"
+        self.assertIsNone(P._supplement(r)["values"]["cashflow"]["cur"]["capex"])
+
+    def test_discontinued_uses_signed_printed_line(self):
+        lines = [("Revenue", "100", "80"), ("Profit before tax", "100", "80"), ("Income tax expense", "(15)", "(10)"),
+                 ("Profit for the year from discontinued operations", "25", "(20)"), ("Net profit", "110", "50")]
+        r = self.record("income", lines, {"revenue": [0], "pretax_income": [1], "income_tax": [2], "net_income": [4]})
+        v = P._supplement(r)["values"]["income"]
+        self.assertEqual((v["cur"]["income_tax"], v["prior"]["after_tax_items"]), (15, -20))
+        self.assertEqual(P._unified("income", v["cur"])["after_tax_items"], 25)
+        r["statements"]["income"]["lines"][3][0] = "Other income"
+        self.assertIsNone(P._supplement(r)["values"]["income"]["cur"]["income_tax"])
 
 
 class TestBatch2Layouts(unittest.TestCase):
