@@ -11,12 +11,15 @@
   "identity_checked": "2026-12-06",
   "last_check": "2026-12-13",
   "mapping": {
+    "acquired_iprd": [
+      "ext:rare:ResearchAndDevelopmentInProcess1"
+    ],
     "cost_of_sales": [
       "ext:rare:CostOfSales"
     ]
   },
   "mapping_tried": {
-    "acquired_iprd": "ext:rare:OperatingAndFinanceLeaseLiabilityFromObtainingRightOfUseAssetsAndPropertyPlantAndEquipment,ext:rare:ResearchAndDevelopmentInProcess1",
+    "acquired_iprd": "answered:ext:rare:OperatingAndFinanceLeaseLiabilityFromObtainingRightOfUseAssetsAndPropertyPlantAndEquipment,ext:rare:ResearchAndDevelopmentInProcess1",
     "cost_of_sales": "ext:rare:CostOfSales,ext:rare:CostOfSalesAndOperatingExpenses"
   },
   "name": "Ultragenyx Pharmaceutical Inc.",
@@ -33,9 +36,6 @@
     "product|Product": "产品收入",
     "product|Royalty": "特许权使用费收入"
   },
-  "pending_mapping": [
-    "acquired_iprd"
-  ],
   "periods": 28,
   "product_groups": {
     "CollaborationAndLicense": "Other",

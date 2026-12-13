@@ -68,7 +68,15 @@
     "WainusRoyalties": "Rare Disease",
     "ZanvastroSalesNet": "Oncology"
   },
-  "segment_exclude": {},
+  "segment_exclude": {
+    "product": [
+      "ions:CommercialMember",
+      "ions:OtherCommercialMember",
+      "ions:ResearchAndDevelopmentRevenueMember",
+      "us-gaap:ProductMember",
+      "us-gaap:RoyaltyMember"
+    ]
+  },
   "sic": "Pharmaceutical Preparations",
   "ticker": "IONS"
 }

@@ -32,7 +32,13 @@
     "ProductAndServiceOther": "Other",
     "SanofiCollaborationRevenue": "Other"
   },
-  "segment_exclude": {},
+  "segment_exclude": {
+    "product": [
+      "regn:LIBTAYONetProductSalesMember",
+      "regn:LynozyficMember",
+      "regn:OtherProductsMember"
+    ]
+  },
   "sic": "Pharmaceutical Preparations",
   "ticker": "REGN"
 }
