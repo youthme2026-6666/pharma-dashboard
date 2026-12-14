@@ -180,6 +180,42 @@ class TestSecQueued(EnvMixin, unittest.TestCase):
         self.assertEqual(llmq.list_asks(self.tmp), [])             # 用完删掉
 
 
+    def test_unsplittable_family_is_not_asked_again(self):
+        """成员不全（去掉哪些都凑不出总收入）：答空数组就定下来，记下这组成员，下次不再排队；申报变了才再问。"""
+        from agent.adapters import sec as A
+        item = {"period": ("2020-01-01", "2020-12-31"), "family": "product", "total": 492.9, "total_half": 0.05,
+                "members": [["us-gaap:ProductMember", "Net product revenues", 361.5], ["alny:ONPATTROMember", "ONPATTRO", 306.1],
+                            ["alny:GIVLAARIMember", "GIVLAARI", 55.1], ["alny:OXLUMOMember", "OXLUMO", 0.3]]}
+        state_root = os.path.join(self.tmp, "state")
+
+        def run(it):
+            r = object.__new__(A.Run)
+            r.consumed = []
+            r.co, r.cid, r.state = {"name_en": "Alnylam"}, "alny", state
+            r.seg = {"filings": {"a1": {"filed": "2023-02-23", "pending": [it]}}}
+            r.ctx = type("C", (), {"llm": lambda self, cid, kind: llmq.Responder(state_root, cid, TODAY)})()
+            r.res = type("R", (), {"notes": [], "warnings": []})()
+            return r
+        state = {}
+        self.assertFalse(run(item).resolve_pending())
+        (_, key), = self.asks()
+        self.assertIn("exclude 返回空数组", read(os.path.join(state_root, "alny", "llm", key + ".ask.json"))["instructions"])
+        self.answer("alny", key, {"exclude": [], "reason": "没有合作收入，成员不全"})
+        r2 = run(item)
+        self.assertFalse(r2.resolve_pending())
+        self.assertEqual(self.asks(), [])                              # 答“拆不开”：不再问第二次
+        self.assertTrue(any("成员不全" in w for w in r2.res.warnings), r2.res.warnings)
+        self.assertIn("product", state["segment_unsplit"])
+        r2.clear_consumed()
+        r3 = run(item)
+        self.assertFalse(r3.resolve_pending())
+        self.assertEqual((self.asks(), r3.res.warnings), ([], []))     # 第二天：同一组成员不再排队，只记数据说明
+        self.assertTrue(any("拆不开" in "".join(x) for _, x in r3.res.notes))
+        changed = dict(item, total=600.0)
+        self.assertFalse(run(changed).resolve_pending())
+        self.assertEqual(len(self.asks()), 1)                          # 申报变了：再问
+
+
 class TestLillyEventsQueued(EnvMixin, unittest.TestCase):
     """礼来重大事件：检索和第二次核对（读电头）都排队；答案齐了才收，核对规则不变。"""
 

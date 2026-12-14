@@ -28,6 +28,7 @@ MAX_PER_RUN = 8            # 每家公司每次最多新问 GPT 几份报告（�
 TIME_BUDGET = 240          # 每家公司每次的时间上限（秒）
 PAGE_CHARS = 4500          # 每页最多给 GPT 多少字
 MAX_PAGES = 6
+DEDUCT = re.compile(r"^\s*(?:less\b|减[:：\s])", re.I)   # 原文写明的扣减行（康方 2026 中报：Less: Distribution cost）
 MIN_COVER = 0.9            # 只列了一部分时至少占营收九成（与 SEC 的拆法一致）
 MAIN_COVER = 0.8           # A 股主营业务表：其他业务收入最多两成
 AXES = ("product", "segment", "geography")
@@ -232,9 +233,9 @@ def verify(ans, texts, revenue, revenue_half):
         else:
             probs.append("%s：各项之和 %.1f 与营业收入 %.1f 对不上（占 %.0f%%）" % (tag, s, revenue, 100.0 * s / revenue if revenue else 0))
             continue
-        if any(x[3] < -1e-6 for x in items):
+        if any(x[3] < -1e-6 and not DEDUCT.match(x[0]) for x in items):
             probs.append("%s：有负数" % tag)
-            continue
+            continue                          # 只收原文写明是扣减的负数行（“Less: Distribution cost”“减：……”），其余负数可能抄错了列
         # 表头的金额单位须在本页或紧邻的上一页，不能借用另一份表的单位。
         unit = _squash(b["unit"]).lower()
         candidates = {p: t for p, t in pages.items()
@@ -320,8 +321,8 @@ def update(company, ctx, http, records, state, res, save_record, pdf_pages):
             continue
         for r in rs:
             sg = r.get("segments") or {}
-            if sg.get("v") == SEG_VERSION:
-                continue                     # 这份按现在的规则拆过（没通过）：不再问，换同期另一份
+            if sg.get("v") == SEG_VERSION and not (any("有负数" in x for x in sg.get("problems") or []) and not sg.get("deduct")):
+                continue                     # 这份按现在的规则拆过（没通过）：不再问，换同期另一份（扣减行规则以前只因有负数没通过的重拆一次）
             if asked >= MAX_PER_RUN or queued >= MAX_QUEUE or time.time() - t0 > TIME_BUDGET:
                 res.warnings.append("收入构成：还有报告等下次拆")
                 break
@@ -334,7 +335,7 @@ def update(company, ctx, http, records, state, res, save_record, pdf_pages):
             cands = candidate_pages(pages)
             rev = r["values"]["income"]["cur"]["revenue"]
             half = 0.5 * ((r.get("unit") or {}).get("scale") or 1e-6)
-            rec = {"v": SEG_VERSION, "processed": ctx.today.isoformat(), "pages": [p for p, _ in cands]}
+            rec = {"v": SEG_VERSION, "deduct": 1, "processed": ctx.today.isoformat(), "pages": [p for p, _ in cands]}
             if not cands:
                 rec.update(status="none", problems=["没找到收入拆分表所在的页"])
             else:
