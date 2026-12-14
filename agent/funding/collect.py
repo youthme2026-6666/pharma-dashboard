@@ -47,7 +47,11 @@ STI_EXTRA = ["DebtSecuritiesCurrent", "AvailableForSaleSecuritiesDebtSecuritiesC
 # 看板没取到总债务时，资金层按组合找（同一份申报；一组里有几个加几个，取第一组有值的）
 DEBT_SETS = [["SecuredDebtCurrent", "SecuredLongTermDebt"], ["LongTermDebtCurrent", "LongTermDebtNoncurrent"],
              ["ConvertibleNotesPayableCurrent", "ConvertibleNotesPayable"], ["ConvertibleDebtCurrent", "ConvertibleDebtNoncurrent"],
-             ["DebtCurrent", "LongTermDebtNoncurrent"], ["NotesPayableCurrent", "NotesPayable"], ["LongTermDebt"]]
+             ["DebtCurrent", "LongTermDebtNoncurrent"], ["NotesPayableCurrent", "NotesPayable"], ["LongTermDebt"],
+             # 2026-12-14 补：德康医疗、Moderna、Viking 的可转债记在 ConvertibleLongTermNotesPayable，Illumina 的债券记在 LongTermNotesPayable，
+             # 以前一组都对不上，债务被当成 0；再鼎只有短期借款
+             ["ConvertibleNotesPayableCurrent", "ConvertibleLongTermNotesPayable"], ["LongTermNotesPayableCurrent", "LongTermNotesPayable"],
+             ["ShortTermBorrowings"]]
 SHARES_TAGS = ["CommonStockSharesOutstanding"]
 CF_TAGS = {
     "cff": ["NetCashProvidedByUsedInFinancingActivities", "NetCashProvidedByUsedInFinancingActivitiesContinuingOperations"],
@@ -221,6 +225,12 @@ def balance_extra(facts, ends):
             if got:
                 debt, debt_tags = round(sum(x[0] for _, x in got), 3), [t for t, _ in got]
                 break
+        # 对上的那组没有一年内到期的部分时，单列的短期借款另加（例如强生的“借款及应付票据”只记在 ShortTermBorrowings）；
+        # 有流动部分（DebtCurrent、LongTermDebtCurrent 等）时不加，以免与之重复
+        if debt is not None and "ShortTermBorrowings" not in debt_tags and not any(t.endswith("Current") for t in debt_tags):
+            stb = _pick_in(facts, ["ShortTermBorrowings"], (None, end), accn)
+            if stb and stb[0]:
+                debt, debt_tags = round(debt + stb[0], 3), debt_tags + ["ShortTermBorrowings"]
         out[end] = {"debt_alt": debt, "debt_alt_tags": debt_tags, "lti": round(lti[0], 3) if lti else None, "lti_tag": lti[1] if lti else None,
                     "sti_alt": round(sti[0], 3) if sti else None, "sti_alt_tag": sti[1] if sti else None,
                     "shares_m": round(sh[0] / 1e6, 3) if sh and sh[1] else None}

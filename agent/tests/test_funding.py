@@ -257,3 +257,38 @@ class StaleQuote(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _Facts:
+    """只够 balance_extra 用的假 XBRL：每个科目一个值（百万），同一份申报。"""
+    def __init__(self, vals):
+        self.vals = dict(vals, Assets=vals.get("Assets", 1.0))
+
+    def pick(self, tags, key, how, accn=None):
+        for t in [tags] if isinstance(tags, str) else tags:
+            if t in self.vals:
+                return (self.vals[t] * 1e6, t, "A1")
+        return None
+
+
+class DebtTags(unittest.TestCase):
+    """2026-12-14：几种以前对不上的债务科目（对不上时债务被当成 0，净现金和企业价值都会算错）。"""
+    def debt(self, vals):
+        out = C.balance_extra(_Facts(vals), ["2026-09-30"])["2026-09-30"]
+        return out["debt_alt"], out["debt_alt_tags"]
+
+    def test_convertible_long_term_notes(self):          # 德康医疗、Moderna、Viking
+        self.assertEqual(self.debt({"ConvertibleLongTermNotesPayable": 1243.7}), (1243.7, ["ConvertibleLongTermNotesPayable"]))
+
+    def test_long_term_notes(self):                      # Illumina
+        self.assertEqual(self.debt({"LongTermNotesPayable": 1789.0})[0], 1789.0)
+
+    def test_short_term_added_when_no_current_part(self):   # 强生：借款及应付票据只记在 ShortTermBorrowings
+        self.assertEqual(self.debt({"LongTermDebtNoncurrent": 35799.0, "ShortTermBorrowings": 8852.0}),
+                         (44651.0, ["LongTermDebtNoncurrent", "ShortTermBorrowings"]))
+
+    def test_short_term_not_added_twice(self):           # 百时美施贵宝：已有一年内到期部分，不再加短期借款
+        self.assertEqual(self.debt({"LongTermDebtCurrent": 768.0, "LongTermDebtNoncurrent": 41849.0, "ShortTermBorrowings": 1028.0})[0], 42617.0)
+
+    def test_short_term_only(self):                      # 再鼎：只有短期借款
+        self.assertEqual(self.debt({"ShortTermBorrowings": 252.365}), (252.365, ["ShortTermBorrowings"]))

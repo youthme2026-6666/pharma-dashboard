@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 EVENT_NOTE = ("日期按原文的决定日、公告日或披露日列示。管线披露可能回顾更早的进展，"
-              "同一事项可有多次披露。定期财报列在其他事件之后。点击标题查原文，点击期间联动报表或产品。")
+              "同一事项可有多次披露。例行的定期财报申报默认不列，点“财报披露”可查看。点击标题查原文，点击期间联动报表或产品。")
 _EVENT = {"approval": "获批", "filing": "申报", "start": "临床", "readout+": "临床",
           "readout-": "临床", "stop": "临床", "other": "管线"}
 _PHASE = {"preclin": "临床前", "p1": "Ⅰ 期", "p2": "Ⅱ 期", "p3": "Ⅲ 期",

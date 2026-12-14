@@ -133,14 +133,37 @@ def page_rows(data_dir, f, common):
     return out
 
 
+def arrange(body, rows):
+    """还在消耗现金的公司（不是自给），把「现金与资金」挪到核心指标后面：资金是这类公司最要紧的一块，原来页头那句摘要也不再单列。"""
+    f = (rows.get("funding") or [None])[0]
+    if not f or f.get("self_funded"):
+        return body
+    start = body.find('<article class="ly-card" id="funds"')
+    kpis = body.find('<section class="ly-kpis" id="kpis"')
+    if start < 0 or kpis < 0 or start < kpis:
+        return body
+    line = body.rfind("\n", 0, start) + 1
+    end = body.index("</article>", start) + len("</article>")
+    card = body[line:end]
+    body = body[:line] + body[end:].lstrip("\n")
+    after = body.index("</section>", kpis) + len("</section>")
+    return body[:after] + "\n\n" + card + body[after:]
+
+
 def drops(rows):
     """没有数据的块整块删掉（page/index.html 里带 data-co 的元素）；有数据时删掉“尚未包含”里对应的条目。"""
     have_f = bool(rows.get("funding"))
     have_mk = have_f and rows["funding"][0].get("mcap") is not None
     have_cf = bool(rows.get("cash_flow"))
     d = {}
+    if have_f:
+        # 经营现金流为正（自给）：月消耗、跑道、分级三张卡没有意义，换成一句话；否则去掉那句话
+        if rows["funding"][0].get("self_funded"):
+            d.update({"fd-burn": None, "fd-runway": None, "fd-tier": None})
+        else:
+            d["fd-self"] = None
     if not have_f:
-        d.update({"funds": None, "fund-take": None, "fund-dt": None, "fund-dd": None})
+        d.update({"funds": None, "fund-dt": None, "fund-dd": None})
     if not have_mk:
         d.update({"market": None, "mk-dt": None, "mk-dd": None})
     else:

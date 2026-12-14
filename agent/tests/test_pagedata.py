@@ -171,8 +171,11 @@ class TestPageData(unittest.TestCase):
         self.assertEqual(p["profile"]["currency_zh"], "元")
         self.assertEqual(p["replace"], [("美元", "元")])
         self.assertEqual({r["product"] for r in p["rows"]["product_revenue"]}, {"营收合计"})   # 趋势图画总营收
-        for key in ("mix", "heat", "products", "tv-seg", "focus"):
+        # 没有数据的模块整卡删掉（不再放“暂未收录”的空卡片）；卡片里的替换项随卡片一起去掉
+        for key in ("mix-card", "heat-card", "tree-card", "product-card", "take", "tv-seg"):
             self.assertIsNone(p["subs"][key], key)
+        for key in ("mix", "heat", "products", "focus"):
+            self.assertNotIn(key, p["subs"])
         self.assertIn("港交所披露易", p["subs"]["notes"])
         self.assertIn("半年", p["subs"]["eyebrow"])
         with open(os.path.join(ROOT, "page", "index.html"), encoding="utf-8") as f:
@@ -216,3 +219,27 @@ class TestPageData(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class SourceAndCards(unittest.TestCase):
+    """2026-12-14：会计口径的判断与没有数据的模块。"""
+    def test_domestic_filer_with_archive_link_is_gaap(self):
+        co = dict(id="x", source="sec")
+        rows = [{"source": "SEC 10-Q 0001193125-25-266882；补录核对 https://www.sec.gov/Archives/edgar/data/1/2.htm"}]
+        self.assertEqual(PD._source_key(co, "/nonexistent/data/x", rows), "sec")
+        release = [{"source": "https://www.sec.gov/Archives/edgar/data/1776985/0001/bnt_2023q1ex99x1.htm（上年同期比较数）"}]
+        self.assertEqual(PD._source_key(co, "/nonexistent/data/x", release), "sec_release")
+
+    def test_no_revenue_company(self):
+        subs = {"tv-seg": None, "trend-note": "x", "mix": None, "focus": None, "products": None, "heat": None}
+        out = PD.card_subs(has_revenue=False, has_products=False, has_mix=False, has_prv=False, subs=subs)
+        for k in ("trend-card", "flow-card", "mix-card", "heat-card", "tree-card", "product-card", "growth-card", "take", "kpi-rev", "kpi-gross", "kpi-op"):
+            self.assertIsNone(out[k], k)
+        self.assertIn('data-k="rnd_yi"', out["kpi-rnd"])
+        self.assertEqual(subs, {})      # 被删卡片里的替换项先去掉，apply_subs 才不会找不到元素
+        with open(os.path.join(ROOT, "page", "index.html"), encoding="utf-8") as f:
+            body = PD.apply_subs(f.read(), out)
+        for gone in ('id="trend"', 'id="flow"', 'id="heat"', 'id="tree"', 'id="product"', 'id="growth"', 'id="kpi-revenue"', 'id="kpi-op"'):
+            self.assertNotIn(gone, body)
+        self.assertIn('研发投入', body)

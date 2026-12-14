@@ -61,13 +61,15 @@ class ProductTemplate(unittest.TestCase):
         self.assertEqual(pagedata.balance_rows([half], stmt=[quarter])[0]["quarter"], "2026Q2")
         self.assertEqual(pagedata.balance_rows([half], stmt=[dict(quarter, period_end="2026-06-28")]), [])
 
-    def test_explicit_empty_states_and_duplicates(self):
+    def test_empty_modules_not_generated_and_duplicates(self):
+        # 2026-12-14 起：没有产品明细时产品三块、收入构成、增长拆分整块不生成（以前放空卡片或塞利润表片段，与利润表重复）
         page, body = self.page([])
         self.assertIsNone(page["profile"]["product_mode"])
         for anchor in ("mix", "heat", "product", "tree", "growth"):
-            self.assertIn('id="%s"' % anchor, body)
+            self.assertNotIn('id="%s"' % anchor, body)
         self.assertNotIn('data-draw="heat"', body)
-        self.assertIn("暂未收录分产品收入", body)
+        self.assertNotIn("无法绘制热力图", body)          # 不再有空卡片（“数据说明”里照样写明尚未收录分产品收入）
+        self.assertNotIn("无法按收入大小绘制产品版图", body)
         with self.assertRaisesRegex(ValueError, "产品重复"):
             pagedata.product_rows([record("FY", "A", 2)] * 2, {})
 

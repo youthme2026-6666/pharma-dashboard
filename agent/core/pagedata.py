@@ -213,7 +213,11 @@ def product_rows(segments, glossary_areas, names=None):
     for r in sorted(rows, key=lambda r: (r.get("period_end") or "", r.get("fiscal_year"), r.get("fiscal_period"))):
         m = r["member"]
         info = latest.setdefault(m, {"name": None, "group": None})
-        info["name"] = clean_name(public_en(r)) or clean_name(public_zh(r)) or m
+        # 美股按申报原名（英文品牌名）；巨潮、披露易的报告原文是中文，按中文名列示（以前一律取英文，恒瑞、迈瑞等页面上全是英文名）
+        if re.search(r"cninfo\.com\.cn|hkexnews\.hk|巨潮|披露易", r.get("source") or ""):
+            info["name"] = clean_name(public_zh(r)) or clean_name(public_en(r)) or m
+        else:
+            info["name"] = clean_name(public_en(r)) or clean_name(public_zh(r)) or m
         if (r.get("group") or "").strip():
             info["group"] = r["group"]
     # 不同分部都可能有“耗材”“订阅”等同名收入。同时出现时不能把两笔收入
@@ -402,7 +406,11 @@ def _join_zh(a, b):
 def _source_key(co, data_dir, income):
     """说明文字用哪一套：SEC 的外国发行人（数据出处是 20-F/6-K）单独一套，科目体系看 state/<公司>/state.json 的 taxonomy。"""
     key = co.get("source") or "sec"
-    if key == "sec" and any("sec.gov/Archives/edgar" in (r.get("source") or "") for r in income):
+    srcs = [r.get("source") or "" for r in income]
+    # 读 6-K 业绩公告的外国公司：出处是公告原文链接，没有 10-Q / 10-K 编号。
+    # 美国本土公司（10-Q / 10-K）补录时也可能附 SEC 档案链接，不能因此算成 6-K 那一套（会把口径写成国际财务报告准则）。
+    domestic = sum(1 for x in srcs if re.search(r"SEC 10-[QK]\b", x))
+    if key == "sec" and not domestic and any("sec.gov/Archives/edgar" in x for x in srcs):
         return "sec_release"
     if key == "sec" and any(" 20-F " in (r.get("source") or "") or " 6-K " in (r.get("source") or "") for r in income):
         st = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(data_dir))), "state", co["id"], "state.json")
@@ -597,10 +605,10 @@ def company_page(data_dir, co, glossary):
         eyebrow += " · 财年截至 %d 月" % profile["fiscal_year_end_month"]
     title = '%s <span class="ly-en">%s Financial Dashboard</span>' % (e(_join_zh(zh, "财务看板")), e(en))
     subs = {
-        "filings": "KEEP", "segments-link": "KEEP" if axes else None,
+        "segments-link": "KEEP" if axes else None,
         "eyebrow": eyebrow,
         "title": title,
-        "focus": ('；当期主要收入项 <b data-draw="mixname" data-source="mix_p">—</b> 占总营收的 <b data-draw="mixnum" data-k="focus_share" data-source="mix_p">—</b>'
+        "focus": ('，当期主要收入项 <b data-draw="mixname" data-source="mix_p">—</b> 占总营收的 <b data-draw="mixnum" data-k="focus_share" data-source="mix_p">—</b>'
                   if has_products else None),
         "eps-ng": None,
         "tv-area": '按分组 <span class="ly-en">By group</span>' if has_products else "营收合计",
@@ -611,14 +619,7 @@ def company_page(data_dir, co, glossary):
         "cv-product": "KEEP" if has_products else None,
         "cv-segment": "KEEP" if has_segment else None,
         "cv-region": "地区" if has_region else None,
-        "bs-note": "季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债取公司披露的债务合计，净负债再减去现金及短期投资。",
-        "growth": "KEEP" if has_prv else None,
-        "growth-name": "KEEP" if has_prv else '营收同比变化 <span class="ly-en">Year-over-year change</span>',
-        "growth-revenue": '<div class="ly-growth-revenue" data-draw="growthRevenue"></div>' if pairs and not has_prv else None,
-        "growth-missing": ("已收录的同期营收均为零，暂无可拆分的增长。"
-                           if any(_num(r.get("revenue")) is not None for r in income)
-                           and not any(_num(r.get("revenue")) for r in income)
-                           else "暂未收录可与上年同期核对的营收金额。可在利润表中查看原始披露。"),
+        "bs-note": "季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债取公司披露的债务合计，报表没有单列时取资金层同一报表日的债务科目并注明。净现金见「现金与资金」。",
         "area-word": "公司披露的业务或领域",
         "p-split": "KEEP" if has_split else None,
         "p-us": "KEEP" if has_split else None,
@@ -631,7 +632,6 @@ def company_page(data_dir, co, glossary):
                               missing="".join("<li>%s</li>" % x for x in missing)),
         "mix": "KEEP" if has_mix else None,
         "mix-ctrl": "KEEP" if has_mix else None,
-        "growth-ctrl": "KEEP" if has_prv else None,
         "heat-ctrl": "KEEP" if has_products else None,
         "p-heading": "KEEP" if has_products else None,
         "p-pill": "KEEP" if has_products else None,
@@ -648,13 +648,17 @@ def company_page(data_dir, co, glossary):
             "bst-note": "每根柱子是一个半年末的资产（或负债与股东权益）构成，单位亿美元；折线是资产负债率。年度视图每根柱子是年末（标 * 的年份只有上半年，取上半年末）。点击柱子把整页切换到该期间。",
             "latest-btn": "回到最新一期",
             "range-note": '数据范围 <span data-draw="qtext" data-k="range" data-source="kpi">—</span>。' + src.get("half_why", "这家公司只发布中期报告和年报，一年两期（上半年、下半年）") + '；可以按年份看全年（当年为年初至今），也可以看单个半年；点击图表里的期间或年份，整页都会切换过去。',
-            "bs-note": "半年视图取半年末，年度视图取年末（当年只有上半年时取上半年末）。同比是与去年同一时点相比；有息负债取公司披露的借款合计，净负债再减去现金及短期投资。",
+            "bs-note": "半年视图取半年末，年度视图取年末（当年只有上半年时取上半年末）。同比是与去年同一时点相比；有息负债取公司披露的借款合计，报表没有单列时取资金层同一报表日的债务科目并注明。净现金见「现金与资金」。",
         })
     if has_products:
         if cadence == "y":
             subs["hg-q"] = None
         elif cadence == "h":
             subs["hg-q"] = "半年"
+    # 只看最近一年（最近 4 期）：以前偶尔有授权收入、现在没有营收的公司，按没有营收处理
+    recent = sorted(income, key=lambda r: (r.get("period_end") or "", r.get("months") or ""))[-4:]
+    subs.update(card_subs(has_revenue=any((_num(r.get("revenue")) or 0) > 0 for r in recent), has_products=has_products,
+                          has_mix=has_mix or bool(axes), has_prv=has_prv, subs=subs))
     replace = [] if cur == "USD" else [("美元", cz)]
     downloads = [(fn, label) for fn, label in (("income.csv", "利润表"), ("balance.csv", "资产负债表"), ("cashflow.csv", "现金流量表"),
                                                 ("segments.csv", "收入构成"), ("events.json", "重大事件"))
@@ -759,6 +763,44 @@ def _element_span(s, key):
         depth += -1 if t.group(1) else 1
         pos = t.end()
     return m.start(), m.end(), t.start(), t.end()
+
+
+# 每张卡片里由 pagedata 替换的元素：卡片整块删掉时这些键先去掉（apply_subs 按顺序处理，找不到元素会报错）
+CARD_KEYS = {
+    "trend-card": ("tv-seg", "tv-area", "tv-product", "tv-segment", "tv-region", "trend-note", "tg-q"),
+    "mix-card": ("mix", "mix-ctrl", "cv-area", "cv-product", "cv-segment", "cv-region", "segments-link"),
+    "growth-card": ("growth", "growth-name", "growth-ctrl"),
+    "heat-card": ("heat", "heat-ctrl", "hg-q"),
+    "tree-card": ("products", "area-word"),
+    "product-card": ("product-detail", "p-heading", "p-pill", "p-split", "p-us", "p-intl"),
+    "flow-card": (),
+}
+RND_CARD = ('\n      <p class="ly-kpi-label">研发投入 <span class="ly-en">R&amp;D expense</span></p>\n'
+            '      <p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="kpinum" data-k="rnd_yi">—</span><span class="ly-kpi-unit">亿美元</span></p>\n'
+            '      <p class="ly-kpi-delta">同比 <span data-draw="kpidelta" data-k="rnd_yoy">—</span></p>\n'
+            '      <div class="ly-spark" data-draw="spark" data-k="rnd_yi" data-source="kpi"></div>\n    ')
+
+
+def card_subs(has_revenue, has_products, has_mix, has_prv, subs):
+    """没有数据的模块整块不生成（不再放“暂未收录”的空卡片，也不在产品模块里塞利润表片段）。返回要追加的替换；会从 subs 里去掉被删卡片内部的键。"""
+    drop = {"growth-card": not has_prv, "heat-card": not has_products, "tree-card": not has_products,
+            "product-card": not has_products, "mix-card": not has_mix, "trend-card": not has_revenue, "flow-card": not has_revenue}
+    out = {}
+    if has_prv:
+        out.update({"growth": "KEEP", "growth-name": "KEEP", "growth-ctrl": "KEEP"})
+    for card, gone in drop.items():
+        if gone:
+            for k in CARD_KEYS[card]:
+                subs.pop(k, None)
+                out.pop(k, None)
+        out[card] = None if gone else "KEEP"
+    if not has_products:
+        subs.pop("focus", None)
+        out["take"] = None          # 页头只剩期间，和期间选择重复，整句不出
+    if not has_revenue:
+        # 没有营收的公司：营收、毛利率、营业利润率三张卡没有数，研发费用率换成研发投入金额
+        out.update({"kpi-rev": None, "kpi-gross": None, "kpi-op": None, "kpi-rnd": RND_CARD})
+    return out
 
 
 def apply_subs(body, subs):
