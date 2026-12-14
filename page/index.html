@@ -40,6 +40,7 @@
   .ly-row { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
   .ly-row-trend { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .ly-row-trend:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  .ly-row:not(:has(> *)) { display: none; }   /* 这一行的卡片都因没有数据而没生成时，不留空行 */
   @media (max-width: 64rem) { .ly-row-trend { grid-template-columns: minmax(0, 1fr); } }
   .ly-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
   .ly-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm); }
@@ -241,8 +242,7 @@
     <div class="ly-head-main">
       <p class="ly-eyebrow" data-co="eyebrow">Eli Lilly and Company · NYSE: LLY · 季度财务，金额为美元</p>
       <h1 class="ly-title" data-co="title">礼来财务看板 <span class="ly-en">Eli Lilly Financial Dashboard</span></h1>
-      <p class="ly-take"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，营收 <b data-draw="kpinum" data-k="revenue_yi">—</b> 亿美元，同比 <b data-draw="kpidelta" data-k="revenue_yoy">—</b><span data-co="focus">；替尔泊肽（Mounjaro 和 Zepbound）占总营收的 <b data-draw="mixnum" data-k="tirz_share">—</b></span>，营业利润率 <b data-draw="kpinum" data-k="op_margin">—</b>。</p>
-      <p class="ly-take ly-take-fund" data-co="fund-take">资金 <span class="ly-en">Funding</span>：<span data-draw="fdtake" data-source="funding">—</span></p>
+      <p class="ly-take" data-co="take"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span><span data-co="focus">，替尔泊肽（Mounjaro 和 Zepbound）占总营收的 <b data-draw="mixnum" data-k="tirz_share">—</b></span>。</p>
     </div>
     <div class="ly-head-ctrl">
       <span class="ly-ctrl-label" id="ly-per-label">查看期间</span>
@@ -256,25 +256,25 @@
   </header>
 
   <section class="ly-kpis" id="kpis" aria-label="核心指标">
-    <div class="ly-kpi" id="kpi-revenue">
+    <div class="ly-kpi" id="kpi-revenue" data-co="kpi-rev">
       <p class="ly-kpi-label">营收 <span class="ly-en">Revenue</span></p>
       <p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="kpinum" data-k="revenue_yi">—</span><span class="ly-kpi-unit">亿美元</span></p>
       <p class="ly-kpi-delta">同比 <span data-draw="kpidelta" data-k="revenue_yoy">—</span></p>
       <div class="ly-spark" data-draw="spark" data-k="revenue_yi" data-source="kpi"></div>
     </div>
-    <div class="ly-kpi" id="kpi-gross">
+    <div class="ly-kpi" id="kpi-gross" data-co="kpi-gross">
       <p class="ly-kpi-label">毛利率 <span class="ly-en">Gross margin %</span></p>
       <p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="kpinum" data-k="gross_margin">—</span></p>
       <p class="ly-kpi-delta">同比 <span data-draw="kpidelta" data-k="gross_margin_pp">—</span> 个百分点</p>
       <div class="ly-spark" data-draw="spark" data-k="gross_margin" data-source="kpi"></div>
     </div>
-    <div class="ly-kpi" id="kpi-rnd">
+    <div class="ly-kpi" id="kpi-rnd" data-co="kpi-rnd">
       <p class="ly-kpi-label">研发费用率 <span class="ly-en">R&amp;D % of revenue</span></p>
       <p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="kpinum" data-k="rnd_ratio">—</span></p>
       <p class="ly-kpi-delta">同比 <span data-draw="kpidelta" data-k="rnd_ratio_pp">—</span> 个百分点 · 研发投入 <span data-draw="kpinum" data-k="rnd_yi">—</span> 亿美元</p>
       <div class="ly-spark" data-draw="spark" data-k="rnd_ratio" data-source="kpi"></div>
     </div>
-    <div class="ly-kpi" id="kpi-op">
+    <div class="ly-kpi" id="kpi-op" data-co="kpi-op">
       <p class="ly-kpi-label">营业利润率 <span class="ly-en">Operating margin</span></p>
       <p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="kpinum" data-k="op_margin">—</span></p>
       <p class="ly-kpi-delta">同比 <span data-draw="kpidelta" data-k="op_margin_pp">—</span> 个百分点 · 外购在研 <span data-draw="kpinum" data-k="acquired_iprd_yi">—</span> 亿美元</p>
@@ -295,7 +295,7 @@
   </section>
 
   <section class="ly-row ly-row-trend">
-    <article class="ly-card" id="trend">
+    <article class="ly-card" id="trend" data-co="trend-card">
       <div class="ly-card-head">
         <h2 class="ly-card-title">收入趋势 <span class="ly-en">Revenue trend</span></h2>
         <div class="ly-ctrls">
@@ -322,7 +322,7 @@
       <div class="ly-chart ly-chart-trend" data-draw="trend" data-source="area_p series_p kpi events"></div>
     </article>
 
-    <article class="ly-card" id="mix">
+    <article class="ly-card" id="mix" data-co="mix-card">
       <div class="ly-card-head">
         <h2 class="ly-card-title">收入构成 <span class="ly-en">Revenue mix</span></h2>
         <div class="ly-seg" role="group" aria-label="构成维度" data-co="mix-ctrl">
@@ -342,28 +342,108 @@
           </div>
         </div>
       </div>
-      <p class="ly-card-note ly-absent">暂未收录可与总营收核对的产品、分部或地区收入。可通过「财报导航」查看三张报表。</p>
+      <p class="ly-card-note ly-absent">暂未收录可与总营收核对的产品、分部或地区收入。</p>
+      <details class="ly-breakdown" data-co="segments-link">
+        <summary>原始拆分表 <span class="ly-en">Reported breakdown</span></summary>
+        <div class="ly-filings" data-draw="filings"></div>
+        <a class="ly-card-note" href="data/segments.csv" target="_blank" rel="noopener noreferrer" download>下载收入拆分 CSV</a>
+      </details>
     </article>
   </section>
 
-  <article class="ly-card" id="filings" data-co="filings">
+  <article class="ly-card" id="growth" data-co="growth-card">
     <div class="ly-card-head">
-      <h2 class="ly-card-title">财报导航 <span class="ly-en">Financial statements</span></h2>
-      <nav class="ly-ctrls" aria-label="查看报表的趋势、明细和出处">
-        <button class="ly-btn" type="button" data-report-link="income" aria-controls="statement">利润表 ↓</button>
-        <button class="ly-btn" type="button" data-report-link="balance" aria-controls="balance-statement">资产负债表 ↓</button>
-        <button class="ly-btn" type="button" data-report-link="cashflow" aria-controls="cashflow">现金流量表 ↓</button>
-      </nav>
+      <h2 class="ly-card-title" data-co="growth-name">增长从哪里来 <span class="ly-en">Price, FX and volume</span></h2>
+      <div class="ly-seg" role="group" aria-label="地区" data-co="growth-ctrl" data-draw="rgsel" data-source="prv_p"></div>
     </div>
-    <details class="ly-breakdown" data-co="segments-link">
-      <summary>收入拆分趋势 <span class="ly-en">Revenue breakdown</span></summary>
-      <div class="ly-filings" data-draw="filings"></div>
-      <a class="ly-card-note" href="data/segments.csv" target="_blank" rel="noopener noreferrer" download>下载收入拆分 CSV</a>
-    </details>
+    <div class="ly-body" data-co="growth">
+      <p class="ly-card-note">礼来把收入的同比增速拆成三部分：销量、价格（净价变化）和汇率。柱子是三部分各自的贡献，折线是合计增速；礼来未给出数值的季度标为 NM。</p>
+      <div class="ly-legend">
+        <span class="ly-leg"><span class="ly-sw" data-draw="swatch" data-k="0"></span>销量 <span class="ly-en">Volume</span></span>
+        <span class="ly-leg"><span class="ly-sw" data-draw="swatch" data-k="3"></span>价格 <span class="ly-en">Price</span></span>
+        <span class="ly-leg"><span class="ly-sw" data-draw="swatch" data-k="6"></span>汇率 <span class="ly-en">FX</span></span>
+        <span class="ly-leg"><span class="ly-sw ly-sw-line"></span>合计增速 <span class="ly-en">Total growth</span></span>
+      </div>
+      <div class="ly-chart ly-chart-prv" data-draw="prv" data-source="prv_p"></div>
+      <h3 class="ly-sub">各地区 <span class="ly-en">By region</span>：<span data-draw="qtext" data-k="sel" data-source="kpi">—</span></h3>
+      <div class="ly-chart" data-draw="prvreg" data-source="prv_p"></div>
+    </div>
+  </article>
+
+  <article class="ly-card" id="heat" data-co="heat-card">
+    <div class="ly-card-head">
+      <h2 class="ly-card-title">产品热力图 <span class="ly-en">Product heatmap</span></h2>
+      <div class="ly-ctrls" data-co="heat-ctrl">
+        <div class="ly-seg" role="group" aria-label="显示产品">
+          <button type="button" data-param="hs" data-value="top">主要产品</button>
+          <button type="button" data-param="hs" data-value="all">全部</button>
+        </div>
+        <div class="ly-seg" role="group" aria-label="热力图口径">
+          <button type="button" data-param="hm" data-value="rev">收入</button>
+          <button type="button" data-param="hm" data-value="yoy">同比增速</button>
+        </div>
+        <div class="ly-seg" role="group" aria-label="周期">
+          <button type="button" data-param="hg" data-value="q" data-co="hg-q">季度</button>
+          <button type="button" data-param="hg" data-value="h" hidden>半年</button>
+          <button type="button" data-param="hg" data-value="y">年度</button>
+        </div>
+      </div>
+    </div>
+    <div class="ly-body" data-co="heat">
+      <p class="ly-card-note" data-co="heat-note"><span data-draw="heatinfo" data-source="product_p">—</span>。收入按每行最高值着色，同比绿色为增长、红色为下降，空格表示缺少数据。点击格子联动产品与期间，* 表示年初至今。</p>
+      <div class="ly-qrow ly-pick">
+        <label class="ly-ctrl-label" for="ly-product-period">产品期间 <span class="ly-en">Period</span></label>
+        <select id="ly-product-period" class="dash-select" data-draw="productperiod" data-source="product_p"></select>
+        <span class="ly-card-note" data-draw="productnote" data-source="product_p" aria-live="polite"></span>
+      </div>
+      <div class="ly-chart ly-chart-heat" data-draw="heat" data-source="product_p"></div>
+    </div>
+    <p class="ly-card-note ly-absent">暂未收录分产品收入，无法绘制热力图。</p>
   </article>
 
   <section class="ly-row">
-  <article class="ly-card" id="flow">
+    <article class="ly-card" id="tree" data-co="tree-card">
+      <div class="ly-card-head"><h2 class="ly-card-title">产品版图 <span class="ly-en">Product map</span></h2></div>
+      <div class="ly-body" data-co="products">
+        <p class="ly-card-note"><span data-draw="pperiod" data-source="product_p">—</span> · 颜色对应<span data-co="area-word">治疗领域</span>，面积按图中各项收入比例绘制。选择方块查看产品详情。</p>
+        <div class="ly-map-nav">
+          <select class="dash-select" aria-label="版图期间" data-draw="productperiod" data-source="product_p"></select>
+          <select class="dash-select" aria-label="版图分组" data-draw="maparea" data-source="product_p"></select>
+        </div>
+        <div class="ly-chart ly-chart-tree" data-draw="tree" data-source="product_p"></div>
+      </div>
+      <p class="ly-card-note ly-absent">暂无分产品收入，无法按收入大小绘制产品版图。</p>
+    </article>
+
+    <article class="ly-card" id="product" data-co="product-card">
+      <div class="ly-card-head">
+        <h2 class="ly-card-title">产品详情 <span class="ly-en">Product detail</span><span data-co="p-heading">：<span data-draw="pname">—</span></span></h2>
+        <span class="ly-pill" data-co="p-pill" data-draw="parea" data-source="product_p">—</span>
+      </div>
+      <div class="ly-body" data-co="product-detail">
+        <p class="ly-card-note"><span data-draw="pperiod" data-source="product_p">—</span><span data-draw="pcoverage" data-source="product_p"></span></p>
+        <div class="ly-pstats">
+          <div><p class="ly-kpi-label">当期收入 <span class="ly-en">Revenue</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="total_yi">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
+          <div><p class="ly-kpi-label">同比 <span class="ly-en">YoY</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="yoy">—</span></p></div>
+          <div><p class="ly-kpi-label">占总营收 <span class="ly-en">Share of revenue</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="share">—</span></p></div>
+          <div data-co="p-split"><p class="ly-kpi-label">美国 / 国际（百万美元） <span class="ly-en">U.S. / International</span></p><p class="ly-kpi-value ly-small"><span class="ly-num" data-draw="pnum" data-k="us">—</span> / <span class="ly-num" data-draw="pnum" data-k="intl">—</span></p></div>
+        </div>
+        <div class="ly-legend">
+          <span class="ly-leg" data-co="p-us"><span class="ly-sw" data-draw="swatch" data-k="0"></span>美国 <span class="ly-en">U.S.</span></span>
+          <span class="ly-leg" data-co="p-intl"><span class="ly-sw" data-draw="swatch" data-k="2"></span>国际 <span class="ly-en">International</span></span>
+          <span class="ly-leg" data-draw="pwhole" data-source="product_p" hidden></span>
+        </div>
+        <div class="ly-chart ly-chart-pchart" data-draw="pchart" data-source="product_p events"></div>
+        <h3 class="ly-sub">相关事件 <span class="ly-en">Related events</span></h3>
+        <ul class="ly-plist" data-draw="pevents" data-source="events"></ul>
+        <p class="ly-pempty" hidden>暂无收录的相关事件。</p>
+      </div>
+      <p class="ly-card-note ly-absent">暂无分产品收入，无法列示单项金额、同比和营收占比。</p>
+    </article>
+  </section>
+
+  <section class="ly-row">
+  <article class="ly-card" id="flow" data-co="flow-card">
     <div class="ly-card-head"><h2 class="ly-card-title">营收去向 <span class="ly-en">Where revenue goes</span></h2></div>
     <p class="ly-card-note"><span data-draw="qtext" data-k="view" data-source="kpi">—</span>的营收按利润表拆开：先付营业成本和各项费用，再交所得税，剩下的是净利润。外购在研项目（IPR&amp;D）是收购或授权引进在研药物时一次性计入的费用，所以季度之间波动很大。右栏是这一项占营收的比例。</p>
     <div class="ly-chart" data-draw="flow" data-source="cost_flow"></div>
@@ -385,17 +465,16 @@
       <h2 class="ly-card-title">资产负债表 <span class="ly-en">Balance sheet</span></h2>
       <span class="ly-card-note">截至 <span data-draw="bsasof">—</span></span>
     </div>
-    <p class="ly-card-note" data-co="bs-note">季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债为短期借款与长期债务之和，净负债再减去现金及短期投资。</p>
+    <p class="ly-card-note" data-co="bs-note">季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债为短期借款与长期债务之和。净现金见「现金与资金」。</p>
     <div class="ly-bskpis">
       <div class="ly-bskpi"><p class="ly-kpi-label">总资产 <span class="ly-en">Total assets</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="total_assets_yi">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="total_assets_yoy">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">现金及短期投资 <span class="ly-en">Cash and short-term investments</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="cash_yi">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="cash_yoy">—</span></p></div>
-      <div class="ly-bskpi"><p class="ly-kpi-label">有息负债 <span class="ly-en">Total debt</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="debt_yi">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="debt_yoy">—</span> · 净负债 <span data-draw="bsnum" data-k="net_debt_yi">—</span> 亿</p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">有息负债 <span class="ly-en">Total debt</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="debt_yi">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="debt_yoy">—</span> <span data-draw="bsdebtsrc" data-source="funding"></span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">股东权益 <span class="ly-en">Total equity</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="equity_yi">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="equity_yoy">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">资产负债率 <span class="ly-en">Liabilities to assets</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="liab_ratio">—</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="liab_ratio_pp">—</span> 个百分点</p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">流动比率 <span class="ly-en">Current ratio</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="bsnum" data-k="current_ratio">—</span><span class="ly-kpi-unit">倍</span></p><p class="ly-kpi-delta">同比 <span data-draw="bsdelta" data-k="current_ratio_chg">—</span></p></div>
     </div>
     <div class="ly-chart" data-draw="bsbars" data-source="bs_lines"></div>
-    <section class="ly-nca" data-draw="noncurrent" data-source="bs_lines" aria-label="非流动资产明细"></section>
   </article>
 
   <section class="ly-row">
@@ -441,7 +520,7 @@
       <div class="ly-bskpi"><p class="ly-kpi-label">自由现金流 <span class="ly-en">Free cash flow</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="fcf">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">占营收 <span data-draw="cfnum" data-k="fcf_margin">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">分红 <span class="ly-en">Dividends paid</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="dividends_paid">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label" data-draw="buyLabel">回购 <span class="ly-en">Share repurchases</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="buybacks">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
-      <div class="ly-bskpi"><p class="ly-kpi-label">股权融资 + 借款所得 <span class="ly-en">Equity and debt raised</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="raised">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">股权融资 + 借款所得 <span class="ly-en">Equity and debt raised</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="raised">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta" data-draw="cfraised" data-source="funding"></p></div>
     </div>
     <div class="ly-legend" data-draw="cflegend" data-source="cf"></div>
     <div class="ly-chart ly-chart-cf" data-draw="cfchart" data-source="cf"></div>
@@ -456,16 +535,16 @@
     <p class="ly-card-note">资金指标按本栏所示日期计算，独立于现金流选期。可用资金 = 现金及等价物 + 短期投资 + 长期有价证券（不含受限现金）；最新定期报告写明报表日后已到账的融资另加，并附原话。月消耗是经营活动现金净流出，按近四季平均（只有半年报的公司按最近两个半年）。现金跑道 = 可用资金 ÷ 月消耗，从报表日算起；公司在定期报告里说的“资金足够支撑到……”更长时取公司指引。净现金 = 可用资金 − 有息负债（不含出售未来特许权的负债）。<span data-draw="fdrules" data-source="funding">—</span></p>
     <div class="ly-bskpis">
       <div class="ly-bskpi"><p class="ly-kpi-label">可用资金 <span class="ly-en">Available liquidity</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="liquidity">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="liquidity">—</p></div>
-      <div class="ly-bskpi"><p class="ly-kpi-label">月消耗 <span class="ly-en">Monthly cash burn</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="burn_4q">—</span><span class="ly-kpi-unit">百万美元 / 月</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="burn_4q">—</p></div>
-      <div class="ly-bskpi"><p class="ly-kpi-label">现金跑道 <span class="ly-en">Cash runway</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="runway">—</span><span class="ly-kpi-unit" data-draw="fdunit" data-k="runway">—</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="runway">—</p></div>
-      <div class="ly-bskpi"><p class="ly-kpi-label">资金分级 <span class="ly-en">Funding tier</span></p><p class="ly-kpi-value" data-draw="fdtier" data-source="funding">—</p><p class="ly-kpi-delta" data-draw="fdsub" data-k="risk">—</p></div>
+      <div class="ly-bskpi" data-co="fd-burn"><p class="ly-kpi-label">月消耗 <span class="ly-en">Monthly cash burn</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="burn_4q">—</span><span class="ly-kpi-unit" data-draw="fdunit" data-k="burn_4q">百万美元 / 月</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="burn_4q">—</p></div>
+      <div class="ly-bskpi" data-co="fd-runway"><p class="ly-kpi-label">现金跑道 <span class="ly-en">Cash runway</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="runway">—</span><span class="ly-kpi-unit" data-draw="fdunit" data-k="runway">—</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="runway">—</p></div>
+      <div class="ly-bskpi" data-co="fd-tier"><p class="ly-kpi-label">资金分级 <span class="ly-en">Funding tier</span></p><p class="ly-kpi-value" data-draw="fdtier" data-source="funding">—</p><p class="ly-kpi-delta" data-draw="fdsub" data-k="risk">—</p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">净现金 <span class="ly-en">Net cash</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="net_cash">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="net_cash">—</p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">一年稀释 <span class="ly-en">Share dilution (1 year)</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="dilution_1y">—</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="dilution_1y">—</p></div>
     </div>
+    <p class="ly-card-note" data-co="fd-self">近一季和近四季经营现金流都为正（分级：自给），不计算月消耗和现金跑道。</p>
     <div class="ly-legend" data-draw="fdlegend" data-source="funding"></div>
     <div class="ly-chart ly-chart-fund" data-draw="fdchart" data-source="funding funding_series"></div>
     <div class="ly-fundtext" data-draw="fdtext" data-source="funding"></div>
-    <details class="ly-fundev"><summary>融资相关申报 <span class="ly-en">Financing-related filings</span></summary><div class="ly-tablebox"><table class="ly-etable" data-source="funding_events"><thead><tr><th>日期 <span class="ly-en">Date</span></th><th>表格 <span class="ly-en">Form</span></th><th>内容 <span class="ly-en">What</span></th></tr></thead><tbody data-draw="fdevents"></tbody></table></div></details>
   </article>
 
   <article class="ly-card" id="market" data-co="market">
@@ -485,98 +564,6 @@
     <div class="ly-chart ly-chart-px" data-draw="pxchart" data-source="price_weekly"></div>
   </article>
 
-  <article class="ly-card" id="growth">
-    <div class="ly-card-head">
-      <h2 class="ly-card-title" data-co="growth-name">增长从哪里来 <span class="ly-en">Price, FX and volume</span></h2>
-      <div class="ly-seg" role="group" aria-label="地区" data-co="growth-ctrl" data-draw="rgsel" data-source="prv_p"></div>
-    </div>
-    <div class="ly-body" data-co="growth-revenue"></div>
-    <div class="ly-body" data-co="growth">
-      <p class="ly-card-note">礼来把收入的同比增速拆成三部分：销量、价格（净价变化）和汇率。柱子是三部分各自的贡献，折线是合计增速；礼来未给出数值的季度标为 NM。</p>
-      <div class="ly-legend">
-        <span class="ly-leg"><span class="ly-sw" data-draw="swatch" data-k="0"></span>销量 <span class="ly-en">Volume</span></span>
-        <span class="ly-leg"><span class="ly-sw" data-draw="swatch" data-k="3"></span>价格 <span class="ly-en">Price</span></span>
-        <span class="ly-leg"><span class="ly-sw" data-draw="swatch" data-k="6"></span>汇率 <span class="ly-en">FX</span></span>
-        <span class="ly-leg"><span class="ly-sw ly-sw-line"></span>合计增速 <span class="ly-en">Total growth</span></span>
-      </div>
-      <div class="ly-chart ly-chart-prv" data-draw="prv" data-source="prv_p"></div>
-      <h3 class="ly-sub">各地区 <span class="ly-en">By region</span>：<span data-draw="qtext" data-k="sel" data-source="kpi">—</span></h3>
-      <div class="ly-chart" data-draw="prvreg" data-source="prv_p"></div>
-    </div>
-    <p class="ly-card-note ly-absent" data-co="growth-missing">暂未收录销量、价格与汇率对增长的单独贡献。可在「收入趋势」切换到同比变化，查看已收录的增减金额。</p>
-  </article>
-
-  <article class="ly-card" id="heat">
-    <div class="ly-card-head">
-      <h2 class="ly-card-title">产品热力图 <span class="ly-en">Product heatmap</span></h2>
-      <div class="ly-ctrls" data-co="heat-ctrl">
-        <div class="ly-seg" role="group" aria-label="显示产品">
-          <button type="button" data-param="hs" data-value="top">主要产品</button>
-          <button type="button" data-param="hs" data-value="all">全部</button>
-        </div>
-        <div class="ly-seg" role="group" aria-label="热力图口径">
-          <button type="button" data-param="hm" data-value="rev">收入</button>
-          <button type="button" data-param="hm" data-value="yoy">同比增速</button>
-        </div>
-        <div class="ly-seg" role="group" aria-label="周期">
-          <button type="button" data-param="hg" data-value="q" data-co="hg-q">季度</button>
-          <button type="button" data-param="hg" data-value="h" hidden>半年</button>
-          <button type="button" data-param="hg" data-value="y">年度</button>
-        </div>
-      </div>
-    </div>
-    <div class="ly-body" data-co="heat">
-      <p class="ly-card-note" data-co="heat-note"><span data-draw="heatinfo" data-source="product_p">—</span>。收入按每行最高值着色，同比绿色为增长、红色为下降，空格表示缺少数据。点击格子联动产品与期间，* 表示年初至今。</p>
-      <div class="ly-qrow ly-pick">
-        <label class="ly-ctrl-label" for="ly-product-period">产品期间 <span class="ly-en">Period</span></label>
-        <select id="ly-product-period" class="dash-select" data-draw="productperiod" data-source="product_p"></select>
-        <span class="ly-card-note" data-draw="productnote" data-source="product_p" aria-live="polite"></span>
-      </div>
-      <div class="ly-chart ly-chart-heat" data-draw="heat" data-source="product_p"></div>
-    </div>
-    <p class="ly-card-note ly-absent">暂未收录分产品收入，无法绘制热力图。公司总营收见「收入趋势」，其他已收录维度见「财报导航」。</p>
-  </article>
-
-  <section class="ly-row">
-    <article class="ly-card" id="tree">
-      <div class="ly-card-head"><h2 class="ly-card-title">产品版图 <span class="ly-en">Product map</span></h2></div>
-      <div class="ly-body" data-co="products">
-        <p class="ly-card-note"><span data-draw="pperiod" data-source="product_p">—</span> · 颜色对应<span data-co="area-word">治疗领域</span>，面积按图中各项收入比例绘制。选择方块或明细行查看产品。</p>
-        <div class="ly-map-nav">
-          <select class="dash-select" aria-label="版图期间" data-draw="productperiod" data-source="product_p"></select>
-          <select class="dash-select" aria-label="版图分组" data-draw="maparea" data-source="product_p"></select>
-        </div>
-        <div class="ly-chart ly-chart-tree" data-draw="tree" data-source="product_p"></div>
-      </div>
-      <p class="ly-card-note ly-absent">暂无分产品收入，无法按收入大小绘制产品版图。</p>
-    </article>
-
-    <article class="ly-card" id="product">
-      <div class="ly-card-head">
-        <h2 class="ly-card-title">产品详情 <span class="ly-en">Product detail</span><span data-co="p-heading">：<span data-draw="pname">—</span></span></h2>
-        <span class="ly-pill" data-co="p-pill" data-draw="parea" data-source="product_p">—</span>
-      </div>
-      <div class="ly-body" data-co="product-detail">
-        <p class="ly-card-note"><span data-draw="pperiod" data-source="product_p">—</span><span data-draw="pcoverage" data-source="product_p"></span></p>
-        <div class="ly-pstats">
-          <div><p class="ly-kpi-label">当期收入 <span class="ly-en">Revenue</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="total_yi">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
-          <div><p class="ly-kpi-label">同比 <span class="ly-en">YoY</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="yoy">—</span></p></div>
-          <div><p class="ly-kpi-label">占总营收 <span class="ly-en">Share of revenue</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="pnum" data-k="share">—</span></p></div>
-          <div data-co="p-split"><p class="ly-kpi-label">美国 / 国际（百万美元） <span class="ly-en">U.S. / International</span></p><p class="ly-kpi-value ly-small"><span class="ly-num" data-draw="pnum" data-k="us">—</span> / <span class="ly-num" data-draw="pnum" data-k="intl">—</span></p></div>
-        </div>
-        <div class="ly-legend">
-          <span class="ly-leg" data-co="p-us"><span class="ly-sw" data-draw="swatch" data-k="0"></span>美国 <span class="ly-en">U.S.</span></span>
-          <span class="ly-leg" data-co="p-intl"><span class="ly-sw" data-draw="swatch" data-k="2"></span>国际 <span class="ly-en">International</span></span>
-          <span class="ly-leg" data-draw="pwhole" data-source="product_p" hidden></span>
-        </div>
-        <div class="ly-chart ly-chart-pchart" data-draw="pchart" data-source="product_p events"></div>
-        <h3 class="ly-sub">相关事件 <span class="ly-en">Related events</span></h3>
-        <ul class="ly-plist" data-draw="pevents" data-source="events"></ul>
-        <p class="ly-pempty" hidden>暂无收录的相关事件。</p>
-      </div>
-      <p class="ly-card-note ly-absent">暂无分产品收入，无法列示单项金额、同比和营收占比。</p>
-    </article>
-  </section>
 
     <article class="ly-card" id="events">
       <div class="ly-card-head"><h2 class="ly-card-title">关键事件 <span class="ly-en">Key events</span></h2><a class="ly-btn" href="data/events.json" download>下载事件 JSON</a></div>
@@ -610,7 +597,6 @@
         </table>
       </div>
     </article>
-
 
   <details class="ly-notes" id="notes" data-co="notes">
     <summary>数据来源与口径</summary>

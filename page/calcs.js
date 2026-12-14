@@ -26,6 +26,7 @@ dash.calc('kpi', {
         gross_margin: r4(gm),
         gross_margin_pp: p ? diff(gm, ratio(p.gross, p.revenue)) : null,
         rnd_yi: yi(c.rnd),
+        rnd_yoy: p ? growth(c.rnd, p.rnd) : null,
         rnd_ratio: r4(rd),
         rnd_ratio_pp: p ? diff(rd, ratio(p.rnd, p.revenue)) : null,
         op_margin: r4(opm),
@@ -182,6 +183,8 @@ dash.calc('product_p', {
   fn: (rows) => rows.filter((r) => r.product != null),
 });
 
+// 倒算的余额、合计、“其他”不是产品，不当作“主要收入项”
+const RESIDUAL = /^(Other|All other|Others)\b|^其他|^其它|\bless\b|减去|^营收减|^收入减|差额|余额|合计|^Total\b|\(total\)|residual|未细分|Remaining/i;
 dash.calc('mix_p', {
   title: '收入结构',
   description: '礼来汇总 Mounjaro 与 Zepbound，其他公司取所选期间收入最高的单列产品。占比分母为同期总营收。',
@@ -199,7 +202,7 @@ dash.calc('mix_p', {
     return [...by].map(([period, here]) => {
       const { kind, revenue } = here[0];
       const focus = lilly ? here.filter((r) => tirz.includes(r.product)) :
-        here.filter((r) => !/^Other\b/i.test(r.product)).sort((a, b) => b.total - a.total).slice(0, 1);
+        here.filter((r) => !RESIDUAL.test(r.product)).sort((a, b) => b.total - a.total).slice(0, 1);
       const total = focus.length ? focus.reduce((v, r) => v + r.total, 0) : null;
       const us = here.every((r) => r.us != null) ? here.reduce((v, r) => v + r.us, 0) : usRev.get(period);
       const ratio = (v) => (v == null || !(revenue > 0) ? null : Math.round(v / revenue * 10000) / 10000);
@@ -387,7 +390,9 @@ dash.calc('event_counts', {
   fn: (events) => {
     const m = new Map();
     for (const e of events) m.set(e.type, (m.get(e.type) || 0) + 1);
-    return [{ type: '全部', n: events.length }, ...[...m.entries()].map(([type, n]) => ({ type, n }))];
+    // “全部”不含例行的定期财报申报（列表默认也不列，点“财报披露”可查看）；只有财报申报时照常计入
+    const routine = m.get('财报披露') || 0;
+    return [{ type: '全部', n: events.length - routine || events.length }, ...[...m.entries()].map(([type, n]) => ({ type, n }))];
   },
 });
 

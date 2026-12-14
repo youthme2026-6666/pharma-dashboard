@@ -58,7 +58,9 @@ class RevenueViews(unittest.TestCase):
             html = pagedata.apply_subs((ROOT / "page/index.html").read_text(encoding="utf8"), page["subs"])
         self.assertIn('data-param="tv" data-value="segment"', html)
         self.assertIn('data-param="cv" data-value="segment"', html)
-        self.assertIn('data-draw="growthRevenue"', html)
+        # 2026-12-14 起不再单列“营收同比变化”（收入趋势里的“同比变化”已有同样的数）
+        self.assertNotIn('data-draw="growthRevenue"', html)
+        self.assertNotIn('id="growth"', html)
         self.assertIn('data-draw="mixlist"', html)
         self.assertNotIn('data-draw="prv"', html)
         self.assertNotIn('data-param="cv" data-value="product"', html)

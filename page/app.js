@@ -408,13 +408,16 @@ const selectProduct = (product) => {
 };
 document.addEventListener('ly-select-product', (e) => selectProduct(e.detail));
 const shareText = (v) => v == null ? '—' : fPct(Number(v));
+// 倒算的余额、合计、“其他”（与 calcs.js 里 mix_p 用的同一条规则；两个文件各在自己的作用域里运行）
+const RESIDUAL = /^(Other|All other|Others)\b|^其他|^其它|\bless\b|减去|^营收减|^收入减|差额|余额|合计|^Total\b|\(total\)|residual|未细分|Remaining/i;
 const selP = () => {
   const rows = rowsOf('product_p');
   if (!rows) return null;
   const p = dash.params().p;
   if (p && rows.some((r) => r.product === p)) return p;
   const per = productPeriod();
-  const top = rows.filter((r) => r.period === per).sort((a, b) => b.total - a.total)[0];
+  // 默认打开收入最高的产品；倒算的余额、合计、“其他”不是产品，排在后面
+  const top = rows.filter((r) => r.period === per).sort((a, b) => Number(RESIDUAL.test(a.product)) - Number(RESIDUAL.test(b.product)) || b.total - a.total)[0];
   return top ? top.product : null;
 };
 
@@ -424,6 +427,9 @@ dash.onData(() => {
   document.querySelectorAll('[data-param="hg"][data-value="y"]').forEach((b) => { b.disabled = !hasYear; });
   document.querySelectorAll('[data-co="focus"]').forEach((n) => {
     n.hidden = CO.product_mode !== undefined && !(rowsOf('mix_p') || []).some((r) => r.period === selPer() && r.focus_share != null);
+    // 这一期没有“主要收入项”时整句不出（只剩期间，和右边的期间选择重复）
+    const take = n.closest('.ly-take');
+    if (take) take.hidden = n.hidden;
   });
   document.querySelectorAll('[data-param]').forEach((b) => {
     const val = b.dataset.param === 'cmp' ? effCmp() : param(b.dataset.param);
@@ -911,9 +917,19 @@ dash.draw('flow', (el) => {
 // ---------- 资产负债表 ----------
 const BS_KFMT = { total_assets_yi: fYi, cash_yi: fYi, debt_yi: fYi, net_debt_yi: fYi, equity_yi: fYi, liab_ratio: fPct, current_ratio: fRatio };
 const bsKpiRow = (p) => (rowsOf('bs_kpi') || []).find((r) => r.period === p);
+const bsAsOf = (p) => { const r = bsKpiRow(p); return r ? r.as_of || null : null; };
+// 资产负债表没有单列有息负债时，取资金层同一报表日的有息负债（SEC 申报的 XBRL 债务科目）
+const fundDebt = (p) => {
+  const f = typeof fund === 'function' ? fund() : null, d = bsAsOf(p);
+  return f && f.debt != null && d && f.asof === d ? f : null;
+};
 dash.draw('bsnum', (el) => {
   if (!guard(el, ['bs_kpi'])) return;
   const k = el.dataset.k, p = selPer(), row = bsKpiRow(p), v = row ? row[k] : null;
+  if (v == null && k === 'debt_yi' && fundDebt(p)) {
+    el.replaceChildren(markEl('span', 'funding', 'debt', whereOf({ id: fundDebt(p).id }), fYi(fundDebt(p).debt / 100)));
+    return;
+  }
   if (v == null) {
     el.replaceChildren(document.createTextNode('—'));
     return;
@@ -929,6 +945,10 @@ dash.draw('bsdelta', (el) => {
   }
   const n = Number(v);
   el.replaceChildren(markEl('span', 'bs_kpi', k, whereOf({ period: p }), k.endsWith('_pp') ? fPP(n) : k.endsWith('_chg') ? fSRatio(n) : fSPct(n)));
+});
+dash.draw('bsdebtsrc', (el) => {
+  const p = selPer(), row = bsKpiRow(p), f = row && row.debt_yi == null ? fundDebt(p) : null;
+  el.textContent = f ? '· 报表未单列，取自资金层' + (f.debt_note ? '（' + f.debt_note + '）' : '') : '';
 });
 dash.draw('bsasof', (el) => {
   if (!guard(el, ['bs_kpi'])) return;
@@ -964,74 +984,6 @@ function assetKey(i) {
   return JSON.stringify([/^line_\d+$/.test(i.key) ? 'line' : i.key, i.zh]);
 }
 // 同一期末的附注逐项展示，不能用其他期间的数字补足差额。
-dash.draw('noncurrent', (el) => {
-  if (!guard(el, ['bs_lines'], 'table')) return;
-  const values = bsValues(selPer()), row = values.get('noncurrent_assets');
-  el.replaceChildren();
-  const header = make('div', 'ly-nca-head');
-  header.append(make('h3', 'ly-card-title', '非流动资产明细'));
-  el.append(header);
-  if (!row) { el.append(make('p', 'ly-card-note', '本期缺少可核对的总资产或流动资产合计。请切换期末或查看财报明细。')); return; }
-  const record = CO.asset_detail?.[row.as_of];
-  const total = record?.total ?? row.value;
-  const items = record?.items?.slice() || [];
-  if (!items.length && !CO.asset_detail) {
-    for (const key of BS_TREE[1].kids) {
-      const line = values.get(key);
-      if (line) items.push({ key, group: key, value: line.value, zh: reportTerm(key).zh, en: termEn(key) });
-    }
-  }
-  header.append(make('span', 'ly-card-note', `${row.as_of} · 合计 ${fNum(total)} 百万${CUR} · 占总资产 ${shareText(row.pct_assets)}`));
-  if (record?.url?.startsWith('https://')) {
-    const link = make('a', 'ly-card-note', '财报原文 ↗');
-    link.href = record.url;
-    link.title = record.source;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    header.append(link);
-  }
-  if (!items.length) {
-    const a = values.get('total_assets'), c = values.get('total_current_assets');
-    el.append(make('p', 'ly-card-note', `总资产 ${fNum(a.value)} − 流动资产 ${fNum(c.value)} = ${fNum(total)} 百万${CUR}。本期尚无核对通过的分项。`));
-    const periods = allQ().filter((p) => CO.asset_detail?.[bsValues(p).get('total_assets')?.as_of]?.items?.length);
-    const near = closest(periods, selPer());
-    if (near) {
-      const btn = make('button', 'ly-btn', '查看 ' + perName(near) + '明细');
-      btn.type = 'button';
-      btn.onclick = () => pickPer(near);
-      el.append(btn);
-    }
-    return;
-  }
-  if (record?.remainder > 0) items.push({ key: 'residual', zh: '非流动资产余额（合计减已列项）', value: record.remainder });
-  const grid = make('div', 'ly-nca-grid');
-  items.sort((a, b) => b.value - a.value).forEach((i) => {
-    const entry = make('div', 'ly-nca-row'), sw = make('span', 'ly-sw');
-    entry.dataset.item = i.key;
-    entry.dataset.amount = i.value;
-    entry.title = i.tag || i.en || i.zh;
-    sw.style.background = bsColor(BS_ASSETS.find(([k]) => k === i.group)?.[2] ?? null);
-    const at = CO.filings?.balance?.find(r=>r.pe===row.as_of);
-    const name = withEn(make(at?'button':'span', at?'ly-slink':'', i.zh), i.en);
-    if(total>0) {
-      const share=make('span','ly-nca-share');
-      share.style.width=Math.min(100,Math.max(0,100*i.value/total))+'%';
-      share.style.background=sw.style.background;
-      name.append(share);
-    }
-    if (at) {
-      name.type='button';
-      name.title='查看'+i.zh+'趋势';
-      name.onclick=()=>{
-        chooseReport('balance',filingKey(at),record && i.key!=='residual' ? 'asset-'+assetKey(i) : i.key);
-        goToSection('balance-statement');
-      };
-    }
-    entry.append(sw, name, make('span', 'ly-num', fNum(i.value)), make('span', 'ly-num', total ? fPct(i.value / total) : '—'));
-    grid.append(entry);
-  });
-  el.append(make('p', 'ly-card-note', `金额单位为百万${CUR}，占比以非流动资产合计为分母。点击科目查看历期趋势。`), grid);
-});
 
 dash.draw('bsbars', (el) => {
   if (!guard(el, ['bs_lines'], 'chart')) return;
@@ -1529,28 +1481,9 @@ dash.draw('tree', (el) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectProduct(d.data.product); }
       });
   }
-  const note = leaves.length ? `图中列出收入前 ${count} 项，合计 ${fNum(d3.sum(leaves, (d) => d.value))} 百万${CUR}。` : '本期没有正收入项目。';
-  el.append(make('p', 'ly-card-note', note + `下表含本组全部 ${rows.length} 项。`));
-  const list = make('div', 'ly-map-list');
-  const head = make('div', 'ly-mixrow ly-mixhead');
-  for (const s of ['', '项目', '百万' + CUR, '占营收', '同比']) head.append(make('span', '', s));
-  list.append(head);
-  rows.forEach((r) => {
-    const b = make('button', 'ly-mixrow'), sw = make('span', 'ly-sw');
-    b.type = 'button';
-    b.dataset.product = r.product;
-    b.setAttribute('aria-pressed', String(r.product === p0));
-    sw.style.background = areaColor(r.area);
-    const name = make('span', 'ly-mixname', r.product);
-    name.append(make('span', 'ly-en', ' · ' + (AREA_ZH[r.area] || r.area)));
-    b.append(sw, name, make('span', 'ly-num', fNum(r.total)), make('span', 'ly-num', shareText(r.share)),
-      make('span', 'ly-num' + (r.yoy == null ? '' : r.yoy < 0 ? ' ly-down' : ' ly-up'), r.yoy == null ? '—' : fSPct(r.yoy)));
-    b.onclick = () => selectProduct(r.product);
-    list.append(b);
-  });
-  el.append(list);
-  const active = list.querySelector('[aria-pressed="true"]');
-  if (active && active.offsetTop > list.clientHeight) list.scrollTop = active.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 2;
+  // 每个产品的金额、占比、同比只在「收入构成」的产品列表里列一次，这里只画图
+  const note = leaves.length ? `图中列出收入前 ${count} 项，合计 ${fYi(d3.sum(leaves, (d) => d.value) / 100)} 亿${CUR}；本组共 ${rows.length} 项，逐项金额见「收入构成」的产品列表。` : '本期没有正收入项目。';
+  el.append(make('p', 'ly-card-note', note));
 });
 
 // ---------- 产品详情 ----------
@@ -1755,7 +1688,8 @@ dash.draw('erows', (tb) => {
   period.nextElementSibling.textContent = '仅看 ' + (per || '所选期');
   period.checked = dash.params().eq === '1';
   period.onchange = () => dash.setParams({ eq: period.checked ? '1' : null });
-  const entries = all.filter((e) => (et === '全部' || e.type === et) && (!product.checked || hasProductEvent(e, p))
+  const routineOnly = all.every((e) => e.type === '财报披露');
+  const entries = all.filter((e) => (et === '全部' ? routineOnly || e.type !== '财报披露' : e.type === et) && (!product.checked || hasProductEvent(e, p))
     && (!period.checked || inPeriod(e))).sort((a, b) =>
     Number(a.type === '财报披露') - Number(b.type === '财报披露') || b.date.localeCompare(a.date));
   const row = (e) => {
@@ -2180,15 +2114,20 @@ dash.draw('cfdetails',el=>{
   showSources(el,cumulative ? perName(selPer()) : current,sources,note,opened);
   restore();
 });
+const raisedUnknown = () => { const f = typeof fund === 'function' ? fund() : null; return !!(f && f.flags && /没认出/.test(f.flags)); };
 dash.draw('cfnum', (el) => {
   if (!hasRaw('cash_flow')) return;
   const k = el.dataset.k, view = cashView(), v = view.active?.[k];
+  if (k === 'raised' && raisedUnknown()) { el.closest('.ly-bskpi').hidden = false; el.textContent = '—'; return; }
   if (k!=='fcf_margin') el.closest('.ly-bskpi').hidden = !view.rows.some(r=>r[k]!=null);
   if (v==null) { el.textContent = '—'; return; }
   const p = view.current.replace(/(YTD|FY)$/, '');
   const multi = p[4]==='H' && !CO.half;
   el.replaceChildren(markEl('span',multi ? 'cash_flow' : 'cf',k,
     whereOf(multi ? {quarter:p} : {period:p}),k==='fcf_margin' ? fPct(v) : fYs(v/100)));
+});
+dash.draw('cfraised', (el) => {
+  el.textContent = raisedUnknown() ? '有融资流入没认出科目，金额不全，见「现金与资金」的提示' : '';
 });
 dash.draw('cfdelta', (el) => {
   if (!hasRaw('cash_flow')) return;
@@ -2247,20 +2186,6 @@ const fundEff = (f) => {
   if (f.guide_end && f.guide_kind !== '12m' && (!end || f.guide_end > end)) { end = f.guide_end; how = '按公司指引'; }
   return { end, how };
 };
-dash.draw('fdtake', (el) => {
-  const f = fund();
-  if (!f) return el.replaceChildren(document.createTextNode('—'));
-  const parts = [];
-  if (f.liquidity != null) parts.push(`可用资金 ${fYs(f.liquidity / 100)} 亿${CUR}（截至 ${f.asof}）`);
-  const e = fundEff(f);
-  if (f.self_funded) parts.push('经营现金流为正');
-  else if (e.end) {
-    const mo = days(f.funding_asof, e.end) / 30.4375;
-    parts.push(mo > 120 ? `${e.how}可支撑 10 年以上` : `${e.how}从今天起约 ${monthsTxt(mo)} 个月（到 ${e.end.slice(0, 7)}）`);
-  }
-  if (f.risk) parts.push(`分级：${f.risk}`);
-  el.replaceChildren(document.createTextNode(parts.join('，') || '—'));
-});
 dash.draw('fdasof', (el) => {
   const f = fund();
   el.replaceChildren(document.createTextNode(f ? `报表截至 ${f.asof} · ${f.source_kind || ''} · 资金层 ${f.funding_asof}` : '—'));
@@ -2275,7 +2200,8 @@ dash.draw('fdnum', (el) => {
   if (!f) return el.replaceChildren(document.createTextNode('—'));
   let t = '—';
   if (k === 'liquidity' || k === 'net_cash') t = yiOrDash(f[k]);
-  else if (k === 'burn_4q') t = f.burn_4q == null ? '—' : f.burn_4q > 0 ? fNum1(f.burn_4q) : '0';
+  // 近四季经营现金流为正时没有“消耗”，不写 0
+  else if (k === 'burn_4q') t = f.burn_4q == null ? '—' : f.burn_4q > 0 ? fNum1(f.burn_4q) : '无';
   else if (k === 'runway') t = f.self_funded ? '自给' : monthsTxt(fundEff(f).end ? days(f.funding_asof, fundEff(f).end) / 30.4375 : null);
   else if (k === 'dilution_1y') t = f.dilution_1y == null ? '—' : `${f.dilution_1y > 0 ? '+' : ''}${fNum1(f.dilution_1y)}%`;
   el.replaceChildren(markEl('span', 'funding', k, whereOf({ id: f.id }), t));
@@ -2283,6 +2209,7 @@ dash.draw('fdnum', (el) => {
 const days = (a, b) => Math.round((new Date(`${b}T00:00:00`) - new Date(`${a}T00:00:00`)) / 864e5);
 dash.draw('fdunit', (el) => {
   const f = fund();
+  if (el.dataset.k === 'burn_4q') return el.replaceChildren(document.createTextNode(f && f.burn_4q > 0 ? `百万${CUR} / 月` : ''));
   el.replaceChildren(document.createTextNode(f && !f.self_funded ? '个月' : ''));
 });
 dash.draw('fdsub', (el) => {
@@ -2295,12 +2222,13 @@ dash.draw('fdsub', (el) => {
     if (f.lti) bits.push(`长期投资 ${yiOrDash(f.lti)}`);
     if (f.post_amount) bits.push(`报表日后到账 ${yiOrDash(f.post_amount)}`);
     t = bits.join(' + ');
-  } else if (k === 'burn_4q') t = `${f.half ? '近两个半年' : '近四季'}平均；近${f.half ? '半年' : '一季'} ${f.burn_q == null ? '—' : f.burn_q > 0 ? fNum1(f.burn_q) : '0'}`;
+  } else if (k === 'burn_4q') t = f.burn_4q != null && f.burn_4q <= 0 ? `${f.half ? '近两个半年' : '近四季'}经营现金流为正；近${f.half ? '半年' : '一季'}${f.burn_q > 0 ? '每月消耗 ' + fNum1(f.burn_q) + ' 百万' + CUR : '也为正'}`
+    : `${f.half ? '近两个半年' : '近四季'}平均；近${f.half ? '半年' : '一季'} ${f.burn_q == null ? '—' : f.burn_q > 0 ? fNum1(f.burn_q) : '0'}`;
   else if (k === 'runway') {
     const e = fundEff(f);
     t = f.self_funded ? '经营现金流为正，不按跑道算' : e.end ? `到 ${e.end.slice(0, 7)} · ${e.how}` : '';
   } else if (k === 'risk') t = f.risk_why || '';
-  else if (k === 'net_cash') t = `有息负债 ${yiOrDash(f.debt)}${f.debt_note ? '（' + f.debt_note + '）' : ''}`;
+  else if (k === 'net_cash') t = `有息负债 ${f.debt == null ? '—' : fYi(f.debt / 100)}${f.debt_note ? '（' + f.debt_note + '）' : ''}`;
   else if (k === 'dilution_1y') t = f.equity_in_4q == null ? '' : `近四季股权融资 ${yiOrDash(f.equity_in_4q)} 亿 · 借款 ${yiOrDash(f.debt_in_4q)} 亿`;
   el.replaceChildren(document.createTextNode(t || '—'));
 });
@@ -2407,21 +2335,6 @@ dash.draw('fdtext', (el) => {
     out.push(ul);
   }
   el.replaceChildren(...out);
-});
-dash.draw('fdevents', (tb) => {
-  const rows = hasRaw('funding_events') ? rowsOf('funding_events') || [] : [];
-  if (!rows.length) {
-    const tr = document.createElement('tr'), td = make('td', 'ly-muted', '没有记录（港股、A 股和 20-F 公司暂不读取融资申报）。');
-    td.colSpan = 3;
-    tr.append(td);
-    return tb.replaceChildren(tr);
-  }
-  tb.replaceChildren(...rows.map((e) => {
-    const tr = document.createElement('tr'), td = document.createElement('td');
-    td.append(e.url ? link(e.url, e.what || e.form) : document.createTextNode(e.what || ''));
-    tr.append(make('td', null, e.date), make('td', null, e.form), td);
-    return tr;
-  }));
 });
 
 // ---------- 股价与估值 ----------
