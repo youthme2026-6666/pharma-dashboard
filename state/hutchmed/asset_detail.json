@@ -1,5 +1,162 @@
 {
   "cik": "0001648257",
+  "liabilities": {
+    "2021-06-30": {
+      "fields": {
+        "accounts_payable": 28.513,
+        "short_term_debt": 26.883
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 6-K 0001104659-21-096648",
+        "1272.889",
+        "247.715",
+        "259.194",
+        "26.883"
+      ]
+    },
+    "2021-12-31": {
+      "fields": {
+        "accounts_payable": 41.177,
+        "short_term_debt": 26.905
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 20-F 0001104659-22-029752",
+        "1372.661",
+        "311.658",
+        "333.147",
+        "26.905"
+      ]
+    },
+    "2022-06-30": {
+      "fields": {
+        "accounts_payable": 51.005,
+        "long_term_debt": 0.418
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 6-K 0001104659-22-084445",
+        "1194.333",
+        "321.856",
+        "342.484",
+        "0.418"
+      ]
+    },
+    "2022-12-31": {
+      "fields": {
+        "accounts_payable": 71.115,
+        "long_term_debt": 18.104
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 20-F 0001104659-23-026282",
+        "1029.445",
+        "353.903",
+        "392.575",
+        "18.104"
+      ]
+    },
+    "2023-06-30": {
+      "fields": {
+        "accounts_payable": 54.575,
+        "long_term_debt": 40.147
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 6-K 0001104659-23-085594",
+        "1297.497",
+        "340.863",
+        "497.48",
+        "40.147"
+      ]
+    },
+    "2023-12-31": {
+      "fields": {
+        "accounts_payable": 36.327,
+        "long_term_debt": 48.189,
+        "short_term_debt": 62.31
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 20-F 0001104659-24-028454",
+        "1279.773",
+        "403.027",
+        "536.386",
+        "110.499"
+      ]
+    },
+    "2024-06-30": {
+      "fields": {
+        "accounts_payable": 43.398,
+        "long_term_debt": 55.632,
+        "short_term_debt": 52.936
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 6-K 0001410578-24-001128",
+        "1260.868",
+        "373.288",
+        "508.85",
+        "108.568"
+      ]
+    },
+    "2024-12-31": {
+      "fields": {
+        "accounts_payable": 42.521,
+        "long_term_debt": 59.434,
+        "short_term_debt": 46.744
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 20-F 0001410578-25-000377",
+        "1274.196",
+        "376.562",
+        "502.343",
+        "106.178"
+      ]
+    },
+    "2025-06-30": {
+      "fields": {
+        "accounts_payable": 43.725,
+        "long_term_debt": 67.841,
+        "short_term_debt": 51.206
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 6-K 0001410578-25-001583",
+        "1775.94",
+        "342.349",
+        "534.017",
+        "119.047"
+      ]
+    },
+    "2025-12-31": {
+      "fields": {
+        "accounts_payable": 45.533,
+        "long_term_debt": 68.189,
+        "short_term_debt": 49.942
+      },
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 20-F 0001104659-26-023822",
+        "1753.097",
+        "315.775",
+        "501.835",
+        "118.131"
+      ]
+    }
+  },
   "periods": {
     "2021-06-30": {
       "identity": [
@@ -371,7 +528,50 @@
           "zh": "使用权资产"
         }
       ]
+    },
+    "2025-12-31": {
+      "identity": [
+        "USD",
+        "millions",
+        "SEC 20-F 0001104659-26-023822",
+        "1753.097",
+        "1567.342"
+      ],
+      "items": [
+        {
+          "en": "Property, plant and equipment",
+          "group": "ppe",
+          "key": "ppe",
+          "tag": "us-gaap:PropertyPlantAndEquipmentNet",
+          "value": 94.623,
+          "zh": "固定资产"
+        },
+        {
+          "en": "Goodwill",
+          "group": "goodwill_intangibles",
+          "key": "goodwill",
+          "tag": "us-gaap:Goodwill",
+          "value": 3.112,
+          "zh": "商誉"
+        },
+        {
+          "en": "Intangible assets",
+          "group": "goodwill_intangibles",
+          "key": "intangibles",
+          "tag": "us-gaap:IntangibleAssetsNetExcludingGoodwill",
+          "value": 8.941,
+          "zh": "无形资产"
+        },
+        {
+          "en": "Right-of-use assets",
+          "group": "other_noncurrent_assets",
+          "key": "right_of_use",
+          "tag": "us-gaap:OperatingLeaseRightOfUseAsset",
+          "value": 3.027,
+          "zh": "使用权资产"
+        }
+      ]
     }
   },
-  "signature": "6e5d9fc1cebac3b112a353215d19a8c10e6533218097a3a807c79c516e8f69c8"
+  "signature": "f6f492bcc116a8f95e3d089f67382b18a4440aa033ed0ce5fac41b8afe56efba"
 }
