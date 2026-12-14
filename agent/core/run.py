@@ -84,6 +84,12 @@ def apply(co, res, ctx):
     """把适配器返回的统一格式行写入 data/<公司>/；统一格式核对不过就不写。"""
     if not res.ok or not res.rows:
         return
+    from ..supplement.statements import complete
+    try:
+        complete(co, res.rows)
+    except ValueError as exc:
+        res.error("原始财报补充分项未通过核对，本次不写入", str(exc))
+        return
     d = ctx.data_dir(co["id"])
     st = UnifiedStore(d)
     before = {n: [dict(r) for r in st.rows[n]] for n in SHRINK_FILES + ("segments",)}
@@ -264,7 +270,7 @@ def main(argv=None, root=None):
             try:
                 refresh(Path(root))
             except SecError as exc:
-                report.warning("本次未刷新 SEC 非流动资产明细（%s）" % exc)
+                report.warning("本次未刷新 SEC 资产和负债明细（%s）" % exc)
         info = build_site(root, os.path.join(root, "_site"), reg, today.isoformat())
         registry_report = os.path.join(root, "_site/master/coverage.json")
         if os.path.isfile(registry_report):

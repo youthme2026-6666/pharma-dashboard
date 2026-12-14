@@ -8,11 +8,11 @@ from pathlib import Path
 from agent.search.names import key
 
 SECTIONS = {
-    "trend": "收入趋势", "mix": "收入构成", "filings": "财报明细与出处",
+    "trend": "收入趋势", "mix": "收入构成", "filings": "财报导航",
     "flow": "营收去向", "balance": "资产负债表", "balance-trend": "资产负债结构趋势",
-    "balance-statement": "资产负债表浏览", "cashflow": "现金流量", "funds": "现金与资金",
+    "balance-statement": "资产负债科目趋势", "cashflow": "现金流量", "funds": "现金与资金",
     "market": "股价与估值", "growth": "增长从哪里来", "heat": "产品热力图",
-    "tree": "产品版图", "product": "产品详情", "statement": "利润表浏览", "events": "关键事件"
+    "tree": "产品版图", "product": "产品详情", "statement": "利润表趋势", "events": "关键事件"
 }
 
 
@@ -58,20 +58,23 @@ def prepare(root, page_dir, src, co, catalog):
     if not items:
         for sec in ("heat", "tree", "product"):
             inactive[sec] = "当前未收录产品收入明细"
-    if not counts["geography"] and not items:
-        inactive["mix"] = "当前未收录产品或地区拆分"
-    if cid != "lly":
-        inactive["growth"] = "未收录销量、价格和汇率贡献"
+    if 'data-co="mix"' not in doc:
+        inactive["mix"] = "当前未收录可核对的产品、分部或地区拆分"
+    if 'data-draw="prv"' not in doc and 'data-draw="growthRevenue"' not in doc:
+        inactive["growth"] = "当前没有可拆分的同比营收变化"
     missing = []
     for sec, title in SECTIONS.items():
         if 'id="' + sec + '"' in doc:
             continue
         inactive[sec] = "当前未收录该项数据"
         missing.append('<article id="%s" class="ly-card"><h2 class="ly-card-title">%s</h2>'
-                       '<p class="ly-card-note">当前未收录该项数据。可查看财报明细与出处。</p></article>' % (sec, title))
+                       '<p class="ly-card-note">当前未收录该项数据。可通过「财报导航」查看各表。</p></article>' % (sec, title))
     if missing:
         doc = doc.replace("</main>", "".join(missing) + "</main>")
-    payload = dict(items=items, sections=SECTIONS, inactive=inactive, cid=cid)
+    sections = dict(SECTIONS)
+    if 'data-draw="prv"' not in doc:
+        sections["growth"] = "营收同比变化"
+    payload = dict(items=items, sections=sections, inactive=inactive, cid=cid)
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     widget = (web / "company.js").read_text(encoding="utf8")
     normalizer = (

@@ -15,6 +15,7 @@ from pathlib import Path
 
 from ..adapters.cn_pdf import parse_value
 from ..pipeline.sec import SEC, SecError
+from . import liability_detail as liabilities, report_liabilities
 
 ROOT = Path(__file__).resolve().parents[2]
 OTHER = "other_noncurrent_assets"
@@ -53,6 +54,12 @@ NAMES = {
     OTHER: ("其他非流动资产", "Other non-current assets"),
 }
 REPORT_ZH = {
+    "Investments in associates": "联营企业投资", "Interests in associates": "联营企业投资",
+    "Investments in joint ventures": "合营企业投资", "Interests in joint ventures": "合营企业投资",
+    "Equity investment designated at fair value through other comprehensive income": "指定以公允价值计量且变动计入其他综合收益的股权投资",
+    "Equity investments designated at fair value through other comprehensive income": "指定以公允价值计量且变动计入其他综合收益的股权投资",
+    "Long-term equity investment — Summit Therapeutics Inc.": "长期股权投资 · Summit Therapeutics",
+    "Long-term equity investment": "长期股权投资",
     "Other receivables and prepayments": "其他应收款及预付款项",
     "Other non-financial assets": "其他非金融资产",
     "Bank deposits": "银行存款", "Bank deposit": "银行存款",
@@ -117,6 +124,8 @@ def _csv(path):
 
 def _item(key, value, tag=None, label=None):
     zh, en = NAMES.get(key, (REPORT_ZH.get(label, label), ""))
+    # 同一大类下的联营、合营或单列股权投资必须保留各自名称和历史。
+    zh = REPORT_ZH.get(label, zh)
     if label and label.startswith("Financial assets"):
         if "profit or loss" in label or "FVTPL" in label:
             zh = "以公允价值计量且变动计入当期损益的金融资产"
@@ -258,14 +267,11 @@ def _collect(data_dir, rows):
     cik = _json(state / "state.json").get("cik")
     if not cik:
         return
-    primary = _csv(Path(__file__).with_name("asset_sources") / (data_dir.name + ".csv"))
-    covered = {r["period_end"]: r for r in primary}
-    eligible = [r for r in rows if r["unit"] == "millions" and ACC.match(r["source"])
-                and not _matches(r, covered.get(r["period_end"], {}))]
+    eligible = [r for r in rows if r["unit"] == "millions" and ACC.match(r["source"])]
     if not eligible:
         return
     cache = state / "asset_detail.json"
-    key = hashlib.sha256(json.dumps([cik, TAGS, eligible], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps([cik, TAGS, liabilities.TAGS, eligible], sort_keys=True).encode()).hexdigest()
     if _json(cache).get("signature") == key:
         return
     return cik, eligible, cache, key
@@ -283,8 +289,16 @@ def refresh(root=ROOT):
             if SEC.cik10(data["cik"]) != SEC.cik10(cik):
                 raise ValueError("CIK 不匹配")
             prior = _json(cache)
-            by_date = {}
+            by_date, claims = {}, {}
             for row in rows:
+                end = row["period_end"]
+                identity = liabilities.signature(row)
+                saved = prior.get("liabilities", {}).get(end)
+                if saved and prior.get("cik") == cik and saved.get("identity") == identity:
+                    claims[end] = saved
+                fields = liabilities.sec_components(data["facts"], row, ACC.match(row["source"]).group(1))
+                if fields:
+                    claims[end] = dict(identity=identity, fields=fields)
                 # 接口偶尔漏掉旧申报。沿用完全同一报表及控制数下的上次明细。
                 saved = prior.get("periods", {}).get(row["period_end"])
                 if saved and prior.get("cik") == cik and saved.get("identity") == _signature(row):
@@ -295,10 +309,13 @@ def refresh(root=ROOT):
                         by_date[row["period_end"]] = {"identity": _signature(row), "items": items}
                         break
             print("%s：SEC 非流动资产分项 %d/%d 期" % (path.parent.name, len(by_date), len(rows)))
-            if by_date:
+            print("%s：SEC 负债分项 %d/%d 期" % (path.parent.name, len(claims), len(rows)))
+            if by_date or claims:
                 # 新申报可能晚于主表进入 companyfacts。缺少最新一期时下次再次核查。
                 latest = max(r["period_end"] for r in rows)
-                result = dict(cik=cik, signature=key if latest in by_date else None, periods=by_date)
+                primary = _csv(Path(__file__).with_name("asset_sources") / (path.parent.name + ".csv"))
+                ready = latest in by_date or any(r["period_end"] == latest for r in primary)
+                result = dict(cik=cik, signature=key if ready else None, periods=by_date, liabilities=claims)
                 cache.write_text(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf8")
         except (SecError, KeyError, TypeError, ValueError, OSError) as exc:
             print("::warning::%s 非流动资产明细未更新，保留已核对的历史数据（%s）" % (path.parent.name, exc))
@@ -316,6 +333,8 @@ def enrich(data_dir, rows):
         if rec.get("status") == "ok" and rec.get("statements", {}).get("balance"):
             reports[rec["url"]] = rec
     manual = {r["period_end"]: r for r in _csv(Path(__file__).with_name("asset_sources") / (data_dir.name + ".csv"))}
+    claim_reports = {r["period_end"]: r for r in _csv(Path(__file__).with_name("asset_sources") / "azn_liabilities.csv")
+                     if data_dir.name == "azn" and str(cik).lstrip("0") == "901832"}
     balances = {r["period_end"]: r for r in _csv(data_dir / "balance.csv")}
     result = {}
     for chart in rows:
@@ -327,6 +346,22 @@ def enrich(data_dir, rows):
         if (not verified or verified["unit"] != row["unit"] or verified["currency"] != row["currency"]
                 or not cik or not verified["url"].startswith("https://www.sec.gov/Archives/edgar/data/%d/" % int(cik))):
             verified = None
+        # 负债不依赖流动资产或非流动资产有没有分项。复用同一次下载和申报身份。
+        extra = {}
+        if data_dir.name != "lly":
+            original = reports.get(row["source"].split("（")[0])
+            entry = cache.get("liabilities", {}).get(date, {})
+            fields = {}
+            if original:
+                fields = liabilities.checked(row, report_liabilities.components(original, row))
+            elif date in claim_reports:
+                fields, extra = liabilities.azn(row, claim_reports[date])
+            elif cache.get("cik") == cik and entry.get("identity") == liabilities.signature(row):
+                fields = liabilities.checked(row, entry.get("fields", {}))
+                if data_dir.name == "azn":
+                    # 不与已核对的含租赁、含其他应付款的合并口径混用。
+                    fields = {}
+            liabilities.apply(chart, row, fields)
         # 赛诺菲早期将持有待售资产单列于流动资产之后。与次年比较列口径一致，
         # 合并这两行；只有原文分项之和、总资产均可交叉复核时才补主表空值。
         if (verified and not row["total_current_assets"] and verified.get("held_for_sale")
@@ -384,6 +419,8 @@ def enrich(data_dir, rows):
                 chart[OTHER] = max(0, round(total - sum(chart[k] or 0 for k in GROUPS), 6))
         result[date] = dict(items=items, total=total, remainder=remainder, source=source, url=url,
                             currency=row["currency"])
+        if extra:
+            result[date]["liabilities"] = extra
     return result
 
 

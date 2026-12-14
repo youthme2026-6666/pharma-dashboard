@@ -47,51 +47,102 @@ async function selectDetail(p, label, period) {
   assert.match(await p.locator(amount).innerText(), /\d/, 'no amount after selecting '+label);
   assert(await p.locator('#product [data-draw=pchart] svg').isVisible(),'no product trend for '+label);
 }
+// Three statement links and an optional revenue breakdown chart. No second set of statements.
+const statements = {
+  income: ['#statement','stmt','net_income'],
+  balance: ['#balance-statement','bsstmt','total_assets'],
+  cashflow: ['#cashflow','cfdetails']
+};
 async function verifyFilings(p,r,expected) {
+  const panel = p.locator('#filings details.ly-breakdown');
+  assert.equal(await panel.count(),expected.axes.length ? 1 : 0,'mismatched revenue breakdown');
+  if (expected.axes.length) {
+    assert.equal(await panel.evaluate(e=>e.open),false,'breakdown is expanded by default');
+    await panel.locator(':scope > summary').click();
+    await p.locator('#filings details.ly-breakdown[open] [data-report]').first().waitFor();
+  }
   const tabs = await p.locator('#filings [data-report]').evaluateAll(els=>els.map(x=>x.dataset.report));
   r.tabs=tabs;
-  assert(tabs.includes('income') && tabs.includes('balance'),'missing standard financial tabs');
-  for(const axis of expected.axes) assert(tabs.includes(axis),'missing filing tab '+axis);
+  assert.deepEqual(tabs.slice().sort(),expected.axes.slice().sort(),'only revenue dimensions belong above the statements');
+  const jumpKeys=await p.locator('#filings [data-report-link]').evaluateAll(els=>els.map(x=>x.dataset.reportLink));
+  assert.deepEqual(jumpKeys.sort(),Object.keys(statements).sort(),'statement shortcuts');
+  for(const block of ['#filings','#statement','#balance-statement','#cashflow']) {
+    assert.equal(await p.locator(block+' table,'+block+' .ly-reports').count(),0,'raw table remains in '+block);
+  }
+  assert.equal(await p.locator('#filings [data-series=total_assets],#filings [data-series=net_income],#filings [data-series=cfo]').count(),0,'duplicate statements');
+  if(!tabs.length)assert.equal(await p.locator('#filings select.ly-report-period').count(),0,'orphan revenue controls');
   const sample=async tab=>{
-    await clickPressed(p,'#filings [data-report="'+tab+'"]');
-    const sel=p.locator('#filings select');
+    const statement=statements[tab];
+    const scope=statement ? statement[0]+' [data-draw='+statement[1]+']' : '#filings [data-draw=filings]';
+    if(statement) {
+      await p.locator('#filings [data-report-link="'+tab+'"]').click();
+      await p.waitForFunction(selector=>{
+        const node=document.querySelector(selector), rect=node?.getBoundingClientRect();
+        return rect && rect.top<innerHeight && rect.bottom>0 && document.activeElement===node &&
+          new URLSearchParams(location.hash.slice(1)).get('view')===node.id;
+      },statement[0]);
+    } else await clickPressed(p,'#filings [data-report="'+tab+'"]');
+    const root=p.locator(scope), sel=root.locator('select.ly-report-period');
+    if(tab!=='cashflow') {
+      // Pick a metric first. Different products may have different reporting windows.
+      const buttons=root.locator('button[data-metric]:enabled'), menu=root.locator('select.ly-report-metric');
+      const quick=await buttons.evaluateAll(a=>a.map(x=>x.dataset.metric));
+      const options=await menu.count()?await menu.evaluate(s=>Array.from(s.options,o=>o.disabled?'':o.value).filter(Boolean)):quick;
+      assert(options.length,'no available chart metrics in '+tab);
+      const field=statement ? statement[2] : quick[0]||options[0];
+      const pick=async metric=>{
+        const n=await buttons.evaluateAll((a,key)=>a.findIndex(x=>x.dataset.metric===key),metric);
+        if(n>=0)await buttons.nth(n).click();
+        else await menu.selectOption(metric);
+        await p.waitForFunction(({scope,metric})=>{
+          const host=document.querySelector(scope);
+          return [...host.querySelectorAll('[data-series]')].some(node=>node.dataset.series===metric);
+        },{scope,metric});
+      };
+      const other=options.find(x=>!quick.includes(x))||options.find(x=>x!==field);
+      if(other) await pick(other);
+      await pick(field);
+      r.reportMetrics[tab]=options.length;
+    }
     const choices=await sel.evaluate(e=>Array.from(e.options,x=>x.value).filter(Boolean));
     assert(choices.length,'missing periods '+tab);
-    // Cover the entire tab strip, plus a real period change on the income statement.
-    if(!(await p.locator('#filings tbody tr').count()) || (tab==='income' && choices.length>1)){
-      const old=await sel.inputValue();
-      const period=choices.find(v=>v!==old)||old;
-      await sel.selectOption(period);
-      await p.waitForFunction(x=>document.querySelector('#filings b')?.innerText.includes(x),period);
-      if(tab==='income')r.reportPeriod=period;
+    const old=await sel.inputValue();
+    const period=(!old||statement) ? choices.find(v=>v!==old && /(?:FY|[QH]\d)$/.test(v))||old : old;
+    if(old!==period) await sel.selectOption(period);
+    if(tab==='income')r.reportPeriod=period;
+    const chart=tab==='cashflow' ? '#cashflow [data-draw=cfchart]' : scope;
+    const bar=chart+(tab==='cashflow'?'':' [data-series]')+' [data-period][data-amount]';
+    await p.waitForFunction(({bar,period})=>Array.from(document.querySelectorAll(bar)).some(el=>
+      el.dataset.period===period && el.getAttribute('aria-pressed')==='true' &&
+      el.dataset.amount!=='' && Number.isFinite(Number(el.dataset.amount)) && el.getBoundingClientRect().width>0
+    ),{bar,period});
+    assert.equal(await sel.inputValue(),period,tab+' stale period');
+    const source=root.locator('details.ly-source');
+    if(await source.count() && !await source.evaluate(el=>el.open)) await source.locator('summary').click();
+    const body=await root.innerText();
+    assert(/来源|出处/.test(body),'missing provenance in '+tab);
+    if(tab!=='cashflow')assert(body.includes('同比'),'missing YoY comparison in '+tab);
+    assert(!/\b(NaN|undefined|Infinity)\b/.test(body),'invalid chart in '+tab);
+    r.filingPoints[tab]=await p.locator(bar).count();
+    if(tab==='balance'||tab==='income') {
+      const qoq=root.locator('[data-comparison=qoq]');
+      assert.equal(await root.locator('[data-comparison=yoy]').count(),1,tab+' missing YoY control');
+      if(await qoq.count() && await qoq.isEnabled()) {
+        await clickPressed(p,scope+' [data-comparison=qoq]');
+        await clickPressed(p,scope+' [data-comparison=yoy]');
+        (r.compared??=[]).push(tab);
+      }
     }
-    const values=await p.locator('#filings tbody tr td:nth-child(2)').allInnerTexts();
-    assert(values.length,'empty '+tab+' filing');
-    const {series,current} = await p.locator('#filings').evaluate(f=>({
-      current:f.querySelector('select').value,
-      series:Array.from(f.querySelectorAll('tbody [data-series]'),strip=>({
-        selected:strip.querySelector('[aria-pressed=true]')?.dataset.period,
-        rects:strip.querySelectorAll('[data-period][data-amount] .ly-filing-bar').length,
-        width:strip.getBoundingClientRect().width
-      }))
-    }));
-    assert.equal(series.length, values.length, 'every row needs history or a missing-data label');
-    assert(series.some(x=>x.selected===current && x.rects && x.width>10),tab+' missing current period marker');
-    assert(series.every(x=>!x.selected||x.selected===current),tab+' selected periods disagree');
-    assert(values.some(x=>/\d/.test(x)),'no reported values in '+tab);
-    const body=await p.locator('#filings .ly-filings').innerText();
-    assert(body.includes('来源'),'missing provenance in '+tab);
-    assert(!/\b(NaN|undefined|Infinity)\b/.test(body),'invalid cell in '+tab);
-    r.filingRows[tab]=values.length;
   };
-  for(const tab of tabs) {
+  for(const tab of [...tabs,...Object.keys(statements)]) {
     try{await sample(tab);}catch(e){r.errors.push('filings/'+tab+' '+clean(e));}
   }
 }
 async function verifyMix(p,r,expected) {
-  const tabs=await p.locator('#mix [data-param=cv]').evaluateAll(a=>a.map(x=>x.dataset.value));
+  const tabs=await p.locator('#mix [data-param=cv]:visible').evaluateAll(a=>a.map(x=>x.dataset.value));
   r.mix=tabs;
   if(expected.native.length)assert(tabs.includes('product'),'product mix missing');
+  for(const mode of r.revenueModes) assert(tabs.includes(mode),'missing mix control '+mode);
   for(const tab of tabs){
     await clickPressed(p,'#mix [data-param=cv][data-value="'+tab+'"]');
     const rows=p.locator('#mix .ly-mixrow[data-key]');
@@ -102,6 +153,54 @@ async function verifyMix(p,r,expected) {
       await item.click();await selectDetail(p,r.mixPick);
     }
   }
+}
+async function verifyOtherTrends(p,r,expected) {
+  const chart='#trend [data-draw=trend]';
+  const modes=await p.locator('#trend [data-param=tv]:visible').evaluateAll(ns=>ns.map(n=>n.dataset.value));
+  r.trendMode=[];
+  for(const mode of r.revenueModes) assert(modes.includes(mode),'missing revenue trend control '+mode);
+  for(const [mode,axis] of [['segment','segment'],['region','geography']]) {
+    if(!modes.includes(mode)) continue;
+    assert(expected.axes.includes(axis),'unexpected trend axis '+axis);
+    await clickPressed(p,'#trend [data-param=tv][data-value='+mode+']');
+    await p.locator(chart+'[data-axis='+mode+'] svg').waitFor();
+    assert(await p.locator(chart+' svg :is(path,rect,line)').count(),'empty revenue trend '+mode);
+    r.trendMode.push(mode);
+  }
+}
+async function verifyGrowth(p,r) {
+  const scope='#growth .ly-growth-revenue', host=p.locator(scope);
+  if(!await host.count()) {
+    assert(r.id==='lly'||(!r.growthPairs && r.modules.growth==='explained'),'missing growth chart or disclosure notice');
+    return;
+  }
+  const sel=host.locator('select');
+  const choices=await sel.evaluate(s=>Array.from(s.options,o=>o.value).filter(Boolean));
+  assert.equal(choices.length,r.growthPairs,'missing periods for revenue growth');
+  const old=await sel.inputValue(), period=choices.find(v=>v!==old)||old;
+  assert(period,'no growth periods');
+  if(period!==old) await sel.selectOption(period);
+  await p.waitForFunction(({scope,period})=>document.querySelector(scope)?.dataset.period===period,{scope,period});
+  await host.locator('svg').first().waitFor();
+  const axes=await host.locator('[data-growth-axis]').evaluateAll(ns=>ns.map(n=>n.dataset.growthAxis));
+  assert(axes.includes('income'),'revenue growth needs a consolidated comparison');
+  for(const axis of axes) {
+    await clickPressed(p,scope+' [data-growth-axis="'+axis+'"]');
+    assert.equal(await host.getAttribute('data-period'),period,'growth period changed switching axis');
+    assert(await host.locator('svg rect').count(),'empty growth axis '+axis);
+    const source=host.locator('[data-growth-source]');
+    assert.equal(await source.getAttribute('data-growth-source'),axis,'growth source mismatch');
+    const target=axis==='income'?'statement':'filings';
+    await source.click();
+    await p.waitForFunction(({target,axis,period})=>{
+      const state=new URLSearchParams(location.hash.slice(1)), box=document.getElementById(target);
+      const strip=box.querySelector('[data-series]');
+      return state.get('view')===target && state.get('report')===axis && state.get('detail')===period &&
+        document.activeElement===box && box.querySelector('select.ly-report-period')?.value===period &&
+        strip?.dataset.series===state.get('metric') && strip.getBoundingClientRect().width>0;
+    },{target,axis,period});
+  }
+  r.growth={period,axes};
 }
 async function verifyHeat(p,r,expected) {
   const buttons=await p.locator('#heat button:enabled[data-param]:visible').evaluateAll(a=>a.map(x=>[x.dataset.param,x.dataset.value]));
@@ -139,8 +238,16 @@ async function verifyHeat(p,r,expected) {
     for(const period of expected.native.filter(x=>x.length===4 ? freq==='y' : x[4]==='H' && periods.includes('h') ? freq==='h' : freq==='q')){
       if(byPeriod[period]!==expected.rows[period])r.errors.push('CSV vs heat '+period+' '+expected.rows[period]+' / '+(byPeriod[period]||0));
     }
-    await p.waitForFunction(()=>Array.from(document.querySelectorAll('#heat [data-draw=heat] svg rect[data-period]')).some(x=>x.getBoundingClientRect().width>1 && getComputedStyle(x).cursor==='pointer' && getComputedStyle(x).fill!=='none'));
-    const clickable=await cells();
+    // Redraw replaces the SVG. Locate and measure its cells in the same animation frame.
+    const ready=await p.waitForFunction(()=>{
+      const indices=Array.from(document.querySelectorAll('#heat [data-draw=heat] svg rect')).flatMap((x,i)=>{
+        const box=x.getBoundingClientRect(), css=getComputedStyle(x);
+        return x.dataset.period && css.cursor==='pointer' && css.fill!=='none' && box.width>1 && box.height>1 ? [i] : [];
+      });
+      return indices.length && indices;
+    });
+    const clickable=await ready.jsonValue();
+    await ready.dispose();
     assert(clickable.length,'no revenue heatmap cells for '+freq);
     r.cells[freq]=clickable.length;
     const cell=heat.nth(clickable[Math.floor(clickable.length/3)]);
@@ -161,14 +268,15 @@ async function verifyHeat(p,r,expected) {
 }
 async function verifyTree(p,r){
   const leaves=p.locator('#tree [data-draw=tree] svg g[transform]');
-  await p.waitForFunction(()=>Array.from(document.querySelectorAll('#tree [data-draw=tree] svg g[transform]')).some(x=>{
-    const box=x.querySelector(':scope > rect')?.getBoundingClientRect();
-    return box&&box.width>8&&box.height>8&&getComputedStyle(x).cursor==='pointer';
-  }));
-  const choices=await leaves.evaluateAll(a=>a.flatMap((x,i)=>{
-    const rect=x.querySelector(':scope > rect'), box=rect?.getBoundingClientRect();
-    return box && box.width>8 && box.height>8 && getComputedStyle(x).cursor==='pointer' ? [{i,size:box.width*box.height}] : [];
-  }).sort((a,b)=>b.size-a.size));
+  const ready=await p.waitForFunction(()=>{
+    const choices=Array.from(document.querySelectorAll('#tree [data-draw=tree] svg g[transform]')).flatMap((x,i)=>{
+      const box=x.querySelector(':scope > rect')?.getBoundingClientRect();
+      return box && box.width>8 && box.height>8 && getComputedStyle(x).cursor==='pointer' ? [{i,size:box.width*box.height}] : [];
+    });
+    return choices.length && choices.sort((a,b)=>b.size-a.size);
+  });
+  const choices=await ready.jsonValue();
+  await ready.dispose();
   assert(choices.length,'no clickable treemap rectangles');
   r.tiles=choices.length;
   const item=leaves.nth(choices[choices.length>1?1:0].i);
@@ -180,6 +288,7 @@ async function verifyTree(p,r){
 }
 async function inspectDetails(p,r,expected) {
   const bs = p.locator('#balance .ly-nca');
+  r.defaultPeriod=await p.locator('#ly-period').inputValue();
   assert.match(await bs.innerText(), /非流动资产明细/);
   r.assetItems = await bs.locator('.ly-nca-row').count();
   if (!r.assetItems) assert.match(await bs.innerText(), /尚无核对|本期缺少/);
@@ -187,6 +296,8 @@ async function inspectDetails(p,r,expected) {
     const data = await bs.locator('.ly-nca-row').evaluateAll(rows => rows.map(el=>[el.dataset.item, +el.dataset.amount, el.innerText]));
     assert(data.every(([k,n,t])=>k && Number.isFinite(n) && t.trim()),'asset label/value');
     const key=await bs.locator('.ly-nca-head').innerText();
+    r.assetDate=key.match(/\d{4}-\d\d-\d\d/)?.[0];
+    assert(r.assetDate,'missing asset date');
     const sum=data.reduce((s,x)=>s+x[1],0);
     const total=Number(key.match(/合计\s+([\d.,]+)/)[1].replaceAll(',',''));
     assert(Math.abs(sum-total)<=1.1,'asset reconciliation '+key+' / '+sum);
@@ -195,6 +306,11 @@ async function inspectDetails(p,r,expected) {
     assert(r.assetItems>=9);
     assert.match(await bs.innerText(),/商誉/);
     assert.match(await bs.innerText(),/递延所得税资产/);
+    const labels=await p.locator('#balance [data-draw=bsbars] .ly-flowname:visible').allInnerTexts();
+    for(const label of ['贸易及其他应付款','流动债务（含租赁）','长期债务（含租赁）']) {
+      assert(labels.some(s=>s.startsWith(label)),'missing balance label '+label);
+    }
+    assert.match(await p.locator('#cashflow [data-draw=buyLabel]:visible').innerText(),/员工福利信托购股/);
   }
   const events=p.locator('#events tbody tr[data-key]');
   r.events=Number((await p.locator('#events [data-ev-count]').innerText()).match(/\d+/)?.[0]);
@@ -208,14 +324,69 @@ async function inspectDetails(p,r,expected) {
   if(r.id==='azn')assert.match(await events.first().innerText(),/Tagrisso/i);
   await p.locator('#events [data-ev-clear]').click();
   await p.waitForFunction(t=>document.querySelector('#events [data-ev-count]').innerText===t,before);
-  const jump=p.locator('#events tbody tr[data-key] td:nth-child(2) button').first();
-  if(await jump.count()){
+  const linked=p.locator('#events tbody tr[data-key][data-linked]');
+  if(await linked.count()){
+    // On narrow screens the period is in the date cell, and tapping the row selects it.
+    const jump=linked.first().locator('td:nth-child(2) button:visible, td:first-child .ly-ev-mobile:visible');
     const target=await jump.innerText();
     await jump.click();
     await p.waitForFunction(t=>document.querySelector('#ly-product-period')?.value===t || document.querySelector('#ly-period')?.value===t ||
       document.querySelector('#events tr.ly-hl td:nth-child(2)')?.innerText.includes(t),target);
     r.eventPeriod=target;
   }
+}
+async function verifyAssetTrend(p,r) {
+  const latest=p.locator('#overview .ly-latest');
+  if(await latest.isVisible())await latest.click();
+  await p.waitForFunction(period=>document.querySelector('#ly-period').value===period,r.defaultPeriod);
+  const bs=p.locator('#balance .ly-nca');
+  let date=r.assetDate;
+  if(!date){
+    const nearest=p.locator('#balance [data-draw=bsbars] button').filter({hasText:'期末数据'});
+    if(await nearest.count()){
+      const target=(await nearest.innerText()).match(/\d{4}-\d\d-\d\d/)[0];
+      await nearest.click();
+      await bs.locator('.ly-nca-head').filter({hasText:target}).waitFor();
+    }
+    const fallback=bs.locator('button.ly-btn');
+    if(await fallback.count())await fallback.click();
+    else if(!await bs.locator('.ly-nca-row').count())return;
+    await bs.locator('.ly-nca-row').first().waitFor();
+    date=r.assetFallbackDate=(await bs.locator('.ly-nca-head').innerText()).match(/\d{4}-\d\d-\d\d/)[0];
+  }
+  await bs.locator('.ly-nca-head').filter({hasText:date}).waitFor();
+  const rows=bs.locator('.ly-nca-row');
+  const keys=await rows.evaluateAll(nodes=>nodes.map(n=>n.dataset.item));
+  assert(keys.length,'missing noncurrent assets after returning to latest period');
+  const series=new Set();
+  for(const [index,key] of keys.entries()) {
+    // Two source lines may share a category and even the same translated name.
+    if(index && keys.indexOf(key)===keys.lastIndexOf(key)) continue;
+    const {label,metric}=await verifyAssetRow(p,rows.nth(index),date);
+    assert(metric&&!series.has(metric),'two noncurrent asset rows share a chart '+label);
+    series.add(metric);
+    if(!index)r.assetTrend=label;
+  }
+  r.assetDrilldowns=series.size;
+}
+async function verifyAssetRow(p,row,date) {
+  const button=row.locator('button.ly-slink');
+  const label=await button.evaluate(el=>el.firstChild.textContent.trim());
+  const value=Number(await row.getAttribute('data-amount'));
+  await button.click();
+  const host=p.locator('#balance-statement'), stat=host.locator('.ly-report-stat');
+  await p.waitForFunction(()=>document.activeElement?.id==='balance-statement');
+  await stat.locator('.ly-kpi-label').filter({hasText:label}).waitFor();
+  const selected=host.locator('select.ly-report-period option:checked');
+  assert((await selected.textContent()).includes(date),'wrong asset date '+label);
+  const bar=host.locator('[data-series] [data-period][data-amount][aria-pressed=true]');
+  assert.equal(await bar.getAttribute('data-period'),await selected.getAttribute('value'),'asset period');
+  assert(Math.abs(Number(await bar.getAttribute('data-amount'))-value)<1e-6,'asset chart value '+label);
+  const shown=(await stat.locator('.ly-kpi-num').innerText()).replaceAll(',','');
+  const digits=shown.split('.')[1]?.length||0;
+  assert.match(await stat.locator('.ly-kpi-unit').innerText(),/^亿/);
+  assert(Math.abs(Number(shown)-value/100)<=0.5*10**(-digits)+1e-8,'asset displayed value '+label);
+  return {label,metric:await host.locator('[data-series]').getAttribute('data-series')};
 }
 async function inspectMap(p,r,expected){
   const tiles=p.locator('#tree svg g[role=button]');
@@ -240,7 +411,7 @@ async function inspectMap(p,r,expected){
 }
 
 async function runOne(ctx,id) {
-  const r={id,modules:{},filingRows:{},heatModes:[],heatPick:[],cells:{},errors:[],warnings:[]};
+  const r={id,modules:{},filingPoints:{},reportMetrics:{},heatModes:[],heatPick:[],cells:{},errors:[],warnings:[]};
   const log=(key,x)=>{if(r[key].length<15)r[key].push(clean(x));};
   const attempt=async(label,fn)=>{try{await fn();}catch(e){log('errors',label+' '+clean(e));}};
   const expected=readExpected(id);
@@ -261,9 +432,9 @@ async function runOne(ctx,id) {
       const modules={};
       const ids=['overview','kpis','trend','mix','filings','flow','balance','balance-trend','balance-statement','cashflow',
                  'funds','market','growth','heat','tree','product','statement','events','notes'];
-      const probes={overview:'#ly-year option',kpis:'.ly-kpi-num',mix:'.ly-mixrow[data-key]',filings:'tbody tr',
+      const probes={overview:'#ly-year option',kpis:'.ly-kpi-num',mix:'.ly-mixrow[data-key]',filings:'[data-report-link]',
         flow:'[data-draw=flow] .ly-flowrow .ly-num',balance:'[data-draw=bsbars] .ly-bsrow:has(.ly-flowseg)',
-        statement:'[data-draw=stmt] .ly-srow',events:'[data-draw=erows] tr','balance-statement':'[data-draw=bsstmt] .ly-srow',
+        statement:'[data-draw=stmt] button[data-metric]',events:'[data-draw=erows] tr','balance-statement':'[data-draw=bsstmt] button[data-metric]',
         funds:'[data-draw=fdnum]',market:'[data-draw=mknum]',notes:'dd'};
       for(const key of ids){
         const block=one('#'+key);
@@ -274,7 +445,13 @@ async function runOne(ctx,id) {
         else if(Array.from(block.querySelectorAll('[data-draw], .ly-absent')).some(x=>visible(x)&&/暂无|尚无|无法|未收录|尚未收录|未披露|没有|缺少|无对应|无可用/.test(x.innerText)))modules[key]='explained';
         else modules[key]='empty';
       }
-      return {modules,title:document.title,width:document.documentElement.scrollWidth,svg:document.querySelectorAll('svg').length};
+      // Some raw breakdowns have a different scope from consolidated revenue.
+      // The trend and mix switches cover only periods that reconcile to that total.
+      const profile=window.__COMPANY__||{};
+      const revenueModes=Object.keys(profile.revenue_axes||{}).filter(axis=>axis==='segment'||axis==='geography')
+        .map(axis=>axis==='geography'?'region':axis);
+      return {modules,revenueModes,growthPairs:profile.revenue_pairs?.length||0,
+        title:document.title,width:document.documentElement.scrollWidth,svg:document.querySelectorAll('svg').length};
     }));
     for(const [k,v] of Object.entries(r.modules)) {
       if(v==='empty'||v==='absent'&& !['funds','market','cashflow'].includes(k))log('errors',k+' '+v);
@@ -309,6 +486,9 @@ async function runOne(ctx,id) {
         r.aliases=names;
       });
     }
+    await attempt('trend',()=>verifyOtherTrends(p,r,expected));
+    await attempt('growth',()=>verifyGrowth(p,r));
+    await attempt('asset trend',()=>verifyAssetTrend(p,r));
     const final=await p.evaluate(()=>({error:document.querySelector('#dash-errors')?.textContent.trim(),
       bad:document.body.innerText.match(/\b(?:undefined|NaN|Infinity)\b/)?.[0],width:document.documentElement.scrollWidth}));
     if(final.error||final.bad||final.width>width+1)log('errors',JSON.stringify(final));
@@ -334,7 +514,12 @@ async function runOne(ctx,id) {
   const totals={}, interactions={};
   for(const r of results){
     for(const [k,v] of Object.entries(r.modules))record(totals[k]||={},v,1);
-    for(const t of Object.keys(r.filingRows))record(interactions,'report_'+t,1);
+    for(const t of Object.keys(r.filingPoints))record(interactions,'report_'+t,1);
+    for(const tab of (r.compared||[]))record(interactions,'compare_'+tab,1);
+    for(const axis of (r.trendMode||[]))record(interactions,'trend_'+axis,1);
+    if(r.growth)record(interactions,'growth_source',1);
+    if(r.assetTrend)record(interactions,'asset_trend',1);
+    if(r.assetDrilldowns)record(interactions,'asset_drilldowns',r.assetDrilldowns);
     if(r.mixPick)record(interactions,'mix_product',1);
     if(r.treePick)record(interactions,'tree',1);
     for(const [name,value] of r.heatPick)record(interactions,'heat_'+(value[4]||'FY'),1);

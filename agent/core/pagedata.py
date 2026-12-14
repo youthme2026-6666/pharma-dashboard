@@ -12,7 +12,7 @@
 - 年度：公司公布的全年数（FY 行）；当年未满四个季度时把已公布的季度相加得到年初至今，并给出上年相同季度之和用于同比（相加的行没有每股收益）。
 - 产品：同一成员取最近一期的名字和分组。同一季度同时出现的同名成员按分组或原始成员编号区分，没有分组的归入 Other。
 - 地区：axis=geography 的行，只用各地区之和等于营收（差额不超过 0.5%）的期间；另加 Total Revenue 行。
-- 资产负债表：SEC 标准科目只有几个大项，其余由合计相减归入“其他”或“（未细分）”。
+- 资产负债表：核实原申报中的负债和非流动资产明细，余额由合计相减计算。
 - 币种：金额单位跟着公司的报告币种（人民币写“亿元”“百万元”，港元写“亿港元”）。
 - 只有半年报的公司（港股）：期间写成 2026H1、2026H2，一年两期；A 股有季报，照常按季度。
 - 产品拆分保留原生季度、半年及全年；没有产品拆分的公司用总营收画趋势，并注明缺项。
@@ -414,6 +414,43 @@ def _source_key(co, data_dir, income):
     return key
 
 
+def revenue_views(income, segments, currency):
+    """原生期间与分母。跨币种、跨期间、成员重复或合计不符的分项只留在原表。"""
+    reports, groups, axes = {}, {}, {}
+    lengths = {**dict.fromkeys(QUARTERS, 3), **dict.fromkeys(HALVES, 6), "FY": 12}
+    for row in income:
+        fp = row.get("fiscal_period")
+        value = _num(row.get("revenue"))
+        if (fp not in lengths or _num(row.get("months")) != lengths[fp] or value is None
+                or row.get("currency") != currency or row.get("unit") != "millions" or not row.get("period_end")):
+            continue
+        key = str(row["fiscal_year"]) + fp
+        reports[key] = None if key in reports else (row, value)
+    for row in segments:
+        axis = row.get("axis")
+        if axis in {"product", "segment", "geography"}:
+            key = str(row["fiscal_year"]) + row["fiscal_period"]
+            groups.setdefault((axis, key), []).append(row)
+    for (axis, key), parts in groups.items():
+        if not reports.get(key):
+            continue
+        report, total = reports[key]
+        if total <= 0 or len({r.get("member") for r in parts}) != len(parts):
+            continue
+        if any(not r.get("member") or _num(r.get("value")) is None
+               or any(report[k] != r.get(k) for k in ("period_end", "currency", "unit"))
+               or _num(report["months"]) != _num(r.get("months")) for r in parts):
+            continue
+        if abs(sum(_num(r["value"]) for r in parts) - total) <= max(2., total * REGION_TOL):
+            axes.setdefault(axis, {})[key] = total
+    pairs = []
+    for key, row in reports.items():
+        prior = reports.get(str(int(key[:4]) - 1) + key[4:])
+        if row and prior and (row[1] or prior[1]):
+            pairs.append(key)
+    return axes, pairs
+
+
 def company_page(data_dir, co, glossary):
     """返回 {rows, profile, subs, title, description, footer, downloads}。"""
     e = html.escape
@@ -494,14 +531,35 @@ def company_page(data_dir, co, glossary):
             "bntx": "按疫苗、许可等业务类别列示，未将合并收入分配给单个品牌。",
             "arwr": "按业务类别拆分。产品净收入为营收扣除合作及许可收入的差额。",
         }.get(co["id"]),
-        "terms": {"msa": "sga", "other_current_liabilities": "total_current_liabilities",
-                  "other_noncurrent_liabilities": "noncurrent_liabilities"},
+        "terms": {"msa": "sga", "other_current_liabilities": "current_liability_balance",
+                  "other_noncurrent_liabilities": "long_liability_balance"},
         "bs_labels": {"other_current_assets": "其他流动资产（流动资产合计减去已列项目）", "other_noncurrent_assets": "非流动资产余额（合计减已列类别）",
-                      "other_current_liabilities": "流动负债（未细分，含短期债务）", "other_noncurrent_liabilities": "非流动负债（未细分，含长期债务）"},
-        "bs_short": {"other_noncurrent_assets": "非流动资产余额", "other_current_liabilities": "流动负债（未细分）",
-                     "other_noncurrent_liabilities": "非流动负债（未细分）"},
+                      "other_current_liabilities": "流动负债余额（合计减已列项）", "other_noncurrent_liabilities": "非流动负债余额（合计减已列项）"},
+        "bs_short": {"other_noncurrent_assets": "非流动资产余额", "other_current_liabilities": "流动负债余额",
+                     "other_noncurrent_liabilities": "非流动负债余额"},
     }
-    has_region = bool(pv or pva)
+    if co["id"] == "azn":
+        labels = {"short_term_debt": "current_with_leases", "long_term_debt": "long_with_leases",
+                  "accounts_payable": "trade_other_payables"}
+        profile["terms"].update(labels)
+        for field, term in labels.items():
+            name = glossary.get("terms", {}).get(term, {}).get("zh")
+            if name:
+                profile["bs_labels"][field] = profile["bs_short"][field] = name
+    revenue_axes, pairs = revenue_views(income, segments, cur)
+    # 2022 年两个半年为原合并口径，全年与 2023 年各期为重述口径。
+    if co["id"] == "sinobiopharm":
+        from ..supplement.sino_scope import SOURCE
+        if any(r["source"] == SOURCE for r in income):
+            for period in stmt:
+                if period["quarter"] in ("2022H1", "2022H2"):
+                    period["original_scope"] = True
+            pairs = [p for p in pairs if p not in ("2023H1", "2023H2")]
+    profile["revenue_axes"] = revenue_axes
+    profile["revenue_pairs"] = pairs
+    has_region = bool(revenue_axes.get("geography"))
+    has_segment = bool(revenue_axes.get("segment"))
+    has_mix = has_products or has_region or has_segment
     has_prv = any(r.get(k) is not None for r in pv + pva for k in ("price", "rate", "volume"))
     has_split = any(r.get("us") is not None for r in products)
     has_mz = any(_num(r.get("temporary_equity")) for r in balance)
@@ -545,23 +603,34 @@ def company_page(data_dir, co, glossary):
         "focus": ('；当期主要收入项 <b data-draw="mixname" data-source="mix_p">—</b> 占总营收的 <b data-draw="mixnum" data-k="focus_share" data-source="mix_p">—</b>'
                   if has_products else None),
         "eps-ng": None,
-        "tv-area": '按分组 <span class="ly-en">By group</span>',
+        "tv-area": '按分组 <span class="ly-en">By group</span>' if has_products else "营收合计",
+        "tv-product": "KEEP" if has_products else None,
+        "tv-segment": "KEEP" if has_segment else None,
+        "tv-region": "KEEP" if has_region else None,
         "cv-area": "分组" if has_products else None,
         "cv-product": "KEEP" if has_products else None,
+        "cv-segment": "KEEP" if has_segment else None,
         "cv-region": "地区" if has_region else None,
         "bs-note": "季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债取公司披露的债务合计，净负债再减去现金及短期投资。",
         "growth": "KEEP" if has_prv else None,
+        "growth-name": "KEEP" if has_prv else '营收同比变化 <span class="ly-en">Year-over-year change</span>',
+        "growth-revenue": '<div class="ly-growth-revenue" data-draw="growthRevenue"></div>' if pairs and not has_prv else None,
+        "growth-missing": ("已收录的同期营收均为零，暂无可拆分的增长。"
+                           if any(_num(r.get("revenue")) is not None for r in income)
+                           and not any(_num(r.get("revenue")) for r in income)
+                           else "暂未收录可与上年同期核对的营收金额。可在利润表中查看原始披露。"),
         "area-word": "公司披露的业务或领域",
         "p-split": "KEEP" if has_split else None,
         "p-us": "KEEP" if has_split else None,
         "p-intl": "KEEP" if has_split else None,
-        "stmt-note": '<span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，' + src["basis"] + '，单位百万美元（每股收益为美元）。收入拆分见「财报明细与出处」。年度视图用公司公布的全年数字；当年未满四个季度时为已公布季度之和，只与上年相同季度之和比较。基数为负时不计算变化率。',
+        "stmt-note": src["basis"] + '。每股收益按对应报告期列示。季报、半年报和年报分别比较。',
         "ev-note": "取自公司官网新闻稿（GPT 检索、规则核对后收录），所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。",
         "notes": NOTES.format(zh=e(zh), fy_note=fy_note, mz_note=MZ_NOTE if has_mz else "", source=src["notes"].format(zh=e(zh)),
+                              purchases="员工福利信托购股" if co["id"] == "azn" else "回购",
                               basis=src["basis"], update=src["update"], products=product_note,
                               missing="".join("<li>%s</li>" % x for x in missing)),
-        "mix": "KEEP" if has_products or has_region else None,
-        "mix-ctrl": "KEEP" if has_products or has_region else None,
+        "mix": "KEEP" if has_mix else None,
+        "mix-ctrl": "KEEP" if has_mix else None,
         "growth-ctrl": "KEEP" if has_prv else None,
         "heat-ctrl": "KEEP" if has_products else None,
         "p-heading": "KEEP" if has_products else None,
@@ -569,8 +638,8 @@ def company_page(data_dir, co, glossary):
         "product-detail": "KEEP" if has_products else None,
         "heat": "KEEP" if has_products else None,
         "products": "KEEP" if has_products else None,
-        "tv-seg": "KEEP" if has_products else None,
-        "trend-note": "按原报告期间展示收入，未收录产品拆分的期间只列总营收。切换到同比变化可查看相对上年同期的增减。点击柱子选择期间。",
+        "tv-seg": "KEEP" if has_mix else None,
+        "trend-note": "按原报告期间展示收入，分部和地区仅列可与总营收核对的期间。同比变化比较上年同期，点击柱子选择期间。" if has_segment or has_region else "按原报告期间展示收入，未收录产品拆分的期间只列总营收。切换到同比变化可查看相对上年同期的增减。点击柱子选择期间。",
     }
     if mode == "h":
         subs.update({
@@ -656,8 +725,8 @@ NOTES = """<summary>数据来源与口径</summary>
       <dt>分组与产品</dt><dd>{products}</dd>
       <dt>其他营业费用</dt><dd>毛利减去研发、销售管理、外购在研和营业利润后的差额，由营业利润倒算得出，通常包括无形资产摊销、减值和重组费用。其他收支净额为税前利润减营业利润。</dd>
       <dt>年度口径</dt><dd>利润表用公司公布的全年数字；当年未满一年时，把已公布的期间相加得到年初至今，只与上年相同期间之和比较（每股收益只取相同期间原表，不按季度相加）。</dd>
-      <dt>资产负债表</dt><dd>非流动资产合计取总资产减流动资产。明细按同一期末、同一币种的财报科目列示，余额按合计扣除已列项计算。长期投资、商誉及无形资产、固定资产在结构图中分别汇总。流动负债、非流动负债按合计列示。有息负债取债务合计。{mz_note}</dd>
-      <dt>现金流量</dt><dd>经营现金流、资本开支、自由现金流、分红和回购取自统一格式的现金流量表（来源同上），单季（半年）由年初至今相减得出。</dd>
+      <dt>资产负债表</dt><dd>非流动资产合计取总资产减流动资产。明细按同一期末、同一币种的财报科目列示，余额按合计扣除已列项计算。长期投资、商誉及无形资产、固定资产在结构图中分别汇总。短期和长期债务需与有息负债合计核对，应付款按原报表口径列示。未能核对的部分保留在对应负债余额内。有息负债取债务合计。{mz_note}</dd>
+      <dt>现金流量</dt><dd>经营现金流、资本开支、自由现金流、分红和{purchases}取自统一格式的现金流量表（来源同上），单季（半年）由年初至今相减得出。</dd>
       <dt data-co="fund-dt">现金与资金</dt><dd data-co="fund-dd">资金层（仓库 agent/funding，每个工作日）计算可用资金、月消耗、现金跑道和分级；美股 10-K / 10-Q 申报人另读 SEC 的 XBRL 财务数据和申报正文（公司指引原话、持续经营存疑、报表日后到账的融资、融资申报、股本变化），其余公司的现金与经营现金流取自本看板的报表。分级规则见“现金与资金”卡片。</dd>
       <dt data-co="mk-dt">股价与估值</dt><dd data-co="mk-dd">行情取自腾讯行情（免费第三方，C 级），美股市值用 10-Q / 10-K 封面上的流通股数核对；汇率为欧洲央行参考汇率。</dd>
       <dt>地区</dt><dd>取自收入附注的分地区收入，只显示各地区之和与营收对得上的期间；地区同比为与去年同期相比算出。</dd>

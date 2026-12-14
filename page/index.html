@@ -70,7 +70,11 @@
   .ly-nca { border-top: 1px solid var(--color-border-line); margin-top: 12px; padding-top: 6px; }
   .ly-nca-grid { display: grid; gap: 2px 24px; grid-template-columns: repeat(auto-fit,minmax(min(24rem,100%),1fr)); }
   .ly-nca-row { display: grid; grid-template-columns: .65rem minmax(0,1fr) auto 4.2rem; gap: var(--cds-gap-sm); align-items: center; padding: 5px 0; border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
+  .ly-claim-menu { max-width:100%; }
+  .ly-nca-share { display:block; height:3px; margin-top:4px; border-radius:2px; }
   .ly-nca-row .ly-num { text-align: right; }
+  .ly-nca-row .ly-slink { display: block; min-width: 0; overflow-wrap: anywhere; color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 3px; }
+  .ly-nca-row .ly-slink:hover { text-decoration-color: currentColor; }
   .ly-nca a, .ly-p-source { color: inherit; text-decoration: underline; }
   .ly-chart-pchart { min-height: 190px; }
   .ly-svg { display: block; }
@@ -151,14 +155,6 @@
   .ly-pev-link:hover, .ly-etable a:hover { text-decoration-color: var(--color-fg); }
   .ly-pempty { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 
-  .ly-srow { display: grid; grid-template-columns: minmax(0, 1fr) 6.2rem 4.6rem 4.8rem; gap: var(--cds-gap-sm); align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
-  .ly-srow > :not(:first-child) { text-align: right; }
-  .ly-shead { color: var(--color-fg-muted); border-bottom-color: var(--color-fg-muted); }
-  .ly-srow-sum { font-weight: var(--cds-font-weight-medium); }
-  .ly-srow-l1 .ly-slabel { padding-left: 1rem; }
-  .ly-srow-l2 .ly-slabel { padding-left: 2.3rem; }
-  .ly-slabel { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--cds-gap-sm); overflow-wrap: anywhere; }
-  .ly-sng { font-weight: 400; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
   .ly-stoggle, .ly-slink { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: left; display: inline-flex; gap: 0.3rem; align-items: baseline; }
   .ly-slink { color: var(--color-fg-muted); }
   .ly-slink:hover, .ly-stoggle:hover { text-decoration: underline; }
@@ -168,52 +164,31 @@
   .ly-chips button { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--color-border-line); border-radius: 999px; }
   .ly-chips button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); border-color: var(--color-fg-muted); }
   .ly-glyph { display: inline-flex; width: 10px; height: 10px; }
-  .ly-filings { position: relative; display: grid; grid-template-columns: minmax(0,1fr); gap: var(--cds-gap-sm); min-width: 0; }
-  .ly-reports { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--cds-font-size-caption); }
-  .ly-reports th, .ly-reports td { padding: var(--cds-pad-xs) var(--cds-pad-sm); text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
-  .ly-reports th { background: var(--color-panel); color: var(--color-fg-muted); position: sticky; top: 0; z-index: 1; font-weight: var(--cds-font-weight-medium); }
-  .ly-reports tr > :first-child { text-align: left; white-space: normal; min-width: 9rem; width: 20%; overflow-wrap: anywhere; }
-  .ly-reports tbody tr:hover, .ly-reports .ly-metric-on { background: var(--color-bg); }
-  .ly-reports .ly-en { display: block; }
-  .ly-reports .ly-timeline { width: 52%; padding-inline: var(--cds-pad-xs); }
-  .ly-reports button { font: inherit; color: inherit; cursor: pointer; border: 0; background: transparent; padding: 0; min-width: 0; }
-  .ly-reports button:focus-visible,.ly-period-hit:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
-  .ly-period-hit { cursor: pointer; }
-  .ly-reports .ly-metric-name { text-align: left; display: block; overflow-wrap: anywhere; width: 100%; }
-  .ly-reports .ly-metric-name:hover,.ly-metric-name[aria-pressed=true],.ly-reports .ly-time-grid button[aria-pressed=true] { color: var(--cds-chart-categorical-1); }
-  .ly-time-grid { display:grid; align-items:center; min-height: 1.75rem; }
-  .ly-time-grid button { height: 100%; overflow: hidden; text-overflow: ellipsis; }
-  .ly-bars { height: 2.5rem; display: flex; position: relative; }
-  .ly-empty-series { align-items:center; justify-content:center; color:var(--color-fg-muted); }
+  .ly-filings { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:var(--cds-gap-sm); }
+  .ly-filings:empty { display:none; }
+  .ly-filings a { color:inherit; text-underline-offset:0.2em; overflow-wrap:anywhere; }
+  .ly-filings .ly-tip-name, .ly-chart-cf .ly-tip-name { white-space:normal; overflow-wrap:anywhere; }
+  .ly-filings .ly-tip, .ly-chart-cf .ly-tip { max-width:min(100%,24rem); }
+  .ly-filings .ly-report-period { max-width:100%; font-variant-numeric:tabular-nums; }
+  .ly-report-tools { display:flex; flex-wrap:wrap; gap:var(--cds-gap-sm); align-items:center; }
+  .ly-breakdown, .ly-source { border-top:1px solid var(--color-border-line); padding-top:var(--cds-pad-sm); }
+  .ly-breakdown summary, .ly-source summary { color:var(--color-fg); cursor:pointer; font-size:var(--cds-font-size-caption); }
+  .ly-breakdown[open] > summary, .ly-source[open] > summary { margin-bottom:var(--cds-gap-sm); }
+  .ly-report-menu { display:flex; flex-wrap:wrap; gap:var(--cds-gap-xs); align-items:center; }
+  .ly-report-menu select { max-width:min(100%,16rem); }
+  .ly-report-stat { display:flex; align-items:baseline; flex-wrap:wrap; gap:var(--cds-gap-xs) var(--cds-gap-sm); }
+  .ly-report-stat .ly-kpi-num { font-size:var(--cds-font-size-heading); }
+  .ly-report-stat .ly-kpi-label { color:var(--color-fg); overflow-wrap:anywhere; }
+  .ly-report-stat .ly-sw { align-self:center; }
+  .ly-period-hit { cursor:pointer; }
+  .ly-period-hit:focus-visible { outline:2px solid var(--color-fg); outline-offset:-2px; }
+  .ly-source { margin-top:auto; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .ly-source a { text-underline-offset:0.2em; }
   #cashflow [hidden] { display:none; }
-  .ly-bars:not(.ly-empty-series)::before { position: absolute; content: ''; width:100%; top: var(--ly-zero); border-top: 1px solid var(--cds-chart-grid); }
-  .ly-filing-point { position:relative; flex:1 1 0; display: grid; align-items: center; text-align: center; min-width: 0; color:var(--color-fg-muted); }
-  .ly-filing-bar { position:absolute; width: min(70%,3rem); min-height:2px; left:50%; transform:translateX(-50%); background:var(--ly-ink); opacity:0.65; border-radius: 2px; }
-  .ly-reports .ly-selected { background: color-mix(in srgb, var(--cds-chart-categorical-1) 9%,transparent); }
-  .ly-reports .ly-hover-period { background: color-mix(in srgb, var(--cds-chart-categorical-1) 18%,transparent); }
-  .ly-selected .ly-filing-bar,.ly-hover-period .ly-filing-bar { opacity: 1; }
-  .ly-reports.ly-values .ly-timeline { min-width:calc(var(--ly-periods) * 7.25rem); }
-  .ly-reports.ly-values tr > :first-child { position:sticky; left:0; z-index:1; background:var(--color-panel); max-width:12rem; border-right:1px solid var(--color-border-line); }
-  .ly-reports.ly-values thead tr > :first-child { z-index:2; }
-  .ly-values .ly-filing-bar { width:96%; opacity:0.16; }
-  .ly-bar-number { position:relative; }
-  .ly-filings a { color: inherit; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
-  .ly-filings .ly-tablebox { max-height: 27rem; }
-  .ly-filings .ly-tip { max-width:min(100%,24rem); }
-  .ly-filings .ly-tip-name, .ly-filings .ly-tip-head { white-space: normal; overflow-wrap:anywhere; }
-  .ly-metric-values { display:flex; gap:var(--cds-gap-xs); align-items:center; overflow:auto; white-space:nowrap; padding-block: var(--cds-pad-xs); }
-  .ly-metric-values button[aria-pressed=true] { border-color:var(--cds-chart-categorical-1); }
-  @media (max-width: 48rem) {
-    .ly-reports:not(.ly-values), .ly-reports:not(.ly-values) :is(thead,tbody) { display:block; }
-    .ly-reports:not(.ly-values) tr { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; padding-block:var(--cds-pad-xs); border-bottom:1px solid var(--color-border-line); }
-    .ly-reports:not(.ly-values) tr:has(> :nth-child(5)) { grid-template-columns:minmax(0,1fr) auto auto auto; }
-    .ly-reports:not(.ly-values) tr > :is(th,td) { min-width:0; width:auto; padding:var(--cds-pad-xs); border:0; position:static; }
-    .ly-reports:not(.ly-values) .ly-timeline { grid-column:1 / -1; }
-    .ly-reports:not(.ly-values) thead { position:sticky; top:0; z-index:1; background:var(--color-panel); }
-    .ly-reports:not(.ly-values) th .ly-en { display:none; }
-    .ly-filings .ly-tablebox { max-height: min(33rem,70vh); }
-    .ly-reports.ly-values tr > :first-child { min-width:6rem; max-width:7.5rem; }
-    .ly-filings select { max-width:100%; }
+  @media(max-width:40rem) {
+    .ly-report-tools .ly-seg { min-width:0; }
+    .ly-report-menu select { max-width:100%; }
+    .ly-breakdown summary { padding-block:var(--cds-pad-xs); }
   }
   .ly-tablebox { max-height: 27rem; overflow: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
   .ly-etable { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
@@ -326,7 +301,9 @@
         <div class="ly-ctrls">
           <div class="ly-seg" role="group" aria-label="分组方式" data-co="tv-seg">
             <button type="button" data-param="tv" data-value="area" data-co="tv-area">按领域 <span class="ly-en">By area</span></button>
-            <button type="button" data-param="tv" data-value="series">按产品 <span class="ly-en">By product</span></button>
+            <button type="button" data-param="tv" data-value="series" data-co="tv-product">按产品 <span class="ly-en">By product</span></button>
+            <button type="button" data-param="tv" data-value="segment" data-co="tv-segment" hidden>按分部</button>
+            <button type="button" data-param="tv" data-value="region" data-co="tv-region" hidden>按地区</button>
           </div>
           <div class="ly-seg" role="group" aria-label="显示口径">
             <button type="button" data-param="tm" data-value="total">总额</button>
@@ -351,11 +328,12 @@
         <div class="ly-seg" role="group" aria-label="构成维度" data-co="mix-ctrl">
           <button type="button" data-param="cv" data-value="area" data-co="cv-area">领域</button>
           <button type="button" data-param="cv" data-value="product" data-co="cv-product">产品</button>
+          <button type="button" data-param="cv" data-value="segment" data-co="cv-segment" hidden>分部</button>
           <button type="button" data-param="cv" data-value="region" data-co="cv-region">地区</button>
         </div>
       </div>
       <div class="ly-body" data-co="mix">
-        <p class="ly-card-note"><span data-draw="mixperiod" data-source="area_p product_p region_p">—</span>。悬停趋势柱可预览收入构成，点击产品行可查看详情。</p>
+        <p class="ly-card-note"><span data-draw="mixperiod" data-source="area_p product_p region_p">—</span>。悬停趋势柱可预览收入构成，悬停明细行可对照图中占比。</p>
         <div class="ly-mix">
           <div class="ly-donut" data-draw="mixdonut" data-source="area_p product_p region_p kpi"></div>
           <div>
@@ -364,24 +342,43 @@
           </div>
         </div>
       </div>
-      <p class="ly-card-note ly-absent">暂未收录可与总营收核对的分产品或分地区收入。已收录的报表项目见「财报明细与出处」。</p>
+      <p class="ly-card-note ly-absent">暂未收录可与总营收核对的产品、分部或地区收入。可通过「财报导航」查看三张报表。</p>
     </article>
   </section>
 
   <article class="ly-card" id="filings" data-co="filings">
     <div class="ly-card-head">
-      <h2 class="ly-card-title">财报明细与出处 <span class="ly-en">Financial disclosures</span></h2>
-      <a class="ly-btn" href="data/segments.csv" target="_blank" rel="noopener noreferrer" download data-co="segments-link">下载收入拆分 CSV</a>
+      <h2 class="ly-card-title">财报导航 <span class="ly-en">Financial statements</span></h2>
+      <nav class="ly-ctrls" aria-label="查看报表的趋势、明细和出处">
+        <button class="ly-btn" type="button" data-report-link="income" aria-controls="statement">利润表 ↓</button>
+        <button class="ly-btn" type="button" data-report-link="balance" aria-controls="balance-statement">资产负债表 ↓</button>
+        <button class="ly-btn" type="button" data-report-link="cashflow" aria-controls="cashflow">现金流量表 ↓</button>
+      </nav>
     </div>
-    <div class="ly-filings" data-draw="filings"></div>
-    <p class="ly-card-note">每行按自身金额范围绘制，零线下为负值。悬停看金额，点柱子切换整表期间，点项目名展开逐期数值。同比只比较上年同期，基数非正或缺数时显示“—”。不同拆分维度不可相加。</p>
+    <details class="ly-breakdown" data-co="segments-link">
+      <summary>收入拆分趋势 <span class="ly-en">Revenue breakdown</span></summary>
+      <div class="ly-filings" data-draw="filings"></div>
+      <a class="ly-card-note" href="data/segments.csv" target="_blank" rel="noopener noreferrer" download>下载收入拆分 CSV</a>
+    </details>
   </article>
 
+  <section class="ly-row">
   <article class="ly-card" id="flow">
     <div class="ly-card-head"><h2 class="ly-card-title">营收去向 <span class="ly-en">Where revenue goes</span></h2></div>
     <p class="ly-card-note"><span data-draw="qtext" data-k="view" data-source="kpi">—</span>的营收按利润表拆开：先付营业成本和各项费用，再交所得税，剩下的是净利润。外购在研项目（IPR&amp;D）是收购或授权引进在研药物时一次性计入的费用，所以季度之间波动很大。右栏是这一项占营收的比例。</p>
     <div class="ly-chart" data-draw="flow" data-source="cost_flow"></div>
   </article>
+
+  <article class="ly-card" id="statement">
+    <div class="ly-card-head">
+      <h2 class="ly-card-title">利润表趋势 <span class="ly-en">Income statement trends</span></h2>
+      <div class="ly-ctrls" data-draw="statementDownload" data-sheet="income"></div>
+    </div>
+    <p class="ly-card-note" data-co="stmt-note">可切换至治疗领域、产品和礼来披露的非 GAAP 金额。累计金额按相同月数比较。</p>
+    <div class="ly-filings" data-draw="stmt" data-source="is_lines area_p product_p"></div>
+  </article>
+
+  </section>
 
   <article class="ly-card" id="balance">
     <div class="ly-card-head">
@@ -402,7 +399,7 @@
   </article>
 
   <section class="ly-row">
-    <article class="ly-card" id="balance-trend">
+  <article class="ly-card" id="balance-trend">
       <div class="ly-card-head">
         <h2 class="ly-card-title">资产负债结构趋势 <span class="ly-en">Balance sheet structure</span></h2>
         <div class="ly-ctrls">
@@ -420,18 +417,16 @@
       <div class="ly-legend" data-draw="bslegend" data-source="bs_lines"></div>
       <div class="ly-chart ly-chart-bstrend" data-draw="bstrend" data-source="bs_lines bs_kpi"></div>
     </article>
-    <article class="ly-card" id="balance-statement">
-      <div class="ly-card-head">
-        <h2 class="ly-card-title">资产负债表浏览 <span class="ly-en">Balance sheet explorer</span></h2>
-        <div class="ly-seg" role="group" aria-label="对比基准">
-          <button type="button" data-param="cmp" data-value="yoy">比去年同期</button>
-          <button type="button" data-param="cmp" data-value="qoq">比上季度末</button>
-        </div>
-      </div>
-      <p class="ly-card-note"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，单位百万美元。点开各分组查看明细；“其他”类由合计数减去已列项目得出，所以每个分组都能配平。</p>
-      <div class="ly-srow ly-shead" aria-hidden="true"><span>项目</span><span>金额</span><span>占总资产</span><span>变化</span></div>
-      <div data-draw="bsstmt" data-source="bs_lines"></div>
-    </article>
+
+  <article class="ly-card" id="balance-statement">
+    <div class="ly-card-head">
+      <h2 class="ly-card-title">资产负债科目趋势 <span class="ly-en">Balance sheet trends</span></h2>
+      <div class="ly-ctrls" data-draw="statementDownload" data-sheet="balance"></div>
+    </div>
+    <p class="ly-card-note">选择科目查看各期末余额。占比以同一期末总资产为分母。</p>
+    <div class="ly-filings" data-draw="bsstmt" data-source="bs_lines"></div>
+  </article>
+
   </section>
 
   <article class="ly-card" id="cashflow" data-co="cashflow">
@@ -439,17 +434,18 @@
       <h2 class="ly-card-title">现金流量 <span class="ly-en">Cash flow</span></h2>
       <div class="ly-ctrls" data-draw="cfperiod"></div>
     </div>
-    <p class="ly-card-note">自由现金流为经营现金流减资本开支。点击柱子同步上方现金流量表，页头有相同期间时同步切换。股权融资和借款所得取自资金数据，单独列示。</p>
+    <p class="ly-card-note">自由现金流为经营现金流减资本开支。点柱子查看当期金额和出处，页头有相同期间时同步切换。股权融资和借款所得取自资金数据，单独列示。</p>
     <div class="ly-bskpis">
       <div class="ly-bskpi"><p class="ly-kpi-label">经营现金流 <span class="ly-en">Cash flow from operations</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="cfo">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="cfdelta" data-k="cfo">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">资本开支 <span class="ly-en">Capital expenditures</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="capex">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">同比 <span data-draw="cfdelta" data-k="capex">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">自由现金流 <span class="ly-en">Free cash flow</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="fcf">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta">占营收 <span data-draw="cfnum" data-k="fcf_margin">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">分红 <span class="ly-en">Dividends paid</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="dividends_paid">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
-      <div class="ly-bskpi"><p class="ly-kpi-label">回购 <span class="ly-en">Share repurchases</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="buybacks">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label" data-draw="buyLabel">回购 <span class="ly-en">Share repurchases</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="buybacks">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">股权融资 + 借款所得 <span class="ly-en">Equity and debt raised</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="cfnum" data-k="raised">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
     </div>
     <div class="ly-legend" data-draw="cflegend" data-source="cf"></div>
     <div class="ly-chart ly-chart-cf" data-draw="cfchart" data-source="cf"></div>
+    <div class="ly-filings" data-draw="cfdetails"></div>
   </article>
 
   <article class="ly-card" id="funds" data-co="funds">
@@ -491,9 +487,10 @@
 
   <article class="ly-card" id="growth">
     <div class="ly-card-head">
-      <h2 class="ly-card-title">增长从哪里来 <span class="ly-en">Price, FX and volume</span></h2>
+      <h2 class="ly-card-title" data-co="growth-name">增长从哪里来 <span class="ly-en">Price, FX and volume</span></h2>
       <div class="ly-seg" role="group" aria-label="地区" data-co="growth-ctrl" data-draw="rgsel" data-source="prv_p"></div>
     </div>
+    <div class="ly-body" data-co="growth-revenue"></div>
     <div class="ly-body" data-co="growth">
       <p class="ly-card-note">礼来把收入的同比增速拆成三部分：销量、价格（净价变化）和汇率。柱子是三部分各自的贡献，折线是合计增速；礼来未给出数值的季度标为 NM。</p>
       <div class="ly-legend">
@@ -506,7 +503,7 @@
       <h3 class="ly-sub">各地区 <span class="ly-en">By region</span>：<span data-draw="qtext" data-k="sel" data-source="kpi">—</span></h3>
       <div class="ly-chart" data-draw="prvreg" data-source="prv_p"></div>
     </div>
-    <p class="ly-card-note ly-absent">暂未收录销量、价格与汇率对增长的单独贡献。可在「收入趋势」切换到同比变化，查看已收录的增减金额。</p>
+    <p class="ly-card-note ly-absent" data-co="growth-missing">暂未收录销量、价格与汇率对增长的单独贡献。可在「收入趋势」切换到同比变化，查看已收录的增减金额。</p>
   </article>
 
   <article class="ly-card" id="heat">
@@ -537,7 +534,7 @@
       </div>
       <div class="ly-chart ly-chart-heat" data-draw="heat" data-source="product_p"></div>
     </div>
-    <p class="ly-card-note ly-absent">暂未收录分产品收入，无法绘制热力图。公司总营收见「收入趋势」，已收录的拆分维度见「财报明细与出处」。</p>
+    <p class="ly-card-note ly-absent">暂未收录分产品收入，无法绘制热力图。公司总营收见「收入趋势」，其他已收录维度见「财报导航」。</p>
   </article>
 
   <section class="ly-row">
@@ -581,20 +578,6 @@
     </article>
   </section>
 
-  <section class="ly-row">
-    <article class="ly-card" id="statement">
-      <div class="ly-card-head">
-        <h2 class="ly-card-title">利润表浏览 <span class="ly-en">Income statement explorer</span></h2>
-        <div class="ly-seg" role="group" aria-label="对比基准">
-          <button type="button" data-param="cmp" data-value="yoy">比去年同期</button>
-          <button type="button" data-param="cmp" data-value="qoq">比上季度</button>
-        </div>
-      </div>
-      <p class="ly-card-note" data-co="stmt-note"><span data-draw="qtext" data-k="sel" data-source="kpi">—</span>，GAAP 口径，单位百万美元（每股收益为美元）。点开“营收”可以逐级看到治疗领域和产品；标着“非 GAAP”的是礼来自己公布的调整后数字。年度视图用礼来公布的全年（或年初至今）数字，只与上年相同月数比较。基数为负时不计算变化率。</p>
-      <div class="ly-srow ly-shead" aria-hidden="true"><span>项目</span><span>金额</span><span>占营收</span><span>变化</span></div>
-      <div data-draw="stmt" data-source="is_lines area_p product_p"></div>
-    </article>
-
     <article class="ly-card" id="events">
       <div class="ly-card-head"><h2 class="ly-card-title">关键事件 <span class="ly-en">Key events</span></h2><a class="ly-btn" href="data/events.json" download>下载事件 JSON</a></div>
       <div class="ly-chips" role="group" aria-label="事件类型">
@@ -627,7 +610,7 @@
         </table>
       </div>
     </article>
-  </section>
+
 
   <details class="ly-notes" id="notes" data-co="notes">
     <summary>数据来源与口径</summary>

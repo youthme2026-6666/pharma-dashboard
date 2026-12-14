@@ -43,7 +43,14 @@ dash.calc('kpi', {
     const quarters = [...income_statement].sort((a, b) => (a.quarter < b.quarter ? -1 : 1));
     const qBy = new Map(quarters.map((r) => [r.quarter, r]));
     // 季度 3 个月；只有半年报的公司期间写成 2026H1，6 个月
-    const out = quarters.map((r) => build(r.quarter, 'q', r.quarter[4] === 'H' ? 6 : 3, pick(r), pick(qBy.get(lastYear(r.quarter)))));
+    const out = quarters.map((r) => {
+      const prior = qBy.get(lastYear(r.quarter));
+      const comparable = prior?.original_scope === r.original_scope;
+      const item = build(r.quarter, 'q', r.quarter[4] === 'H' ? 6 : 3, pick(r), comparable ? pick(prior) : null);
+      // 合并净利润包含终止经营，重列前后可比。
+      if (prior && !comparable) item.net_income_yoy = growth(num(r.net_income), num(prior.net_income));
+      return item;
+    });
     const aBy = new Map(income_annual.map((r) => [`${String(r.year)}|${Number(r.months)}`, r]));
     for (const y of [...new Set(income_annual.map((r) => String(r.year)))].sort()) {
       const months = Math.max(...income_annual.filter((r) => String(r.year) === y).map((r) => Number(r.months)));
@@ -278,7 +285,7 @@ dash.calc('is_lines', {
       for (const line of lines) {
         if (r[line] === '' || r[line] == null) continue;
         const v = Number(r[line]);
-        out.push({ period, kind, line, value: v, pct_rev: line.includes('eps') || !Number(r.revenue) ? null : r4(v / Number(r.revenue)), yoy: py ? rate(v, py[line]) : null, qoq: pq ? rate(v, pq[line]) : null });
+        out.push({ period, kind, line, value: v, pct_rev: line.includes('eps') || !Number(r.revenue) ? null : r4(v / Number(r.revenue)), yoy: py && (line==='net_income' || r.original_scope===py.original_scope) ? rate(v, py[line]) : null, qoq: pq && (line==='net_income' || r.original_scope===pq.original_scope) ? rate(v, pq[line]) : null });
       }
     };
     const qBy = new Map(income_statement.map((r) => [r.quarter, r]));
