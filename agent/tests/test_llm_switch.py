@@ -280,6 +280,35 @@ class TestPipelinesQueued(EnvMixin, unittest.TestCase):
         self.assertEqual(st["2026-02-12"]["rows"], 1)
         self.assertEqual(llmq.list_asks(self.tmp), [])
 
+    def test_company_file_keys_stay_the_same_across_days(self):
+        """公司网站上的文件用抓取当天做日期：问题编号不能带日期（否则答完第二天又重新排队），内容没变不再整理。"""
+        from agent.tests.test_pipelines import LILLY_10K, row
+        R = self.R
+        src = {"series": "lilly:pipeline-pdf", "type": "url", "url": "https://example.com/p.pdf", "format": "html"}
+
+        def doc(day):
+            return {"url": src["url"], "date": day, "title": "p.pdf", "format": "html", "kind": "company", "fetch": lambda: LILLY_10K.encode()}
+        gpt = llmq.Responder(os.path.join(self.tmp, "state"), "pipelines", TODAY, gpt=G.GPT({}, api_key="k", opener=boom), use_gpt=False)
+        ctx = {"gpt": gpt, "force": False, "now": "2026-12-12T00:00:00Z", "workers": 1}
+        st = {}
+        d = os.path.join(self.tmp, "state", "pipelines", "lilly", "llm")
+        os.makedirs(d)
+        with open(os.path.join(d, "pipeline-pdf_2026-12-11-rows-00-deadbeef.ask.json"), "w") as f:   # 旧版按日期编号的问题
+            json.dump({"key": "pipeline-pdf_2026-12-11-rows-00-deadbeef", "task": "pipeline-rows"}, f)
+        self.assertTrue(R.process_doc("lilly", src, doc("2026-12-12"), ctx, st).startswith("排队"))
+        asks = self.asks()
+        self.assertTrue(asks and all(k.startswith("pipeline-pdf_h") for _, k in asks), asks)   # 旧问题删掉，新编号用内容指纹
+        self.assertTrue(R.process_doc("lilly", src, doc("2026-12-13"), ctx, st).startswith("排队"))
+        self.assertEqual(self.asks(), asks)                                                   # 第二天：同样的编号
+        rows = [row("Orforglipron", "Obesity(1)", "Submitted", "Orforglipron | | Obesity(1) | Submitted", region="U.S.", trial="")]
+        for i, (_, k) in enumerate(asks):
+            self.answer("pipelines/lilly", k, {"rows": rows if i == 0 else []})
+        self.assertIn("通过核对 1 行", R.process_doc("lilly", src, doc("2026-12-14"), ctx, st))    # 前一天答的答案用上了
+        self.assertEqual(list(st), ["2026-12-14"])
+        self.assertIsNone(R.process_doc("lilly", src, doc("2026-12-15"), ctx, st))            # 内容没变：不再整理、不排队
+        self.assertEqual(list(st), ["2026-12-14"])
+        self.assertEqual(llmq.list_asks(self.tmp), [])
+
 
 if __name__ == "__main__":
     unittest.main()
