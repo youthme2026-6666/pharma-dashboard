@@ -761,6 +761,14 @@ class TestBatch2Layouts(unittest.TestCase):
                          "归属于母公司所有者权益合计 17,993,261,369.13 17,483,275,310.26")
         self.assertEqual(P.fix_paren_numbers("Finance expenses (27.4) 3"), "Finance expenses (27.4) 3")    # 没有两位小数的数：不动
 
+    def test_split_thousands_group(self):
+        # 科伦博泰 2026 中期业绩公告：流动负债小计“869,520”断成“869,5 20”，程序把“869,5”当成了行名，整张资产负债表对不上
+        self.assertEqual(P.split_line(P.fix_paren_numbers("869,5 20 1,004,494")), ("", [(869520.0, "869,520"), (1004494.0, "1,004,494")]))
+        self.assertEqual(P.fix_paren_numbers("Net current assets 4,642,5 66 4,144,141"), "Net current assets 4,642,566 4,144,141")
+        self.assertEqual(P.fix_paren_numbers("Lease liabilities 34,053 44,401"), "Lease liabilities 34,053 44,401")   # 完整的数：不动
+        self.assertEqual(P.fix_paren_numbers("Other 1,2 3"), "Other 1,2 3")                                       # 补不满三位：不动
+        self.assertEqual(P.fix_paren_numbers("Note 12 1,234 5,678"), "Note 12 1,234 5,678")
+
     def test_ligatures(self):
         self.assertEqual(P.fix_ligatures("Consolidated Statement of Profi t or Loss"), "Consolidated Statement of Profit or Loss")
         self.assertEqual(P.fix_ligatures("Gross Pro/f_it 589,400 568,205"), "Gross Profit 589,400 568,205")
