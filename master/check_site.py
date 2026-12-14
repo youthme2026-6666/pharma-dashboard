@@ -1,15 +1,25 @@
 """Release gate for all active company pages. Checks actual artifacts, not a fixed page count."""
 import csv
-from agent.core.product_sources import merge_segments
+import re
 import sys
 from collections import Counter
 from pathlib import Path
 
-from agent.core.company_modules import SECTIONS
+from agent.core import page_contents
+from agent.core.product_sources import merge_segments
 from .catalog import read
 
-# 没有数据时整块不生成的模块（agent/core/pagedata.py 的 card_subs、agent/core/funds.py 的 drops）；其余模块每家公司都必须有
-OPTIONAL = {"trend", "mix", "growth", "heat", "tree", "product", "flow", "cashflow", "funds", "market"}
+
+def module_problems(doc):
+    """公司页的块和内容清单（page/contents.json）对得上：写“总有”的块必须在；有条件的块没有数据时不生成，可以没有；
+    不在清单里的模块不许出现。返回问题列表，空表示通过。"""
+    cards = page_contents.load()["cards"]
+    out = ["缺 " + c["id"] for c in cards if c.get("when", "总有") == "总有" and 'id="%s"' % c["id"] not in doc]
+    known = {c["id"] for c in cards}
+    out += ["清单里没有的模块 " + a for a in re.findall(r'<article class="ly-card[^"]*"\s+id="([^"]+)"', doc) if a not in known]
+    if "ly-module-nav" not in doc:
+        out.append("缺模块导航")
+    return out
 
 
 def check(repo, site):
@@ -24,9 +34,9 @@ def check(repo, site):
     for row in companies:
         cid = row["id"]
         doc = (site / "c" / cid / "index.html").read_text(encoding="utf8")
-        missing = [k for k in SECTIONS if k not in OPTIONAL and 'id="' + k + '"' not in doc]
-        if missing or "ly-module-nav" not in doc:
-            raise ValueError(cid + " 模块不全：" + ("缺 " + "、".join(missing) if missing else "缺模块导航"))
+        bad = module_problems(doc)
+        if bad:
+            raise ValueError(cid + " 模块不全：" + "；".join(bad))
         f = repo / "data" / cid / "segments.csv"
         axes = Counter()
         if f.is_file():

@@ -7,14 +7,13 @@ from pathlib import Path
 
 from agent.search.names import key
 
-# 模块导航的名字（导航按页面上的先后排，只列实际生成的模块）
-SECTIONS = {
-    "trend": "收入趋势", "mix": "收入构成", "growth": "增长从哪里来",
-    "heat": "产品热力图", "tree": "产品版图", "product": "产品详情",
-    "flow": "营收去向", "statement": "利润表趋势", "balance": "资产负债表", "balance-trend": "资产负债结构趋势",
-    "balance-statement": "资产负债科目趋势", "cashflow": "现金流量", "funds": "现金与资金",
-    "market": "股价与估值", "events": "关键事件"
-}
+# 模块导航的名字取自公司页内容清单 page/contents.json（导航按页面上的先后排，只列实际生成的模块）
+def _sections():
+    with open(Path(__file__).resolve().parents[2] / "page" / "contents.json", encoding="utf8") as f:
+        return {c["id"]: c["name"] for c in json.load(f)["cards"] if c.get("module")}
+
+
+SECTIONS = _sections()
 
 
 def details(catalog, cid):

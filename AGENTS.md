@@ -33,3 +33,4 @@ python -m agent.search.names 'K药' 'MK-3475'          # 检索名录把一个�
 9. 不要把任何密钥写进代码或提交记录；它们放在 GitHub Secrets。提交作者用 GitHub 的匿名邮箱。
 10. 跨模块的公司对照（`disease_pyramid/config/dashboard_links.json`）只登记确认是同一家公司的；不确定就不写。
 11. 处理 `dashboard-bot` issue 时：先看报告里“需要处理的问题”和是哪家公司，对照 SPEC 第 10 节；修好后在 issue 里说明原因和改动，并附上测试和回测结果。
+12. 公司页的内容清单在 `page/contents.json`（人看的版本 `docs/page-contents.md`）：同一个量、同一粒度只有一个主位置。往公司页加内容或模块之前先查清单，已有的只写“见「模块名」”或做链接，不再画一遍；新内容先在清单登记（量、粒度、展现形式、单位、数据字段、出现条件），没有数据时整块不生成。改完运行 `python3 -m agent.core.page_contents`，`agent/tests/test_page_contents.py` 必须通过。

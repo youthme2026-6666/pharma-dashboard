@@ -389,6 +389,7 @@ GPT（OpenAI Responses API）                           ▼
 
 - 页面（`page/`）的样式只用设计变量，所有 CSS 类以 `ly-` 开头（所有公司页面共用）。
 - **一写者规则**：静态文字写在 `index.html`；脚本只在带 `data-draw` 的元素里写内容。
+- **内容清单**：公司页每一项内容放在哪、用哪些数据字段、用什么形式展示，登记在 `page/contents.json`（人看的版本 `docs/page-contents.md`，由 `python3 -m agent.core.page_contents` 生成）。同一个量、同一粒度只有一个主位置，别处写“见「模块名」”；加内容、加模块前先查清单，新内容先登记；模块导航的名字也取自清单。`agent/tests/test_page_contents.py` 核对清单与模板、与删卡规则（`pagedata.card_subs`、`funds.drops`）一致，并拦住重复。
 - **数字只来自数据或计算**：页面代码里不写死任何财务数字；说明文字里提到的阈值必须由脚本常量画出来。
 - 改了 `calcs.js` 或 `app.js` 后，用 `python -m agent.core.run site` 生成整个网站并在浏览器里检查：礼来页面不能变样，其他公司页面不能有脚本错误（页面顶部的错误提示框不能出现）。Claude 看板版本用的是同一份文件，需要时把 `page/` 下三个文件同步过去。
 - 计算和绘图对“没披露”要宽容：数据里的空值读成 null，不能当 0 画；只有礼来才有的字段（非 GAAP、价格/销量拆分、美国/国际拆分）缺失时相应部分隐藏或显示“—”。
