@@ -8,6 +8,9 @@ from pathlib import Path
 from agent.core.company_modules import SECTIONS
 from .catalog import read
 
+# 没有数据时整块不生成的模块（agent/core/pagedata.py 的 card_subs、agent/core/funds.py 的 drops）；其余模块每家公司都必须有
+OPTIONAL = {"trend", "mix", "growth", "heat", "tree", "product", "flow", "cashflow", "funds", "market"}
+
 
 def check(repo, site):
     required = {c["id"] for c in read(repo / "companies/registry.json")["companies"] if c["status"] == "active"}
@@ -21,8 +24,9 @@ def check(repo, site):
     for row in companies:
         cid = row["id"]
         doc = (site / "c" / cid / "index.html").read_text(encoding="utf8")
-        if any('id="' + k + '"' not in doc for k in SECTIONS) or "ly-module-nav" not in doc:
-            raise ValueError(cid + " 模块不全")
+        missing = [k for k in SECTIONS if k not in OPTIONAL and 'id="' + k + '"' not in doc]
+        if missing or "ly-module-nav" not in doc:
+            raise ValueError(cid + " 模块不全：" + ("缺 " + "、".join(missing) if missing else "缺模块导航"))
         f = repo / "data" / cid / "segments.csv"
         axes = Counter()
         if f.is_file():
