@@ -1,7 +1,7 @@
 {
- "version": "r2",
- "by": "Claude",
- "at": "2026-12-10",
+ "version": "r4",
+ "by": "Claude 维护 2026-12-14",
+ "at": "2026-12-14",
  "items": {
   "keynote_024": {
    "ev": [
@@ -1438,6 +1438,118 @@
     {
      "n": "Business Wire 转载",
      "u": "https://finviz.com/news/407494/izalontamab-brengitecan-iza-bren-doubles-median-progression-free-survival-in-patients-with-previously-treated-egfr-mutated-non-small-cell-lung-cancer-compared-to-chemotherapy-in-the-phase-3-panku-lung01-study"
+    }
+   ]
+  },
+  "milvexian_librexia_stroke": {
+   "ev": [
+    "milvexian_librexia_stroke"
+   ],
+   "design": {
+    "blind": "双盲",
+    "pop": "非心源性缺血性卒中或高危短暂性脑缺血发作后，在单药或双联抗血小板基础上",
+    "arms": [
+     "milvexian 25 mg 每日两次 + 抗血小板",
+     "安慰剂 + 抗血小板"
+    ]
+   },
+   "verdict": {
+    "met": "no",
+    "t": "主要终点没达到：卒中仅数值减少"
+   },
+   "primary": [
+    {
+     "ep": "首次缺血性卒中时间",
+     "by": "",
+     "met": false,
+     "ana": "顶线（2026）"
+    }
+   ],
+   "flags": [
+    {
+     "t": "主要终点未达到，仅数值减少",
+     "lvl": "bad"
+    },
+    {
+     "t": "具体数字尚未公布",
+     "lvl": "warn"
+    },
+    {
+     "t": "同类 ACS 试验已提前终止",
+     "lvl": "warn"
+    },
+    {
+     "t": "公司称大出血未增加",
+     "lvl": "info"
+    }
+   ],
+   "evidence": [
+    "BMS press release, Dec 14 2026 (Update on Phase 3 LIBREXIA Stroke Trial): LIBREXIA STROKE is a Phase 3, randomized, double-blind, parallel-group, placebo-controlled study of milvexian (25 mg, twice daily) in addition to single or dual antiplatelet therapy following a non-cardioembolic ischemic stroke or high-risk transient ischemic attack (TIA). The primary endpoint was the time to first occurrence of ischemic stroke. The trial did not meet its primary endpoint of reducing recurrent stroke. While the results showed a numerical reduction in stroke, superiority of milvexian compared to placebo was not established. Milvexian was well tolerated; adverse event rates were similar to placebo, and there was no increase in major bleeding. Detailed results will be shared at a future medical congress."
+   ],
+   "src": [
+    {
+     "n": "百时美施贵宝新闻稿 2026-12-14",
+     "u": "https://news.bms.com/news/corporate-financial/2026/Update-on-Phase-3-LIBREXIA-Stroke-Trial/default.aspx"
+    }
+   ]
+  },
+  "srp1003_mad_dm1": {
+   "ev": [
+    "srp1003_mad_dm1"
+   ],
+   "design": {
+    "blind": "双盲（安慰剂对照）",
+    "pop": "1 型强直性肌营养不良（DM1）",
+    "arms": [
+     "SRP-1003 单次或多次递增剂量",
+     "安慰剂"
+    ]
+   },
+   "verdict": {
+    "met": "partial",
+    "t": "DMPK 敲低明显，剪接纠正没跟上"
+   },
+   "primary": [
+    {
+     "ep": "安全性与耐受性",
+     "by": "",
+     "met": null,
+     "ana": "1/2 期多剂量递增（2026）"
+    }
+   ],
+   "flags": [
+    {
+     "t": "剪接指数与敲低程度不相关",
+     "lvl": "warn"
+    },
+    {
+     "t": "早期小样本，非疗效试验",
+     "lvl": "warn"
+    },
+    {
+     "t": "无剂量限制性毒性",
+     "lvl": "info"
+    }
+   ],
+   "more": [
+    {
+     "ep": "DMPK 敲低（单次 8 mg/kg，第 30 天）",
+     "arm": 54,
+     "unit": "%"
+    },
+    {
+     "ep": "细胞核 RNA 聚集灶减少（约）",
+     "arm": 60,
+     "unit": "%"
+    }
+   ],
+   "evidence": [
+    "Sarepta press release, Dec 14 2026: Study SRP-1003-101 is a first-in-human randomized, placebo-controlled Phase 1/2 SAD/MAD clinical study. DMPK knockdown reached 54% at Day 30 following a single 8 mg/kg dose, demonstrating substantial target engagement. Although robust DMPK knockdown was observed, changes in the CASI-22 splicing index did not reliably correlate with the degree of knockdown. Staining found an approximately 60% reduction in nuclear RNA foci, even in the absence of measured splicing correction. SRP-1003 was generally well tolerated in the study, with no dose-limiting toxicities. Additional analyses are underway on CASI-22 biology and assay performance."
+   ],
+   "src": [
+    {
+     "n": "萨雷普塔新闻稿 2026-12-14",
+     "u": "https://investorrelations.sarepta.com/news-releases/news-release-details/sarepta-announces-new-clinical-data-multiple-ascending-dose"
     }
    ]
   }
