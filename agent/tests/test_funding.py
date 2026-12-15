@@ -428,3 +428,26 @@ class HalfYearWording(unittest.TestCase):
         self.assertEqual(B.risk({}, rw, None, [], today, half=True)[1], "按近两个半年平均，从今天起 24 个月以上")
         rw = {"q": {"self_funded": True}, "4q": {"self_funded": True}}
         self.assertEqual(B.risk({}, rw, None, [], today, half=True)[1], "近半年和近两个半年经营现金流都为正")
+
+
+class DebtNow(unittest.TestCase):
+    """资金卡的有息负债：取不到时，一年内有过债务的写“不知道”，不写 0。"""
+    def row(self, end, total=None, alt=None, tags=()):
+        return {"period_end": end, "total_debt": total, "debt_alt": alt, "debt_alt_tags": list(tags)}
+
+    def test_unknown_when_debt_disappears(self):
+        bal = [self.row("2025-12-31", total=1760.119), self.row("2026-03-31"), self.row("2026-06-30")]
+        d, note = B.debt_now(bal)
+        self.assertIsNone(d)
+        self.assertIn("2025-12-31 有息负债 17.6 亿", note)
+
+    def test_zero_when_never_had_debt(self):
+        self.assertEqual(B.debt_now([self.row("2025-12-31"), self.row("2026-06-30")]), (0.0, None))
+        # 一年多以前的债务不算
+        self.assertEqual(B.debt_now([self.row("2024-12-31", total=50.0), self.row("2026-06-30")]), (0.0, None))
+
+    def test_alt_value_with_note(self):
+        d, note = B.debt_now([self.row("2026-06-30", alt=98.273, tags=["SecuredDebtCurrent", "SecuredLongTermDebt"])])
+        self.assertEqual(d, 98.273)
+        self.assertTrue(note.startswith("债务取自"))
+        self.assertEqual(B.debt_now([self.row("2026-06-30", total=0.0)]), (0.0, None))
