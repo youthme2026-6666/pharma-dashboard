@@ -190,7 +190,7 @@ def make_bundle(root, data_root=None, catalog=None):
         meta = {}
         with open(f, encoding="utf-8") as fh:
             for r in merge_segments(os.path.dirname(f), csv.DictReader(fh)):
-                if r.get("axis") != "product" or not r.get("value") or not r.get("member"):
+                if r.get("axis") != "product" or not r.get("value") or not r.get("member") or (r.get("kind") or "product") != "product":
                     continue
                 fp = r["fiscal_period"]
                 per = "Q" if fp.startswith("Q") else "H" if fp.startswith("H") else "Y" if fp == "FY" else None

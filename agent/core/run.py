@@ -80,6 +80,22 @@ def shrinkage(before, after):
     return out, soft
 
 
+def revenue_items(co, st, ctx, res):
+    """收入构成每一项的类型和口径（agent/core/revenue_items.py）：先收已经答了的，再给没定的项排队，最后写 kind、scheme。"""
+    from . import revenue_items as RI
+    from .product_sources import merge_segments
+    state_root = os.path.dirname(ctx.state_dir("_"))
+    _, bad = RI.collect(co["id"], state_root)
+    if bad:
+        res.warnings.append("收入项分类的答案没通过核对：" + "；".join(bad[:3]))
+    if getattr(ctx, "llm_queue", True):
+        merged = merge_segments(ctx.data_dir(co["id"]), [dict(r) for r in st.rows["segments"]], annotate_rows=False)
+        n = RI.ask(co, merged, st.rows["income"], state_root, today=ctx.today)
+        if n:
+            res.notes.append(("收入项待分类", ["%d 项排队等 Claude 回答，定下来之前不进「产品」板块、不当药" % n]))
+    RI.annotate(co["id"], st.rows["segments"], state_root)
+
+
 def apply(co, res, ctx):
     """把适配器返回的统一格式行写入 data/<公司>/；统一格式核对不过就不写。"""
     if not res.ok or not res.rows:
@@ -95,6 +111,8 @@ def apply(co, res, ctx):
     before = {n: [dict(r) for r in st.rows[n]] for n in SHRINK_FILES + ("segments",)}
     for name, rows in res.rows.items():
         (st.replace if res.replace else st.upsert)(name, rows)
+    if "segments" in res.rows:
+        revenue_items(co, st, ctx, res)
     probs = st.problems()
     if probs:
         res.error("统一格式核对没通过，本次不写入", "；".join(probs[:8]))

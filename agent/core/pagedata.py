@@ -238,7 +238,7 @@ def product_rows(segments, glossary_areas, names=None):
             info["name"] = name + " · " + suffix
     if names is not None:
         names.update({m: item["name"] for m, item in latest.items()})
-    sums, area_of, last_q = {}, {}, {}
+    sums, area_of, last_q, tag = {}, {}, {}, {}
     for r in rows:
         info = latest[r["member"]]
         name = info["name"]
@@ -246,12 +246,17 @@ def product_rows(segments, glossary_areas, names=None):
         if (ql, name) in sums:
             raise ValueError("同一期间产品重复：%s %s" % (ql, name))
         sums[(ql, name)] = _num(r["value"])
+        tag[(ql, name)] = (r.get("kind") or "", r.get("scheme") or "")
         # 名字相同的成员：分组跟最近一期出现的那个成员走
         end = r.get("period_end") or ql
         if end >= last_q.get(name, ""):
             last_q[name] = end
-            area_of[name] = _canon_group(info["group"], glossary_areas, spellings)
-    out = [{"quarter": ql, "area": area_of[name], "product": name, "us": None, "intl": None, "total": _r(v)} for (ql, name), v in sums.items()]
+            # 没有分组的业务线、收入类型自己就是公司的一种拆分（恒瑞的治疗领域、CRO 的服务线），各自成组，不并进 Other
+            own = not (info["group"] or "").strip() and r.get("kind") in ("line", "revenue_type")
+            area_of[name] = name if own else _canon_group(info["group"], glossary_areas, spellings)
+    # kind：这一项是什么（revenue_items.KINDS）；scheme：属于哪一套拆分，同比只在同一 scheme 里算
+    out = [{"quarter": ql, "area": area_of[name], "product": name, "us": None, "intl": None, "total": _r(v),
+            "kind": tag[(ql, name)][0], "scheme": tag[(ql, name)][1]} for (ql, name), v in sums.items()]
     out.sort(key=lambda r: (r["quarter"], r["area"], -(r["total"] or 0), r["product"]))
     # 分组顺序按最近四季、两半年或一个全年，各粒度不能相加。
     periods = sorted({r["quarter"] for r in out})
@@ -422,9 +427,52 @@ def _source_key(co, data_dir, income):
     return key
 
 
+def readable_split(parts, total):
+    """一期拆分能不能当“公司怎么拆收入”给人看：余额（其他、差额、未单列）占营收一半以上，或者有名有姓的项是负数
+    （传奇生物的地区拆分：其他占 98%，还有负数），这一期只留在原表，不画构成和同比。"""
+    rest = sum(_num(r["value"]) for r in parts if r.get("kind") == "residual")
+    if total > 0 and rest >= total * 0.5:
+        return False
+    return not any(_num(r["value"]) < 0 for r in parts if r.get("kind") not in ("residual", "brand_group"))
+
+
+_CANON = re.compile(r"[^a-z]")
+
+
+def _canon(name):
+    return _CANON.sub("", re.sub(r"\s+segment$", "", (name or "").strip().rstrip(":"), flags=re.I).lower())
+
+
+def same_split(products, segments):
+    """产品分组和业务分部是不是同一套拆分（雅培、丹纳赫、强生、美敦力、默沙东等）：最近一期产品分组都能按名字对上分部，
+    对上的金额相差不超过“其他”分组（它可能并在某个分部里）加 0.5% 营收；而且分部覆盖到产品的最近一期。是的话只留分部。"""
+    groups, segs = {}, {}
+    for r in products:
+        if r.get("placeholder") or r.get("total") is None:
+            continue
+        groups.setdefault(r["quarter"], {}).setdefault(r["area"], 0.0)
+        groups[r["quarter"]][r["area"]] += r["total"]
+    for r in segments:
+        if r.get("axis") == "segment" and _num(r.get("value")) is not None:
+            ql = _qlabel(r["fiscal_year"], "" if r["fiscal_period"] == "FY" else r["fiscal_period"])
+            segs.setdefault(ql, {})[_canon(r.get("name_en") or r["member"])] = _num(r["value"])
+    if not groups or not segs:
+        return False
+    last = max(groups)
+    if last not in segs:
+        return False
+    g, sg = groups[last], segs[last]
+    named = {_canon(a): v for a, v in g.items() if _canon(a) != "other"}
+    other = sum(v for a, v in g.items() if _canon(a) == "other")
+    if len(g) < 2 or not named or any(k not in sg for k in named):
+        return False
+    total = sum(g.values())
+    return sum(abs(v - sg[k]) for k, v in named.items()) <= max(2.0, 0.005 * abs(total)) + abs(other)
+
+
 def revenue_views(income, segments, currency):
     """原生期间与分母。跨币种、跨期间、成员重复或合计不符的分项只留在原表。"""
-    reports, groups, axes = {}, {}, {}
+    reports, groups, axes, checked = {}, {}, {}, {}
     lengths = {**dict.fromkeys(QUARTERS, 3), **dict.fromkeys(HALVES, 6), "FY": 12}
     for row in income:
         fp = row.get("fiscal_period")
@@ -450,7 +498,12 @@ def revenue_views(income, segments, currency):
                or _num(report["months"]) != _num(r.get("months")) for r in parts):
             continue
         if abs(sum(_num(r["value"]) for r in parts) - total) <= max(2., total * REGION_TOL):
-            axes.setdefault(axis, {})[key] = total
+            checked.setdefault(axis, []).append((report["period_end"], key, total, readable_split(parts, total)))
+    # 最近一期拆分读不了（余额过半或有负数）的方向整块不出，不拿几年前的一期充当现在的拆分（传奇生物的地区）
+    for axis, got in checked.items():
+        got.sort()
+        if got[-1][3]:
+            axes[axis] = {key: total for _, key, total, ok in got if ok}
     pairs = []
     for key, row in reports.items():
         prior = reports.get(str(int(key[:4]) - 1) + key[4:])
@@ -565,6 +618,9 @@ def company_page(data_dir, co, glossary):
             pairs = [p for p in pairs if p not in ("2023H1", "2023H2")]
     profile["revenue_axes"] = revenue_axes
     profile["revenue_pairs"] = pairs
+    # 产品分组和分部是同一套拆分：公司营收板块只留分部（不出两个版本）
+    area_is_segment = has_products and bool(revenue_axes.get("segment")) and same_split(products, segments)
+    profile["area_is_segment"] = area_is_segment
     has_region = bool(revenue_axes.get("geography"))
     has_segment = bool(revenue_axes.get("segment"))
     has_mix = has_products or has_region or has_segment
@@ -573,6 +629,17 @@ def company_page(data_dir, co, glossary):
     has_mz = any(_num(r.get("temporary_equity")) for r in balance)
     # 保留统一表的原生期间，不能把全年或半年的产品销售额平摊到季度。
     profile["filings"] = company_data(data_dir)
+    # 同一个英文名只用一个中文名：分部名和产品分组名对得上时，都用术语表里的领域译名，没有再用分部的中文名
+    area_by = {_canon(a): a for a in areas}
+    for r in profile["filings"]["segments"]:
+        if r["axis"] != "segment":
+            continue
+        a = area_by.get(_canon(r["en"]))
+        one = ((g_areas.get(a) or {}).get("zh") if a else None) or next((v.get("zh") for k, v in g_areas.items() if _canon(k) == _canon(r["en"])), None)
+        if one:
+            r["zh"] = one
+        if a and not (g_areas.get(a) or {}).get("zh") and r["zh"]:
+            profile["area_zh"][a] = r["zh"]
     cik = co.get("sec_cik")
     if not cik and co.get("source") == "sec":
         path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(data_dir))), "state", co["id"], "state.json")
@@ -611,11 +678,11 @@ def company_page(data_dir, co, glossary):
         "focus": ('，当期主要收入项 <b data-draw="mixname" data-source="mix_p">—</b> 占总营收的 <b data-draw="mixnum" data-k="focus_share" data-source="mix_p">—</b>'
                   if has_products else None),
         "eps-ng": None,
-        "tv-area": '按分组 <span class="ly-en">By group</span>' if has_products else "营收合计",
+        "tv-area": None if area_is_segment else '按分组 <span class="ly-en">By group</span>' if has_products else "营收合计",
         "tv-product": "KEEP" if has_products else None,
         "tv-segment": "KEEP" if has_segment else None,
         "tv-region": "KEEP" if has_region else None,
-        "cv-area": "分组" if has_products else None,
+        "cv-area": "分组" if has_products and not area_is_segment else None,
         "cv-product": "KEEP" if has_products else None,
         "cv-segment": "KEEP" if has_segment else None,
         "cv-region": "地区" if has_region else None,

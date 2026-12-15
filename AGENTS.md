@@ -16,6 +16,7 @@ python -m agent.pipelines.run --company lilly         # 公司管线：每段排
 python -m agent.core.run auto --company <id>          # 只更新一家公司
 (cd disease_pyramid && python3 -m unittest discover -s tests)   # 疾病金字塔自测
 python -m agent.core.llmq list                        # 排队给 Claude 的模型问题（GPT 已停用，所有模型的活都在这里）；show <公司> <key> 看材料，answer <公司> <key> <文件> 存答案（下次更新时照样核对）
+python -m agent.core.revenue_items status            # 收入构成各项的类型（kind）和口径（scheme）：status 看没定的，ask 排队提问，apply 收答案并写进 segments.csv
 python -m agent.core.coverage                         # 每家公司的覆盖情况和缺的原因
 python -m agent.search.names 'K药' 'MK-3475'          # 检索名录把一个叫法认成什么
 ```
