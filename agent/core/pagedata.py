@@ -248,7 +248,8 @@ def product_rows(segments, glossary_areas, names=None):
         name, group = info["name"], info["group"]
         if name in conflicts:
             suffixes[m] = group if group and len(groups[name, group]) == 1 else member_words(m, name)
-    if len(set(suffixes.values())) < len(suffixes):     # 拆出来的词撞了，退回成员键
+    full = [(latest[m]["name"], x) for m, x in suffixes.items()]
+    if len(set(full)) < len(full):                      # 同一个名字下拆出来的词撞了，退回成员键
         suffixes = {m: (latest[m]["group"] if latest[m]["group"] and len(groups[latest[m]["name"], latest[m]["group"]]) == 1 else m)
                     for m in suffixes}
     for m, suffix in suffixes.items():
