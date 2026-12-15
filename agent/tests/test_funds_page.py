@@ -9,8 +9,11 @@ from agent.funding import universe as U
 
 class FundsPage(unittest.TestCase):
     def test_drops(self):
-        self.assertEqual(FD.drops({}), {"funds": None, "fund-dt": None, "fund-dd": None,
+        self.assertEqual(FD.drops({}), {"fd-avg": None, "funds": None, "fund-dt": None, "fund-dd": None,
                                         "market": None, "mk-dt": None, "mk-dd": None, "cashflow": None})
+        # 只有半年报的公司：说明里的平均口径换成“最近两个半年”，不写“近四季”
+        rows = {"funding": [{"mcap": 10.0, "half": True}], "cash_flow": [{"quarter": "2026H1"}]}
+        self.assertEqual(FD.drops(rows)["fd-avg"], "按最近两个半年平均")
         rows = {"funding": [{"mcap": 10.0}], "cash_flow": [{"quarter": "2026Q3"}]}
         self.assertEqual(FD.drops(rows), {"fd-self": None, "miss-mk": None, "miss-cf": None})
         rows = {"funding": [{"mcap": None}], "cash_flow": []}

@@ -126,6 +126,7 @@
   .ly-flowseg.ly-dim, .ly-flowrow.ly-dim { opacity: 0.35; }
   .ly-flowover { position: absolute; top: 0; bottom: 0; pointer-events: none; background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--color-fg) 40%, transparent) 5px 7px); }
   .ly-flowtick { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--color-fg); pointer-events: none; }
+  .ly-sw-in { background-image: repeating-linear-gradient(135deg, transparent 0 2px, color-mix(in srgb, var(--color-fg) 40%, transparent) 2px 4px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-fg) 40%, transparent); }
   .ly-flowlegend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2px var(--cds-gap-lg); margin-top: var(--cds-gap-md); }
   .ly-flowrow { display: grid; grid-template-columns: 0.65rem minmax(0, 1fr) auto 5.2rem; gap: var(--cds-gap-sm); align-items: center; padding: 4px 0; border-bottom: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); transition: opacity var(--cds-dur-slow); }
   .ly-flowrow .ly-num { text-align: right; }
@@ -445,7 +446,7 @@
   <section class="ly-row">
   <article class="ly-card" id="flow" data-co="flow-card">
     <div class="ly-card-head"><h2 class="ly-card-title">营收去向 <span class="ly-en">Where revenue goes</span></h2></div>
-    <p class="ly-card-note"><span data-draw="qtext" data-k="view" data-source="kpi">—</span>的营收按利润表拆开：先付营业成本和各项费用，再交所得税，剩下的是净利润。<span data-co="flow-iprd">外购在研项目（IPR&amp;D）是收购或授权引进在研药物时一次性计入的费用，所以季度之间波动很大。</span>右栏是这一项占营收的比例。</p>
+    <p class="ly-card-note"><span data-draw="qtext" data-k="view" data-source="kpi">—</span>的营收按利润表拆开：先付营业成本和各项费用，再交所得税，剩下的是净利润。<span data-co="flow-iprd">外购在研项目（IPR&amp;D）是收购或授权引进在研药物时一次性计入的费用，所以各期之间波动很大。</span>右栏是这一项占营收的比例。</p>
     <div class="ly-chart" data-draw="flow" data-source="cost_flow"></div>
   </article>
 
@@ -532,7 +533,7 @@
       <h2 class="ly-card-title">现金与资金 <span class="ly-en">Cash and funding</span></h2>
       <span class="ly-card-note" data-draw="fdasof" data-source="funding">—</span>
     </div>
-    <p class="ly-card-note">资金指标按本栏所示日期计算，独立于现金流选期。可用资金 = 现金及等价物 + 短期投资 + 长期有价证券（不含受限现金）；最新定期报告写明报表日后已到账的融资另加，并附原话。月消耗是经营活动现金净流出，按近四季平均（只有半年报的公司按最近两个半年）。现金跑道 = 可用资金 ÷ 月消耗，从报表日算起；公司在定期报告里说的“资金足够支撑到……”更长时取公司指引。净现金 = 可用资金 − 有息负债（不含出售未来特许权的负债）。<span data-draw="fdrules" data-source="funding">—</span></p>
+    <p class="ly-card-note">资金指标按本栏所示日期计算，独立于现金流选期。可用资金 = 现金及等价物 + 短期投资 + 长期有价证券（不含受限现金）；最新定期报告写明报表日后已到账的融资另加，并附原话。月消耗是经营活动现金净流出，<span data-co="fd-avg">按近四季平均</span>。现金跑道 = 可用资金 ÷ 月消耗，从报表日算起；公司在定期报告里说的“资金足够支撑到……”更长时取公司指引。净现金 = 可用资金 − 有息负债（不含出售未来特许权的负债）。<span data-draw="fdrules" data-source="funding">—</span></p>
     <div class="ly-bskpis">
       <div class="ly-bskpi"><p class="ly-kpi-label">可用资金 <span class="ly-en">Available liquidity</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="liquidity">—</span><span class="ly-kpi-unit">亿美元</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="liquidity">—</p></div>
       <div class="ly-bskpi" data-co="fd-burn"><p class="ly-kpi-label">月消耗 <span class="ly-en">Monthly cash burn</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="fdnum" data-k="burn_4q">—</span><span class="ly-kpi-unit" data-draw="fdunit" data-k="burn_4q">百万美元 / 月</span></p><p class="ly-kpi-delta" data-draw="fdsub" data-k="burn_4q">—</p></div>
@@ -552,9 +553,9 @@
       <h2 class="ly-card-title">股价与估值 <span class="ly-en">Share price and valuation</span></h2>
       <span class="ly-card-note" data-draw="mkasof" data-source="funding">—</span>
     </div>
-    <p class="ly-card-note">市值取行情里的总市值（免费第三方行情，可信度 C 级<span data-co="mk-shares">；美股已用 10-Q / 10-K 封面上的流通股数核对</span>）。企业价值 = 市值 + 有息负债 − 可用资金，按欧洲央行参考汇率换成报表币种。现金 / 市值越高，说明市场给业务本身的估值越低。</p>
+    <p class="ly-card-note">市值取行情里的总市值（免费第三方行情，可信度 C 级<span data-co="mk-shares">；美股已用 10-Q / 10-K 封面上的流通股数核对</span>）。市值和企业价值都按报表币种写（行情币种不同时，按欧洲央行参考汇率换算，副行注明换算前的数和汇率）；企业价值 = 市值 + 有息负债 − 可用资金。现金 / 市值越高，说明市场给业务本身的估值越低。</p>
     <div class="ly-bskpis">
-      <div class="ly-bskpi"><p class="ly-kpi-label">市值 <span class="ly-en">Market capitalization</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="mcap">—</span><span class="ly-kpi-unit" data-draw="mkunit" data-k="mcap">—</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label">市值 <span class="ly-en">Market capitalization</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="mcap">—</span><span class="ly-kpi-unit" data-draw="mkunit" data-k="mcap">—</span></p><p class="ly-kpi-delta" data-draw="mksub" data-k="mcap"></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">企业价值 <span class="ly-en">Enterprise value</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="ev">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">企业价值 / 近四季收入 <span class="ly-en">EV / revenue (TTM)</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="ev_to_rev">—</span><span class="ly-kpi-unit">倍</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">现金 / 市值 <span class="ly-en">Cash to market cap</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="cash_to_mcap">—</span></p></div>

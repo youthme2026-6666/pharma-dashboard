@@ -34,7 +34,11 @@ const byProduct = CO.product_mode && AREAS.length === 1;
 const areaView = CO.area_is_segment ? 'segment' : 'area';
 const DEFAULTS = { tv: byProduct ? 'series' : areaView, tm: 'total', tg: annualOnly ? 'y' : halfTrend && !mixedProducts ? 'h' : 'q', ol: 'margin',
   cv: CO.product_mode === null ? 'region' : byProduct ? 'product' : areaView, rg: 'Total Revenue', hm: 'rev', hg: annualOnly ? 'y' : 'q', hs: CO.id ? 'all' : 'top', cmp: 'yoy', et: '全部', bsv: 'assets', bg: 'q' };
-const FLOW = { cost_of_sales: ['营业成本', 4], rnd: ['研发', 1], msa: [lbl('flow_msa', '销售及管理'), 2], acquired_iprd: ['外购在研项目', 3], impairment_restructuring: ['减值与重组', 6], other_opex: ['其他营业费用', 6], other_expense: ['其他净支出', 7], income_tax: ['所得税', 5], net_income: ['净利润', 0] };
+const flowName = (k) => (FLOW[k] ? FLOW[k][0] : GLOSS?.terms?.[k]?.zh || k);
+const flowColor = (k) => (FLOW[k] ? FLOW[k][1] : 7);
+// 流入项的名字：成本费用为负（冲回）时按流入列，名字后面注明
+const inName = (k) => (['cost_of_sales', 'rnd', 'msa', 'acquired_iprd'].includes(k) ? flowName(k) + '（冲回）' : flowName(k));
+const FLOW = { cost_of_sales: ['营业成本', 4], rnd: ['研发', 1], msa: [lbl('flow_msa', '销售及管理'), 2], acquired_iprd: ['外购在研项目', 3], impairment_restructuring: ['减值与重组', 6], other_opex: ['其他营业费用', 6], other_expense: ['其他净支出', 7], income_tax: ['所得税', 5], net_income: ['净利润', 0], after_tax_loss: ['税后单列损失', 7] };
 const PRV_KEYS = [['volume', '销量', 0], ['price', '价格', 3], ['rate', '汇率', 6]];
 // 主要产品门槛按最近四季、两个半年或一个全年计算；全部视图保留历史产品和小额项目。
 const HEAT_WINDOW = annualOnly ? 1 : CO.product_mode === 'h' ? 2 : 4;
@@ -73,7 +77,9 @@ const BS_LABEL = Object.assign({
 
 // 数字格式：用 ASCII 负号，千分位用逗号。
 const LOC = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['$', ''], minus: '-' });
-const fYi = LOC.format(',.1f');
+// 金额（亿）全页一个取位规则：不到 10 亿两位小数，其余一位（核心指标、利润表、营收去向、资产负债表、现金流量、资金卡都用它）
+const fYi1 = LOC.format(',.1f'), fYi2 = LOC.format(',.2f');
+const fYi = (v) => (Math.abs(v) < 10 ? fYi2(v) : fYi1(v));
 const fNum = LOC.format(',');
 const fPct = LOC.format('.1%');
 const fPct0 = LOC.format('.0%');
@@ -855,9 +861,8 @@ dash.draw('flow', (el) => {
   const rev = rows.find((r) => r.item === 'revenue');
   if (!rev || !(rev.amount > 0)) { el.textContent = '本期没有可用的正营收，无法计算占比。'; return; }
   const revenue = Number(rev.amount);
-  const outs = rows.filter((r) => FLOW[r.item] && Number(r.amount) > 0);
-  const inflow = rows.find((r) => r.item === 'other_income' && Number(r.amount) > 0);
-  const net = rows.find((r) => r.item === 'net_income');
+  const outs = rows.filter((r) => r.dir === 'out' && Number(r.amount) > 0);
+  const ins = rows.filter((r) => r.dir === 'in' && r.item !== 'revenue' && Number(r.amount) > 0);
   const totalOut = d3.sum(outs, (r) => Number(r.amount));
   const scale = Math.max(revenue, totalOut);
   const bar = make('div', 'ly-flowbar');
@@ -871,9 +876,9 @@ dash.draw('flow', (el) => {
   };
   outs.forEach((r) => {
     const seg = make('div', 'ly-flowseg');
-    const frac = Number(r.amount) / scale, label = FLOW[r.item][0];
+    const frac = Number(r.amount) / scale, label = flowName(r.item);
     seg.style.width = `${frac * 100}%`;
-    seg.style.background = color(FLOW[r.item][1]);
+    seg.style.background = color(flowColor(r.item));
     if (barW * frac >= textPx(label, bar) + 12) seg.textContent = label;
     seg.addEventListener('pointermove', (event) => {
       const [px, py] = d3.pointer(event, el);
@@ -903,21 +908,25 @@ dash.draw('flow', (el) => {
   outs.forEach((r) => {
     const row = make('div', 'ly-flowrow');
     const sw = make('span', 'ly-sw');
-    sw.style.background = color(FLOW[r.item][1]);
-    row.append(sw, withEn(make('span', 'ly-flowname', FLOW[r.item][0]), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.share))));
+    sw.style.background = color(flowColor(r.item));
+    row.append(sw, withEn(make('span', 'ly-flowname', flowName(r.item)), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.share))));
     row.addEventListener('pointerenter', () => highlightFlow(r.item));
     row.addEventListener('pointerleave', () => highlightFlow(null));
     legRows.set(r.item, row);
     legend.append(row);
   });
+  // 流入：营收以外的来源（其他净收益、税项收益、税后单列收益）和净亏损；各项去向合计 = 营收 + 这些
+  ins.forEach((r) => {
+    const row = make('div', 'ly-flowrow');
+    const sw = make('span', 'ly-sw ly-sw-in');
+    row.append(sw, withEn(make('span', 'ly-flowname', '＋ ' + inName(r.item)), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.share))));
+    legend.append(row);
+  });
   el.append(legend);
   const notes = [];
-  const afterTax = rows.find((r) => r.item === 'after_tax_items');
-  if (afterTax) notes.push('税后单列项目 ' + signYi(afterTax.amount) + ' 亿' + CUR + '，已计入净利润');
-  if (!rows.some((r) => r.item === 'income_tax')) notes.push('本期所得税尚无数据，图中仅列已有项目');
-  if (net && Number(net.amount) < 0) notes.push(`当期净亏损 ${yiText(-Number(net.amount))} 亿${CUR}：各项支出合计超过营收，竖线右侧的斜纹部分即超出的金额。`);
-  const what = rows.some((r) => r.item === 'other_opex') ? '其他收支和其他营业收益合计' : '其他收支';
-  if (inflow) notes.push(`当期${what}为净收益 ${yiText(Number(inflow.amount))} 亿${CUR}，所以各项去向合计略高于营收（竖线右侧的斜纹部分）。`);
+  if (!rows.some((r) => r.item === 'income_tax' || r.item === 'tax_benefit')) notes.push('本期所得税尚无数据，图中仅列已有项目');
+  if (ins.length) notes.push(`各项去向合计 = 营收 + ${ins.map((r) => inName(r.item) + ' ' + yiText(Number(r.amount)) + ' 亿' + CUR).join(' + ')}，所以超出营收（竖线右侧的斜纹部分）。`);
+  if (rows.some((r) => r.item === 'other_expense' || r.item === 'other_income')) notes.push('其他净支出 / 其他净收益是营收减去图中已列各项、所得税和净利润后的差额，即利润表里没有单列的其余收支。');
   if (notes.length) el.append(make('p', 'ly-flownote', notes.join(' ')));
 });
 
@@ -1563,11 +1572,11 @@ dash.draw('pchart', (el) => {
   const svg = svgIn(el, W, H);
   const y = d3.scaleLinear([lo / 100, hi / 100], [bottom, topY]).nice(4);
   const ticks = y.ticks(4);
-  const leftW = Math.ceil(textWidth(svg, ticks.map((t) => fYi(t)), 'ly-tick')) + 12;
+  const leftW = Math.ceil(textWidth(svg, ticks.map((t) => fYi1(t)), 'ly-tick')) + 12;
   const x = d3.scaleBand(quarters, [leftW, W - 4]).paddingInner(0.2).paddingOuter(0.1);
   const g = svg.append('g');
   g.append('g').selectAll('line').data(ticks).join('line').attr('x1', leftW).attr('x2', W - 4).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
-  g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => fYi(t));
+  g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => fYi1(t));
   g.append('text').attr('class', 'ly-tick').attr('x', 0).attr('y', 10).attr('text-anchor', 'start').text(`亿${CUR}`);
   const step = x.step(), off = (step - x.bandwidth()) / 2;
   markPeriod(g, x, period, topY - 4, bottom);
@@ -1797,7 +1806,7 @@ dash.draw('erows', (tb) => {
 // 这几块的数据集只在独立网页里有（agent/core/funds.py）；没有时只显示“—”，不触发计算。
 const hasRaw = (id) => dash.data(id).status === 'ok';
 // 小公司的金额常常不到 10 亿：少于 10 亿时多留一位小数，免得都显示成 0.x
-const fYs = (v) => (Math.abs(v) < 10 ? LOC.format(',.2f')(v) : fYi(v));
+const fYs = fYi;
 const yiOrDash = (m) => (m == null ? '—' : fYs(m / 100));
 const tickFmt = (ticks) => (d3.max(ticks.map(Math.abs)) < 10 ? LOC.format(',.1f') : fInt);
 // 一张原表、一套期间键。FY 是全年，H2 不能让同日的 Q4 或 FY 代替。
@@ -1985,7 +1994,7 @@ function periodBars(host, rows, series, current, unit, scale, choose) {
     const center = mid(r), active = current === r.period;
     const label = r.label || filingLabel(r.period);
     const values = series.filter(s => Number.isFinite(r[s.id]));
-    const display = s => r.exact || (filingNum(r[s.id] / scale) + ' ' + unit);
+    const display = s => r.exact || ((scale === 100 ? fYi : filingNum)(r[s.id] / scale) + ' ' + unit);
     if ((i - Math.max(0,selected)) % stride === 0) {
       const tx = Math.max(left + 12,Math.min(W-28,center));
       grid.append('text').attr('x',tx).attr('y',H-8).attr('text-anchor','middle')
@@ -2162,7 +2171,7 @@ dash.draw('cflegend', (el) => {
     const it = make('span','ly-leg'), sw = make('span','ly-sw'), term = cfTerm(k);
     sw.style.background = color(ci);
     it.append(sw, withEn(make('span',null,GLOSS?.terms[term]?.zh || k),enOf('terms',term)));
-    if (active?.[k]!=null) it.append(make('span','ly-num',filingNum(active[k]/100)));
+    if (active?.[k]!=null) it.append(make('span','ly-num',fYi(active[k]/100)));
     el.append(it);
   });
   if (current.endsWith('YTD')) el.append(make('span','ly-card-note','* 年初至今'));
@@ -2233,10 +2242,13 @@ dash.draw('fdsub', (el) => {
     : `${f.half ? '近两个半年' : '近四季'}平均；近${f.half ? '半年' : '一季'} ${f.burn_q == null ? '—' : f.burn_q > 0 ? fNum1(f.burn_q) : '0'}`;
   else if (k === 'runway') {
     const e = fundEff(f);
-    t = f.self_funded ? '经营现金流为正，不按跑道算' : e.end ? `到 ${e.end.slice(0, 7)} · ${e.how}` : '';
+    // 跑道封顶 120 个月：终点也封顶，不写几百年后的日期
+    const long = e.end && days(f.funding_asof, e.end) / 30.4375 > 120;
+    t = f.self_funded ? '经营现金流为正，不按跑道算' : long ? `10 年以上 · ${e.how}` : e.end ? `到 ${e.end.slice(0, 7)} · ${e.how}` : '';
   } else if (k === 'risk') t = f.risk_why || '';
   else if (k === 'net_cash') t = `有息负债 ${f.debt == null ? '—' : fYi(f.debt / 100)}${f.debt_note ? '（' + f.debt_note + '）' : ''}`;
-  else if (k === 'dilution_1y') t = f.equity_in_4q == null ? '' : `近四季股权融资 ${yiOrDash(f.equity_in_4q)} 亿 · 借款 ${yiOrDash(f.debt_in_4q)} 亿`;
+  // 有融资流入没认出时，和现金流量卡一样写“—”，不写 0
+  else if (k === 'dilution_1y') t = f.equity_in_4q == null ? '' : `近四季股权融资 ${raisedUnknown() ? '—' : yiOrDash(f.equity_in_4q)} 亿 · 借款 ${yiOrDash(f.debt_in_4q)} 亿`;
   el.replaceChildren(document.createTextNode(t || '—'));
 });
 dash.draw('fdtier', (el) => {
@@ -2353,7 +2365,8 @@ dash.draw('mkasof', (el) => {
 dash.draw('mknum', (el) => {
   const f = fund(), k = el.dataset.k;
   if (!f || f[k] == null) return el.replaceChildren(document.createTextNode('—'));
-  const v = Number(f[k]);
+  // 市值按报表币种（和企业价值同一币种）；行情币种的原数写在副行
+  const v = Number(k === 'mcap' && f.mcap_rc != null ? f.mcap_rc : f[k]);
   const t = k === 'mcap' || k === 'ev' ? fYs(v / 100) : k === 'ev_to_rev' ? fRatio(v) : k === 'cash_to_mcap' ? `${fInt(v)}%` : k === 'chg_1y' ? `${v > 0 ? '+' : ''}${fNum1(v)}%` : fRatio(v);
   const s = markEl('span', 'funding', k, whereOf({ id: f.id }), t);
   if (k === 'chg_1y') s.className = v >= 0 ? 'ly-up' : 'ly-down';
@@ -2362,7 +2375,14 @@ dash.draw('mknum', (el) => {
 dash.draw('mkunit', (el) => {
   const f = fund(), k = el.dataset.k;
   const c = f ? CCY_ZH[f.mcap_ccy] || f.mcap_ccy || '' : '';
-  el.replaceChildren(document.createTextNode(!f ? '' : k === 'mcap' ? `亿${c}` : c));
+  el.replaceChildren(document.createTextNode(!f ? '' : k === 'mcap' ? `亿${f.mcap_rc != null ? CUR : c}` : c));
+});
+dash.draw('mksub', (el) => {
+  const f = fund();
+  if (!f || f.mcap_rc == null || !f.fx_rate) return el.replaceChildren();
+  const c = CCY_ZH[f.mcap_ccy] || f.mcap_ccy || '';
+  const rate = f.fx_rate >= 1 ? `1 ${c} = ${LOC.format(',.2f')(f.fx_rate)} ${CUR}` : `1 ${CUR} = ${LOC.format(',.2f')(1 / f.fx_rate)} ${c}`;
+  el.replaceChildren(document.createTextNode(`行情 ${fYs(f.mcap / 100)} 亿${c} · ${rate}（欧洲央行${f.fx_date ? ' ' + f.fx_date : ''}）`));
 });
 dash.draw('pxchart', (el) => {
   el.replaceChildren();

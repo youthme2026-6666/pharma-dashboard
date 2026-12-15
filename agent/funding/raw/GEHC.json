@@ -3043,6 +3043,10 @@
    [
     "2026-12-14",
     76.54
+   ],
+   [
+    "2026-12-15",
+    76.36
    ]
   ],
   "history_symbol": "usGEHC.OQ",
@@ -3050,14 +3054,10 @@
    "200",
    "GE医疗",
    "GEHC.OQ",
+   "76.38",
    "76.54",
-   "78.41",
-   "78.45",
-   "3271984",
-   "0",
-   "0",
-   "76.25",
-   "100",
+   "77.15",
+   "463790",
    "0",
    "0",
    "0",
@@ -3066,8 +3066,12 @@
    "0",
    "0",
    "0",
-   "77.02",
-   "100",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
    "0",
    "0",
    "0",
@@ -3077,44 +3081,44 @@
    "0",
    "0",
    "",
-   "2026-12-14 16:00:01",
-   "-1.87",
-   "-2.38",
-   "78.65",
-   "76.29",
+   "2026-12-15 11:19:57",
+   "-0.16",
+   "-0.21",
+   "77.15",
+   "75.80",
    "USD",
-   "3271984",
-   "252010139",
-   "0.72",
-   "16.18",
+   "463790",
+   "35402201",
+   "0.10",
+   "16.15",
    "",
-   "16.82",
+   "16.79",
    "",
-   "3.01",
-   "305.27637",
-   "346.06630",
+   "1.76",
+   "304.63822",
+   "345.34288",
    "Ge Healthcare Technologies Inc.",
    "4.73",
    "89.58",
    "58.68",
    "0",
-   "2.98",
+   "2.97",
    "0.20",
-   "346.06630",
-   "-6.49",
-   "-9.15",
+   "345.34288",
+   "-6.68",
+   "-7.69",
    "GP",
    "19.93",
    "5.78",
-   "-8.00",
-   "-7.81",
-   "19.42",
+   "-8.81",
+   "-7.93",
+   "17.92",
    "452137831",
    "398845532",
-   "0.98",
-   "16.69",
+   "0.51",
+   "16.65",
    "0.15",
-   "77.02",
+   "76.33",
    "",
    "",
    "",
@@ -4319,6 +4323,7 @@
     "cfo": 468.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 0.0,
     "end": "2022-03-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4335,6 +4340,7 @@
     "cfo": -19.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2022-06-30",
     "equity_in": 0.0,
     "fp": "Q2",
@@ -4351,6 +4357,7 @@
     "cfo": 622.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2022-09-30",
     "equity_in": 0.0,
     "fp": "Q3",
@@ -4367,6 +4374,7 @@
     "cfo": 1063.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2022-12-31",
     "equity_in": 0.0,
     "fp": "Q4",
@@ -4382,8 +4390,31 @@
     "cfo": 468.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 0.0,
     "end": "2023-03-31",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths",
+      2000.0
+     ],
+     [
+      "gehc:ProceedsFromPaymentsForGECapital",
+      -1317.0
+     ],
+     [
+      "us-gaap:ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess",
+      -9.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      5.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      -4.0
+     ]
+    ],
     "fp": "Q1",
     "fy": 2023,
     "rnd": 270.0,
@@ -4398,8 +4429,35 @@
     "cfo": -67.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2023-06-30",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths",
+      2000.0
+     ],
+     [
+      "gehc:ProceedsFromPaymentsForGECapital",
+      -1317.0
+     ],
+     [
+      "us-gaap:ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess",
+      -12.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      -9.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      6.0
+     ],
+     [
+      "us-gaap:ProceedsFromSaleOfPropertyPlantAndEquipment",
+      1.0
+     ]
+    ],
     "fp": "Q2",
     "fy": 2023,
     "rnd": 298.0,
@@ -4414,8 +4472,39 @@
     "cfo": 650.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 31.0,
     "end": "2023-09-30",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths",
+      2020.0
+     ],
+     [
+      "gehc:ProceedsFromPaymentsForGECapital",
+      -1317.0
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfSharesUnderIncentiveAndShareBasedCompensationPlansIncludingStockOptions",
+      31.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      -24.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      10.0
+     ],
+     [
+      "us-gaap:ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess",
+      -9.0
+     ],
+     [
+      "us-gaap:ProceedsFromSaleOfPropertyPlantAndEquipment",
+      1.0
+     ]
+    ],
     "fp": "Q3",
     "fy": 2023,
     "rnd": 322.0,
@@ -4430,6 +4519,7 @@
     "cfo": 1050.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 3.0,
     "end": "2023-12-31",
     "equity_in": 0.0,
     "fp": "Q4",
@@ -4445,6 +4535,7 @@
     "cfo": 419.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 16.0,
     "end": "2024-03-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4461,6 +4552,7 @@
     "cfo": -119.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 8.0,
     "end": "2024-06-30",
     "equity_in": 0.0,
     "fp": "Q2",
@@ -4477,8 +4569,27 @@
     "cfo": 742.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 7.0,
     "end": "2024-09-30",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths",
+      994.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      83.0
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfSharesUnderIncentiveAndShareBasedCompensationPlansIncludingStockOptions",
+      31.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      -28.0
+     ]
+    ],
     "fp": "Q3",
     "fy": 2024,
     "rnd": 316.0,
@@ -4493,6 +4604,7 @@
     "cfo": 913.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 2.0,
     "end": "2024-12-31",
     "equity_in": 0.0,
     "fp": "Q4",
@@ -4508,6 +4620,7 @@
     "cfo": 250.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 20.0,
     "end": "2025-03-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4524,8 +4637,31 @@
     "cfo": 94.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 1.0,
     "end": "2025-06-30",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths",
+      1493.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      84.0
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfSharesUnderIncentiveAndShareBasedCompensationPlansIncludingStockOptions",
+      21.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      -15.0
+     ],
+     [
+      "us-gaap:ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess",
+      1.0
+     ]
+    ],
     "fp": "Q2",
     "fy": 2025,
     "rnd": 302.0,
@@ -4540,8 +4676,31 @@
     "cfo": 593.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 4.0,
     "end": "2025-09-30",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths",
+      1494.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      69.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      -56.0
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfSharesUnderIncentiveAndShareBasedCompensationPlansIncludingStockOptions",
+      25.0
+     ],
+     [
+      "us-gaap:ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess",
+      0.0
+     ]
+    ],
     "fp": "Q3",
     "fy": 2025,
     "rnd": 291.0,
@@ -4556,8 +4715,43 @@
     "cfo": 1050.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 12.0,
     "end": "2025-12-31",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromDebtMaturingInMoreThanThreeMonths",
+      2734.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      -81.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      69.0
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfSharesUnderIncentiveAndShareBasedCompensationPlansIncludingStockOptions",
+      37.0
+     ],
+     [
+      "us-gaap:ProceedsFromStockOptionsExercised",
+      37.0
+     ],
+     [
+      "us-gaap:ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess",
+      1.0
+     ],
+     [
+      "us-gaap:ProceedsFromSaleOfPropertyPlantAndEquipment",
+      0.0
+     ],
+     [
+      "gehc:ProceedsFromPaymentsForGECapital",
+      0.0
+     ]
+    ],
     "fp": "Q4",
     "fy": 2025,
     "rnd": 323.0,
@@ -4571,6 +4765,7 @@
     "cfo": 290.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 10.0,
     "end": "2026-03-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4587,6 +4782,7 @@
     "cfo": 168.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0.0,
     "end": "2026-06-30",
     "equity_in": 0.0,
     "fp": "Q2",
@@ -4603,6 +4799,7 @@
     "cfo": 907.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 2.0,
     "end": "2026-09-30",
     "equity_in": 0.0,
     "fp": "Q3",

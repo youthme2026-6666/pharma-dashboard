@@ -3043,6 +3043,10 @@
    [
     "2026-12-14",
     208.38
+   ],
+   [
+    "2026-12-15",
+    205.14
    ]
   ],
   "history_symbol": "usBDX.N",
@@ -3050,14 +3054,10 @@
    "200",
    "碧迪医疗",
    "BDX.N",
+   "205.14",
    "208.38",
-   "209.73",
-   "211.64",
-   "1514054",
-   "0",
-   "0",
-   "198.00",
-   "100",
+   "210.00",
+   "254504",
    "0",
    "0",
    "0",
@@ -3066,8 +3066,12 @@
    "0",
    "0",
    "0",
-   "217.00",
-   "100",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
    "0",
    "0",
    "0",
@@ -3077,44 +3081,44 @@
    "0",
    "0",
    "",
-   "2026-12-14 16:04:46",
-   "-1.35",
-   "-0.64",
-   "211.64",
-   "207.88",
+   "2026-12-15 11:19:59",
+   "-3.24",
+   "-1.55",
+   "210.00",
+   "204.60",
    "USD",
-   "1514054",
-   "316231913",
-   "0.56",
-   "50.95",
+   "254504",
+   "52448224",
+   "0.09",
+   "50.16",
    "",
-   "50.95",
+   "50.16",
    "",
-   "1.80",
-   "495.23593",
-   "564.92411",
+   "2.59",
+   "487.53575",
+   "556.14038",
    "Becton, Dickinson And Company",
    "4.09",
    "221.67",
    "138.59",
    "0",
-   "2.29",
-   "2.02",
-   "564.92411",
-   "39.98",
-   "-4.77",
+   "2.26",
+   "2.05",
+   "556.14038",
+   "37.81",
+   "-3.91",
    "GP",
    "5.66",
    "2.67",
    "-3.40",
-   "-3.95",
-   "15.74",
+   "-4.76",
+   "14.10",
    "271102845",
    "237660012",
-   "0.73",
-   "50.95",
+   "0.48",
+   "50.16",
    "4.21",
-   "208.86",
+   "206.08",
    "",
    "",
    "",
@@ -3870,6 +3874,14 @@
   "currency": "USD",
   "filings": [
    {
+    "accn": "0000876661-26-001013",
+    "date": "2026-12-15",
+    "desc": "",
+    "form": "25-NSE",
+    "items": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000087666126001013/xslF25X02/primary_doc.xml"
+   },
+   {
     "accn": "0001140361-26-047566",
     "date": "2026-12-09",
     "desc": "8-K",
@@ -4503,6 +4515,7 @@
     "cfo": 530.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 0.0,
     "end": "2021-12-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4519,8 +4532,15 @@
     "cfo": 290.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2022-03-31",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "（申报不在近三年的定期报告清单里）",
+      0.0
+     ]
+    ],
     "fp": "Q2",
     "fy": 2022,
     "rnd": 327.0,
@@ -4535,6 +4555,7 @@
     "cfo": 678.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2022-06-30",
     "equity_in": 0.0,
     "fp": "Q3",
@@ -4551,6 +4572,7 @@
     "cfo": 973.0,
     "debt_in": 497.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2022-09-30",
     "equity_in": 0.0,
     "fp": "Q4",
@@ -4566,6 +4588,7 @@
     "cfo": 399.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 0.0,
     "end": "2022-12-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4582,8 +4605,27 @@
     "cfo": 185.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2023-03-31",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "bdx:ProceedsfromIssuanceofLongTermDebtandTermLoans",
+      1662.0
+     ],
+     [
+      "us-gaap:ProceedsFromRepaymentsOfShortTermDebt",
+      365.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      134.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      -101.0
+     ]
+    ],
     "fp": "Q2",
     "fy": 2023,
     "rnd": 338.0,
@@ -4598,6 +4640,7 @@
     "cfo": 1081.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2023-06-30",
     "equity_in": 0.0,
     "fp": "Q3",
@@ -4614,6 +4657,7 @@
     "cfo": 1325.0,
     "debt_in": 1662.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2023-09-30",
     "equity_in": 0.0,
     "fp": "Q4",
@@ -4629,6 +4673,7 @@
     "cfo": 855.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 0.0,
     "end": "2023-12-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4645,8 +4690,31 @@
     "cfo": 514.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2024-03-31",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "bdx:ProceedsfromIssuanceofLongTermDebtandTermLoans",
+      1972.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromInvestments",
+      815.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      224.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      -79.0
+     ],
+     [
+      "us-gaap:ProceedsFromRepaymentsOfShortTermDebt",
+      0.0
+     ]
+    ],
     "fp": "Q2",
     "fy": 2024,
     "rnd": 299.0,
@@ -4661,8 +4729,31 @@
     "cfo": 1297.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2024-06-30",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "bdx:ProceedsfromIssuanceofLongTermDebtandTermLoans",
+      4517.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromInvestments",
+      830.0
+     ],
+     [
+      "us-gaap:PaymentsForProceedsFromOtherInvestingActivities",
+      318.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsForOtherFinancingActivities",
+      -88.0
+     ],
+     [
+      "us-gaap:ProceedsFromRepaymentsOfShortTermDebt",
+      0.0
+     ]
+    ],
     "fp": "Q3",
     "fy": 2024,
     "rnd": 299.0,
@@ -4677,6 +4768,7 @@
     "cfo": 276.0,
     "debt_in": 4517.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2024-09-30",
     "equity_in": 0.0,
     "fp": "Q4",
@@ -4692,6 +4784,7 @@
     "cfo": 693.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 0.0,
     "end": "2024-12-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4708,6 +4801,7 @@
     "cfo": -204.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2025-03-31",
     "equity_in": 0.0,
     "fp": "Q2",
@@ -4724,6 +4818,7 @@
     "cfo": 1089.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2025-06-30",
     "equity_in": 0.0,
     "fp": "Q3",
@@ -4740,6 +4835,7 @@
     "cfo": 1195.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2025-09-30",
     "equity_in": 0.0,
     "fp": "Q4",
@@ -4755,6 +4851,7 @@
     "cfo": 657.0,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 0.0,
     "end": "2025-12-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4771,6 +4868,7 @@
     "cfo": 671.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2026-03-31",
     "equity_in": 0.0,
     "fp": "Q2",
@@ -4787,6 +4885,7 @@
     "cfo": 776.0,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2026-06-30",
     "equity_in": 0.0,
     "fp": "Q3",
@@ -4803,6 +4902,7 @@
     "cfo": 1501.0,
     "debt_in": 704.0,
     "derived": true,
+    "employee_in": 0,
     "end": "2026-09-30",
     "equity_in": 0.0,
     "fp": "Q4",

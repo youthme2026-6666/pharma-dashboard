@@ -292,3 +292,128 @@ class DebtTags(unittest.TestCase):
 
     def test_short_term_only(self):                      # 再鼎：只有短期借款
         self.assertEqual(self.debt({"ShortTermBorrowings": 252.365}), (252.365, ["ShortTermBorrowings"]))
+
+
+class CustomEquity(unittest.TestCase):
+    """增发所得用公司自定义科目（companyfacts 里没有）：到申报正文的内联 XBRL 里找。"""
+    CTX = ('<xbrli:context id="ytd"><xbrli:entity><xbrli:identifier scheme="x">1</xbrli:identifier></xbrli:entity>'
+           '<xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-09-30</xbrli:endDate></xbrli:period></xbrli:context>'
+           '<xbrli:context id="dim"><xbrli:entity><xbrli:identifier scheme="x">1</xbrli:identifier><xbrli:segment>'
+           '<xbrldi:explicitMember dimension="a">b</xbrldi:explicitMember></xbrli:segment></xbrli:entity>'
+           '<xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-09-30</xbrli:endDate></xbrli:period></xbrli:context>')
+
+    def num(self, name, ctx, text, scale="3", extra=""):
+        return '<ix:nonFraction name="%s" contextRef="%s" unitRef="usd" scale="%s"%s>%s</ix:nonFraction>' % (name, ctx, scale, extra, text)
+
+    def test_reads_custom_offering_tags_only(self):
+        html = self.CTX + "".join([
+            self.num("dyn:ProceedsFromIssuanceOfCommonStockAndPreFundedWarrantsNetOfIssuanceCosts", "ytd", "756,012"),
+            self.num("dyn:SaleOfStockProceedsNetOfCosts", "ytd", "756,012"),                 # 附注里同一笔钱换个名字：只算一次
+            self.num("dyn:ProceedsFromExerciseOfStockOptions", "ytd", "1,234"),              # 期权行权不算股权融资
+            self.num("us-gaap:ProceedsFromIssuanceOfCommonStock", "ytd", "9,999"),           # 标准科目 companyfacts 已有
+            self.num("dyn:ProceedsFromAtTheMarketOffering", "dim", "99,000"),                # 带维度的不算
+            self.num("dyn:ProceedsFromAtTheMarketOffering", "ytd", "50.5", scale="6"),
+            self.num("dyn:ProceedsFromSaleOfMarketableSecurities", "ytd", "5,000"),          # 投资活动
+            self.num("dyn:ProceedsFromNetIssuanceOfCommonStockUnderEquityBasedCompensationPlans", "ytd", "2,000"),  # 员工股权激励
+        ])
+        self.assertEqual(C.ix_custom_equity(html, "2026-01-01", "2026-09-30"),
+                         [("ProceedsFromIssuanceOfCommonStockAndPreFundedWarrantsNetOfIssuanceCosts", 756.012),
+                          ("ProceedsFromAtTheMarketOffering", 50.5)])
+        self.assertEqual(C.ix_custom_equity(html, "2026-07-01", "2026-09-30"), [])
+        # 补不上时记下正文里看到的 Proceeds 科目（含标准科目、带维度的），给维护者核对
+        seen = dict(C.ix_proceeds_seen(html, "2026-01-01", "2026-09-30"))
+        self.assertEqual(seen["dyn:ProceedsFromAtTheMarketOffering（带维度）"], 99.0)
+        self.assertEqual(seen["us-gaap:ProceedsFromIssuanceOfCommonStock"], 9.999)
+
+    def test_fill_only_within_gap(self):
+        def vals():
+            return {"9M": {"_accn": "a", "_start": "2026-01-01", "_end": "2026-09-30", "cff": 900.0, "debt_in": 100.0,
+                           "equity_in": 0.0, "_eq_tags": []}}
+        notes = []
+        v = vals()
+        C.fill_custom_equity(v, lambda *a: {"hits": [("ProceedsFromOffering", 790.0)], "seen": []}, notes, "2026")
+        self.assertEqual(v["9M"]["equity_in"], 790.0)
+        self.assertEqual(v["9M"]["_eq_tags"], ["ProceedsFromOffering（申报正文）"])
+        # 比缺口（800）多出 5% 以上：只取最大的一个科目，还多就不补，留下说明
+        v = vals()
+        C.fill_custom_equity(v, lambda *a: [("A", 700.0), ("B", 300.0)], notes, "2026")
+        self.assertEqual(v["9M"]["equity_in"], 700.0)
+        v = vals()
+        C.fill_custom_equity(v, lambda *a: [("A", 1200.0)], notes, "2026")
+        self.assertEqual(v["9M"]["equity_in"], 0.0)
+        self.assertIn("没有补", notes[-1])
+        v = vals()
+        C.fill_custom_equity(v, lambda *a: {"hits": [], "seen": [("us-gaap:ProceedsFromIssuanceOfCommonStock（带维度）", 170.0)]}, notes, "2026")
+        self.assertEqual(v["9M"]["equity_in"], 0.0)
+        self.assertEqual(v["9M"]["_eq_seen"], [("us-gaap:ProceedsFromIssuanceOfCommonStock（带维度）", 170.0)])
+        # 没有缺口的期间不去读申报
+        v = vals()
+        v["9M"]["equity_in"] = 795.0
+        C.fill_custom_equity(v, lambda *a: self.fail("不该读申报"), [], "2026")
+
+
+class DimensionEquity(unittest.TestCase):
+    """标准股权科目只按维度分项列时（companyfacts 里没有合计），同一科目、同一维度的各成员相加。"""
+    def ctx(self, cid, members):
+        dims = "".join('<xbrldi:explicitMember dimension="%s">%s</xbrldi:explicitMember>' % m for m in members)
+        seg = "<xbrli:segment>%s</xbrli:segment>" % dims if members else ""
+        return ('<xbrli:context id="%s"><xbrli:entity><xbrli:identifier scheme="x">1</xbrli:identifier>%s</xbrli:entity>'
+                '<xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-06-30</xbrli:endDate></xbrli:period></xbrli:context>'
+                % (cid, seg))
+
+    def test_sum_members_of_one_axis(self):
+        axis = "us-gaap:SubsidiarySaleOfStockAxis"
+        html = (self.ctx("atm", [(axis, "mlys:AtTheMarketMember")]) + self.ctx("pub", [(axis, "mlys:PublicOfferingMember")]) +
+                self.ctx("two", [(axis, "mlys:PublicOfferingMember"), ("us-gaap:ClassOfStockAxis", "us-gaap:CommonStockMember")]) +
+                self.ctx("cls", [("us-gaap:ClassOfStockAxis", "us-gaap:CommonStockMember")]))
+        num = lambda c, v: '<ix:nonFraction name="us-gaap:ProceedsFromIssuanceOfCommonStock" contextRef="%s" scale="6">%s</ix:nonFraction>' % (c, v)  # noqa: E731
+        html += num("atm", "20.2") + num("pub", "150") + num("two", "999") + num("cls", "170.2")
+        self.assertEqual(C.ix_dimension_equity(html, "2026-01-01", "2026-06-30"),
+                         [("ProceedsFromIssuanceOfCommonStock / SubsidiarySaleOfStockAxis", 170.2),
+                          ("ProceedsFromIssuanceOfCommonStock / ClassOfStockAxis", 170.2)])
+
+    def test_fill_takes_one_dimension_within_gap(self):
+        v = {"H1": {"_accn": "a", "_start": "2026-01-01", "_end": "2026-06-30", "cff": 280.0, "debt_in": 97.5,
+                    "equity_in": 0.0, "employee_in": 8.0, "_eq_tags": []}}
+        got = {"hits": [], "dims": [("ProceedsFromIssuanceOfCommonStock / SubsidiarySaleOfStockAxis", 170.2),
+                                    ("ProceedsFromIssuanceOfCommonStock / ClassOfStockAxis", 170.2)]}
+        C.fill_custom_equity(v, lambda *a: got, [], "2026")
+        self.assertEqual(v["H1"]["equity_in"], 170.2)          # 两个维度是同一笔钱，只取一个
+        # 扣掉员工行权后缺口不到 25 百万：不去读申报
+        v = {"H1": {"_accn": "a", "_start": "2026-01-01", "_end": "2026-06-30", "cff": 120.0, "debt_in": 0.0,
+                    "equity_in": 0.0, "employee_in": 110.0, "_eq_tags": []}}
+        C.fill_custom_equity(v, lambda *a: self.fail("不该读申报"), [], "2026")
+
+
+class SharedBalanceTags(unittest.TestCase):
+    """短期投资、债务的备选科目：看板的资产负债表和资金层用同一套。"""
+    def test_same_lists(self):
+        from agent.adapters import sec_facts as F
+        self.assertIs(C.STI_EXTRA, F.STI_ALT)
+        self.assertIs(C.DEBT_SETS, F.DEBT_ALT_SETS)
+
+    def test_alt_debt(self):
+        from agent.adapters import sec_facts as F
+        have = {"LongTermDebt": 586.9, "ShortTermBorrowings": 10.0}
+        pick = lambda tags: (have[tags[0]], tags[0]) if tags[0] in have else None  # noqa: E731
+        self.assertEqual(F.alt_debt(pick), (596.9, ["LongTermDebt", "ShortTermBorrowings"]))
+        have = {"SecuredDebtCurrent": 8.0, "SecuredLongTermDebt": 90.273}
+        self.assertEqual(F.alt_debt(pick), (98.273, ["SecuredDebtCurrent", "SecuredLongTermDebt"]))
+        self.assertEqual(F.alt_debt(lambda tags: None), (None, []))
+        have = {"DebtSecuritiesCurrent": 523.399}
+        self.assertEqual(F.alt_sti(pick), (523.399, "DebtSecuritiesCurrent"))
+
+    def test_page_never_shows_tag_names(self):
+        for tag in set(C.STI_EXTRA) | {t for g in C.DEBT_SETS for t in g}:
+            self.assertNotEqual(B.tag_zh(tag), "其他科目", tag)
+        self.assertEqual(B.tag_zh("SomethingNew"), "其他科目")
+
+
+class HalfYearWording(unittest.TestCase):
+    def test_risk_reason_uses_half_years(self):
+        today = dt.date(2026, 12, 15)
+        rw = {"q": {"left": 30.0}, "4q": {"left": 40.0}}
+        self.assertEqual(B.risk({}, rw, None, [], today)[1], "按近四季平均，从今天起 24 个月以上")
+        self.assertEqual(B.risk({}, rw, None, [], today, half=True)[1], "按近两个半年平均，从今天起 24 个月以上")
+        rw = {"q": {"self_funded": True}, "4q": {"self_funded": True}}
+        self.assertEqual(B.risk({}, rw, None, [], today, half=True)[1], "近半年和近两个半年经营现金流都为正")

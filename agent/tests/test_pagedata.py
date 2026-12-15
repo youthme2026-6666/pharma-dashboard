@@ -243,3 +243,29 @@ class SourceAndCards(unittest.TestCase):
         for gone in ('id="trend"', 'id="flow"', 'id="heat"', 'id="tree"', 'id="product"', 'id="growth"', 'id="kpi-revenue"', 'id="kpi-op"'):
             self.assertNotIn(gone, body)
         self.assertIn('研发投入', body)
+
+
+class MemberWords(unittest.TestCase):
+    """同名收入项靠成员键区分时，页面上不出现 XBRL 风格的键。"""
+    def test_member_words(self):
+        from agent.core.pagedata import member_words
+        self.assertEqual(member_words("SubscriptionServicesVeevaVault", "Veeva Vault"), "Subscription services")
+        self.assertEqual(member_words("ProfessionalServicesVeevaVault", "Veeva Vault"), "Professional services")
+        self.assertEqual(member_words("USMember", "Consumables"), "US")
+        self.assertEqual(member_words("耗材", "耗材"), "耗材")
+
+
+class SameSuffixUnderTwoNames(unittest.TestCase):
+    """两个名字下拆出同样的词（Veeva Vault 和 Veeva CRM 都有 Subscription services）不算撞名，照样用拆出来的词。"""
+    def test_names(self):
+        from agent.core import pagedata as PD
+        rows = []
+        for member, name, v in (("SubscriptionServicesVeevaVault", "Veeva Vault", 10), ("ProfessionalServicesVeevaVault", "Veeva Vault", 2),
+                                ("SubscriptionServicesVeevaCrm", "Veeva CRM", 8), ("ProfessionalServicesVeevaCrm", "Veeva CRM", 1)):
+            rows.append({"fiscal_year": "2026", "fiscal_period": "Q1", "period_end": "2026-04-30", "months": "3", "axis": "product",
+                         "member": member, "name_en": name, "name_zh": "", "group": "", "kind": "line", "scheme": "product.line.1",
+                         "value": str(v), "currency": "USD", "unit": "millions", "basis": "reported", "source": "SEC 10-Q x"})
+        names = {}
+        PD.product_rows(rows, {}, names=names)
+        self.assertEqual(sorted(names.values()), ["Veeva CRM · Professional services", "Veeva CRM · Subscription services",
+                                                  "Veeva Vault · Professional services", "Veeva Vault · Subscription services"])

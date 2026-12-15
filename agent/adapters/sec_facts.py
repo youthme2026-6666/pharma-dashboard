@@ -88,6 +88,45 @@ BALANCE_MAP = [
     ("total_equity", ["StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"]),
     ("equity_parent", ["StockholdersEquity"]),
 ]
+# 标准科目取不到短期投资、债务时再按这里找（同一份申报，取第一个 / 第一组有值的）。看板的资产负债表和资金层都用这一套，
+# 两张卡上的现金、债务是同一个数（以前资金层自己另找，Mineralys、德康医疗的现金两边差了几亿）
+STI_ALT = ["DebtSecuritiesCurrent", "AvailableForSaleSecuritiesDebtSecuritiesCurrent", "DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent",
+           "AvailableForSaleSecuritiesCurrent", "HeldToMaturitySecuritiesCurrent",
+           "DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLossCurrent", "MarketableSecuritiesCurrent",
+           "ShortTermInvestments", "OtherShortTermInvestments", "AvailableForSaleSecurities", "MarketableSecurities"]
+DEBT_ALT_SETS = [["SecuredDebtCurrent", "SecuredLongTermDebt"], ["LongTermDebtCurrent", "LongTermDebtNoncurrent"],
+                 ["ConvertibleNotesPayableCurrent", "ConvertibleNotesPayable"], ["ConvertibleDebtCurrent", "ConvertibleDebtNoncurrent"],
+                 ["DebtCurrent", "LongTermDebtNoncurrent"], ["NotesPayableCurrent", "NotesPayable"], ["LongTermDebt"],
+                 # 德康医疗、Moderna、Viking 的可转债记在 ConvertibleLongTermNotesPayable，Illumina 的债券记在 LongTermNotesPayable；再鼎只有短期借款
+                 ["ConvertibleNotesPayableCurrent", "ConvertibleLongTermNotesPayable"], ["LongTermNotesPayableCurrent", "LongTermNotesPayable"],
+                 ["ShortTermBorrowings"]]
+
+
+def alt_sti(pick):
+    """pick(科目列表) → (百万, 科目) 或 None（只认同一份申报）。返回 (金额, 科目) 或 (None, None)。"""
+    for tag in STI_ALT:
+        r = pick([tag])
+        if r is not None and r[0] is not None:
+            return r[0], tag
+    return None, None
+
+
+def alt_debt(pick):
+    """按 DEBT_ALT_SETS 找债务：返回 (金额, [科目])；对上的那组没有一年内到期的部分时，单列的短期借款另加
+    （强生的“借款及应付票据”只记在 ShortTermBorrowings）。有流动部分时不加，以免重复。"""
+    for group in DEBT_ALT_SETS:
+        got = [(t, pick([t])) for t in group]
+        got = [(t, r) for t, r in got if r is not None and r[0] is not None]
+        if got:
+            debt, tags = sum(r[0] for _, r in got), [t for t, _ in got]
+            if "ShortTermBorrowings" not in tags and not any(t.endswith("Current") for t in tags):
+                stb = pick(["ShortTermBorrowings"])
+                if stb is not None and stb[0]:
+                    debt, tags = debt + stb[0], tags + ["ShortTermBorrowings"]
+            return round(debt, 3), tags
+    return None, []
+
+
 CASHFLOW_MAP = [
     ("cfo", ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"]),
     ("capex", ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
@@ -458,6 +497,16 @@ def balance_values(m, end, vintage):
         out["total_equity"] = out["equity_parent"]
     if out["equity_parent"] is None and out["total_equity"] is not None and m.f.pick(["MinorityInterest"], key, vintage, accn) is None:
         out["equity_parent"] = out["total_equity"]       # 这份申报没有少数股东权益：归母权益 = 权益合计
+    def pick_same(tags):
+        r = m.f.pick(tags, key, vintage, accn)
+        return (r[0] / 1e6, r[1]) if r is not None and r[2] == accn else None
+
+    if out["short_term_investments"] is None and out["cash_and_sti"] is None and out["cash"] is not None:
+        v, tag = alt_sti(pick_same)
+        tca0 = out["total_current_assets"]
+        # 和资金层同一口径；现金加上它比流动资产合计还多的（含长期部分），不用
+        if v is not None and (tca0 is None or out["cash"].v + v <= tca0.v + total_tol(out["cash"], tca0)):
+            out["short_term_investments"] = Value(v, [accn], [rounding_unit(v * 1e6)])
     cs, c0, st, tca = out["cash_and_sti"], out["cash"], out["short_term_investments"], out["total_current_assets"]
     if cs is not None and c0 is not None and st is not None and abs(cs.v - c0.v - st.v) > total_tol(cs, c0, st) and (
             (abs(cs.v) >= 100 and abs(cs.v / 100 - round(cs.v / 100)) < 1e-9)
@@ -495,6 +544,10 @@ def balance_values(m, end, vintage):
         nc = m.get("debt_noncurrent", key, vintage, accn)
         if cur is not None or nc is not None:
             out["total_debt"] = (cur or Value(0.0)) + (nc or Value(0.0))
+        else:
+            v, tags = alt_debt(pick_same)           # 和资金层同一口径
+            if v is not None:
+                out["total_debt"] = Value(v, [accn], [rounding_unit(v * 1e6)])
     out["_accn"] = accn
     return out
 
