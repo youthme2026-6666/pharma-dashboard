@@ -48,11 +48,13 @@ def _wrap(code, name):
     return "(function () {\n" + code + "\n}).call(this);\n//# sourceURL=" + name + "\n"
 
 
-def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None, company=None, hub=None, funds=None, disclosure=None):
+def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=None, glossary=None, company=None, hub=None, funds=None, disclosure=None,
+               conditions=None):
     """home：首页的相对地址（多公司网站里显示“返回全部公司”）；hub：这家公司在全景页的地址（显示“在整个项目里看”）；
     glossary：中英术语表（agent/glossary.json），页面据此显示英文；
     company：其他公司的页面内容（见 agent/core/pagedata.py），不传时生成礼来页面；
-    funds：现金流量、资金层和行情的数据集（见 agent/core/funds.py）；不传时这几块整块不出现。"""
+    funds：现金流量、资金层和行情的数据集（见 agent/core/funds.py）；不传时这几块整块不出现；
+    conditions：这家公司满足的出现条件（page/contents.json），写进 <meta name="ly-conditions">，发布前逐家核对。"""
     page_dir, web_dir = os.path.join(root, "page"), os.path.join(root, "agent", "web")
     data_dir = data_dir or os.path.join(root, "data", "lly")
     with open(os.path.join(page_dir, "index.html"), encoding="utf-8") as f:
@@ -114,6 +116,7 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
         "latest": html.escape(latest),
         "links": links,
         "d3": D3_URL,
+        "conditions": html.escape(" ".join(conditions or [])),
         "scripts": "\n".join([
             script(read(os.path.join(web_dir, "dash-shim.js"))),
             script(data_js),
@@ -149,6 +152,7 @@ TEMPLATE = """<!doctype html>
 <title>{{title}}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect x=%271%27 y=%279%27 width=%273%27 height=%276%27 fill=%27%232a78d6%27/%3E%3Crect x=%276.5%27 y=%275%27 width=%273%27 height=%2710%27 fill=%27%231baf7a%27/%3E%3Crect x=%2712%27 y=%271%27 width=%273%27 height=%2714%27 fill=%27%23eb6834%27/%3E%3C/svg%3E">
 <meta name="description" content="{{description}}">
+<meta name="ly-conditions" content="{{conditions}}">
 <style>
 {{css}}
 </style>

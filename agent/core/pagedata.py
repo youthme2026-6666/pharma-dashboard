@@ -657,7 +657,8 @@ def company_page(data_dir, co, glossary):
             subs["hg-q"] = "半年"
     # 只看最近一年（最近 4 期）：以前偶尔有授权收入、现在没有营收的公司，按没有营收处理
     recent = sorted(income, key=lambda r: (r.get("period_end") or "", r.get("months") or ""))[-4:]
-    subs.update(card_subs(has_revenue=any((_num(r.get("revenue")) or 0) > 0 for r in recent), has_products=has_products,
+    flags = page_flags(income, has_products=has_products, has_mix=has_mix or bool(axes), has_prv=has_prv)
+    subs.update(card_subs(has_revenue=flags["has_revenue"], has_products=has_products,
                           has_mix=has_mix or bool(axes), has_prv=has_prv, subs=subs))
     replace = [] if cur == "USD" else [("美元", cz)]
     downloads = [(fn, label) for fn, label in (("income.csv", "利润表"), ("balance.csv", "资产负债表"), ("cashflow.csv", "现金流量表"),
@@ -671,7 +672,17 @@ def company_page(data_dir, co, glossary):
         "downloads": downloads,
         "replace": replace,
         "warnings": (["资产负债表有 %d 期取数可疑（最近一期：%s）" % (len(bs_warn), bs_warn[-1])] if bs_warn else []),
+        "flags": flags, "source_key": _source_key(co, data_dir, income),
     }
+
+
+def page_flags(income, has_products, has_mix, has_prv):
+    """页面出现条件要用的几个事实（page_contents.conditions_for）。只看最近一年（最近 4 期）判断有没有营收：
+    以前偶尔有授权收入、现在没有营收的公司，按没有营收处理；外购在研看最近 8 期有没有披露值。"""
+    rows = sorted(income, key=lambda r: (r.get("period_end") or "", r.get("months") or ""))
+    return {"has_revenue": any((_num(r.get("revenue")) or 0) > 0 for r in rows[-4:]), "has_products": bool(has_products),
+            "has_mix": bool(has_mix), "has_prv": bool(has_prv), "mode": period_mode(income),
+            "has_iprd": any(_num(r.get("acquired_iprd")) is not None for r in rows[-8:])}
 
 
 SOURCES = {

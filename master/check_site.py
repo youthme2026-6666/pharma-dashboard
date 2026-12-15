@@ -22,6 +22,31 @@ def module_problems(doc):
     return out
 
 
+def page_conditions(doc):
+    """页面 <head> 里写的这家公司满足的出现条件；没有这个标签返回 None（旧页面）。"""
+    m = re.search(r'<meta name="ly-conditions" content="([^"]*)">', doc)
+    return set(m.group(1).split()) if m else None
+
+
+def condition_problems(reg, pages):
+    """逐家核对出现条件：不满足条件的模块和项不能出现在页面上。pages：{公司: 页面 HTML}。
+    登记在 debts（条件未实现）里的先放过，但要真的还有公司违反；一家都没有了，说明已经实现，要从 debts 删掉。"""
+    out, hit = [], set()
+    for cid, doc in sorted(pages.items()):
+        conds = page_conditions(doc)
+        if conds is None:
+            out.append(cid + " 页面没有写出现条件（<meta name=\"ly-conditions\">）")
+            continue
+        bad, owed = page_contents.page_condition_problems(reg, doc, conds)
+        hit |= owed
+        out += ["%s：%s" % (cid, b) for b in bad]
+    for d in reg.get("debts", []):
+        key = page_contents.debt_key(d["rule"], d["items"], d["on"])
+        if d["rule"] == page_contents.CONDITION_DEBT and key not in hit:
+            out.append("debts 里的“%s：%s（%s）”已经没有公司违反，从清单里删掉这条" % (d["rule"], "、".join(d["items"]), d["on"]))
+    return out
+
+
 def check(repo, site):
     required = {c["id"] for c in read(repo / "companies/registry.json")["companies"] if c["status"] == "active"}
     companies = read(site / "master/companies.json")
@@ -31,9 +56,10 @@ def check(repo, site):
                  "index.html", "compare/index.html", "hub/index.html", "pyramid/index.html", "search/index.html"):
         if not (site / name).is_file():
             raise ValueError("缺少页面 " + name)
+    docs = {}
     for row in companies:
         cid = row["id"]
-        doc = (site / "c" / cid / "index.html").read_text(encoding="utf8")
+        doc = docs[cid] = (site / "c" / cid / "index.html").read_text(encoding="utf8")
         bad = module_problems(doc)
         if bad:
             raise ValueError(cid + " 模块不全：" + "；".join(bad))
@@ -44,6 +70,9 @@ def check(repo, site):
                 axes.update(r["axis"] for r in merge_segments(f.parent, csv.DictReader(fh)) if r["value"])
         if dict(axes) != row["rows"] or bool(axes["product"]) != ('data-draw="heat"' in doc):
             raise ValueError(cid + " 收入拆分与页面不符")
+    bad = condition_problems(page_contents.load(), docs)
+    if bad:
+        raise ValueError("出现条件不符：" + "；".join(bad[:20]) + ("；等 %d 处" % len(bad) if len(bad) > 20 else ""))
     print("发布检查通过，共 %s 家公司，%s 家有产品明细" % (len(companies), sum(bool(r["items"]) for r in companies)))
 
 

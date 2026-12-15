@@ -26,7 +26,8 @@ from . import registry as RG
 from . import hub as HB
 from ..search import build as SEARCH
 from . import pages as PG
-from .pagedata import company_page
+from .pagedata import company_page, page_flags, _read_csv
+from .page_contents import conditions_for
 from . import funds as FD
 from .store import UnifiedStore
 from .segment_names import copy_download
@@ -184,14 +185,18 @@ def build(root, out_dir, reg, updated, data_root=None):
             if co["source"] == "lilly_deep":
                 disclosure = {"currency": co["currency"], "cik": str(int(co["sec_cik"])), "filings": PG.company_data(src),
                               "event_aliases": event_source.archive_aliases(co["id"], src)}
+                # 礼来的细数据页：产品、构成、价量拆分都有；营收和外购在研照统一格式的利润表判断
+                flags = page_flags(_read_csv(os.path.join(src, "income.csv")), has_products=True, has_mix=True, has_prv=True)
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
-                                       hub=hub, funds=funds, disclosure=disclosure)
+                                       hub=hub, funds=funds, disclosure=disclosure,
+                                       conditions=conditions_for(co, flags, funds))
             else:
                 page = company_page(src, co, glossary)
                 page["rows"]["events"] = event_source.for_company(co, src, page)
                 page["subs"]["ev-note"] = EVENT_NOTE
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
-                                       company=page, hub=hub, funds=funds)
+                                       company=page, hub=hub, funds=funds,
+                                       conditions=conditions_for(co, page["flags"], funds, page["source_key"]))
                 put(Path(page_dir) / "data/events.json", page["rows"]["events"])
                 problems += ["%s：%s" % (co["id"], w) for w in page.get("warnings", [])]
             if catalog:
