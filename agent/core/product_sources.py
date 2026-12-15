@@ -19,7 +19,17 @@ def supplement(cid):
     return products.quarterly_products(cid), products.quarterly_totals(cid), products.quarterly_regions(cid)
 
 
-def merge_segments(directory, native):
+def merge_segments(directory, native, annotate_rows=True):
+    """统一格式的收入构成，加上公司的补充表（不进统一格式文件）。默认按 agent/core/revenue_items.py 重新写每行的
+    kind、scheme：补充表的行也要有，而且口径要和原生行一起算。"""
+    rows = _merge(directory, native)
+    if annotate_rows:
+        from agent.core.revenue_items import annotate
+        annotate(Path(directory).name, rows, str(Path(directory).resolve().parent.parent / "state"), labels=True)
+    return rows
+
+
+def _merge(directory, native):
     cid = Path(directory).name
     if cid in ('hengrui', 'unitedimaging'):
         from agent.supplement.half_year import cn_disclosures

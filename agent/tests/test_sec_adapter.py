@@ -767,7 +767,8 @@ class TestAdapter(unittest.TestCase):
             w.writerow(r)
         copy_download(src, dst)
         self.assertEqual(read_csv(src), [r])
-        self.assertEqual(read_csv(dst), [dict(r, name_zh="诺和泰")])
+        # 公开下载补上每项是什么（kind，这里还没定类型）和属于哪一套拆分（scheme）
+        self.assertEqual(read_csv(dst), [dict(r, name_zh="诺和泰", kind="", scheme="product.other.1")])
 
     def test_gpt_names_and_groups_once(self):
         def answer(req):

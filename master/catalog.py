@@ -305,7 +305,9 @@ class Catalog:
         for path in sorted(Path(directory).glob("*/segments.csv")):
             with path.open(encoding="utf8", newline="") as f:
                 for r in merge_segments(path.parent, csv.DictReader(f)):
-                    if r.get("axis") == "product" and r.get("member") and (r.get("value") or "").strip():
+                    # 只有“产品”类（revenue_items：kind=product；还没定类型的也先试着认）才当药；治疗领域、收入类型、余额、多品牌合计不进来
+                    if (r.get("axis") == "product" and r.get("member") and (r.get("value") or "").strip()
+                            and (r.get("kind") or "product") == "product"):
                         records[path.parent.name, r["member"]].append(r)
         series = defaultdict(list)
         for (cid, member), rows in records.items():

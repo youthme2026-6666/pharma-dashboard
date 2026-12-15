@@ -30,8 +30,10 @@ const mixedProducts = CO.product_mode === 'q' && CO.product_periods.some((p) => 
 const halfTrend = mixedProducts || (CO.product_mode === 'h' && !CO.half);
 const productKind = (period) => isYear(period) ? 'y' : mixedProducts && period?.[4] === 'H' ? 'h' : 'q';
 const byProduct = CO.product_mode && AREAS.length === 1;
-const DEFAULTS = { tv: byProduct ? 'series' : 'area', tm: 'total', tg: annualOnly ? 'y' : halfTrend && !mixedProducts ? 'h' : 'q', ol: 'margin',
-  cv: CO.product_mode === null ? 'region' : byProduct ? 'product' : 'area', rg: 'Total Revenue', hm: 'rev', hg: annualOnly ? 'y' : 'q', hs: CO.id ? 'all' : 'top', cmp: 'yoy', et: '全部', bsv: 'assets', bg: 'q' };
+// 产品分组和分部是同一套拆分时（pagedata.same_split），公司营收板块不出分组视图，默认看分部。
+const areaView = CO.area_is_segment ? 'segment' : 'area';
+const DEFAULTS = { tv: byProduct ? 'series' : areaView, tm: 'total', tg: annualOnly ? 'y' : halfTrend && !mixedProducts ? 'h' : 'q', ol: 'margin',
+  cv: CO.product_mode === null ? 'region' : byProduct ? 'product' : areaView, rg: 'Total Revenue', hm: 'rev', hg: annualOnly ? 'y' : 'q', hs: CO.id ? 'all' : 'top', cmp: 'yoy', et: '全部', bsv: 'assets', bg: 'q' };
 const FLOW = { cost_of_sales: ['营业成本', 4], rnd: ['研发', 1], msa: [lbl('flow_msa', '销售及管理'), 2], acquired_iprd: ['外购在研项目', 3], impairment_restructuring: ['减值与重组', 6], other_opex: ['其他营业费用', 6], other_expense: ['其他净支出', 7], income_tax: ['所得税', 5], net_income: ['净利润', 0] };
 const PRV_KEYS = [['volume', '销量', 0], ['price', '价格', 3], ['rate', '汇率', 6]];
 // 主要产品门槛按最近四季、两个半年或一个全年计算；全部视图保留历史产品和小额项目。
@@ -101,6 +103,7 @@ const rowsOf = (id) => {
   return d.status === 'ok' && Array.isArray(d.data) ? d.data : null;
 };
 // 使用原表的期间和成员编号，不按中文名拼接。只有两年分项完全对应时才堆叠同比变化。
+const NOT_COMPARABLE = new Set(['residual', 'brand_group']);
 const splitAxis = (view) => view === 'region' ? 'geography' : view === 'segment' ? 'segment' : null;
 const availableSplit = (view) => CO.revenue_axes?.[splitAxis(view)];
 const splitSource = (view) => availableSplit(view) ? splitAxis(view) + '_native' : null;
@@ -126,12 +129,15 @@ for (const view of ['region','segment']) {
         if (!ranks.has(r.member)) ranks.set(r.member, ranks.size);
       }
       const out = [];
+      // 同比只在同一口径（scheme）里比：公司换了拆分方法或重述了某一项，那一项留空；余额、多品牌合计的范围每年在变，不算同比。
+      const same = (a, b) => a && b && (a.scheme || '') === (b.scheme || '');
       for (const [key, parts] of groups) {
         const prior = groups.get(String(+key.slice(0, 4) - 1) + key.slice(4));
-        const comparable = prior?.size === parts.size && [...parts.keys()].every(k => prior.has(k));
+        const comparable = prior?.size === parts.size && [...parts.keys()].every(k => same(parts.get(k), prior.get(k)));
         const kind = splitKind(key), period = kind === 'y' ? key.slice(0, 4) : key;
         for (const r of parts.values()) {
-          const base = prior?.get(r.member)?.v;
+          const p = prior?.get(r.member);
+          const base = same(r, p) && !NOT_COMPARABLE.has(r.kind) ? p.v : undefined;
           out.push({period, kind, months: {y:12, h:6, q:3}[kind], series: r.member,
             label: r.zh || r.en || r.member, en: r.zh && r.en !== r.zh ? r.en : '', rank: ranks.get(r.member),
             total: r.v, denominator: totals[key], share: r.v / totals[key],
@@ -152,6 +158,7 @@ const param = (k) => {
     if (!halfTrend && v === 'h') return 'q';
   }
   if (k === 'cv' || k === 'tv') {
+    if (v === 'area' && CO.area_is_segment) return DEFAULTS[k];
     if (trendSplit(v)) return v;
     if (CO.product_mode === null) return k === 'tv' ? 'area' : availableSplit('segment') ? 'segment' : 'region';
     if (splitAxis(v)) return DEFAULTS[k];

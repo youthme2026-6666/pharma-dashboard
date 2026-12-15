@@ -81,6 +81,24 @@ dash.calc('product_metrics', {
       if (!raw.has(p)) raw.set(p, []);
       raw.get(p).push(r);
     }
+    // kind：这一项是什么（revenue_items.KINDS）；余额（其他、差额）和多品牌合计不是单个产品，不进主要产品、不算同比。
+    // scheme：同一套拆分的编号，同比、环比只在同一 scheme 里比；分组要每个都在同一套里，单列的项在两期都有的口径也要一样。
+    const NOT_ITEM = new Set(['residual', 'brand_group']);
+    const notItem = (r) => (r.kind ? NOT_ITEM.has(r.kind) : /^Other\b/i.test(r.product));
+    const baseOf = (s) => String(s).replace(/r\d+$/, '');
+    const comparable_ = (g, b) => {
+      if (!b) return null;
+      if (g.level === 'product' && [...g.kinds].some((k) => NOT_ITEM.has(k))) return null;
+      if (g.level !== 'product' && [...g.kinds].every((k) => NOT_ITEM.has(k))) return null;
+      const bases = new Set();
+      for (const x of [g, b]) for (const set of x.schemes.values()) for (const sc of set) bases.add(baseOf(sc));
+      if (bases.size > 1) return null;
+      for (const [name, set] of g.schemes) {
+        const other = b.schemes.get(name);
+        if (other && [...set].sort().join() !== [...other].sort().join()) return null;
+      }
+      return b;
+    };
     const periods = [...raw.keys()].sort();
     const parts = periods.filter((p) => p.length > 4);
     const native = parts.some((p) => p[4] === 'Q') ? 'Q' : 'H';
@@ -107,7 +125,7 @@ dash.calc('product_metrics', {
     const live = new Set((raw.get(recent[recent.length - 1]) || []).map((r) => r.product));
     const trailing = new Map();
     for (const p of recent) for (const r of raw.get(p)) {
-      if (live.has(r.product) && !/^Other\b/i.test(r.product)) trailing.set(r.product, (trailing.get(r.product) || 0) + Number(r.total));
+      if (live.has(r.product) && !notItem(r)) trailing.set(r.product, (trailing.get(r.product) || 0) + Number(r.total));
     }
     const top = [...trailing].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([p]) => p);
     const groups = (ps) => {
@@ -118,9 +136,13 @@ dash.calc('product_metrics', {
         const series = rank < 0 ? '其他产品' : r.product;
         for (const [level, name] of [['product', r.product], ['area', r.area], ['series', series]]) {
           const key = level + '|' + name;
-          const g = map.get(key) || { level, area: r.area, name, rank: rank < 0 ? top.length : rank, total: 0, us: 0, intl: 0, split: true, coverage: new Set() };
+          const g = map.get(key) || { level, area: r.area, name, rank: rank < 0 ? top.length : rank, total: 0, us: 0, intl: 0, split: true, coverage: new Set(),
+            schemes: new Map(), kinds: new Set() };
           g.total += Number(r.total);
           g.coverage.add(p.slice(4));
+          if (!g.schemes.has(r.product)) g.schemes.set(r.product, new Set());
+          g.schemes.get(r.product).add(r.scheme || '');
+          g.kinds.add(r.kind || '');
           if (num(r.us) == null || num(r.intl) == null) g.split = false;
           else { g.us += Number(r.us); g.intl += Number(r.intl); }
           map.set(key, g);
@@ -144,7 +166,7 @@ dash.calc('product_metrics', {
       });
       const revenue = denominators.includes(null) ? null : amount(denominators.reduce((a, b) => a + b, 0));
       for (const [key, g] of groups(ps)) {
-        const before = py.get(key), last = prev.get(key);
+        const before = comparable_(g, py.get(key)), last = comparable_(g, prev.get(key));
         const partial = g.coverage.size !== ps.length;
         const base = before && !partial && before.coverage.size === prior.length ? amount(before.total) : null;
         const total = amount(g.total);
@@ -152,7 +174,7 @@ dash.calc('product_metrics', {
         const row = { period, kind, months, quarters: months / 3, total, revenue, partial,
           us: g.split ? amount(g.us) : null, intl: g.split ? amount(g.intl) : null, share: ratio(total, revenue),
           delta: base == null ? null : amount(total - base), yoy: rate(total, base), qoq: last ? rate(total, last.total) : null };
-        if (g.level === 'product') Object.assign(row, { product: g.name, area: g.area, total_yi: Math.round(total / 10) / 10 });
+        if (g.level === 'product') Object.assign(row, { product: g.name, area: g.area, total_yi: Math.round(total / 10) / 10, kind: [...g.kinds][0] || '' });
         else if (g.level === 'area') row.area = g.area;
         else Object.assign(row, { series: g.name, rank: g.rank });
         result.push(row);
@@ -178,9 +200,9 @@ dash.calc('series_p', {
 
 dash.calc('product_p', {
   title: '产品收入',
-  description: '原生产品收入、全年或年初至今合计，占同期总营收比例及同比、环比增速。部分期间单列的产品仅合计已列收入。',
+  description: '原生产品收入、全年或年初至今合计，占同期总营收比例及同比、环比增速。部分期间单列的产品仅合计已列收入。余额（其他、差额）和多品牌合计不是单个产品，不列在这里，仍计入分组合计。',
   inputs: ['product_metrics'],
-  fn: (rows) => rows.filter((r) => r.product != null),
+  fn: (rows) => rows.filter((r) => r.product != null && r.kind !== 'residual' && r.kind !== 'brand_group'),
 });
 
 // 倒算的余额、合计、“其他”不是产品，不当作“主要收入项”
@@ -188,8 +210,9 @@ const RESIDUAL = /^(Other|All other|Others)\b|^其他|^其它|\bless\b|减去|^�
 dash.calc('mix_p', {
   title: '收入结构',
   description: '礼来汇总 Mounjaro 与 Zepbound，其他公司取所选期间收入最高的单列产品。占比分母为同期总营收。',
-  inputs: ['product_p', 'price_volume'],
-  fn: (rows, price_volume) => {
+  inputs: ['product_metrics', 'price_volume'],
+  fn: (metrics, price_volume) => {
+    const rows = metrics.filter((r) => r.product != null);
     const usRev = new Map();
     for (const r of price_volume) if (r.region === 'U.S.' && r.revenue != null && r.revenue !== '') usRev.set(r.quarter, Number(r.revenue));
     const tirz = ['Mounjaro', 'Zepbound'];
@@ -202,7 +225,7 @@ dash.calc('mix_p', {
     return [...by].map(([period, here]) => {
       const { kind, revenue } = here[0];
       const focus = lilly ? here.filter((r) => tirz.includes(r.product)) :
-        here.filter((r) => !RESIDUAL.test(r.product)).sort((a, b) => b.total - a.total).slice(0, 1);
+        here.filter((r) => !(r.kind ? r.kind === 'residual' || r.kind === 'brand_group' : RESIDUAL.test(r.product))).sort((a, b) => b.total - a.total).slice(0, 1);
       const total = focus.length ? focus.reduce((v, r) => v + r.total, 0) : null;
       const us = here.every((r) => r.us != null) ? here.reduce((v, r) => v + r.us, 0) : usRev.get(period);
       const ratio = (v) => (v == null || !(revenue > 0) ? null : Math.round(v / revenue * 10000) / 10000);

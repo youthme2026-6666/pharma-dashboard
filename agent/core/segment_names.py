@@ -56,7 +56,10 @@ def public_zh(row):
     """历史 SEC 数据的产品中文名仅有模型提议，不能据此识别或展示药物。回退到申报原名。
 
     仅采用有原文的中文名。分部、地区和中港公司原名不受影响。
+    收入类型（产品销售、许可收入等）没有中文原名时，用 revenue_items 定下的固定叫法（type_zh，只从 TYPE_ZH 里选，不是药名）。
     """
+    if row.get("type_zh"):
+        return row["type_zh"]
     if row.get("axis") == "product" and (row.get("source") or "").startswith("SEC "):
         member = row.get("member")
         if member in CN_BRANDS and (row.get("name_en") or "").casefold() == member.casefold():
@@ -76,7 +79,9 @@ def copy_download(src, dst):
         reader = csv.DictReader(f)
         if not reader.fieldnames:
             return
-        writer = csv.DictWriter(out, fieldnames=reader.fieldnames, lineterminator="\n")
+        # 每项是什么（kind）、属于哪一套拆分（scheme）由 merge_segments 补上；旧文件没有这两列时加在后面
+        fields = list(reader.fieldnames) + [c for c in ("kind", "scheme") if c not in reader.fieldnames]
+        writer = csv.DictWriter(out, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         from .product_sources import merge_segments
         for row in merge_segments(os.path.dirname(src), reader):
@@ -84,4 +89,5 @@ def copy_download(src, dst):
                 row["name_zh"] = public_zh(row)
             if "name_en" in row:
                 row["name_en"] = public_en(row)
+            row.pop("type_zh", None)
             writer.writerow(row)

@@ -80,6 +80,12 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
         else:
             body = apply_subs(body, {"segments-link": None})
         rows = load_rows(data_dir)
+        if disclosure:
+            # 礼来的产品表来自细数据流程，名字就是 segments.csv 的成员：带上每项是什么（kind）和口径（scheme），页面照同一规则算同比
+            tag = {(r["fy"] + r["fp"], r["member"]): (r.get("kind") or "", r.get("scheme") or "")
+                   for r in disclosure["filings"]["segments"] if r["axis"] == "product"}
+            for r in rows["product_revenue"]:
+                r["kind"], r["scheme"] = tag.get((r["quarter"], r["product"]), ("", ""))
         for n in NAMES:
             fn = n + (".json" if n == "events" else ".csv")
             shutil.copy(os.path.join(data_dir, fn), os.path.join(out_dir, "data", fn))

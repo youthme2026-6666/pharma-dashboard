@@ -4,7 +4,8 @@
   income.csv     利润表：季度（Q1~Q4，3 个月）、半年（H1/H2，6 个月）、全年（FY，12 个月）各一行
   balance.csv    资产负债表：每个报告期末一行
   cashflow.csv   现金流量表：同 income 的期间
-  segments.csv   收入构成（长表）：产品 product / 业务 segment / 地区 geography，每个期间每个成员一行
+  segments.csv   收入构成（长表）：产品 product / 业务 segment / 地区 geography，每个期间每个成员一行；
+                 kind 是这一项是什么（产品、多品牌合计、业务线、收入类型、余额、地区），scheme 是属于哪一套拆分
 另有 events.json（重大事件，格式同礼来）和 meta.json（由框架生成）。
 
 约定
@@ -27,8 +28,10 @@ BALANCE_PERIOD = ["fiscal_year", "fiscal_period", "period_end", "currency", "uni
 BALANCE = ["cash", "short_term_investments", "cash_and_sti", "receivables", "inventories", "total_current_assets", "total_assets",
            "total_current_liabilities", "total_debt", "total_liabilities", "temporary_equity", "total_equity", "equity_parent"]
 CASHFLOW = ["cfo", "capex", "fcf", "dividends_paid", "buybacks"]
-SEGMENT = ["fiscal_year", "fiscal_period", "period_end", "months", "axis", "member", "name_en", "name_zh", "group", "value",
-           "currency", "unit", "basis", "source"]
+SEGMENT = ["fiscal_year", "fiscal_period", "period_end", "months", "axis", "member", "name_en", "name_zh", "group", "kind", "scheme",
+           "value", "currency", "unit", "basis", "source"]
+# 收入构成每一项是什么（kind）、属于哪一套拆分（scheme），见 agent/core/revenue_items.py；还没定的 kind 留空
+SEGMENT_KINDS = ("product", "brand_group", "line", "revenue_type", "residual", "region")
 
 FILES = {
     "income": PERIOD + INCOME,
@@ -87,6 +90,8 @@ def problems(name, rows):
             out.append("%s：basis 应为 reported/derived" % where)
         if name == "segments" and r.get("axis") not in AXES:
             out.append("%s：axis 应为 %s" % (where, "/".join(AXES)))
+        if name == "segments" and r.get("kind") not in (None, "") + SEGMENT_KINDS:
+            out.append("%s：kind 应为 %s 或留空" % (where, "/".join(SEGMENT_KINDS)))
         n = {k: _num(r.get(k)) for k in cols if k in NUMERIC}
         if "bad" in n.values():
             continue   # 上面已记入错误，不再用非法数字做勾稽

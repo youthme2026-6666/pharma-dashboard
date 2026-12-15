@@ -57,7 +57,8 @@ def company_data(data_dir, segments=True, sources=True):
         for r in merge_segments(data_dir, st.rows["segments"]):
             seg.append({"fy": str(r["fiscal_year"]), "fp": r["fiscal_period"], "pe": r["period_end"], "axis": r["axis"], "member": r["member"],
                         "en": public_en(r) or r.get("member") or "", "zh": public_zh(r), "v": _n(r.get("value")), "basis": r.get("basis", ""),
-                        "group": r.get("group") or "", "src": r.get("source", "") if sources else "", "currency": r.get("currency")})
+                        "group": r.get("group") or "", "src": r.get("source", "") if sources else "", "currency": r.get("currency"),
+                        "kind": r.get("kind") or "", "scheme": r.get("scheme") or ""})
     if not sources:
         for rows in (inc, cf, bs):
             for d in rows:
