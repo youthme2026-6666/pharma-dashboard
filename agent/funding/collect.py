@@ -113,8 +113,9 @@ def sentences_with(text, rx, limit=4, width=520):
 STD_PREFIXES = {"us-gaap", "dei", "srt", "ifrs-full", "country", "currency", "exch", "naics", "sic", "stpr", "invest", "ecd", "cyd"}
 CUSTOM_EQUITY_HAS = re.compile(r"(Issu|Sale|Sold|Offering|Placement|AtTheMarket).*(Stock|Share|Equity|Warrant|Offering|Placement|AtTheMarket)|"
                                r"(Stock|Share|Equity|Warrant).*(Issu|Sale|Sold|Offering|Placement)|Exercis.*Warrant|Warrant.*Exercis", re.I)
-CUSTOM_EQUITY_NOT = re.compile(r"Debt|Note|Loan|Credit|Convertib|Option|EmployeeStock|PurchasePlan|ESPP|Royalt|Asset|Business|Subsidiar|"
-                               r"Investment|Securities|Marketable|Property|Equipment|Treasury|Repurchase|Receivable|Tax|Withh|Cost|Expense|Fee", re.I)
+CUSTOM_EQUITY_NOT = re.compile(r"Debt|Note|Loan|Credit|Convertib|Option|EmployeeStock|PurchasePlan|ESPP|Compensation|Incentive|Award|Benefit|"
+                               r"Royalt|Asset|Business|Subsidiar|Investment|Securities|Marketable|Property|Equipment|Treasury|Repurchase|"
+                               r"Receivable|Tax|Withh|Cost|Expense|Fee", re.I)
 _IX_CTX = re.compile(r"<(?:xbrli:)?context\b[^>]*\bid=\"([^\"]+)\"[^>]*>(.*?)</(?:xbrli:)?context>", re.S | re.I)
 _IX_NUM = re.compile(r"<ix:nonFraction\b([^>]*)>(.*?)</ix:nonFraction>", re.S | re.I)
 _ATTR = re.compile(r"([\w:.-]+)=\"([^\"]*)\"")
@@ -137,16 +138,35 @@ def ix_number(attrs, text):
     return -v if attrs.get("sign") == "-" else v
 
 
+def _ix_contexts(html):
+    """{context id: (起, 止, 有没有维度)}"""
+    ctx = {}
+    for cid, body in _IX_CTX.findall(html):
+        a, b = re.search(r"startDate>\s*([\d-]+)", body), re.search(r"endDate>\s*([\d-]+)", body)
+        if a and b:
+            ctx[cid] = (a.group(1), b.group(1), bool(re.search(r"<(?:xbrli:)?segment|<xbrldi:", body, re.I)))
+    return ctx
+
+
+def ix_proceeds_seen(html, start, end, limit=12):
+    """核对用：这一期申报正文里名字带 Proceeds、期间正好是 start–end 的全部数（含标准科目、带维度的），
+    写进原始数据（不上页面），补不上股权融资时维护者照着它查是哪个科目。"""
+    ctx, seen = _ix_contexts(html), {}
+    for attrs, text in _IX_NUM.findall(html):
+        a = dict(_ATTR.findall(attrs))
+        name, c = a.get("name", ""), ctx.get(a.get("contextRef"))
+        if "Proceeds" not in name or not c or c[:2] != (start, end):
+            continue
+        v = ix_number(a, text)
+        if v is not None:
+            seen["%s%s" % (name, "（带维度）" if c[2] else "")] = round(v / 1e6, 3)
+    return sorted(seen.items(), key=lambda kv: -abs(kv[1]))[:limit]
+
+
 def ix_custom_equity(html, start, end):
     """申报正文里期间为 start–end、没有维度的自定义股权融资科目 → [(科目名, 百万)]，大的在前。
     附注里同一笔钱换个名字再标一次的，金额相同只算一次。"""
-    ctx = {}
-    for cid, body in _IX_CTX.findall(html):
-        if re.search(r"<(?:xbrli:)?segment|<xbrldi:", body, re.I):
-            continue
-        a, b = re.search(r"startDate>\s*([\d-]+)", body), re.search(r"endDate>\s*([\d-]+)", body)
-        if a and b:
-            ctx[cid] = (a.group(1), b.group(1))
+    ctx = {k: v[:2] for k, v in _ix_contexts(html).items() if not v[2]}
     found = {}
     for attrs, text in _IX_NUM.findall(html):
         a = dict(_ATTR.findall(attrs))
@@ -180,8 +200,11 @@ def fill_custom_equity(vals, lookup, notes, fy):
         gap = c - e - d
         if gap <= 25:
             continue
-        hits = lookup(x["_accn"], x["_start"], x["_end"])
+        got = lookup(x["_accn"], x["_start"], x["_end"])
+        hits, seen = (got.get("hits") or [], got.get("seen") or []) if isinstance(got, dict) else (got or [], [])
         if not hits:
+            if seen:
+                x["_eq_seen"] = seen
             continue
         tol = max(5.0, 0.05 * gap)
         use = hits if sum(v for _, v in hits) <= gap + tol else [h for h in hits[:1] if h[1] <= gap + tol]
@@ -283,6 +306,8 @@ def cash_flow_extra(facts, cal, lookup=None):
                 row["equity_in"] = None
             if CFF_PROXY in a["_eq_tags"]:
                 row["equity_proxy"] = True
+            if a.get("_eq_seen"):
+                row["equity_seen"] = a["_eq_seen"]      # 补不上时申报正文里看到的 Proceeds 科目（核对用，不上页面）
             rows.append(row)
     return rows, sorted(used_tags), notes
 
@@ -370,11 +395,13 @@ def sec_company(sec, co, tickers_json):
 
     def lookup(accn, start, end):
         if accn not in docs:
-            return []
+            return {"hits": [], "seen": [("（申报不在近三年的定期报告清单里）", 0.0)]}
         try:
-            return ix_custom_equity(sec.text(docs[accn], ttl=None), start, end)
-        except Exception:  # noqa: BLE001 —— 正文读不到就不补，照旧提示“没认出”
-            return []
+            html = sec.text(docs[accn], ttl=None)
+        except Exception as e:  # noqa: BLE001 —— 正文读不到就不补，照旧提示“没认出”
+            return {"hits": [], "seen": [("（正文读不到：%s）" % str(e)[:80], 0.0)]}
+        hits = ix_custom_equity(html, start, end)
+        return {"hits": hits, "seen": [] if hits else ix_proceeds_seen(html, start, end)}
 
     extra, tags, fin_notes = cash_flow_extra(facts, built.calendar, lookup)
     out["financing_notes"] = fin_notes

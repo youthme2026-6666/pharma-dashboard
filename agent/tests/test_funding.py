@@ -314,11 +314,16 @@ class CustomEquity(unittest.TestCase):
             self.num("dyn:ProceedsFromAtTheMarketOffering", "dim", "99,000"),                # 带维度的不算
             self.num("dyn:ProceedsFromAtTheMarketOffering", "ytd", "50.5", scale="6"),
             self.num("dyn:ProceedsFromSaleOfMarketableSecurities", "ytd", "5,000"),          # 投资活动
+            self.num("dyn:ProceedsFromNetIssuanceOfCommonStockUnderEquityBasedCompensationPlans", "ytd", "2,000"),  # 员工股权激励
         ])
         self.assertEqual(C.ix_custom_equity(html, "2026-01-01", "2026-09-30"),
                          [("ProceedsFromIssuanceOfCommonStockAndPreFundedWarrantsNetOfIssuanceCosts", 756.012),
                           ("ProceedsFromAtTheMarketOffering", 50.5)])
         self.assertEqual(C.ix_custom_equity(html, "2026-07-01", "2026-09-30"), [])
+        # 补不上时记下正文里看到的 Proceeds 科目（含标准科目、带维度的），给维护者核对
+        seen = dict(C.ix_proceeds_seen(html, "2026-01-01", "2026-09-30"))
+        self.assertEqual(seen["dyn:ProceedsFromAtTheMarketOffering（带维度）"], 99.0)
+        self.assertEqual(seen["us-gaap:ProceedsFromIssuanceOfCommonStock"], 9.999)
 
     def test_fill_only_within_gap(self):
         def vals():
@@ -326,7 +331,7 @@ class CustomEquity(unittest.TestCase):
                            "equity_in": 0.0, "_eq_tags": []}}
         notes = []
         v = vals()
-        C.fill_custom_equity(v, lambda *a: [("ProceedsFromOffering", 790.0)], notes, "2026")
+        C.fill_custom_equity(v, lambda *a: {"hits": [("ProceedsFromOffering", 790.0)], "seen": []}, notes, "2026")
         self.assertEqual(v["9M"]["equity_in"], 790.0)
         self.assertEqual(v["9M"]["_eq_tags"], ["ProceedsFromOffering（申报正文）"])
         # 比缺口（800）多出 5% 以上：只取最大的一个科目，还多就不补，留下说明
@@ -337,6 +342,10 @@ class CustomEquity(unittest.TestCase):
         C.fill_custom_equity(v, lambda *a: [("A", 1200.0)], notes, "2026")
         self.assertEqual(v["9M"]["equity_in"], 0.0)
         self.assertIn("没有补", notes[-1])
+        v = vals()
+        C.fill_custom_equity(v, lambda *a: {"hits": [], "seen": [("us-gaap:ProceedsFromIssuanceOfCommonStock（带维度）", 170.0)]}, notes, "2026")
+        self.assertEqual(v["9M"]["equity_in"], 0.0)
+        self.assertEqual(v["9M"]["_eq_seen"], [("us-gaap:ProceedsFromIssuanceOfCommonStock（带维度）", 170.0)])
         # 没有缺口的期间不去读申报
         v = vals()
         v["9M"]["equity_in"] = 795.0
