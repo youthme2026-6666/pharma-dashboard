@@ -243,3 +243,13 @@ class SourceAndCards(unittest.TestCase):
         for gone in ('id="trend"', 'id="flow"', 'id="heat"', 'id="tree"', 'id="product"', 'id="growth"', 'id="kpi-revenue"', 'id="kpi-op"'):
             self.assertNotIn(gone, body)
         self.assertIn('研发投入', body)
+
+
+class MemberWords(unittest.TestCase):
+    """同名收入项靠成员键区分时，页面上不出现 XBRL 风格的键。"""
+    def test_member_words(self):
+        from agent.core.pagedata import member_words
+        self.assertEqual(member_words("SubscriptionServicesVeevaVault", "Veeva Vault"), "Subscription services")
+        self.assertEqual(member_words("ProfessionalServicesVeevaVault", "Veeva Vault"), "Professional services")
+        self.assertEqual(member_words("USMember", "Consumables"), "US")
+        self.assertEqual(member_words("耗材", "耗材"), "耗材")

@@ -151,6 +151,28 @@ def doubt_flag(sentences):
     return hits
 
 
+# 页面上不出现 XBRL 科目名：资金层另找的债务、短期投资科目按这里的中文名写进说明
+TAG_ZH = {
+    "LongTermDebt": "长期债务", "LongTermDebtCurrent": "一年内到期的长期债务", "LongTermDebtNoncurrent": "长期债务（非流动部分）",
+    "SecuredDebtCurrent": "一年内到期的有担保借款", "SecuredLongTermDebt": "有担保长期借款",
+    "ConvertibleNotesPayableCurrent": "一年内到期的可转换票据", "ConvertibleNotesPayable": "可转换票据",
+    "ConvertibleLongTermNotesPayable": "长期可转换票据", "ConvertibleDebtCurrent": "一年内到期的可转债", "ConvertibleDebtNoncurrent": "可转债（非流动部分）",
+    "DebtCurrent": "短期债务", "NotesPayableCurrent": "一年内到期的应付票据", "NotesPayable": "应付票据",
+    "LongTermNotesPayableCurrent": "一年内到期的长期票据", "LongTermNotesPayable": "长期票据", "ShortTermBorrowings": "短期借款",
+    "DebtSecuritiesCurrent": "流动债务证券", "AvailableForSaleSecuritiesDebtSecuritiesCurrent": "可供出售债务证券（流动）",
+    "DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent": "可供出售债务证券（流动）",
+    "AvailableForSaleSecuritiesCurrent": "可供出售证券（流动）", "HeldToMaturitySecuritiesCurrent": "持有至到期证券（流动）",
+    "DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLossCurrent": "持有至到期债务证券（流动）",
+    "MarketableSecuritiesCurrent": "有价证券（流动）", "ShortTermInvestments": "短期投资", "OtherShortTermInvestments": "其他短期投资",
+    "AvailableForSaleSecurities": "可供出售证券", "MarketableSecurities": "有价证券",
+}
+
+
+def tag_zh(tag):
+    """XBRL 科目 → 中文名；没收录的写“其他科目”，不把英文科目名给读者看（单元测试核对 collect 里的科目都收录了）。"""
+    return TAG_ZH.get(tag or "", "其他科目")
+
+
 # ---------------- 一家公司：美股（SEC） ----------------
 def _quarters_cfo(cashflow, financing=None):
     """单季经营现金流：先用看板报表构建器的；构建器缺的季度（常见于它停在较早年份），用资金层按原始申报相减的补上。"""
@@ -174,7 +196,7 @@ def sec_metrics(sec):
     if sti is None and _f(b.get("sti_alt")):       # 看板的短期投资科目没取到：用资金层另找的科目（同一份申报）
         sti = _f(b["sti_alt"])
         base = (cash or 0) + sti
-        sti_note = "短期投资取自 %s" % b.get("sti_alt_tag")
+        sti_note = "短期投资取自%s" % tag_zh(b.get("sti_alt_tag"))
     liq = base + (lti or 0)
     q = _quarters_cfo(sec.get("cashflow") or [], sec.get("financing") or [])
     last = q[-1] if q else None
@@ -237,7 +259,7 @@ def sec_metrics(sec):
         "asof": b["period_end"], "source": b.get("source"), "currency": sec.get("currency", "USD"),
         "cash": r1(cash), "sti": r1(sti), "sti_note": sti_note, "lti": r1(lti), "lti_tag": b.get("lti_tag"), "liquidity": r1(liq),
         "debt": r1(_f(b.get("total_debt")) if _f(b.get("total_debt")) is not None else (_f(b.get("debt_alt")) or 0.0)),
-        "debt_note": ("债务取自 %s" % " + ".join(b.get("debt_alt_tags") or [])) if _f(b.get("total_debt")) is None and _f(b.get("debt_alt")) else None,
+        "debt_note": ("债务取自%s" % "、".join(tag_zh(t) for t in b.get("debt_alt_tags") or [])) if _f(b.get("total_debt")) is None and _f(b.get("debt_alt")) else None,
         "burn_q": r1(burn_q), "burn_4q": r1(burn_4q),
         "burn_q_period": last["period_end"] if last else None, "cfo_4q": r1(cfo4),
         "equity_in_4q": r1(eq4), "debt_in_4q": r1(debt4), "rnd_4q": r1(rnd4), "revenue_4q": r1(rev4),
@@ -480,6 +502,9 @@ def market(price, fx, m, co):
         if rate is not None and m:
             mc = mcap * rate
             out["mcap_rc"] = r1(mc)
+            if rate != 1.0:            # 页面上市值和企业价值都按报表币种写，副行注明换算前的数、汇率和日期
+                out["fx_rate"] = round(rate, 6)
+                out["fx_date"] = ((fx or {}).get("per_usd") or {}).get("date") or next((v.get("date") for k, v in (fx or {}).items() if k != "per_usd" and isinstance(v, dict)), None)
             out["ev"] = r1(mc + (m.get("debt") or 0) - (m.get("liquidity") or 0))
             if m.get("liquidity") is not None and mc:
                 out["cash_to_mcap"] = r1(m["liquidity"] / mc * 100)
@@ -525,7 +550,7 @@ def runway(m, today):
 TIGHT_MONTHS, WATCH_MONTHS = 12, 24     # 分级的两个门槛（页面上的说明文字从输出里读，不写死）
 
 
-def risk(m, rw, doubt, guide, today):
+def risk(m, rw, doubt, guide, today, half=False):
     """标签：紧 / 留意 / 宽 / 自给（规则见 RISK_RULES，页面上原样显示）。按近四季平均分档；公司指引更长时取指引；
     近一季比近四季明显快（跑道短三成以上）另加提醒。"""
     if doubt:
@@ -534,17 +559,18 @@ def risk(m, rw, doubt, guide, today):
         return None, "没有数"
     q, f = rw.get("q") or {}, rw.get("4q") or {}
     base = f if f else q
+    one, four = ("近半年", "近两个半年") if half else ("近一季", "近四季")
     if base.get("self_funded") and (q.get("self_funded") or not q):
-        return "自给", "近一季和近四季经营现金流都为正"
+        return "自给", "%s和%s经营现金流都为正" % (one, four)
     left = base.get("left") if base.get("left") is not None else q.get("left")
-    how = "近四季平均" if f.get("left") is not None else "近一季"
+    how = four + "平均" if f.get("left") is not None else one
     for g in guide or []:
         if g.get("until") and g["until"].get("kind") != "12m":   # “申报后至少 12 个月”只是会计下限，不拿来放宽
             gl = (_date(g["until"]["e"]) - today).days / 30.4375
             if left is None or gl > left:      # 公司指引比我们算的长时取指引（公司知道已签的合作款、计划中的削减）
                 left, how = gl, "公司指引"
     if left is None:
-        return "自给", "近四季经营现金流为正" if f.get("self_funded") else "没有数"
+        return "自给", four + "经营现金流为正" if f.get("self_funded") else "没有数"
     if left < TIGHT_MONTHS:
         return "紧", "按%s，从今天起不到 %d 个月" % (how, TIGHT_MONTHS)
     if left < WATCH_MONTHS:
@@ -633,7 +659,7 @@ def build(today=None):
             note = sec.get("error") or "不在财务看板里，港股 / A 股报表还没接入"
         rw = runway(m, today)
         half = bool(m and m.get("half_yearly"))
-        tag, why = risk(m, rw, doubt, guide, today)
+        tag, why = risk(m, rw, doubt, guide, today, half)
         if m and m.get("post") and tag:
             why += "（可用资金含报表日后到账的 %s 百万%s，见 %s 原话）" % (m["post"]["amount"], "，毛额" if m["post"]["gross"] else "", m["post"]["form"])
         post_fin = [e for e in events if m and e["date"] > m["asof"] and (e["type"] == "发行" or re.search(r"3\.02|2\.03", e.get("what") or ""))]
@@ -654,6 +680,10 @@ def build(today=None):
                               (["经营现金流只取到 %s，比资产负债表旧，消耗和跑道仅供参考" % m["cfo_last"]] if m and m.get("cfo_stale") else []) +
                               ([m["equity_note"]] if m and m.get("equity_note") else []) +
                               ((m or {}).get("equity_gaps") or []) +
+                              (["一年股本增加 %.1f%%，近四季认出的股权融资只有 %.0f 百万：可能用了认不出的科目，也可能是以股票支付"
+                                "（收购、授权、可转债转股），看原文" % (dil, m.get("equity_in_4q") or 0)]
+                               if dil is not None and dil > 5 and m and m.get("equity_in_4q") is not None and (m.get("cfo_4q") or 0) < 0
+                               and m["equity_in_4q"] < 0.02 * max(m.get("liquidity") or 0, 1) and not m.get("equity_gaps") else []) +
                               (sec.get("financing_notes") or [])[-1:] +
                               (["报表日后签了协议、报告里没说钱已到账（不计入可用资金）：%s" % (x["text"][:220] + ("…" if len(x["text"]) > 220 else "")) for x in (m or {}).get("signed_after") or []]) +
                               (["报表日（%s）之后有融资相关申报（%s），报告里没找到已到账的金额：可用资金可能已经变多，跑道按报表日算可能偏短" % (

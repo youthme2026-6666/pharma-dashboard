@@ -39,19 +39,9 @@ KEEP_FORMS = ("424B1", "424B2", "424B3", "424B4", "424B5", "424B7", "S-1", "S-1/
 LTI_TAGS = ["LongTermInvestments", "MarketableSecuritiesNoncurrent", "AvailableForSaleSecuritiesDebtSecuritiesNoncurrent",
             "DebtSecuritiesAvailableForSaleExcludingAccruedInterestNoncurrent", "HeldToMaturitySecuritiesNoncurrent",
             "DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLossNoncurrent", "LongTermMarketableSecurities"]
-# 看板的短期投资科目之外，资金层再找这些（看板没取到短期投资时用；同一份申报里取第一个有值的）
-STI_EXTRA = ["DebtSecuritiesCurrent", "AvailableForSaleSecuritiesDebtSecuritiesCurrent", "DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent",
-             "AvailableForSaleSecuritiesCurrent", "HeldToMaturitySecuritiesCurrent",
-             "DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLossCurrent", "MarketableSecuritiesCurrent",
-             "ShortTermInvestments", "OtherShortTermInvestments", "AvailableForSaleSecurities", "MarketableSecurities"]
-# 看板没取到总债务时，资金层按组合找（同一份申报；一组里有几个加几个，取第一组有值的）
-DEBT_SETS = [["SecuredDebtCurrent", "SecuredLongTermDebt"], ["LongTermDebtCurrent", "LongTermDebtNoncurrent"],
-             ["ConvertibleNotesPayableCurrent", "ConvertibleNotesPayable"], ["ConvertibleDebtCurrent", "ConvertibleDebtNoncurrent"],
-             ["DebtCurrent", "LongTermDebtNoncurrent"], ["NotesPayableCurrent", "NotesPayable"], ["LongTermDebt"],
-             # 2026-12-14 补：德康医疗、Moderna、Viking 的可转债记在 ConvertibleLongTermNotesPayable，Illumina 的债券记在 LongTermNotesPayable，
-             # 以前一组都对不上，债务被当成 0；再鼎只有短期借款
-             ["ConvertibleNotesPayableCurrent", "ConvertibleLongTermNotesPayable"], ["LongTermNotesPayableCurrent", "LongTermNotesPayable"],
-             ["ShortTermBorrowings"]]
+# 短期投资、债务的备选科目和看板的资产负债表共用一套（sec_facts.STI_ALT、alt_debt）：看板已经按它们取到时，这里取到的是同一个数
+STI_EXTRA = F.STI_ALT
+DEBT_SETS = F.DEBT_ALT_SETS
 SHARES_TAGS = ["CommonStockSharesOutstanding"]
 CF_TAGS = {
     "cff": ["NetCashProvidedByUsedInFinancingActivities", "NetCashProvidedByUsedInFinancingActivitiesContinuingOperations"],
@@ -116,6 +106,92 @@ def sentences_with(text, rx, limit=4, width=520):
     return out
 
 
+# ---------------- 申报正文里的公司自定义科目 ----------------
+# companyfacts 只有标准科目。不少公司的增发、按市价增发（ATM）、私募所得用自己定义的科目（例如 Dyne、Mineralys），
+# 只算标准科目时近四季股权融资是 0，可一年股本多了三成。融资活动现金流净额比认出的股权 + 借款多一截的期间，
+# 到这一期申报的内联 XBRL 正文里找：期间正好是这一期、没有维度、名字是“股票 / 股权 / 认股权证的发行或出售所得”的自定义科目。
+STD_PREFIXES = {"us-gaap", "dei", "srt", "ifrs-full", "country", "currency", "exch", "naics", "sic", "stpr", "invest", "ecd", "cyd"}
+CUSTOM_EQUITY_HAS = re.compile(r"(Issu|Sale|Sold|Offering|Placement|AtTheMarket).*(Stock|Share|Equity|Warrant|Offering|Placement|AtTheMarket)|"
+                               r"(Stock|Share|Equity|Warrant).*(Issu|Sale|Sold|Offering|Placement)|Exercis.*Warrant|Warrant.*Exercis", re.I)
+CUSTOM_EQUITY_NOT = re.compile(r"Debt|Note|Loan|Credit|Convertib|Option|EmployeeStock|PurchasePlan|ESPP|Royalt|Asset|Business|Subsidiar|"
+                               r"Investment|Securities|Marketable|Property|Equipment|Treasury|Repurchase|Receivable|Tax|Withh|Cost|Expense|Fee", re.I)
+_IX_CTX = re.compile(r"<(?:xbrli:)?context\b[^>]*\bid=\"([^\"]+)\"[^>]*>(.*?)</(?:xbrli:)?context>", re.S | re.I)
+_IX_NUM = re.compile(r"<ix:nonFraction\b([^>]*)>(.*?)</ix:nonFraction>", re.S | re.I)
+_ATTR = re.compile(r"([\w:.-]+)=\"([^\"]*)\"")
+
+
+def ix_number(attrs, text):
+    """内联 XBRL 数字（单位：元 / 美元，未除百万）；认不出返回 None。"""
+    raw = re.sub(r"<[^>]+>", "", text).replace("&#160;", "").replace("&nbsp;", "").strip()
+    fmt = attrs.get("format", "")
+    if "zero" in fmt or raw in ("", "-", "—", "–"):
+        v = 0.0
+    else:
+        t = raw.replace(" ", "")
+        t = t.replace(".", "").replace(",", ".") if ("comma-decimal" in fmt or "numcommadecimal" in fmt) else t.replace(",", "")
+        try:
+            v = float(t)
+        except ValueError:
+            return None
+    v *= 10 ** int(attrs.get("scale") or 0)
+    return -v if attrs.get("sign") == "-" else v
+
+
+def ix_custom_equity(html, start, end):
+    """申报正文里期间为 start–end、没有维度的自定义股权融资科目 → [(科目名, 百万)]，大的在前。
+    附注里同一笔钱换个名字再标一次的，金额相同只算一次。"""
+    ctx = {}
+    for cid, body in _IX_CTX.findall(html):
+        if re.search(r"<(?:xbrli:)?segment|<xbrldi:", body, re.I):
+            continue
+        a, b = re.search(r"startDate>\s*([\d-]+)", body), re.search(r"endDate>\s*([\d-]+)", body)
+        if a and b:
+            ctx[cid] = (a.group(1), b.group(1))
+    found = {}
+    for attrs, text in _IX_NUM.findall(html):
+        a = dict(_ATTR.findall(attrs))
+        name = a.get("name", "")
+        if ":" not in name:
+            continue
+        prefix, local = name.split(":", 1)
+        if prefix.lower() in STD_PREFIXES or ctx.get(a.get("contextRef")) != (start, end):
+            continue
+        core = re.split(r"NetOf", local)[0]          # “……NetOfIssuanceCosts / NetOfUnderwritingDiscounts” 后半截不参与判断
+        if "Proceeds" not in core or not CUSTOM_EQUITY_HAS.search(core) or CUSTOM_EQUITY_NOT.search(core):
+            continue
+        v = ix_number(a, text)
+        if v is not None:
+            found[local] = v / 1e6
+    out, seen = [], []
+    for k, v in sorted(found.items(), key=lambda kv: -kv[1]):
+        if v > 0 and not any(abs(v - x) < 0.5 for x in seen):
+            seen.append(v)
+            out.append((k, round(v, 3)))
+    return out
+
+
+def fill_custom_equity(vals, lookup, notes, fy):
+    """融资活动现金流净额比认出的股权 + 借款多出 25 百万以上的期间，用申报正文里的自定义科目补上股权融资。
+    补的数不超过这个差额（多出 5% 以内算对得上）：多了就只取最大的一个科目，还多就不补，留给“没认出”的提示。"""
+    for p, x in vals.items():
+        e, c, d = x.get("equity_in"), x.get("cff"), x.get("debt_in") or 0.0
+        if e is None or c is None or UNKNOWN in x["_eq_tags"] or CFF_PROXY in x["_eq_tags"]:
+            continue
+        gap = c - e - d
+        if gap <= 25:
+            continue
+        hits = lookup(x["_accn"], x["_start"], x["_end"])
+        if not hits:
+            continue
+        tol = max(5.0, 0.05 * gap)
+        use = hits if sum(v for _, v in hits) <= gap + tol else [h for h in hits[:1] if h[1] <= gap + tol]
+        if not use:
+            notes.append("%s 财年 %s：申报正文里的自定义股权科目合计 %.0f 百万，比融资缺口 %.0f 还多，没有补" % (fy, p, sum(v for _, v in hits), gap))
+            continue
+        x["equity_in"] = e + sum(v for _, v in use)
+        x["_eq_tags"] = x["_eq_tags"] + ["%s（申报正文）" % k for k, _ in use]
+
+
 # ---------------- companyfacts ----------------
 def _pick_in(facts, tags, key, accn):
     r = facts.pick(tags, key, "latest", accn)
@@ -137,7 +213,7 @@ def _equity(facts, key, accn, total=True):
     return (vals, tags) if tags else (0.0, [])
 
 
-def cash_flow_extra(facts, cal):
+def cash_flow_extra(facts, cal, lookup=None):
     """单季（和全年）的经营现金流、融资现金流、股权 / 债务融资所得、研发费用。期间和申报跟经营现金流一致。
     经营现金流也在这里另算一遍：看板的报表构建器对个别公司会停在较早的年份（例如 Summit 只到 2024 年），资金层不能用旧的消耗。"""
     cfo_tags = F.CASHFLOW_MAP[0][1]
@@ -185,6 +261,10 @@ def cash_flow_extra(facts, cal):
             for p, x in vals.items():
                 if not x["_eq_tags"] and x.get("debt_in") == 0 and x.get("cff") is not None:
                     x["equity_in"], x["_eq_tags"] = x["cff"], [CFF_PROXY]
+        if lookup:
+            fill_custom_equity(vals, lookup, notes, fy[0])
+            for x in vals.values():
+                used_tags.update(t for t in x["_eq_tags"] if t.endswith("（申报正文）"))
         for q, prev, cur in (("Q1", None, "Q1"), ("Q2", "Q1", "H1"), ("Q3", "H1", "9M"), ("Q4", "9M", "FY")):
             if cur not in vals or (prev and prev not in vals):
                 continue
@@ -216,21 +296,11 @@ def balance_extra(facts, ends):
             continue
         accn = r[2]
         lti = _pick_in(facts, LTI_TAGS, (None, end), accn)
-        sti = _pick_in(facts, STI_EXTRA, (None, end), accn)
+        pick = lambda tags: _pick_in(facts, tags, (None, end), accn)  # noqa: E731
+        sti_v, sti_tag = F.alt_sti(pick)
+        sti = (sti_v, sti_tag) if sti_v is not None else None
         sh = facts.pick(SHARES_TAGS, (None, end), "latest", accn)
-        debt, debt_tags = None, []
-        for group in DEBT_SETS:
-            got = [(t, _pick_in(facts, [t], (None, end), accn)) for t in group]
-            got = [(t, x) for t, x in got if x and x[0] is not None]
-            if got:
-                debt, debt_tags = round(sum(x[0] for _, x in got), 3), [t for t, _ in got]
-                break
-        # 对上的那组没有一年内到期的部分时，单列的短期借款另加（例如强生的“借款及应付票据”只记在 ShortTermBorrowings）；
-        # 有流动部分（DebtCurrent、LongTermDebtCurrent 等）时不加，以免与之重复
-        if debt is not None and "ShortTermBorrowings" not in debt_tags and not any(t.endswith("Current") for t in debt_tags):
-            stb = _pick_in(facts, ["ShortTermBorrowings"], (None, end), accn)
-            if stb and stb[0]:
-                debt, debt_tags = round(debt + stb[0], 3), debt_tags + ["ShortTermBorrowings"]
+        debt, debt_tags = F.alt_debt(pick)
         out[end] = {"debt_alt": debt, "debt_alt_tags": debt_tags, "lti": round(lti[0], 3) if lti else None, "lti_tag": lti[1] if lti else None,
                     "sti_alt": round(sti[0], 3) if sti else None, "sti_alt_tag": sti[1] if sti else None,
                     "shares_m": round(sh[0] / 1e6, 3) if sh and sh[1] else None}
@@ -296,7 +366,17 @@ def sec_company(sec, co, tickers_json):
     out["cashflow"] = [{k: r.get(k) for k in keep_c} for r in built.rows["cashflow"]]
     keep_i = ("fiscal_year", "fiscal_period", "period_end", "months", "revenue", "rnd", "net_income_parent", "shares_diluted")
     out["income"] = [{k: r.get(k) for k in keep_i} for r in built.rows["income"]]
-    extra, tags, fin_notes = cash_flow_extra(facts, built.calendar)
+    docs = {f["accn"]: f["url"] for f in filings if f["form"] in ("10-Q", "10-K", "10-Q/A", "10-K/A")}
+
+    def lookup(accn, start, end):
+        if accn not in docs:
+            return []
+        try:
+            return ix_custom_equity(sec.text(docs[accn], ttl=None), start, end)
+        except Exception:  # noqa: BLE001 —— 正文读不到就不补，照旧提示“没认出”
+            return []
+
+    extra, tags, fin_notes = cash_flow_extra(facts, built.calendar, lookup)
     out["financing_notes"] = fin_notes
     out["financing"] = extra
     out["financing_tags"] = tags

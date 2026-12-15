@@ -10,7 +10,7 @@ dash.calc('kpi', {
     const num = (v) => (v === '' || v == null ? null : Number(v));
     const pick = (r) => (r ? { revenue: num(r.revenue), gross: num(r.gross_margin), rnd: num(r.rnd), op: num(r.operating_income), ni: num(r.net_income), eps: num(r.eps_diluted), epsNg: num(r.ng_eps_diluted), iprd: num(r.acquired_iprd) } : null);
     const r4 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10000) / 10000);
-    const yi = (m) => (m == null ? null : Math.round(m / 10) / 10);
+    const yi = (m) => (m == null ? null : Math.round(m * 10) / 1000);   // 亿，留三位；页面显示时按统一规则取位
     const ratio = (a, b) => (a == null || !b ? null : a / b);
     const growth = (a, b) => (a == null || b == null || b <= 0 ? null : r4(a / b - 1));
     const diff = (a, b) => (a == null || b == null ? null : Math.round((a - b) * 1000) / 10);
@@ -174,7 +174,7 @@ dash.calc('product_metrics', {
         const row = { period, kind, months, quarters: months / 3, total, revenue, partial,
           us: g.split ? amount(g.us) : null, intl: g.split ? amount(g.intl) : null, share: ratio(total, revenue),
           delta: base == null ? null : amount(total - base), yoy: rate(total, base), qoq: last ? rate(total, last.total) : null };
-        if (g.level === 'product') Object.assign(row, { product: g.name, area: g.area, total_yi: Math.round(total / 10) / 10, kind: [...g.kinds][0] || '' });
+        if (g.level === 'product') Object.assign(row, { product: g.name, area: g.area, total_yi: Math.round(total * 10) / 1000, kind: [...g.kinds][0] || '' });
         else if (g.level === 'area') row.area = g.area;
         else Object.assign(row, { series: g.name, rank: g.rank });
         result.push(row);
@@ -229,7 +229,7 @@ dash.calc('mix_p', {
       const total = focus.length ? focus.reduce((v, r) => v + r.total, 0) : null;
       const us = here.every((r) => r.us != null) ? here.reduce((v, r) => v + r.us, 0) : usRev.get(period);
       const ratio = (v) => (v == null || !(revenue > 0) ? null : Math.round(v / revenue * 10000) / 10000);
-      const yi = total == null ? null : Math.round(total / 10) / 10, share = ratio(total);
+      const yi = total == null ? null : Math.round(total * 10) / 1000, share = ratio(total);
       return { period, kind, us_share: ratio(us), tirz_yi: yi, tirz_share: share, focus_name: lilly ? '替尔泊肽' : focus.length ? focus[0].product : null, focus_yi: yi, focus_share: share };
     });
   },
@@ -266,23 +266,38 @@ dash.calc('region_p', {
 
 dash.calc('cost_flow', {
   title: '营收去向',
-  description: '每个季度和年度的营收在营业成本、各项费用、所得税和净利润之间的分配（百万美元）及各项占营收的比例；其他收支为净收益时单列为流入。数据里有“其他营业费用”（other_opex，由营业利润倒算，非礼来公司才有）时单列一项。',
+  description: '每个季度和年度的营收在营业成本、各项费用、所得税和净利润之间的分配（百万美元）及各项占营收的比例。各项去向（dir=out）合计 = 营收 + 各项流入（dir=in）：其他收支、税项收益、税后单列收益、净亏损等，逐期加平。没有单列的部分（营收减去已列各项、所得税、净利润的差额）记为其他净支出或其他净收益；数据里有“其他营业费用”（other_opex，由营业利润倒算，非礼来公司才有）时单列一项。',
   inputs: ['income_statement', 'income_annual'],
   fn: (income_statement, income_annual) => {
     const out = [];
+    const has = (r, k) => r[k] != null && r[k] !== '';
     const add = (period, kind, r) => {
-      const v = (k) => Number(r[k] || 0), revenue = v('revenue'), other = v('other_net');
-      const items = [['revenue', revenue], ['cost_of_sales', v('cost_of_sales')], ['rnd', v('rnd')], ['msa', v('msa')], ['acquired_iprd', v('acquired_iprd')], ['impairment_restructuring', v('impairment_restructuring')], ['other_expense', other < 0 ? -other : 0], ['income_tax', v('income_tax')], ['net_income', v('net_income')], ['other_income', other > 0 ? other : 0]];
-      if (r.other_opex != null && r.other_opex !== '') {
-        // 倒算出的其他营业费用为负数时是营业性收益（例如出售业务的收益），和其他收支净收益一样算作流入
-        const oo = v('other_opex');
-        items.splice(6, 0, ['other_opex', oo > 0 ? oo : 0]);
-        if (oo < 0) items[items.length - 1][1] += -oo;
+      if (!has(r, 'revenue') || !has(r, 'net_income')) return;
+      const v = (k) => Number(r[k] || 0), revenue = v('revenue');
+      // 正数是去向（流出），负数是流入：营业性收益、税项收益、税后单列收益
+      const flows = [];
+      for (const k of ['cost_of_sales', 'rnd', 'msa', 'acquired_iprd', 'impairment_restructuring', 'other_opex', 'income_tax']) if (has(r, k)) flows.push([k, v(k)]);
+      if (has(r, 'after_tax_items')) flows.push(['after_tax', -v('after_tax_items')]);
+      // 没有单列的其他收支：营收减去已列各项、所得税和净利润（含税后单列项目）的差额
+      const rest = revenue - flows.reduce((a, [, x]) => a + x, 0) - v('net_income');
+      flows.push(['other', rest]);
+      const items = [['revenue', revenue, 'in']];
+      const IN = { cost_of_sales: null, rnd: null, msa: null, acquired_iprd: null, impairment_restructuring: 'operating_gain', other_opex: 'operating_gain',
+        income_tax: 'tax_benefit', after_tax: 'after_tax_gain', other: 'other_income' };
+      const OUT = { after_tax: 'after_tax_loss', other: 'other_expense' };
+      let gain = 0;
+      for (const [k, x] of flows) {
+        if (Math.abs(x) < 0.05) continue;
+        if (x > 0) items.push([OUT[k] || k, x, 'out']);
+        else if (IN[k] === 'operating_gain') gain += -x;
+        else if (IN[k]) items.push([IN[k], -x, 'in']);
+        else items.push([k, x, 'out']);       // 成本费用为负（冲回）时照原值列，不当流入
       }
-      if (r.after_tax_items != null && r.after_tax_items !== '') items.push(['after_tax_items', v('after_tax_items')]);
-      items.forEach(([item, amount], order) => {
-        if (!['other_expense', 'other_income'].includes(item) && (r[item] == null || r[item] === '')) return;
-        out.push({ period, kind, item, order, amount: Math.round(amount * 10) / 10, share: revenue ? Math.round((amount / revenue) * 10000) / 10000 : null });
+      if (gain) items.push(['operating_gain', gain, 'in']);
+      const ni = v('net_income');
+      items.push(ni >= 0 ? ['net_income', ni, 'out'] : ['net_loss', -ni, 'in']);
+      items.forEach(([item, amount, dir], order) => {
+        out.push({ period, kind, item, dir, order, amount: Math.round(amount * 10) / 10, share: revenue ? Math.round((amount / revenue) * 10000) / 10000 : null });
       });
     };
     income_statement.forEach((r) => add(r.quarter, 'q', r));
@@ -337,7 +352,7 @@ dash.calc('bs_kpi', {
     const v = (r, k) => (r[k] == null || r[k] === '' ? null : Number(r[k]));
     const r4 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10000) / 10000);
     const r2 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 100) / 100);
-    const yi = (m) => (m == null ? null : Math.round(m / 10) / 10);
+    const yi = (m) => (m == null ? null : Math.round(m * 10) / 1000);   // 亿，留三位；页面显示时按统一规则取位
     const sub = (a, b) => (a == null || b == null ? null : a - b);
     const div = (a, b) => (a == null || !b ? null : a / b);
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);

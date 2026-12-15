@@ -114,6 +114,7 @@ def funding_rows(f, common):
         "doubt_past_form": ("%s %s" % (past.get("form", ""), past.get("date", ""))).strip() or None, "doubt_past_url": past.get("url"),
         "flags": " | ".join(f.get("flags") or []) or None,
         "mcap": md.get("mcap"), "mcap_ccy": md.get("ccy"), "mcap_how": md.get("mcap_how"), "mcap_rc": md.get("mcap_rc"),
+        "fx_rate": md.get("fx_rate"), "fx_date": md.get("fx_date"),
         "price": md.get("price"), "price_date": md.get("price_date"), "chg_1y": md.get("chg_1y"), "ev": md.get("ev"),
         "ev_to_rev": md.get("ev_to_rev"), "cash_to_mcap": md.get("cash_to_mcap"), "quote_source": md.get("source"),
         "quote_symbol": md.get("symbol"),
@@ -162,7 +163,11 @@ def drops(rows):
             d.update({"fd-burn": None, "fd-runway": None, "fd-tier": None})
         else:
             d["fd-self"] = None
+        # 只有半年报的公司（港股、A 股）没有“近四季”，平均按最近两个半年
+        if rows["funding"][0].get("half"):
+            d["fd-avg"] = "按最近两个半年平均"
     if not have_f:
+        d["fd-avg"] = None          # 卡片里的元素先删（apply_subs 按顺序找元素，整块删掉以后就找不到了）
         d.update({"funds": None, "fund-dt": None, "fund-dd": None})
     if not have_mk:
         d.update({"market": None, "mk-dt": None, "mk-dd": None})

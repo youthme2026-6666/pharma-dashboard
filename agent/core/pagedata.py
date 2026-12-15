@@ -194,6 +194,18 @@ def _canon_group(g, glossary_areas, spellings):
     return spellings.get(g.lower(), g)
 
 
+def member_words(member, name):
+    """同名收入项靠成员键区分时，读者看到的不能是 XBRL 风格的键：SubscriptionServicesVeevaVault（名字 Veeva Vault）
+    拆成词、去掉名字里已有的词，得到 “Subscription services”。拆不出新词时原样返回。"""
+    words = re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+", member or "")
+    have = {w.lower() for w in re.findall(r"[A-Za-z0-9]+", name or "")}
+    rest = [w for w in words if w.lower() not in have and w.lower() not in ("member", "segment")]
+    if not rest or not re.fullmatch(r"[A-Za-z0-9_]+", member or ""):
+        return member
+    text = " ".join(w if (w.isupper() and len(w) > 1) else w.lower() for w in rest)
+    return text[0].upper() + text[1:]
+
+
 def product_rows(segments, glossary_areas, names=None):
     """返回产品收入与分组顺序。沿用 quarter 列名，值为 2025Q1、2025H1 或 2025（全年）。"""
     rows = [r for r in segments if r.get("axis") == "product"
@@ -231,11 +243,16 @@ def product_rows(segments, glossary_areas, names=None):
         if key in seen:
             conflicts.add(name)
         seen.add(key)
+    suffixes = {}
     for m, info in latest.items():
         name, group = info["name"], info["group"]
         if name in conflicts:
-            suffix = group if group and len(groups[name, group]) == 1 else m
-            info["name"] = name + " · " + suffix
+            suffixes[m] = group if group and len(groups[name, group]) == 1 else member_words(m, name)
+    if len(set(suffixes.values())) < len(suffixes):     # 拆出来的词撞了，退回成员键
+        suffixes = {m: (latest[m]["group"] if latest[m]["group"] and len(groups[latest[m]["name"], latest[m]["group"]]) == 1 else m)
+                    for m in suffixes}
+    for m, suffix in suffixes.items():
+        latest[m]["name"] = latest[m]["name"] + " · " + suffix
     if names is not None:
         names.update({m: item["name"] for m, item in latest.items()})
     sums, area_of, last_q, tag = {}, {}, {}, {}

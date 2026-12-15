@@ -394,6 +394,7 @@
 | 截至日期、图例 | 控件 | — | 控件 | — | — | `fdasof` `fdlegend` | 总有 |
 | 分级规则 | 说明 | — | 文字 | — | — | `fdrules` | 总有 |
 | 自给说明 | 说明 | — | 文字 | — | — | — `data-co=fd-self` | 自给 |
+| 平均口径：半年报告的公司换成“按最近两个半年平均” | 说明 | — | 文字 | — | — | — `data-co=fd-avg` | 有资金数据 |
 | 可用资金：口径见资金层（agent/funding） | 主位置 | 可用资金 · 时点 | 数字行 | 亿{币种} | funding.liquidity | `fdnum.liquidity` `fdsub.liquidity` | 总有 |
 | 月消耗 | 主位置 | 月消耗 · 近四季 | 数字行 | 百万{币种} / 月 | funding.burn_4q | `fdnum.burn_4q` `fdunit.burn_4q` `fdsub.burn_4q` `data-co=fd-burn` | 非自给 |
 | 现金跑道 | 主位置 | 现金跑道 · 时点 | 数字行 | 个月 | funding.runway | `fdnum.runway` `fdunit.runway` `fdsub.runway` `data-co=fd-runway` | 非自给 |
@@ -403,7 +404,7 @@
 | 可用资金走势：非自给时画出按消耗推算的走向 | 主位置 | 可用资金 · 逐期 | 趋势图 | 亿{币种} | funding_series.liq | `fdchart` | 总有 |
 | 资金要点 | 主位置 | 持续经营、公司指引、期后到账、提醒 · 时点 | 文字 | 亿{币种} | funding.doubt_text、funding.guide_text、funding.post_text、funding.flags | `fdtext` | 总有 |
 
-可替换的文字（`data-co`）：`fd-burn` 月消耗卡；`fd-runway` 现金跑道卡；`fd-tier` 分级卡；`fd-self` 自给时的一句话
+可替换的文字（`data-co`）：`fd-burn` 月消耗卡；`fd-runway` 现金跑道卡；`fd-tier` 分级卡；`fd-self` 自给时的一句话；`fd-avg` 说明里的平均口径（季报：近四季；半年报：最近两个半年）
 
 ## 股价与估值 Share price and valuation
 
@@ -413,7 +414,7 @@
 |---|---|---|---|---|---|---|---|
 | 截至日期 | 控件 | — | 控件 | — | — | `mkasof` | 总有 |
 | 股本核对的说明 | 说明 | — | 文字 | — | — | — `data-co=mk-shares` | 美股季报 |
-| 市值 | 主位置 | 市值 · 时点 | 数字行 | 亿{币种} | funding.mcap | `mknum.mcap` `mkunit.mcap` | 总有 |
+| 市值：按报表币种，和企业价值同一币种；行情币种不同时副行写换算前的数、汇率和日期 | 主位置 | 市值 · 时点 | 数字行 | 亿{币种} | funding.mcap_rc、funding.mcap、funding.fx_rate | `mknum.mcap` `mkunit.mcap` `mksub.mcap` | 总有 |
 | 企业价值 | 主位置 | 企业价值 · 时点 | 数字行 | 亿{币种} | funding.ev | `mknum.ev` | 总有 |
 | 企业价值 / 营收 | 主位置 | 企业价值 / 营收 · 时点 | 数字行 | 倍 | funding.ev_to_rev | `mknum.ev_to_rev` | 总有 |
 | 现金 / 市值 | 主位置 | 现金 / 市值 · 时点 | 数字行 | % | funding.cash_to_mcap | `mknum.cash_to_mcap` | 总有 |
