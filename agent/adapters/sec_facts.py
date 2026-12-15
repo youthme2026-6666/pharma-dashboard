@@ -113,10 +113,15 @@ def alt_sti(pick):
 
 def alt_debt(pick):
     """按 DEBT_ALT_SETS 找债务：返回 (金额, [科目])；对上的那组没有一年内到期的部分时，单列的短期借款另加
-    （强生的“借款及应付票据”只记在 ShortTermBorrowings）。有流动部分时不加，以免重复。"""
+    （强生的“借款及应付票据”只记在 ShortTermBorrowings）。有流动部分时不加，以免重复。
+    只找到一年内到期的部分、找不到长期部分时不算对上，都对不上就是 (None, [])，页面写“—”。"""
     for group in DEBT_ALT_SETS:
         got = [(t, pick([t])) for t in group]
         got = [(t, r) for t, r in got if r is not None and r[0] is not None]
+        # 两个科目一组时（一年内到期 + 长期或合计），必须取到后一个：只取到一年内到期的部分，长期部分可能记在别的科目，
+        # 不能当成全部债务（Ionis 2026 年一年内到期的可转债还清后成了 0；德康 2025 年漏了 2028 年到期的可转债）
+        if got and len(group) > 1 and group[-1] not in {t for t, _ in got}:
+            continue
         if got:
             debt, tags = sum(r[0] for _, r in got), [t for t, _ in got]
             if "ShortTermBorrowings" not in tags and not any(t.endswith("Current") for t in tags):

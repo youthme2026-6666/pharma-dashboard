@@ -403,6 +403,17 @@ class SharedBalanceTags(unittest.TestCase):
         have = {"DebtSecuritiesCurrent": 523.399}
         self.assertEqual(F.alt_sti(pick), (523.399, "DebtSecuritiesCurrent"))
 
+    def test_alt_debt_needs_long_term_part(self):
+        from agent.adapters import sec_facts as F
+        pick = lambda have: (lambda tags: (have[tags[0]], "x") if tags[0] in have else None)  # noqa: E731
+        # Ionis 2026：一年内到期的可转债还清（0），长期部分记在别的科目：不能说没有债务
+        self.assertEqual(F.alt_debt(pick({"ConvertibleDebtCurrent": 0.0})), (None, []))
+        # 德康 2025：一年内到期的记在 ConvertibleNotesPayableCurrent，2028 年到期的记在 ConvertibleLongTermNotesPayable
+        self.assertEqual(F.alt_debt(pick({"ConvertibleNotesPayableCurrent": 1205.3, "ConvertibleLongTermNotesPayable": 1240.1})),
+                         (2445.4, ["ConvertibleNotesPayableCurrent", "ConvertibleLongTermNotesPayable"]))
+        # 只有长期部分照样算
+        self.assertEqual(F.alt_debt(pick({"ConvertibleDebtNoncurrent": 575.0})), (575.0, ["ConvertibleDebtNoncurrent"]))
+
     def test_page_never_shows_tag_names(self):
         for tag in set(C.STI_EXTRA) | {t for g in C.DEBT_SETS for t in g}:
             self.assertNotEqual(B.tag_zh(tag), "其他科目", tag)
