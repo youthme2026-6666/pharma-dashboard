@@ -186,6 +186,37 @@ def _quarters_cfo(cashflow, financing=None):
     return [q[k] for k in sorted(q)]
 
 
+def _debt_of(r):
+    d = _f(r.get("total_debt"))
+    return d if d is not None else _f(r.get("debt_alt"))
+
+
+def yi_text(m):
+    """百万 → 亿的文字，和页面同一个取位规则：不到 10 亿两位小数，其余一位。"""
+    v = m / 100
+    return "{:,.2f}".format(v) if abs(v) < 10 else "{:,.1f}".format(v)
+
+
+def debt_now(bal):
+    """最新一期的有息负债（百万）和说明。标准科目、备选科目都取不到时：一年内有过债务的写 None（页面“—”），
+    说明上一期的数，请看原文（Ionis 2026 年长期可转债记在没收的科目里，以前被当成 0）；一年内都没有债务科目的算 0。"""
+    b = bal[-1]
+    d = _debt_of(b)
+    if d is not None:
+        note = None
+        if _f(b.get("total_debt")) is None and d:
+            note = "债务取自%s" % "、".join(tag_zh(t) for t in b.get("debt_alt_tags") or [])
+        return d, note
+    end = _date(b["period_end"])
+    for r in reversed(bal[:-1]):
+        if (end - _date(r["period_end"])).days > 400:
+            break
+        p = _debt_of(r)
+        if p:
+            return None, "这一期申报里没找到债务科目（%s 有息负债 %s 亿），看原文" % (r["period_end"], yi_text(p))
+    return 0.0, None
+
+
 def sec_metrics(sec):
     bal = sorted([r for r in sec.get("balance") or [] if r.get("period_end")], key=lambda r: r["period_end"])
     if not bal:
@@ -259,11 +290,11 @@ def sec_metrics(sec):
                 l += _f(bb["sti_alt"])
         series.append({"end": r["period_end"], "fp": "%s%s" % (r["fiscal_year"], r["fiscal_period"]), "cfo": r1(_f(r["cfo"])),
                        "liq": r1(l), "equity_in": r1(f.get("equity_in")), "debt_in": r1(f.get("debt_in")), "rnd": r1(f.get("rnd"))})
+    debt, debt_note = debt_now(bal)
     return {
         "asof": b["period_end"], "source": b.get("source"), "currency": sec.get("currency", "USD"),
         "cash": r1(cash), "sti": r1(sti), "sti_note": sti_note, "lti": r1(lti), "lti_tag": b.get("lti_tag"), "liquidity": r1(liq),
-        "debt": r1(_f(b.get("total_debt")) if _f(b.get("total_debt")) is not None else (_f(b.get("debt_alt")) or 0.0)),
-        "debt_note": ("债务取自%s" % "、".join(tag_zh(t) for t in b.get("debt_alt_tags") or [])) if _f(b.get("total_debt")) is None and _f(b.get("debt_alt")) else None,
+        "debt": r1(debt), "debt_note": debt_note,
         "burn_q": r1(burn_q), "burn_4q": r1(burn_4q),
         "burn_q_period": last["period_end"] if last else None, "cfo_4q": r1(cfo4),
         "equity_in_4q": r1(eq4), "debt_in_4q": r1(debt4), "rnd_4q": r1(rnd4), "revenue_4q": r1(rev4),
@@ -509,7 +540,8 @@ def market(price, fx, m, co):
             if rate != 1.0:            # 页面上市值和企业价值都按报表币种写，副行注明换算前的数、汇率和日期
                 out["fx_rate"] = round(rate, 6)
                 out["fx_date"] = ((fx or {}).get("per_usd") or {}).get("date") or next((v.get("date") for k, v in (fx or {}).items() if k != "per_usd" and isinstance(v, dict)), None)
-            out["ev"] = r1(mc + (m.get("debt") or 0) - (m.get("liquidity") or 0))
+            # 债务不知道（这一期科目对不上）时企业价值也不算，不按 0 算
+            out["ev"] = r1(mc + m["debt"] - (m.get("liquidity") or 0)) if m.get("debt") is not None else None
             if m.get("liquidity") is not None and mc:
                 out["cash_to_mcap"] = r1(m["liquidity"] / mc * 100)
             if m.get("revenue_4q"):

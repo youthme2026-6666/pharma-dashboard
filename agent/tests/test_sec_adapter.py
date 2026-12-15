@@ -1198,3 +1198,28 @@ class TestIprdAllInQ4(unittest.TestCase):
         nine = self.vals(revenue=300.0, rnd=375.0, sga=75.0, acquired_iprd=None, operating_income=-300.0)
         q4 = {k: (fy[k] - nine[k] if fy[k] is not None and nine[k] is not None else None) for k in fy}
         self.assertFalse(F._iprd_all_in_q4(fy, nine, q4))
+
+
+class TestDebtLongTermPart(unittest.TestCase):
+    """有息负债：只取到一年内到期的部分时，不能当成全部债务。"""
+
+    def balance(self, tags):
+        def fact(val):
+            return {"end": "2026-09-30", "val": val, "accn": "a-1", "fy": 2026, "fp": "Q3", "form": "10-Q", "filed": "2026-11-05"}
+        tags = dict({"Assets": 3000e6, "AssetsCurrent": 2000e6, "CashAndCashEquivalentsAtCarryingValue": 500e6}, **tags)
+        cf = {"cik": 1, "entityName": "X", "facts": {"us-gaap": {t: {"label": "", "units": {"USD": [fact(v)]}} for t, v in tags.items()}}}
+        return F.balance_values(F.Mapper(F.Facts(cf), None), "2026-09-30", "latest")
+
+    def test_sarepta_long_term_debt_total(self):
+        # Sarepta 2026 年第三季度：LongTermDebtCurrent 1.58 亿，合计记在 LongTermDebt（含一年内到期部分）
+        b = self.balance({"LongTermDebtCurrent": 157.971e6, "LongTermDebt": 857.364e6})
+        self.assertAlmostEqual(b["total_debt"].v, 857.364)
+
+    def test_ionis_current_repaid(self):
+        # Ionis 2026：一年内到期的可转债还清（0），长期部分在没收的科目里：不知道，不是 0
+        self.assertIsNone(self.balance({"ConvertibleDebtCurrent": 0.0})["total_debt"])
+
+    def test_short_term_only_unchanged(self):
+        self.assertAlmostEqual(self.balance({"ShortTermBorrowings": 252.365e6})["total_debt"].v, 252.365)
+        b = self.balance({"LongTermDebtCurrent": 7e6, "LongTermDebtNoncurrent": 90e6})
+        self.assertAlmostEqual(b["total_debt"].v, 97.0)

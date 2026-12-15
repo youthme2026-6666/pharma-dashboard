@@ -547,12 +547,15 @@ def balance_values(m, end, vintage):
                     v = Value(r[0] / 1e6, [r[2]], [rounding_unit(r[0])])
                     cur = v if cur is None else cur + v
         nc = m.get("debt_noncurrent", key, vintage, accn)
-        if cur is not None or nc is not None:
+        alt = alt_debt(pick_same)[0] if nc is None else None
+        if cur is not None and nc is None and alt is not None and alt > cur.v + 0.5:
+            # 只取到一年内到期的部分，备选科目里有含长期部分的一组：用它（Sarepta 2026 年第三季度：LongTermDebt 含一年内到期部分）
+            out["total_debt"] = Value(alt, [accn], [rounding_unit(alt * 1e6)])
+        elif cur is not None or nc is not None:
             out["total_debt"] = (cur or Value(0.0)) + (nc or Value(0.0))
         else:
-            v, tags = alt_debt(pick_same)           # 和资金层同一口径
-            if v is not None:
-                out["total_debt"] = Value(v, [accn], [rounding_unit(v * 1e6)])
+            if alt is not None:                     # 和资金层同一口径
+                out["total_debt"] = Value(alt, [accn], [rounding_unit(alt * 1e6)])
     out["_accn"] = accn
     return out
 
