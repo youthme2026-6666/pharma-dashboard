@@ -3043,6 +3043,10 @@
    [
     "2026-12-14",
     90.63
+   ],
+   [
+    "2026-12-15",
+    90.74
    ]
   ],
   "history_symbol": "usBBIO.OQ",
@@ -3050,14 +3054,10 @@
    "200",
    "Bridgebio Pharma, Inc.",
    "BBIO.OQ",
+   "90.74",
    "90.63",
-   "89.86",
-   "90.14",
-   "3015322",
-   "0",
-   "0",
-   "91.47",
-   "100",
+   "91.84",
+   "1675373",
    "0",
    "0",
    "0",
@@ -3066,8 +3066,12 @@
    "0",
    "0",
    "0",
-   "92.80",
-   "200",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
    "0",
    "0",
    "0",
@@ -3077,44 +3081,44 @@
    "0",
    "0",
    "",
-   "2026-12-14 16:00:01",
-   "0.77",
-   "0.85",
-   "92.37",
-   "89.18",
+   "2026-12-15 11:18:13",
+   "0.11",
+   "0.13",
+   "91.84",
+   "90.00",
    "USD",
-   "3015322",
-   "275019707",
-   "1.55",
-   "-29.91",
+   "1675373",
+   "151359106",
+   "0.86",
+   "-29.85",
    "",
-   "-23.97",
+   "-24.01",
    "",
-   "3.55",
-   "158.04674",
-   "176.53821",
+   "2.03",
+   "158.24730",
+   "176.76223",
    "Bridgebio Pharma, Inc.",
-   "-3.03",
+   "-3.04",
    "93.42",
    "62.50",
-   "-100",
-   "-6.82",
+   "0",
+   "-6.83",
    "",
-   "176.53821",
-   "18.48",
-   "0.92",
+   "176.76223",
+   "18.63",
+   "2.40",
    "GP",
    "",
    "-35.81",
-   "1.70",
-   "15.74",
-   "36.05",
+   "5.60",
+   "17.30",
+   "36.29",
    "194800782",
    "174396404",
-   "1.86",
-   "-33.32",
+   "3.12",
+   "-33.36",
    "",
-   "91.21",
+   "90.34",
    "",
    "",
    "",
@@ -4310,6 +4314,7 @@
     "cfo": -160.635,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 1.07,
     "end": "2022-03-31",
     "equity_in": 0.0,
     "fp": "Q1",
@@ -4326,6 +4331,7 @@
     "cfo": -30.453,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0.056,
     "end": "2022-06-30",
     "equity_in": 0.0,
     "fp": "Q2",
@@ -4342,6 +4348,7 @@
     "cfo": -135.163,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 2.041,
     "end": "2022-09-30",
     "equity_in": 0.0,
     "fp": "Q3",
@@ -4358,6 +4365,7 @@
     "cfo": -93.243,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0.057,
     "end": "2022-12-31",
     "equity_in": 4.852,
     "fp": "Q4",
@@ -4373,6 +4381,7 @@
     "cfo": -144.322,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 2.002,
     "end": "2023-03-31",
     "equity_in": 143.016,
     "fp": "Q1",
@@ -4389,6 +4398,7 @@
     "cfo": -113.353,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0.119,
     "end": "2023-06-30",
     "equity_in": 1.033,
     "fp": "Q2",
@@ -4405,6 +4415,7 @@
     "cfo": -145.226,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 6.498,
     "end": "2023-09-30",
     "equity_in": 306.215,
     "fp": "Q3",
@@ -4421,6 +4432,7 @@
     "cfo": -124.819,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0.787,
     "end": "2023-12-31",
     "equity_in": -0.454,
     "fp": "Q4",
@@ -4436,6 +4448,7 @@
     "cfo": -219.537,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 2.901,
     "end": "2024-03-31",
     "equity_in": 315.254,
     "fp": "Q1",
@@ -4452,6 +4465,7 @@
     "cfo": 74.703,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 0.241,
     "end": "2024-06-30",
     "equity_in": -0.495,
     "fp": "Q2",
@@ -4468,6 +4482,7 @@
     "cfo": -180.566,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 2.168,
     "end": "2024-09-30",
     "equity_in": -0.018,
     "fp": "Q3",
@@ -4484,8 +4499,51 @@
     "cfo": -195.326,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 2.848,
     "end": "2024-12-31",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "bbio:ProceedsFromRoyaltyObligation（带维度）",
+      500.0
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfSecuredDebt（带维度）",
+      450.0
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfCommonStock",
+      314.741
+     ],
+     [
+      "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+      95.0
+     ],
+     [
+      "us-gaap:ProceedsFromSaleOfEquitySecuritiesFvNi",
+      63.229
+     ],
+     [
+      "us-gaap:ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital",
+      25.682
+     ],
+     [
+      "us-gaap:ProceedsFromStockPlans",
+      4.502
+     ],
+     [
+      "us-gaap:ProceedsFromStockOptionsExercised",
+      3.656
+     ],
+     [
+      "us-gaap:ProceedsFromConvertibleDebt（带维度）",
+      0.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsToMinorityShareholders",
+      0.0
+     ]
+    ],
     "fp": "Q4",
     "fy": 2024,
     "rnd": 130.35,
@@ -4499,8 +4557,31 @@
     "cfo": -199.235,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 5.758,
     "end": "2025-03-31",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromConvertibleDebt（带维度）",
+      575.0
+     ],
+     [
+      "us-gaap:ProceedsFromStockPlans",
+      3.237
+     ],
+     [
+      "us-gaap:ProceedsFromStockOptionsExercised",
+      2.521
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsToMinorityShareholders",
+      0.8
+     ],
+     [
+      "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+      0.0
+     ]
+    ],
     "fp": "Q1",
     "fy": 2025,
     "rnd": 111.431,
@@ -4515,8 +4596,35 @@
     "cfo": -80.681,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 7.159,
     "end": "2025-06-30",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromConvertibleDebt（带维度）",
+      575.0
+     ],
+     [
+      "bbio:ProceedsFromRoyaltyObligation",
+      300.0
+     ],
+     [
+      "us-gaap:ProceedsFromStockOptionsExercised",
+      9.68
+     ],
+     [
+      "us-gaap:ProceedsFromStockPlans",
+      3.237
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsToMinorityShareholders",
+      1.55
+     ],
+     [
+      "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+      0.0
+     ]
+    ],
     "fp": "Q2",
     "fy": 2025,
     "rnd": 111.231,
@@ -4531,8 +4639,43 @@
     "cfo": -109.574,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 8.02,
     "end": "2025-09-30",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromConvertibleDebt（带维度）",
+      575.0
+     ],
+     [
+      "bbio:ProceedsFromRoyaltyObligation",
+      300.0
+     ],
+     [
+      "us-gaap:ProceedsFromStockOptionsExercised",
+      14.523
+     ],
+     [
+      "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+      8.0
+     ],
+     [
+      "us-gaap:ProceedsFromStockPlans",
+      6.414
+     ],
+     [
+      "us-gaap:ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital",
+      2.302
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsToMinorityShareholders",
+      1.55
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfPreferredStockAndPreferenceStock",
+      0.0
+     ]
+    ],
     "fp": "Q3",
     "fy": 2025,
     "rnd": 112.874,
@@ -4547,8 +4690,51 @@
     "cfo": -56.42,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 13.212,
     "end": "2025-12-31",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromConvertibleDebt（带维度）",
+      575.0
+     ],
+     [
+      "us-gaap:ProceedsFromStockOptionsExercised",
+      27.735
+     ],
+     [
+      "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+      11.0
+     ],
+     [
+      "us-gaap:ProceedsFromStockPlans",
+      6.414
+     ],
+     [
+      "us-gaap:ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital",
+      2.302
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsToMinorityShareholders",
+      2.15
+     ],
+     [
+      "us-gaap:ProceedsFromSaleOfEquitySecuritiesFvNi",
+      0.0
+     ],
+     [
+      "bbio:ProceedsFromRoyaltyObligation（带维度）",
+      0.0
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfSecuredDebt（带维度）",
+      0.0
+     ],
+     [
+      "us-gaap:ProceedsFromIssuanceOfCommonStock",
+      0.0
+     ]
+    ],
     "fp": "Q4",
     "fy": 2025,
     "rnd": 116.417,
@@ -4562,8 +4748,31 @@
     "cfo": -197.279,
     "debt_in": 0.0,
     "derived": false,
+    "employee_in": 28.055,
     "end": "2026-03-31",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromStockOptionsExercised",
+      22.589
+     ],
+     [
+      "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+      10.0
+     ],
+     [
+      "us-gaap:ProceedsFromStockPlans",
+      5.466
+     ],
+     [
+      "us-gaap:ProceedsFromConvertibleDebt（带维度）",
+      0.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsToMinorityShareholders",
+      0.0
+     ]
+    ],
     "fp": "Q1",
     "fy": 2026,
     "rnd": 126.636,
@@ -4578,8 +4787,35 @@
     "cfo": -71.101,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 5.223,
     "end": "2026-06-30",
     "equity_in": 0.0,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+      39.6
+     ],
+     [
+      "us-gaap:ProceedsFromStockOptionsExercised",
+      27.812
+     ],
+     [
+      "us-gaap:ProceedsFromStockPlans",
+      5.466
+     ],
+     [
+      "us-gaap:ProceedsFromConvertibleDebt（带维度）",
+      0.0
+     ],
+     [
+      "bbio:ProceedsFromRoyaltyObligation",
+      0.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsToMinorityShareholders",
+      0.0
+     ]
+    ],
     "fp": "Q2",
     "fy": 2026,
     "rnd": 149.448,
@@ -4594,8 +4830,43 @@
     "cfo": -44.17,
     "debt_in": 0.0,
     "derived": true,
+    "employee_in": 10.162,
     "end": "2026-09-30",
     "equity_in": null,
+    "equity_seen": [
+     [
+      "us-gaap:ProceedsFromIssuanceOfPreferredStockAndPreferenceStock",
+      933.9
+     ],
+     [
+      "us-gaap:ProceedsFromSaleAndMaturityOfAvailableForSaleSecurities",
+      76.5
+     ],
+     [
+      "us-gaap:ProceedsFromStockOptionsExercised",
+      33.712
+     ],
+     [
+      "us-gaap:ProceedsFromStockPlans",
+      9.728
+     ],
+     [
+      "us-gaap:ProceedsFromEquityMethodInvestmentDividendsOrDistributionsReturnOfCapital",
+      0.0
+     ],
+     [
+      "us-gaap:ProceedsFromConvertibleDebt（带维度）",
+      0.0
+     ],
+     [
+      "bbio:ProceedsFromRoyaltyObligation",
+      0.0
+     ],
+     [
+      "us-gaap:ProceedsFromPaymentsToMinorityShareholders",
+      0.0
+     ]
+    ],
     "fp": "Q3",
     "fy": 2026,
     "rnd": 143.506,
@@ -4605,6 +4876,7 @@
   "financing_notes": [],
   "financing_tags": [
    "NetCashProvidedByUsedInFinancingActivities",
+   "ProceedsFromDebtNetOfIssuanceCosts",
    "ProceedsFromIssuanceOfCommonStock",
    "ProceedsFromIssuanceOfLongTermDebt",
    "ProceedsFromIssuanceOfPreferredStockAndPreferenceStock",
