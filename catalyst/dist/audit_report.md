@@ -1,11 +1,11 @@
 # 催化剂 · 静态排查报告
 
-读 `dist/catalysts.json`（数据截至 2026-12-14），每家公司、每个药、每个产品都过一遍；只报告，不改数据。
+读 `dist/catalysts.json`（数据截至 2026-12-15），每家公司、每个药、每个产品都过一遍；只报告，不改数据。
 
 | 归类 | 检查项 | 条数 |
 |---|---|---|
 | 材料没找到 | 三期 / 已申报药没有接下来的揭晓（`no_event`） | 20 |
-| 材料不全 | 财报产品对不上药（`prod_unlinked`） | 229 |
+| 材料不全 | 财报产品对不上药（`prod_unlinked`） | 227 |
 | 材料不全 | 药物库阶段落后（公司申报更靠后或已批准）（`phase_mismatch`） | 14 |
 | 计算 / 渲染 | 治疗方案混进药物清单（`regimen`） | 0 |
 | 计算 / 渲染 | 资产名残留商标符号或半个括号（`mark`） | 0 |
@@ -28,7 +28,7 @@
 - **MRNA Moderna**（1）：已申报药“流感/新冠联合疫苗”（mRNA-1083）没有接下来的读出、递交或审批 `#companies/c-mrna/d-a_m1083`
 - **3696.HK 英矽智能**（1）：III 期药“rentosertib”（ISM001-055）没有接下来的读出、递交或审批 `#companies/c-3696.hk/d-a_rentosertib`
 
-## 材料不全 · 财报产品对不上药（229）
+## 材料不全 · 财报产品对不上药（227）
 - **SNY 赛诺菲**（35）：Influenza, COVID-19 `#companies/c-sny/p-InfluenzaCOVID19`；Polio/pertussis/hib primary and boosters, incl. Heplisav-B `#companies/c-sny/p-PoliopertussishibprimaryandboostersinclHeplisavB`；Beyfortus `#companies/c-sny/p-Beyfortus`；Lantus `#companies/c-sny/p-Lantus`；Meningitis, travel and endemic `#companies/c-sny/p-Meningitistravelandendemic`；Toujeo `#companies/c-sny/p-Toujeo`；ALTUVIIIO `#companies/c-sny/p-ALTUVIIIO`；Fabrazyme `#companies/c-sny/p-Fabrazyme`；Plavix `#companies/c-sny/p-Plavix`；Lovenox `#companies/c-sny/p-Lovenox`；Cerezyme `#companies/c-sny/p-Cerezyme`；Alprolix `#companies/c-sny/p-Alprolix`…
 - **MRK 默沙东**（28）：Livestock `#companies/c-mrk/p-Livestock`；Keytruda Qlex `#companies/c-mrk/p-KeytrudaQlex`；ProQuad/M-M-R II/Varivax `#companies/c-mrk/p-ProQuadMMRIIVarivax`；Companion Animal `#companies/c-mrk/p-CompanionAnimal`；Alliance revenue - Lynparza `#companies/c-mrk/p-AlliancerevenueLynparza`；Prevymis `#companies/c-mrk/p-Prevymis`；Welireg `#companies/c-mrk/p-Welireg`；Alliance revenue - Lenvima `#companies/c-mrk/p-Lenvima`；RotaTeq `#companies/c-mrk/p-Rotateq`；Vaxneuvance `#companies/c-mrk/p-Vaxneuvance`；Janumet `#companies/c-mrk/p-Janumet`；Enflonsia `#companies/c-mrk/p-Enflonsia`…
 - **GSK GSK**（25）：Trelegy Ellipta `#companies/c-gsk/p-TrelegyEllipta`；Tivicay `#companies/c-gsk/p-Tivicay`；Relvar/Breo Ellipta `#companies/c-gsk/p-RelvarBreoEllipta`；Boostrix `#companies/c-gsk/p-Boostrix`；Triumeq `#companies/c-gsk/p-Triumeq`；Seretide/Advair `#companies/c-gsk/p-SeretideAdvair`；Menveo `#companies/c-gsk/p-Menveo`；Hepatitis `#companies/c-gsk/p-Hepatitis`；Fluarix, FluLaval `#companies/c-gsk/p-FluarixFluLaval`；Juluca `#companies/c-gsk/p-Juluca`；Infanrix, Pediarix `#companies/c-gsk/p-InfanrixPediarix`；Rotarix `#companies/c-gsk/p-Rotarix`…
@@ -48,9 +48,7 @@
 - **EXEL Exelixis**（2）：CABOMETYX `#companies/c-exel/p-Cabometyx`；COMETRIQ `#companies/c-exel/p-Cometriq`
 - **6160.HK 百济神州**（2）：百悦泽 `#companies/c-6160.hk/p-BRUKINSA`；BAITUOWEI `#companies/c-6160.hk/p-BAITUOWEI`
 - **MRNA Moderna**（2）：COVID(1) `#companies/c-mrna/p-COVID19`；RSV `#companies/c-mrna/p-RSV`
-- **REGN 再生元**（1）：Net product sales `#companies/c-regn/p-Product`
 - **SRPT Sarepta**（1）：PMO Products `#companies/c-srpt/p-PmoProducts`
-- **9926.HK 康方生物**（1）：Commercial sales `#companies/c-9926.hk/p-CommercialSales`
 - **1801.HK 信达生物**（1）：药品销售收入 `#companies/c-1801.hk/p-SalesOfPharmaceuticalProducts`
 - **600276.SH 恒瑞医药**（1）：抗肿瘤创新药 `#companies/c-600276.sh/p-InnovativeOncology`
 - **1530.HK 三生制药**（1）：生物制药销售 `#companies/c-1530.hk/p-SaleOfBiopharmaceuticals`
