@@ -36,6 +36,8 @@ const DEFAULTS = { tv: byProduct ? 'series' : areaView, tm: 'total', tg: annualO
   cv: CO.product_mode === null ? 'region' : byProduct ? 'product' : areaView, rg: 'Total Revenue', hm: 'rev', hg: annualOnly ? 'y' : 'q', hs: CO.id ? 'all' : 'top', cmp: 'yoy', et: '全部', bsv: 'assets', bg: 'q' };
 const flowName = (k) => (FLOW[k] ? FLOW[k][0] : GLOSS?.terms?.[k]?.zh || k);
 const flowColor = (k) => (FLOW[k] ? FLOW[k][1] : 7);
+// 流入项的名字：成本费用为负（冲回）时按流入列，名字后面注明
+const inName = (k) => (['cost_of_sales', 'rnd', 'msa', 'acquired_iprd'].includes(k) ? flowName(k) + '（冲回）' : flowName(k));
 const FLOW = { cost_of_sales: ['营业成本', 4], rnd: ['研发', 1], msa: [lbl('flow_msa', '销售及管理'), 2], acquired_iprd: ['外购在研项目', 3], impairment_restructuring: ['减值与重组', 6], other_opex: ['其他营业费用', 6], other_expense: ['其他净支出', 7], income_tax: ['所得税', 5], net_income: ['净利润', 0], after_tax_loss: ['税后单列损失', 7] };
 const PRV_KEYS = [['volume', '销量', 0], ['price', '价格', 3], ['rate', '汇率', 6]];
 // 主要产品门槛按最近四季、两个半年或一个全年计算；全部视图保留历史产品和小额项目。
@@ -917,13 +919,13 @@ dash.draw('flow', (el) => {
   ins.forEach((r) => {
     const row = make('div', 'ly-flowrow');
     const sw = make('span', 'ly-sw ly-sw-in');
-    row.append(sw, withEn(make('span', 'ly-flowname', '＋ ' + flowName(r.item)), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.share))));
+    row.append(sw, withEn(make('span', 'ly-flowname', '＋ ' + inName(r.item)), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.share))));
     legend.append(row);
   });
   el.append(legend);
   const notes = [];
   if (!rows.some((r) => r.item === 'income_tax' || r.item === 'tax_benefit')) notes.push('本期所得税尚无数据，图中仅列已有项目');
-  if (ins.length) notes.push(`各项去向合计 = 营收 + ${ins.map((r) => flowName(r.item) + ' ' + yiText(Number(r.amount)) + ' 亿' + CUR).join(' + ')}，所以超出营收（竖线右侧的斜纹部分）。`);
+  if (ins.length) notes.push(`各项去向合计 = 营收 + ${ins.map((r) => inName(r.item) + ' ' + yiText(Number(r.amount)) + ' 亿' + CUR).join(' + ')}，所以超出营收（竖线右侧的斜纹部分）。`);
   if (rows.some((r) => r.item === 'other_expense' || r.item === 'other_income')) notes.push('其他净支出 / 其他净收益是营收减去图中已列各项、所得税和净利润后的差额，即利润表里没有单列的其余收支。');
   if (notes.length) el.append(make('p', 'ly-flownote', notes.join(' ')));
 });
@@ -2379,7 +2381,7 @@ dash.draw('mksub', (el) => {
   const f = fund();
   if (!f || f.mcap_rc == null || !f.fx_rate) return el.replaceChildren();
   const c = CCY_ZH[f.mcap_ccy] || f.mcap_ccy || '';
-  const rate = f.fx_rate >= 1 ? `1 ${c} = ${LOC.format(',.4~f')(f.fx_rate)} ${CUR}` : `1 ${CUR} = ${LOC.format(',.4~f')(1 / f.fx_rate)} ${c}`;
+  const rate = f.fx_rate >= 1 ? `1 ${c} = ${LOC.format(',.2f')(f.fx_rate)} ${CUR}` : `1 ${CUR} = ${LOC.format(',.2f')(1 / f.fx_rate)} ${c}`;
   el.replaceChildren(document.createTextNode(`行情 ${fYs(f.mcap / 100)} 亿${c} · ${rate}（欧洲央行${f.fx_date ? ' ' + f.fx_date : ''}）`));
 });
 dash.draw('pxchart', (el) => {

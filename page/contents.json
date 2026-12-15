@@ -7,7 +7,7 @@
     "运行 python3 -m agent.core.page_contents 重新生成本文件，再跑全部测试；发布前 master/check_site.py 逐家核对出现条件。"
   ],
   "formats": {
-    "金额": "亿{币种}。核心指标、收入、资产负债一位小数（app.js 的 fYi）；现金流量、资金、估值不到 10 亿时两位小数（fYs），照顾小公司；月消耗用百万{币种} / 月，一位小数",
+    "金额": "亿{币种}。全页一个取位规则（app.js 的 fYi，fYs 是它的别名）：不到 10 亿两位小数，其余一位；计算里不先取整，只在显示时取位一次（核心指标和报表的同一个数位数相同）。坐标轴刻度一位（fYi1）。月消耗用百万{币种} / 月，一位小数。汇率两位",
     "比率": "%，一位小数（fPct）；现金 / 市值取整",
     "比率的变化": "百分点，带正负号、一位小数（fPP）",
     "同比": "带正负号的 %，一位小数（fSPct）",
@@ -208,7 +208,7 @@
       "items": [
         {"id": "flow.label", "name": "期间标签", "role": "control", "form": "control", "draws": ["qtext.view"]},
         {"id": "flow.iprd_note", "name": "外购在研的说明", "role": "note", "form": "text", "draws": [], "co": "flow-iprd", "when": "有外购在研"},
-        {"id": "flow.chart", "name": "营收去向", "role": "primary", "measure": "营收去向", "grain": ["当期"], "form": "flow", "unit": "亿{币种}、%", "data": ["cost_flow（revenue、cost_of_sales、rnd、msa、acquired_iprd、impairment_restructuring、other、income_tax、net_income）"], "draws": ["flow"], "refs": [{"view": ["研发投入", "当期"], "of": "kpis.rnd"}, {"view": ["净利润", "当期"], "of": "kpis.net_income"}]}
+        {"id": "flow.chart", "name": "营收去向", "role": "primary", "measure": "营收去向", "grain": ["当期"], "form": "flow", "unit": "亿{币种}、%", "data": ["cost_flow（revenue、cost_of_sales、rnd、msa、acquired_iprd、impairment_restructuring、other_opex、income_tax、other_expense / other_income、after_tax_*、net_income / net_loss；dir 分去向 out 和流入 in）"], "draws": ["flow"], "note": "逐期加平：去向合计 = 营收 + 流入（其他净收益、税项收益、营业性收益、税后单列收益、净亏损、成本费用冲回），流入在图例里带“＋”单列", "refs": [{"view": ["研发投入", "当期"], "of": "kpis.rnd"}, {"view": ["净利润", "当期"], "of": "kpis.net_income"}]}
       ]
     },
     {

@@ -55,7 +55,7 @@
 
 | 什么数 | 怎么写 |
 |---|---|
-| 金额 | 亿{币种}。核心指标、收入、资产负债一位小数（app.js 的 fYi）；现金流量、资金、估值不到 10 亿时两位小数（fYs），照顾小公司；月消耗用百万{币种} / 月，一位小数 |
+| 金额 | 亿{币种}。全页一个取位规则（app.js 的 fYi，fYs 是它的别名）：不到 10 亿两位小数，其余一位；计算里不先取整，只在显示时取位一次（核心指标和报表的同一个数位数相同）。坐标轴刻度一位（fYi1）。月消耗用百万{币种} / 月，一位小数。汇率两位 |
 | 比率 | %，一位小数（fPct）；现金 / 市值取整 |
 | 比率的变化 | 百分点，带正负号、一位小数（fPP） |
 | 同比 | 带正负号的 %，一位小数（fSPct） |
@@ -313,7 +313,7 @@
 |---|---|---|---|---|---|---|---|
 | 期间标签 | 控件 | — | 控件 | — | — | `qtext.view` | 总有 |
 | 外购在研的说明 | 说明 | — | 文字 | — | — | — `data-co=flow-iprd` | 有外购在研 |
-| 营收去向 | 主位置 | 营收去向 · 当期（引用 研发投入 的研发投入）（引用 净利润 的净利润） | 流向图 | 亿{币种}、% | cost_flow（revenue、cost_of_sales、rnd、msa、acquired_iprd、impairment_restructuring、other、income_tax、net_income） | `flow` | 总有 |
+| 营收去向：逐期加平：去向合计 = 营收 + 流入（其他净收益、税项收益、营业性收益、税后单列收益、净亏损、成本费用冲回），流入在图例里带“＋”单列 | 主位置 | 营收去向 · 当期（引用 研发投入 的研发投入）（引用 净利润 的净利润） | 流向图 | 亿{币种}、% | cost_flow（revenue、cost_of_sales、rnd、msa、acquired_iprd、impairment_restructuring、other_opex、income_tax、other_expense / other_income、after_tax_*、net_income / net_loss；dir 分去向 out 和流入 in） | `flow` | 总有 |
 
 可替换的文字（`data-co`）：`flow-iprd` 说明里讲外购在研项目的一句
 

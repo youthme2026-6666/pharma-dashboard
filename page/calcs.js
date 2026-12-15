@@ -10,7 +10,7 @@ dash.calc('kpi', {
     const num = (v) => (v === '' || v == null ? null : Number(v));
     const pick = (r) => (r ? { revenue: num(r.revenue), gross: num(r.gross_margin), rnd: num(r.rnd), op: num(r.operating_income), ni: num(r.net_income), eps: num(r.eps_diluted), epsNg: num(r.ng_eps_diluted), iprd: num(r.acquired_iprd) } : null);
     const r4 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10000) / 10000);
-    const yi = (m) => (m == null ? null : Math.round(m * 10) / 1000);   // 亿，留三位；页面显示时按统一规则取位
+    const yi = (m) => (m == null ? null : m / 100);   // 亿，不先取整：页面显示时按统一规则取位一次（先取整再取位会和报表差一位）
     const ratio = (a, b) => (a == null || !b ? null : a / b);
     const growth = (a, b) => (a == null || b == null || b <= 0 ? null : r4(a / b - 1));
     const diff = (a, b) => (a == null || b == null ? null : Math.round((a - b) * 1000) / 10);
@@ -174,7 +174,7 @@ dash.calc('product_metrics', {
         const row = { period, kind, months, quarters: months / 3, total, revenue, partial,
           us: g.split ? amount(g.us) : null, intl: g.split ? amount(g.intl) : null, share: ratio(total, revenue),
           delta: base == null ? null : amount(total - base), yoy: rate(total, base), qoq: last ? rate(total, last.total) : null };
-        if (g.level === 'product') Object.assign(row, { product: g.name, area: g.area, total_yi: Math.round(total * 10) / 1000, kind: [...g.kinds][0] || '' });
+        if (g.level === 'product') Object.assign(row, { product: g.name, area: g.area, total_yi: total / 100, kind: [...g.kinds][0] || '' });
         else if (g.level === 'area') row.area = g.area;
         else Object.assign(row, { series: g.name, rank: g.rank });
         result.push(row);
@@ -229,7 +229,7 @@ dash.calc('mix_p', {
       const total = focus.length ? focus.reduce((v, r) => v + r.total, 0) : null;
       const us = here.every((r) => r.us != null) ? here.reduce((v, r) => v + r.us, 0) : usRev.get(period);
       const ratio = (v) => (v == null || !(revenue > 0) ? null : Math.round(v / revenue * 10000) / 10000);
-      const yi = total == null ? null : Math.round(total * 10) / 1000, share = ratio(total);
+      const yi = total == null ? null : total / 100, share = ratio(total);
       return { period, kind, us_share: ratio(us), tirz_yi: yi, tirz_share: share, focus_name: lilly ? '替尔泊肽' : focus.length ? focus[0].product : null, focus_yi: yi, focus_share: share };
     });
   },
@@ -291,7 +291,7 @@ dash.calc('cost_flow', {
         if (x > 0) items.push([OUT[k] || k, x, 'out']);
         else if (IN[k] === 'operating_gain') gain += -x;
         else if (IN[k]) items.push([IN[k], -x, 'in']);
-        else items.push([k, x, 'out']);       // 成本费用为负（冲回）时照原值列，不当流入
+        else items.push([k, -x, 'in']);       // 成本费用为负（冲回、补偿大于支出）：按流入列，图上才加得平
       }
       if (gain) items.push(['operating_gain', gain, 'in']);
       const ni = v('net_income');
@@ -352,7 +352,7 @@ dash.calc('bs_kpi', {
     const v = (r, k) => (r[k] == null || r[k] === '' ? null : Number(r[k]));
     const r4 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10000) / 10000);
     const r2 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 100) / 100);
-    const yi = (m) => (m == null ? null : Math.round(m * 10) / 1000);   // 亿，留三位；页面显示时按统一规则取位
+    const yi = (m) => (m == null ? null : m / 100);   // 亿，不先取整：页面显示时按统一规则取位一次（先取整再取位会和报表差一位）
     const sub = (a, b) => (a == null || b == null ? null : a - b);
     const div = (a, b) => (a == null || !b ? null : a / b);
     const lastYear = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
