@@ -451,3 +451,20 @@ class DebtNow(unittest.TestCase):
         self.assertEqual(d, 98.273)
         self.assertTrue(note.startswith("债务取自"))
         self.assertEqual(B.debt_now([self.row("2026-06-30", total=0.0)]), (0.0, None))
+
+
+class UnknownDebtMarket(unittest.TestCase):
+    """债务不知道时：企业价值和企业价值 / 营收都不算，不报错。"""
+    def test_ev_none(self):
+        qf = [""] * 50
+        qf[3], qf[30], qf[45] = "6.1", "20260903161000", "116.48"
+        price = {"source": "腾讯行情", "symbol": "hk00853", "history": [["2026-09-03", 6.1]], "quote_fields": qf}
+        m = {"currency": "HKD", "debt": None, "liquidity": 100.0, "revenue_4q": 50.0}
+        mk = B.market(price, {}, m, {"market": "hk", "quote": "hk00853"})
+        self.assertIn("mcap", mk)
+        self.assertIsNone(mk.get("ev"))
+        self.assertIsNone(mk.get("ev_to_rev"))
+        m["debt"] = 0.0
+        mk = B.market(price, {}, m, {"market": "hk", "quote": "hk00853"})
+        self.assertIsNotNone(mk.get("ev"))
+        self.assertIsNotNone(mk.get("ev_to_rev"))

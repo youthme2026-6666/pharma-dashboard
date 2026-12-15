@@ -545,7 +545,7 @@ def market(price, fx, m, co):
             if m.get("liquidity") is not None and mc:
                 out["cash_to_mcap"] = r1(m["liquidity"] / mc * 100)
             if m.get("revenue_4q"):
-                out["ev_to_rev"] = r1(out["ev"] / m["revenue_4q"], 2) if m["revenue_4q"] > 0 else None
+                out["ev_to_rev"] = r1(out["ev"] / m["revenue_4q"], 2) if out["ev"] is not None and m["revenue_4q"] > 0 else None
     return out
 
 
