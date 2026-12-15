@@ -352,6 +352,39 @@ class CustomEquity(unittest.TestCase):
         C.fill_custom_equity(v, lambda *a: self.fail("不该读申报"), [], "2026")
 
 
+class DimensionEquity(unittest.TestCase):
+    """标准股权科目只按维度分项列时（companyfacts 里没有合计），同一科目、同一维度的各成员相加。"""
+    def ctx(self, cid, members):
+        dims = "".join('<xbrldi:explicitMember dimension="%s">%s</xbrldi:explicitMember>' % m for m in members)
+        seg = "<xbrli:segment>%s</xbrli:segment>" % dims if members else ""
+        return ('<xbrli:context id="%s"><xbrli:entity><xbrli:identifier scheme="x">1</xbrli:identifier>%s</xbrli:entity>'
+                '<xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-06-30</xbrli:endDate></xbrli:period></xbrli:context>'
+                % (cid, seg))
+
+    def test_sum_members_of_one_axis(self):
+        axis = "us-gaap:SubsidiarySaleOfStockAxis"
+        html = (self.ctx("atm", [(axis, "mlys:AtTheMarketMember")]) + self.ctx("pub", [(axis, "mlys:PublicOfferingMember")]) +
+                self.ctx("two", [(axis, "mlys:PublicOfferingMember"), ("us-gaap:ClassOfStockAxis", "us-gaap:CommonStockMember")]) +
+                self.ctx("cls", [("us-gaap:ClassOfStockAxis", "us-gaap:CommonStockMember")]))
+        num = lambda c, v: '<ix:nonFraction name="us-gaap:ProceedsFromIssuanceOfCommonStock" contextRef="%s" scale="6">%s</ix:nonFraction>' % (c, v)  # noqa: E731
+        html += num("atm", "20.2") + num("pub", "150") + num("two", "999") + num("cls", "170.2")
+        self.assertEqual(C.ix_dimension_equity(html, "2026-01-01", "2026-06-30"),
+                         [("ProceedsFromIssuanceOfCommonStock / SubsidiarySaleOfStockAxis", 170.2),
+                          ("ProceedsFromIssuanceOfCommonStock / ClassOfStockAxis", 170.2)])
+
+    def test_fill_takes_one_dimension_within_gap(self):
+        v = {"H1": {"_accn": "a", "_start": "2026-01-01", "_end": "2026-06-30", "cff": 280.0, "debt_in": 97.5,
+                    "equity_in": 0.0, "employee_in": 8.0, "_eq_tags": []}}
+        got = {"hits": [], "dims": [("ProceedsFromIssuanceOfCommonStock / SubsidiarySaleOfStockAxis", 170.2),
+                                    ("ProceedsFromIssuanceOfCommonStock / ClassOfStockAxis", 170.2)]}
+        C.fill_custom_equity(v, lambda *a: got, [], "2026")
+        self.assertEqual(v["H1"]["equity_in"], 170.2)          # 两个维度是同一笔钱，只取一个
+        # 扣掉员工行权后缺口不到 25 百万：不去读申报
+        v = {"H1": {"_accn": "a", "_start": "2026-01-01", "_end": "2026-06-30", "cff": 120.0, "debt_in": 0.0,
+                    "equity_in": 0.0, "employee_in": 110.0, "_eq_tags": []}}
+        C.fill_custom_equity(v, lambda *a: self.fail("不该读申报"), [], "2026")
+
+
 class SharedBalanceTags(unittest.TestCase):
     """短期投资、债务的备选科目：看板的资产负债表和资金层用同一套。"""
     def test_same_lists(self):

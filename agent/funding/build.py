@@ -222,11 +222,13 @@ def sec_metrics(sec):
     # companyfacts 里没有）申报的增发或借款。自给的大公司不提示（发债、商业票据多，这一项不是看点）
     cff4 = sum(_f(r.get("cff")) or 0 for r in fin4) if fin4 and all(r.get("cff") is not None for r in fin4) else None
     eq_missing = None
+    emp4 = sum(r.get("employee_in") or 0 for r in fin4) if fin4 else 0.0
     if cff4 is not None and not eq_unknown and cfo4 is not None and cfo4 < 0:
-        gap = cff4 - (eq4 or 0) - (debt4 or 0)
+        gap = cff4 - (eq4 or 0) - (debt4 or 0) - emp4        # 员工期权行权等不是融资，先扣掉
         if gap > max(50.0, 0.1 * (liq or 0)):
-            eq_missing = ("近四季融资活动现金流净额 %.0f 百万，比认出的股权融资 %.0f + 借款 %.0f 多 %.0f：有融资流入没认出"
-                          "（增发或借款用了别的科目），近四季股权融资可能偏少，看原文" % (cff4, eq4 or 0, debt4 or 0, gap))
+            eq_missing = ("近四季融资活动现金流净额 %.0f 百万，比认出的股权融资 %.0f + 借款 %.0f%s 多 %.0f：有融资流入没认出"
+                          "（增发或借款用了别的科目），近四季股权融资可能偏少，看原文" % (
+                              cff4, eq4 or 0, debt4 or 0, " + 员工行权 %.0f" % emp4 if emp4 else "", gap))
     rnd4 = sum(r.get("rnd") or 0 for r in fin4) if len(fin4) == 4 and all(r.get("rnd") is not None for r in fin4) else None
     inc = [r for r in sec.get("income") or [] if str(r.get("months")) == "3"]
     inc = sorted(inc, key=lambda r: r["period_end"])[-4:]
