@@ -1,0 +1,386 @@
+{
+  "about": "公司页（page/index.html，礼来为模板，其他公司按 agent/core/pagedata.py 替换）每一项内容放在哪个板块、哪个模块、用哪些数据字段、用什么形式展示，在什么公司出现。规则：同一个量、同一粒度只有一个主位置；能看出同一趋势的也算同一个量；按产品拆的只放在「产品」板块。往前台加内容之前先查这里，已有就不再加。agent/tests/test_page_contents.py 核对清单和页面模板，master/check_site.py 在发布前逐家核对出现条件；新出现的重复、放错板块、条件不符都会拦下。现有页面还没清掉的问题登记在 debts（还欠的），按计划清掉一条删一条，只能减少。",
+  "before_adding": [
+    "先在下面“量的索引”里找要加的数：已经有主位置的，或者已经有能看出同一趋势的（核心指标的小折线也算），不再往前台加；需要时写“见「模块名」”或做链接。",
+    "确实是新内容：想清楚它是什么量、什么粒度（当期、逐期、时点，按什么维度拆）、放在哪个板块（按产品拆的只能放「产品」板块）、用哪种展现形式，在 page/contents.json 对应模块下登记一项（id、名字、角色、量、粒度、形式、单位、数据字段、页面元素、出现条件）。",
+    "只对部分公司成立的内容（外购在研、季度、美股季报、药名等）写出现条件，并在 pagedata.card_subs、funds.drops 或页面的 data-co 替换里实现；不放“—”和“暂未收录”的空卡片。",
+    "运行 python3 -m agent.core.page_contents 重新生成本文件，再跑全部测试；发布前 master/check_site.py 逐家核对出现条件。"
+  ],
+  "formats": {
+    "金额": "亿{币种}。核心指标、收入、资产负债一位小数（app.js 的 fYi）；现金流量、资金、估值不到 10 亿时两位小数（fYs），照顾小公司；月消耗用百万{币种} / 月，一位小数",
+    "比率": "%，一位小数（fPct）；现金 / 市值取整",
+    "比率的变化": "百分点，带正负号、一位小数（fPP）",
+    "同比": "带正负号的 %，一位小数（fSPct）",
+    "倍数": "两位小数（fRatio），如企业价值 / 营收、流动比率",
+    "现金跑道": "整月，超过 120 个月写 120+",
+    "期间": "季度写“2026 年第 3 季度”，半年写“2026 年上半年”，全年写“2026 年全年”（app.js 的 perName）；时点数写截至日期",
+    "中英": "指标、报表行、图例中英对照，英文取自 agent/glossary.json"
+  },
+  "roles": {
+    "primary": {"zh": "主位置", "rule": "这个量在这个粒度上唯一出现的地方。别处需要时写“见「模块名」”，不再画一遍。"},
+    "summary": {"zh": "摘要", "rule": "页头一句话，复述某个主位置的一个数；必须用 of 写明复述哪一项。整页最多一条。核心指标卡的小折线另用 trend_of 写明它复述哪一项的走势。"},
+    "detail": {"zh": "详情", "rule": "点选某一项后展开这一项（选中的产品、相关事件），可以复述它在主位置的数，不列别的项；必须用 of 写明。"},
+    "source": {"zh": "原表", "rule": "公司原表的科目逐期列示，供核对和下钻。默认显示的科目（default）和快捷按钮（shortcuts）不能是别处已经画了走势的量；选项（offers）不放产品和收入拆分（它们分别在「产品」板块和「公司营收」板块）。"},
+    "note": {"zh": "说明", "rule": "口径、来源、期间、覆盖范围；不写本模块以外的数。"},
+    "control": {"zh": "控件", "rule": "选择期间、维度、图例、下载、标签；不含数据。控件里显示了数（shows）算问题。"},
+    "ref": {"zh": "引用", "rule": "构成图或副行里用到别处主位置的数（例如营收去向里的研发、净利润）：用 refs 写明引用哪一项；两处必须读同一个算好的数，不各算各的。"}
+  },
+  "forms": {
+    "kpi": {"zh": "指标卡", "rule": "一张卡一个当期数，配与上年同期的比较和近几期小走势；只放在「核心指标」。"},
+    "figures": {"zh": "数字行", "rule": "模块顶部的几个当期数或时点数，每个配同比或一句来源。"},
+    "trend": {"zh": "趋势图", "rule": "同一个量按期间排开，季度、年度可切换。"},
+    "composition": {"zh": "构成图", "rule": "某一期的组成（环形图加列表，列表写金额、占比、同比）；余额项（其他、差额、合计）排最后，不当主要收入项。"},
+    "treemap": {"zh": "版图", "rule": "面积表示大小、按组归类的方块图；点方块打开详情，不另列金额表。"},
+    "heatmap": {"zh": "热力图", "rule": "项目×期间的格子（金额或同比）。"},
+    "flow": {"zh": "流向图", "rule": "营收流向成本、费用、税和利润；各项金额与核心指标同源、同一个数。"},
+    "split": {"zh": "拆分图", "rule": "收入变动拆成价格、汇率、销量，单位百分点。"},
+    "table": {"zh": "原表", "rule": "科目×期间的表，按公司披露的原始科目。"},
+    "list": {"zh": "列表", "rule": "逐条列出，带日期和原文链接。"},
+    "text": {"zh": "文字", "rule": "句子或注释；提到别的模块用“见「模块名」”。"},
+    "control": {"zh": "控件", "rule": "选择器、图例、按钮、标签。"}
+  },
+  "conditions": {
+    "总有": "每家公司都有",
+    "有营收": "最近四期利润表里有正营收（pagedata.card_subs 的 has_revenue）",
+    "有收入构成": "有任一维度的收入拆分（has_mix）",
+    "有价量拆分": "有价格、汇率、销量拆分（has_prv）",
+    "有产品收入": "有分产品收入（has_products）",
+    "有现金流量表": "有现金流量表数据（funds.drops 看 cash_flow）",
+    "有资金数据": "资金层有这家公司（funds.drops 看 funding）",
+    "有市值": "资金层有市值（funds.drops 看 funding 的 mcap）",
+    "非自给": "近一季或近四季经营现金流为负（funding 的 self_funded 为假）",
+    "自给": "近一季和近四季经营现金流都为正（funding 的 self_funded）",
+    "有外购在研": "利润表里有外购在研项目费用（acquired_iprd）这一行（最近 8 期有披露值）",
+    "季度报告": "按季度报告（period_mode 为 q）",
+    "半年报告": "只有半年报和年报（period_mode 为 h）",
+    "美股季报": "向 SEC 交 10-Q / 10-K 的美国公司（pagedata._source_key 为 sec，或礼来）",
+    "外国发行人": "向 SEC 交 20-F / 6-K 的外国公司（_source_key 为 sec_foreign、sec_foreign_us、sec_release）",
+    "港股": "数据来自港交所披露易（companies/registry.json 的 source 为 hkex）",
+    "A股": "数据来自巨潮（source 为 cninfo）",
+    "药企": "公司分类是药企（big_pharma_us、big_pharma_eu、biotech_us、china_innovative、gene_rare、rna、cell_therapy）",
+    "器械": "公司分类是器械（devices）",
+    "CRO与工具": "公司分类是 CRO、CDMO 与研发工具（supply_chain）",
+    "计算": "公司分类是计算与数据（computing）"
+  },
+  "sections": [
+    {"id": "revenue", "name": "公司营收", "en": "Revenue", "about": "营收，以及公司自己怎么拆：分部、业务线或治疗领域、地区、收入类型。不按产品拆。"},
+    {"id": "profit", "name": "利润", "en": "Profit", "about": "营收花到了哪里，利润表各科目逐期。"},
+    {"id": "balance", "name": "资产负债与现金", "en": "Balance sheet and cash", "about": "期末时点、结构走势、现金流量、可用资金。"},
+    {"id": "market", "name": "股价与估值", "en": "Share price and valuation", "about": "行情和估值。"},
+    {"id": "products", "name": "产品", "en": "Products", "about": "按产品拆的内容都在这里：产品×期间、当期版图、单个产品详情。只放真产品（品牌或产品线），不放收入类型和余额项。"},
+    {"id": "events", "name": "关键事件", "en": "Key events", "about": "公司和产品的重大事项。"}
+  ],
+  "cards": [
+    {
+      "id": "overview",
+      "name": "页头",
+      "en": "Header",
+      "module": false,
+      "section": null,
+      "co": null,
+      "when": "总有",
+      "purpose": "公司名、期间选择和一句话摘要。不复述核心指标，也不放资金摘要。",
+      "co_keys": {"eyebrow": "公司名与代码", "title": "页面标题", "take": "一句话摘要（含期间）", "focus": "摘要里的主要收入项", "latest-btn": "回到最新一期", "range-note": "数据范围"},
+      "items": [
+        {"id": "overview.period", "name": "期间选择与期间标签", "role": "control", "form": "control", "data": ["kpi"], "draws": ["ysel", "psel", "qtext.sel", "qtext.range"]},
+        {"id": "overview.take", "name": "一句话摘要", "role": "summary", "of": "mix.composition", "measure": "营收", "grain": ["当期×产品"], "form": "text", "unit": "%", "data": ["mix_p 的主要收入项与占比"], "draws": ["mixnum.tirz_share", "mixname", "mixnum.focus_share"], "co": "take", "when": "有产品收入", "note": "只复述当期主要收入项占总营收的比例；余额项不当主要收入项"}
+      ]
+    },
+    {
+      "id": "kpis",
+      "name": "核心指标",
+      "en": "Key figures",
+      "module": false,
+      "section": null,
+      "co": null,
+      "when": "总有",
+      "purpose": "所选期间的六个当期数，每个配同比和近几期小走势。别的模块不再单独显示这些数。",
+      "co_keys": {"kpi-rev": "营收卡", "kpi-gross": "毛利率卡", "kpi-rnd": "研发卡（没有营收时换成研发投入金额）", "kpi-op": "营业利润率卡", "eps-ng": "非 GAAP 每股收益", "kpi-iprd": "营业利润率卡里的外购在研副行"},
+      "items": [
+        {"id": "kpis.revenue", "name": "营收", "role": "primary", "measure": "营收", "grain": ["当期"], "form": "kpi", "unit": "亿{币种}", "data": ["kpi.revenue_yi", "kpi.revenue_yoy"], "draws": ["kpinum.revenue_yi", "kpidelta.revenue_yoy", "spark.revenue_yi"], "co": "kpi-rev", "when": "有营收", "trend_of": "trend.chart"},
+        {"id": "kpis.gross", "name": "毛利率", "role": "primary", "measure": "毛利率", "grain": ["当期"], "form": "kpi", "unit": "%", "data": ["kpi.gross_margin", "kpi.gross_margin_pp"], "draws": ["kpinum.gross_margin", "kpidelta.gross_margin_pp", "spark.gross_margin"], "co": "kpi-gross", "when": "有营收"},
+        {"id": "kpis.rnd", "name": "研发投入", "role": "primary", "measure": "研发投入", "grain": ["当期"], "form": "kpi", "unit": "%、亿{币种}", "data": ["kpi.rnd_ratio", "kpi.rnd_ratio_pp", "kpi.rnd_yi", "kpi.rnd_yoy"], "draws": ["kpinum.rnd_ratio", "kpidelta.rnd_ratio_pp", "kpinum.rnd_yi", "spark.rnd_ratio", "kpidelta.rnd_yoy", "spark.rnd_yi"], "co": "kpi-rnd", "note": "有营收时是研发费用率（附金额），没有营收时换成研发投入金额"},
+        {"id": "kpis.op", "name": "营业利润率", "role": "primary", "measure": "营业利润率", "grain": ["当期"], "form": "kpi", "unit": "%", "data": ["kpi.op_margin", "kpi.op_margin_pp"], "draws": ["kpinum.op_margin", "kpidelta.op_margin_pp", "spark.op_margin"], "co": "kpi-op", "when": "有营收"},
+        {"id": "kpis.acquired_iprd", "name": "外购在研项目费用", "role": "primary", "measure": "外购在研项目费用", "grain": ["当期"], "form": "kpi", "unit": "亿{币种}", "data": ["kpi.acquired_iprd_yi"], "draws": ["kpinum.acquired_iprd_yi"], "co": "kpi-iprd", "when": "有外购在研", "note": "营业利润率卡的副行"},
+        {"id": "kpis.net_income", "name": "净利润", "role": "primary", "measure": "净利润", "grain": ["当期"], "form": "kpi", "unit": "亿{币种}", "data": ["kpi.net_income_yi", "kpi.net_income_yoy"], "draws": ["kpinum.net_income_yi", "kpidelta.net_income_yoy", "spark.net_income_yi"]},
+        {"id": "kpis.eps", "name": "每股收益", "role": "primary", "measure": "每股收益", "grain": ["当期"], "form": "kpi", "unit": "{币种}/股", "data": ["kpi.eps", "kpi.eps_yoy", "kpi.eps_ng"], "draws": ["kpinum.eps", "kpidelta.eps_yoy", "kpinum.eps_ng", "spark.eps"], "note": "有披露时附非 GAAP 每股收益"}
+      ]
+    },
+    {
+      "id": "trend",
+      "name": "收入趋势",
+      "en": "Revenue trend",
+      "module": true,
+      "section": "revenue",
+      "co": "trend-card",
+      "when": "有营收",
+      "co_keys": {"tv-seg": "维度切换", "tv-area": "按治疗领域", "tv-product": "按产品", "tv-segment": "按分部", "tv-region": "按地区", "tg-q": "季度 / 年度", "trend-note": "说明"},
+      "items": [
+        {"id": "trend.legend", "name": "图例", "role": "control", "form": "control", "draws": ["trendlegend"]},
+        {"id": "trend.chart", "name": "营收走势", "role": "primary", "measure": "营收", "grain": ["逐期", "逐期×分部", "逐期×治疗领域", "逐期×产品", "逐期×地区"], "form": "trend", "unit": "亿{币种}", "data": ["kpi", "按维度的收入数据集（产品维度用 product_p）", "events"], "draws": ["trend"], "note": "可切同比变化，可叠加营业利润率折线，标出事件"}
+      ]
+    },
+    {
+      "id": "mix",
+      "name": "收入构成",
+      "en": "Revenue mix",
+      "module": true,
+      "section": "revenue",
+      "co": "mix-card",
+      "when": "有收入构成",
+      "co_keys": {"mix-ctrl": "维度切换", "cv-area": "按治疗领域", "cv-product": "按产品", "cv-segment": "按分部", "cv-region": "按地区", "mix": "构成图与列表", "segments-link": "原始拆分表"},
+      "items": [
+        {"id": "mix.period", "name": "期间标签", "role": "control", "form": "control", "draws": ["mixperiod"]},
+        {"id": "mix.composition", "name": "收入构成", "role": "primary", "measure": "营收", "grain": ["当期×分部", "当期×治疗领域", "当期×产品", "当期×地区"], "form": "composition", "unit": "亿{币种}、%", "data": ["mix_p 的金额、占比、同比"], "draws": ["mixdonut", "mixlist"], "note": "产品列表是全页唯一的逐项金额表；点产品行打开产品详情"},
+        {"id": "mix.reported", "name": "原始拆分表", "role": "source", "measure": "营收", "grain": ["逐期×公司披露的拆分科目"], "form": "table", "unit": "百万{币种}", "data": ["filings 里的收入拆分原表"], "draws": ["filings"], "co": "segments-link"}
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "增长从哪里来",
+      "en": "Price, FX and volume",
+      "module": true,
+      "section": "revenue",
+      "co": "growth-card",
+      "when": "有价量拆分",
+      "co_keys": {"growth-name": "标题", "growth-ctrl": "地区选择", "growth": "拆分图"},
+      "items": [
+        {"id": "growth.ctrl", "name": "地区选择、图例、期间标签", "role": "control", "form": "control", "draws": ["rgsel", "swatch.0", "swatch.3", "swatch.6", "qtext.sel"]},
+        {"id": "growth.series", "name": "逐期增长拆分", "role": "primary", "measure": "营收变动拆分", "grain": ["逐期"], "form": "split", "unit": "百分点", "data": ["prv_p.volume", "prv_p.price", "prv_p.rate", "prv_p.total_change"], "draws": ["prv"], "note": "所选地区"},
+        {"id": "growth.regions", "name": "各地区增长拆分", "role": "primary", "measure": "营收变动拆分", "grain": ["当期×地区"], "form": "split", "unit": "百分点、亿{币种}", "data": ["prv_p.revenue", "prv_p.volume", "prv_p.price", "prv_p.rate"], "draws": ["prvreg"], "also": [["营收", "当期×地区"]], "note": "每行写了该地区当期营收"}
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "产品热力图",
+      "en": "Product heatmap",
+      "module": true,
+      "section": "products",
+      "co": "heat-card",
+      "when": "有产品收入",
+      "co_keys": {"heat-ctrl": "金额 / 同比切换", "hg-q": "季度 / 年度", "heat": "热力图", "heat-note": "说明"},
+      "items": [
+        {"id": "heat.info", "name": "说明与产品期间", "role": "note", "form": "text", "draws": ["heatinfo", "productperiod", "productnote"]},
+        {"id": "heat.grid", "name": "产品×期间", "role": "primary", "measure": "营收", "grain": ["逐期×产品"], "form": "heatmap", "unit": "亿{币种}、%", "data": ["product_p.total", "product_p.yoy"], "draws": ["heat"]}
+      ]
+    },
+    {
+      "id": "tree",
+      "name": "产品版图",
+      "en": "Product map",
+      "module": true,
+      "section": "products",
+      "co": "tree-card",
+      "when": "有产品收入",
+      "co_keys": {"products": "说明", "area-word": "领域的叫法"},
+      "items": [
+        {"id": "tree.ctrl", "name": "期间标签、领域筛选", "role": "control", "form": "control", "draws": ["pperiod", "productperiod"]},
+        {"id": "tree.area_filter", "name": "领域筛选", "role": "control", "form": "control", "draws": ["maparea"], "shows": [["营收", "当期×治疗领域"]], "note": "下拉选项写了各领域当期合计"},
+        {"id": "tree.map", "name": "产品版图", "role": "primary", "measure": "营收", "grain": ["当期×产品"], "form": "treemap", "unit": "亿{币种}", "data": ["product_p.total", "product_p.area"], "draws": ["tree"], "note": "按治疗领域分组，面积是当期收入；点方块打开产品详情"}
+      ]
+    },
+    {
+      "id": "product",
+      "name": "产品详情",
+      "en": "Product detail",
+      "module": true,
+      "section": "products",
+      "co": "product-card",
+      "when": "有产品收入",
+      "co_keys": {"p-heading": "标题", "p-pill": "期间标签", "product-detail": "详情主体", "p-split": "美国 / 海外拆分", "p-us": "美国", "p-intl": "海外"},
+      "items": [
+        {"id": "product.labels", "name": "产品名、领域、期间、图例", "role": "control", "form": "control", "draws": ["pname", "parea", "pperiod", "swatch.0", "swatch.2"]},
+        {"id": "product.notes", "name": "覆盖说明", "role": "note", "form": "text", "draws": ["pcoverage", "pwhole"]},
+        {"id": "product.figures", "name": "选中产品的当期数", "role": "detail", "of": "mix.composition", "measure": "营收", "grain": ["选中产品·当期"], "form": "figures", "unit": "亿{币种}、%", "data": ["product_p.total", "product_p.yoy", "product_p.share", "product_p.us", "product_p.intl"], "draws": ["pnum.total_yi", "pnum.yoy", "pnum.share", "pnum.us", "pnum.intl"]},
+        {"id": "product.chart", "name": "选中产品走势（美国 / 海外）", "role": "primary", "measure": "营收", "grain": ["逐期×产品×美国/海外"], "form": "trend", "unit": "亿{币种}", "data": ["product_p.us", "product_p.intl", "events"], "draws": ["pchart"]},
+        {"id": "product.events", "name": "相关事件", "role": "detail", "of": "events.list", "measure": "事件", "grain": ["选中产品"], "form": "list", "data": ["events"], "draws": ["pevents"], "note": "最近 5 条"}
+      ]
+    },
+    {
+      "id": "flow",
+      "name": "营收去向",
+      "en": "Where revenue goes",
+      "module": true,
+      "section": "profit",
+      "co": "flow-card",
+      "when": "有营收",
+      "co_keys": {"flow-iprd": "说明里讲外购在研项目的一句"},
+      "items": [
+        {"id": "flow.label", "name": "期间标签", "role": "control", "form": "control", "draws": ["qtext.view"]},
+        {"id": "flow.iprd_note", "name": "外购在研的说明", "role": "note", "form": "text", "draws": [], "co": "flow-iprd", "when": "有外购在研"},
+        {"id": "flow.chart", "name": "营收去向", "role": "primary", "measure": "营收去向", "grain": ["当期"], "form": "flow", "unit": "亿{币种}、%", "data": ["cost_flow（revenue、cost_of_sales、rnd、msa、acquired_iprd、impairment_restructuring、other、income_tax、net_income）"], "draws": ["flow"], "refs": [{"view": ["研发投入", "当期"], "of": "kpis.rnd"}, {"view": ["净利润", "当期"], "of": "kpis.net_income"}]}
+      ]
+    },
+    {
+      "id": "statement",
+      "name": "利润表趋势",
+      "en": "Income statement trends",
+      "module": true,
+      "section": "profit",
+      "co": null,
+      "when": "总有",
+      "co_keys": {"stmt-note": "说明"},
+      "items": [
+        {"id": "statement.download", "name": "下载", "role": "control", "form": "control", "draws": ["statementDownload"]},
+        {"id": "statement.table", "name": "利润表科目逐期", "role": "source", "measure": "利润表科目", "grain": ["逐期×科目"], "form": "table", "unit": "亿{币种}", "data": ["income_statement", "income_annual"], "draws": ["stmt"], "default": "净利润", "shortcuts": ["净利润", "营业利润", "研发投入", "营收"], "offers": ["利润表科目", "非 GAAP", "营收分组", "产品"]}
+      ]
+    },
+    {
+      "id": "balance",
+      "name": "资产负债表",
+      "en": "Balance sheet",
+      "module": true,
+      "section": "balance",
+      "co": null,
+      "when": "总有",
+      "purpose": "期末时点数。净现金不在这里，见「现金与资金」。",
+      "co_keys": {"bs-note": "口径说明"},
+      "items": [
+        {"id": "balance.asof", "name": "截至日期", "role": "control", "form": "control", "draws": ["bsasof"]},
+        {"id": "balance.assets", "name": "总资产", "role": "primary", "measure": "总资产", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["bs_kpi.total_assets_yi"], "draws": ["bsnum.total_assets_yi", "bsdelta.total_assets_yoy"]},
+        {"id": "balance.cash", "name": "现金及等价物", "role": "primary", "measure": "现金及等价物", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["bs_kpi.cash_yi"], "draws": ["bsnum.cash_yi", "bsdelta.cash_yoy"]},
+        {"id": "balance.debt", "name": "有息负债", "role": "primary", "measure": "有息负债", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["bs_kpi.debt_yi", "报表未单列时取 funding.debt"], "draws": ["bsnum.debt_yi", "bsdelta.debt_yoy", "bsdebtsrc"], "note": "短期借款与长期债务之和"},
+        {"id": "balance.equity", "name": "股东权益", "role": "primary", "measure": "股东权益", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["bs_kpi.equity_yi"], "draws": ["bsnum.equity_yi", "bsdelta.equity_yoy"]},
+        {"id": "balance.liab_ratio", "name": "资产负债率", "role": "primary", "measure": "资产负债率", "grain": ["时点"], "form": "figures", "unit": "%", "data": ["bs_kpi.liab_ratio"], "draws": ["bsnum.liab_ratio", "bsdelta.liab_ratio_pp"]},
+        {"id": "balance.current_ratio", "name": "流动比率", "role": "primary", "measure": "流动比率", "grain": ["时点"], "form": "figures", "unit": "倍", "data": ["bs_kpi.current_ratio"], "draws": ["bsnum.current_ratio", "bsdelta.current_ratio_chg"]},
+        {"id": "balance.bars", "name": "资产与负债构成", "role": "primary", "measure": "资产负债构成", "grain": ["时点×科目"], "form": "composition", "unit": "亿{币种}", "data": ["bs_lines"], "draws": ["bsbars"]}
+      ]
+    },
+    {
+      "id": "balance-trend",
+      "name": "资产负债结构趋势",
+      "en": "Balance sheet structure",
+      "module": true,
+      "section": "balance",
+      "co": null,
+      "when": "总有",
+      "co_keys": {"bg-q": "季度 / 年度", "bst-note": "说明"},
+      "items": [
+        {"id": "balance_trend.legend", "name": "图例", "role": "control", "form": "control", "draws": ["bslegend"]},
+        {"id": "balance_trend.chart", "name": "资产负债结构走势", "role": "primary", "measure": "资产负债构成", "grain": ["逐期×科目分组"], "form": "trend", "unit": "亿{币种}、%", "data": ["bs_lines", "bs_kpi.liab_ratio"], "draws": ["bstrend"], "note": "资产或负债与权益分组堆叠，折线是资产负债率", "also": [["总资产", "逐期"], ["总负债", "逐期"], ["股东权益", "逐期"], ["资产负债率", "逐期"]]}
+      ]
+    },
+    {
+      "id": "balance-statement",
+      "name": "资产负债科目趋势",
+      "en": "Balance sheet trends",
+      "module": true,
+      "section": "balance",
+      "co": null,
+      "when": "总有",
+      "co_keys": {},
+      "items": [
+        {"id": "balance_statement.download", "name": "下载", "role": "control", "form": "control", "draws": ["statementDownload"]},
+        {"id": "balance_statement.table", "name": "资产负债表科目逐期", "role": "source", "measure": "资产负债表科目", "grain": ["逐期×科目"], "form": "table", "unit": "亿{币种}", "data": ["balance_sheet"], "draws": ["bsstmt"], "default": "总资产", "shortcuts": ["总资产", "总负债", "股东权益", "有息负债"], "offers": ["资产负债表科目", "负债分项"]}
+      ]
+    },
+    {
+      "id": "cashflow",
+      "name": "现金流量",
+      "en": "Cash flow",
+      "module": true,
+      "section": "balance",
+      "co": "cashflow",
+      "when": "有现金流量表",
+      "co_keys": {},
+      "items": [
+        {"id": "cashflow.labels", "name": "期间标签、图例", "role": "control", "form": "control", "draws": ["cfperiod", "cflegend"]},
+        {"id": "cashflow.cfo", "name": "经营现金流", "role": "primary", "measure": "经营现金流", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.cfo"], "draws": ["cfnum.cfo", "cfdelta.cfo"]},
+        {"id": "cashflow.capex", "name": "资本开支", "role": "primary", "measure": "资本开支", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.capex"], "draws": ["cfnum.capex", "cfdelta.capex"]},
+        {"id": "cashflow.fcf", "name": "自由现金流", "role": "primary", "measure": "自由现金流", "grain": ["当期"], "form": "figures", "unit": "亿{币种}、%", "data": ["cf.fcf", "cf.fcf_margin"], "draws": ["cfnum.fcf", "cfnum.fcf_margin"]},
+        {"id": "cashflow.dividends", "name": "分红", "role": "primary", "measure": "分红", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.dividends_paid"], "draws": ["cfnum.dividends_paid"]},
+        {"id": "cashflow.buybacks", "name": "回购", "role": "primary", "measure": "回购", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.buybacks"], "draws": ["buyLabel", "cfnum.buybacks"]},
+        {"id": "cashflow.raised", "name": "融资流入", "role": "primary", "measure": "融资流入", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.raised", "funding.flags"], "draws": ["cfnum.raised", "cfraised"], "note": "资金层没认出时显示“—”并说明"},
+        {"id": "cashflow.chart", "name": "现金流量走势", "role": "primary", "measure": "现金流量", "grain": ["逐期×项目"], "form": "trend", "unit": "亿{币种}", "data": ["cf", "cash_flow"], "draws": ["cfchart"]},
+        {"id": "cashflow.details", "name": "现金流量表原表", "role": "source", "measure": "现金流量表科目", "grain": ["逐期×科目"], "form": "table", "unit": "百万{币种}", "data": ["filings 里的现金流量表"], "draws": ["cfdetails"]}
+      ]
+    },
+    {
+      "id": "funds",
+      "name": "现金与资金",
+      "en": "Cash and funding",
+      "module": true,
+      "section": "balance",
+      "co": "funds",
+      "when": "有资金数据",
+      "purpose": "公司还能撑多久：可用资金、消耗、跑道、净现金、稀释。不是自给的公司，这一块挪到核心指标后面。",
+      "co_keys": {"fd-burn": "月消耗卡", "fd-runway": "现金跑道卡", "fd-tier": "分级卡", "fd-self": "自给时的一句话"},
+      "items": [
+        {"id": "funds.labels", "name": "截至日期、图例", "role": "control", "form": "control", "draws": ["fdasof", "fdlegend"]},
+        {"id": "funds.rules", "name": "分级规则", "role": "note", "form": "text", "draws": ["fdrules"]},
+        {"id": "funds.self", "name": "自给说明", "role": "note", "form": "text", "draws": [], "co": "fd-self", "when": "自给"},
+        {"id": "funds.liquidity", "name": "可用资金", "role": "primary", "measure": "可用资金", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["funding.liquidity"], "draws": ["fdnum.liquidity", "fdsub.liquidity"], "note": "口径见资金层（agent/funding）"},
+        {"id": "funds.burn", "name": "月消耗", "role": "primary", "measure": "月消耗", "grain": ["近四季"], "form": "figures", "unit": "百万{币种} / 月", "data": ["funding.burn_4q"], "draws": ["fdnum.burn_4q", "fdunit.burn_4q", "fdsub.burn_4q"], "co": "fd-burn", "when": "非自给"},
+        {"id": "funds.runway", "name": "现金跑道", "role": "primary", "measure": "现金跑道", "grain": ["时点"], "form": "figures", "unit": "个月", "data": ["funding.runway"], "draws": ["fdnum.runway", "fdunit.runway", "fdsub.runway"], "co": "fd-runway", "when": "非自给"},
+        {"id": "funds.tier", "name": "资金分级", "role": "primary", "measure": "资金分级", "grain": ["时点"], "form": "figures", "unit": "—", "data": ["funding.tier", "funding.risk"], "draws": ["fdtier", "fdsub.risk"], "co": "fd-tier", "when": "非自给"},
+        {"id": "funds.net_cash", "name": "净现金", "role": "primary", "measure": "净现金", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["funding.net_cash", "funding.debt"], "draws": ["fdnum.net_cash", "fdsub.net_cash"], "note": "副行写出有息负债", "refs": [{"view": ["有息负债", "时点"], "of": "balance.debt"}]},
+        {"id": "funds.dilution", "name": "近一年稀释", "role": "primary", "measure": "股本稀释", "grain": ["近一年"], "form": "figures", "unit": "%", "data": ["funding.dilution_1y"], "draws": ["fdnum.dilution_1y", "fdsub.dilution_1y"]},
+        {"id": "funds.chart", "name": "可用资金走势", "role": "primary", "measure": "可用资金", "grain": ["逐期"], "form": "trend", "unit": "亿{币种}", "data": ["funding_series.liq"], "draws": ["fdchart"], "note": "非自给时画出按消耗推算的走向"},
+        {"id": "funds.text", "name": "资金要点", "role": "primary", "measure": "持续经营、公司指引、期后到账、提醒", "grain": ["时点"], "form": "text", "unit": "亿{币种}", "data": ["funding.doubt_text", "funding.guide_text", "funding.post_text", "funding.flags"], "draws": ["fdtext"]}
+      ]
+    },
+    {
+      "id": "market",
+      "name": "股价与估值",
+      "en": "Share price and valuation",
+      "module": true,
+      "section": "market",
+      "co": "market",
+      "when": "有市值",
+      "co_keys": {"mk-shares": "市值说明里“美股已用 10-Q / 10-K 封面上的流通股数核对”"},
+      "items": [
+        {"id": "market.asof", "name": "截至日期", "role": "control", "form": "control", "draws": ["mkasof"]},
+        {"id": "market.shares_note", "name": "股本核对的说明", "role": "note", "form": "text", "draws": [], "co": "mk-shares", "when": "美股季报"},
+        {"id": "market.mcap", "name": "市值", "role": "primary", "measure": "市值", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["funding.mcap"], "draws": ["mknum.mcap", "mkunit.mcap"]},
+        {"id": "market.ev", "name": "企业价值", "role": "primary", "measure": "企业价值", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["funding.ev"], "draws": ["mknum.ev"]},
+        {"id": "market.ev_rev", "name": "企业价值 / 营收", "role": "primary", "measure": "企业价值 / 营收", "grain": ["时点"], "form": "figures", "unit": "倍", "data": ["funding.ev_to_rev"], "draws": ["mknum.ev_to_rev"]},
+        {"id": "market.cash_mcap", "name": "现金 / 市值", "role": "primary", "measure": "现金 / 市值", "grain": ["时点"], "form": "figures", "unit": "%", "data": ["funding.cash_to_mcap"], "draws": ["mknum.cash_to_mcap"]},
+        {"id": "market.chg", "name": "近一年涨跌", "role": "primary", "measure": "股价涨跌", "grain": ["近一年"], "form": "figures", "unit": "%", "data": ["funding.chg_1y"], "draws": ["mknum.chg_1y"]},
+        {"id": "market.price", "name": "股价", "role": "primary", "measure": "股价", "grain": ["时点"], "form": "figures", "unit": "{币种}", "data": ["funding.price"], "draws": ["mknum.price", "mkunit.price"]},
+        {"id": "market.chart", "name": "周线股价", "role": "primary", "measure": "股价", "grain": ["逐周"], "form": "trend", "unit": "{币种}", "data": ["price_weekly.close"], "draws": ["pxchart"]}
+      ]
+    },
+    {
+      "id": "events",
+      "name": "关键事件",
+      "en": "Key events",
+      "module": true,
+      "section": "events",
+      "co": null,
+      "when": "总有",
+      "co_keys": {"ev-note": "来源说明"},
+      "items": [
+        {"id": "events.filter", "name": "类型筛选与计数", "role": "control", "form": "control", "data": ["event_counts"], "draws": ["ecount.*", "glyph.*"]},
+        {"id": "events.list", "name": "事件列表", "role": "primary", "measure": "事件", "grain": ["逐条"], "form": "list", "unit": "—", "data": ["events"], "draws": ["erows"], "note": "默认不列例行财报申报"}
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "资料来源与口径",
+      "en": "Sources",
+      "module": false,
+      "section": null,
+      "co": "notes",
+      "when": "总有",
+      "co_keys": {"fund-dt": "资金层来源（标题）", "fund-dd": "资金层来源（内容）", "mk-dt": "行情来源（标题）", "mk-dd": "行情来源（内容）", "miss-cf": "尚未包含：现金流量", "miss-mk": "尚未包含：行情"},
+      "items": [
+        {"id": "notes.secfrom", "name": "自动更新起点", "role": "note", "form": "text", "draws": ["secfrom"]}
+      ]
+    }
+  ],
+  "debts": [
+    {"rule": "板块顺序", "items": ["heat", "tree", "product"], "on": "products", "fix": "第 4 步：「产品」板块挪到「股价与估值」后面"},
+    {"rule": "板块", "items": ["trend.chart"], "on": "逐期×产品", "fix": "第 4 步：收入趋势去掉“按产品”，产品×期间只在产品热力图"},
+    {"rule": "板块", "items": ["mix.composition"], "on": "当期×产品", "fix": "第 4 步：收入构成去掉“产品”页签，当期各产品只在产品板块"},
+    {"rule": "重复", "items": ["heat.grid", "trend.chart"], "on": "营收 · 逐期×产品", "fix": "第 4 步：同上，收入趋势去掉“按产品”"},
+    {"rule": "重复", "items": ["mix.composition", "tree.map"], "on": "营收 · 当期×产品", "fix": "第 4 步：同上，收入构成去掉“产品”页签"},
+    {"rule": "重复", "items": ["growth.regions", "mix.composition"], "on": "营收 · 当期×地区", "fix": "第 4 步：各地区增长拆分不再写该地区营收"},
+    {"rule": "下钻默认", "items": ["statement.table"], "on": "净利润、研发投入、营收", "fix": "第 4 步：利润表默认和快捷按钮换成核心指标、收入趋势没画的科目"},
+    {"rule": "下钻选项", "items": ["statement.table"], "on": "产品、营收分组", "fix": "第 4 步：利润表“更多科目”去掉产品和营收分组"},
+    {"rule": "下钻默认", "items": ["balance_statement.table"], "on": "总负债、总资产、股东权益", "fix": "第 4 步：资产负债结构趋势和科目趋势合成一个模块，科目只作下钻"},
+    {"rule": "控件带数", "items": ["tree.area_filter"], "on": "营收 · 当期×治疗领域", "fix": "第 4 步：领域下拉只写名字"},
+    {"rule": "条件未实现", "items": ["kpis.acquired_iprd"], "on": "有外购在研", "fix": "第 4 步：没有外购在研的公司删掉这行"},
+    {"rule": "条件未实现", "items": ["flow.iprd_note"], "on": "有外购在研", "fix": "第 4 步：没有外购在研的公司删掉这句"},
+    {"rule": "条件未实现", "items": ["market.shares_note"], "on": "美股季报", "fix": "第 4 步：非美股季报公司删掉这句"}
+  ]
+}
