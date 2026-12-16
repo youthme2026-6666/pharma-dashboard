@@ -33,6 +33,13 @@ def combo(text):
     return bool(re.search(r"[+＋/／、;；&]|\band\b|\bwith\b|联合|复方", text, re.I))
 
 
+def sales_brand(text):
+    """收入表里“品牌名 + Sales / Revenue（, Net）”这一行就是这个品牌的销售额（Ionis “TRYNGOLZA Sales, Net”），按品牌名认。
+    只认剩下的是一个全大写的品牌词；“TEGSEDI and WAYLIVRA Revenue, Net”这类多品牌合计、“Product sales”这类收入类型不动。"""
+    m = re.fullmatch(r"([A-Z][A-Z0-9\-]{2,})\s+(?:Product\s+)?(?:Sales|Revenues?)(?:,?\s+Net)?", (text or "").strip(), re.I)
+    return m.group(1) if m and m.group(1).isupper() else text
+
+
 def quoted(text, quote):
     # Allow typography changes in codes, but MK-34 cannot prove MK-3475.
     if not text or not quote:
@@ -318,7 +325,7 @@ class Catalog:
                 # Internal XBRL member IDs are not drug names. No splitting / substring matching.
                 if combo(en) or combo(zh):
                     blocked = True
-                for label in (en, zh):
+                for label in (sales_brand(en), zh):
                     if not label:
                         continue
                     for kind, result in [("prd", hits), ("sub", ingredients)]:
@@ -329,9 +336,9 @@ class Catalog:
                             result.add(match["id"])
             ident = cid + "/" + member
             blocked |= len(hits) > 1 or len(ingredients) > 1
-            if len(labels) > 1 and len({key(en) for en, zh in labels}) > 1:
+            if len(labels) > 1 and len({key(sales_brand(en)) for en, zh in labels}) > 1:
                 # An XBRL tag can be re-used after a restatement. Each label must agree.
-                blocked |= not hits or any(self.matcher.resolve(en, "prd")["id"] not in hits for en, _ in labels)
+                blocked |= not hits or any(self.matcher.resolve(sales_brand(en), "prd")["id"] not in hits for en, _ in labels)
             product = next(iter(hits)) if hits and not blocked else None
             sub = next(iter(ingredients)) if ingredients and not blocked else None
             self.bind("sales", ident, product)

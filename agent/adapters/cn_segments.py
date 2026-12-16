@@ -19,9 +19,10 @@ import unicodedata
 
 from . import sec_xbrl as X
 
-SEG_VERSION = 4            # 2：名称跨行、表头 + 子项的名称，同一方向几张表取能核对上的；英文名必须是英文
+SEG_VERSION = 5            # 2：名称跨行、表头 + 子项的名称，同一方向几张表取能核对上的；英文名必须是英文
                            # 3：页面文字先做 NFKC（有的中报抽出来是康熙部首“⾏”，关键词找不到页）；上次没拆出的重拆
                            # 4：逐项配对名称和金额，保留印刷值与页码，无法定位时标待核
+                           # 5：选页同分取近的；已拆过、但缺了别的期都有的产品方向的报告再拆一次
 MIN_OK_VERSION = 2         # 这个版本以后拆出、核对通过的继续用（成员键稳定），不重拆
 MAX_QUEUE = 12             # GPT 不能用时每家公司每次最多排队几份
 MAX_PER_RUN = 8            # 每家公司每次最多新问 GPT 几份报告（首次补齐分几天完成）
@@ -83,7 +84,9 @@ def candidate_pages(pages):
         s = sum(w * max(len(p.findall(t)), len(p.findall(flat))) for p, w in _KEYS)
         if s:
             scored.append((s, i))
-    scored.sort(key=lambda x: (-x[0], x[1]))
+    # 同分时取离得分最高那页近的（表在附注里挨着；石药 2025 年报收入类型表那页和前面董事会报告的一页同分，原来按页码取了前面那页）
+    best = max(scored, key=lambda x: (x[0], -x[1]))[1] if scored else 0
+    scored.sort(key=lambda x: (-x[0], abs(x[1] - best), x[1]))
     pick = [i for _, i in scored[:MAX_PAGES - 2]]
     for _, i in scored[:2]:
         if i + 1 < len(pages) and i + 1 not in pick:
@@ -291,6 +294,12 @@ def _targets(records):
     return out
 
 
+def _redo(r, have):
+    """核对通过、但缺了这家公司别的期都拆出过的产品（收入类型）方向，又是旧规则拆的报告：按现在的规则再拆一次（只一次）。"""
+    sg = r.get("segments") or {}
+    return "product" in have and "product" not in (sg.get("axes") or {}) and (sg.get("v") or 0) < 5
+
+
 def _ok(r):
     """这份报告的收入构成可用：通过核对、且是 MIN_OK_VERSION 以后的规则拆的（更早的成员键不稳定，要重拆）。"""
     sg = r.get("segments") or {}
@@ -315,10 +324,12 @@ def update(company, ctx, http, records, state, res, save_record, pdf_pages):
     state["cn_seg_version"] = SEG_VERSION
     members = state.setdefault("cn_seg_members", {})
     asked, queued, t0, fails = 0, 0, time.time(), []
+    have = {a for r in records.values() if _ok(r) for a in (r["segments"].get("axes") or {})}
     for rs in _targets(records):
-        if any(_ok(r) for r in rs):
+        done = next((r for r in rs if _ok(r)), None)
+        if done and not _redo(done, have):
             continue
-        for r in rs:
+        for r in ([done] if done else rs):
             sg = r.get("segments") or {}
             if sg.get("v") == SEG_VERSION:
                 continue                     # 这份按现在的规则拆过（没通过）：不再问，换同期另一份
@@ -359,6 +370,8 @@ def update(company, ctx, http, records, state, res, save_record, pdf_pages):
                 if any("待核" in p for p in probs):
                     res.warnings.append("%s 收入构成：%s" % (r["title"], "；".join(p for p in probs if "待核" in p)))
                 llmq.clear(ctx, cid, key)
+            if done:                         # 再拆一次：以前核对过的方向这次没拆出就留着
+                rec.update(status="ok", axes=dict(done["segments"].get("axes") or {}, **(rec.get("axes") or {})))
             r["segments"] = rec
             save_record(r)
             if rec["status"] == "ok":

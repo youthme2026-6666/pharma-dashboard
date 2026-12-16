@@ -72,6 +72,15 @@ class TestPieces(unittest.TestCase):
         self.assertIn(6, got)          # 和它的下一页（表常跨页）
         self.assertNotIn(1, got)
 
+    def test_candidate_pages_tie_prefers_nearby(self):
+        # 石药 2025 年报：收入类型表那页和前面董事会报告的一页同分，取挨着附注最高分那页的
+        seg = "Revenue and Segment Information segment revenue " * 4 + "1,000 2,000 3,000 4,000"
+        hit = "Revenue and Segment Information Sale of goods 1,000 Licence fee income 2,000 3,000 4,000"
+        pages = ["封面"] + [hit] + ["正文"] * 10 + [hit, seg, seg, seg] + ["附注"] * 3
+        got = [p for p, _ in SG.candidate_pages(pages)]
+        self.assertIn(13, got)
+        self.assertNotIn(2, got)
+
     def test_member_keys_stable(self):
         members = {}
         a = SG.member_of(members, "product", "肿瘤", "Oncology")
@@ -285,6 +294,28 @@ class TestQueue(unittest.TestCase):
         self.assertEqual((sg["status"], sg["by"], sorted(sg["axes"])), ("ok", "Claude Sonnet 5.5", ["geography", "product"]))
         self.assertEqual(llmq.list_asks(self.root), [])                              # 用完删掉
         self.assertEqual(self.run_update(ctx, recs, Result("hengrui")), [])          # 拆好了：不再问
+
+    def test_redo_missing_product_once_and_keep_old_axes(self):
+        import os
+        from agent.adapters.base import Result
+        from agent.core import llmq
+        ctx, recs = FakeCtx(self.root), self.records()
+        geo = {"items": [["China", "中国", "China", "中国", HENGRUI_REV, 0.5]], "other": None, "page": 2}    # 以前核对过的地区
+        recs["2025-FY"]["segments"] = {"v": 2, "status": "ok", "axes": {"geography": geo}}
+        recs["2024-H1"] = dict(recs["2025-FY"], doc="2024-H1", fiscal_year="2024", months=6, period_end="2024-06-30",
+                               segments={"v": 2, "status": "ok", "axes": {"product": [], "geography": geo}})
+        self.assertEqual(self.run_update(ctx, recs, Result("hengrui")), [])         # 排队，原记录不动
+        self.assertEqual([a[1] for a in llmq.list_asks(self.root)], ["segments-2025-FY"])
+        ans = hengrui_answer()
+        ans["breakdowns"] = [b for b in ans["breakdowns"] if b["axis"] == "product"]
+        p = os.path.join(self.root, "p.json")
+        dump(ans, p)
+        llmq.main(["--root", self.root, "answer", "hengrui", "segments-2025-FY", p])
+        sg = self.run_update(ctx, recs, Result("hengrui"))[0]["segments"]
+        self.assertEqual((sg["status"], sg["v"], sorted(sg["axes"])), ("ok", SG.SEG_VERSION, ["geography", "product"]))
+        self.assertEqual(sg["axes"]["geography"], geo)
+        recs["2025-FY"]["segments"] = sg
+        self.assertEqual(self.run_update(ctx, recs, Result("hengrui")), [])          # 只再拆一次
 
     def test_wrong_answer_is_rejected(self):
         import json

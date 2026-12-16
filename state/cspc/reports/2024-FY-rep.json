@@ -200,6 +200,33 @@
  "segments": {
   "axes": {
    "geography": {
+    "evidence": [
+     {
+      "name": "Mainland China",
+      "page": 93,
+      "value": "25,106,726"
+     },
+     {
+      "name": "Other Asian regions",
+      "page": 93,
+      "value": "1,182,318"
+     },
+     {
+      "name": "Europe",
+      "page": 93,
+      "value": "1,313,288"
+     },
+     {
+      "name": "North America",
+      "page": 93,
+      "value": "853,042"
+     },
+     {
+      "name": "Others",
+      "page": 93,
+      "value": "553,880"
+     }
+    ],
     "items": [
      [
       "MainlandChina",
@@ -213,7 +240,7 @@
       "OtherAsianRegions",
       "Other Asian regions",
       "Other Asian regions",
-      "其他亚洲地区",
+      "亚洲其他地区",
       1182.318,
       0.0005
      ],
@@ -246,9 +273,47 @@
     "other_kind": null,
     "page": 93,
     "scope": "total",
-    "unit": "RMB’000"
+    "unit": "RMB'000"
+   },
+   "product": {
+    "evidence": [
+     {
+      "name": "Sale of goods",
+      "page": 90,
+      "value": "28,991,423"
+     },
+     {
+      "name": "Licence fee income",
+      "page": 90,
+      "value": "17,831"
+     }
+    ],
+    "items": [
+     [
+      "SaleOfGoods",
+      "Sale of goods",
+      "Sale of goods",
+      "商品销售",
+      28991.423,
+      0.0005
+     ],
+     [
+      "LicenceFeeIncome",
+      "Licence fee income",
+      "Licence fee income",
+      "许可费收入",
+      17.831,
+      0.0005
+     ]
+    ],
+    "other": null,
+    "other_kind": null,
+    "page": 90,
+    "scope": "total",
+    "unit": "RMB'000"
    }
   },
+  "by": "Claude Opus 5.5",
   "pages": [
    90,
    91,
@@ -256,12 +321,10 @@
    93,
    94
   ],
-  "problems": [
-   "分部 表：各项之和 29404.0 与表里的合计 29009.3 对不上"
-  ],
-  "processed": "2026-12-10",
+  "problems": [],
+  "processed": "2026-12-16",
   "status": "ok",
-  "v": 2
+  "v": 5
  },
  "signatures": {
   "balance": "a972441a25c3c389",

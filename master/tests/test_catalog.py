@@ -6,7 +6,7 @@ import unittest
 from agent.core.segment_names import public_en
 from agent.search.build import make_bundle
 from master.bridge import LegacyDrugs, connect_catalyst
-from master.catalog import Catalog, Matcher, evidence_rows, read, quoted
+from master.catalog import Catalog, Matcher, evidence_rows, read, quoted, sales_brand
 from master.intake import Intake
 from master.m import sync
 
@@ -71,6 +71,17 @@ class Identities(unittest.TestCase):
                 changed = [r for r in csv.DictReader(f) if public_en(r) != r["name_en"]]
             self.assertGreaterEqual(len(changed), expect)
             self.assertTrue(all(public_en(r) == r["member"] for r in changed))
+
+    def test_brand_sales_lines(self):
+        # 收入表“品牌名 + Sales（, Net）”按品牌认；多品牌合计、收入类型不认
+        self.assertEqual(sales_brand("TRYNGOLZA Sales, Net"), "TRYNGOLZA")
+        self.assertEqual(sales_brand("DAWNZERA Sales"), "DAWNZERA")
+        for text in ("TEGSEDI and WAYLIVRA Revenue, Net", "Product sales", "Net product revenue", "SPINRAZA Royalties"):
+            self.assertEqual(sales_brand(text), text)
+        for k, mid in {"ions/TryngolzaSalesNet": "prd:tryngolza", "ions/DawnzeraSalesNet": "prd:dawnzera",
+                       "arwr/Product": "prd:redemplo", "bbio/Attruby": "prd:attruby"}.items():
+            self.assertEqual(self.c.sales[k]["product"], mid, k)
+        self.assertIsNone(self.c.sales["ions/TegsediAndWaylivra"]["product"])
 
     def test_snapshot_and_reconciliation(self):
         with tempfile.TemporaryDirectory() as folder:
