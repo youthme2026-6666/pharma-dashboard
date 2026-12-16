@@ -19,7 +19,7 @@ from pathlib import Path
 from master.catalog import Catalog
 from master.m import export as export_registry, put
 from .company_modules import details as module_details, prepare
-from .company_events import CompanyEvents, EVENT_NOTE
+from .company_events import CompanyEvents, event_note
 
 from ..pipeline.site import build_site as build_deep_page
 from . import registry as RG
@@ -198,7 +198,7 @@ def build(root, out_dir, reg, updated, data_root=None):
                     page["profile"]["verified_products"] = sorted({names.get(m, m) for m, it in module_details(catalog, co["id"]).items()
                                                                    if it.get("product")})
                 page["rows"]["events"] = event_source.for_company(co, src, page)
-                page["subs"]["ev-note"] = EVENT_NOTE
+                page["subs"]["ev-note"] = event_note(page["rows"]["events"])
                 info = build_deep_page(root, page_dir, updated=updated, data_dir=src, home="../../", glossary=glossary,
                                        company=page, hub=hub, funds=funds,
                                        conditions=conditions_for(co, page["flags"], funds, page["source_key"]))

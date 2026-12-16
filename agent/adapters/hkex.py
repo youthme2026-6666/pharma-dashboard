@@ -162,6 +162,33 @@ def discover(company, ctx, http, state, res):
     return sorted(docs.values(), key=lambda d: (d["published"], d["id"]))
 
 
+def announcements(company, ctx, http, state, res, since):
+    """披露易上的全部公告标题（中文版，转成简体），给关键事件用（agent/core/cn_announcements.py 分类）：
+    [{date, title, cat, url}]。一次查询最多返回 500 条，按半年分段查；到了上限记提醒。"""
+    from ..core.cn_announcements import to_hans
+    sid = stock_id(company, ctx, http, state, res)
+    out, seen, start = [], set(), since
+    end = ctx.today + dt.timedelta(days=1)
+    while start <= end:
+        stop = min(dt.date(start.year, 7, 1) if start.month < 7 else dt.date(start.year + 1, 1, 1), end + dt.timedelta(days=1)) - dt.timedelta(days=1)
+        got = search(http, sid, start.strftime("%Y%m%d"), stop.strftime("%Y%m%d"), lang="ZH", rowRange="500")
+        if len(got) >= 500:
+            res.warnings.append("披露易 %s 至 %s 的公告有 500 条（上限），关键事件可能漏列" % (start, stop))
+        for it in got:
+            link = it.get("FILE_LINK") or ""
+            try:
+                day = dt.datetime.strptime((it.get("DATE_TIME") or "")[:10], "%d/%m/%Y").date()
+            except ValueError:
+                continue
+            if not link or link in seen:
+                continue
+            seen.add(link)
+            out.append({"date": day.isoformat(), "title": to_hans(re.sub(r"\s+", " ", html.unescape(it.get("TITLE") or "")).strip()),
+                        "cat": to_hans(html.unescape(it.get("LONG_TEXT") or "")).strip(), "url": BASE + link})
+        start = stop + dt.timedelta(days=1)
+    return out
+
+
 def update(company, ctx):
     return P.run_update(company, ctx, _this())
 

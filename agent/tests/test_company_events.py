@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from agent.core.company_events import CompanyEvents, ProductLinks, _period, _pipeline, _sec_events, _catalysts
+from agent.core.company_events import CompanyEvents, ProductLinks, _period, _pipeline, _sec_events, _catalysts, _covered, ProductLinks
 from agent.core.pagedata import company_page
 from master.catalog import Catalog
 
@@ -129,3 +129,42 @@ class CatalystEventTests(unittest.TestCase):
         self.assertIn("结果阳性", read["title"])
         self.assertEqual(crl["type"], "申报")                    # 没批的监管决定不算获批
         self.assertTrue(crl["title"].startswith("X-1"))
+
+
+class CoveredTests(unittest.TestCase):
+    """补充来源（催化剂 cat-、交易所公告 ann-）和已有事件记了同一件事时只留一条。"""
+
+    def test_same_event_kept_once(self):
+        own = {"id": "primary-1", "type": "获批", "date": "2026-06-09", "product": "泰它西普"}
+        ann = {"id": "ann-1", "type": "获批", "date": "2026-06-10", "product": "注射用泰它西普"}
+        cat = {"id": "cat-1", "type": "获批", "date": "2026-06-30", "date_text": "2026-06", "product": "泰它西普"}
+        other = {"id": "ann-2", "type": "获批", "date": "2026-06-10", "product": "另一个药"}
+        rows = [own, ann, cat, other]
+        self.assertEqual([r["id"] for r in rows if not _covered(r, rows)], ["primary-1", "ann-2"])
+        far = dict(ann, id="ann-3", date="2026-07-20")
+        self.assertFalse(_covered(far, [own, far]))
+
+
+class ScanTests(unittest.TestCase):
+    """交易所公告标题里没取到药名时，按这家公司已核对产品的名字找。"""
+
+    class Cat:
+        def __init__(self):
+            self.maps = {"dashboard": {"co": "co:x"}}
+            self.sales = {"co/Ivo": {"product": "prd:ivo", "sub": "sub:ivo"}, "co/Other": {"product": "prd:o", "sub": "sub:o"}}
+            self.aliases = {"sub:ivo": [{"text": "ivonescimab", "owner": "sub:ivo"}, {"text": "AK112", "owner": "sub:ivo"},
+                                        {"text": "依达方", "owner": "prd:ivo"}],
+                            "sub:o": [{"text": "卡度尼利", "owner": "sub:o"}],
+                            "sub:pem": [{"text": "帕博利珠", "owner": "sub:pem"}]}
+
+        def names_for(self, sub, product=None):
+            return [a for a in self.aliases.get(sub, []) if not product or a["owner"] in (sub, product)]
+
+    def test_scan(self):
+        links = ProductLinks(self.Cat(), "co", {"Ivo": "依达方", "Other": "开坦尼"})
+        self.assertEqual(links.scan("依达方第三个适应症上市申请获得批准")["product"], "依达方")
+        self.assertEqual(links.scan("依达方第三个适应症上市申请获得批准")["product_id"], "prd:ivo")
+        self.assertEqual(links.scan("AK112-306研究达到主要终点")["sub_id"], "sub:ivo")
+        self.assertEqual(links.scan("XAK1120研究"), {})                       # 研发代号前后连着字母数字的不算
+        self.assertEqual(links.scan("依达方对比卡度尼利"), {})                  # 两个药：不挂
+        self.assertEqual(links.scan("帕博利珠单抗获批"), {})                    # 别家公司的药
