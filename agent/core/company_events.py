@@ -12,9 +12,21 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from . import cn_announcements
+
 EVENT_NOTE = ("默认列近两年的获批与申报、临床、管线、并购与合作、融资；公司事项和财报点对应类型查看，更早的勾“含两年以前”。"
-              "日期按原文的决定日、公告日或披露日列示；管线披露可能回顾更早的进展，同一事项可有多次披露。"
-              "证券申报只说明公司提交了文件，不代表交易完成。点击标题查原文，点击期间联动报表或产品。")
+              "日期按原文的决定日、公告日或披露日列示；管线披露可能回顾更早的进展，同一事项可有多次披露。")
+
+
+def event_note(events):
+    """事件说明：证券申报、交易所公告的两句只在有这类事件的公司出现。"""
+    ids = [e["id"] for e in events]
+    note = EVENT_NOTE
+    if any(i.startswith("sec-") for i in ids):
+        note += "证券申报只说明公司提交了文件，不代表交易完成。"
+    if any(i.startswith("ann-") for i in ids):
+        note += "交易所公告按标题归类，例行公告不列；药名取自公告标题或正文，取不到的写“见原文”。"
+    return note + "点击标题查原文，点击期间联动报表或产品。"
 _EVENT = {"approval": "获批", "filing": "申报", "start": "临床", "readout+": "临床",
           "readout-": "临床", "stop": "临床", "other": "管线"}
 _PHASE = {"preclin": "临床前", "p1": "Ⅰ 期", "p2": "Ⅱ 期", "p3": "Ⅲ 期",
@@ -194,6 +206,27 @@ def _reports(folder):
                    title="向 SEC 提交%s（%s）" % (kind, r["form"]), url=url, basis="证券申报")
 
 
+def _rank(r):
+    return 2 if r["id"].startswith("cat-") else 1 if r["id"].startswith("ann-") else 0
+
+
+def _covered(r, rows):
+    """补充来源的这一条，是否已经由更可靠的来源记过（见 for_company 里的说明）。"""
+    k = _rank(r)
+    if not k:
+        return False
+    name = (r.get("product") or "").casefold()
+    for o in rows:
+        if _rank(o) >= k or o["type"] != r["type"]:
+            continue
+        if not (abs(_days(r["date"], o["date"])) <= 1 or (r.get("date_text") and o["date"][:7] == r["date_text"])):
+            continue
+        other = (o.get("product") or "").casefold()
+        if (r.get("sub_id") and r.get("sub_id") == o.get("sub_id")) or not name or not other or name in other or other in name:
+            return True
+    return False
+
+
 class ProductLinks:
     """Only exact names or unambiguous, verified identities link to sales."""
 
@@ -210,6 +243,32 @@ class ProductLinks:
                 self.by_product[sale["product"]].add(name)
                 if sale.get("sub"):
                     self.by_sub[sale["sub"]].add(name)
+
+    def scan(self, text):
+        """标题里没取到药名时（交易所公告）：找标题里原样出现的、这家公司已核对产品的名字（品牌名、通用名、研发代号）。
+        只对上一个药才挂；对上的名字写进 product。"""
+        if not self.catalog or not text:
+            return {}
+        if not hasattr(self, "_names"):
+            mine = set(self.by_product) | set(self.by_sub)
+            self._names = []
+            for sub, names in self.catalog.aliases.items():
+                for a in names:
+                    t = a["text"].strip()
+                    if (sub in self.by_sub or a["owner"] in mine) and len(t) >= (3 if t.isascii() else 2):
+                        rx = re.compile(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", re.I) if t.isascii() else None
+                        self._names.append((t, rx, sub, a["owner"]))
+        hits = defaultdict(list)
+        for t, rx, sub, owner in self._names:
+            if (rx.search(text) if rx else t in text):
+                hits[sub].append((t, owner))
+        if len(hits) != 1:
+            return {}
+        sub, found = next(iter(hits.items()))
+        prd = next((o for _, o in found if o in self.by_product), None)
+        info = self.resolve_mid(prd or sub, "")
+        info.setdefault("product", max((t for t, _ in found), key=len))
+        return info
 
     def resolve_mid(self, mid, asset):
         """按主数据编号挂产品：产品编号（prd:）或成分编号（sub:）在这家公司的销售行里只对上一个名字时才挂。"""
@@ -285,7 +344,8 @@ class CompanyEvents:
                        for r in csv.DictReader(f) if r["fiscal_year"] + r["fiscal_period"] in available]
         links = ProductLinks(self.catalog, co["id"], profile.get("product_names", {}))
         out, seen, products = [], set(), {}
-        sources = page["rows"]["events"] + self.rows[co["id"]] + list(_reports(self.state / co["id"]))
+        sources = (page["rows"]["events"] + self.rows[co["id"]] + list(_reports(self.state / co["id"]))
+                   + cn_announcements.events(self.state / co["id"], co))
         for source in sources:
             record = dict(source)
             url = urlsplit(record["url"])
@@ -297,6 +357,8 @@ class CompanyEvents:
             if profile.get("half") and profile.get("product_mode") == "q":
                 record["product_period"] = _period(record["date"], [], dict(profile, half=False))
             asset, mid = record.get("product", ""), record.pop("mid", "")
+            if not asset and record["id"].startswith("ann-"):
+                record.update(links.scan(record["title"]))
             if asset:
                 key = (asset, mid)
                 if key not in products:
@@ -308,13 +370,10 @@ class CompanyEvents:
                 continue
             seen.add(signature)
             out.append(record)
-        # 催化剂和看板别的来源记了同一件事（同类、同一个药、日期差不过一天）时，留看板原有的那条
-        drug = lambda r: (r["type"], r.get("sub_id") or r.get("product"))
-        own = defaultdict(list)
-        for r in out:
-            if not r["id"].startswith("cat-"):
-                own[drug(r)].append(r["date"])
-        out = [r for r in out if not r["id"].startswith("cat-") or not any(abs(_days(r["date"], d)) <= 1 for d in own.get(drug(r), ()))]
+        # 补充来源（临床催化剂 cat-、交易所公告 ann-）和看板已有的记了同一件事时，留已有的那条；催化剂和公告记了同一件事时留公告
+        # （日期到日、是原文）。同一件事：同类、日期差不过一天（催化剂只到月的，同月），并且是同一个药（主数据编号相同，
+        # 或者一个名字包含另一个，例如“注射用泰它西普”和“泰它西普”），或者有一条没写药名
+        out = [r for r in out if not _covered(r, out)]
         if len({r["id"] for r in out}) != len(out):
             raise ValueError("事件编号重复 " + co["id"])
         return sorted(out, key=lambda x: x["date"], reverse=True)

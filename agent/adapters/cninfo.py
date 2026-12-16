@@ -115,6 +115,34 @@ def discover(company, ctx, http, state, res):
     return sorted(docs.values(), key=lambda d: (d["published"], d["id"]))
 
 
+def announcements(company, ctx, http, state, res, since):
+    """巨潮上这家公司的全部公告标题，给关键事件用（agent/core/cn_announcements.py 分类）：[{date, title, cat, url}]。"""
+    l = a_listing(company)
+    if not l:
+        raise P.FetchError("公司清单里没有 A 股代码和巨潮 orgId")
+    code, org = l["code"], l["cninfo_org_id"]
+    check_org(l, http, state, ctx, res)
+    until = (ctx.today + dt.timedelta(days=1)).isoformat()
+    out = []
+    for page in range(1, 61):
+        form = {"pageNum": page, "pageSize": 30, "column": "sse" if l["exchange"] == "SSE" else "szse", "tabName": "fulltext",
+                "plate": "", "stock": "%s,%s" % (code, org), "searchkey": "", "secid": "", "category": "", "trade": "",
+                "seDate": "%s~%s" % (since.isoformat(), until), "sortName": "", "sortType": "", "isHLtitle": "false"}
+        data = http.json(QUERY, data=urllib.parse.urlencode(form).encode("utf-8"), ttl=6 * 3600,
+                         headers={"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "X-Requested-With": "XMLHttpRequest"})
+        items = data.get("announcements") or []
+        for a in items:
+            if str(a.get("secCode")) != code or not a.get("adjunctUrl"):
+                continue
+            out.append({"date": dt.datetime.fromtimestamp(a["announcementTime"] / 1000, BJ).date().isoformat(),
+                        "title": clean_title(a.get("announcementTitle")), "cat": "", "url": STATIC + a["adjunctUrl"].lstrip("/")})
+        if not data.get("hasMore") or not items:
+            break
+    else:
+        res.warnings.append("巨潮公告超过 60 页，关键事件可能漏列")
+    return out
+
+
 def update(company, ctx):
     return P.run_update(company, ctx, _this())
 

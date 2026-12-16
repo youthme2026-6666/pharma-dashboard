@@ -214,6 +214,11 @@ class Http:
             raise FetchError("返回的不是 JSON：%s" % url)
 
 
+def announcement_text(http, url, pages=2):
+    """公告 PDF 前几页的文字（关键事件读药名用；PDF 永久缓存）。"""
+    return " ".join(extract_pages(http.get(url))[:pages])
+
+
 def extract_pages(data):
     """PDF 字节 → 每页文字。pypdf 只在港股、A 股适配器里用（AGENTS.md 规则 1）。"""
     import pypdf

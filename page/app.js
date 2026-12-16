@@ -1880,7 +1880,8 @@ dash.draw('erows', (tb) => {
     const compactPeriod = make('small', 'ly-ev-mobile', sales || report || e.product_period || e.quarter || '—');
     date.append(compactPeriod);
     const addProducts = (cell) => {
-      if (!e.product) return cell.append('公司层面');
+      // 获批、申报、临床、管线说的总是某个药：公告标题没写药名时写“见原文”，不写“公司层面”
+      if (!e.product) return cell.append(['获批与申报', '临床', '管线'].includes(catOf(e.type)) ? '见原文' : '公司层面');
       e.product.split('、').forEach((name, i) => {
         if (i) cell.append('、');
         if (!products.has(name)) return cell.append(name);

@@ -168,6 +168,9 @@ def run_company(co, mode, ctx):
         if mode == "auto":
             res = ad.update(co, ctx)
             apply(co, res, ctx)
+            if hasattr(ad, "announcements"):               # 中国公司的公告 → 关键事件（agent/core/cn_announcements.py）
+                from . import cn_announcements
+                cn_announcements.update(co, ctx, res, ad)
         elif mode == "backtest":
             res = ad.backtest(co, ctx) if hasattr(ad, "backtest") else res
             if not hasattr(ad, "backtest"):
