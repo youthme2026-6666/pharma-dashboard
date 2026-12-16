@@ -130,12 +130,31 @@ for (const view of ['region','segment']) {
     inputs: [],
     fn: () => {
       const groups = new Map(), ranks = new Map();
+      // 余额项（其他、未单列）不管公司各年怎么叫，并成一条“其他”，图例里不出现两个“其他”（雅培 2021 年的 Other 和后来的未单列）
+      const OTHER = '_other';
+      let otherName = null;
       for (const r of CO.filings.segments) {
         const key = r.fy + r.fp;
         if (r.axis !== splitAxis(view) || totals[key] == null) continue;
         if (!groups.has(key)) groups.set(key, new Map());
-        groups.get(key).set(r.member, r);
-        if (!ranks.has(r.member)) ranks.set(r.member, ranks.size);
+        // 同一个公开名称算同一项：公司换了成员写法（康方 MainlandChina / ChineseMainland 都是“中国内地”）也接成一条
+        const g = groups.get(key), m = r.kind === 'residual' ? OTHER : (r.zh || r.en || r.member);
+        if (m === OTHER) {
+          const had = g.get(OTHER);
+          g.set(OTHER, had ? { ...had, v: had.v + r.v, scheme: had.scheme === r.scheme ? had.scheme : null } : { ...r, member: OTHER });
+          if (!otherName || key > otherName.key) otherName = { key, zh: r.zh, en: r.en };
+        } else {
+          const had = g.get(m);
+          g.set(m, had ? { ...had, v: had.v + r.v, scheme: had.scheme === r.scheme ? had.scheme : null } : { ...r, member: m });
+        }
+        if (!ranks.has(m)) ranks.set(m, ranks.size);
+      }
+      if (otherName) {
+        for (const g of groups.values()) if (g.has(OTHER)) g.set(OTHER, { ...g.get(OTHER), zh: otherName.zh, en: otherName.en });
+        // “其他”排在图例和配色的最后
+        const order = [...ranks.keys()].filter((k) => k !== OTHER).concat(OTHER);
+        ranks.clear();
+        order.forEach((k, i) => ranks.set(k, i));
       }
       const out = [];
       // 同比只在同一口径（scheme）里比：公司换了拆分方法或重述了某一项，那一项留空；余额、多品牌合计的范围每年在变，不算同比。

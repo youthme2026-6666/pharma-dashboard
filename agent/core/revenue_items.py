@@ -56,6 +56,10 @@ NAMED = {"product", "line", "revenue_type", "region"}          # 有自己固定
 METHOD = {"product": "product", "brand_group": "product", "line": "line", "revenue_type": "type", "region": "region"}
 # 收入类型没有中文原名时，页面用这里的叫法（只能从这里选，不另外翻译）
 TYPE_ZH = ("产品销售", "许可收入", "合作收入", "分成收入", "服务收入", "补助收入", "经常性收入", "非经常性收入", "其他收入")
+# 地区没有中文原名时（港股年报英文版），页面用这里的固定叫法；只认这几个写法，括号里的缩写说明去掉再比
+REGION_ZH = {"china": "中国", "chinese mainland": "中国内地", "mainland china": "中国内地", "europe": "欧洲", "japan": "日本",
+             "u.s.": "美国", "us": "美国", "usa": "美国", "united states": "美国", "united states of america": "美国",
+             "other regions": "其他地区", "others": "其他地区", "row": "其他地区", "rest of world": "其他地区"}
 TASK = "revenue-items"
 PREFIX = "revenue-items-"
 RESTATE = 0.03                                                  # 同一项同一期改了 3% 以上算重述
@@ -412,6 +416,10 @@ def annotate(cid, rows, state_root, root=ROOT, labels=False):
         zh = (store.get(k) or {}).get("zh")
         if labels and zh and r["kind"] == "revenue_type" and not _cjk(r.get("name_zh")):
             r["type_zh"] = zh
+        if labels and r.get("axis") == "geography" and not _cjk(r.get("name_zh")):
+            en = re.sub(r"\s*\(.*?\)\s*", " ", r.get("name_en") or "").strip().lower()
+            if en in REGION_ZH:
+                r["type_zh"] = REGION_ZH[en]
     return assign_schemes(rows, restatements(cid, rows, state_root))
 
 

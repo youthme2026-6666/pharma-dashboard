@@ -74,8 +74,10 @@
   const search = el('div', 'ly-drug');
   const field = el('input', 'ly-drug-search');
   field.type = 'search';
-  field.placeholder = '查产品、通用名、中文名或研发代号';
-  field.setAttribute('aria-label', '在本公司查产品或药名');
+  // 器械、工具、CRO 没有通用名和研发代号
+  const drugs = data.noun !== '产品';
+  field.placeholder = drugs ? '查产品、通用名、中文名或研发代号' : '查产品线或中文名';
+  field.setAttribute('aria-label', drugs ? '在本公司查产品或药名' : '在本公司查产品线');
   field.setAttribute('autocomplete', 'off');
   const result = el('div', 'ly-drug-results');
   result.setAttribute('aria-live','polite');

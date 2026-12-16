@@ -208,6 +208,27 @@ def member_words(member, name):
     return text[0].upper() + text[1:]
 
 
+# 收入类型在公司营收板块成组时用的叫法：同一类收入各期写法不同（翰森“产品销售-在某一时点”“货物销售-在某一时点”，
+# 康方“净产品销售收入”“Commercial sales”），并成一组；拆分明细表里仍是原名。只并下面列出的同义写法，不另外翻译
+_TIMING = re.compile(r"^在某一时间?点确认的|\s*[-－–]\s*在某一时[间点]点?$")
+_TYPE_SAME = {
+    "产品销售": {"产品销售", "商品销售", "货物销售", "销售商品", "售卖产品", "药品销售", "药品相关销售", "净产品销售", "医药产品销售",
+             "product sales", "net product sales", "commercial sales", "sales of goods", "sale of goods"},
+    "许可收入": {"许可", "许可费", "授权", "对外许可", "对外授权", "license", "license revenue", "licensing revenue", "license income"},
+    "合作收入": {"合作", "collaboration revenue", "collaboration"},
+    "服务收入": {"服务", "services", "service revenue"},
+}
+
+
+def type_label(name):
+    base = _TIMING.sub("", (name or "").strip()).strip()
+    key = re.sub(r"(收入|合计)+$", "", base).strip().casefold()
+    for label, same in _TYPE_SAME.items():
+        if key in same:
+            return label
+    return base or name
+
+
 def product_rows(segments, glossary_areas, names=None, own_all=False):
     """返回产品收入与分组顺序。沿用 quarter 列名，值为 2025Q1、2025H1 或 2025（全年）。
 
@@ -278,7 +299,15 @@ def product_rows(segments, glossary_areas, names=None, own_all=False):
             # SEC 适配器给没有分组的项填了占位的“Other”，按没有分组算（Regeneron、CRISPR 的收入类型以前都并进了一个 Other）
             own = r.get("kind") in ("line", "revenue_type") and ((info["group"] or "").strip().lower() in ("", "other") or own_all)
             own = own or (own_all and r.get("kind") == "brand_group")
-            area_of[name] = name if own else _canon_group(info["group"], glossary_areas, spellings)
+            # 收入类型有定好的中文叫法（type_zh，美股和英文年报的 Product、Recurring revenue 等）时按它成组
+            area_of[name] = (type_label(r.get("type_zh") or name) if r.get("kind") == "revenue_type" else name) if own else _canon_group(info["group"], glossary_areas, spellings)
+    # 自己成组的项只差大小写时（薛定谔 Hosted Software / Hosted software）用出现最多的写法
+    spell = Counter(area_of[name] for (_, name) in sums)
+    by_fold = {}
+    for a in spell:
+        by_fold.setdefault(a.casefold(), []).append(a)
+    pick = {a: max(v, key=lambda x: spell[x]) for v in by_fold.values() for a in v}
+    area_of = {n: pick.get(a, a) for n, a in area_of.items()}
     # kind：这一项是什么（revenue_items.KINDS）；scheme：属于哪一套拆分，同比只在同一 scheme 里算
     out = [{"quarter": ql, "area": area_of[name], "product": name, "us": None, "intl": None, "total": _r(v),
             "kind": tag[(ql, name)][0], "scheme": tag[(ql, name)][1]} for (ql, name), v in sums.items()]
@@ -304,16 +333,22 @@ def product_rows(segments, glossary_areas, names=None, own_all=False):
 def region_rows(segments, stmt, annual):
     """返回 (price_volume, price_volume_annual, 地区中文名)。只有价格/汇率/销量为空的地区收入。"""
     geo = [r for r in segments if r.get("axis") == "geography" and _num(r.get("value")) is not None]
-    names, zh = {}, {}
+    names, zh, canon = {}, {}, {}
     for r in sorted(geo, key=lambda r: r.get("period_end") or ""):
         n = clean_name(r.get("name_en")) or r["member"]
         if re.search(r"total", n, re.I):
             n = re.sub(r"\s*total\s*", " ", n, flags=re.I).strip() or r["member"]
         if n.isupper() and len(n) > 4:
             n = n.title()  # “UNITED STATES” → “United States”（产品名的全大写是品牌写法，不改）
+        # 中文名用公开名称（英文年报的地区按 revenue_items.REGION_ZH 的固定叫法）；中文名相同的地区接成一条（康方 Mainland China / Chinese mainland）
+        pz = (public_zh(r) or "").strip()
+        if r.get("kind") == "residual":                 # “其他”“其他地区”是同一个余额项
+            n = canon.setdefault("_residual", n)
+        elif re.search(r"[一-鿿]", pz):
+            n = canon.setdefault(pz, n)
         names[r["member"]] = n
-        if (r.get("name_zh") or "").strip():
-            zh[n] = r["name_zh"].strip()
+        if pz:
+            zh[n] = pz
     rev_q = {r["quarter"]: r["revenue"] for r in stmt}
     rev_y = {(r["year"], r["months"]): r["revenue"] for r in annual}
 
