@@ -81,6 +81,19 @@ class BridgeBio(unittest.TestCase):
             rows = merge_segments(os.path.join(ROOT, "data/arwr"), list(csv.DictReader(f)))
         self.assertEqual({r["name_en"] for r in rows if r["member"] == "Product"}, {"REDEMPLO"})
 
+    def test_history_check_sees_published_names(self):
+        # 保存前的历史归属核对（agent/core/run.py）按合并后的样子比：Arrowhead 申报原名“Product revenue, net”，
+        # 主数据记的是 REDEMPLO；按申报原名比会把这家公司的更新拦下（2026-12-16 的自动更新）
+        from master.intake import Intake
+        checker = Intake(os.path.join(ROOT, "master/dist"))
+        for cid in ("arwr", "bbio", "ions"):
+            d = os.path.join(ROOT, "data", cid)
+            with open(os.path.join(d, "segments.csv"), encoding="utf-8", newline="") as f:
+                native = list(csv.DictReader(f))
+            self.assertEqual(checker.check(cid, merge_segments(d, native))[0], [], cid)
+        with open(os.path.join(ROOT, "agent/core/run.py"), encoding="utf-8") as f:
+            self.assertIn('ctx.intake.check(co["id"], merge_segments(', f.read())
+
 
 if __name__ == "__main__":
     unittest.main()
