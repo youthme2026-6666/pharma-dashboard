@@ -108,6 +108,8 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
         # 内联脚本里不能出现 "</script"，统一写成 "<\/script"
         return "<script>\n" + code.replace("</script", "<\\/script") + "\n</script>"
 
+    # 页面生成日：关键事件默认只列这一天往前两年（docs/page-design.md 第 5 步）
+    rows["page_meta"] = [{"updated": updated}]
     data_js = "window.__DASH_DATA__ = " + json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
     if company or disclosure:
         data_js += "\nwindow.__COMPANY__ = " + json.dumps(company["profile"] if company else disclosure, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"

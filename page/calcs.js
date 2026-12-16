@@ -444,16 +444,37 @@ dash.calc('bs_lines', {
   },
 });
 
+// 关键事件分七类（docs/page-design.md 第 5 步）：数据里的 type 是细类，页面按大类筛选。“全部”是前五类；
+// 默认只数页面生成日往前两年的事件（n），all 是不限时间的条数。认不出的细类归公司事项。
+const EVENT_CATS = [
+  ['获批与申报', 'Regulatory', ['获批', '申报']],
+  ['临床', 'Clinical', ['临床']],
+  ['管线', 'Pipeline', ['管线']],
+  ['并购与合作', 'Deals', ['并购', '合作']],
+  ['融资', 'Financing', ['融资']],
+  ['公司事项', 'Corporate', ['重大事项', '产能', '定价与可及']],
+  ['财报', 'Results', ['财报披露', '业绩说明']],
+];
+const EVENT_MAIN = 5;
 dash.calc('event_counts', {
   title: '各类事件数量',
-  description: '关键事件列表中每种类型的条数，以及全部事件的条数。',
-  inputs: ['events'],
-  fn: (events) => {
-    const m = new Map();
-    for (const e of events) m.set(e.type, (m.get(e.type) || 0) + 1);
-    // “全部”不含例行的定期财报申报（列表默认也不列，点“财报披露”可查看）；只有财报申报时照常计入
-    const routine = m.get('财报披露') || 0;
-    return [{ type: '全部', n: events.length - routine || events.length }, ...[...m.entries()].map(([type, n]) => ({ type, n }))];
+  description: '关键事件按七类计数：n 是页面生成日往前两年内的条数，all 是全部条数；“全部”只含前五类（获批与申报、临床、管线、并购与合作、融资），只有后两类时含全部。members 是每类包含的细类。',
+  inputs: ['events', 'page_meta'],
+  fn: (events, meta) => {
+    const updated = meta && meta[0] && meta[0].updated;
+    const cutoff = updated ? String(Number(updated.slice(0, 4)) - 2) + updated.slice(4) : '';
+    const catOf = (t) => (EVENT_CATS.find((c) => c[2].includes(t)) || EVENT_CATS[5])[0];
+    const rows = EVENT_CATS.map(([type, en, members], i) => ({ type, en, members: [...members], main: i < EVENT_MAIN, n: 0, all: 0, cutoff }));
+    for (const e of events) {
+      const r = rows.find((x) => x.type === catOf(e.type));
+      if (!r.members.includes(e.type)) r.members.push(e.type);
+      r.all += 1;
+      if (e.date >= cutoff) r.n += 1;
+    }
+    const main = rows.filter((r) => r.main), only = !main.some((r) => r.all);
+    const sum = (k) => (only ? rows : main).reduce((s, r) => s + r[k], 0);
+    return [{ type: '全部', en: 'All', members: [], main: true, n: sum('n'), all: sum('all'), cutoff, only },
+      ...rows.filter((r) => r.all)];
   },
 });
 
