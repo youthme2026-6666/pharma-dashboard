@@ -196,6 +196,8 @@
   .ly-source { margin-top:auto; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
   .ly-source a { text-underline-offset:0.2em; }
   #cashflow [hidden] { display:none; }
+  /* 核心指标卡主数取不到时这一期不显示；外购在研的副行和说明只在这一期有金额时出现 */
+  #kpis [hidden], #flow [hidden] { display: none; }
   @media(max-width:40rem) {
     .ly-report-tools .ly-seg { min-width:0; }
     .ly-report-menu select { max-width:100%; }
@@ -500,7 +502,7 @@
     <div class="ly-bskpis">
       <div class="ly-bskpi"><p class="ly-kpi-label">市值 <span class="ly-en">Market capitalization</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="mcap">—</span><span class="ly-kpi-unit" data-draw="mkunit" data-k="mcap">—</span></p><p class="ly-kpi-delta" data-draw="mksub" data-k="mcap"></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">企业价值 <span class="ly-en">Enterprise value</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="ev">—</span><span class="ly-kpi-unit">亿美元</span></p></div>
-      <div class="ly-bskpi"><p class="ly-kpi-label">企业价值 / 近四季收入 <span class="ly-en">EV / revenue (TTM)</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="ev_to_rev">—</span><span class="ly-kpi-unit">倍</span></p></div>
+      <div class="ly-bskpi"><p class="ly-kpi-label" data-co="mk-evrev">企业价值 / 近四季营收 <span class="ly-en">EV / revenue (TTM)</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="ev_to_rev">—</span><span class="ly-kpi-unit">倍</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">现金 / 市值 <span class="ly-en">Cash to market cap</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="cash_to_mcap">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">近一年股价 <span class="ly-en">Share price, 1-year change</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="chg_1y">—</span></p></div>
       <div class="ly-bskpi"><p class="ly-kpi-label">股价 <span class="ly-en">Share price</span></p><p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="mknum" data-k="price">—</span><span class="ly-kpi-unit" data-draw="mkunit" data-k="price">—</span></p></div>

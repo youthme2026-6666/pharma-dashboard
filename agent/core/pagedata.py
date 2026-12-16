@@ -22,7 +22,9 @@ import html
 import json
 import os
 import re
+from collections import Counter
 
+from .page_contents import PHARMA
 from .pages import company_data
 from .segment_names import public_en, public_zh
 
@@ -206,8 +208,11 @@ def member_words(member, name):
     return text[0].upper() + text[1:]
 
 
-def product_rows(segments, glossary_areas, names=None):
-    """返回产品收入与分组顺序。沿用 quarter 列名，值为 2025Q1、2025H1 或 2025（全年）。"""
+def product_rows(segments, glossary_areas, names=None, own_all=False):
+    """返回产品收入与分组顺序。沿用 quarter 列名，值为 2025Q1、2025H1 或 2025（全年）。
+
+    own_all：这家公司产品轴上没有真产品（全是业务线、收入类型）时，每一项自己成组，公司营收板块按这一层看
+    （强生的免疫、肿瘤、骨科等，不再只并成两个分部）。"""
     rows = [r for r in segments if r.get("axis") == "product"
             and r.get("fiscal_period") in QUARTERS + HALVES + ("FY",) and _num(r.get("value")) is not None]
     if not rows:
@@ -270,7 +275,9 @@ def product_rows(segments, glossary_areas, names=None):
         if end >= last_q.get(name, ""):
             last_q[name] = end
             # 没有分组的业务线、收入类型自己就是公司的一种拆分（恒瑞的治疗领域、CRO 的服务线），各自成组，不并进 Other
-            own = not (info["group"] or "").strip() and r.get("kind") in ("line", "revenue_type")
+            # SEC 适配器给没有分组的项填了占位的“Other”，按没有分组算（Regeneron、CRISPR 的收入类型以前都并进了一个 Other）
+            own = r.get("kind") in ("line", "revenue_type") and ((info["group"] or "").strip().lower() in ("", "other") or own_all)
+            own = own or (own_all and r.get("kind") == "brand_group")
             area_of[name] = name if own else _canon_group(info["group"], glossary_areas, spellings)
     # kind：这一项是什么（revenue_items.KINDS）；scheme：属于哪一套拆分，同比只在同一 scheme 里算
     out = [{"quarter": ql, "area": area_of[name], "product": name, "us": None, "intl": None, "total": _r(v),
@@ -546,7 +553,10 @@ def company_page(data_dir, co, glossary):
     stmt, annual = income_rows(income)
     mode = period_mode(income)
     names = {}
-    products, areas = product_rows(segments, g_areas, names)
+    # 产品板块（热力图、版图、详情）只放真产品：业务线、收入类型、余额是公司自己的营收拆分，在公司营收板块按分组看（docs/page-design.md F）
+    item_kinds = Counter(r.get("kind") or "" for r in segments if r.get("axis") == "product" and _num(r.get("value")) is not None)
+    real_products = bool(item_kinds["product"] or item_kinds[""])
+    products, areas = product_rows(segments, g_areas, names, own_all=not real_products)
     has_products = bool(products)
     native = sorted({r["quarter"] for r in products})
     cadence = "q" if any("Q" in p for p in native) else "h" if any("H" in p for p in native) else "y" if products else None
@@ -639,11 +649,14 @@ def company_page(data_dir, co, glossary):
     # 产品分组和分部是同一套拆分：公司营收板块只留分部（不出两个版本）
     area_is_segment = has_products and bool(revenue_axes.get("segment")) and same_split(products, segments)
     profile["area_is_segment"] = area_is_segment
+    profile["real_products"] = real_products
     has_region = bool(revenue_axes.get("geography"))
     has_segment = bool(revenue_axes.get("segment"))
     # 产品只有一个分组时，“按分组”就是营收合计，不算公司自己的拆分（Regeneron、Arrowhead 等 7 家）
     area_split = has_products and len(areas) >= 2 and not area_is_segment
     has_mix = area_split or has_region or has_segment
+    # “按分组”叫什么：有真产品时是产品分组；没有时按这一层多数项的类型叫业务线或收入类型
+    area_word = "group" if real_products else max(("line", "revenue_type"), key=lambda k: item_kinds[k])
     has_prv = any(r.get(k) is not None for r in pv + pva for k in ("price", "rate", "volume"))
     has_split = any(r.get("us") is not None for r in products)
     has_mz = any(_num(r.get("temporary_equity")) for r in balance)
@@ -692,15 +705,16 @@ def company_page(data_dir, co, glossary):
         eyebrow += " · 财年截至 %d 月" % profile["fiscal_year_end_month"]
     title = '%s <span class="ly-en">%s Financial Dashboard</span>' % (e(_join_zh(zh, "财务看板")), e(en))
     subs = {
-        "segments-link": "KEEP" if axes & {"segment", "geography"} else None,
-        "product-raw": "KEEP" if "product" in axes and has_products else None,
+        # 原始拆分表：分部、地区在收入构成卡底部；没有真产品时，分产品那张表（其实是业务线、收入类型）也在这里
+        "segments-link": "KEEP" if axes & {"segment", "geography"} or ("product" in axes and not real_products) else None,
+        "product-raw": "KEEP" if "product" in axes and real_products else None,
         "eyebrow": eyebrow,
         "title": title,
         "eps-ng": None,
-        "tv-area": None if area_is_segment else '按分组 <span class="ly-en">By group</span>' if area_split else "营收合计",
+        "tv-area": None if area_is_segment else (AREA_WORD[area_word][0] if area_split else "营收合计"),
         "tv-segment": "KEEP" if has_segment else None,
         "tv-region": "KEEP" if has_region else None,
-        "cv-area": "分组" if area_split else None,
+        "cv-area": AREA_WORD[area_word][1] if area_split else None,
         "cv-segment": "KEEP" if has_segment else None,
         "cv-region": "地区" if has_region else None,
         "bs-note": "季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债取公司披露的债务合计，报表没有单列时取资金层同一报表日的债务科目并注明。净现金见「现金与资金」。",
@@ -718,14 +732,14 @@ def company_page(data_dir, co, glossary):
                               missing="".join("<li>%s</li>" % x for x in missing)),
         "mix": "KEEP" if has_mix else None,
         "mix-ctrl": "KEEP" if has_mix else None,
-        "heat-ctrl": "KEEP" if has_products else None,
-        "p-heading": "KEEP" if has_products else None,
-        "p-pill": "KEEP" if has_products else None,
-        "product-detail": "KEEP" if has_products else None,
-        "heat": "KEEP" if has_products else None,
-        "products": "KEEP" if has_products else None,
+        "heat-ctrl": "KEEP" if real_products else None,
+        "p-heading": "KEEP" if real_products else None,
+        "p-pill": "KEEP" if real_products else None,
+        "product-detail": "KEEP" if real_products else None,
+        "heat": "KEEP" if real_products else None,
+        "products": "KEEP" if real_products else None,
         "tv-seg": "KEEP" if has_mix else None,
-        "trend-note": "按原报告期间展示收入，分部和地区仅列可与总营收核对的期间。同比变化比较上年同期，点击柱子选择期间。" if has_segment or has_region else "按原报告期间展示收入，未收录产品拆分的期间只列总营收。切换到同比变化可查看相对上年同期的增减。点击柱子选择期间。",
+        "trend-note": "按原报告期间展示收入，分部和地区仅列可与总营收核对的期间。同比变化比较上年同期，点击柱子选择期间。" if has_segment or has_region else "按原报告期间展示营收。" if not area_split else "按原报告期间展示收入，未收录产品拆分的期间只列总营收。切换到同比变化可查看相对上年同期的增减。点击柱子选择期间。",
     }
     if mode == "h":
         subs.update({
@@ -736,7 +750,7 @@ def company_page(data_dir, co, glossary):
             "range-note": '数据范围 <span data-draw="qtext" data-k="range" data-source="kpi">—</span>。' + src.get("half_why", "这家公司只发布中期报告和年报，一年两期（上半年、下半年）") + '；可以按年份看全年（当年为年初至今），也可以看单个半年；点击图表里的期间或年份，整页都会切换过去。',
             "bs-note": "半年视图取半年末，年度视图取年末（当年只有上半年时取上半年末）。同比是与去年同一时点相比；有息负债取公司披露的借款合计，报表没有单列时取资金层同一报表日的债务科目并注明。净现金见「现金与资金」。",
         })
-    if has_products:
+    if real_products:
         if cadence == "y":
             subs["hg-q"] = None
         elif cadence == "h":
@@ -744,11 +758,21 @@ def company_page(data_dir, co, glossary):
     # 只看最近一年（最近 4 期）：以前偶尔有授权收入、现在没有营收的公司，按没有营收处理
     recent = sorted(income, key=lambda r: (r.get("period_end") or "", r.get("months") or ""))[-4:]
     # 收入构成卡：有公司自己的拆分，或者有分部、地区的原始拆分表（分产品的原表在产品热力图卡里）
-    mix_card = has_mix or bool(axes & {"segment", "geography"})
-    flags = page_flags(income, has_products=has_products, has_mix=mix_card, has_prv=has_prv)
-    subs.update(card_subs(has_revenue=flags["has_revenue"], has_products=has_products,
-                          has_mix=mix_card, has_prv=has_prv, subs=subs))
+    mix_card = has_mix or bool(axes & {"segment", "geography"}) or ("product" in axes and not real_products)
+    # 产品版图：至少有一期列出三项以上产品才生成（只有一两项时，版图就是热力图里那一两行）
+    per_count = Counter(r["quarter"] for r in products if r.get("kind") in ("product", "") and not r.get("placeholder") and (r["total"] or 0) > 0)
+    product_tree = max(per_count.values(), default=0) > 2
+    source_key = _source_key(co, data_dir, income)
+    flags = page_flags(income, has_products=real_products, has_mix=mix_card, has_prv=has_prv, product_tree=product_tree)
+    has_op = any(_num(r.get("operating_income")) is not None for r in recent)
+    subs.update(card_subs(has_revenue=flags["has_revenue"], has_products=real_products,
+                          has_mix=mix_card, has_prv=has_prv, subs=subs, has_iprd=flags["has_iprd"],
+                          us_quarterly=source_key == "sec", product_tree=product_tree, has_op=has_op))
     replace = [] if cur == "USD" else [("美元", cz)]
+    if not set(co.get("categories") or []) & PHARMA:
+        # 器械、CRO与工具、计算公司：产品板块叫“产品线”，事件检索不提药名（docs/page-design.md E）
+        replace += [('产品 <span class="ly-en">Products</span></h2>', '产品线 <span class="ly-en">Product lines</span></h2>'),
+                    ('placeholder="搜索药名、研发代号、事件或日期"', 'placeholder="搜索产品、事件或日期"')]
     downloads = [(fn, label) for fn, label in (("income.csv", "利润表"), ("balance.csv", "资产负债表"), ("cashflow.csv", "现金流量表"),
                                                 ("segments.csv", "收入构成"), ("events.json", "重大事件"))
                  if os.path.exists(os.path.join(data_dir, fn))]
@@ -760,16 +784,17 @@ def company_page(data_dir, co, glossary):
         "downloads": downloads,
         "replace": replace,
         "warnings": (["资产负债表有 %d 期取数可疑（最近一期：%s）" % (len(bs_warn), bs_warn[-1])] if bs_warn else []),
-        "flags": flags, "source_key": _source_key(co, data_dir, income),
+        "flags": flags, "source_key": source_key,
     }
 
 
-def page_flags(income, has_products, has_mix, has_prv):
+def page_flags(income, has_products, has_mix, has_prv, product_tree=None):
     """页面出现条件要用的几个事实（page_contents.conditions_for）。只看最近一年（最近 4 期）判断有没有营收：
     以前偶尔有授权收入、现在没有营收的公司，按没有营收处理；外购在研看最近 8 期有没有披露值。"""
     rows = sorted(income, key=lambda r: (r.get("period_end") or "", r.get("months") or ""))
     return {"has_revenue": any((_num(r.get("revenue")) or 0) > 0 for r in rows[-4:]), "has_products": bool(has_products),
             "has_mix": bool(has_mix), "has_prv": bool(has_prv), "mode": period_mode(income),
+            "product_tree": bool(has_products if product_tree is None else has_products and product_tree),
             "has_iprd": any(_num(r.get("acquired_iprd")) is not None for r in rows[-8:])}
 
 
@@ -879,12 +904,28 @@ RND_CARD = ('\n      <p class="ly-kpi-label">研发投入 <span class="ly-en">R&
             '      <p class="ly-kpi-delta">同比 <span data-draw="kpidelta" data-k="rnd_yoy">—</span></p>\n'
             '      <div class="ly-spark" data-draw="spark" data-k="rnd_yi" data-source="kpi"></div>\n    ')
 
+AREA_WORD = {"group": ('按分组 <span class="ly-en">By group</span>', "分组"),
+             "line": ('按业务线 <span class="ly-en">By business line</span>', "业务线"),
+             "revenue_type": ('按收入类型 <span class="ly-en">By revenue type</span>', "收入类型")}
 
-def card_subs(has_revenue, has_products, has_mix, has_prv, subs):
-    """没有数据的模块整块不生成（不再放“暂未收录”的空卡片，也不在产品模块里塞利润表片段）。返回要追加的替换；会从 subs 里去掉被删卡片内部的键。"""
-    drop = {"growth-card": not has_prv, "heat-card": not has_products, "tree-card": not has_products,
+# 利润表没有经营利润一行的公司（多数港股）：营业利润率卡换成税前利润率（docs/page-design.md D）
+PRETAX_CARD = ('\n      <p class="ly-kpi-label">税前利润率 <span class="ly-en">Pretax margin</span></p>\n'
+               '      <p class="ly-kpi-value"><span class="ly-kpi-num" data-draw="kpinum" data-k="pretax_margin">—</span></p>\n'
+               '      <p class="ly-kpi-delta">同比 <span data-draw="kpidelta" data-k="pretax_margin_pp">—</span> 个百分点 · 利润表没有经营利润一行，按税前利润算</p>\n'
+               '      <div class="ly-spark" data-draw="spark" data-k="pretax_margin" data-source="kpi"></div>\n    ')
+
+
+def card_subs(has_revenue, has_products, has_mix, has_prv, subs, has_iprd=True, us_quarterly=True, product_tree=None, has_op=True):
+    """没有数据的模块整块不生成（不再放“暂未收录”的空卡片，也不在产品模块里塞利润表片段）。返回要追加的替换；会从 subs 里去掉被删卡片内部的键。
+
+    has_iprd：最近 8 期披露过外购在研（营业利润率卡的副行、营收去向的说明）；us_quarterly：向 SEC 交 10-Q / 10-K（估值卡的股本核对说明）；
+    product_tree：至少有一期列出三项以上产品（产品版图）；has_op：最近 4 期利润表有经营利润一行（没有时营业利润率卡换成税前利润率）。"""
+    product_tree = has_products if product_tree is None else (has_products and product_tree)
+    drop = {"growth-card": not has_prv, "heat-card": not has_products, "tree-card": not product_tree,
             "product-card": not has_products, "mix-card": not has_mix, "trend-card": not has_revenue, "flow-card": not has_revenue}
-    out = {}
+    # 营业利润率卡里的外购在研副行在卡片之前处理（apply_subs 按顺序找元素，卡片整块删掉或换掉以后就找不到了）
+    out = {"kpi-iprd": "KEEP" if has_iprd else None, "flow-iprd": "KEEP" if has_iprd else None,
+           "mk-shares": "KEEP" if us_quarterly else None}
     if has_prv:
         out.update({"growth": "KEEP", "growth-name": "KEEP", "growth-ctrl": "KEEP"})
     for card, gone in drop.items():
@@ -893,6 +934,8 @@ def card_subs(has_revenue, has_products, has_mix, has_prv, subs):
                 subs.pop(k, None)
                 out.pop(k, None)
         out[card] = None if gone else "KEEP"
+    if has_revenue and not has_op:
+        out["kpi-op"] = PRETAX_CARD
     if not has_revenue:
         # 没有营收的公司：营收、毛利率、营业利润率三张卡没有数，研发费用率换成研发投入金额
         out.update({"kpi-rev": None, "kpi-gross": None, "kpi-op": None, "kpi-rnd": RND_CARD})

@@ -356,7 +356,7 @@ def conditions_for(co, flags, fund_rows, source_key=None):
     have = {
         "总有": True,
         "有营收": flags.get("has_revenue"), "有收入构成": flags.get("has_mix"), "有价量拆分": flags.get("has_prv"),
-        "有产品收入": flags.get("has_products"),
+        "有产品收入": flags.get("has_products"), "产品超过两项": flags.get("product_tree", flags.get("has_products")),
         "有现金流量表": bool(fund_rows and fund_rows.get("cash_flow")), "有资金数据": bool(f),
         "有市值": bool(f and f.get("mcap") is not None),
         "非自给": bool(f and not f.get("self_funded")), "自给": bool(f and f.get("self_funded")),

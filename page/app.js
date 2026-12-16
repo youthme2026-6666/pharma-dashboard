@@ -210,7 +210,7 @@ const perName = (p) => {
   return `${p.slice(0, 4)}${FY}第 ${p.slice(5)} 季度`;
 };
 // 全页一个期间（docs/page-design.md B）：模块没有页头期间的数据时，显示最近一期，并用同一句话写明
-const fallbackText = (shown) => `这一模块没有${perName(selPer())}的数据，显示${shown}。`;
+const fallbackText = (shown) => `这一模块没有 ${perName(selPer())} 的数据，显示 ${shown}。`;
 // 期间对应的页头期间：同一期末的季度或年份；没有的话取期末更早的最近一期
 const pageFor = (period) => {
   const all = [...allQ(), ...allY()];
@@ -446,8 +446,10 @@ const selP = () => {
   const p = dash.params().p;
   if (p && rows.some((r) => r.product === p)) return p;
   const per = productPeriod();
-  // 默认打开收入最高的产品；倒算的余额、合计、“其他”不是产品，排在后面
-  const top = rows.filter((r) => r.period === per).sort((a, b) => Number(RESIDUAL.test(a.product)) - Number(RESIDUAL.test(b.product)) || b.total - a.total)[0];
+  // 默认打开页头期间收入最高的已核对产品；没有已核对的，取收入最高的。倒算的余额、合计、“其他”不是产品，排在最后
+  const verified = new Set(CO.verified_products || []);
+  const rank = (r) => (RESIDUAL.test(r.product) ? 2 : verified.size && !verified.has(r.product) ? 1 : 0);
+  const top = rows.filter((r) => r.period === per).sort((a, b) => rank(a) - rank(b) || b.total - a.total)[0];
   return top ? top.product : null;
 };
 
@@ -520,13 +522,17 @@ dash.draw('qtext', (el) => {
 });
 
 // ---------- 核心指标 ----------
-const KFMT = { revenue_yi: fYi, net_income_yi: fYi, rnd_yi: fYi, acquired_iprd_yi: fYi, gross_margin: fPct, rnd_ratio: fPct, op_margin: fPct, eps: fEps, eps_ng: fEps };
-const KGOOD = { revenue_yoy: 1, gross_margin_pp: 1, op_margin_pp: 1, net_income_yoy: 1, eps_yoy: 1 };
+const KFMT = { revenue_yi: fYi, net_income_yi: fYi, rnd_yi: fYi, acquired_iprd_yi: fYi, gross_margin: fPct, rnd_ratio: fPct, op_margin: fPct, pretax_margin: fPct, eps: fEps, eps_ng: fEps };
+const KGOOD = { revenue_yoy: 1, gross_margin_pp: 1, op_margin_pp: 1, pretax_margin_pp: 1, net_income_yoy: 1, eps_yoy: 1 };
 const kpiRow = (p) => kpiRows().find((r) => r.period === p);
 
 dash.draw('kpinum', (el) => {
   if (!guard(el, ['kpi'])) return;
   const k = el.dataset.k, p = selPer(), row = kpiRow(p), v = row ? row[k] : null;
+  // 卡片的主数这一期取不到（不是“不适用”）时，这一期不显示这张卡，其余的卡铺满一行（docs/page-design.md D）
+  if (el.parentElement?.classList.contains('ly-kpi-value')) el.closest('.ly-kpi').hidden = v == null && !(row && row[`${k}_nm`]);
+  // 营业利润率卡里的“外购在研”副行：这一期没有金额时不写
+  if (k === 'acquired_iprd_yi' && el.closest('[data-co="kpi-iprd"]')) el.closest('[data-co="kpi-iprd"]').hidden = !(Number(v) > 0);
   if (v == null) {
     el.replaceChildren(document.createTextNode(row && row[`${k}_nm`] ? '不适用' : '—'));
     return;
@@ -860,6 +866,9 @@ dash.draw('flow', (el) => {
   const revenue = Number(rev.amount);
   const outs = rows.filter((r) => r.dir === 'out' && Number(r.amount) > 0);
   const ins = rows.filter((r) => r.dir === 'in' && r.item !== 'revenue' && Number(r.amount) > 0);
+  // 说明里讲外购在研的那句，只在这一期图里有这一项时出现
+  const iprdNote = el.closest('.ly-card')?.querySelector('[data-co="flow-iprd"]');
+  if (iprdNote) iprdNote.hidden = !outs.some((r) => r.item === 'acquired_iprd');
   const totalOut = d3.sum(outs, (r) => Number(r.amount));
   const scale = Math.max(revenue, totalOut);
   const bar = make('div', 'ly-flowbar');
@@ -2502,7 +2511,8 @@ function plotStatement(el,fixed,only=['segment','geography']) {
   el.replaceChildren();
   let tab=fixed;
   if(!fixed) {
-    const axes={product:'product_revenue',segment:'segment',geography:'geography'};
+    // 没有真产品的公司，产品轴上是业务线、收入类型：表名叫“分收入项目”
+    const axes={product:CO.real_products===false?'revenue_items':'product_revenue',segment:'segment',geography:'geography'};
     const tabs=Object.keys(axes).filter(k=>only.includes(k)&&CO.filings.segments.some(r=>r.axis===k&&finite(r.v)));
     if(!tabs.length) return;
     tab=[param('report'),param('breakdown')].find(k=>tabs.includes(k))||tabs[0];
@@ -2678,7 +2688,8 @@ function plotStatement(el,fixed,only=['segment','geography']) {
 }
 dash.draw('stmt',el=>plotStatement(el,'income'));
 dash.draw('bsstmt',el=>plotStatement(el,'balance'));
-dash.draw('filings',el=>plotStatement(el,null,['segment','geography']));
+// 没有真产品的公司：分产品那张原表其实是业务线、收入类型，放在收入构成里，和分部、地区原表在一起
+dash.draw('filings',el=>plotStatement(el,null,CO.real_products===false?['segment','geography','product']:['segment','geography']));
 dash.draw('pfilings',el=>plotStatement(el,null,['product']));
 document.querySelectorAll('details.ly-breakdown').forEach(d=>d.addEventListener('toggle',()=>{
   if(d.open) d.querySelectorAll('[data-draw]').forEach(x=>dash.draw(x.dataset.draw));

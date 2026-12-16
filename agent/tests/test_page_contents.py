@@ -194,12 +194,13 @@ class CatchesPastProblems(unittest.TestCase):
 
 class Conditions(unittest.TestCase):
     """清单里写的出现条件，和 pagedata.card_subs、funds.drops 里删卡的规则一致；还没有代码实现的条件要登记在 debts。"""
-    FLAGS = {"有营收": "has_revenue", "有产品收入": "has_products", "有收入构成": "has_mix", "有价量拆分": "has_prv"}
+    FLAGS = {"有营收": "has_revenue", "有产品收入": "has_products", "有收入构成": "has_mix", "有价量拆分": "has_prv",
+             "有外购在研": "has_iprd", "美股季报": "us_quarterly", "产品超过两项": "product_tree"}
     FUNDS = {"有资金数据", "有市值", "有现金流量表", "非自给", "自给"}
 
     def subs(self, cond, ok):
         if cond in self.FLAGS:
-            kw = dict(has_revenue=True, has_products=True, has_mix=True, has_prv=True)
+            kw = dict(has_revenue=True, has_products=True, has_mix=True, has_prv=True, has_iprd=True, us_quarterly=True, product_tree=True)
             kw[self.FLAGS[cond]] = ok
             return card_subs(subs={}, **kw)
         row = {"self_funded": False, "mcap": 100.0}
@@ -264,17 +265,18 @@ class Conditions(unittest.TestCase):
         self.assertTrue(set(got) <= set(pc.load()["conditions"]))
 
     def test_page_conditions(self):
-        """不满足条件的项出现在页面上：登记为“条件未实现”的先放过，没登记的报错。"""
+        """不满足条件的项出现在页面上就报错（第 4 步已按条件删掉，清单里不再有“条件未实现”的债）。"""
         reg = pc.load()
-        conds = set(reg["conditions"]) - {"有外购在研", "美股季报"}
-        bad, hit = pc.page_condition_problems(reg, template(), conds)
-        self.assertEqual(bad, [])
-        self.assertEqual(len(hit), 3)
-        reg = dict(reg, debts=[])
-        bad, _ = pc.page_condition_problems(reg, template(), conds)
+        self.assertEqual(pc.page_condition_problems(reg, template(), set(reg["conditions"]))[0], [])
+        bad, hit = pc.page_condition_problems(reg, template(), set(reg["conditions"]) - {"有外购在研", "美股季报"})
+        self.assertEqual(hit, set())
         self.assertTrue(any("kpis.acquired_iprd" in b and "有外购在研" in b for b in bad), bad)
+        self.assertTrue(any("market.shares_note" in b and "美股季报" in b for b in bad), bad)
         bad, _ = pc.page_condition_problems(reg, template(), set(reg["conditions"]) - {"有产品收入"})
         self.assertTrue(any(b.startswith("heat ") for b in bad), bad)
+        # 只有一两项产品的公司不生成产品版图
+        bad, _ = pc.page_condition_problems(reg, template(), set(reg["conditions"]) - {"产品超过两项"})
+        self.assertTrue(any(b.startswith("tree ") for b in bad), bad)
 
 
 if __name__ == "__main__":
