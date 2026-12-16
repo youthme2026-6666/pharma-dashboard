@@ -6,7 +6,10 @@ out of the balanced statement store. Never stack two sources for a period.
 from functools import lru_cache
 from pathlib import Path
 
-from agent.supplement import products, workbooks
+from agent.supplement import brand_lines, products, workbooks
+
+
+_SAME_AS_NATIVE = {'arwr': ('Product',)}
 
 
 @lru_cache(None)
@@ -31,6 +34,10 @@ def merge_segments(directory, native, annotate_rows=True):
 
 def _merge(directory, native):
     cid = Path(directory).name
+    return brand_lines.apply(cid, _with_supplement(cid, directory, native))
+
+
+def _with_supplement(cid, directory, native):
     if cid in ('hengrui', 'unitedimaging'):
         from agent.supplement.half_year import cn_disclosures
         rows = list(native)
@@ -48,6 +55,12 @@ def _merge(directory, native):
     if not any(r.get('currency') == extra[0]['currency'] for r in rows):
         return rows
     rows.extend(dict(r) for r in extra if (r['fiscal_year'], r['fiscal_period']) not in taken)
+    # 补充表核对过的品牌名也用于同一成员的原生行（只限下面登记的成员，依据见各自补充表的 README）：
+    # Arrowhead 10-K 的 “Product revenue, net” 就是补充表里的 REDEMPLO（公司唯一已批准产品），同一成员只留一个名字
+    names = {r['member']: (r['name_en'], r.get('name_zh', '')) for r in extra if r['member'] in _SAME_AS_NATIVE.get(cid, ())}
+    for r in rows:
+        if r.get('axis') == 'product' and r.get('member') in names:
+            r['name_en'], r['name_zh'] = names[r['member']]
     return rows
 
 

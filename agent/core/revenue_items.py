@@ -493,6 +493,11 @@ def _ident(r):
             label = type_label(name) if name else ""
             if label in _TYPE_SAME:
                 return "type:" + label
+    # A 股报告里同一项的两段写法前后颠倒（智飞中报 2023–2024 年“代理产品-生物制品”、2025 年起“生物制品-代理产品”），
+    # 适配器给了两个成员键；两段一样就是同一项
+    parts = re.split(r"\s*[-－—]\s*", r.get("name_zh") or "")
+    if len(parts) > 1 and all(_cjk(p) for p in parts):
+        return "zh:" + "-".join(sorted(parts))
     return r["member"]
 
 

@@ -91,4 +91,5 @@ def copy_download(src, dst):
                 row["name_en"] = public_en(row)
             row.pop("type_zh", None)
             row.pop("series", None)
+            row.pop("brand_source", None)       # 归到品牌所据的公司原文在 agent/supplement/brand_lines.json
             writer.writerow(row)
