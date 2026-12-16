@@ -419,6 +419,8 @@ const closest = (periods, target) => {
 };
 const productPeriod = () => {
   const periods = productPeriods();
+  // 没有真产品的公司（产品板块不生成）：跟页头期间
+  if (!periods.length) return selPer();
   const target = dash.params().q;
   if (periods.includes(target)) return target;
   const sameKind = periods.filter((p) => productKind(p) === param('hg'));
@@ -782,10 +784,11 @@ dash.draw('trend', (el) => {
 
 // ---------- 收入构成 ----------
 const mixSource = () => splitSource(param('cv')) || (param('cv') === 'region' ? 'region_p' : 'area_p');
+// 收入构成跟页头期间走（分组、分部、地区都一样）；没有这一期时显示最近一期并写明。
+// 以前分组视图借用产品模块的期间：没有真产品的公司产品期间是空的，会退到年度数
 const mixPeriod = () => {
   const periods = [...new Set((rowsOf(mixSource()) || []).map((r) => r.period))];
-  if (splitSource(param('cv'))) return closest(periods, L.hoverQ || selPer());
-  return closest(periods, L.hoverQ || (param('cv') === 'region' ? selPer() : productPeriod()));
+  return closest(periods, L.hoverQ || selPer());
 };
 dash.draw('mixperiod', (el) => {
   const p = mixPeriod();
@@ -812,7 +815,8 @@ const highlightMix = (key) => {
 dash.draw('mixdonut', (el) => {
   if (!guard(el, [mixSource(), 'kpi'], 'chart')) return;
   const items = mixItems(), p = mixPeriod(), k = kpiRow(p);
-  const revenue = splitSource(param('cv')) ? items?.[0]?.denominator : param('cv') === 'region' ? k?.revenue_yi : productRows().find((r) => r.period === p)?.revenue;
+  // 分组视图的合计取分组数据自己的同期营收（没有真产品的公司，产品数据是空的）
+  const revenue = splitSource(param('cv')) ? items?.[0]?.denominator : param('cv') === 'region' ? k?.revenue_yi : (rowsOf(mixSource()) || []).find((r) => r.period === p)?.revenue;
   el.replaceChildren();
   if (!items || !items.length || !items.some((d) => d.value > 0)) return;
   const size = 200, R = size / 2;
@@ -950,9 +954,15 @@ const fundDebt = (p) => {
   const f = typeof fund === 'function' ? fund() : null, d = bsAsOf(p);
   return f && f.debt != null && d && f.asof === d ? f : null;
 };
+// 资产负债表、现金流量、现金与资金、估值卡里的小数字：这一期取不到时整格不显示（和核心指标卡同一条规则，docs/page-design.md D）
+const hideEmpty = (el, empty) => {
+  const box = el.closest('.ly-kpi-value') && el.closest('.ly-bskpi');
+  if (box) box.hidden = empty;
+};
 dash.draw('bsnum', (el) => {
   if (!guard(el, ['bs_kpi'])) return;
   const k = el.dataset.k, p = bsPer(), row = bsKpiRow(p), v = row ? row[k] : null;
+  hideEmpty(el, v == null && !(k === 'debt_yi' && fundDebt(p)));
   if (v == null && k === 'debt_yi' && fundDebt(p)) {
     el.replaceChildren(markEl('span', 'funding', 'debt', whereOf({ id: fundDebt(p).id }), fYi(fundDebt(p).debt / 100)));
     return;
@@ -2137,7 +2147,7 @@ dash.draw('cfnum', (el) => {
   if (!hasRaw('cash_flow')) return;
   const k = el.dataset.k, view = cashView(), v = view.active?.[k];
   if (k === 'raised' && raisedUnknown()) { el.closest('.ly-bskpi').hidden = false; el.textContent = '—'; return; }
-  if (k!=='fcf_margin') el.closest('.ly-bskpi').hidden = !view.rows.some(r=>r[k]!=null);
+  if (k!=='fcf_margin') el.closest('.ly-bskpi').hidden = v == null;
   if (v==null) { el.textContent = '—'; return; }
   const p = view.current.replace(/(YTD|FY)$/, '');
   const multi = p[4]==='H' && !CO.half;
@@ -2223,6 +2233,7 @@ dash.draw('fdnum', (el) => {
   else if (k === 'burn_4q') t = f.burn_4q == null ? '—' : f.burn_4q > 0 ? fNum1(f.burn_4q) : '无';
   else if (k === 'runway') t = f.self_funded ? '自给' : monthsTxt(fundEff(f).end ? days(f.funding_asof, fundEff(f).end) / 30.4375 : null);
   else if (k === 'dilution_1y') t = f.dilution_1y == null ? '—' : `${f.dilution_1y > 0 ? '+' : ''}${fNum1(f.dilution_1y)}%`;
+  hideEmpty(el, t === '—');
   el.replaceChildren(markEl('span', 'funding', k, whereOf({ id: f.id }), t));
 });
 const days = (a, b) => Math.round((new Date(`${b}T00:00:00`) - new Date(`${a}T00:00:00`)) / 864e5);
@@ -2368,6 +2379,7 @@ dash.draw('mkasof', (el) => {
 });
 dash.draw('mknum', (el) => {
   const f = fund(), k = el.dataset.k;
+  hideEmpty(el, !f || f[k] == null);
   if (!f || f[k] == null) return el.replaceChildren(document.createTextNode('—'));
   // 市值按报表币种（和企业价值同一币种）；行情币种的原数写在副行
   const v = Number(k === 'mcap' && f.mcap_rc != null ? f.mcap_rc : f[k]);
