@@ -5,12 +5,16 @@ import unittest
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from agent.core.company_events import CompanyEvents, ProductLinks, _period, _pipeline
+from agent.core.company_events import CompanyEvents, ProductLinks, _period, _pipeline, _sec_events, _catalysts
 from agent.core.pagedata import company_page
 from master.catalog import Catalog
 
 
 ROOT = Path(__file__).resolve().parents[2]
+# page/calcs.js 的 EVENT_CATS：细类 → 页面上的七类
+_CATS = re.search(r"const EVENT_CATS = \[(.*?)\n\];", (ROOT / "page/calcs.js").read_text(encoding="utf8"), re.S).group(1)
+CAT_OF = {fine: m.group(1) for m in re.finditer(r"\['([^']+)', '[^']+', \[([^\]]*)\]\]", _CATS)
+          for fine in re.findall(r"'([^']+)'", m.group(2))}
 
 
 class CompanyEventTests(unittest.TestCase):
@@ -37,7 +41,7 @@ class CompanyEventTests(unittest.TestCase):
                 self.assertTrue(any(e["type"] != "财报披露" for e in events))
                 self.assertEqual(len(events), len({e["id"] for e in events}))
                 for e in events:
-                    self.assertIn(e["type"], types)
+                    self.assertIn(CAT_OF.get(e["type"], "公司事项"), types)
                     self.assertTrue(e["title"].strip())
                     self.assertTrue(urlsplit(e["url"]).hostname)
                     self.assertIn(urlsplit(e["url"]).scheme, ("http", "https"))
@@ -76,3 +80,52 @@ class CompanyEventTests(unittest.TestCase):
         for kind in ("unlisted", "back", "down"):
             self.assertIsNone(_pipeline(dict(kind=kind, quote="x", src="https://example.org", asset="ABC")))
         self.assertIsNone(_pipeline(dict(kind="event", event="approval", asset="ABC")))
+
+
+class SecEventTests(unittest.TestCase):
+    """证券申报合成事件（company_events._sec_events）：同一次发行合成一行，标题不写表格编号。"""
+
+    @staticmethod
+    def f(date, form, acc, what="", name="d424b5.htm"):
+        return {"date": date, "form": form, "what": what, "url": "https://www.sec.gov/Archives/edgar/data/1/%s/%s" % (acc, name)}
+
+    def test_one_offering_one_row(self):
+        rows = [self.f("2025-06-30", "424B5", "a1"), self.f("2025-06-30", "8-K", "a2", "1.01 重大协议；2.03 新增债务", "8k.htm"),
+                self.f("2025-07-01", "424B5", "a3"), self.f("2025-07-01", "424B5", "a4", name="dexfilingfees.htm"),
+                self.f("2025-09-01", "8-K", "a5", "2.05 裁员 / 重组", "8k.htm"), self.f("2025-03-05", "S-3ASR", "a6", name="s3.htm"),
+                self.f("2025-03-05", "S-3ASR", "a7", name="s3.htm")]
+        out = {e["date"]: e for e in _sec_events(rows)}
+        self.assertEqual(len(out), 3)
+        offer = out["2025-07-01"]
+        self.assertEqual(offer["type"], "融资")
+        self.assertTrue(offer["url"].endswith("a3/d424b5.htm"))           # 定价后那份，不是费用附件
+        self.assertIn("共 4 份", offer["basis"])
+        self.assertEqual(out["2025-09-01"]["type"], "重大事项")
+        self.assertEqual(out["2025-09-01"]["title"], "裁员或重组")
+        self.assertIn("同日共 2 份", out["2025-03-05"]["basis"])
+        for e in out.values():
+            self.assertNotRegex(e["title"], r"424B|8-K|S-3")
+
+
+class CatalystEventTests(unittest.TestCase):
+    """临床催化剂已揭晓的事件（company_events._catalysts）：只取权益方、读出和监管事件，日期只到月的写成月。"""
+
+    def test_past_readouts_and_decisions_only(self):
+        doc = {"tickers": [{"id": "AAA", "dash": "aaa"}, {"id": "BBB", "dash": "bbb"}],
+               "events": [
+                   {"id": "t.x.readout", "kind": "readout", "title": "X-1 读出", "s": "2025-03-01", "e": "2025-03-31", "p": "M", "past": True,
+                    "status": "done", "res": "pos", "rt": "PFS 10 对 6 个月", "dn": "某药", "mid": "sub:x",
+                    "src": [{"u": "https://example.org/a"}], "ex": [{"t": "AAA", "k": "own"}, {"t": "BBB", "k": "comp"}]},
+                   {"id": "d.x", "kind": "decision", "title": "", "tn": "X-1", "s": "2025-06-02", "e": "2025-06-02", "p": "D", "past": True,
+                    "status": "done", "res": "crl", "src": [{"u": "https://example.org/b"}], "ex": [{"t": "AAA", "k": "own"}]},
+                   {"id": "e.x", "kind": "earnings", "title": "财报", "s": "2025-07-01", "p": "D", "past": True, "status": "done",
+                    "src": [{"u": "https://example.org/c"}], "ex": [{"t": "AAA", "k": "own"}]},
+                   {"id": "f.x", "kind": "readout", "title": "未来", "s": "2027-01-01", "p": "Q", "past": None, "status": "upcoming",
+                    "src": [{"u": "https://example.org/d"}], "ex": [{"t": "AAA", "k": "own"}]}]}
+        out = _catalysts(doc)
+        self.assertEqual(set(out), {"aaa"})
+        read, crl = sorted(out["aaa"], key=lambda e: e["date"])
+        self.assertEqual((read["type"], read["date"], read["date_text"], read["mid"]), ("临床", "2025-03-31", "2025-03", "sub:x"))
+        self.assertIn("结果阳性", read["title"])
+        self.assertEqual(crl["type"], "申报")                    # 没批的监管决定不算获批
+        self.assertTrue(crl["title"].startswith("X-1"))

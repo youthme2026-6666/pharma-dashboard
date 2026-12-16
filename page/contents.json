@@ -355,7 +355,7 @@
       "co_keys": {"ev-note": "来源说明"},
       "items": [
         {"id": "events.filter", "name": "类型筛选与计数", "role": "control", "form": "control", "data": ["event_counts"], "draws": ["ecount.*", "glyph.*"]},
-        {"id": "events.list", "name": "事件列表", "role": "primary", "measure": "事件", "grain": ["逐条"], "form": "list", "unit": "—", "data": ["events"], "draws": ["erows"], "note": "默认不列例行财报申报"}
+        {"id": "events.list", "name": "事件列表", "role": "primary", "measure": "事件", "grain": ["逐条"], "form": "list", "unit": "—", "data": ["events", "event_counts"], "draws": ["erows"], "note": "七类；默认列近两年的前五类（获批与申报、临床、管线、并购与合作、融资），公司事项和财报点类型查看，更早的勾“含两年以前”"}
       ]
     },
     {

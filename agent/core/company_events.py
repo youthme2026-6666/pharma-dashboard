@@ -12,8 +12,9 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
-EVENT_NOTE = ("日期按原文的决定日、公告日或披露日列示。管线披露可能回顾更早的进展，"
-              "同一事项可有多次披露。例行的定期财报申报默认不列，点“财报披露”可查看。点击标题查原文，点击期间联动报表或产品。")
+EVENT_NOTE = ("默认列近两年的获批与申报、临床、管线、并购与合作、融资；公司事项和财报点对应类型查看，更早的勾“含两年以前”。"
+              "日期按原文的决定日、公告日或披露日列示；管线披露可能回顾更早的进展，同一事项可有多次披露。"
+              "证券申报只说明公司提交了文件，不代表交易完成。点击标题查原文，点击期间联动报表或产品。")
 _EVENT = {"approval": "获批", "filing": "申报", "start": "临床", "readout+": "临床",
           "readout-": "临床", "stop": "临床", "other": "管线"}
 _PHASE = {"preclin": "临床前", "p1": "Ⅰ 期", "p2": "Ⅱ 期", "p3": "Ⅲ 期",
@@ -58,17 +59,117 @@ def _pipeline(r):
                 title=text, url=r["src"], basis="管线披露", asset_id=r.get("aid"))
 
 
-def _funding(r):
-    form = r["form"]
-    what = r["what"] if form == "8-K" else _SEC.get(form)
-    if not what or not r.get("url"):
-        return None
-    # A filing by a security holder is evidence of the filing, not a completed
-    # transaction, financing amount or delisting of the company itself.
-    category = {"收购": "并购", "8-K": "重大事项"}.get(r["type"], "融资")
-    return dict(id="sec-" + r["url"].split("/")[-2] + "-" + form, date=r["date"],
-                type=category, product="", title="%s · %s" % (form, what),
-                url=r["url"], basis="证券申报")
+_OFFER = ("424B2", "424B3", "424B4", "424B5", "424B7")
+_SHELF = ("S-3", "S-3ASR", "F-3", "F-3ASR", "S-1")
+# 8-K 事项：(类型, 读者看的说法)。2.03 借款、3.02 非公开发行算融资，其余是公司事项
+_ITEM = {"2.03": ("融资", "新增借款或债务"), "3.02": ("融资", "非公开发行股份"), "1.01": ("重大事项", "签署重大协议"),
+         "2.05": ("重大事项", "裁员或重组"), "2.06": ("重大事项", "资产减值"), "1.03": ("重大事项", "破产或接管"),
+         "3.01": ("重大事项", "收到不符合上市标准的通知或申请退市")}
+_NEAR = 5                                       # 同一次发行的申报前后相隔的天数
+
+
+def _days(a, b):
+    return (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+
+
+def _acc(url):
+    return url.rstrip("/").split("/")[-2]
+
+
+def _sec_events(rows):
+    """资金层记下的证券申报 → 事件。标题写公司做了什么，不写表格编号（编号放在依据里）：
+    - 同一次发行的招股书补充文件（初步和定价两份、费用附件）和前后 5 天内只报承销协议、借款、非公开发行的 8-K，合成一行“发行证券”，
+      日期和链接取最后一份招股书补充文件（定价后的那份）；
+    - 储架登记一份一行（登记后可以分批发行，本身不是融资）；
+    - 其余 8-K 按事项写，借款、非公开发行算融资，其余算公司事项；收购要约、合并表决文件算并购。
+    申报只说明公司提交了这份文件，不代表交易完成或金额。"""
+    rows = sorted((r for r in rows if r.get("url")), key=lambda r: (r["date"], r["url"]))
+    out, used = [], set()
+    offers = [r for r in rows if r["form"] in _OFFER]
+    groups = []
+    for r in offers:
+        if groups and _days(groups[-1][-1]["date"], r["date"]) <= _NEAR:
+            groups[-1].append(r)
+        else:
+            groups.append([r])
+    for g in groups:
+        lo, hi = g[0]["date"], g[-1]["date"]
+        side = [r for r in rows if r["form"] == "8-K" and id(r) not in used
+                and set(re.findall(r"\d\.\d\d", r["what"])) <= {"1.01", "2.03", "3.02"}
+                and -_NEAR <= _days(lo, r["date"]) and _days(hi, r["date"]) <= _NEAR]
+        main = [r for r in g if "filingfees" not in r["url"].lower()] or g
+        last = main[-1]
+        used.update(id(r) for r in g + side)
+        forms = sorted({r["form"] for r in g + side})
+        n = len({_acc(r["url"]) for r in g + side})
+        out.append(dict(id="sec-offer-" + _acc(last["url"]), date=last["date"], type="融资", product="",
+                        title="发行证券（股票或债券）" + ("，同时提交承销或借款协议" if side else ""), url=last["url"],
+                        basis="证券申报 · %s%s" % ("、".join(forms), " 共 %d 份" % n if n > 1 else "")))
+    for r in rows:
+        if id(r) in used:
+            continue
+        form, items = r["form"], re.findall(r"\d\.\d\d", r.get("what") or "")
+        if form in _SHELF:
+            kind, title = "融资", "提交证券发行登记（储架，之后可以分批发行）"
+        elif form == "8-K" and items:
+            got = [_ITEM[i] for i in items if i in _ITEM]
+            if not got:
+                continue
+            kind = "融资" if any(k == "融资" for k, _ in got) else "重大事项"
+            title = "、".join(t for _, t in got)
+        elif form == "SC TO-T":
+            kind, title = "并购", "要约收购文件（收购方提交）"
+        elif form == "DEFM14A":
+            kind, title = "并购", "合并或收购的股东表决文件"
+        else:
+            continue
+        basis = "证券申报 · " + form + (" " + "、".join(items) if form == "8-K" else "")
+        same = next((e for e in out if (e["date"], e["type"], e["title"]) == (r["date"], kind, title)), None)
+        if same:                                # 同一天同样的申报（母公司和子公司各报一份储架登记）只列一行
+            same["n"] = same.get("n", 1) + 1
+            continue
+        out.append(dict(id="sec-" + _acc(r["url"]) + "-" + form, date=r["date"], type=kind, product="",
+                        title=title, url=r["url"], basis=basis))
+    for e in out:
+        n = e.pop("n", 1)
+        if n > 1:
+            e["basis"] += "，同日共 %d 份" % n
+    return out
+
+
+_CAT_KIND = {"readout": "临床", "interim": "临床", "update": "临床", "present": "临床", "filing": "申报", "accept": "申报",
+             "adcom": "申报", "decision": "获批"}
+_CAT_RES = {"pos": "结果阳性", "neg": "结果阴性", "mixed": "结果不一"}
+_CAT_NAME = {"readout": "读出", "interim": "期中分析", "update": "数据更新", "present": "大会全文", "filing": "递交上市申请",
+             "accept": "上市申请获受理", "adcom": "专家会", "decision": "监管决定"}
+
+
+def _catalysts(doc):
+    """临床催化剂（catalyst/dist/site/catalysts.json）里已经揭晓、日期到日或到月的读出和监管事件 → {看板公司: [事件]}。
+    只取药物权益方（own）；财报日、政策、医保目录这类全行业的不取；交易事件本来就取自看板，不再取回来。
+    药物带主数据编号（mid），产品详情按编号挂。"""
+    dash = {t["id"]: t.get("dash") for t in doc.get("tickers", [])}
+    out = defaultdict(list)
+    for e in doc.get("events", []):
+        kind = _CAT_KIND.get(e.get("kind"))
+        src = next((s["u"] for s in e.get("src") or [] if s.get("u")), "")
+        if any((s.get("n") or "").startswith("财务看板事件") for s in e.get("src") or []):
+            continue                                       # 本来就取自看板
+        if not kind or not e.get("past") or e.get("status") != "done" or e.get("p") not in ("D", "M") or not src:
+            continue
+        if kind == "获批" and e.get("res") != "approved":
+            kind = "申报"                                  # 完全回复函等没批的监管决定
+        title = (e.get("title") or "").strip() or "%s %s" % (e.get("tn") or e.get("dn") or e.get("drug") or "", _CAT_NAME[e["kind"]])
+        if kind == "临床" and e.get("res") in _CAT_RES:
+            title += "：" + _CAT_RES[e["res"]] + ("，" + e["rt"] if e.get("rt") else "")
+        day = e["s"] if e["p"] == "D" else e.get("e") or e["s"]
+        record = dict(id="cat-" + e["id"], date=day, type=kind, product=e.get("dn") or e.get("drug") or "", title=title, url=src,
+                      basis="临床催化剂" + ("" if e["p"] == "D" else " · 日期只到月"), mid=e.get("mid") or "")
+        if e["p"] == "M":
+            record["date_text"] = e["s"][:7]
+        for owner in {dash.get(x.get("t")) for x in e.get("ex") or [] if x.get("k") == "own"} - {None}:
+            out[owner].append(dict(record))
+    return out
 
 
 def _reports(folder):
@@ -109,6 +210,18 @@ class ProductLinks:
                 self.by_product[sale["product"]].add(name)
                 if sale.get("sub"):
                     self.by_sub[sale["sub"]].add(name)
+
+    def resolve_mid(self, mid, asset):
+        """按主数据编号挂产品：产品编号（prd:）或成分编号（sub:）在这家公司的销售行里只对上一个名字时才挂。"""
+        if not mid or not self.catalog:
+            return self.resolve(asset)
+        names = set(self.by_product.get(mid, ())) if mid.startswith("prd:") else set(self.by_sub.get(mid, ())) if mid.startswith("sub:") else set()
+        info = {"product_id": mid} if mid.startswith("prd:") else {"sub_id": mid} if mid.startswith("sub:") else {}
+        if len(names) == 1:
+            info["product"] = next(iter(names))
+        if info.get("sub_id"):
+            info["aliases"] = " ".join(a["text"] for a in self.catalog.names_for(mid, None) if a["owner"] == mid)
+        return info or self.resolve(asset)
 
     def resolve(self, asset):
         if not asset:
@@ -151,11 +264,11 @@ class CompanyEvents:
                 event = _pipeline(r)
                 if cid and event:
                     self.rows[cid].append(event)
+        for cid, events in _catalysts(_read(root / "catalyst/dist/site/catalysts.json", {})).items():
+            self.rows[cid] += events
         for company in _read(root / "agent/funding/out/funding.json", {}).get("companies", []):
-            for r in company.get("events", []):
-                event = _funding(r)
-                if company.get("dash") and event:
-                    self.rows[company["dash"]].append(event)
+            if company.get("dash"):
+                self.rows[company["dash"]] += _sec_events(company.get("events", []))
 
     def archive_aliases(self, cid, src):
         """Lilly's curated event archive is immutable. Index its names alongside it."""
@@ -183,17 +296,25 @@ class CompanyEvents:
             # in this dataset only have half years. Retain both time axes.
             if profile.get("half") and profile.get("product_mode") == "q":
                 record["product_period"] = _period(record["date"], [], dict(profile, half=False))
-            asset = record.get("product", "")
+            asset, mid = record.get("product", ""), record.pop("mid", "")
             if asset:
-                if asset not in products:
-                    products[asset] = links.resolve(asset)
+                key = (asset, mid)
+                if key not in products:
+                    products[key] = links.resolve_mid(mid, asset) if mid else links.resolve(asset)
                 record["asset"] = asset
-                record.update(products[asset])
+                record.update(products[key])
             signature = (record["date"], record.get("product"), record["type"], record["title"], record["url"])
             if signature in seen:
                 continue
             seen.add(signature)
             out.append(record)
+        # 催化剂和看板别的来源记了同一件事（同类、同一个药、日期差不过一天）时，留看板原有的那条
+        drug = lambda r: (r["type"], r.get("sub_id") or r.get("product"))
+        own = defaultdict(list)
+        for r in out:
+            if not r["id"].startswith("cat-"):
+                own[drug(r)].append(r["date"])
+        out = [r for r in out if not r["id"].startswith("cat-") or not any(abs(_days(r["date"], d)) <= 1 for d in own.get(drug(r), ()))]
         if len({r["id"] for r in out}) != len(out):
             raise ValueError("事件编号重复 " + co["id"])
         return sorted(out, key=lambda x: x["date"], reverse=True)

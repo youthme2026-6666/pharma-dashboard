@@ -22,9 +22,13 @@ const CUR = CO.currency_zh || '美元';
 const PPY = CO.half ? 2 : 4;
 const PER_ZH = CO.half ? '半年' : '季度';
 const termEn = (k) => enOf('terms', TERM[k] || k);
-const TYPE_ORDER = ['获批', '并购', '业绩说明', '定价与可及', '临床', '产能', '申报', '管线', '合作', '重大事项', '融资', '财报披露'];
-const TYPE_SYMBOL = { 获批: d3.symbolCircle, 并购: d3.symbolDiamond, 业绩说明: d3.symbolSquare, 定价与可及: d3.symbolTriangle, 临床: d3.symbolStar, 产能: d3.symbolCross,
-  申报: d3.symbolTriangle, 管线: d3.symbolWye, 合作: d3.symbolDiamond, 重大事项: d3.symbolSquare, 融资: d3.symbolCross, 财报披露: d3.symbolSquare };
+// 关键事件的七类和每类包含的细类来自 event_counts（page/calcs.js 的 EVENT_CATS）
+const TYPE_ORDER = ['获批与申报', '临床', '管线', '并购与合作', '融资', '公司事项', '财报'];
+const TYPE_SYMBOL = { 获批与申报: d3.symbolCircle, 临床: d3.symbolStar, 管线: d3.symbolWye, 并购与合作: d3.symbolDiamond, 融资: d3.symbolCross,
+  公司事项: d3.symbolSquare, 财报: d3.symbolTriangle };
+const evCats = () => rowsOf('event_counts') || [];
+const catOf = (t) => (evCats().find((c) => c.type !== '全部' && c.members.includes(t)) || { type: t }).type;
+const mainCat = (c) => !!evCats().find((r) => r.type === c && r.main && r.type !== '全部');
 const annualOnly = CO.product_mode === 'y';
 const mixedProducts = CO.product_mode === 'q' && CO.product_periods.some((p) => p[4] === 'H');
 const halfTrend = mixedProducts || (CO.product_mode === 'h' && !CO.half);
@@ -401,7 +405,7 @@ const eventGroups = (events, periods) => {
   const groups = new Map(), labels = new Set(periods);
   const ends = new Map((rowsOf('income_annual') || []).map((r) => [String(r.year), r.period_end]));
   for (const e of events) {
-    if (!e.quarter || e.type === '财报披露') continue;
+    if (!e.quarter || !mainCat(catOf(e.type))) continue;           // 图上只标前五类
     const q = e.product_period || e.quarter, year = q.slice(0, 4);
     const half = q[4] === 'Q' ? year + 'H' + Math.ceil(Number(q[5]) / 2) : q;
     const period = labels.has(q) ? q : labels.has(half) ? half : year;
@@ -414,7 +418,7 @@ const eventGroups = (events, periods) => {
 const tipEvents = (tip, list = []) => {
   if (!list.length) return;
   tip.append(make('div', 'ly-tip-sub', '当期事件'));
-  list.slice(0, 6).forEach((e) => tip.append(make('div', 'ly-tip-ev', `${e.date.slice(5)} · ${e.type}${e.basis === '管线披露' ? '披露' : ''} · ${e.title}`)));
+  list.slice(0, 6).forEach((e) => tip.append(make('div', 'ly-tip-ev', `${e.date.slice(5)} · ${catOf(e.type)}${e.basis === '管线披露' ? '披露' : ''} · ${e.title}`)));
   if (list.length > 6) tip.append(make('div', 'ly-tip-ev', `另有 ${list.length - 6} 条，见关键事件`));
 };
 const yearLabels = (g, periods, x, y) => {
@@ -835,7 +839,7 @@ dash.draw('trend', (el) => {
   const evBy = eventGroups(events, x.domain());
   const lane = g.append('g').style('fill', 'var(--color-fg)').attr('fill-opacity', 0.72);
   for (const [q, list] of evBy) {
-    const types = [...new Set(list.map((e) => e.type))].sort((a, b) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b)).slice(0, 3);
+    const types = [...new Set(list.map((e) => catOf(e.type)))].sort((a, b) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b)).slice(0, 3);
     types.forEach((t, i) => lane.append('path').attr('d', d3.symbol(TYPE_SYMBOL[t] || d3.symbolCircle, 26)()).attr('transform', `translate(${x(q) + x.bandwidth() / 2},${topY - 12 - i * 7})`));
   }
 
@@ -1715,7 +1719,7 @@ dash.draw('pchart', (el) => {
   const mine = eventGroups(events.filter((e) => hasProductEvent(e, p)), quarters);
   const lane = g.append('g').style('fill', 'var(--color-fg)').attr('fill-opacity', 0.72);
   mine.forEach((list, q) => {
-    [...new Set(list.map((e) => e.type))].slice(0, 2).forEach((t, i) => lane.append('path').attr('d', d3.symbol(TYPE_SYMBOL[t] || d3.symbolCircle, 26)()).attr('transform', `translate(${x(q) + x.bandwidth() / 2},${topY - 10 - i * 7})`));
+    [...new Set(list.map((e) => catOf(e.type)))].slice(0, 2).forEach((t, i) => lane.append('path').attr('d', d3.symbol(TYPE_SYMBOL[t] || d3.symbolCircle, 26)()).attr('transform', `translate(${x(q) + x.bandwidth() / 2},${topY - 10 - i * 7})`));
   });
   const axis = g.append('g').attr('class', 'ly-tick');
   if (isYear(period)) axis.selectAll('text').data(quarters).join('text').attr('x', (q) => x(q) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((q) => q + (monthsOf(q) < 12 ? '*' : ''));
@@ -1775,7 +1779,7 @@ dash.draw('pevents', (el) => {
   // Keep the detail panel compact even for products with years of disclosures.
   el.replaceChildren(...list.slice(0, 5).map((e) => {
     const li = make('li', 'ly-pev');
-    const date = markEl('span', 'events', 'date', whereOf({ id: e.id }), e.date);
+    const date = markEl('span', 'events', 'date', whereOf({ id: e.id }), e.date_text || e.date);
     date.className = 'ly-pev-date';
     const a = make('a', 'ly-pev-link');
     a.href = e.url;
@@ -1792,7 +1796,7 @@ dash.draw('pevents', (el) => {
     button.onclick = () => {
       const card = document.getElementById('events');
       card.querySelector('.ly-ev-find').value = '';
-      dash.setParams({ et: '全部', ep: '1', eq: null });
+      dash.setParams({ et: '全部', ep: '1', eq: null, ey: '1' });
       card.scrollIntoView({ block: 'start' });
     };
     li.append(button);
@@ -1803,9 +1807,9 @@ dash.draw('pevents', (el) => {
 // ---------- 关键事件 ----------
 dash.draw('ecount', (el) => {
   if (!guard(el, ['event_counts'])) return;
-  const k = el.dataset.k, r = rowsOf('event_counts').find((x) => x.type === k);
+  const k = el.dataset.k, r = rowsOf('event_counts').find((x) => x.type === k), older = dash.params().ey === '1';
   el.closest('button').hidden = !r && k !== '全部';
-  if (r) el.replaceChildren(markEl('span', 'event_counts', 'n', whereOf({ type: k }), String(r.n)));
+  if (r) el.replaceChildren(markEl('span', 'event_counts', older ? 'all' : 'n', whereOf({ type: k }), String(older ? r.all : r.n)));
 });
 dash.draw('glyph', (el) => {
   el.replaceChildren();
@@ -1832,10 +1836,17 @@ dash.draw('erows', (tb) => {
   period.nextElementSibling.textContent = '仅看 ' + (per || '所选期');
   period.checked = dash.params().eq === '1';
   period.onchange = () => dash.setParams({ eq: period.checked ? '1' : null });
-  const routineOnly = all.every((e) => e.type === '财报披露');
-  const entries = all.filter((e) => (et === '全部' ? routineOnly || e.type !== '财报披露' : e.type === et) && (!product.checked || hasProductEvent(e, p))
-    && (!period.checked || inPeriod(e))).sort((a, b) =>
-    Number(a.type === '财报披露') - Number(b.type === '财报披露') || b.date.localeCompare(a.date));
+  // 默认“全部”= 前五类、页面生成日往前两年；勾“含两年以前”列全部年份。只有后两类事件的公司，“全部”含后两类
+  const counts = rowsOf('event_counts'), head = counts.find((r) => r.type === '全部') || {};
+  const cat = TYPE_ORDER.includes(et) || et === '全部' ? et : catOf(et), older = card.querySelector('[data-ev-older]');
+  older.checked = dash.params().ey === '1';
+  older.onchange = () => dash.setParams({ ey: older.checked ? '1' : null });
+  const inCat = (e) => (cat === '全部' ? head.only || mainCat(catOf(e.type)) : catOf(e.type) === cat);
+  const hidden = all.filter((e) => inCat(e) && e.date < head.cutoff).length;
+  older.parentElement.hidden = !hidden && !older.checked;
+  older.nextElementSibling.textContent = '含两年以前' + (hidden ? '（' + hidden + ' 条）' : '');
+  const entries = all.filter((e) => inCat(e) && (older.checked || e.date >= head.cutoff) && (!product.checked || hasProductEvent(e, p))
+    && (!period.checked || inPeriod(e))).sort((a, b) => b.date.localeCompare(a.date));
   const row = (e) => {
     const tr = document.createElement('tr'), td = (text) => make('td', null, text);
     tr.dataset.key = e.id;
@@ -1844,7 +1855,7 @@ dash.draw('erows', (tb) => {
     ref.href = e.url;
     ref.target = '_blank';
     ref.rel = 'noopener noreferrer';
-    const date = td(e.date), title = td(), mobile = make('div', 'ly-ev-mobile');
+    const date = td(e.date_text || e.date), title = td(), mobile = make('div', 'ly-ev-mobile');      // 只到月的写成 2016-10
     if (e.basis) date.append(make('small', null, e.basis));
     const periodCell = td(), productCell = td();
     const sales = e.product_period && salesPeriods.has(e.product_period) ? e.product_period : null;
@@ -1889,19 +1900,24 @@ dash.draw('erows', (tb) => {
     addProducts(productCell);
     if (e.product) addProducts(mobile);
     title.append(mobile, ref);
-    tr.append(date, periodCell, td(e.type), productCell, title);
+    const typeCell = td(catOf(e.type));
+    if (catOf(e.type) !== e.type) typeCell.append(make('small', null, e.type));
+    tr.append(date, periodCell, typeCell, productCell, title);
     return tr;
   };
   const render = () => {
     const term = eventKey(query.value);
     const rows = !term ? entries : entries.filter((e) => {
       const aliases = (e.product || '').split('、').map((name) => CO.event_aliases?.[name]);
-      return eventKey([e.product, e.asset, e.aliases, ...aliases, e.title, e.title_en, e.type, e.date, e.quarter, e.product_period].join(' ')).includes(term);
+      return eventKey([e.product, e.asset, e.aliases, ...aliases, e.title, e.title_en, e.type, catOf(e.type), e.date, e.quarter, e.product_period].join(' ')).includes(term);
     });
     card.querySelector('[data-ev-count]').textContent = '符合 ' + rows.length + ' 条';
     tb.replaceChildren();
     if (!rows.length) {
-      const tr = make('tr'), msg = make('td', 'ly-muted', all.length ? '当前筛选没有匹配事件，可清除筛选查看全部记录。' : '尚未收录可核实的事件。');
+      const what = cat === '全部' && !head.only ? '获批与申报、临床、管线、并购与合作、融资事件' : '这一类事件';
+      const tr = make('tr'), msg = make('td', 'ly-muted', !all.length ? '尚未收录可核实的事件。' : hidden && !older.checked && !term
+        ? '近两年没有' + what + '，勾选“含两年以前”可查看更早的记录' + (cat === '全部' && !head.only ? '；公司事项和财报点上面的类型查看。' : '。')
+        : '当前筛选没有匹配事件，可清除筛选查看全部记录。');
       msg.colSpan = 5;
       tr.append(msg);
       tb.append(tr);
@@ -1925,7 +1941,7 @@ dash.draw('erows', (tb) => {
   card.querySelector('[data-ev-clear]').onclick = () => {
     query.value = '';
     render();
-    dash.setParams({ et: '全部', ep: null, eq: null });
+    dash.setParams({ et: '全部', ep: null, eq: null, ey: null });
   };
   render();
 });

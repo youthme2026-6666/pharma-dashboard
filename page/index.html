@@ -592,23 +592,19 @@
       <div class="ly-card-head"><h2 class="ly-card-title">关键事件 <span class="ly-en">Key events</span></h2><a class="ly-btn" href="data/events.json" download>下载事件 JSON</a></div>
       <div class="ly-chips" role="group" aria-label="事件类型">
         <button type="button" data-param="et" data-value="全部">全部 <span data-draw="ecount" data-k="全部">—</span></button>
-        <button type="button" data-param="et" data-value="获批"><span class="ly-glyph" data-draw="glyph" data-k="获批"></span>获批 <span class="ly-en">Approval</span> <span data-draw="ecount" data-k="获批">—</span></button>
-        <button type="button" data-param="et" data-value="并购"><span class="ly-glyph" data-draw="glyph" data-k="并购"></span>并购 <span class="ly-en">M&amp;A</span> <span data-draw="ecount" data-k="并购">—</span></button>
-        <button type="button" data-param="et" data-value="业绩说明"><span class="ly-glyph" data-draw="glyph" data-k="业绩说明"></span>业绩说明 <span class="ly-en">Earnings note</span> <span data-draw="ecount" data-k="业绩说明">—</span></button>
-        <button type="button" data-param="et" data-value="定价与可及"><span class="ly-glyph" data-draw="glyph" data-k="定价与可及"></span>定价与可及 <span class="ly-en">Pricing &amp; access</span> <span data-draw="ecount" data-k="定价与可及">—</span></button>
+        <button type="button" data-param="et" data-value="获批与申报"><span class="ly-glyph" data-draw="glyph" data-k="获批与申报"></span>获批与申报 <span class="ly-en">Regulatory</span> <span data-draw="ecount" data-k="获批与申报">—</span></button>
         <button type="button" data-param="et" data-value="临床"><span class="ly-glyph" data-draw="glyph" data-k="临床"></span>临床 <span class="ly-en">Clinical</span> <span data-draw="ecount" data-k="临床">—</span></button>
-        <button type="button" data-param="et" data-value="产能"><span class="ly-glyph" data-draw="glyph" data-k="产能"></span>产能 <span class="ly-en">Manufacturing</span> <span data-draw="ecount" data-k="产能">—</span></button>
-        <button type="button" data-param="et" data-value="申报"><span class="ly-glyph" data-draw="glyph" data-k="申报"></span>申报 <span class="ly-en">Regulatory</span> <span data-draw="ecount" data-k="申报">—</span></button>
         <button type="button" data-param="et" data-value="管线"><span class="ly-glyph" data-draw="glyph" data-k="管线"></span>管线 <span class="ly-en">Pipeline</span> <span data-draw="ecount" data-k="管线">—</span></button>
-        <button type="button" data-param="et" data-value="合作"><span class="ly-glyph" data-draw="glyph" data-k="合作"></span>合作 <span class="ly-en">Partnership</span> <span data-draw="ecount" data-k="合作">—</span></button>
-        <button type="button" data-param="et" data-value="重大事项"><span class="ly-glyph" data-draw="glyph" data-k="重大事项"></span>重大事项 <span class="ly-en">Corporate</span> <span data-draw="ecount" data-k="重大事项">—</span></button>
+        <button type="button" data-param="et" data-value="并购与合作"><span class="ly-glyph" data-draw="glyph" data-k="并购与合作"></span>并购与合作 <span class="ly-en">Deals</span> <span data-draw="ecount" data-k="并购与合作">—</span></button>
         <button type="button" data-param="et" data-value="融资"><span class="ly-glyph" data-draw="glyph" data-k="融资"></span>融资 <span class="ly-en">Financing</span> <span data-draw="ecount" data-k="融资">—</span></button>
-        <button type="button" data-param="et" data-value="财报披露"><span class="ly-glyph" data-draw="glyph" data-k="财报披露"></span>财报披露 <span class="ly-en">Results</span> <span data-draw="ecount" data-k="财报披露">—</span></button>
+        <button type="button" data-param="et" data-value="公司事项"><span class="ly-glyph" data-draw="glyph" data-k="公司事项"></span>公司事项 <span class="ly-en">Corporate</span> <span data-draw="ecount" data-k="公司事项">—</span></button>
+        <button type="button" data-param="et" data-value="财报"><span class="ly-glyph" data-draw="glyph" data-k="财报"></span>财报 <span class="ly-en">Results</span> <span data-draw="ecount" data-k="财报">—</span></button>
       </div>
-      <p class="ly-card-note" data-co="ev-note">取自礼来官网新闻稿，所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。</p>
+      <p class="ly-card-note" data-co="ev-note">取自礼来官网新闻稿，默认列近两年的获批与申报、临床、管线、并购与合作、融资，更早的勾“含两年以前”；所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。</p>
       <div class="ly-qrow">
         <input class="ly-btn ly-ev-find" type="search" aria-label="检索关键事件" placeholder="搜索药名、研发代号、事件或日期">
         <label class="ly-check"><input type="checkbox" data-ev-period><span></span></label>
+        <label class="ly-check"><input type="checkbox" data-ev-older><span>含两年以前</span></label>
         <label class="ly-check"><input type="checkbox" data-ev-product><span></span></label>
         <button type="button" class="ly-btn" data-ev-clear>清除筛选</button>
         <span class="ly-card-note" role="status" data-ev-count></span>
