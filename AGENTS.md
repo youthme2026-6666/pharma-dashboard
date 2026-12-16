@@ -10,6 +10,7 @@
 python -m unittest discover -s agent/tests -t .      # 全部测试，不访问网络
 python -m agent.core.run check                        # 核对公司清单和每家公司的数据
 python -m agent.core.run site                         # 生成网站 _site/
+python -m master.page_audit _site                     # 逐页检查公司页（无界面 Chrome，约 2 分钟）；--companies lly,hengrui 只查几家，--dump 目录 存下取到的文字
 python -m agent.core.run backtest --company lly       # 回测解析器（需要 SEC_USER_AGENT 和网络）
 python -m agent.core.run selftest                     # 检查 SEC、港交所、巨潮能否访问（GPT 停用时 OpenAI 一项只报“已停用”）
 python -m agent.pipelines.run --company lilly         # 公司管线：每段排队给 Claude（state/pipelines/<公司>/llm/），答完再跑一次写原始记录（需要 SEC_USER_AGENT）；然后 (cd disease_pyramid && python3 pyr.py pipeline-build)
@@ -34,4 +35,4 @@ python -m agent.search.names 'K药' 'MK-3475'          # 检索名录把一个�
 9. 不要把任何密钥写进代码或提交记录；它们放在 GitHub Secrets。提交作者用 GitHub 的匿名邮箱。
 10. 跨模块的公司对照（`disease_pyramid/config/dashboard_links.json`）只登记确认是同一家公司的；不确定就不写。
 11. 处理 `dashboard-bot` issue 时：先看报告里“需要处理的问题”和是哪家公司，对照 SPEC 第 10 节；修好后在 issue 里说明原因和改动，并附上测试和回测结果。
-12. 公司页的内容清单在 `page/contents.json`（人看的版本 `docs/page-contents.md`），页面按板块排：页头、核心指标，然后公司营收、利润、资产负债与现金、股价与估值、产品、关键事件。往公司页加内容或模块之前先查清单：已经有同一字段，或者已经有能看出同一趋势的内容（核心指标卡的小折线也算），就不再往前台加，只写“见「模块名」”或做链接；按产品拆的只放在「产品」板块，公司营收板块只按公司自己的口径拆（分部、业务线或治疗领域、地区、收入类型）。新内容先在清单登记（板块、量、粒度、展现形式、单位、数据字段、出现条件）；只对部分公司成立的内容（外购在研、季度、美股季报、药名等）写出现条件并在代码里实现，没有数据时整块不生成。清单的 debts 是现有页面还欠的，只能减少。改完运行 `python3 -m agent.core.page_contents`，`agent/tests/test_page_contents.py` 必须通过；发布前 `master/check_site.py` 按每页 `<meta name="ly-conditions">` 逐家核对出现条件。
+12. 公司页的内容清单在 `page/contents.json`（人看的版本 `docs/page-contents.md`），页面按板块排：页头、核心指标，然后公司营收、利润、资产负债与现金、股价与估值、产品、关键事件。往公司页加内容或模块之前先查清单：已经有同一字段，或者已经有能看出同一趋势的内容（核心指标卡的小折线也算），就不再往前台加，只写“见「模块名」”或做链接；按产品拆的只放在「产品」板块，公司营收板块只按公司自己的口径拆（分部、业务线或治疗领域、地区、收入类型）。新内容先在清单登记（板块、量、粒度、展现形式、单位、数据字段、出现条件）；只对部分公司成立的内容（外购在研、季度、美股季报、药名等）写出现条件并在代码里实现，没有数据时整块不生成。清单的 debts 是现有页面还欠的，只能减少。改完运行 `python3 -m agent.core.page_contents`，`agent/tests/test_page_contents.py` 必须通过；发布前 `master/check_site.py` 按每页 `<meta name="ly-conditions">` 逐家核对出现条件，`python -m master.page_audit _site` 再用无界面 Chrome 逐页按看得见的文字检查（规则在 `master/page_audit/checks.py`），阻断项不过就不部署；改公司页后本地先跑这两道。
