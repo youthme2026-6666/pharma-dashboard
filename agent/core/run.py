@@ -128,7 +128,10 @@ def apply(co, res, ctx):
         from master.intake import Intake
         if not hasattr(ctx, "intake"):
             ctx.intake = Intake(os.path.join(ctx.root, "master/dist"))
-        conflicts, pending = ctx.intake.check(co["id"], st.rows["segments"])
+        # 按网页和主数据看到的样子核对（加上补充表核对过的名字、按原文归到品牌的行；Arrowhead 的 Product 即 REDEMPLO），
+        # 不按申报原名：主数据的历史归属就是从这个样子记下来的
+        from .product_sources import merge_segments
+        conflicts, pending = ctx.intake.check(co["id"], merge_segments(d, [dict(r) for r in st.rows["segments"]]))
         if conflicts:
             res.error("产品名称与历史归属冲突，本次不写入", "，".join(conflicts[:8]))
             return
