@@ -26,6 +26,7 @@ from collections import Counter
 
 from .page_contents import PHARMA
 from .pages import company_data
+from .revenue_items import type_label
 from .segment_names import public_en, public_zh
 
 QUARTERS = ("Q1", "Q2", "Q3", "Q4")
@@ -186,6 +187,23 @@ def income_rows(income):
 
 
 # ---------- 产品与分组 ----------
+def _area_zh(a, g_areas):
+    """分组的中文名：术语表里的领域译名（不分大小写，强生的 ELECTROPHYSIOLOGY）；同名项拆开后的“A · B”逐段译
+    （Illumina 的 Consumables · Sequencing → 耗材 · 测序），品牌名那段照原样（Veeva Vault · 订阅服务）；都没有就用原名。"""
+    def one(x):
+        hit = g_areas.get(x) or next((v for k, v in g_areas.items() if k.casefold() == x.casefold()), None)
+        return (hit or {}).get("zh")
+    zh = one(a)
+    if zh:
+        return zh
+    parts = a.split(" · ")
+    if len(parts) > 1:
+        got = [one(x) for x in parts]
+        if any(got):
+            return " · ".join(z or x for z, x in zip(got, parts))
+    return a
+
+
 def _canon_group(g, glossary_areas, spellings):
     g = re.sub(r"\s+segment$", "", (g or "").strip().rstrip(":"), flags=re.I)
     if not g:
@@ -206,29 +224,6 @@ def member_words(member, name):
         return member
     text = " ".join(w if (w.isupper() and len(w) > 1) else w.lower() for w in rest)
     return text[0].upper() + text[1:]
-
-
-# 收入类型在公司营收板块成组时用的叫法：同一类收入各期写法不同（翰森“产品销售-在某一时点”“货物销售-在某一时点”，
-# 康方“净产品销售收入”“Commercial sales”），并成一组；拆分明细表里仍是原名。只并下面列出的同义写法，不另外翻译
-_TIMING = re.compile(r"^在某一时间?点确认的|\s*[-－–]\s*在某一时[间点]点?$")
-_TYPE_SAME = {
-    "产品销售": {"产品销售", "商品销售", "货物销售", "销售商品", "售卖产品", "药品销售", "药品相关销售", "净产品销售", "医药产品销售",
-             "product sales", "net product sales", "commercial sales", "sales of goods", "sale of goods"},
-    "许可收入": {"许可", "许可费", "授权", "对外许可", "对外授权", "license", "license revenue", "licensing revenue", "license income"},
-    "合作收入": {"合作", "collaboration revenue", "collaboration"},
-    "服务收入": {"服务", "services", "service revenue"},
-    "合作及许可收入": {"合作及许可", "许可及合作", "许可及合作协议", "特许权及合作协议", "collaboration and license revenue",
-                "collaboration and license", "collaboration and licensing revenue", "license and collaboration revenue"},
-}
-
-
-def type_label(name):
-    base = _TIMING.sub("", (name or "").strip()).strip()
-    key = re.sub(r"(收入|合计)+$", "", re.sub(r"\s*[（(][^）)]*[）)]\s*$", "", base)).strip().casefold()
-    for label, same in _TYPE_SAME.items():
-        if key in same:
-            return label
-    return base or name
 
 
 def product_rows(segments, glossary_areas, names=None, own_all=False):
@@ -301,13 +296,17 @@ def product_rows(segments, glossary_areas, names=None, own_all=False):
             # SEC 适配器给没有分组的项填了占位的“Other”，按没有分组算（Regeneron、CRISPR 的收入类型以前都并进了一个 Other）
             own = r.get("kind") in ("line", "revenue_type") and ((info["group"] or "").strip().lower() in ("", "other") or own_all)
             own = own or (own_all and r.get("kind") == "brand_group")
-            # 收入类型有定好的中文叫法（type_zh，美股和英文年报的 Product、Recurring revenue 等）时按它成组
-            area_of[name] = (type_label(r.get("type_zh") or name) if r.get("kind") == "revenue_type" else name) if own else _canon_group(info["group"], glossary_areas, spellings)
-    # 自己成组的项只差大小写时（薛定谔 Hosted Software / Hosted software）用出现最多的写法
+            # 收入类型按公开中文名成组：定好的叫法（type_zh，美股和英文年报的 Product、Recurring revenue 等），
+            # 或补充表里有原文的中文名（BioNTech 对外许可收入）；都没有才用英文原名
+            pz = (public_zh(r) or "").strip()
+            label = pz if re.search(r"[一-鿿]", pz) else name
+            area_of[name] = (type_label(label) if r.get("kind") == "revenue_type" else name) if own else _canon_group(info["group"], glossary_areas, spellings)
+    # 自己成组的项只差大小写或分隔符时（薛定谔 Hosted Software / Hosted software，长春高新“基因工程药品\生物类药品”
+    # “基因工程/生物类药品”）用出现最多的写法
     spell = Counter(area_of[name] for (_, name) in sums)
     by_fold = {}
     for a in spell:
-        by_fold.setdefault(a.casefold(), []).append(a)
+        by_fold.setdefault(re.sub(r"[\s\\/／、]+|药品(?=[\\/／、])", "", a).casefold(), []).append(a)
     pick = {a: max(v, key=lambda x: spell[x]) for v in by_fold.values() for a in v}
     area_of = {n: pick.get(a, a) for n, a in area_of.items()}
     # kind：这一项是什么（revenue_items.KINDS）；scheme：属于哪一套拆分，同比只在同一 scheme 里算
@@ -644,7 +643,7 @@ def company_page(data_dir, co, glossary):
     profile = {
         "id": co["id"], "name_zh": zh, "name_en": en, "fiscal": fiscal, "fiscal_year_end_month": int(co.get("fiscal_year_end_month") or 12),
         "currency": cur, "currency_zh": cz, "half": mode == "h",
-        "areas": areas, "area_zh": {a: ("营收合计" if a == "Total" and not has_products else (g_areas.get(a) or {}).get("zh") or a) for a in areas},
+        "areas": areas, "area_zh": {a: ("营收合计" if a == "Total" and not has_products else _area_zh(a, g_areas)) for a in areas},
         "region_zh": region_zh, "product_names": names, "product_mode": cadence, "product_periods": native,
         "labels": {"msa": "销售、一般及管理费用", "flow_msa": "销售管理", "acquired_iprd": "外购在研项目"},
         "asset_detail": asset_detail, "product_sources": product_sources,

@@ -32,8 +32,17 @@ const productKind = (period) => isYear(period) ? 'y' : mixedProducts && period?.
 // 产品分组和分部是同一套拆分时（pagedata.same_split），公司营收板块不出分组视图，默认看分部。
 // 公司营收板块的默认视图：分组和分部是同一套时看分部；产品只有一个分组（就是营收合计）时，先看分部，其次地区
 const singleGroup = CO.product_mode != null && AREAS.length <= 1 && !CO.area_is_segment;
+// 期间键（2025Q3、2025H1、2025FY、2025）的期末，按月数比先后
+const keyEndMonth = (k) => { const s = String(k), y = Number(s.slice(0, 4)), t = s.slice(4); return y * 12 + (t[0] === 'Q' ? 3 * Number(t[1]) : t === 'H1' ? 6 : 12); };
+const lastEnd = (keys) => (keys.length ? Math.max(...keys.map(keyEndMonth)) : null);
+// 产品轴的拆分比分部、地区旧一年以上（微创医疗产品拆分只到 2023 年上半年，分部到 2025 年），默认看分部、地区
+const productStale = (() => {
+  const p = lastEnd(CO.product_periods || []);
+  const o = lastEnd([...Object.keys(CO.revenue_axes?.segment || {}), ...Object.keys(CO.revenue_axes?.geography || {})]);
+  return p != null && o != null && o - p >= 12;
+})();
 // 没有产品拆分的公司（碧迪、器械和工具公司）同样先看分部，其次地区；以前趋势默认只画营收合计，和收入构成默认的分部对不上
-const areaView = CO.area_is_segment ? 'segment' : !singleGroup && CO.product_mode !== null ? 'area' :
+const areaView = CO.area_is_segment ? 'segment' : !singleGroup && CO.product_mode !== null && !productStale ? 'area' :
   CO.revenue_axes?.segment ? 'segment' : CO.revenue_axes?.geography ? 'region' : 'area';
 // 公司营收板块只按公司自己的口径拆（分部、领域、地区），不按产品；营业利润率的走势只在核心指标的小折线里（docs/page-design.md C）
 const DEFAULTS = { tv: areaView, tm: 'total', tg: annualOnly ? 'y' : halfTrend && !mixedProducts ? 'h' : 'q', ol: 'none',
@@ -121,8 +130,9 @@ const splitSource = (view) => availableSplit(view) ? splitAxis(view) + '_native'
 // 礼来的地区按公司原生量价汇表列示，保留已披露的全年和年初至今以及原始同比。
 const trendSplit = (view) => view === 'region' && CO.product_mode === undefined ? 'region_p' : splitSource(view);
 const splitKind = (key) => key[4] === 'F' ? 'y' : key[4].toLowerCase();
+// 用解析后的视图：默认就是分部时（碧迪、微创医疗）链接里没有 tv，原来取不到分部的期间粒度，趋势图画成空的
 const splitKinds = () => {
-  const records = availableSplit(dash.params().tv);
+  const records = availableSplit(param('tv'));
   return records ? new Set(Object.keys(records).map(splitKind)) : null;
 };
 for (const view of ['region','segment']) {
@@ -135,12 +145,42 @@ for (const view of ['region','segment']) {
       // 余额项（其他、未单列）不管公司各年怎么叫，并成一条“其他”，图例里不出现两个“其他”（雅培 2021 年的 Other 和后来的未单列）
       const OTHER = '_other';
       let otherName = null;
+      // 中文名或英文名相同就是同一项：康方 MainlandChina / ChineseMainland 都是“中国内地”；微创医疗 2023 年中报的
+      // “心血管介入业务”和以后的“心血管器械业务”英文都是 Cardiovascular devices business（上下半年加起来正好是全年）。
+      // 同一期里一个英文名对应两个中文名的不按英文接
+      const parent = new Map();
+      const find = (x) => { while (parent.has(x) && parent.get(x) !== x) x = parent.get(x); return x; };
+      const join = (a, b) => { const ra = find(a), rb = find(b); if (ra !== rb) parent.set(rb, ra); };
+      const enZh = new Map();
+      for (const r of CO.filings.segments) {
+        if (r.axis !== splitAxis(view) || r.kind === 'residual' || !r.zh || !r.en) continue;
+        const k = r.fy + r.fp + '|' + r.en;
+        if (!enZh.has(k)) enZh.set(k, new Set());
+        enZh.get(k).add(r.zh);
+      }
+      const twoZh = new Set([...enZh].filter(([, s]) => s.size > 1).map(([k]) => k.split('|')[1]));
+      for (const r of CO.filings.segments) {
+        if (r.axis !== splitAxis(view) || r.kind === 'residual' || !r.zh || !r.en || twoZh.has(r.en)) continue;
+        join('zh:' + r.zh, 'en:' + r.en);
+      }
+      const own = (r) => (r.zh ? 'zh:' + r.zh : r.en ? 'en:' + r.en : 'm:' + r.member);
+      // 接完以后同一期里一条线有两个不同的中文名，说明接错了（薛定谔某期 APAC、EMEA 的中文名对调），这条线退回只按中文名
+      const zhAt = new Map(), bad = new Set();
+      for (const r of CO.filings.segments) {
+        if (r.axis !== splitAxis(view) || r.kind === 'residual') continue;
+        const k = r.fy + r.fp + '|' + find(own(r));
+        if (!zhAt.has(k)) zhAt.set(k, own(r));
+        else if (zhAt.get(k) !== own(r)) bad.add(find(own(r)));
+      }
+      const seriesOf = (r) => (bad.has(find(own(r))) ? own(r) : find(own(r)));
+      const latest = new Map();
       for (const r of CO.filings.segments) {
         const key = r.fy + r.fp;
         if (r.axis !== splitAxis(view) || totals[key] == null) continue;
         if (!groups.has(key)) groups.set(key, new Map());
         // 同一个公开名称算同一项：公司换了成员写法（康方 MainlandChina / ChineseMainland 都是“中国内地”）也接成一条
-        const g = groups.get(key), m = r.kind === 'residual' ? OTHER : (r.zh || r.en || r.member);
+        const g = groups.get(key), m = r.kind === 'residual' ? OTHER : seriesOf(r);
+        if (m !== OTHER) { const end = r.pe || key; if (!latest.has(m) || end >= latest.get(m).end) latest.set(m, { end, zh: r.zh, en: r.en, member: r.member }); }
         if (m === OTHER) {
           const had = g.get(OTHER);
           g.set(OTHER, had ? { ...had, v: had.v + r.v, scheme: had.scheme === r.scheme ? had.scheme : null } : { ...r, member: OTHER });
@@ -168,8 +208,10 @@ for (const view of ['region','segment']) {
         for (const r of parts.values()) {
           const p = prior?.get(r.member);
           const base = same(r, p) && !NOT_COMPARABLE.has(r.kind) ? p.v : undefined;
+          // 接成一条的项用最近一期的名字
+          const nm = r.member === OTHER ? r : latest.get(r.member) || r;
           out.push({period, kind, months: {y:12, h:6, q:3}[kind], series: r.member,
-            label: r.zh || r.en || r.member, en: r.zh && r.en !== r.zh ? r.en : '', rank: ranks.get(r.member),
+            label: nm.zh || nm.en || r.member, en: nm.zh && nm.en !== nm.zh ? nm.en : '', rank: ranks.get(r.member),
             total: r.v, denominator: totals[key], share: r.v / totals[key],
             delta: comparable ? r.v - base : null, yoy: base > 0 ? (r.v - base) / base : null});
         }
@@ -841,7 +883,8 @@ dash.draw('mixperiod', (el) => {
 const mixItems = () => {
   const cv = param('cv'), rows = rowsOf(mixSource());
   if (!rows) return null;
-  const p = mixPeriod(), here = rows.filter((r) => r.period === p);
+  // 金额是 0 的项（Summit 2021 年美国收入 0）不列：环形图里没有，明细写“0.00”只是噪音
+  const p = mixPeriod(), here = rows.filter((r) => r.period === p && Number(r.total ?? r.revenue) !== 0);
   if (splitSource(cv)) return here.sort((a,b) => b.total - a.total).map(r => ({
     key: r.series, name: r.label, en: r.en, value: r.total, share: r.share, change: r.yoy, color: color(r.rank), denominator: r.denominator
   }));
@@ -1123,7 +1166,7 @@ dash.draw('bsbars', (el) => {
     col.append(withEn(make('p', 'ly-bscol-title', title), title === '资产' ? 'Assets' : 'Liabilities and equity'));
     defs.forEach(([key, label, ci, alpha]) => {
       const r = vals.get(key);
-      if (!r) return;
+      if (!r || Number(r.value) === 0) return;     // 是 0 的科目（报表里列了但没有余额）图里没有，图例也不列
       const line = make('div', 'ly-flowrow');
       const sw = make('span', 'ly-sw');
       sw.style.background = bsColor(ci);
@@ -2204,7 +2247,7 @@ dash.draw('cfnum', (el) => {
   const p = view.current.replace(/(YTD|FY)$/, '');
   const multi = p[4]==='H' && !CO.half;
   el.replaceChildren(markEl('span',multi ? 'cash_flow' : 'cf',k,
-    whereOf(multi ? {quarter:p} : {period:p}),k==='fcf_margin' ? fPct(v) : fYs(v/100)));
+    whereOf(multi ? {quarter:p} : {period:p}),k==='fcf_margin' ? flowShare(v) : fYs(v/100)));
 });
 dash.draw('cfraised', (el) => {
   el.textContent = raisedUnknown() ? '有融资流入没认出科目，金额不全，见「现金与资金」的提示' : '';
@@ -2314,7 +2357,8 @@ dash.draw('fdsub', (el) => {
   } else if (k === 'risk') t = f.risk_why || '';
   else if (k === 'net_cash') t = `有息负债 ${f.debt == null ? '—' : fYi(f.debt / 100)}${f.debt_note ? '（' + f.debt_note + '）' : ''}`;
   // 有融资流入没认出时，和现金流量卡一样写“—”，不写 0
-  else if (k === 'dilution_1y') t = f.equity_in_4q == null ? '' : `近四季股权融资 ${raisedUnknown() ? '—' : yiOrDash(f.equity_in_4q)} 亿 · 借款 ${yiOrDash(f.debt_in_4q)} 亿`;
+  // 金额是 0 写“0”，不写“0.00 亿”；取不到写“—”，不带单位
+  else if (k === 'dilution_1y') { const amt = (m) => (m == null ? '—' : Number(m) === 0 ? '0' : `${yiOrDash(m)} 亿`); t = f.equity_in_4q == null ? '' : `近四季股权融资 ${raisedUnknown() ? '—' : amt(f.equity_in_4q)} · 借款 ${amt(f.debt_in_4q)}`; }
   el.replaceChildren(document.createTextNode(t || '—'));
 });
 dash.draw('fdtier', (el) => {
@@ -2681,7 +2725,7 @@ function plotStatement(el,fixed,only=['segment','geography']) {
       base=ref?.revenue??native?.revenue;
     }
     if(!metric.unit && base>0 && !['revenue','total_assets'].includes(metric.id)) {
-      stat.append(make('span','ly-card-note',(stock?'占总资产 ':'占营收 ')+fPct(amount/base)));
+      stat.append(make('span','ly-card-note',(stock?'占总资产 ':'占营收 ')+(stock?fPct(amount/base):flowShare(amount/base))));
     }
     if(metric.product){
       const go=make('button','ly-slink','产品详情 ↓');

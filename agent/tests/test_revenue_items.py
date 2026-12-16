@@ -86,6 +86,23 @@ class Schemes(unittest.TestCase):
         RI.assign_schemes(self.kinds(rows, dict.fromkeys(["Old1", "Old2", "New1", "New2"], "line")))
         self.assertEqual([r["scheme"] for r in rows], ["segment.line.1"] * 2 + ["segment.line.2"] * 2)
 
+    def test_same_items_keep_version_when_largest_kind_flips(self):
+        # BioNTech：新冠疫苗（产品）和对外许可收入（收入类型）轮流居多，列项没变，同比照算
+        rows = [row("product", "Vaccine", 85, "2025", "Q3", "2025-09-30"), row("product", "OutLicensing", 61, "2025", "Q3", "2025-09-30"),
+                row("product", "Vaccine", 55, "2026", "Q3", "2026-09-30"), row("product", "OutLicensing", 68, "2026", "Q3", "2026-09-30")]
+        RI.assign_schemes(self.kinds(rows, {"OutLicensing": "revenue_type"}))
+        self.assertEqual({r["scheme"] for r in rows}, {"product.product.1"})
+
+    def test_revenue_type_synonyms_continue_across_member_keys(self):
+        # 荣昌：同一类收入各期成员键和写法不同（商品销售 / 药品销售），仍是同一套拆分
+        rows = [row("product", "SalesOfGoods", 90, "2025", "H1", "2025-06-30", 6), row("product", "ServiceIncome", 10, "2025", "H1", "2025-06-30", 6),
+                row("product", "SaleOfMedicalProducts", 95, "2026", "H1", "2026-06-30", 6), row("product", "RenderingOfServices", 5, "2026", "H1", "2026-06-30", 6)]
+        names = {"SalesOfGoods": "商品销售", "ServiceIncome": "服务收入", "SaleOfMedicalProducts": "药品销售", "RenderingOfServices": "服务收入"}
+        for r in rows:
+            r["name_zh"] = names[r["member"]]
+        RI.assign_schemes(self.kinds(rows, dict.fromkeys(names, "revenue_type")))
+        self.assertEqual({r["scheme"] for r in rows}, {"product.type.1"})
+
     def test_half_year_and_full_year_items_each_continue(self):
         # 长春高新：半年报和年报的地区成员名不同（CentralChina / CentralChina2），不能每期一个版本
         rows = []

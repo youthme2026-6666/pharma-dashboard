@@ -362,18 +362,47 @@ def member_cuts(restated):
     return {k: sorted(v) for k, v in cuts.items()}
 
 
+# 收入类型在公司营收板块成组时用的叫法：同一类收入各期写法不同（翰森“产品销售-在某一时点”“货物销售-在某一时点”，
+# 康方“净产品销售收入”“Commercial sales”），并成一组；拆分明细表里仍是原名。只并下面列出的同义写法，不另外翻译
+_TIMING = re.compile(r"^在某一时间?点确认的|\s*[-－–]\s*在某一时[间点]点?$")
+_TYPE_SAME = {
+    "产品销售": {"产品销售", "商品销售", "货物销售", "销售商品", "售卖产品", "药品销售", "药品相关销售", "净产品销售", "医药产品销售",
+             "product sales", "net product sales", "commercial sales", "sales of goods", "sale of goods"},
+    "许可收入": {"许可", "许可费", "授权", "对外许可", "对外授权", "license", "license revenue", "licensing revenue", "license income"},
+    "合作收入": {"合作", "collaboration revenue", "collaboration"},
+    "服务收入": {"服务", "services", "service revenue"},
+    "合作及许可收入": {"合作及许可", "许可及合作", "许可及合作协议", "特许权及合作协议", "collaboration and license revenue",
+                "collaboration and license", "collaboration and licensing revenue", "license and collaboration revenue"},
+}
+
+
+def type_label(name):
+    base = _TIMING.sub("", (name or "").strip()).strip()
+    key = re.sub(r"(收入|合计)+$", "", re.sub(r"\s*[（(][^）)]*[）)]\s*$", "", base)).strip().casefold()
+    for label, same in _TYPE_SAME.items():
+        if key in same:
+            return label
+    return base or name
+
+
 def assign_schemes(rows, restated=None):
     """给每行写 scheme（就地改）。rows 要先有 kind。restated 是 restatements() 的结果。
     同一方法下，这一期和以前哪个版本有名有姓的项重合过半，就沿用那个版本（最近的优先）；半年报和年报列项不同的公司
     （同一地区的成员名不一样）这样会各自接上，不会每期一个版本。被重述过的成员从分界那期起在口径后面加 rN。"""
     cuts = member_cuts(restated)
+    # 同一个成员各行的名字来源不同（BioNTech 季度是补充表的“对外许可收入”，年度是 SEC 的英文名），身份按成员定一次：
+    # 任何一行认得出同类叫法就都用它
+    ident = {}
+    for r in rows:
+        if r.get("axis") and r.get("member") and _ident(r) != r["member"]:
+            ident.setdefault((r["axis"], r["member"]), _ident(r))
     by = defaultdict(list)
     for r in rows:
         if _num(r.get("value")) is not None and r.get("axis") and r.get("member"):
             by[(r["axis"], r.get("period_end") or "", str(r.get("months") or "0"), r.get("fiscal_year") or "", r.get("fiscal_period") or "")].append(r)
     for axis in sorted({k[0] for k in by}):
         periods = sorted((k for k in by if k[0] == axis), key=lambda k: (k[1], -(_num(k[2]) or 0)))
-        versions = defaultdict(list)            # 方法 → [[版本, 有名有姓的项, 最后一期期末], ...]
+        versions = defaultdict(list)            # 方法 → [[版本, 有名有姓的项, 最后一期期末, 出现过的全部有名有姓的项], ...]
         for k in periods:
             rs = by[k]
             weight = defaultdict(float)
@@ -381,12 +410,21 @@ def assign_schemes(rows, restated=None):
                 if r.get("kind") in METHOD:
                     weight[METHOD[r["kind"]]] += abs(_num(r["value"]))
             method = max(sorted(weight), key=lambda m: weight[m]) if weight else "other"
-            named = {r["member"] for r in rs if r.get("kind") in NAMED}
+            # 收入类型按同类叫法比（翰森“产品销售”“药品相关销售”、荣昌“商品销售”“药品销售”是同一类，各期成员键不同）
+            named = {ident.get((axis, r["member"]), r["member"]) for r in rs if r.get("kind") in NAMED}
             hit = next((v for v in sorted(versions[method], key=lambda v: v[2], reverse=True)
                         if _overlap(v[1], named) >= SAME), None)
+            # 列项都在别的方法的某个版本里出现过、只是哪类金额更大变了（BioNTech 新冠疫苗和对外许可收入轮流居多），仍是同一套拆分
+            if hit is None and named:
+                hit = next((v for m in sorted(versions) if m != method
+                            for v in sorted(versions[m], key=lambda v: v[2], reverse=True)
+                            if named <= v[3] and _overlap(v[1], named) >= SAME), None)
+                if hit is not None:
+                    method = next(m for m in versions if hit in versions[m])
             if hit is None:
-                hit = [len(versions[method]) + 1, set(), ""]
+                hit = [len(versions[method]) + 1, set(), "", set()]
                 versions[method].append(hit)
+            hit[3] = hit[3] | named if hit[3] else set(named)
             hit[1], hit[2] = named, k[1]
             for r in rs:
                 n = sum(1 for b in cuts.get((axis, r["member"]), ()) if b <= k[1])
@@ -394,6 +432,17 @@ def assign_schemes(rows, restated=None):
     for r in rows:
         r.setdefault("scheme", "")
     return rows
+
+
+def _ident(r):
+    """比较两期列项是否相同时用的身份：收入类型的名字在 _TYPE_SAME 的同义写法里时用那个叫法（翰森各期成员键不同），
+    其余用成员键（SEC 的成员键稳定，英文名偶尔取错，查尔斯河 2023Q3 的 Product 叫成了产品成本）。"""
+    if r.get("kind") == "revenue_type":
+        for name in (r.get("type_zh"), r.get("name_zh"), r.get("name_en")):
+            label = type_label(name) if name else ""
+            if label in _TYPE_SAME:
+                return "type:" + label
+    return r["member"]
 
 
 def _overlap(a, b):
