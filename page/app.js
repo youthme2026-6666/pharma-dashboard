@@ -619,16 +619,18 @@ dash.draw('kpinum', (el) => {
   el.replaceChildren(markEl('span', 'kpi', k, whereOf({ period: p }), (KFMT[k] || fYi)(Number(v))));
 });
 
+// 百分点的变化取不到时（营业利润率不适用、去年同期没有资产负债表），后面的“个百分点”也不写，只留“同比 —”
+const ppUnit = (el, k, v) => {
+  const unit = el.nextSibling;
+  if (!k.endsWith('_pp') || !unit || unit.nodeType !== 3) return;
+  if (unit.ppText == null) unit.ppText = unit.textContent;
+  unit.textContent = v == null ? unit.ppText.replace(/^\s*个百分点/, '') : unit.ppText;
+};
 dash.draw('kpidelta', (el) => {
   el.classList.remove('ly-up', 'ly-down');
   if (!guard(el, ['kpi'])) return;
   const k = el.dataset.k, p = selPer(), row = kpiRow(p), v = row ? row[k] : null;
-  // 百分点的变化取不到时（营业利润率不适用），后面的“个百分点”也不写，只留“同比 —”
-  const unit = el.nextSibling;
-  if (k.endsWith('_pp') && unit && unit.nodeType === 3) {
-    if (unit.ppText == null) unit.ppText = unit.textContent;
-    unit.textContent = v == null ? unit.ppText.replace(/^\s*个百分点/, '') : unit.ppText;
-  }
+  ppUnit(el, k, v);
   if (v == null) {
     el.replaceChildren(document.createTextNode('—'));
     return;
@@ -1064,6 +1066,7 @@ dash.draw('bsnum', (el) => {
 dash.draw('bsdelta', (el) => {
   if (!guard(el, ['bs_kpi'])) return;
   const k = el.dataset.k, p = bsPer(), row = bsKpiRow(p), v = row ? row[k] : null;
+  ppUnit(el, k, v);
   if (v == null) {
     el.replaceChildren(document.createTextNode('—'));
     return;

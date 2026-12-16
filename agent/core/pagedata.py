@@ -267,15 +267,21 @@ def product_rows(segments, glossary_areas, names=None, own_all=False):
         info["name"] = name
         if (r.get("group") or "").strip():
             info["group"] = r["group"]
-    # 英文名相同、从不在同一期同时出现的成员是同一项换了成员键（泰格医药 2024 年中报的 ClinicalRelatedAndLaboratoryServices2，
-    # 中文名少了“服务”两字）：都用最近一期那个成员的名字，接成一条
+    # 同一项换了成员键，都用最近一期那个成员的名字，接成一条：
+    # 英文名相同、从不在同一期同时出现（泰格医药 2024 年中报的 ClinicalRelatedAndLaboratoryServices2，中文名少了“服务”两字），
+    # 或 SEC 申报用新成员列的以前各期和旧成员的数一样（revenue_items.renames 写的 series：Veeva、Tempus 改了名）
+    series = {r["member"]: r["series"] for r in rows if r.get("series") in latest}
+    roots = set(series.values())
     en_of, periods_of = {}, {}
     for r in rows:
         en = clean_name(public_en(r)).casefold()
         if en:
             en_of.setdefault(r["member"], en)
         periods_of.setdefault(r["member"], set()).add((r["fiscal_year"], r["fiscal_period"]))
-    by_en = {}
+    for m in list(en_of):
+        if m in series or m in roots:
+            en_of[m] = "series:" + series.get(m, m)
+    by_en, rep = {}, {}                                 # rep：接成一条的成员都以最近一期那个成员为准
     for m, en in en_of.items():
         by_en.setdefault(en, []).append(m)
     for en, ms in by_en.items():
@@ -286,13 +292,14 @@ def product_rows(segments, glossary_areas, names=None, own_all=False):
             continue
         last = max(ms, key=lambda m: max(periods_of[m]))
         for m in ms:
+            rep[m] = last
             latest[m]["name"] = latest[last]["name"]
             latest[m]["group"] = latest[m]["group"] or latest[last]["group"]
     # 不同分部都可能有“耗材”“订阅”等同名收入。同时出现时不能把两笔收入
     # 合在一起再全部归给其中一个分部。只换过成员键、没有同期重叠的仍沿用历史序列。
     seen, conflicts, groups = set(), set(), {}
     for m, info in latest.items():
-        groups.setdefault((info["name"], info["group"]), set()).add(m)
+        groups.setdefault((info["name"], info["group"]), set()).add(rep.get(m, m))
     for r in rows:
         name = latest[r["member"]]["name"]
         key = (r["fiscal_year"], r["fiscal_period"], name)
@@ -303,10 +310,10 @@ def product_rows(segments, glossary_areas, names=None, own_all=False):
     for m, info in latest.items():
         name, group = info["name"], info["group"]
         if name in conflicts:
-            suffixes[m] = group if group and len(groups[name, group]) == 1 else member_words(m, name)
-    full = [(latest[m]["name"], x) for m, x in suffixes.items()]
+            suffixes[m] = group if group and len(groups[name, group]) == 1 else member_words(rep.get(m, m), name)
+    full = [(latest[m]["name"], x) for m, x in suffixes.items() if rep.get(m, m) == m]
     if len(set(full)) < len(full):                      # 同一个名字下拆出来的词撞了，退回成员键
-        suffixes = {m: (latest[m]["group"] if latest[m]["group"] and len(groups[latest[m]["name"], latest[m]["group"]]) == 1 else m)
+        suffixes = {m: (latest[m]["group"] if latest[m]["group"] and len(groups[latest[m]["name"], latest[m]["group"]]) == 1 else rep.get(m, m))
                     for m in suffixes}
     for m, suffix in suffixes.items():
         latest[m]["name"] = latest[m]["name"] + " · " + suffix

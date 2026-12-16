@@ -142,6 +142,36 @@ class Schemes(unittest.TestCase):
         finally:
             shutil.rmtree(state)
 
+    def test_renamed_member_found_from_comparatives(self):
+        # Veeva 式改名：2025 年起叫 New，申报里用 New 列的 2024 年两季和旧成员 Old 一样；Other 碰巧和 C 那期一样，但类型不同、只一期
+        state = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(state, "x"))
+            spec = lambda new, other: ["Product", "Revenue", 100, [["New", "", "New", "", new, "", ""], ["Other", "", "Other", "", other, "", ""]]]
+            filings = {"1": {"period_end": "2025-03-31", "periods": {"2024-01-01|2024-03-31": {"product": spec(60, 40)}}},
+                       "2": {"period_end": "2025-06-30", "periods": {"2024-04-01|2024-06-30": {"product": spec(66.2, 9)}}}}
+            with open(os.path.join(state, "x", "sec_segments.json"), "w", encoding="utf-8") as f:
+                json.dump({"filings": filings}, f)
+            rows = []
+            for (fy, fp, end), (a, c) in zip(QUARTERS[:2], [(60, 40), (66.2, 33.8)]):
+                rows += [dict(row("product", "Old", a, fy, fp, end), kind="line"), dict(row("product", "C", c, fy, fp, end), kind="product")]
+            for fy, fp, end in QUARTERS[2:]:
+                rows += [dict(row("product", "New", 70, fy, fp, end), kind="line"), dict(row("product", "Other", 30, fy, fp, end), kind="residual")]
+            self.assertEqual(RI.renames("x", rows, state), {("product", "New"): "Old"})
+            # 只对上一期的不算
+            filings["2"]["periods"]["2024-04-01|2024-06-30"]["product"] = spec(50, 9)
+            with open(os.path.join(state, "x", "sec_segments.json"), "w", encoding="utf-8") as f:
+                json.dump({"filings": filings}, f)
+            self.assertEqual(RI.renames("x", rows, state), {})
+        finally:
+            shutil.rmtree(state)
+
+    def test_page_joins_renamed_member(self):
+        rows = [row("product", "Old", 60, "2024", "Q1", "2024-03-31", en="R&D Solutions", kind="line"),
+                row("product", "New", 70, "2025", "Q1", "2025-03-31", en="R&D and Quality Solutions", kind="line", series="Old")]
+        products, _ = PD.product_rows(rows, {}, own_all=True)
+        self.assertEqual({p["product"] for p in products}, {"R&D and Quality Solutions"})
+
 
 class AskAndCollect(unittest.TestCase):
     def setUp(self):

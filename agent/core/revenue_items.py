@@ -63,6 +63,7 @@ REGION_ZH = {"china": "中国", "chinese mainland": "中国内地", "mainland ch
 TASK = "revenue-items"
 PREFIX = "revenue-items-"
 RESTATE = 0.03                                                  # 同一项同一期改了 3% 以上算重述
+RENAME_TOL = 0.005                                              # 新成员列的以前各期和旧成员差 0.5% 以内算同一项
 SAME = 0.5                                                      # 上下两期有名有姓的项重合不到一半，换版本
 
 _RESIDUAL_EN = re.compile(
@@ -348,6 +349,53 @@ def restatements(cid, rows, state_root):
     return {a: [(own, sorted(got)) for own, got in sorted(d.items())] for a, d in out.items()}
 
 
+def renames(cid, rows, state_root, axes=("product",)):
+    """成员改了名（换了成员键）：{(方向, 新成员): 最早的旧成员}。
+    认定要同时满足：SEC 申报用新成员列了以前至少两期的数，每一期都和旧成员那期存下来的数一样（差 0.5% 以内）、没有一期
+    对不上；旧成员最后一期在新成员第一期之前；两个类型相同；新旧一一对应。只看数，不看名字（Veeva 2026 财年第 4 季度起
+    R&D Solutions 叫 R&D and Quality Solutions，Tempus 的 Genomics 改叫 Diagnostics，名字差很多）。金额碰巧相等的
+    （某一期只有一个产品的“其他”）类型不同或只对上一期，不算。"""
+    p = os.path.join(state_root, cid, "sec_segments.json")
+    if not os.path.exists(p):
+        return {}
+    val, ends, kind = {}, defaultdict(set), {}
+    for r in rows:
+        v = _num(r.get("value"))
+        if v is None or r.get("axis") not in axes or not r.get("period_end") or _num(r.get("months")) is None:
+            continue
+        val[(r["period_end"], int(_num(r["months"])), r["axis"], r["member"])] = v
+        ends[(r["axis"], r["member"])].add(r["period_end"])
+        kind.setdefault((r["axis"], r["member"]), r.get("kind") or "")
+    hit, miss = defaultdict(int), defaultdict(int)
+    for own, end, months, axis, member, value in _comparatives(p, os.path.getmtime(p)):
+        new = (axis, member)
+        if new not in ends or (end, months, axis, member) in val:
+            continue
+        v = _num(value)
+        for old, es in ends.items():
+            if old[0] != axis or old == new or kind[old] != kind[new] or kind[new] not in NAMED or max(es) >= min(ends[new]):
+                continue
+            x = val.get((end, months, axis, old[1]))
+            if x is None:
+                continue
+            if abs(x - v) <= max(0.5, RENAME_TOL * abs(x)):
+                hit[(new, old)] += 1
+            else:
+                miss[(new, old)] += 1
+    ok = [k for k, n in hit.items() if n >= 2 and not miss.get(k)]
+    olds_of, news_of = defaultdict(list), defaultdict(list)
+    for new, old in ok:
+        olds_of[new].append(old)
+        news_of[old].append(new)
+    out = {new: old for new, old in ok if len(olds_of[new]) == 1 and len(news_of[old]) == 1}
+    for new in list(out):                       # 改过不止一次时接到最早的那个
+        seen = {new}
+        while out[new] in out and out[new] not in seen:
+            seen.add(out[new])
+            out[new] = out[out[new]]
+    return {(a, m): o[1] for (a, m), o in out.items()}
+
+
 def member_cuts(restated):
     """每个成员的重述分界 {(方向, 成员): [期末, ...]}：一份申报改了这个成员以前某期的数，而那一期和这份申报自己的期末之间
     这个成员还没有分界，就从这份申报自己的期末起分开。换口径后第一年每份季报都重述去年同期，这些只算一次。
@@ -385,7 +433,7 @@ def type_label(name):
     return base or name
 
 
-def assign_schemes(rows, restated=None):
+def assign_schemes(rows, restated=None, renamed=None):
     """给每行写 scheme（就地改）。rows 要先有 kind。restated 是 restatements() 的结果。
     同一方法下，这一期和以前哪个版本有名有姓的项重合过半，就沿用那个版本（最近的优先）；半年报和年报列项不同的公司
     （同一地区的成员名不一样）这样会各自接上，不会每期一个版本。被重述过的成员从分界那期起在口径后面加 rN。"""
@@ -396,6 +444,9 @@ def assign_schemes(rows, restated=None):
     for r in rows:
         if r.get("axis") and r.get("member") and _ident(r) != r["member"]:
             ident.setdefault((r["axis"], r["member"]), _ident(r))
+    # 改了名的成员（renames()）按旧成员算
+    for (axis, new), old in (renamed or {}).items():
+        ident.setdefault((axis, new), ident.get((axis, old), old))
     by = defaultdict(list)
     for r in rows:
         if _num(r.get("value")) is not None and r.get("axis") and r.get("member"):
@@ -469,7 +520,14 @@ def annotate(cid, rows, state_root, root=ROOT, labels=False):
             en = re.sub(r"\s*\(.*?\)\s*", " ", r.get("name_en") or "").strip().lower()
             if en in REGION_ZH:
                 r["type_zh"] = REGION_ZH[en]
-    return assign_schemes(rows, restatements(cid, rows, state_root))
+    renamed = renames(cid, rows, state_root)
+    if labels:
+        # 页面把改了名的成员和旧成员接成一条（pagedata.product_rows 读 series）；不写进 data/
+        for r in rows:
+            old = renamed.get((r.get("axis"), r.get("member")))
+            if old:
+                r["series"] = old
+    return assign_schemes(rows, restatements(cid, rows, state_root), renamed)
 
 
 # ---------- 命令 ----------

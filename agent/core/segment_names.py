@@ -90,4 +90,5 @@ def copy_download(src, dst):
             if "name_en" in row:
                 row["name_en"] = public_en(row)
             row.pop("type_zh", None)
+            row.pop("series", None)
             writer.writerow(row)
