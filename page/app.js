@@ -211,7 +211,8 @@ for (const view of ['region','segment']) {
           // 接成一条的项用最近一期的名字
           const nm = r.member === OTHER ? r : latest.get(r.member) || r;
           out.push({period, kind, months: {y:12, h:6, q:3}[kind], series: r.member,
-            label: nm.zh || nm.en || r.member, en: nm.zh && nm.en !== nm.zh ? nm.en : '', rank: ranks.get(r.member),
+            // 港股英文名有全小写的（复星“pharmaceuticals”），首字母大写
+            label: nm.zh || nm.en || r.member, en: nm.zh && nm.en !== nm.zh ? (nm.en && nm.en === nm.en.toLowerCase() ? nm.en[0].toUpperCase() + nm.en.slice(1) : nm.en) : '', rank: ranks.get(r.member),
             total: r.v, denominator: totals[key], share: r.v / totals[key],
             delta: comparable ? r.v - base : null, yoy: base > 0 ? (r.v - base) / base : null});
         }
@@ -1410,7 +1411,10 @@ dash.draw('productnote', (el) => {
   const note = annualOnly ? '仅收录年度产品收入，未拆分到季度。' : CO.product_mode === 'h' ? '产品以半年或全年列示。' : '';
   const native = CO.product_periods || productPeriods().filter((x) => !isYear(x));
   const frequency = annualOnly ? '年度' : CO.product_mode === 'h' ? '半年' : '季度';
-  const periods = native.filter((x) => annualOnly || x[4] === (CO.product_mode === 'h' ? 'H' : 'Q')).sort();
+  let periods = native.filter((x) => annualOnly || x[4] === (CO.product_mode === 'h' ? 'H' : 'Q')).sort();
+  // 只数热力图里真有产品的期间（Moderna 2021–2022 只有收入类型，热力图从 2023 年开始，原来写“2021Q1 至 2026Q3”）
+  const hs = heatSetup(), have = new Set((hs.rows || []).filter((r) => r.total != null && hs.prods.includes(r.product)).map((r) => r.period));
+  if (have.size && periods.some((x) => have.has(x))) periods = periods.filter((x) => have.has(x));
   el.textContent = note + (periods.length ? `${frequency}记录 ${periods.length} 期 · ${periods[0]} 至 ${periods[periods.length - 1]}。` : '')
     + productPeriodNote(p);
   if (CO.cadence_note) el.append(' ' + CO.cadence_note);
@@ -1588,7 +1592,8 @@ dash.draw('tree', (el) => {
         title.text(chars.join('') + '…');
       }
       if (h < 38) return;
-      const amount = d.value < 10 ? fNum(d.value) + ' 百万' : yiText(d.value) + ' 亿';
+      // 同一张图里统一用“亿”（以前不到 10 百万的写“9.329 百万”，和旁边的“0.37 亿”混在一起）
+      const amount = yiText(d.value) + ' 亿';
       const value = line('ly-tree-value', 32, amount + (d.data.share == null ? '' : ' · ' + shareText(d.data.share)));
       if (value.node().getComputedTextLength() > w) value.text(amount);
       if (value.node().getComputedTextLength() > w) value.attr('textLength', w).attr('lengthAdjust', 'spacingAndGlyphs');
@@ -2397,7 +2402,8 @@ dash.draw('fdchart', (el) => {
     const t0 = last.d, monthsLeft = (f.liquidity / f.burn_4q), cap = Math.min(monthsLeft, 36);
     for (let m = 0; m <= Math.ceil(cap); m += 1) {
       const mm = Math.min(m, monthsLeft);
-      proj.push({ d: new Date(t0.getFullYear(), t0.getMonth() + mm, t0.getDate()), v: Math.max(0, start - (f.burn_4q * mm) / 100) });
+      // 按天数推（一个月 30.4375 天，和跑道终点的算法一样）；按月份加会把零头月去掉，图上终点比“现金跑道”早一个月
+      proj.push({ d: new Date(t0.getTime() + mm * 30.4375 * 86400000), v: Math.max(0, start - (f.burn_4q * mm) / 100) });
       if (mm >= monthsLeft) break;
     }
   }

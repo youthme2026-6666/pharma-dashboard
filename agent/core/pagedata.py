@@ -77,6 +77,10 @@ def clean_name(s):
     s = (s or "").replace("®", "").replace("™", "").replace(" ", " ")
     s = re.sub(r"\s*\((?:\d+|[a-z])\)\s*", " ", s)
     s = re.sub(r"\s*-\s*total revenue$", "", s, flags=re.I)
+    # 品牌名后面的“Sales, Net”“Revenue, Net”（Ionis “DAWNZERA Sales, Net”）去掉；只在剩下的是大写品牌名时去，收入类型不动
+    t = re.sub(r"\s+(?:product\s+)?(?:sales|revenues?),?\s+net$", "", s, flags=re.I)
+    if t != s and re.search(r"\b[A-Z]{4,}\b", t):
+        s = t
     s = s.rstrip("*:").strip()
     return re.sub(r"\s+", " ", s)
 
@@ -204,6 +208,9 @@ def _area_zh(a, g_areas):
     return a
 
 
+_COSTY = re.compile(r"\b(expenses?|costs?)\b|费用|成本", re.I)
+
+
 def _canon_group(g, glossary_areas, spellings):
     g = re.sub(r"\s+segment$", "", (g or "").strip().rstrip(":"), flags=re.I)
     if not g:
@@ -250,11 +257,37 @@ def product_rows(segments, glossary_areas, names=None, own_all=False):
         info = latest.setdefault(m, {"name": None, "group": None})
         # 美股按申报原名（英文品牌名）；巨潮、披露易的报告原文是中文，按中文名列示（以前一律取英文，恒瑞、迈瑞等页面上全是英文名）
         if re.search(r"cninfo\.com\.cn|hkexnews\.hk|巨潮|披露易", r.get("source") or ""):
-            info["name"] = clean_name(public_zh(r)) or clean_name(public_en(r)) or m
+            name = clean_name(public_zh(r)) or clean_name(public_en(r)) or m
         else:
-            info["name"] = clean_name(public_en(r)) or clean_name(public_zh(r)) or m
+            name = clean_name(public_en(r)) or clean_name(public_zh(r)) or m
+        # SEC 申报里同一成员在费用表里也出现时，适配器偶尔取到费用表的标签（Insmed “ARIKAYCE external R&D expenses”、
+        # 查尔斯河 “Cost of products sold”）：收入项的名字里有费用、成本字样，而以前有过干净的名字，就沿用干净的
+        if _COSTY.search(name) and info["name"] and not _COSTY.search(info["name"]):
+            name = info["name"]
+        info["name"] = name
         if (r.get("group") or "").strip():
             info["group"] = r["group"]
+    # 英文名相同、从不在同一期同时出现的成员是同一项换了成员键（泰格医药 2024 年中报的 ClinicalRelatedAndLaboratoryServices2，
+    # 中文名少了“服务”两字）：都用最近一期那个成员的名字，接成一条
+    en_of, periods_of = {}, {}
+    for r in rows:
+        en = clean_name(public_en(r)).casefold()
+        if en:
+            en_of.setdefault(r["member"], en)
+        periods_of.setdefault(r["member"], set()).add((r["fiscal_year"], r["fiscal_period"]))
+    by_en = {}
+    for m, en in en_of.items():
+        by_en.setdefault(en, []).append(m)
+    for en, ms in by_en.items():
+        if len(ms) < 2 or len({latest[m]["name"] for m in ms}) < 2:
+            continue
+        seen_p = [p for m in ms for p in periods_of[m]]
+        if len(seen_p) != len(set(seen_p)):
+            continue
+        last = max(ms, key=lambda m: max(periods_of[m]))
+        for m in ms:
+            latest[m]["name"] = latest[last]["name"]
+            latest[m]["group"] = latest[m]["group"] or latest[last]["group"]
     # 不同分部都可能有“耗材”“订阅”等同名收入。同时出现时不能把两笔收入
     # 合在一起再全部归给其中一个分部。只换过成员键、没有同期重叠的仍沿用历史序列。
     seen, conflicts, groups = set(), set(), {}
@@ -301,12 +334,11 @@ def product_rows(segments, glossary_areas, names=None, own_all=False):
             pz = (public_zh(r) or "").strip()
             label = pz if re.search(r"[一-鿿]", pz) else name
             area_of[name] = (type_label(label) if r.get("kind") == "revenue_type" else name) if own else _canon_group(info["group"], glossary_areas, spellings)
-    # 自己成组的项只差大小写或分隔符时（薛定谔 Hosted Software / Hosted software，长春高新“基因工程药品\生物类药品”
-    # “基因工程/生物类药品”）用出现最多的写法
+    # 自己成组的项只差大小写时（薛定谔 Hosted Software / Hosted software）用出现最多的写法
     spell = Counter(area_of[name] for (_, name) in sums)
     by_fold = {}
     for a in spell:
-        by_fold.setdefault(re.sub(r"[\s\\/／、]+|药品(?=[\\/／、])", "", a).casefold(), []).append(a)
+        by_fold.setdefault(a.casefold(), []).append(a)
     pick = {a: max(v, key=lambda x: spell[x]) for v in by_fold.values() for a in v}
     area_of = {n: pick.get(a, a) for n, a in area_of.items()}
     # kind：这一项是什么（revenue_items.KINDS）；scheme：属于哪一套拆分，同比只在同一 scheme 里算
