@@ -641,7 +641,9 @@ def company_page(data_dir, co, glossary):
     profile["area_is_segment"] = area_is_segment
     has_region = bool(revenue_axes.get("geography"))
     has_segment = bool(revenue_axes.get("segment"))
-    has_mix = has_products or has_region or has_segment
+    # 产品只有一个分组时，“按分组”就是营收合计，不算公司自己的拆分（Regeneron、Arrowhead 等 7 家）
+    area_split = has_products and len(areas) >= 2 and not area_is_segment
+    has_mix = area_split or has_region or has_segment
     has_prv = any(r.get(k) is not None for r in pv + pva for k in ("price", "rate", "volume"))
     has_split = any(r.get("us") is not None for r in products)
     has_mz = any(_num(r.get("temporary_equity")) for r in balance)
@@ -695,10 +697,10 @@ def company_page(data_dir, co, glossary):
         "eyebrow": eyebrow,
         "title": title,
         "eps-ng": None,
-        "tv-area": None if area_is_segment else '按分组 <span class="ly-en">By group</span>' if has_products else "营收合计",
+        "tv-area": None if area_is_segment else '按分组 <span class="ly-en">By group</span>' if area_split else "营收合计",
         "tv-segment": "KEEP" if has_segment else None,
         "tv-region": "KEEP" if has_region else None,
-        "cv-area": "分组" if has_products and not area_is_segment else None,
+        "cv-area": "分组" if area_split else None,
         "cv-segment": "KEEP" if has_segment else None,
         "cv-region": "地区" if has_region else None,
         "bs-note": "季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债取公司披露的债务合计，报表没有单列时取资金层同一报表日的债务科目并注明。净现金见「现金与资金」。",
@@ -741,9 +743,11 @@ def company_page(data_dir, co, glossary):
             subs["hg-q"] = "半年"
     # 只看最近一年（最近 4 期）：以前偶尔有授权收入、现在没有营收的公司，按没有营收处理
     recent = sorted(income, key=lambda r: (r.get("period_end") or "", r.get("months") or ""))[-4:]
-    flags = page_flags(income, has_products=has_products, has_mix=has_mix or bool(axes), has_prv=has_prv)
+    # 收入构成卡：有公司自己的拆分，或者有分部、地区的原始拆分表（分产品的原表在产品热力图卡里）
+    mix_card = has_mix or bool(axes & {"segment", "geography"})
+    flags = page_flags(income, has_products=has_products, has_mix=mix_card, has_prv=has_prv)
     subs.update(card_subs(has_revenue=flags["has_revenue"], has_products=has_products,
-                          has_mix=has_mix or bool(axes), has_prv=has_prv, subs=subs))
+                          has_mix=mix_card, has_prv=has_prv, subs=subs))
     replace = [] if cur == "USD" else [("美元", cz)]
     downloads = [(fn, label) for fn, label in (("income.csv", "利润表"), ("balance.csv", "资产负债表"), ("cashflow.csv", "现金流量表"),
                                                 ("segments.csv", "收入构成"), ("events.json", "重大事件"))

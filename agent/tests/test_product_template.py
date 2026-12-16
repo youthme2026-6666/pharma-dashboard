@@ -43,11 +43,15 @@ class ProductTemplate(unittest.TestCase):
         self.assertEqual(page["profile"]["product_periods"], ["2025"])
         self.assertEqual({r["quarter"] for r in page["rows"]["product_revenue"]}, {"2025"})
         self.assertNotIn('data-param="hg" data-value="q"', body)
-        for draw in ("mixdonut", "mixlist", "heat", "tree"):
+        for draw in ("heat", "tree"):
             self.assertIn('data-draw="%s"' % draw, body)
-        # 全页一个期间：产品没有自己的期间下拉；只有合计、没有美国 / 国际拆分时不画产品走势（就是热力图里那一行）
+        # 全页一个期间：产品没有自己的期间下拉；只有合计、没有美国 / 国际拆分时不画产品走势（就是热力图里那一行）。
+        # 两个产品在同一个分组：分组就是营收合计，公司营收板块没有可拆的，不生成收入构成（当期各产品在产品版图）
         for draw in ("productperiod", "pchart"):
             self.assertNotIn('data-draw="%s"' % draw, body)
+        self.assertNotIn('id="mix"', body)
+        self.assertIsNone(page["subs"].get("cv-area"))
+        self.assertIn("营收合计", page["subs"]["tv-area"])
 
     def test_period_specific_denominator(self):
         page, _ = self.page([record("H1", "A", 65), record("FY", "A", 110)])

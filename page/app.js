@@ -30,7 +30,10 @@ const mixedProducts = CO.product_mode === 'q' && CO.product_periods.some((p) => 
 const halfTrend = mixedProducts || (CO.product_mode === 'h' && !CO.half);
 const productKind = (period) => isYear(period) ? 'y' : mixedProducts && period?.[4] === 'H' ? 'h' : 'q';
 // 产品分组和分部是同一套拆分时（pagedata.same_split），公司营收板块不出分组视图，默认看分部。
-const areaView = CO.area_is_segment ? 'segment' : 'area';
+// 公司营收板块的默认视图：分组和分部是同一套时看分部；产品只有一个分组（就是营收合计）时，先看分部，其次地区
+const singleGroup = CO.product_mode != null && AREAS.length <= 1 && !CO.area_is_segment;
+const areaView = CO.area_is_segment ? 'segment' : !singleGroup ? 'area' :
+  CO.revenue_axes?.segment ? 'segment' : CO.revenue_axes?.geography ? 'region' : 'area';
 // 公司营收板块只按公司自己的口径拆（分部、领域、地区），不按产品；营业利润率的走势只在核心指标的小折线里（docs/page-design.md C）
 const DEFAULTS = { tv: areaView, tm: 'total', tg: annualOnly ? 'y' : halfTrend && !mixedProducts ? 'h' : 'q', ol: 'none',
   cv: CO.product_mode === null ? 'region' : areaView, rg: 'Total Revenue', hm: 'rev', hg: annualOnly ? 'y' : 'q', hs: CO.id ? 'all' : 'top', cmp: 'yoy', et: '全部', bsv: 'assets', bg: 'q' };
@@ -165,7 +168,7 @@ const param = (k) => {
   }
   if (k === 'cv' || k === 'tv') {
     if (v === 'series' || v === 'product') return DEFAULTS[k];       // 旧链接里的“按产品”：产品只在产品板块
-    if (v === 'area' && CO.area_is_segment) return DEFAULTS[k];
+    if (v === 'area' && (CO.area_is_segment || (singleGroup && k === 'cv'))) return DEFAULTS[k];
     if (trendSplit(v)) return v;
     if (CO.product_mode === null) return k === 'tv' ? 'area' : availableSplit('segment') ? 'segment' : 'region';
     if (splitAxis(v)) return DEFAULTS[k];
@@ -598,8 +601,10 @@ const trendRows = (src, kind) => {
         total: r.revenue, delta: comparable ? r.revenue - base.revenue : null };
     });
   }
-  const raw = rowsOf(src).filter((r) => halfTrend && r.period[4] === 'H' ? kind === 'h' : r.kind === kind);
-  if (kind === 'h' || (kind === 'q' && CO.half && CO.product_mode === 'q')) return raw;
+  // 产品只有一个分组时，“按分组”就是营收合计：直接画利润表的总营收，不另起一个“其他”系列
+  const total = singleGroup && src === 'area_p';
+  const raw = total ? [] : rowsOf(src).filter((r) => halfTrend && r.period[4] === 'H' ? kind === 'h' : r.kind === kind);
+  if (!total && (kind === 'h' || (kind === 'q' && CO.half && CO.product_mode === 'q'))) return raw;
   const periods = new Set(raw.map((r) => r.period));
   const totals = new Map();
   for (const r of rowsOf(kind === 'y' ? 'income_annual' : 'income_statement') || []) {
