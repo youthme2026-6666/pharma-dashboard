@@ -1,0 +1,85 @@
+{
+ "key": "segments-2024-FY-rep",
+ "company": "akeso",
+ "task": "cn_segments",
+ "created": "2026-12-16",
+ "instructions": "你会收到一家中国医药公司定期报告（年报、中报或业绩公告）里的几页文字（每页前面标了页码），以及这份报告本期的营业收入（百万元）。请找出本期（本报告期，不是上年同期，也不是累计到别的期间）营业收入的拆分表，每个方向最多一张：product = 按产品、产品类别、治疗领域或收入类型（例如药品销售、授权收入、研发服务）；segment = 按经营分部；geography = 按地区。只抄表，不要计算：name 照抄表里的名称（中文表抄中文，英文表抄英文）；value 照抄本期那一列的数字原文（保留千分位逗号、小数点和括号）；unit 照抄表头或表旁边写的金额单位原文（例如“单位：元”“人民币千元”“RMB'000”“RMB million”）；合计行、小计行不要放进 items（合计数照抄到 total，没有合计行就留空）；不要自己补“其他”；scope：表只包括主营业务时写 main_business（A 股“主营业务分产品情况”之类），包括全部营业收入时写 total；page 写表所在的页码。每个 item 另给 name_en（英文译名，只用英文字母，不要照抄中文）和 name_zh（中文名）。同一方向有几张表时选最细、又覆盖全部收入的那张；只有成本、毛利、产量、销量的表不要。找不到就返回空的 breakdowns。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "breakdowns"
+  ],
+  "properties": {
+   "breakdowns": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "axis",
+      "unit",
+      "scope",
+      "total",
+      "page",
+      "items"
+     ],
+     "properties": {
+      "axis": {
+       "type": "string",
+       "enum": [
+        "product",
+        "segment",
+        "geography"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      },
+      "scope": {
+       "type": "string",
+       "enum": [
+        "total",
+        "main_business"
+       ]
+      },
+      "total": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "name_en",
+         "name_zh",
+         "value"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "name_en": {
+          "type": "string"
+         },
+         "name_zh": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "{\"company\": \"康方生物 Akeso\", \"document\": \"2024 ANNUAL REPORT\", \"period_end\": \"2024-12-31\", \"months\": 12, \"revenue_million\": 2123.944, \"pages\": [{\"page\": 115, \"text\": \"114 Akeso, Inc.  |  Annual Report 2024\\nIndependent Auditor's Report\\nKEY AUDIT MATTERS (Continued)\\nKey audit matter How our audit addressed the key audit matter\\n  \\nRevenue recognition\\nThe Group recorded revenue amounting to approximately \\nRMB2,124 million in the consolidated statement of profit \\nor loss and other comprehensive income for the year \\nended 31 December 2024. Revenue was mainly derived \\nfrom sales of products, license and service contracts for \\nthe development, manufacture and commercialisation of \\ncandidate drugs.\\nRevenue from contracts with customers is recognised \\nwhen controls of goods, licenses and services have been \\ntransferred to the customers according to the contract \\nterms. We focus on this area due to the large transaction \\nvolume and sales amounts from sales of goods and \\nthe revenue recognition of license and services \\ninvolving significant judgements and estimates made \\nby management. Therefore, we identified the revenue \\nrecognition of sales of goods and license and service \\ncontracts as a key audit matter.\\nThe Group's specific disclosures about revenue \\nrecognition are included in note 2.4 Material accounting \\npolicies, note 3 Significant accounting judgements and \\nestimates and note 4 Revenue and operating segment \\ninformation to the financial statements.\\n— We obtained an understanding of, evaluated the \\ndesign and tested the operating effectiveness of \\ncontrols over the revenue recognition;\\n— We obtained the sales, license and service \\ncontracts with customers, and reviewed key terms \\nof revenue recognition to assess management's \\nidentification of performance obligations and \\nmanagement's estimation of the variable \\nconsideration amounts and to evaluate the timing \\nof the revenue recognition;\\n— We involved internal specialists to assist us \\nin the assessment of the methodologies and \\nthe assumptions used by management in the \\ndetermination of the stand-alone selling price of \\neach performance obligation in the license and \\nservice contracts;\\n— We examined the revenue records on a sample \\nbasis to check the occurrence and accuracy;\\n— We tested the recognition of revenue transactions \\nclose to the period end to assess whether they \\nwere recorded in the correct period;\\n— We tested the accuracy and completeness of the \\ncalculation for the variable consideration amounts \\nincluded in the total consideration on a sample \\nbasis and assessed whether proper accounting \\ntreatment has been made by management;\\n— We obtained revenue and trade receivables \\nconfirmations from major customers and reviewed \\nthe reconciliation of any material difference \\nprovided by management by checking related \\ndocuments, and performed alternative procedures \\nfor those confirmations with no response; and\\n— We inquired of management about the reasons for \\nperiodical fluctuations in revenue and identified \\nwhether there were any unusual items.\"}, {\"page\": 159, \"text\": \"158 Akeso, Inc.  |  Annual Report 2024\\n31 December 2024\\nNotes to Financial Statements\\n4. REVENUE AND OPERATING SEGMENT INFORMATION\\nRevenue\\nAn analysis of revenue is as follows:\\nRevenue from contracts with customers\\n(a) Disaggregated revenue information\\n2024 2023\\nRMB'000 RMB'000\\n   \\nTypes of goods or services\\nCommercial sales 2,044,410 1,631,111\\nLicense income 121,577 2,922,775\\n  \\nTotal income from commercial sales and licenses 2,165,987 4,553,886\\nLess: Distribution cost (42,043) (27,633)\\n  \\nRevenue 2,123,944 4,526,253\\n  \\nTiming of revenue recognition\\nTransferred at a point in time 2,021,480 4,526,253\\nTransferred over time 102,464 –\\n  \\nRevenue 2,123,944 4,526,253\\n  \\nDistribution cost is relevant to the product sales, and it represents the distribution fee paid or payable by \\nthe Group to customers.\\nDetails of contract liabilities as at 31 December 2024 and 31 December 2023 are as follows:\\n2024 2023\\nRMB'000 RMB'000\\n   \\nShort-term advances received from customers  \\n(included in other payables and accruals)\\nSales of products 37,298 4,427\\nLong-term advances received from customers\\nSales of products 617,632 631,651\\n  \\nTotal 654,930 636,078\\n  \\nContract liabilities include long-term advances received to supply clinical and commercial licensed \\ncompounds and/or licensed products.\"}, {\"page\": 160, \"text\": \"159Annual Report 2024  |  Akeso, Inc.\\n31 December 2024\\nNotes to Financial Statements\\n4. REVENUE AND OPERATING SEGMENT INFORMATION (Continued)\\nRevenue (Continued)\\nRevenue from contracts with customers (Continued)\\n(a) Disaggregated revenue information (Continued)\\nThe following table shows the amounts of revenue recognised in the current reporting period that \\nwere included in the contract liabilities at the beginning of the reporting period and recognised from \\nperformance obligations satisfied in previous periods:\\n2024 2023\\nRMB'000 RMB'000\\n   \\nProduct sales 14,361 5,959\\n  \\n(b) Performance obligations\\nInformation about the Group's performance obligations is summarised below:\\nRevenue from license income\\nThe performance obligation is satisfied at a point in time when the customer obtains the rights to the \\nunderlying technology. For arrangements that include sales-based royalties, including milestone \\npayments based on the level of sales, and the license is deemed to be the predominant item to which \\nthe royalties relate, the Company recognises revenue at a point in time when the related sales occur.\\nSale of products\\nThe performance obligation is satisfied upon delivery of the products and payment is generally due \\nwithin 1 year from delivery. Some contracts provide customers with sales rebates which give rise to \\nvariable consideration subject to constraint.\\nRevenue from provision of services\\nThe performance obligation is satisfied over time as services are rendered and payment is generally \\ndue upon completion of the services, except for new customers, where payment in advance is normally \\nrequired.\\nOther segment information\\nThe Group is engaged in research, development, production and sale of biopharmaceutical products, which is \\nregarded as a single reportable segment in a manner consistent with the way in which information is reported \\ninternally to the Group's senior management for purposes of resource allocation and performance assessment. \\nTherefore, no analysis by operating segment is presented.\"}, {\"page\": 161, \"text\": \"160 Akeso, Inc.  |  Annual Report 2024\\n31 December 2024\\nNotes to Financial Statements\\n4. REVENUE AND OPERATING SEGMENT INFORMATION (Continued)\\nOther segment information (Continued)\\nGeographical information\\n(a) Revenue from external customers\\n2024 2023\\nRMB'000 RMB'000\\n   \\nMainland China 1,878,044 1,593,541\\nUnited States of America (the \\\"USA\\\") 243,644 2,931,509\\nOther regions 2,256 1,203\\n  \\nTotal revenue 2,123,944 4,526,253\\n  \\nThe revenue information above is based on the locations of the customers.\\n(b) Non-current assets\\n2024 2023\\nRMB'000 RMB'000\\n   \\nMainland China 3,648,541 3,198,771\\nUSA 398,507 293,475\\nOther regions 18 39\\n  \\nTotal non-current assets 4,047,066 3,492,285\\n  \\nThe non-current asset information above is based on the locations of the assets and excludes financial \\ninstruments.\\nInformation about major customers\\nRevenue from the customers contributing over 10% of revenue of the Group is as follows:\\n2024 2023\\nRMB'000 RMB'000\\n   \\nCustomer A 243,644 2,931,509\\n  \"}, {\"page\": 162, \"text\": \"161Annual Report 2024  |  Akeso, Inc.\\n31 December 2024\\nNotes to Financial Statements\\n5. OTHER INCOME AND GAINS, NET\\n2024 2023\\nRMB'000 RMB'000\\n   \\nBank interest income 206,381 119,733\\nInvestment income from financial products 27,609 47,952\\nGovernment grant released* 54,283 118,320\\nForeign exchange differences, net 77,272 135,887\\nOthers 440 32,288\\n  \\nTotal other income and gains 365,985 454,180\\n  \\n* The government grants mainly represent subsidies received from the local governments for the purpose of compensation for expenses \\narising from research activities and clinical trials, award for new drug development and capital expenditure incurred on certain \\nprojects.\\n6. (LOSS)/PROFIT BEFORE TAX\\nThe Group's (loss)/profit before tax is arrived at after charging/(crediting):\\n2024 2023\\nNotes RMB'000 RMB'000\\n    \\nEmployee benefit expense  \\n(excluding directors' remuneration (note 8)):\\nWages and salaries 783,211 673,364\\nPension scheme contributions# 136,921 119,464\\nEquity-settled share award expenses 3,069 2,463\\nEquity-settled share option expense (2,006) 2,032\\n  \\nTotal 921,195 797,323\\n  \\nCost of inventories sold 289,042 133,248\\nDepreciation of property, plant and equipment 13 172,361 125,323\\nDepreciation of right-of-use assets 14 19,184 15,206\\nAmortisation of intangible assets* 15 2,423 2,239\\nLease payments not included in the measurement of lease liabilities 14 2,902 2,554\\nAuditor's remuneration 2,330 2,280\\nImpairment of trade receivables, net** 19 2,548 868\\nWrite-down of inventories to net realisable value** 12,202 4,266\\nNet changes in fair value of financial assets  \\nat fair value through profit or loss**** 322 (4,154)\\nLoss on disposal of items of property, plant and equipment** 26 –\\nGain upon lease payment modification*** (49) –\\n  \"}]}"
+}

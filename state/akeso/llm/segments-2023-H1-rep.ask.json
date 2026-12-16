@@ -1,0 +1,85 @@
+{
+ "key": "segments-2023-H1-rep",
+ "company": "akeso",
+ "task": "cn_segments",
+ "created": "2026-12-16",
+ "instructions": "你会收到一家中国医药公司定期报告（年报、中报或业绩公告）里的几页文字（每页前面标了页码），以及这份报告本期的营业收入（百万元）。请找出本期（本报告期，不是上年同期，也不是累计到别的期间）营业收入的拆分表，每个方向最多一张：product = 按产品、产品类别、治疗领域或收入类型（例如药品销售、授权收入、研发服务）；segment = 按经营分部；geography = 按地区。只抄表，不要计算：name 照抄表里的名称（中文表抄中文，英文表抄英文）；value 照抄本期那一列的数字原文（保留千分位逗号、小数点和括号）；unit 照抄表头或表旁边写的金额单位原文（例如“单位：元”“人民币千元”“RMB'000”“RMB million”）；合计行、小计行不要放进 items（合计数照抄到 total，没有合计行就留空）；不要自己补“其他”；scope：表只包括主营业务时写 main_business（A 股“主营业务分产品情况”之类），包括全部营业收入时写 total；page 写表所在的页码。每个 item 另给 name_en（英文译名，只用英文字母，不要照抄中文）和 name_zh（中文名）。同一方向有几张表时选最细、又覆盖全部收入的那张；只有成本、毛利、产量、销量的表不要。找不到就返回空的 breakdowns。",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "breakdowns"
+  ],
+  "properties": {
+   "breakdowns": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "axis",
+      "unit",
+      "scope",
+      "total",
+      "page",
+      "items"
+     ],
+     "properties": {
+      "axis": {
+       "type": "string",
+       "enum": [
+        "product",
+        "segment",
+        "geography"
+       ]
+      },
+      "unit": {
+       "type": "string"
+      },
+      "scope": {
+       "type": "string",
+       "enum": [
+        "total",
+        "main_business"
+       ]
+      },
+      "total": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "name_en",
+         "name_zh",
+         "value"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "name_en": {
+          "type": "string"
+         },
+         "name_zh": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "{\"company\": \"康方生物 Akeso\", \"document\": \"2023 INTERIM REPORT\", \"period_end\": \"2023-06-30\", \"months\": 6, \"revenue_million\": 3676.859, \"pages\": [{\"page\": 59, \"text\": \"58 Akeso, Inc.  |  2023 Interim Report\\n30 June 2023\\nNotes to the Interim Condensed Consolidated Financial Information\\n3. REVENUE AND OPERATING SEGMENT INFORMATION\\nRevenue\\nAn analysis of revenue is as follows:\\nRevenue from contracts with customers\\n(a) Disaggregated revenue information\\nSix months ended 30 June\\n2023 2022\\nRMB'000 RMB'000\\n(Unaudited) (Unaudited)\\n   \\nTypes of goods or services\\n Product sales 794,650 297,184\\n License income 2,918,988 –\\n  \\n Total sales from products and license 3,713,638 297,184\\n Less: distribution cost relevant to the product sales (36,779) (134,049)\\n  \\n Revenue 3,676,859 163,135\\n  \\nTiming of revenue recognition\\n Transferred at a point in time 3,676,859 163,135\\n  \\nDistribution cost is relevant to the product sales, and it represents the distribution fee paid or payable by the Group to \\ncustomers.\\nThe following table shows the amounts of revenue recognised in the current reporting period that were included in \\nthe contract liabilities at the beginning of the reporting period and recognised from performance obligations satisfied \\nin previous periods:\\nSix months ended 30 June\\n2023 2022\\nRMB'000 RMB'000\\n(Unaudited) (Unaudited)\\n   \\nProducts Sales 5,959 –\\n  \"}, {\"page\": 60, \"text\": \"592023 Interim Report  |  Akeso, Inc.\\n30 June 2023\\nNotes to the Interim Condensed Consolidated Financial Information\\n3. REVENUE AND OPERATING SEGMENT INFORMATION (Continued)\\nRevenue (Continued)\\nRevenue from contracts with customers (Continued)\\n(b) Performance obligations\\nInformation about the Group's performance obligations is summarised below:\\nRevenue from license income\\nThe performance obligation is satisfied at a point in time when the customer obtains the rights to the underlying \\ntechnology. For arrangements that include sales-based royalties, including milestone payments based on the level of \\nsales, and the license is deemed to be the predominant item to which the royalties relate, the Company recognises \\nrevenue at a point in time when the related sales occur.\\nSale of products\\nThe performance obligation is satisfied upon delivery of the products and payment is generally due within 1 year from \\ndelivery. Some contracts provide customers with sales rebates which give rise to variable consideration subject to \\nconstraint.\\nOther segment information\\nThe Group is engaged in research, development, production and sale of biopharmaceutical products, which is regarded as a \\nsingle reportable segment in a manner consistent with the way in which information is reported internally to the Group's \\nsenior management for purposes of resource allocation and performance assessment. Therefore, no analysis by operating \\nsegment is presented.\\nGeographical information\\n(a) Revenue from external customers\\nSix months ended 30 June\\n2023 2022\\nRMB'000 RMB'000\\n(Unaudited) (Unaudited)\\n   \\nMainland China 756,189 163,135\\nUnited States of America (the \\\"USA\\\") 2,920,093 –\\nOthers 577 –\\n  \\n3,676,859 163,135\\n  \\nThe revenue information above is based on the location of the customers.\"}, {\"page\": 61, \"text\": \"60 Akeso, Inc.  |  2023 Interim Report\\n30 June 2023\\nNotes to the Interim Condensed Consolidated Financial Information\\n3. REVENUE AND OPERATING SEGMENT INFORMATION (Continued)\\nGeographical information (Continued)\\n(b) Non-current assets\\nAs at\\n 30 June\\nAs at \\n31 December\\n2023 2022\\nRMB'000 RMB'000\\n(Unaudited) (Audited)\\n   \\nMainland China 2,678,421 2,426,959\\nUSA 321,844 –\\nOther regions 94 518\\n  \\n3,000,359 2,427,477\\n  \\nThe non-current asset information above is based on the locations of the assets and excludes financial instruments.\\nInformation about a major customer\\nRevenue from the customers contributing over 10% of revenue of the Group is as follows:\\nSix months ended 30 June\\n2023 2022\\nRMB'000 RMB'000\\n(Unaudited) (Unaudited)\\n   \\nCustomer A 2,920,093 *\\nCustomer B * 90,346\\n  \\n2,920,093 90,346\\n  \\n* The corresponding revenue of the customer is not disclosed as the revenue individually did not account for 10% or more of the Group's revenue for the \\nsix months ended 30 June 2023 and 2022.\"}, {\"page\": 78, \"text\": \"772023 Interim Report  |  Akeso, Inc.\\n30 June 2023\\nNotes to the Interim Condensed Consolidated Financial Information\\n26. RELATED PARTY TRANSACTIONS\\n(a) In addition to the transactions detailed elsewhere in these financial statements, the Group had the following \\ntransactions with a non-controlling shareholder and its subsidiaries during the six months ended 30 June 2023: (i) sale \\nof products amounted to RMB78,237,000 (six months ended 30 June 2022: RMB179,508,000); (ii) distribution costs of \\nRMB905,000 and selling and marketing expenses of RMB6,362,000 (six months ended 30 June 2022: RMB47,669,000); \\n(iii) costs of RMB30,944,000 related to purchase of clinical services and medical materials (six months ended 30 June \\n2022: RMB26,973,000).\\nThe Group had the following transactions with Summit during the six months ended 30 June 2023: (i) license income \\namounted to RMB2,915,199,000; (ii) sales of products and materials amounted to RMB4,957,000.\\nThe above transactions are determined by reference to the market price and mutually agreed between the parties. \\nThe related party transactions with a non-controlling shareholder and its subsidiaries above also constitute continued \\nconnected transactions as defined in Chapter 14A of the Listing Rules.\\n(b) Compensation of key management personnel of the Group:\\nSix months ended 30 June\\n2023 2022\\nRMB'000 RMB'000\\n(Unaudited) (Unaudited)\\n   \\nShort term employee benefits 8,239 6,815\\nPension scheme contributions 9 9\\nEquity-settled share award expenses – 12,982\\n  \\nTotal compensation paid to key management personnel 8,248 19,806\\n  \\n27. FAIR VALUE AND FAIR VALUE HIERARCHY OF FINANCIAL INSTRUMENTS\\nThe carrying amounts and fair values of the Group's financial instruments, other than those with carrying amounts that \\nreasonably approximate to fair values, are as follows:\\nCarrying amounts Fair value\\n30 June \\n2023\\n31 December \\n2022\\n30 June \\n2023\\n31 December \\n2022\\nRMB'000 RMB'000 RMB'000 RMB'000\\n(Unaudited) (Audited) (Unaudited) (Audited)\\n     \\nFinancial assets\\nFinancial assets at fair value through \\n profit or loss:\\n  Investments in financial products 517,960 195,912 517,960 195,912\\n  Unlisted investment 10,000 10,000 10,000 10,000\\n    \\n527,960 205,912 527,960 205,912\\n    \"}]}"
+}
