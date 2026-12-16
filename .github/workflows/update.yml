@@ -122,7 +122,13 @@ jobs:
         if: always() && steps.persist.outcome == 'success'
         run: |
           if [ -f _site/index.html ]; then
-            python -m master.check_site _site
+            # 下面三道检查有一道不过，这一步就失败：不上传、不部署网页（数据照常已提交），并开 dashboard-bot issue
+            python -m agent.core.page_contents          # 内容清单与页面模板一致
+            python -m master.check_site _site           # 每家公司的文件、模块、出现条件
+            # 逐页检查：无界面 Chrome（运行环境自带）打开每家公司页，按看得见的文字跑 master/page_audit/checks.py；
+            # 结果写进 _site/audit/，并和线上上次的 audit/summary.json 对比数目
+            python -m master.page_audit _site --append-report agent/output/report.md \
+              --previous "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/audit/summary.json"
             printf '{"sha":"%s","trigger":"%s","run":"%s"}\n' "$(git rev-parse HEAD)" "$GITHUB_SHA" "$GITHUB_RUN_ID" > _site/version.json
             echo "built=true" >> "$GITHUB_OUTPUT"
           fi

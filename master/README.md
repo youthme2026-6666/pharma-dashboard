@@ -25,6 +25,7 @@ python3 -m unittest discover -s master/tests -t .
 python3 master/m.py sync
 python3 -m agent.core.run site
 python3 -m master.check_site _site
+python3 -m master.page_audit _site
 ```
 
 新叫法提案可用 `python3 master/m.py propose 文件.json`。文件是一个与证据库格式一致的对象。用 `python3 master/m.py review` 查看序号。复核人须核对完整原文、出处、区域、剂型和授权主体后，使用 `python3 master/m.py apply 序号 --reviewer 复核人` 登记。该操作只用于给已有成分补证。再运行核对、同步与网站测试。身份冲突、合并、拆分和更改锚点须另行审查，不通过昵称或相似度自动放行。
