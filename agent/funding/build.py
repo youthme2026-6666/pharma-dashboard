@@ -176,13 +176,20 @@ def tag_zh(tag):
 
 
 # ---------------- 一家公司：美股（SEC） ----------------
-def _quarters_cfo(cashflow, financing=None):
-    """单季经营现金流：先用看板报表构建器的；构建器缺的季度（常见于它停在较早年份），用资金层按原始申报相减的补上。"""
+def _quarters_cfo(cashflow, financing=None, dash_rows=None):
+    """单季经营现金流：先用看板报表构建器的；构建器缺的季度（常见于它停在较早年份），用资金层按原始申报相减的补上。
+    财务看板 data/<公司>/cashflow.csv 里有的单季优先用它，和现金流量卡是同一个数（Alnylam 2026 年 10-Q 重述了 2025 年各季，
+    companyfacts 拼的是原报数；2026Q1、Q2 还拼不出单季，以前资金图少两根柱子，近四季也不是连着的四季）。"""
     q = {r["period_end"]: dict(r) for r in cashflow if str(r.get("months")) == "3" and _f(r.get("cfo")) is not None}
     for f in financing or []:
         if f.get("fp") in ("Q1", "Q2", "Q3", "Q4") and _f(f.get("cfo")) is not None and f["end"] not in q:
             q[f["end"]] = {"period_end": f["end"], "cfo": f["cfo"], "months": 3, "fiscal_year": f.get("fy"), "fiscal_period": f["fp"],
                            "source": "资金层：SEC 原始申报 %s" % " − ".join(f.get("accn") or [])}
+    first = min(q) if q else ""
+    for r in dash_rows or []:
+        if str(r.get("months")) == "3" and _f(r.get("cfo")) is not None and r.get("period_end", "") >= first:
+            q[r["period_end"]] = {"period_end": r["period_end"], "cfo": r["cfo"], "months": 3, "fiscal_year": r.get("fiscal_year"),
+                                  "fiscal_period": r.get("fiscal_period"), "source": "财务看板：%s" % (r.get("source") or "")}
     return [q[k] for k in sorted(q)]
 
 
@@ -217,7 +224,7 @@ def debt_now(bal):
     return 0.0, None
 
 
-def sec_metrics(sec):
+def sec_metrics(sec, dash=None):
     bal = sorted([r for r in sec.get("balance") or [] if r.get("period_end")], key=lambda r: r["period_end"])
     if not bal:
         return None
@@ -231,7 +238,8 @@ def sec_metrics(sec):
         base = (cash or 0) + sti
         sti_note = "短期投资取自%s" % tag_zh(b.get("sti_alt_tag"))
     liq = base + (lti or 0)
-    q = _quarters_cfo(sec.get("cashflow") or [], sec.get("financing") or [])
+    dash_cf = read_csv(os.path.join(ROOT, "data", dash, "cashflow.csv")) if dash and os.path.exists(os.path.join(ROOT, "data", dash, "cashflow.csv")) else []
+    q = _quarters_cfo(sec.get("cashflow") or [], sec.get("financing") or [], dash_cf)
     last = q[-1] if q else None
     last4 = q[-4:] if len(q) >= 4 else []
     burn_q = -_f(last["cfo"]) / 3 if last and _f(last["cfo"]) < 0 else (0.0 if last else None)
@@ -279,8 +287,11 @@ def sec_metrics(sec):
         sh_now = cover["shares_m"]
     series = []
     fin_by_end = {r["end"]: r for r in fin}
+    dash_dir = os.path.join(ROOT, "data", dash) if dash else None
+    dash_bal = read_csv(os.path.join(dash_dir, "balance.csv")) if dash_dir and os.path.exists(os.path.join(dash_dir, "balance.csv")) else []
     for r in q[-12:]:
-        bb = next((x for x in bal if x["period_end"] == r["period_end"]), None)
+        # companyfacts 缺这一期的资产负债表时，用财务看板的（同一份申报，口径一样）
+        bb = next((x for x in bal if x["period_end"] == r["period_end"]), None) or next((x for x in dash_bal if x.get("period_end") == r["period_end"]), None)
         f = fin_by_end.get(r["period_end"], {})
         l = None
         if bb:
@@ -669,7 +680,7 @@ def build(today=None):
         sec = raw.get("sec") or {}
         m, events, guide, doubt, doubt_past, note = None, [], [], [], [], None
         if co.get("sec_ticker") and sec.get("kind") == "10-K" and not sec.get("error"):
-            m = sec_metrics(sec)
+            m = sec_metrics(sec, co.get("dash"))
             events = sec_events(sec)
             guide, doubt, doubt_past = sec_texts(sec)
             src_kind = "SEC 10-Q / 10-K"

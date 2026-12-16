@@ -1163,8 +1163,11 @@ dash.draw('bstrend', (el) => {
   const y = d3.scaleLinear([0, d3.max(layers, (s) => d3.max(s, (d) => d[1])) || 1], [bottom, topY]).nice(5);
   const ticks = y.ticks(5);
   const leftW = Math.ceil(textWidth(svg, ticks.map((t) => fInt(t)), 'ly-tick')) + 12;
-  const yR = d3.scaleLinear([0, 1], [bottom, topY]);
-  const rightW = Math.ceil(textWidth(svg, ['100%'], 'ly-tick')) + 12;
+  // 资不抵债的期间资产负债率超过 100%（Alnylam 2022–2024），右轴放大到最高的一期，折线不出图
+  const rMax = Math.max(1, d3.max([...ratio.values()]) || 0);
+  const yR = d3.scaleLinear([0, rMax > 1 ? Math.ceil(rMax * 4) / 4 : 1], [bottom, topY]);
+  const rTicks = rMax > 1 ? [0, 0.5, 1, yR.domain()[1]] : [0, 0.5, 1];
+  const rightW = Math.ceil(textWidth(svg, rTicks.map((t) => fPct0(t)), 'ly-tick')) + 12;
   const x = d3.scaleBand(quarters, [leftW, W - rightW]).paddingInner(0.22).paddingOuter(0.1);
   const step = x.step(), off = (step - x.bandwidth()) / 2;
   const g = svg.append('g');
@@ -1179,7 +1182,7 @@ dash.draw('bstrend', (el) => {
   const pts = quarters.map((q) => ({ q, v: ratio.get(q) })).filter((d) => d.v != null);
   const cx = (d) => x(d.q) + x.bandwidth() / 2;
   g.append('path').attr('d', d3.line().x(cx).y((d) => yR(d.v))(pts)).style('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-opacity', 0.75).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
-  g.append('g').attr('class', 'ly-tick').selectAll('text').data([0, 0.5, 1]).join('text').attr('x', W - rightW + 8).attr('y', (t) => yR(t)).attr('dy', '0.32em').text((t) => fPct0(t));
+  g.append('g').attr('class', 'ly-tick').selectAll('text').data(rTicks).join('text').attr('x', W - rightW + 8).attr('y', (t) => yR(t)).attr('dy', '0.32em').text((t) => fPct0(t));
   if (yearly) g.append('g').attr('class', 'ly-tick').selectAll('text').data(quarters).join('text').attr('x', (p) => x(p) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(yearTick);
   else yearLabels(g.append('g').attr('class', 'ly-tick'), quarters, x, H - 6);
   const tip = makeTip(el);
@@ -1484,15 +1487,17 @@ dash.draw('tree', (el) => {
   const W = Math.max(220, el.clientWidth || 520), H = rows.length < 3 ? 148 : W < 420 ? 300 : 340;
   el.replaceChildren();
   const positives = rows.filter((r) => r.total > 0);
-  let leaves = [], count = Math.min(Math.floor(W * H / (78 * 42)), positives.length);
-  while (count > 0) {
+  // 按面积取舍：按全部正收入的比例算，小于约 30×30 像素的项不画（金额在热力图里）。
+  // 以前要求每块都放得下名字和金额（78×42），第二名被挤成窄条时整张图退回到只画第一名（Alnylam 4 个产品只画 1 块）
+  const sumAll = d3.sum(positives, (r) => Number(r.total));
+  const MIN_AREA = 900;
+  let count = positives.filter((r) => Number(r.total) / sumAll * W * H >= MIN_AREA).length, leaves = [];
+  if (count) {
     const groups = d3.groups(positives.slice(0, count), (r) => r.area);
     const root = d3.hierarchy({ children: groups.map(([a, rr]) => ({ area: a, children: rr })) })
       .sum((d) => Number(d.total) || 0).sort((a, b) => b.value - a.value);
     d3.treemap().size([W, H]).paddingInner((d) => d.depth ? 2 : 5).round(true)(root);
     leaves = root.leaves();
-    if (leaves.every((d) => d.x1 - d.x0 >= 78 && d.y1 - d.y0 >= 42)) break;
-    count--;
   }
   if (leaves.length) {
     const svg = svgIn(el, W, H), tip = makeTip(el);
@@ -1504,7 +1509,9 @@ dash.draw('tree', (el) => {
       .style('fill', (d) => areaColor(d.data.area)).attr('fill-opacity', 0.9)
       .style('stroke', (d) => d.data.product === p0 ? 'var(--color-fg)' : 'none').attr('stroke-width', 2);
     nodes.each(function (d) {
-      const w = d.x1 - d.x0 - 10, node = d3.select(this);
+      const w = d.x1 - d.x0 - 10, h = d.y1 - d.y0, node = d3.select(this);
+      // 块太小时不写字（悬停和点选照常）；放得下一行时只写名字
+      if (w < 30 || h < 20) return;
       const line = (cls, y, s) => node.append('text').attr('class', cls).attr('x', 5).attr('y', y).text(s);
       const title = line('ly-tree-label', 16, d.data.product);
       const chars = Array.from(d.data.product);
@@ -1512,6 +1519,7 @@ dash.draw('tree', (el) => {
         chars.pop();
         title.text(chars.join('') + '…');
       }
+      if (h < 38) return;
       const amount = d.value < 10 ? fNum(d.value) + ' 百万' : yiText(d.value) + ' 亿';
       const value = line('ly-tree-value', 32, amount + (d.data.share == null ? '' : ' · ' + shareText(d.data.share)));
       if (value.node().getComputedTextLength() > w) value.text(amount);
