@@ -714,8 +714,9 @@ def build(today=None):
         dil = None
         if m and m.get("shares_m") and m.get("shares_m_1y"):
             dil = r1((m["shares_m"] / m["shares_m_1y"] - 1) * 100)
-        delisted = [e for e in events if e["type"] == "退市"]
-        tender = [e for e in events if e["type"] == "收购"]
+        # 资金自给的公司（礼来、默沙东等 13 家）这类申报多是债券摘牌、被收购子公司注销，和资金状况无关，不提示
+        delisted = [e for e in events if e["type"] == "退市"] if tag != "自给" else []
+        tender = [e for e in events if e["type"] == "收购"] if tag != "自给" else []
         rows.append({"id": co["id"], "name": co["name"], "en": co.get("en"), "group": co["group"], "market": co["market"], "dash": co.get("dash"),
                      "source_kind": src_kind, "note": note, "metrics": m, "runway": rw, "guidance": guide, "doubt": doubt,
                      "doubt_past": doubt_past,

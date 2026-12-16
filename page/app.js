@@ -32,7 +32,8 @@ const productKind = (period) => isYear(period) ? 'y' : mixedProducts && period?.
 // 产品分组和分部是同一套拆分时（pagedata.same_split），公司营收板块不出分组视图，默认看分部。
 // 公司营收板块的默认视图：分组和分部是同一套时看分部；产品只有一个分组（就是营收合计）时，先看分部，其次地区
 const singleGroup = CO.product_mode != null && AREAS.length <= 1 && !CO.area_is_segment;
-const areaView = CO.area_is_segment ? 'segment' : !singleGroup ? 'area' :
+// 没有产品拆分的公司（碧迪、器械和工具公司）同样先看分部，其次地区；以前趋势默认只画营收合计，和收入构成默认的分部对不上
+const areaView = CO.area_is_segment ? 'segment' : !singleGroup && CO.product_mode !== null ? 'area' :
   CO.revenue_axes?.segment ? 'segment' : CO.revenue_axes?.geography ? 'region' : 'area';
 // 公司营收板块只按公司自己的口径拆（分部、领域、地区），不按产品；营业利润率的走势只在核心指标的小折线里（docs/page-design.md C）
 const DEFAULTS = { tv: areaView, tm: 'total', tg: annualOnly ? 'y' : halfTrend && !mixedProducts ? 'h' : 'q', ol: 'none',
@@ -82,7 +83,8 @@ const BS_LABEL = Object.assign({
 const LOC = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['$', ''], minus: '-' });
 // 金额（亿）全页一个取位规则：不到 10 亿两位小数，其余一位（核心指标、利润表、营收去向、资产负债表、现金流量、资金卡都用它）
 const fYi1 = LOC.format(',.1f'), fYi2 = LOC.format(',.2f');
-const fYi = (v) => (Math.abs(v) < 10 ? fYi2(v) : fYi1(v));
+// 不是 0 但两位小数会显示成 0.00 的（Beam 一季营收 31 万美元）写“<0.01”，不让人以为没有收入
+const fYi = (v) => (v !== 0 && Math.abs(v) < 0.005 ? (v > 0 ? '<0.01' : '>-0.01') : Math.abs(v) < 10 ? fYi2(v) : fYi1(v));
 const fNum = LOC.format(',');
 const fPct = LOC.format('.1%');
 const fPct0 = LOC.format('.0%');
@@ -189,7 +191,7 @@ const param = (k) => {
     if (v === 'series' || v === 'product') return DEFAULTS[k];       // 旧链接里的“按产品”：产品只在产品板块
     if (v === 'area' && (CO.area_is_segment || (singleGroup && k === 'cv'))) return DEFAULTS[k];
     if (trendSplit(v)) return v;
-    if (CO.product_mode === null) return k === 'tv' ? 'area' : availableSplit('segment') ? 'segment' : 'region';
+    if (CO.product_mode === null) return k === 'tv' ? DEFAULTS.tv : availableSplit('segment') ? 'segment' : 'region';
     if (splitAxis(v)) return DEFAULTS[k];
   }
   return v == null || v === '' ? DEFAULTS[k] : v;
@@ -229,7 +231,18 @@ const perName = (p) => {
   return `${p.slice(0, 4)}${FY}第 ${p.slice(5)} 季度`;
 };
 // 全页一个期间（docs/page-design.md B）：模块没有页头期间的数据时，显示最近一期，并用同一句话写明
-const fallbackText = (shown) => `这一模块没有 ${perName(selPer())} 的数据，显示 ${shown}。`;
+// 期间名以数字开头、以汉字结尾（“2026 年第 3 季度”）：前面留空格，后面直接接“的数据”
+const fallbackText = (shown) => `这一模块没有 ${perName(selPer())}的数据，显示 ${shown}。`;
+// 产品期间和页头期间不同的三种情况：产品披露得比报表新（阿斯利康报表到上半年、产品到第 3 季度），
+// 同一期末但频率不同（上半年 / 第 2 季度），或者真的没有这一期
+const productPeriodNote = (p, short) => {
+  const s = selPer();
+  if (!p || p === s) return '';
+  const freq = p[4] === 'Q' ? '季度' : p[4] === 'H' ? '半年' : '全年';
+  if (periodEnd(p) > periodEnd(s)) return short ? '（产品收入比报表新一期）' : `产品收入已披露到 ${perName(p)}，比页头期间新，显示这一期。`;
+  if (periodEnd(p) === periodEnd(s)) return short ? `（产品按${freq}披露）` : `产品按${freq}披露，显示 ${perName(p)}。`;
+  return short ? `（这一模块没有 ${perName(s)}的数据）` : fallbackText(perName(p));
+};
 // 期间对应的页头期间：同一期末的季度或年份；没有的话取期末更早的最近一期
 const pageFor = (period) => {
   const all = [...allQ(), ...allY()];
@@ -388,6 +401,8 @@ const markYear = (g, x, per, y0, y1) => {
   const off = (x.step() - x.bandwidth()) / 2;
   g.append('rect').attr('x', x(yp) - off).attr('width', x.step()).attr('y', y0).attr('height', y1 - y0).style('fill', 'var(--color-fg)').attr('fill-opacity', 0.07).attr('rx', 3);
 };
+// 营收太小时（各项是营收的 10 倍以上）占营收的比例没有意义，写“—”
+const flowShare = (v) => (v == null || Math.abs(Number(v)) > 10 ? '—' : fPct(Number(v)));
 const refreshHover = () => {
   dash.draw('mixdonut');
   dash.draw('mixlist');
@@ -565,6 +580,12 @@ dash.draw('kpidelta', (el) => {
   el.classList.remove('ly-up', 'ly-down');
   if (!guard(el, ['kpi'])) return;
   const k = el.dataset.k, p = selPer(), row = kpiRow(p), v = row ? row[k] : null;
+  // 百分点的变化取不到时（营业利润率不适用），后面的“个百分点”也不写，只留“同比 —”
+  const unit = el.nextSibling;
+  if (k.endsWith('_pp') && unit && unit.nodeType === 3) {
+    if (unit.ppText == null) unit.ppText = unit.textContent;
+    unit.textContent = v == null ? unit.ppText.replace(/^\s*个百分点/, '') : unit.ppText;
+  }
   if (v == null) {
     el.replaceChildren(document.createTextNode('—'));
     return;
@@ -706,11 +727,15 @@ dash.draw('trend', (el) => {
   let hi = d3.max(layers, (s) => d3.max(s, (d) => Math.max(d[0], d[1])));
   lo = Math.min(0, lo || 0);
   hi = Math.max(0, hi || 0);
+  // 负值不到最高值的 1%（阿斯利康 2023Q2 感染病 -1 百万）画出来也看不见，纵轴从 0 起，不为它留出一整格负区间
+  if (lo < 0 && -lo < hi * 0.01) lo = 0;
   if (hi === lo) hi = lo + 1;
   const svg = svgIn(el, W, H);
   const y = d3.scaleLinear([lo, hi], [bottom, topY]).nice(5);
   const ticks = y.ticks(5);
-  const leftW = Math.ceil(textWidth(svg, ticks.map((t) => fInt(t)), 'ly-tick')) + 12;
+  // 刻度不到 10 时带一位小数（Beam 营收不到 4 亿，整数刻度会出现 1、1、2、2）
+  const tf = tickFmt(ticks);
+  const leftW = Math.ceil(textWidth(svg, ticks.map((t) => tf(t)), 'ly-tick')) + 12;
   // 营业利润率超出 ±100% 的季度（收入很小的公司）不画进折线，否则右轴会被拉得看不清；悬停提示里照常显示。
   const marginAll = new Map(kpi.filter((r) => r.kind === 'q').map((r) => [r.period, r.op_margin == null ? null : Number(r.op_margin)]));
   const margin = new Map([...marginAll].map(([p, v]) => [p, v != null && Math.abs(v) <= 1 ? v : null]));
@@ -722,7 +747,7 @@ dash.draw('trend', (el) => {
 
   const g = svg.append('g');
   g.append('g').selectAll('line').data(ticks).join('line').attr('x1', leftW).attr('x2', W - rightW).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
-  g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => fInt(t));
+  g.append('g').attr('class', 'ly-tick').selectAll('text').data(ticks).join('text').attr('x', leftW - 8).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => tf(t));
   g.append('text').attr('class', 'ly-tick').attr('x', 0).attr('y', 10).attr('text-anchor', 'start').text(`亿${CUR}`);
 
   const per = CO.product_mode && (!annualOnly || yearly) ? productPeriod() : selPer();
@@ -914,7 +939,7 @@ dash.draw('flow', (el) => {
       showTip(tip, el, px, py, (t) => {
         tipHead(t, `${label} · ${perName(p)}`);
         tipLine(t, null, '金额', `${yiText(Number(r.amount))} 亿${CUR}`);
-        tipLine(t, null, '占营收', fPct(Number(r.share)));
+        tipLine(t, null, '占营收', flowShare(r.share));
       });
       highlightFlow(r.item);
     });
@@ -938,7 +963,7 @@ dash.draw('flow', (el) => {
     const row = make('div', 'ly-flowrow');
     const sw = make('span', 'ly-sw');
     sw.style.background = color(flowColor(r.item));
-    row.append(sw, withEn(make('span', 'ly-flowname', flowName(r.item)), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.share))));
+    row.append(sw, withEn(make('span', 'ly-flowname', flowName(r.item)), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', flowShare(r.share)));
     row.addEventListener('pointerenter', () => highlightFlow(r.item));
     row.addEventListener('pointerleave', () => highlightFlow(null));
     legRows.set(r.item, row);
@@ -948,12 +973,12 @@ dash.draw('flow', (el) => {
   ins.forEach((r) => {
     const row = make('div', 'ly-flowrow');
     const sw = make('span', 'ly-sw ly-sw-in');
-    row.append(sw, withEn(make('span', 'ly-flowname', '＋ ' + inName(r.item)), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', fPct(Number(r.share))));
+    row.append(sw, withEn(make('span', 'ly-flowname', '＋ ' + inName(r.item)), termEn(r.item)), make('span', 'ly-num', `${yiText(Number(r.amount))} 亿`), make('span', 'ly-num ly-flowper', flowShare(r.share)));
     legend.append(row);
   });
   el.append(legend);
   const notes = [];
-  if (!rows.some((r) => r.item === 'income_tax' || r.item === 'tax_benefit')) notes.push('本期所得税尚无数据，图中仅列已有项目');
+  if (!rows.some((r) => r.item === 'income_tax' || r.item === 'tax_benefit')) notes.push('本期所得税尚无数据，图中仅列已有项目。');
   if (ins.length) notes.push(`各项去向合计 = 营收 + ${ins.map((r) => inName(r.item) + ' ' + yiText(Number(r.amount)) + ' 亿' + CUR).join(' + ')}，所以超出营收（竖线右侧的斜纹部分）。`);
   if (rows.some((r) => r.item === 'other_expense' || r.item === 'other_income')) notes.push('其他净支出 / 其他净收益是营收减去图中已列各项、所得税和净利润后的差额，即利润表里没有单列的其余收支。');
   if (notes.length) el.append(make('p', 'ly-flownote', notes.join(' ')));
@@ -1344,7 +1369,7 @@ dash.draw('productnote', (el) => {
   const frequency = annualOnly ? '年度' : CO.product_mode === 'h' ? '半年' : '季度';
   const periods = native.filter((x) => annualOnly || x[4] === (CO.product_mode === 'h' ? 'H' : 'Q')).sort();
   el.textContent = note + (periods.length ? `${frequency}记录 ${periods.length} 期 · ${periods[0]} 至 ${periods[periods.length - 1]}。` : '')
-    + (p && p !== selPer() ? fallbackText(perName(p)) : '');
+    + productPeriodNote(p);
   if (CO.cadence_note) el.append(' ' + CO.cadence_note);
   if (CO.product_sources?.[p]?.startsWith('https://')) {
     const urls = CO.product_sources[p].split(' − ');
@@ -1361,7 +1386,7 @@ dash.draw('productnote', (el) => {
 });
 dash.draw('pperiod', (el) => {
   const p = productPeriod();
-  el.textContent = perName(p) + (p && p !== selPer() ? `（这一模块没有${perName(selPer())}的数据）` : '');
+  el.textContent = perName(p) + productPeriodNote(p, true);
 });
 
 // ---------- 产品热力图 ----------

@@ -19,8 +19,10 @@ dash.calc('kpi', {
     const opRatio = (r) => { const v = ratio(r.op, r.revenue); return v != null && Math.abs(v) > OP_MARGIN_CAP ? null : v; };
     // 税前利润率：利润表没有经营利润一行的公司（多数港股）用它代替营业利润率，同样的上限
     const ptRatio = (r) => { const v = ratio(r.pt, r.revenue); return v != null && Math.abs(v) > OP_MARGIN_CAP ? null : v; };
+    // 研发费用率同样封顶（Beam 营收 31 万美元时是 35866%）：标 rnd_ratio_nm，页面写“不适用”，研发投入金额照常显示
+    const rdRatio = (r) => { const v = ratio(r.rnd, r.revenue); return v != null && Math.abs(v) > OP_MARGIN_CAP ? null : v; };
     const build = (period, kind, months, c, p) => {
-      const gm = ratio(c.gross, c.revenue), rd = ratio(c.rnd, c.revenue), opm = opRatio(c), ptm = ptRatio(c);
+      const gm = ratio(c.gross, c.revenue), rd = rdRatio(c), opm = opRatio(c), ptm = ptRatio(c);
       return {
         period, kind, months,
         revenue_yi: yi(c.revenue),
@@ -30,7 +32,8 @@ dash.calc('kpi', {
         rnd_yi: yi(c.rnd),
         rnd_yoy: p ? growth(c.rnd, p.rnd) : null,
         rnd_ratio: r4(rd),
-        rnd_ratio_pp: p ? diff(rd, ratio(p.rnd, p.revenue)) : null,
+        rnd_ratio_nm: rd == null && ratio(c.rnd, c.revenue) != null,
+        rnd_ratio_pp: p ? diff(rd, rdRatio(p)) : null,
         op_margin: r4(opm),
         op_margin_nm: opm == null && ratio(c.op, c.revenue) != null,
         op_margin_pp: p ? diff(opm, opRatio(p)) : null,
@@ -71,8 +74,8 @@ dash.calc('kpi', {
 dash.calc('product_metrics', {
   title: '产品与分组收入',
   description: '优先用原生全年数据。仅在没有全年记录且各期连续时按同一频率合计，年初至今与利润表月数一致。同比基数取上年同一期间，缺期不填零；占比用同一期间的总营收。',
-  inputs: ['product_revenue', 'income_annual'],
-  fn: (product_revenue, income_annual) => {
+  inputs: ['product_revenue', 'income_annual', 'income_statement'],
+  fn: (product_revenue, income_annual, income_statement) => {
     const num = (v) => (v == null || v === '' ? null : Number(v));
     const amount = (v) => Math.round(v * 1000) / 1000;
     const ratio = (v, base) => (base > 0 ? Math.round(v / base * 10000) / 10000 : null);
@@ -125,6 +128,17 @@ dash.calc('product_metrics', {
       }
     }
 
+    // 主报表按半年、产品按季度披露的公司（阿斯利康）：分组层另用两个季度合成上、下半年，收入构成跟页头的半年走；
+    // 产品层不合成（热力图、详情仍按季度）
+    const halfBooks = (income_statement || []).some((r) => String(r.quarter)[4] === 'H');
+    const fromQ = new Set();
+    if (halfBooks && native === 'Q') {
+      for (const y of new Set(parts.map((p) => p.slice(0, 4)))) for (const h of [1, 2]) {
+        const key = `${y}H${h}`, ps = [1, 2].map((i) => `${y}Q${(h - 1) * 2 + i}`);
+        if (!raw.has(key) && ps.every((p) => raw.has(p))) { windows.set(key, ps); fromQ.add(key); }
+      }
+    }
+
     // 主要产品按最近四季、两个半年或最近全年排名，只纳入最近一期仍有记录的产品。
     const recent = parts.length ? parts.filter((p) => p[4] === native).slice(native === 'Q' ? -4 : -2) : periods.slice(-1);
     const live = new Set((raw.get(recent[recent.length - 1]) || []).map((r) => r.product));
@@ -171,6 +185,7 @@ dash.calc('product_metrics', {
       });
       const revenue = denominators.includes(null) ? null : amount(denominators.reduce((a, b) => a + b, 0));
       for (const [key, g] of groups(ps)) {
+        if (fromQ.has(period) && g.level !== 'area') continue;
         const before = comparable_(g, py.get(key)), last = comparable_(g, prev.get(key));
         const partial = g.coverage.size !== ps.length;
         const base = before && !partial && before.coverage.size === prior.length ? amount(before.total) : null;

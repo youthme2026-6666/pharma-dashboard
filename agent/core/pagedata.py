@@ -217,12 +217,14 @@ _TYPE_SAME = {
     "许可收入": {"许可", "许可费", "授权", "对外许可", "对外授权", "license", "license revenue", "licensing revenue", "license income"},
     "合作收入": {"合作", "collaboration revenue", "collaboration"},
     "服务收入": {"服务", "services", "service revenue"},
+    "合作及许可收入": {"合作及许可", "许可及合作", "许可及合作协议", "特许权及合作协议", "collaboration and license revenue",
+                "collaboration and license", "collaboration and licensing revenue", "license and collaboration revenue"},
 }
 
 
 def type_label(name):
     base = _TIMING.sub("", (name or "").strip()).strip()
-    key = re.sub(r"(收入|合计)+$", "", base).strip().casefold()
+    key = re.sub(r"(收入|合计)+$", "", re.sub(r"\s*[（(][^）)]*[）)]\s*$", "", base)).strip().casefold()
     for label, same in _TYPE_SAME.items():
         if key in same:
             return label
