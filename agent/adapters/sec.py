@@ -481,6 +481,43 @@ def member_renames(filings):
     return out
 
 
+def fix_swapped_labels(seg_rows):
+    """同一期里两个成员的英文名互换了（薛定谔 2026 年第 1、2 季的 10-Q 把 EMEA 成员标成 “APAC”、APAC 成员标成 “EMEA”，
+    第 3 季又改回来；数跟着成员走，是对的）：成员在过半期间用的英文名是它的常用名；某一期成员 A 的名字是成员 B 的常用名，
+    B 的名字又不是它自己的常用名，A、B 就各自改回常用名。只是换了叫法的（B 不在这一期、或 B 的名字没变）不动。
+    返回 [(方向, 期间, 成员, 原名, 改成)]。"""
+    from collections import Counter, defaultdict
+    seen = defaultdict(Counter)
+    for r in seg_rows:
+        seen[(r["axis"], r["member"])][r["name_en"]] += 1
+    usual = {}
+    for k, c in seen.items():
+        name, n = c.most_common(1)[0]
+        if n * 2 > sum(c.values()):
+            usual[k] = name
+    per = defaultdict(list)
+    for r in seg_rows:
+        per[(r["axis"], r["fiscal_year"], r["fiscal_period"])].append(r)
+    fixed = []
+    for (axis, fy, fp), rs in sorted(per.items()):
+        owner = {}
+        for r in rs:
+            u = usual.get((axis, r["member"]))
+            if u:
+                owner.setdefault(u, []).append(r)
+        wrong = [r for r in rs if usual.get((axis, r["member"])) not in (None, r["name_en"])]
+        swap = []
+        for r in wrong:
+            other = owner.get(r["name_en"]) or []
+            if len(other) == 1 and other[0] is not r and other[0] in wrong:
+                swap.append(r)
+        for r in swap:
+            u = usual[(axis, r["member"])]
+            fixed.append((axis, fy + fp, r["member"], r["name_en"], u))
+            r["name_en"] = u
+    return fixed
+
+
 def apply_renames(seg_rows, renames):
     """把改过名的成员接到新名上（改名后两个名字出现在同一期间的不接）。返回 [(方向, 新名, [旧名…])]。"""
     merged = []
@@ -790,6 +827,10 @@ class Run:
         count = {}
         for r in seg_rows:
             count[(r["axis"], r["member"])] = count.get((r["axis"], r["member"]), 0) + 1
+        swapped = fix_swapped_labels(seg_rows)
+        if swapped:
+            self.res.notes.append(("收入构成英文名", ["%s %s 的申报把成员 %s 标成了 “%s”，和同期另一成员的名字互换，改回常用名 “%s”" % (
+                p, {"geography": "地区", "segment": "分部", "product": "产品"}.get(a, a), m, old, new) for a, p, m, old, new in swapped]))
         merged = apply_renames(seg_rows, member_renames(self.seg.get("filings") or {}))
         for axis, b, olds in merged:               # 改名前后 GPT 各归过一次类时，用覆盖期间最多的那个名字的归类
             fam = [m for m in olds + [b] if m in groups]
