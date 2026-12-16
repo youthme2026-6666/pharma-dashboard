@@ -64,11 +64,15 @@ def check(repo, site):
         if bad:
             raise ValueError(cid + " 模块不全：" + "；".join(bad))
         f = repo / "data" / cid / "segments.csv"
-        axes = Counter()
+        axes, real = Counter(), 0
         if f.is_file():
             with f.open(encoding="utf8", newline="") as fh:
-                axes.update(r["axis"] for r in merge_segments(f.parent, csv.DictReader(fh)) if r["value"])
-        if dict(axes) != row["rows"] or bool(axes["product"]) != ('data-draw="heat"' in doc):
+                for r in merge_segments(f.parent, csv.DictReader(fh)):
+                    if r["value"]:
+                        axes[r["axis"]] += 1
+                        # 产品板块只放真产品：产品轴上全是业务线、收入类型的公司没有产品板块（docs/page-design.md F）
+                        real += r["axis"] == "product" and (r.get("kind") or "") in ("product", "")
+        if dict(axes) != row["rows"] or bool(real) != ('data-draw="heat"' in doc):
             raise ValueError(cid + " 收入拆分与页面不符")
     bad = condition_problems(page_contents.load(), docs)
     if bad:

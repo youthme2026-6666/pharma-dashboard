@@ -19,7 +19,7 @@
 | 利润 Profit | 营收去向、利润表趋势 | 营收花到了哪里，利润表各科目逐期。 |
 | 资产负债与现金 Balance sheet and cash | 资产负债表、资产负债趋势、现金流量、现金与资金 | 期末时点、结构走势、现金流量、可用资金。 |
 | 股价与估值 Share price and valuation | 股价与估值 | 行情和估值。 |
-| 产品 Products | 产品热力图、产品版图、产品详情 | 按产品拆的内容都在这里：产品×期间、当期版图、单个产品详情。只放真产品（品牌或产品线），不放收入类型和余额项。 |
+| 产品 Products | 产品热力图、产品版图、产品详情 | 按产品拆的内容都在这里：产品×期间、当期版图、单个产品详情。只放真产品（品牌或产品线），不放收入类型和余额项。器械、CRO与工具、计算公司的标题写“产品线 Product lines”。 |
 | 关键事件 Key events | 关键事件 | 公司和产品的重大事项。 |
 
 ## 角色
@@ -72,7 +72,8 @@
 | 有营收 | 最近四期利润表里有正营收（pagedata.card_subs 的 has_revenue） |
 | 有收入构成 | 公司自己的口径里有收入拆分：分部、地区，或两个以上的产品分组（has_mix；只有一个分组时它就是营收合计） |
 | 有价量拆分 | 有价格、汇率、销量拆分（has_prv） |
-| 有产品收入 | 有分产品收入（has_products） |
+| 有产品收入 | 有真产品（单一品牌或产品线）的收入拆分（has_products；业务线、收入类型、余额是公司自己的营收拆分，在公司营收板块按分组看） |
+| 产品超过两项 | 至少有一期列出三项以上产品（product_tree；只有一两项时，版图就是热力图里那一两行） |
 | 有现金流量表 | 有现金流量表数据（funds.drops 看 cash_flow） |
 | 有资金数据 | 资金层有这家公司（funds.drops 看 funding） |
 | 有市值 | 资金层有市值（funds.drops 看 funding 的 mcap） |
@@ -108,7 +109,7 @@
 | 现金与资金 Cash and funding | 资产负债与现金 | 有资金数据 | 可用资金、月消耗、现金跑道、资金分级、净现金、近一年稀释、可用资金走势、资金要点 |
 | 股价与估值 Share price and valuation | 股价与估值 | 有市值 | 市值、企业价值、企业价值 / 营收、现金 / 市值、近一年涨跌、股价、周线股价 |
 | 产品热力图 Product heatmap | 产品 | 有产品收入 | 产品×期间 |
-| 产品版图 Product map | 产品 | 有产品收入 | 产品版图 |
+| 产品版图 Product map | 产品 | 产品超过两项 | 产品版图 |
 | 产品详情 Product detail | 产品 | 有产品收入 | 选中产品走势（美国 / 海外） |
 | 关键事件 Key events | 关键事件 | 总有 | 事件列表 |
 | 资料来源与口径 Sources | — | 总有 | — |
@@ -136,7 +137,7 @@
 | 营收 | 当期×分部 | 收入构成 · 收入构成（主位置） |  |
 | 营收 | 当期×治疗领域 | 收入构成 · 收入构成（主位置） |  |
 | 营收 | 当期×地区 | 收入构成 · 收入构成（主位置） |  |
-| 营收 | 逐期×公司披露的分部、地区 | — | 收入构成 · 原始拆分表（原表） |
+| 营收 | 逐期×公司披露的分部、地区、收入项目 | — | 收入构成 · 原始拆分表（原表） |
 | 营收变动拆分 | 逐期 | 增长从哪里来 · 逐期增长拆分（主位置） |  |
 | 营收变动拆分 | 当期×地区 | 增长从哪里来 · 各地区增长拆分（主位置） |  |
 | 营收去向 | 当期 | 营收去向 · 营收去向（主位置） |  |
@@ -187,11 +188,7 @@
 
 ## 还欠的（现有页面违反规则、按计划清掉的；只能减少）
 
-| 规则 | 涉及 | 在哪 | 怎么清 |
-|---|---|---|---|
-| 条件未实现 | 外购在研项目费用 | 有外购在研 | 第 4 步：没有外购在研的公司删掉这行 |
-| 条件未实现 | 外购在研的说明 | 有外购在研 | 第 4 步：没有外购在研的公司删掉这句 |
-| 条件未实现 | 股本核对的说明 | 美股季报 | 第 4 步：非美股季报公司删掉这句 |
+没有。
 
 ## 页头 Header
 
@@ -221,15 +218,15 @@
 
 页面位置 `#kpis` · 板块：— · 出现条件：总有
 
-所选期间的六个当期数，每个配同比和近几期小走势。别的模块不再单独显示这些数。
+所选期间的六个当期数，每个配同比和近几期小走势。别的模块不再单独显示这些数。某张卡的主数这一期取不到（不是“不适用”）时，这一期不显示这张卡，其余的卡铺满一行。
 
 | 内容 | 角色 | 量 · 粒度 | 形式 | 单位 | 数据字段 | 页面元素 | 出现条件 |
 |---|---|---|---|---|---|---|---|
 | 营收 | 主位置 | 营收 · 当期（小折线复述 营收走势 的走势） | 指标卡 | 亿{币种} | kpi.revenue_yi、kpi.revenue_yoy | `kpinum.revenue_yi` `kpidelta.revenue_yoy` `spark.revenue_yi` `data-co=kpi-rev` | 有营收 |
 | 毛利率 | 主位置 | 毛利率 · 当期 | 指标卡 | % | kpi.gross_margin、kpi.gross_margin_pp | `kpinum.gross_margin` `kpidelta.gross_margin_pp` `spark.gross_margin` `data-co=kpi-gross` | 有营收 |
 | 研发投入：有营收时是研发费用率（附金额），没有营收时换成研发投入金额 | 主位置 | 研发投入 · 当期 | 指标卡 | %、亿{币种} | kpi.rnd_ratio、kpi.rnd_ratio_pp、kpi.rnd_yi、kpi.rnd_yoy | `kpinum.rnd_ratio` `kpidelta.rnd_ratio_pp` `kpinum.rnd_yi` `spark.rnd_ratio` `kpidelta.rnd_yoy` `spark.rnd_yi` `data-co=kpi-rnd` | 总有 |
-| 营业利润率 | 主位置 | 营业利润率 · 当期 | 指标卡 | % | kpi.op_margin、kpi.op_margin_pp | `kpinum.op_margin` `kpidelta.op_margin_pp` `spark.op_margin` `data-co=kpi-op` | 有营收 |
-| 外购在研项目费用：营业利润率卡的副行 | 主位置 | 外购在研项目费用 · 当期 | 指标卡 | 亿{币种} | kpi.acquired_iprd_yi | `kpinum.acquired_iprd_yi` `data-co=kpi-iprd` | 有外购在研 |
+| 营业利润率：利润表没有经营利润一行的公司（多数港股）换成税前利润率，副行写明 | 主位置 | 营业利润率 · 当期 | 指标卡 | % | kpi.op_margin、kpi.op_margin_pp、kpi.pretax_margin、kpi.pretax_margin_pp | `kpinum.op_margin` `kpidelta.op_margin_pp` `spark.op_margin` `kpinum.pretax_margin` `kpidelta.pretax_margin_pp` `spark.pretax_margin` `data-co=kpi-op` | 有营收 |
+| 外购在研项目费用：营业利润率卡的副行；这一期没有金额时不写 | 主位置 | 外购在研项目费用 · 当期 | 指标卡 | 亿{币种} | kpi.acquired_iprd_yi | `kpinum.acquired_iprd_yi` `data-co=kpi-iprd` | 有外购在研 |
 | 净利润 | 主位置 | 净利润 · 当期 | 指标卡 | 亿{币种} | kpi.net_income_yi、kpi.net_income_yoy | `kpinum.net_income_yi` `kpidelta.net_income_yoy` `spark.net_income_yi` | 总有 |
 | 每股收益：有披露时附非 GAAP 每股收益 | 主位置 | 每股收益 · 当期 | 指标卡 | {币种}/股 | kpi.eps、kpi.eps_yoy、kpi.eps_ng | `kpinum.eps` `kpidelta.eps_yoy` `kpinum.eps_ng` `spark.eps` | 总有 |
 
@@ -254,7 +251,7 @@
 |---|---|---|---|---|---|---|---|
 | 期间标签 | 控件 | — | 控件 | — | — | `mixperiod` | 总有 |
 | 收入构成：按公司自己的口径（分部、领域、地区）拆；产品在「产品」板块 | 主位置 | 营收 · 当期×分部、当期×治疗领域、当期×地区 | 构成图 | 亿{币种}、% | mix_p 的金额、占比、同比 | `mixdonut` `mixlist` | 总有 |
-| 原始拆分表：默认不选科目：分部、地区的走势在收入趋势；分产品的原表在「产品热力图」（选项 公司披露的分部、公司披露的地区） | 原表 | 营收 · 逐期×公司披露的分部、地区 | 原表 | 百万{币种} | filings 里的收入拆分原表 | `filings` `data-co=segments-link` | 总有 |
+| 原始拆分表：默认不选科目：分部、地区和收入项目的走势在收入趋势；有真产品时，分产品的原表在「产品热力图」（选项 公司披露的分部、公司披露的地区、公司披露的收入项目（没有真产品时）） | 原表 | 营收 · 逐期×公司披露的分部、地区、收入项目 | 原表 | 百万{币种} | filings 里的收入拆分原表 | `filings` `data-co=segments-link` | 总有 |
 
 可替换的文字（`data-co`）：`mix-ctrl` 维度切换；`cv-area` 按治疗领域；`cv-segment` 按分部；`cv-region` 按地区；`mix` 构成图与列表；`segments-link` 原始拆分表
 
@@ -277,7 +274,7 @@
 | 内容 | 角色 | 量 · 粒度 | 形式 | 单位 | 数据字段 | 页面元素 | 出现条件 |
 |---|---|---|---|---|---|---|---|
 | 期间标签 | 控件 | — | 控件 | — | — | `qtext.view` | 总有 |
-| 外购在研的说明 | 说明 | — | 文字 | — | — | — `data-co=flow-iprd` | 有外购在研 |
+| 外购在研的说明：这一期图里有外购在研这一项时才出现 | 说明 | — | 文字 | — | — | — `data-co=flow-iprd` | 有外购在研 |
 | 营收去向：逐期加平：去向合计 = 营收 + 流入（其他净收益、税项收益、营业性收益、税后单列收益、净亏损、成本费用冲回），流入在图例里带“＋”单列 | 主位置 | 营收去向 · 当期（引用 研发投入 的研发投入）（引用 净利润 的净利润） | 流向图 | 亿{币种}、% | cost_flow（revenue、cost_of_sales、rnd、msa、acquired_iprd、impairment_restructuring、other_opex、income_tax、other_expense / other_income、after_tax_*、net_income / net_loss；dir 分去向 out 和流入 in） | `flow` | 总有 |
 
 可替换的文字（`data-co`）：`flow-iprd` 说明里讲外购在研项目的一句
@@ -374,13 +371,13 @@
 | 股本核对的说明 | 说明 | — | 文字 | — | — | — `data-co=mk-shares` | 美股季报 |
 | 市值：按报表币种，和企业价值同一币种；行情币种不同时副行写换算前的数、汇率和日期 | 主位置 | 市值 · 时点 | 数字行 | 亿{币种} | funding.mcap_rc、funding.mcap、funding.fx_rate | `mknum.mcap` `mkunit.mcap` `mksub.mcap` | 总有 |
 | 企业价值 | 主位置 | 企业价值 · 时点 | 数字行 | 亿{币种} | funding.ev | `mknum.ev` | 总有 |
-| 企业价值 / 营收 | 主位置 | 企业价值 / 营收 · 时点 | 数字行 | 倍 | funding.ev_to_rev | `mknum.ev_to_rev` | 总有 |
+| 企业价值 / 营收：分母按资金层实际用的写：季报公司是近四季营收，港股、A 股和外国发行人是最近一个财年营收 | 主位置 | 企业价值 / 营收 · 时点 | 数字行 | 倍 | funding.ev_to_rev | `mknum.ev_to_rev` `data-co=mk-evrev` | 总有 |
 | 现金 / 市值 | 主位置 | 现金 / 市值 · 时点 | 数字行 | % | funding.cash_to_mcap | `mknum.cash_to_mcap` | 总有 |
 | 近一年涨跌 | 主位置 | 股价涨跌 · 近一年 | 数字行 | % | funding.chg_1y | `mknum.chg_1y` | 总有 |
 | 股价 | 主位置 | 股价 · 时点 | 数字行 | {币种} | funding.price | `mknum.price` `mkunit.price` | 总有 |
 | 周线股价 | 主位置 | 股价 · 逐周 | 趋势图 | {币种} | price_weekly.close | `pxchart` | 总有 |
 
-可替换的文字（`data-co`）：`mk-shares` 市值说明里“美股已用 10-Q / 10-K 封面上的流通股数核对”
+可替换的文字（`data-co`）：`mk-shares` 市值说明里“美股已用 10-Q / 10-K 封面上的流通股数核对”；`mk-evrev` 企业价值 / 营收的名称：分母是近四季营收，或最近一个财年营收（港股、A 股和外国发行人）
 
 ## 产品热力图 Product heatmap
 
@@ -396,7 +393,7 @@
 
 ## 产品版图 Product map
 
-页面位置 `#tree` · 板块：产品 · 出现条件：有产品收入（`data-co="tree-card"`）
+页面位置 `#tree` · 板块：产品 · 出现条件：产品超过两项（`data-co="tree-card"`）
 
 | 内容 | 角色 | 量 · 粒度 | 形式 | 单位 | 数据字段 | 页面元素 | 出现条件 |
 |---|---|---|---|---|---|---|---|

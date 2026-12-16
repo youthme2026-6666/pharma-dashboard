@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from agent.search.names import key
+from .page_contents import PHARMA
 
 # 模块导航的名字取自公司页内容清单 page/contents.json（导航按页面上的先后排，只列实际生成的模块）
 def _sections():
@@ -56,7 +57,9 @@ def prepare(root, page_dir, src, co, catalog):
                     modes.add(r.get("months") or {"Q": "3", "H": "6", "F": "12"}[r["fiscal_period"][0]])
     # 没有数据的模块在生成页面时已整块删掉，这里只记下来（写进 master/companies.json），不再补空卡片
     inactive = {sec: "这家公司没有这一块的数据，页面上不生成" for sec in SECTIONS if 'id="' + sec + '"' not in doc}
-    payload = dict(items=items, sections=SECTIONS, inactive=inactive, cid=cid)
+    # 产品检索的提示：药企写“已核对药名”，器械、CRO与工具、计算公司写“已核对产品”（docs/page-design.md E）
+    noun = "药名" if set(co.get("categories") or []) & PHARMA else "产品"
+    payload = dict(items=items, sections=SECTIONS, inactive=inactive, cid=cid, noun=noun)
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     widget = (web / "company.js").read_text(encoding="utf8")
     normalizer = (

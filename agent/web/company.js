@@ -74,15 +74,18 @@
   const search = el('div', 'ly-drug');
   const field = el('input', 'ly-drug-search');
   field.type = 'search';
-  field.placeholder = '查产品、通用名、中文名或研发代号';
-  field.setAttribute('aria-label', '在本公司查产品或药名');
+  // 器械、工具、CRO 没有通用名和研发代号
+  const drugs = data.noun !== '产品';
+  field.placeholder = drugs ? '查产品、通用名、中文名或研发代号' : '查产品线或中文名';
+  field.setAttribute('aria-label', drugs ? '在本公司查产品或药名' : '在本公司查产品线');
   field.setAttribute('autocomplete', 'off');
   const result = el('div', 'ly-drug-results');
   result.setAttribute('aria-live','polite');
   const hint = el('div','ly-card-note');
   const total = new Set(options.map(r=>r.name)).size;
   const count = new Set(options.filter(r=>r.product).map(r=>r.name)).size;
-  hint.textContent = total + ' 个披露项目 · ' + count + ' 项已核对药名';
+  // 一项都没核对上时不写后半句（器械公司的产品线、只披露合计的公司）
+  hint.textContent = total + ' 个披露项目' + (count ? ' · ' + count + ' 项已核对' + (data.noun || '药名') : '');
   const line = el('div', 'ly-drug-line');
   line.append(field, hint);
   search.append(line, result);
@@ -139,7 +142,8 @@
     const item = options.find(o=>o.name===selected);
     if (!item) return;
     if (!item.product) {
-      detail.textContent = '按财报原名列示，尚未关联到唯一药品。';
+      // 器械、CRO与工具、计算公司的产品线本来就不是药品
+      detail.textContent = data.noun === '产品' ? '按财报原名列示。' : '按财报原名列示，尚未关联到唯一药品。';
       return;
     }
     for (const [s,type,source] of item.aliases) {

@@ -86,6 +86,23 @@ class Schemes(unittest.TestCase):
         RI.assign_schemes(self.kinds(rows, dict.fromkeys(["Old1", "Old2", "New1", "New2"], "line")))
         self.assertEqual([r["scheme"] for r in rows], ["segment.line.1"] * 2 + ["segment.line.2"] * 2)
 
+    def test_same_items_keep_version_when_largest_kind_flips(self):
+        # BioNTech：新冠疫苗（产品）和对外许可收入（收入类型）轮流居多，列项没变，同比照算
+        rows = [row("product", "Vaccine", 85, "2025", "Q3", "2025-09-30"), row("product", "OutLicensing", 61, "2025", "Q3", "2025-09-30"),
+                row("product", "Vaccine", 55, "2026", "Q3", "2026-09-30"), row("product", "OutLicensing", 68, "2026", "Q3", "2026-09-30")]
+        RI.assign_schemes(self.kinds(rows, {"OutLicensing": "revenue_type"}))
+        self.assertEqual({r["scheme"] for r in rows}, {"product.product.1"})
+
+    def test_revenue_type_synonyms_continue_across_member_keys(self):
+        # 荣昌：同一类收入各期成员键和写法不同（商品销售 / 药品销售），仍是同一套拆分
+        rows = [row("product", "SalesOfGoods", 90, "2025", "H1", "2025-06-30", 6), row("product", "ServiceIncome", 10, "2025", "H1", "2025-06-30", 6),
+                row("product", "SaleOfMedicalProducts", 95, "2026", "H1", "2026-06-30", 6), row("product", "RenderingOfServices", 5, "2026", "H1", "2026-06-30", 6)]
+        names = {"SalesOfGoods": "商品销售", "ServiceIncome": "服务收入", "SaleOfMedicalProducts": "药品销售", "RenderingOfServices": "服务收入"}
+        for r in rows:
+            r["name_zh"] = names[r["member"]]
+        RI.assign_schemes(self.kinds(rows, dict.fromkeys(names, "revenue_type")))
+        self.assertEqual({r["scheme"] for r in rows}, {"product.type.1"})
+
     def test_half_year_and_full_year_items_each_continue(self):
         # 长春高新：半年报和年报的地区成员名不同（CentralChina / CentralChina2），不能每期一个版本
         rows = []
@@ -124,6 +141,36 @@ class Schemes(unittest.TestCase):
             self.assertEqual(RI.restatements("x", rows, state), {"product": [("2025-03-31", [("2024-03-31", "A")])]})
         finally:
             shutil.rmtree(state)
+
+    def test_renamed_member_found_from_comparatives(self):
+        # Veeva 式改名：2025 年起叫 New，申报里用 New 列的 2024 年两季和旧成员 Old 一样；Other 碰巧和 C 那期一样，但类型不同、只一期
+        state = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(state, "x"))
+            spec = lambda new, other: ["Product", "Revenue", 100, [["New", "", "New", "", new, "", ""], ["Other", "", "Other", "", other, "", ""]]]
+            filings = {"1": {"period_end": "2025-03-31", "periods": {"2024-01-01|2024-03-31": {"product": spec(60, 40)}}},
+                       "2": {"period_end": "2025-06-30", "periods": {"2024-04-01|2024-06-30": {"product": spec(66.2, 9)}}}}
+            with open(os.path.join(state, "x", "sec_segments.json"), "w", encoding="utf-8") as f:
+                json.dump({"filings": filings}, f)
+            rows = []
+            for (fy, fp, end), (a, c) in zip(QUARTERS[:2], [(60, 40), (66.2, 33.8)]):
+                rows += [dict(row("product", "Old", a, fy, fp, end), kind="line"), dict(row("product", "C", c, fy, fp, end), kind="product")]
+            for fy, fp, end in QUARTERS[2:]:
+                rows += [dict(row("product", "New", 70, fy, fp, end), kind="line"), dict(row("product", "Other", 30, fy, fp, end), kind="residual")]
+            self.assertEqual(RI.renames("x", rows, state), {("product", "New"): "Old"})
+            # 只对上一期的不算
+            filings["2"]["periods"]["2024-04-01|2024-06-30"]["product"] = spec(50, 9)
+            with open(os.path.join(state, "x", "sec_segments.json"), "w", encoding="utf-8") as f:
+                json.dump({"filings": filings}, f)
+            self.assertEqual(RI.renames("x", rows, state), {})
+        finally:
+            shutil.rmtree(state)
+
+    def test_page_joins_renamed_member(self):
+        rows = [row("product", "Old", 60, "2024", "Q1", "2024-03-31", en="R&D Solutions", kind="line"),
+                row("product", "New", 70, "2025", "Q1", "2025-03-31", en="R&D and Quality Solutions", kind="line", series="Old")]
+        products, _ = PD.product_rows(rows, {}, own_all=True)
+        self.assertEqual({p["product"] for p in products}, {"R&D and Quality Solutions"})
 
 
 class AskAndCollect(unittest.TestCase):

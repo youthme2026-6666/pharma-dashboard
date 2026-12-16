@@ -56,9 +56,14 @@ NAMED = {"product", "line", "revenue_type", "region"}          # 有自己固定
 METHOD = {"product": "product", "brand_group": "product", "line": "line", "revenue_type": "type", "region": "region"}
 # 收入类型没有中文原名时，页面用这里的叫法（只能从这里选，不另外翻译）
 TYPE_ZH = ("产品销售", "许可收入", "合作收入", "分成收入", "服务收入", "补助收入", "经常性收入", "非经常性收入", "其他收入")
+# 地区没有中文原名时（港股年报英文版），页面用这里的固定叫法；只认这几个写法，括号里的缩写说明去掉再比
+REGION_ZH = {"china": "中国", "chinese mainland": "中国内地", "mainland china": "中国内地", "europe": "欧洲", "japan": "日本",
+             "u.s.": "美国", "us": "美国", "usa": "美国", "united states": "美国", "united states of america": "美国",
+             "other regions": "其他地区", "others": "其他地区", "row": "其他地区", "rest of world": "其他地区"}
 TASK = "revenue-items"
 PREFIX = "revenue-items-"
 RESTATE = 0.03                                                  # 同一项同一期改了 3% 以上算重述
+RENAME_TOL = 0.005                                              # 新成员列的以前各期和旧成员差 0.5% 以内算同一项
 SAME = 0.5                                                      # 上下两期有名有姓的项重合不到一半，换版本
 
 _RESIDUAL_EN = re.compile(
@@ -344,6 +349,53 @@ def restatements(cid, rows, state_root):
     return {a: [(own, sorted(got)) for own, got in sorted(d.items())] for a, d in out.items()}
 
 
+def renames(cid, rows, state_root, axes=("product",)):
+    """成员改了名（换了成员键）：{(方向, 新成员): 最早的旧成员}。
+    认定要同时满足：SEC 申报用新成员列了以前至少两期的数，每一期都和旧成员那期存下来的数一样（差 0.5% 以内）、没有一期
+    对不上；旧成员最后一期在新成员第一期之前；两个类型相同；新旧一一对应。只看数，不看名字（Veeva 2026 财年第 4 季度起
+    R&D Solutions 叫 R&D and Quality Solutions，Tempus 的 Genomics 改叫 Diagnostics，名字差很多）。金额碰巧相等的
+    （某一期只有一个产品的“其他”）类型不同或只对上一期，不算。"""
+    p = os.path.join(state_root, cid, "sec_segments.json")
+    if not os.path.exists(p):
+        return {}
+    val, ends, kind = {}, defaultdict(set), {}
+    for r in rows:
+        v = _num(r.get("value"))
+        if v is None or r.get("axis") not in axes or not r.get("period_end") or _num(r.get("months")) is None:
+            continue
+        val[(r["period_end"], int(_num(r["months"])), r["axis"], r["member"])] = v
+        ends[(r["axis"], r["member"])].add(r["period_end"])
+        kind.setdefault((r["axis"], r["member"]), r.get("kind") or "")
+    hit, miss = defaultdict(int), defaultdict(int)
+    for own, end, months, axis, member, value in _comparatives(p, os.path.getmtime(p)):
+        new = (axis, member)
+        if new not in ends or (end, months, axis, member) in val:
+            continue
+        v = _num(value)
+        for old, es in ends.items():
+            if old[0] != axis or old == new or kind[old] != kind[new] or kind[new] not in NAMED or max(es) >= min(ends[new]):
+                continue
+            x = val.get((end, months, axis, old[1]))
+            if x is None:
+                continue
+            if abs(x - v) <= max(0.5, RENAME_TOL * abs(x)):
+                hit[(new, old)] += 1
+            else:
+                miss[(new, old)] += 1
+    ok = [k for k, n in hit.items() if n >= 2 and not miss.get(k)]
+    olds_of, news_of = defaultdict(list), defaultdict(list)
+    for new, old in ok:
+        olds_of[new].append(old)
+        news_of[old].append(new)
+    out = {new: old for new, old in ok if len(olds_of[new]) == 1 and len(news_of[old]) == 1}
+    for new in list(out):                       # 改过不止一次时接到最早的那个
+        seen = {new}
+        while out[new] in out and out[new] not in seen:
+            seen.add(out[new])
+            out[new] = out[out[new]]
+    return {(a, m): o[1] for (a, m), o in out.items()}
+
+
 def member_cuts(restated):
     """每个成员的重述分界 {(方向, 成员): [期末, ...]}：一份申报改了这个成员以前某期的数，而那一期和这份申报自己的期末之间
     这个成员还没有分界，就从这份申报自己的期末起分开。换口径后第一年每份季报都重述去年同期，这些只算一次。
@@ -358,18 +410,50 @@ def member_cuts(restated):
     return {k: sorted(v) for k, v in cuts.items()}
 
 
-def assign_schemes(rows, restated=None):
+# 收入类型在公司营收板块成组时用的叫法：同一类收入各期写法不同（翰森“产品销售-在某一时点”“货物销售-在某一时点”，
+# 康方“净产品销售收入”“Commercial sales”），并成一组；拆分明细表里仍是原名。只并下面列出的同义写法，不另外翻译
+_TIMING = re.compile(r"^在某一时间?点确认的|\s*[-－–]\s*在某一时[间点]点?$")
+_TYPE_SAME = {
+    "产品销售": {"产品销售", "商品销售", "货物销售", "销售商品", "售卖产品", "药品销售", "药品相关销售", "净产品销售", "医药产品销售",
+             "product sales", "net product sales", "commercial sales", "sales of goods", "sale of goods"},
+    "许可收入": {"许可", "许可费", "授权", "对外许可", "对外授权", "license", "license revenue", "licensing revenue", "license income"},
+    "合作收入": {"合作", "collaboration revenue", "collaboration"},
+    "服务收入": {"服务", "services", "service revenue"},
+    "合作及许可收入": {"合作及许可", "许可及合作", "许可及合作协议", "特许权及合作协议", "collaboration and license revenue",
+                "collaboration and license", "collaboration and licensing revenue", "license and collaboration revenue"},
+}
+
+
+def type_label(name):
+    base = _TIMING.sub("", (name or "").strip()).strip()
+    key = re.sub(r"(收入|合计)+$", "", re.sub(r"\s*[（(][^）)]*[）)]\s*$", "", base)).strip().casefold()
+    for label, same in _TYPE_SAME.items():
+        if key in same:
+            return label
+    return base or name
+
+
+def assign_schemes(rows, restated=None, renamed=None):
     """给每行写 scheme（就地改）。rows 要先有 kind。restated 是 restatements() 的结果。
     同一方法下，这一期和以前哪个版本有名有姓的项重合过半，就沿用那个版本（最近的优先）；半年报和年报列项不同的公司
     （同一地区的成员名不一样）这样会各自接上，不会每期一个版本。被重述过的成员从分界那期起在口径后面加 rN。"""
     cuts = member_cuts(restated)
+    # 同一个成员各行的名字来源不同（BioNTech 季度是补充表的“对外许可收入”，年度是 SEC 的英文名），身份按成员定一次：
+    # 任何一行认得出同类叫法就都用它
+    ident = {}
+    for r in rows:
+        if r.get("axis") and r.get("member") and _ident(r) != r["member"]:
+            ident.setdefault((r["axis"], r["member"]), _ident(r))
+    # 改了名的成员（renames()）按旧成员算
+    for (axis, new), old in (renamed or {}).items():
+        ident.setdefault((axis, new), ident.get((axis, old), old))
     by = defaultdict(list)
     for r in rows:
         if _num(r.get("value")) is not None and r.get("axis") and r.get("member"):
             by[(r["axis"], r.get("period_end") or "", str(r.get("months") or "0"), r.get("fiscal_year") or "", r.get("fiscal_period") or "")].append(r)
     for axis in sorted({k[0] for k in by}):
         periods = sorted((k for k in by if k[0] == axis), key=lambda k: (k[1], -(_num(k[2]) or 0)))
-        versions = defaultdict(list)            # 方法 → [[版本, 有名有姓的项, 最后一期期末], ...]
+        versions = defaultdict(list)            # 方法 → [[版本, 有名有姓的项, 最后一期期末, 出现过的全部有名有姓的项], ...]
         for k in periods:
             rs = by[k]
             weight = defaultdict(float)
@@ -377,12 +461,21 @@ def assign_schemes(rows, restated=None):
                 if r.get("kind") in METHOD:
                     weight[METHOD[r["kind"]]] += abs(_num(r["value"]))
             method = max(sorted(weight), key=lambda m: weight[m]) if weight else "other"
-            named = {r["member"] for r in rs if r.get("kind") in NAMED}
+            # 收入类型按同类叫法比（翰森“产品销售”“药品相关销售”、荣昌“商品销售”“药品销售”是同一类，各期成员键不同）
+            named = {ident.get((axis, r["member"]), r["member"]) for r in rs if r.get("kind") in NAMED}
             hit = next((v for v in sorted(versions[method], key=lambda v: v[2], reverse=True)
                         if _overlap(v[1], named) >= SAME), None)
+            # 列项都在别的方法的某个版本里出现过、只是哪类金额更大变了（BioNTech 新冠疫苗和对外许可收入轮流居多），仍是同一套拆分
+            if hit is None and named:
+                hit = next((v for m in sorted(versions) if m != method
+                            for v in sorted(versions[m], key=lambda v: v[2], reverse=True)
+                            if named <= v[3] and _overlap(v[1], named) >= SAME), None)
+                if hit is not None:
+                    method = next(m for m in versions if hit in versions[m])
             if hit is None:
-                hit = [len(versions[method]) + 1, set(), ""]
+                hit = [len(versions[method]) + 1, set(), "", set()]
                 versions[method].append(hit)
+            hit[3] = hit[3] | named if hit[3] else set(named)
             hit[1], hit[2] = named, k[1]
             for r in rs:
                 n = sum(1 for b in cuts.get((axis, r["member"]), ()) if b <= k[1])
@@ -390,6 +483,17 @@ def assign_schemes(rows, restated=None):
     for r in rows:
         r.setdefault("scheme", "")
     return rows
+
+
+def _ident(r):
+    """比较两期列项是否相同时用的身份：收入类型的名字在 _TYPE_SAME 的同义写法里时用那个叫法（翰森各期成员键不同），
+    其余用成员键（SEC 的成员键稳定，英文名偶尔取错，查尔斯河 2023Q3 的 Product 叫成了产品成本）。"""
+    if r.get("kind") == "revenue_type":
+        for name in (r.get("type_zh"), r.get("name_zh"), r.get("name_en")):
+            label = type_label(name) if name else ""
+            if label in _TYPE_SAME:
+                return "type:" + label
+    return r["member"]
 
 
 def _overlap(a, b):
@@ -412,7 +516,18 @@ def annotate(cid, rows, state_root, root=ROOT, labels=False):
         zh = (store.get(k) or {}).get("zh")
         if labels and zh and r["kind"] == "revenue_type" and not _cjk(r.get("name_zh")):
             r["type_zh"] = zh
-    return assign_schemes(rows, restatements(cid, rows, state_root))
+        if labels and r.get("axis") == "geography" and not _cjk(r.get("name_zh")):
+            en = re.sub(r"\s*\(.*?\)\s*", " ", r.get("name_en") or "").strip().lower()
+            if en in REGION_ZH:
+                r["type_zh"] = REGION_ZH[en]
+    renamed = renames(cid, rows, state_root)
+    if labels:
+        # 页面把改了名的成员和旧成员接成一条（pagedata.product_rows 读 series）；不写进 data/
+        for r in rows:
+            old = renamed.get((r.get("axis"), r.get("member")))
+            if old:
+                r["series"] = old
+    return assign_schemes(rows, restatements(cid, rows, state_root), renamed)
 
 
 # ---------- 命令 ----------

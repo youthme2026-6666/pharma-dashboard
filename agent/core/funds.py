@@ -117,6 +117,8 @@ def funding_rows(f, common):
         "fx_rate": md.get("fx_rate"), "fx_date": md.get("fx_date"),
         "price": md.get("price"), "price_date": md.get("price_date"), "chg_1y": md.get("chg_1y"), "ev": md.get("ev"),
         "ev_to_rev": md.get("ev_to_rev"), "cash_to_mcap": md.get("cash_to_mcap"), "quote_source": md.get("source"),
+        # 企业价值 / 营收的分母：季报公司是近四季；港股、A 股和外国发行人是最近一个财年的全年营收（agent/funding/build.py）
+        "rev_fy": bool(m.get("revenue_is_fy")),
         "quote_symbol": md.get("symbol"),
     }
     row.update(_guide(f))
@@ -156,6 +158,8 @@ def drops(rows):
         d.update({"market": None, "mk-dt": None, "mk-dd": None})
     else:
         d["miss-mk"] = None
+        if rows["funding"][0].get("rev_fy"):
+            d["mk-evrev"] = '企业价值 / 最近一个财年营收 <span class="ly-en">EV / revenue (last fiscal year)</span>'
     if not have_cf:
         d.update({"cashflow": None})
     else:

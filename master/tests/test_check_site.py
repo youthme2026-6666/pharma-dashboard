@@ -44,8 +44,13 @@ class ConditionProblems(unittest.TestCase):
     def test_meta_required(self):
         self.assertTrue(any("没有写出现条件" in p for p in condition_problems(page_contents.load(), {"x": page()})))
 
+    # 第 4 步以后清单里已经没有“条件未实现”的债；这里造三条，检查登记过的先放过、修好以后要删
+    DEBTS = [{"rule": "条件未实现", "items": ["kpis.acquired_iprd"], "on": "有外购在研", "fix": "删掉这行"},
+             {"rule": "条件未实现", "items": ["flow.iprd_note"], "on": "有外购在研", "fix": "删掉这句"},
+             {"rule": "条件未实现", "items": ["market.shares_note"], "on": "美股季报", "fix": "删掉这句"}]
+
     def test_pending_debts_pass(self):
-        reg = page_contents.load()
+        reg = dict(page_contents.load(), debts=self.DEBTS)
         conds = set(reg["conditions"]) - {"有外购在研", "美股季报"}
         self.assertEqual(condition_problems(reg, {"x": self.doc(conds)}), [])
 
@@ -57,7 +62,7 @@ class ConditionProblems(unittest.TestCase):
 
     def test_fixed_debt_must_be_removed(self):
         # 所有公司都满足条件（或者第 4 步已经按条件删掉）时，“条件未实现”这条债要删掉
-        reg = page_contents.load()
+        reg = dict(page_contents.load(), debts=self.DEBTS)
         probs = condition_problems(reg, {"x": self.doc(reg["conditions"])})
         self.assertTrue(any("已经没有公司违反" in p and "kpis.acquired_iprd" in p for p in probs), probs)
 
