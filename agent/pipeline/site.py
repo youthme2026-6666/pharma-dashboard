@@ -90,11 +90,12 @@ def build_site(root, out_dir, updated=None, latest=None, data_dir=None, home=Non
             fn = n + (".json" if n == "events" else ".csv")
             shutil.copy(os.path.join(data_dir, fn), os.path.join(out_dir, "data", fn))
         links = " · ".join('<a href="data/%s">%s</a>' % (n + (".json" if n == "events" else ".csv"), html.escape(t)) for n, t in FILES.items())
-    from ..core.funds import drops as fund_drops, arrange as fund_arrange
+    from ..core.funds import drops as fund_drops
     from ..core.pagedata import apply_subs as _subs
     if funds:
         rows.update({k: [{c: _cell(v) for c, v in r.items()} for r in vs] for k, vs in funds.items()})
-    body = fund_arrange(_subs(body, fund_drops(funds or {})), funds or {})
+    # 所有公司同一个板块顺序（docs/page-design.md）：「现金与资金」不再因为公司在烧钱而挪到前面
+    body = _subs(body, fund_drops(funds or {}))
     quarters = [r["quarter"] for r in rows["income_statement"]]
     latest = latest or (max(quarters) if quarters else "—")
     updated = updated or dt.date.today().isoformat()

@@ -690,18 +690,15 @@ def company_page(data_dir, co, glossary):
         eyebrow += " · 财年截至 %d 月" % profile["fiscal_year_end_month"]
     title = '%s <span class="ly-en">%s Financial Dashboard</span>' % (e(_join_zh(zh, "财务看板")), e(en))
     subs = {
-        "segments-link": "KEEP" if axes else None,
+        "segments-link": "KEEP" if axes & {"segment", "geography"} else None,
+        "product-raw": "KEEP" if "product" in axes and has_products else None,
         "eyebrow": eyebrow,
         "title": title,
-        "focus": ('，当期主要收入项 <b data-draw="mixname" data-source="mix_p">—</b> 占总营收的 <b data-draw="mixnum" data-k="focus_share" data-source="mix_p">—</b>'
-                  if has_products else None),
         "eps-ng": None,
         "tv-area": None if area_is_segment else '按分组 <span class="ly-en">By group</span>' if has_products else "营收合计",
-        "tv-product": "KEEP" if has_products else None,
         "tv-segment": "KEEP" if has_segment else None,
         "tv-region": "KEEP" if has_region else None,
         "cv-area": "分组" if has_products and not area_is_segment else None,
-        "cv-product": "KEEP" if has_products else None,
         "cv-segment": "KEEP" if has_segment else None,
         "cv-region": "地区" if has_region else None,
         "bs-note": "季度视图取当季末，年度视图取年末（当年未满四个季度时取最近一个季度末）。同比是与去年同一时点相比；有息负债取公司披露的债务合计，报表没有单列时取资金层同一报表日的债务科目并注明。净现金见「现金与资金」。",
@@ -709,6 +706,8 @@ def company_page(data_dir, co, glossary):
         "p-split": "KEEP" if has_split else None,
         "p-us": "KEEP" if has_split else None,
         "p-intl": "KEEP" if has_split else None,
+        # 产品详情的走势图只在有美国 / 国际拆分时画：只有合计时就是热力图里这一行（docs/page-design.md C 第 10 条）
+        "p-chart": "KEEP" if has_split else None,
         "stmt-note": src["basis"] + '。每股收益按对应报告期列示。季报、半年报和年报分别比较。',
         "ev-note": "取自公司官网新闻稿（GPT 检索、规则核对后收录），所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。",
         "notes": NOTES.format(zh=e(zh), fy_note=fy_note, mz_note=MZ_NOTE if has_mz else "", source=src["notes"].format(zh=e(zh)),
@@ -863,12 +862,12 @@ def _element_span(s, key):
 
 # 每张卡片里由 pagedata 替换的元素：卡片整块删掉时这些键先去掉（apply_subs 按顺序处理，找不到元素会报错）
 CARD_KEYS = {
-    "trend-card": ("tv-seg", "tv-area", "tv-product", "tv-segment", "tv-region", "trend-note", "tg-q"),
-    "mix-card": ("mix", "mix-ctrl", "cv-area", "cv-product", "cv-segment", "cv-region", "segments-link"),
+    "trend-card": ("tv-seg", "tv-area", "tv-segment", "tv-region", "trend-note", "tg-q"),
+    "mix-card": ("mix", "mix-ctrl", "cv-area", "cv-segment", "cv-region", "segments-link"),
     "growth-card": ("growth", "growth-name", "growth-ctrl"),
-    "heat-card": ("heat", "heat-ctrl", "hg-q"),
+    "heat-card": ("heat", "heat-ctrl", "hg-q", "product-raw"),
     "tree-card": ("products", "area-word"),
-    "product-card": ("product-detail", "p-heading", "p-pill", "p-split", "p-us", "p-intl"),
+    "product-card": ("product-detail", "p-heading", "p-pill", "p-split", "p-us", "p-intl", "p-chart"),
     "flow-card": (),
 }
 RND_CARD = ('\n      <p class="ly-kpi-label">研发投入 <span class="ly-en">R&amp;D expense</span></p>\n'
@@ -890,9 +889,6 @@ def card_subs(has_revenue, has_products, has_mix, has_prv, subs):
                 subs.pop(k, None)
                 out.pop(k, None)
         out[card] = None if gone else "KEEP"
-    if not has_products:
-        subs.pop("focus", None)
-        out["take"] = None          # 页头只剩期间，和期间选择重复，整句不出
     if not has_revenue:
         # 没有营收的公司：营收、毛利率、营业利润率三张卡没有数，研发费用率换成研发投入金额
         out.update({"kpi-rev": None, "kpi-gross": None, "kpi-op": None, "kpi-rnd": RND_CARD})

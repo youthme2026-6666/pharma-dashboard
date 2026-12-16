@@ -174,7 +174,8 @@ dash.calc('product_metrics', {
         const row = { period, kind, months, quarters: months / 3, total, revenue, partial,
           us: g.split ? amount(g.us) : null, intl: g.split ? amount(g.intl) : null, share: ratio(total, revenue),
           delta: base == null ? null : amount(total - base), yoy: rate(total, base), qoq: last ? rate(total, last.total) : null };
-        if (g.level === 'product') Object.assign(row, { product: g.name, area: g.area, total_yi: total / 100, kind: [...g.kinds][0] || '' });
+        // kind 是频率（q、h、y），收入项的类型另放在 item_kind：两者共用一个字段时，热力图、产品走势按频率都筛不到行
+        if (g.level === 'product') Object.assign(row, { product: g.name, area: g.area, total_yi: total / 100, item_kind: [...g.kinds][0] || '' });
         else if (g.level === 'area') row.area = g.area;
         else Object.assign(row, { series: g.name, rank: g.rank });
         result.push(row);
@@ -202,7 +203,7 @@ dash.calc('product_p', {
   title: '产品收入',
   description: '原生产品收入、全年或年初至今合计，占同期总营收比例及同比、环比增速。部分期间单列的产品仅合计已列收入。余额（其他、差额）和多品牌合计不是单个产品，不列在这里，仍计入分组合计。',
   inputs: ['product_metrics'],
-  fn: (rows) => rows.filter((r) => r.product != null && r.kind !== 'residual' && r.kind !== 'brand_group'),
+  fn: (rows) => rows.filter((r) => r.product != null && r.item_kind !== 'residual' && r.item_kind !== 'brand_group'),
 });
 
 // 倒算的余额、合计、“其他”不是产品，不当作“主要收入项”
@@ -225,7 +226,7 @@ dash.calc('mix_p', {
     return [...by].map(([period, here]) => {
       const { kind, revenue } = here[0];
       const focus = lilly ? here.filter((r) => tirz.includes(r.product)) :
-        here.filter((r) => !(r.kind ? r.kind === 'residual' || r.kind === 'brand_group' : RESIDUAL.test(r.product))).sort((a, b) => b.total - a.total).slice(0, 1);
+        here.filter((r) => !(r.item_kind ? r.item_kind === 'residual' || r.item_kind === 'brand_group' : RESIDUAL.test(r.product))).sort((a, b) => b.total - a.total).slice(0, 1);
       const total = focus.length ? focus.reduce((v, r) => v + r.total, 0) : null;
       const us = here.every((r) => r.us != null) ? here.reduce((v, r) => v + r.us, 0) : usRev.get(period);
       const ratio = (v) => (v == null || !(revenue > 0) ? null : Math.round(v / revenue * 10000) / 10000);

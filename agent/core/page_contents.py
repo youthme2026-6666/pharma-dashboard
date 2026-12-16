@@ -34,35 +34,56 @@ def token(draw, k=None):
 
 
 class _Scan(HTMLParser):
-    """模板里的块（不在别的块里、带 id 的 header/section/article/details）和每个块里的 data-draw、data-co。"""
+    """模板里的块（不在别的块里、带 id 的 header/section/article/details）和每个块里的 data-draw、data-co。
+
+    板块容器 <section class="ly-section" id="sec-…"> 不算块：里面的块照常认，并记下每个块放在哪个板块（placed）、
+    板块标题 <h2 class="ly-section-title"> 的文字（titles）。"""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.stack, self.blocks, self.draws, self.cos = [], [], [], []
+        self.sections, self.placed, self.titles, self._title = [], {}, {}, None
 
     def _block(self):
-        return next((b for _, b in reversed(self.stack) if b), None)
+        return next((b for _, b, _ in reversed(self.stack) if b), None)
+
+    def _section(self):
+        return next((x for _, _, x in reversed(self.stack) if x), None)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         outer = self._block()
-        bid = a.get("id") if tag in BLOCK_TAGS and a.get("id") and outer is None else None
+        cls = (a.get("class") or "").split()
+        sec = a.get("id") if tag == "section" and "ly-section" in cls and a.get("id") and outer is None else None
+        if sec:
+            self.sections.append(sec)
+        if tag == "h2" and "ly-section-title" in cls and self._section():
+            self._title = [self._section(), ""]
+        bid = a.get("id") if not sec and tag in BLOCK_TAGS and a.get("id") and outer is None else None
         if bid:
             self.blocks.append((bid, a.get("data-co")))
+            self.placed[bid] = self._section()
         here = bid or outer
         if "data-draw" in a:
             self.draws.append((here, token(a["data-draw"], a.get("data-k"))))
         if "data-co" in a and not bid:
             self.cos.append((here, a["data-co"]))
         if tag not in VOID:
-            self.stack.append((tag, bid))
+            self.stack.append((tag, bid, sec))
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
         if tag not in VOID:
             self.stack.pop()
 
+    def handle_data(self, data):
+        if self._title:
+            self._title[1] += data
+
     def handle_endtag(self, tag):
+        if tag == "h2" and self._title:
+            self.titles[self._title[0]] = " ".join(self._title[1].split())
+            self._title = None
         for i in range(len(self.stack) - 1, -1, -1):
             if self.stack[i][0] == tag:
                 del self.stack[i:]
@@ -213,6 +234,22 @@ def problems(reg, html, extra_tokens=()):
     for bid, co in s.blocks:
         if bid in cards and (cards[bid].get("co") or None) != co:
             out.append("模块 %s 的 data-co：模板是 %r，清单是 %r" % (bid, co, cards[bid].get("co")))
+
+    # 1b. 板块：模板里的板块容器（<section class="ly-section" id="sec-…">）和清单的 sections 一一对应、标题一致，
+    #     每个模块放在清单写的板块里，不是模块的（页头、期间、核心指标、说明）放在板块外
+    want = ["sec-" + x["id"] for x in reg.get("sections", [])]
+    if s.sections != want:
+        out.append("模板里的板块和清单不一致：模板 %s，清单 %s" % (" ".join(s.sections) or "（没有）", " ".join(want)))
+    for x in reg.get("sections", []):
+        got = s.titles.get("sec-" + x["id"])
+        if got is not None and got != "%s %s" % (x["name"], x.get("en", "")):
+            out.append("板块 sec-%s 的标题：模板是“%s”，清单是“%s %s”" % (x["id"], got, x["name"], x.get("en", "")))
+    for bid, _ in s.blocks:
+        if bid not in cards:
+            continue
+        got, need = s.placed.get(bid), ("sec-" + cards[bid]["section"]) if cards[bid].get("section") else None
+        if got != need:
+            out.append("模块 %s 在模板里放在 %s，清单写的是 %s" % (bid, got or "板块外", need or "板块外"))
 
     # 2. 模块里的每个 data-co 都要登记；登记了的要在模板里
     seen_co = {}

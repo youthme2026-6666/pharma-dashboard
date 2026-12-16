@@ -60,13 +60,21 @@ class CatchesPastProblems(unittest.TestCase):
         self.assertTrue(self.found(pc.problems(self.reg, html), "growthRevenue", "没有登记"))
 
     def test_same_view_registered_twice(self):
-        # 产品版图下面的全表，和收入构成的产品列表是同一个量、同一粒度
+        # 产品版图下面的全表，和产品版图本身是同一个量、同一粒度
         reg = copy.deepcopy(self.reg)
         tree = next(c for c in reg["cards"] if c["id"] == "tree")
         tree["items"].append({"id": "tree.table", "name": "产品金额表", "role": "primary", "measure": "营收",
                               "grain": ["当期×产品"], "form": "table", "draws": ["treetable"]})
         html = inject(self.html, "tree", '<table data-draw="treetable"></table>')
-        self.assertTrue(self.found(pc.problems(reg, html), "已经在 mix.composition", "tree.table"))
+        self.assertTrue(self.found(pc.problems(reg, html), "已经在 tree.map", "tree.table"))
+
+    def test_product_tab_back_in_mix(self):
+        # 收入构成加回“产品”页签：当期各产品已经在产品版图，而且产品只能放在「产品」板块
+        reg = copy.deepcopy(self.reg)
+        next(it for _, it in pc.items(reg) if it["id"] == "mix.composition")["grain"].append("当期×产品")
+        probs = pc.problems(reg, self.html)
+        self.assertTrue(self.found(probs, "已经在 mix.composition", "tree.map") or self.found(probs, "已经在 tree.map", "mix.composition"), probs)
+        self.assertTrue(self.found(probs, "mix.composition", "只能放在「产品」板块"), probs)
 
     def test_new_card_must_be_registered(self):
         # “财报导航”卡片
@@ -80,10 +88,12 @@ class CatchesPastProblems(unittest.TestCase):
         self.assertTrue(self.found(pc.problems(self.reg, html), "data-co=nca", "没有登记"))
 
     def test_only_one_summary(self):
-        # 页头的资金摘要
+        # 页头的产品摘要句加上资金摘要句（2026-12-15 起页头一句摘要都不放）
         reg = copy.deepcopy(self.reg)
         head = reg["cards"][0]["items"]
-        head.append(dict(next(it for it in head if it["role"] == "summary"), id="overview.fund_take", draws=[]))
+        take = {"id": "overview.take", "name": "摘要句", "role": "summary", "of": "tree.map", "measure": "营收",
+                "grain": ["当期"], "form": "text", "draws": []}
+        head += [take, dict(take, id="overview.fund_take")]
         self.assertTrue(self.found(pc.problems(reg, self.html), "摘要最多一条"))
 
     def test_registered_but_missing(self):
@@ -97,9 +107,11 @@ class CatchesPastProblems(unittest.TestCase):
         self.assertTrue(self.found(pc.problems(reg, self.html), "已经清掉了"))
 
     def test_no_escape_for_new_duplicates(self):
-        # 不再有“保留”“待定”这种例外：新的重复只能去掉
+        # 不再有“保留”“待定”这种例外：各地区增长拆分又写上各地区营收，就是重复，只能去掉
         reg = copy.deepcopy(self.reg)
-        reg["debts"] = [d for d in reg["debts"] if d["items"] != ["growth.regions", "mix.composition"]]
+        regions = next(it for _, it in pc.items(reg) if it["id"] == "growth.regions")
+        regions["also"] = [["营收", "当期×地区"]]
+        regions["overlaps"] = ["mix.composition"]
         self.assertTrue(self.found(pc.problems(reg, self.html), "已经在 mix.composition", "growth.regions"))
 
     def test_sparkline_counts_as_trend(self):
@@ -122,9 +134,26 @@ class CatchesPastProblems(unittest.TestCase):
 
     def test_section_order(self):
         # 「产品」板块（第 4 步挪完以后）不能再插回公司营收和利润中间
+        a = self.html.index('  <section class="ly-section" id="sec-products"')
+        b = self.html.index('  <section class="ly-section" id="sec-events"')
+        moved = self.html[:a] + self.html[b:]
+        k = moved.index('  <section class="ly-section" id="sec-profit"')
+        moved = moved[:k] + self.html[a:b] + moved[k:]
+        probs = pc.problems(self.reg, moved)
+        self.assertTrue(self.found(probs, "「产品」板块", "不在该在的位置"), probs)
+        self.assertTrue(self.found(probs, "模板里的板块和清单不一致"), probs)
+
+    def test_module_in_its_section(self):
+        # 模块放在清单写的板块里：清单把现金与资金写进「股价与估值」，模板里它在「资产负债与现金」
         reg = copy.deepcopy(self.reg)
-        reg["debts"] = [d for d in reg["debts"] if d["rule"] != "板块顺序"]
-        self.assertTrue(self.found(pc.problems(reg, self.html), "「产品」板块", "不在该在的位置"))
+        next(c for c in reg["cards"] if c["id"] == "funds")["section"] = "market"
+        probs = pc.problems(reg, self.html)
+        self.assertTrue(self.found(probs, "模块 funds 在模板里放在 sec-balance", "sec-market"), probs)
+
+    def test_section_title_matches(self):
+        html = self.html.replace('id="sec-products-title">产品 <span class="ly-en">Products</span>',
+                                 'id="sec-products-title">产品线 <span class="ly-en">Products</span>', 1)
+        self.assertTrue(self.found(pc.problems(self.reg, html), "sec-products", "产品线"))
 
     def test_every_module_has_a_section(self):
         reg = copy.deepcopy(self.reg)
@@ -132,16 +161,24 @@ class CatchesPastProblems(unittest.TestCase):
         self.assertTrue(self.found(pc.problems(reg, self.html), "market", "属于哪个板块"))
 
     def test_source_default_not_already_drawn(self):
-        # 资产负债表科目下钻的快捷按钮加上营收：营收走势已经在收入趋势
+        # 资产负债科目下钻的快捷按钮加上营收：营收走势已经在收入趋势
         reg = copy.deepcopy(self.reg)
-        next(it for _, it in pc.items(reg) if it["id"] == "balance_statement.table")["shortcuts"].append("营收")
+        next(it for _, it in pc.items(reg) if it["id"] == "balance_trend.items")["shortcuts"].append("营收")
         probs = pc.problems(reg, self.html)
-        self.assertTrue(self.found(probs, "balance_statement.table", "营收", "trend.chart"), probs)
+        self.assertTrue(self.found(probs, "balance_trend.items", "营收", "trend.chart"), probs)
+        # 利润表默认显示净利润：净利润的走势已经在核心指标的小折线里
+        reg = copy.deepcopy(self.reg)
+        next(it for _, it in pc.items(reg) if it["id"] == "statement.table")["default"] = "净利润"
+        probs = pc.problems(reg, self.html)
+        self.assertTrue(self.found(probs, "statement.table", "净利润", "kpis.net_income"), probs)
 
     def test_source_offers_no_products(self):
         reg = copy.deepcopy(self.reg)
-        next(it for _, it in pc.items(reg) if it["id"] == "balance_statement.table")["offers"].append("产品")
-        self.assertTrue(self.found(pc.problems(reg, self.html), "balance_statement.table", "选项里有 产品"))
+        next(it for _, it in pc.items(reg) if it["id"] == "balance_trend.items")["offers"].append("产品")
+        self.assertTrue(self.found(pc.problems(reg, self.html), "balance_trend.items", "选项里有 产品"))
+        reg = copy.deepcopy(self.reg)
+        next(it for _, it in pc.items(reg) if it["id"] == "statement.table")["offers"] += ["营收分组", "产品"]
+        self.assertTrue(self.found(pc.problems(reg, self.html), "statement.table", "选项里有 产品、营收分组"))
 
     def test_control_shows_no_numbers(self):
         reg = copy.deepcopy(self.reg)
