@@ -429,6 +429,29 @@ class TestGroupHarmonize(unittest.TestCase):
         self.assertEqual(sorted(r["member"] for r in rows), ["XA", "Xa"])
 
 
+class TestSwappedLabels(unittest.TestCase):
+    """同一期两个成员的英文名互换（sec.fix_swapped_labels）：薛定谔 2026 年第 1、2 季的 10-Q 把 EMEA、APAC 标反了。"""
+
+    @staticmethod
+    def rows(names_by_period):
+        return [{"fiscal_year": fy, "fiscal_period": fp, "axis": "geography", "member": m, "name_en": n}
+                for (fy, fp), names in names_by_period for m, n in names.items()]
+
+    def test_swap_is_undone(self):
+        ok = {"APAC": "APAC", "EMEA": "EMEA", "US": "United States"}
+        rows = self.rows([(("2025", "Q3"), ok), (("2025", "FY"), ok), (("2026", "Q1"), {"APAC": "EMEA", "EMEA": "APAC", "US": "United States"}),
+                          (("2026", "Q3"), ok)])
+        got = A.fix_swapped_labels(rows)
+        self.assertEqual(sorted(x[2] for x in got), ["APAC", "EMEA"])
+        self.assertTrue(all(r["name_en"] == r["member"] or r["member"] == "US" for r in rows))
+
+    def test_plain_rename_kept(self):
+        # 只有一个成员换了叫法，或换成的名字没人用：不动
+        rows = self.rows([(("2025", "Q3"), {"A": "Alpha", "B": "Beta"}), (("2025", "FY"), {"A": "Alpha", "B": "Beta"}),
+                          (("2026", "Q1"), {"A": "Beta", "B": "Beta"}), (("2026", "Q2"), {"A": "Gamma", "B": "Beta"})])
+        self.assertEqual(A.fix_swapped_labels(rows), [])
+
+
 class TestMemberRenames(unittest.TestCase):
     """成员改科目名（sec.member_renames / apply_renames）：Ionis 把 Eplontersen 改成 WAINUA、改正拼错的 WainusRoyalties。"""
 
