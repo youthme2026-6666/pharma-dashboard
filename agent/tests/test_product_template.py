@@ -43,8 +43,15 @@ class ProductTemplate(unittest.TestCase):
         self.assertEqual(page["profile"]["product_periods"], ["2025"])
         self.assertEqual({r["quarter"] for r in page["rows"]["product_revenue"]}, {"2025"})
         self.assertNotIn('data-param="hg" data-value="q"', body)
-        for draw in ("mixdonut", "mixlist", "heat", "tree", "pchart", "productperiod"):
+        for draw in ("heat", "tree"):
             self.assertIn('data-draw="%s"' % draw, body)
+        # 全页一个期间：产品没有自己的期间下拉；只有合计、没有美国 / 国际拆分时不画产品走势（就是热力图里那一行）。
+        # 两个产品在同一个分组：分组就是营收合计，公司营收板块没有可拆的，不生成收入构成（当期各产品在产品版图）
+        for draw in ("productperiod", "pchart"):
+            self.assertNotIn('data-draw="%s"' % draw, body)
+        self.assertNotIn('id="mix"', body)
+        self.assertIsNone(page["subs"].get("cv-area"))
+        self.assertIn("营收合计", page["subs"]["tv-area"])
 
     def test_period_specific_denominator(self):
         page, _ = self.page([record("H1", "A", 65), record("FY", "A", 110)])
@@ -115,6 +122,12 @@ assert.equal(lookup(gaps,'2025').total,15);
 assert.equal(lookup(gaps,'2025').yoy,null);
 assert.equal(lookup(gaps,'2024Q3').qoq,null);
 assert.equal(fn.product_p(fn.product_metrics([{...r('2024Q1',6),placeholder:true}],[])).length,0);
+// 收入项的类型（segments.csv 的 kind）放在 item_kind；kind 是频率，热力图、产品走势、期间切换都按它筛
+const typed = fn.product_p(fn.product_metrics([{...r('2025Q1',5),kind:'product',scheme:'s1'},
+  {...r('2025Q1',95,'Other'),kind:'residual',scheme:'s1'}],[]));
+assert.equal(typed.length,1);
+assert.equal(typed[0].kind,'q');
+assert.equal(typed[0].item_kind,'product');
 """
         subprocess.run(["node", "-e", js], cwd=ROOT, check=True)
 

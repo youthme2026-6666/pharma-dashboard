@@ -22,15 +22,6 @@ class FundsPage(unittest.TestCase):
         rows = {"funding": [{"mcap": 1.0, "self_funded": True}], "cash_flow": [{"quarter": "2026Q3"}]}
         self.assertEqual(FD.drops(rows), {"fd-burn": None, "fd-runway": None, "fd-tier": None, "miss-mk": None, "miss-cf": None})
 
-    def test_arrange(self):
-        body = ('<section class="ly-kpis" id="kpis"><div></div></section>\n\n<article class="ly-card" id="trend"></article>\n'
-                '  <article class="ly-card" id="funds" data-co="funds"><p>x</p></article>\n<article class="ly-card" id="market"></article>')
-        moved = FD.arrange(body, {"funding": [{"self_funded": False}]})
-        self.assertLess(moved.index('id="funds"'), moved.index('id="trend"'))       # 还在消耗现金：资金挪到核心指标后面
-        self.assertEqual(moved.count('id="funds"'), 1)
-        self.assertEqual(FD.arrange(body, {"funding": [{"self_funded": True}]}), body)
-        self.assertEqual(FD.arrange(body, {}), body)
-
     def test_rows(self):
         f = {"id": "X", "source_kind": "SEC 10-Q / 10-K", "risk": "留意", "risk_why": "w", "dilution_1y": 3.0, "flags": ["a", "b"],
              "metrics": {"asof": "2026-09-30", "currency": "USD", "liquidity": 600.0, "debt": 100.0, "burn_q": 20.0, "burn_4q": 25.0,

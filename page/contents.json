@@ -42,7 +42,7 @@
   "conditions": {
     "总有": "每家公司都有",
     "有营收": "最近四期利润表里有正营收（pagedata.card_subs 的 has_revenue）",
-    "有收入构成": "有任一维度的收入拆分（has_mix）",
+    "有收入构成": "公司自己的口径里有收入拆分：分部、地区，或两个以上的产品分组（has_mix；只有一个分组时它就是营收合计）",
     "有价量拆分": "有价格、汇率、销量拆分（has_prv）",
     "有产品收入": "有分产品收入（has_products）",
     "有现金流量表": "有现金流量表数据（funds.drops 看 cash_flow）",
@@ -79,11 +79,24 @@
       "section": null,
       "co": null,
       "when": "总有",
-      "purpose": "公司名、期间选择和一句话摘要。不复述核心指标，也不放资金摘要。",
-      "co_keys": {"eyebrow": "公司名与代码", "title": "页面标题", "take": "一句话摘要（含期间）", "focus": "摘要里的主要收入项", "latest-btn": "回到最新一期", "range-note": "数据范围"},
+      "purpose": "公司名和数据范围。不放摘要句：当期最大收入项在收入构成和产品版图里。期间选择在下面的期间条。",
+      "co_keys": {"eyebrow": "公司名与代码", "title": "页面标题", "range-note": "数据范围"},
       "items": [
-        {"id": "overview.period", "name": "期间选择与期间标签", "role": "control", "form": "control", "data": ["kpi"], "draws": ["ysel", "psel", "qtext.sel", "qtext.range"]},
-        {"id": "overview.take", "name": "一句话摘要", "role": "summary", "of": "mix.composition", "measure": "营收", "grain": ["当期×产品"], "form": "text", "unit": "%", "data": ["mix_p 的主要收入项与占比"], "draws": ["mixnum.tirz_share", "mixname", "mixnum.focus_share"], "co": "take", "when": "有产品收入", "note": "只复述当期主要收入项占总营收的比例；余额项不当主要收入项"}
+        {"id": "overview.period", "name": "数据范围", "role": "control", "form": "control", "data": ["kpi"], "draws": ["qtext.range"]}
+      ]
+    },
+    {
+      "id": "periodbar",
+      "name": "期间选择",
+      "en": "Period",
+      "module": false,
+      "section": null,
+      "co": null,
+      "when": "总有",
+      "purpose": "全页只有这一组期间选择，往下滚时吸顶；各模块都按这里的期间显示，没有这一期数据的模块写明显示哪一期（docs/page-design.md B）。",
+      "co_keys": {"latest-btn": "回到最新一期"},
+      "items": [
+        {"id": "periodbar.period", "name": "年份与期间", "role": "control", "form": "control", "data": ["kpi"], "draws": ["ysel", "psel"]}
       ]
     },
     {
@@ -114,10 +127,10 @@
       "section": "revenue",
       "co": "trend-card",
       "when": "有营收",
-      "co_keys": {"tv-seg": "维度切换", "tv-area": "按治疗领域", "tv-product": "按产品", "tv-segment": "按分部", "tv-region": "按地区", "tg-q": "季度 / 年度", "trend-note": "说明"},
+      "co_keys": {"tv-seg": "维度切换", "tv-area": "按治疗领域", "tv-segment": "按分部", "tv-region": "按地区", "tg-q": "季度 / 年度", "trend-note": "说明"},
       "items": [
         {"id": "trend.legend", "name": "图例", "role": "control", "form": "control", "draws": ["trendlegend"]},
-        {"id": "trend.chart", "name": "营收走势", "role": "primary", "measure": "营收", "grain": ["逐期", "逐期×分部", "逐期×治疗领域", "逐期×产品", "逐期×地区"], "form": "trend", "unit": "亿{币种}", "data": ["kpi", "按维度的收入数据集（产品维度用 product_p）", "events"], "draws": ["trend"], "note": "可切同比变化，可叠加营业利润率折线，标出事件"}
+        {"id": "trend.chart", "name": "营收走势", "role": "primary", "measure": "营收", "grain": ["逐期", "逐期×分部", "逐期×治疗领域", "逐期×地区"], "form": "trend", "unit": "亿{币种}", "data": ["kpi", "按维度的收入数据集", "events"], "draws": ["trend"], "note": "可切同比变化，标出事件；营业利润率的走势在核心指标的小折线里"}
       ]
     },
     {
@@ -128,11 +141,11 @@
       "section": "revenue",
       "co": "mix-card",
       "when": "有收入构成",
-      "co_keys": {"mix-ctrl": "维度切换", "cv-area": "按治疗领域", "cv-product": "按产品", "cv-segment": "按分部", "cv-region": "按地区", "mix": "构成图与列表", "segments-link": "原始拆分表"},
+      "co_keys": {"mix-ctrl": "维度切换", "cv-area": "按治疗领域", "cv-segment": "按分部", "cv-region": "按地区", "mix": "构成图与列表", "segments-link": "原始拆分表"},
       "items": [
         {"id": "mix.period", "name": "期间标签", "role": "control", "form": "control", "draws": ["mixperiod"]},
-        {"id": "mix.composition", "name": "收入构成", "role": "primary", "measure": "营收", "grain": ["当期×分部", "当期×治疗领域", "当期×产品", "当期×地区"], "form": "composition", "unit": "亿{币种}、%", "data": ["mix_p 的金额、占比、同比"], "draws": ["mixdonut", "mixlist"], "note": "产品列表是全页唯一的逐项金额表；点产品行打开产品详情"},
-        {"id": "mix.reported", "name": "原始拆分表", "role": "source", "measure": "营收", "grain": ["逐期×公司披露的拆分科目"], "form": "table", "unit": "百万{币种}", "data": ["filings 里的收入拆分原表"], "draws": ["filings"], "co": "segments-link"}
+        {"id": "mix.composition", "name": "收入构成", "role": "primary", "measure": "营收", "grain": ["当期×分部", "当期×治疗领域", "当期×地区"], "form": "composition", "unit": "亿{币种}、%", "data": ["mix_p 的金额、占比、同比"], "draws": ["mixdonut", "mixlist"], "note": "按公司自己的口径（分部、领域、地区）拆；产品在「产品」板块"},
+        {"id": "mix.reported", "name": "原始拆分表", "role": "source", "measure": "营收", "grain": ["逐期×公司披露的分部、地区"], "form": "table", "unit": "百万{币种}", "data": ["filings 里的收入拆分原表"], "draws": ["filings"], "co": "segments-link", "shortcuts": [], "offers": ["公司披露的分部", "公司披露的地区"], "note": "默认不选科目：分部、地区的走势在收入趋势；分产品的原表在「产品热力图」"}
       ]
     },
     {
@@ -147,53 +160,7 @@
       "items": [
         {"id": "growth.ctrl", "name": "地区选择、图例、期间标签", "role": "control", "form": "control", "draws": ["rgsel", "swatch.0", "swatch.3", "swatch.6", "qtext.sel"]},
         {"id": "growth.series", "name": "逐期增长拆分", "role": "primary", "measure": "营收变动拆分", "grain": ["逐期"], "form": "split", "unit": "百分点", "data": ["prv_p.volume", "prv_p.price", "prv_p.rate", "prv_p.total_change"], "draws": ["prv"], "note": "所选地区"},
-        {"id": "growth.regions", "name": "各地区增长拆分", "role": "primary", "measure": "营收变动拆分", "grain": ["当期×地区"], "form": "split", "unit": "百分点、亿{币种}", "data": ["prv_p.revenue", "prv_p.volume", "prv_p.price", "prv_p.rate"], "draws": ["prvreg"], "also": [["营收", "当期×地区"]], "note": "每行写了该地区当期营收"}
-      ]
-    },
-    {
-      "id": "heat",
-      "name": "产品热力图",
-      "en": "Product heatmap",
-      "module": true,
-      "section": "products",
-      "co": "heat-card",
-      "when": "有产品收入",
-      "co_keys": {"heat-ctrl": "金额 / 同比切换", "hg-q": "季度 / 年度", "heat": "热力图", "heat-note": "说明"},
-      "items": [
-        {"id": "heat.info", "name": "说明与产品期间", "role": "note", "form": "text", "draws": ["heatinfo", "productperiod", "productnote"]},
-        {"id": "heat.grid", "name": "产品×期间", "role": "primary", "measure": "营收", "grain": ["逐期×产品"], "form": "heatmap", "unit": "亿{币种}、%", "data": ["product_p.total", "product_p.yoy"], "draws": ["heat"]}
-      ]
-    },
-    {
-      "id": "tree",
-      "name": "产品版图",
-      "en": "Product map",
-      "module": true,
-      "section": "products",
-      "co": "tree-card",
-      "when": "有产品收入",
-      "co_keys": {"products": "说明", "area-word": "领域的叫法"},
-      "items": [
-        {"id": "tree.ctrl", "name": "期间标签、领域筛选", "role": "control", "form": "control", "draws": ["pperiod", "productperiod"]},
-        {"id": "tree.area_filter", "name": "领域筛选", "role": "control", "form": "control", "draws": ["maparea"], "shows": [["营收", "当期×治疗领域"]], "note": "下拉选项写了各领域当期合计"},
-        {"id": "tree.map", "name": "产品版图", "role": "primary", "measure": "营收", "grain": ["当期×产品"], "form": "treemap", "unit": "亿{币种}", "data": ["product_p.total", "product_p.area"], "draws": ["tree"], "note": "按治疗领域分组，面积是当期收入；点方块打开产品详情"}
-      ]
-    },
-    {
-      "id": "product",
-      "name": "产品详情",
-      "en": "Product detail",
-      "module": true,
-      "section": "products",
-      "co": "product-card",
-      "when": "有产品收入",
-      "co_keys": {"p-heading": "标题", "p-pill": "期间标签", "product-detail": "详情主体", "p-split": "美国 / 海外拆分", "p-us": "美国", "p-intl": "海外"},
-      "items": [
-        {"id": "product.labels", "name": "产品名、领域、期间、图例", "role": "control", "form": "control", "draws": ["pname", "parea", "pperiod", "swatch.0", "swatch.2"]},
-        {"id": "product.notes", "name": "覆盖说明", "role": "note", "form": "text", "draws": ["pcoverage", "pwhole"]},
-        {"id": "product.figures", "name": "选中产品的当期数", "role": "detail", "of": "mix.composition", "measure": "营收", "grain": ["选中产品·当期"], "form": "figures", "unit": "亿{币种}、%", "data": ["product_p.total", "product_p.yoy", "product_p.share", "product_p.us", "product_p.intl"], "draws": ["pnum.total_yi", "pnum.yoy", "pnum.share", "pnum.us", "pnum.intl"]},
-        {"id": "product.chart", "name": "选中产品走势（美国 / 海外）", "role": "primary", "measure": "营收", "grain": ["逐期×产品×美国/海外"], "form": "trend", "unit": "亿{币种}", "data": ["product_p.us", "product_p.intl", "events"], "draws": ["pchart"]},
-        {"id": "product.events", "name": "相关事件", "role": "detail", "of": "events.list", "measure": "事件", "grain": ["选中产品"], "form": "list", "data": ["events"], "draws": ["pevents"], "note": "最近 5 条"}
+        {"id": "growth.regions", "name": "各地区增长拆分", "role": "primary", "measure": "营收变动拆分", "grain": ["当期×地区"], "form": "split", "unit": "百分点", "data": ["prv_p.volume", "prv_p.price", "prv_p.rate"], "draws": ["prvreg"], "note": "只画变动拆分；各地区营收额在「收入构成 · 地区」"}
       ]
     },
     {
@@ -222,7 +189,7 @@
       "co_keys": {"stmt-note": "说明"},
       "items": [
         {"id": "statement.download", "name": "下载", "role": "control", "form": "control", "draws": ["statementDownload"]},
-        {"id": "statement.table", "name": "利润表科目逐期", "role": "source", "measure": "利润表科目", "grain": ["逐期×科目"], "form": "table", "unit": "亿{币种}", "data": ["income_statement", "income_annual"], "draws": ["stmt"], "default": "净利润", "shortcuts": ["净利润", "营业利润", "研发投入", "营收"], "offers": ["利润表科目", "非 GAAP", "营收分组", "产品"]}
+        {"id": "statement.table", "name": "利润表科目逐期", "role": "source", "measure": "利润表科目", "grain": ["逐期×科目"], "form": "table", "unit": "亿{币种}", "data": ["income_statement", "income_annual"], "draws": ["stmt"], "default": "营业成本", "shortcuts": ["营业成本", "销售及管理费用", "营业利润", "所得税"], "offers": ["利润表科目", "非 GAAP"]}
       ]
     },
     {
@@ -248,8 +215,8 @@
     },
     {
       "id": "balance-trend",
-      "name": "资产负债结构趋势",
-      "en": "Balance sheet structure",
+      "name": "资产负债趋势",
+      "en": "Balance sheet trends",
       "module": true,
       "section": "balance",
       "co": null,
@@ -257,21 +224,9 @@
       "co_keys": {"bg-q": "季度 / 年度", "bst-note": "说明"},
       "items": [
         {"id": "balance_trend.legend", "name": "图例", "role": "control", "form": "control", "draws": ["bslegend"]},
-        {"id": "balance_trend.chart", "name": "资产负债结构走势", "role": "primary", "measure": "资产负债构成", "grain": ["逐期×科目分组"], "form": "trend", "unit": "亿{币种}、%", "data": ["bs_lines", "bs_kpi.liab_ratio"], "draws": ["bstrend"], "note": "资产或负债与权益分组堆叠，折线是资产负债率", "also": [["总资产", "逐期"], ["总负债", "逐期"], ["股东权益", "逐期"], ["资产负债率", "逐期"]]}
-      ]
-    },
-    {
-      "id": "balance-statement",
-      "name": "资产负债科目趋势",
-      "en": "Balance sheet trends",
-      "module": true,
-      "section": "balance",
-      "co": null,
-      "when": "总有",
-      "co_keys": {},
-      "items": [
-        {"id": "balance_statement.download", "name": "下载", "role": "control", "form": "control", "draws": ["statementDownload"]},
-        {"id": "balance_statement.table", "name": "资产负债表科目逐期", "role": "source", "measure": "资产负债表科目", "grain": ["逐期×科目"], "form": "table", "unit": "亿{币种}", "data": ["balance_sheet"], "draws": ["bsstmt"], "default": "总资产", "shortcuts": ["总资产", "总负债", "股东权益", "有息负债"], "offers": ["资产负债表科目", "负债分项"]}
+        {"id": "balance_trend.chart", "name": "资产负债结构走势", "role": "primary", "measure": "资产负债构成", "grain": ["逐期×科目分组"], "form": "trend", "unit": "亿{币种}、%", "data": ["bs_lines", "bs_kpi.liab_ratio"], "draws": ["bstrend"], "note": "资产或负债与权益分组堆叠，折线是资产负债率", "also": [["总资产", "逐期"], ["总负债", "逐期"], ["股东权益", "逐期"], ["资产负债率", "逐期"]]},
+        {"id": "balance_trend.download", "name": "下载", "role": "control", "form": "control", "draws": ["statementDownload"]},
+        {"id": "balance_trend.items", "name": "单个科目逐期（下钻）", "role": "source", "measure": "资产负债表科目", "grain": ["逐期×科目"], "form": "table", "unit": "亿{币种}", "data": ["balance_sheet"], "draws": ["bsstmt"], "shortcuts": [], "offers": ["资产负债表科目", "负债分项"], "note": "默认不选科目；资产、负债与权益各分组的走势在上面的结构图"}
       ]
     },
     {
@@ -303,7 +258,7 @@
       "section": "balance",
       "co": "funds",
       "when": "有资金数据",
-      "purpose": "公司还能撑多久：可用资金、消耗、跑道、净现金、稀释。不是自给的公司，这一块挪到核心指标后面。",
+      "purpose": "公司还能撑多久：可用资金、消耗、跑道、净现金、稀释。所有公司都放在「资产负债与现金」板块里。",
       "co_keys": {"fd-burn": "月消耗卡", "fd-runway": "现金跑道卡", "fd-tier": "分级卡", "fd-self": "自给时的一句话", "fd-avg": "说明里的平均口径（季报：近四季；半年报：最近两个半年）"},
       "items": [
         {"id": "funds.labels", "name": "截至日期、图例", "role": "control", "form": "control", "draws": ["fdasof", "fdlegend"]},
@@ -342,6 +297,53 @@
       ]
     },
     {
+      "id": "heat",
+      "name": "产品热力图",
+      "en": "Product heatmap",
+      "module": true,
+      "section": "products",
+      "co": "heat-card",
+      "when": "有产品收入",
+      "co_keys": {"heat-ctrl": "金额 / 同比切换", "hg-q": "季度 / 年度", "heat": "热力图", "heat-note": "说明", "product-raw": "原始拆分表（分产品）"},
+      "items": [
+        {"id": "heat.info", "name": "说明", "role": "note", "form": "text", "draws": ["heatinfo", "productnote"]},
+        {"id": "heat.grid", "name": "产品×期间", "role": "primary", "measure": "营收", "grain": ["逐期×产品"], "form": "heatmap", "unit": "亿{币种}、%", "data": ["product_p.total", "product_p.yoy"], "draws": ["heat"]},
+        {"id": "heat.reported", "name": "原始拆分表（分产品）", "role": "source", "measure": "营收", "grain": ["逐期×产品（原表）"], "form": "table", "unit": "百万{币种}", "data": ["filings 里的分产品收入原表"], "draws": ["pfilings"], "co": "product-raw", "shortcuts": [], "offers": ["产品"], "note": "默认不选产品：各产品的走势在热力图"}
+      ]
+    },
+    {
+      "id": "tree",
+      "name": "产品版图",
+      "en": "Product map",
+      "module": true,
+      "section": "products",
+      "co": "tree-card",
+      "when": "有产品收入",
+      "co_keys": {"products": "说明", "area-word": "领域的叫法"},
+      "items": [
+        {"id": "tree.ctrl", "name": "期间标签", "role": "control", "form": "control", "draws": ["pperiod"]},
+        {"id": "tree.area_filter", "name": "领域筛选", "role": "control", "form": "control", "draws": ["maparea"], "note": "只写领域名字；各领域合计在「收入构成 · 领域」"},
+        {"id": "tree.map", "name": "产品版图", "role": "primary", "measure": "营收", "grain": ["当期×产品"], "form": "treemap", "unit": "亿{币种}", "data": ["product_p.total", "product_p.area"], "draws": ["tree"], "note": "按治疗领域分组，面积是当期收入；点方块打开产品详情"}
+      ]
+    },
+    {
+      "id": "product",
+      "name": "产品详情",
+      "en": "Product detail",
+      "module": true,
+      "section": "products",
+      "co": "product-card",
+      "when": "有产品收入",
+      "co_keys": {"p-heading": "标题", "p-pill": "期间标签", "product-detail": "详情主体", "p-split": "美国 / 海外拆分", "p-us": "美国", "p-intl": "海外", "p-chart": "走势图（有美国 / 国际拆分才有）"},
+      "items": [
+        {"id": "product.labels", "name": "产品名、领域、期间、图例", "role": "control", "form": "control", "draws": ["pname", "parea", "pperiod", "swatch.0", "swatch.2"]},
+        {"id": "product.notes", "name": "覆盖说明", "role": "note", "form": "text", "draws": ["pcoverage", "pwhole"]},
+        {"id": "product.figures", "name": "选中产品的当期数", "role": "detail", "of": "tree.map", "measure": "营收", "grain": ["选中产品·当期"], "form": "figures", "unit": "亿{币种}、%", "data": ["product_p.total", "product_p.yoy", "product_p.share", "product_p.us", "product_p.intl"], "draws": ["pnum.total_yi", "pnum.yoy", "pnum.share", "pnum.us", "pnum.intl"]},
+        {"id": "product.chart", "name": "选中产品走势（美国 / 海外）", "role": "primary", "measure": "营收", "grain": ["逐期×产品×美国/海外"], "form": "trend", "unit": "亿{币种}", "data": ["product_p.us", "product_p.intl", "events"], "draws": ["pchart"], "note": "只在有美国 / 国际拆分时画；只有合计的产品写一句“见产品热力图里这一行”"},
+        {"id": "product.events", "name": "相关事件", "role": "detail", "of": "events.list", "measure": "事件", "grain": ["选中产品"], "form": "list", "data": ["events"], "draws": ["pevents"], "note": "最近 5 条"}
+      ]
+    },
+    {
       "id": "events",
       "name": "关键事件",
       "en": "Key events",
@@ -370,16 +372,6 @@
     }
   ],
   "debts": [
-    {"rule": "板块顺序", "items": ["heat", "tree", "product"], "on": "products", "fix": "第 4 步：「产品」板块挪到「股价与估值」后面"},
-    {"rule": "板块", "items": ["trend.chart"], "on": "逐期×产品", "fix": "第 4 步：收入趋势去掉“按产品”，产品×期间只在产品热力图"},
-    {"rule": "板块", "items": ["mix.composition"], "on": "当期×产品", "fix": "第 4 步：收入构成去掉“产品”页签，当期各产品只在产品板块"},
-    {"rule": "重复", "items": ["heat.grid", "trend.chart"], "on": "营收 · 逐期×产品", "fix": "第 4 步：同上，收入趋势去掉“按产品”"},
-    {"rule": "重复", "items": ["mix.composition", "tree.map"], "on": "营收 · 当期×产品", "fix": "第 4 步：同上，收入构成去掉“产品”页签"},
-    {"rule": "重复", "items": ["growth.regions", "mix.composition"], "on": "营收 · 当期×地区", "fix": "第 4 步：各地区增长拆分不再写该地区营收"},
-    {"rule": "下钻默认", "items": ["statement.table"], "on": "净利润、研发投入、营收", "fix": "第 4 步：利润表默认和快捷按钮换成核心指标、收入趋势没画的科目"},
-    {"rule": "下钻选项", "items": ["statement.table"], "on": "产品、营收分组", "fix": "第 4 步：利润表“更多科目”去掉产品和营收分组"},
-    {"rule": "下钻默认", "items": ["balance_statement.table"], "on": "总负债、总资产、股东权益", "fix": "第 4 步：资产负债结构趋势和科目趋势合成一个模块，科目只作下钻"},
-    {"rule": "控件带数", "items": ["tree.area_filter"], "on": "营收 · 当期×治疗领域", "fix": "第 4 步：领域下拉只写名字"},
     {"rule": "条件未实现", "items": ["kpis.acquired_iprd"], "on": "有外购在研", "fix": "第 4 步：没有外购在研的公司删掉这行"},
     {"rule": "条件未实现", "items": ["flow.iprd_note"], "on": "有外购在研", "fix": "第 4 步：没有外购在研的公司删掉这句"},
     {"rule": "条件未实现", "items": ["market.shares_note"], "on": "美股季报", "fix": "第 4 步：非美股季报公司删掉这句"}

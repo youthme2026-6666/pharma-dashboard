@@ -139,7 +139,7 @@ class TestPageData(unittest.TestCase):
         self.assertIn("示例制药财务看板", body)
         self.assertNotIn('data-co="growth"', body)                      # 没有价格/销量拆分，整块删掉
         self.assertNotIn('data-co="eps-ng"', body)
-        self.assertIn('data-draw="mixname"', body)
+        self.assertNotIn('class="ly-take"', body)                       # 页头不再有“当期主要收入项占比”
         for param in ("tg", "hg", "bg"):                                 # 收入趋势、产品热力图、资产负债结构趋势都能切季度 / 年度
             self.assertIn('data-param="%s" data-value="y">年度</button>' % param, body)
         self.assertEqual(body.count("<article"), body.count("</article>"))
@@ -172,7 +172,7 @@ class TestPageData(unittest.TestCase):
         self.assertEqual(p["replace"], [("美元", "元")])
         self.assertEqual({r["product"] for r in p["rows"]["product_revenue"]}, {"营收合计"})   # 趋势图画总营收
         # 没有数据的模块整卡删掉（不再放“暂未收录”的空卡片）；卡片里的替换项随卡片一起去掉
-        for key in ("mix-card", "heat-card", "tree-card", "product-card", "take", "tv-seg"):
+        for key in ("mix-card", "heat-card", "tree-card", "product-card", "tv-seg"):
             self.assertIsNone(p["subs"][key], key)
         for key in ("mix", "heat", "products", "focus"):
             self.assertNotIn(key, p["subs"])
@@ -232,9 +232,9 @@ class SourceAndCards(unittest.TestCase):
         self.assertEqual(PD._source_key(co, "/nonexistent/data/x", release), "sec_release")
 
     def test_no_revenue_company(self):
-        subs = {"tv-seg": None, "trend-note": "x", "mix": None, "focus": None, "products": None, "heat": None}
+        subs = {"tv-seg": None, "trend-note": "x", "mix": None, "products": None, "heat": None}
         out = PD.card_subs(has_revenue=False, has_products=False, has_mix=False, has_prv=False, subs=subs)
-        for k in ("trend-card", "flow-card", "mix-card", "heat-card", "tree-card", "product-card", "growth-card", "take", "kpi-rev", "kpi-gross", "kpi-op"):
+        for k in ("trend-card", "flow-card", "mix-card", "heat-card", "tree-card", "product-card", "growth-card", "kpi-rev", "kpi-gross", "kpi-op"):
             self.assertIsNone(out[k], k)
         self.assertIn('data-k="rnd_yi"', out["kpi-rnd"])
         self.assertEqual(subs, {})      # 被删卡片里的替换项先去掉，apply_subs 才不会找不到元素

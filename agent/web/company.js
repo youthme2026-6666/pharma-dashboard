@@ -13,11 +13,12 @@
   const reportSections = new Map([
     ['income','statement'], ['balance','balance-statement'], ['cashflow','cashflow']
   ]);
+  // 原始拆分表：分部、地区在「收入构成」卡片底部，产品在「产品热力图」卡片底部
+  const rawCard = {segment: 'mix', geography: 'mix', product: 'heat'};
   const focusSection = id => {
     const node = find(id);
     if (!node) return;
-    // 原始拆分表在「收入构成」卡片底部
-    if (id === 'mix' && ['product','segment','geography'].includes(dash.params().report)) {
+    if (rawCard[dash.params().report] === id) {
       const breakdown = node.querySelector('details.ly-breakdown');
       if (breakdown) breakdown.open = true;
     }
@@ -63,7 +64,7 @@
     const {view, report} = dash.params();
     if (view === 'products') return find('heat').scrollIntoView();
     // Old disclosures URLs used one shared card and a report tab.
-    if (view === 'filings') focusSection(reportSections.get(report) || 'mix');
+    if (view === 'filings') focusSection(reportSections.get(report) || rawCard[report] || 'mix');
     else if ([...reportSections.values()].includes(view)) focusSection(view);
   };
   requestAnimationFrame(followView);
