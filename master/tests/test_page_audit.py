@@ -143,6 +143,14 @@ class BlockingChecks(unittest.TestCase):
         p["emptyCharts"] = ["market:pxchart"]
         self.assertEqual(hits(p, "图框是空的（看得见、但什么都没画）"), ["market:pxchart"])
 
+    def test_mixed_minus_signs(self):
+        name = "同一模块负号两种写法（- 和 −）"
+        self.assertEqual(hits(good(), name), [])
+        ok = with_block(good(), "cashflow", "现金流量\n资本开支\n-6.67\n扣除股东回报后\n-32.5\n可用资金 − 有息负债 2.0\n同比 -7.3%")
+        self.assertEqual(hits(ok, name), [])
+        bad = with_block(good(), "cashflow", "现金流量\n资本开支\n−6.67\n扣除股东回报后\n-32.5")
+        self.assertEqual(len(hits(bad, name)), 1)
+
     def test_missing_price_chart_reported(self):
         p = good()
         p["priceChart"] = True
