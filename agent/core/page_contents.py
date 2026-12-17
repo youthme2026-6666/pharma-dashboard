@@ -345,6 +345,11 @@ def problems(reg, html, extra_tokens=()):
 PHARMA = {"big_pharma_us", "big_pharma_eu", "biotech_us", "china_innovative", "gene_rare", "rna", "cell_therapy"}
 
 
+def _net_debt(f):
+    from .funds import has_net_debt
+    return has_net_debt(f)
+
+
 def conditions_for(co, flags, fund_rows, source_key=None):
     """这家公司满足的出现条件（page/contents.json 的 conditions）。
 
@@ -360,6 +365,7 @@ def conditions_for(co, flags, fund_rows, source_key=None):
         "有现金流量表": bool(fund_rows and fund_rows.get("cash_flow")), "有资金数据": bool(f),
         "有市值": bool(f and f.get("mcap") is not None),
         "非自给": bool(f and not f.get("self_funded")), "自给": bool(f and f.get("self_funded")),
+        "有净负债": _net_debt(f),
         "有外购在研": flags.get("has_iprd"),
         "季度报告": flags.get("mode") == "q", "半年报告": flags.get("mode") == "h",
         "美股季报": src in ("sec", "lilly_deep"), "外国发行人": src in ("sec_foreign", "sec_foreign_us", "sec_release"),

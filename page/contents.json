@@ -37,7 +37,9 @@
     "table": {"zh": "原表", "rule": "科目×期间的表，按公司披露的原始科目。"},
     "list": {"zh": "列表", "rule": "逐条列出，带日期和原文链接。"},
     "text": {"zh": "文字", "rule": "句子或注释；提到别的模块用“见「模块名」”。"},
-    "control": {"zh": "控件", "rule": "选择器、图例、按钮、标签。"}
+    "control": {"zh": "控件", "rule": "选择器、图例、按钮、标签。"},
+    "bridge": {"zh": "桥图", "rule": "某一期从一个数一步步加减到另一个数（经营现金流 → 自由现金流 → 扣除股东回报后），每一步写金额；各项就是报表里这一期的数，不另算。"},
+    "timeline": {"zh": "时间条", "rule": "从报表日到某个终点的一条时间轴，标出今天、终点、公司指引和分级门槛。"}
   },
   "conditions": {
     "总有": "每家公司都有",
@@ -61,7 +63,8 @@
     "药企": "公司分类是药企（big_pharma_us、big_pharma_eu、biotech_us、china_innovative、gene_rare、rna、cell_therapy）",
     "器械": "公司分类是器械（devices）",
     "CRO与工具": "公司分类是 CRO、CDMO 与研发工具（supply_chain）",
-    "计算": "公司分类是计算与数据（computing）"
+    "计算": "公司分类是计算与数据（computing）",
+    "有净负债": "有息负债多于可用资金、近四季经营现金流为正（funds.has_net_debt：funding 的 net_cash < 0、cfo_4q > 0）"
   },
   "sections": [
     {"id": "revenue", "name": "公司营收", "en": "Revenue", "about": "营收，以及公司自己怎么拆：分部、业务线或治疗领域、地区、收入类型。不按产品拆。"},
@@ -241,12 +244,7 @@
       "co_keys": {},
       "items": [
         {"id": "cashflow.labels", "name": "期间标签、图例", "role": "control", "form": "control", "draws": ["cfperiod", "cflegend"]},
-        {"id": "cashflow.cfo", "name": "经营现金流", "role": "primary", "measure": "经营现金流", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.cfo"], "draws": ["cfnum.cfo", "cfdelta.cfo"]},
-        {"id": "cashflow.capex", "name": "资本开支", "role": "primary", "measure": "资本开支", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.capex"], "draws": ["cfnum.capex", "cfdelta.capex"]},
-        {"id": "cashflow.fcf", "name": "自由现金流", "role": "primary", "measure": "自由现金流", "grain": ["当期"], "form": "figures", "unit": "亿{币种}、%", "data": ["cf.fcf", "cf.fcf_margin"], "draws": ["cfnum.fcf", "cfnum.fcf_margin"]},
-        {"id": "cashflow.dividends", "name": "分红", "role": "primary", "measure": "分红", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.dividends_paid"], "draws": ["cfnum.dividends_paid"]},
-        {"id": "cashflow.buybacks", "name": "回购", "role": "primary", "measure": "回购", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.buybacks"], "draws": ["buyLabel", "cfnum.buybacks"]},
-        {"id": "cashflow.raised", "name": "融资流入", "role": "primary", "measure": "融资流入", "grain": ["当期"], "form": "figures", "unit": "亿{币种}", "data": ["cf.raised", "funding.flags"], "draws": ["cfnum.raised", "cfraised"], "note": "资金层没认出时显示“—”并说明"},
+        {"id": "cashflow.bridge", "name": "当期现金去向", "role": "primary", "measure": "现金流量去向", "grain": ["当期×项目"], "form": "bridge", "unit": "亿{币种}、%", "data": ["cf.cfo", "cf.cfo_yoy", "cf.capex", "cf.capex_yoy", "cf.fcf", "cf.fcf_margin", "cf.dividends_paid", "cf.buybacks", "cf.equity_in", "cf.debt_in", "funding.flags"], "draws": ["cfbridge"], "note": "经营现金流 → 减资本开支 = 自由现金流（占营收）→ 减分红、回购 = 扣除股东回报后；同期股权融资、借款所得写在下面一行（美股）。资金层没认出融资科目时写明“没认出”。"},
         {"id": "cashflow.chart", "name": "现金流量走势", "role": "primary", "measure": "现金流量", "grain": ["逐期×项目"], "form": "trend", "unit": "亿{币种}", "data": ["cf", "cash_flow"], "draws": ["cfchart"]},
         {"id": "cashflow.details", "name": "现金流量表原表", "role": "source", "measure": "现金流量表科目", "grain": ["逐期×科目"], "form": "table", "unit": "百万{币种}", "data": ["filings 里的现金流量表"], "draws": ["cfdetails"]}
       ]
@@ -259,8 +257,8 @@
       "section": "balance",
       "co": "funds",
       "when": "有资金数据",
-      "purpose": "公司还能撑多久：可用资金、消耗、跑道、净现金、稀释。所有公司都放在「资产负债与现金」板块里。",
-      "co_keys": {"fd-burn": "月消耗卡", "fd-runway": "现金跑道卡", "fd-tier": "分级卡", "fd-self": "自给时的一句话", "fd-avg": "说明里的平均口径（季报：近四季；半年报：最近两个半年）"},
+      "purpose": "公司手里还有多少钱、欠多少、按现在的消耗能撑多久：可用资金、净现金或净负债、月消耗、跑道、稀释。所有公司都放在「资产负债与现金」板块里。",
+      "co_keys": {"fd-burn": "月消耗卡", "fd-runway": "现金跑道条（跑道月数、分级、时间轴）", "fd-tier": "跑道条里的资金分级", "fd-self": "自给时的一句话", "fd-avg": "说明里的平均口径（季报：近四季；半年报：最近两个半年）", "fd-lev": "净负债 / 经营现金流卡（有净负债、经营现金流为正时）"},
       "items": [
         {"id": "funds.labels", "name": "截至日期、图例", "role": "control", "form": "control", "draws": ["fdasof", "fdlegend"]},
         {"id": "funds.rules", "name": "分级规则", "role": "note", "form": "text", "draws": ["fdrules"]},
@@ -268,11 +266,12 @@
         {"id": "funds.avg_note", "name": "平均口径", "role": "note", "form": "text", "draws": [], "co": "fd-avg", "when": "有资金数据", "note": "半年报告的公司换成“按最近两个半年平均”"},
         {"id": "funds.liquidity", "name": "可用资金", "role": "primary", "measure": "可用资金", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["funding.liquidity"], "draws": ["fdnum.liquidity", "fdsub.liquidity"], "note": "口径见资金层（agent/funding）"},
         {"id": "funds.burn", "name": "月消耗", "role": "primary", "measure": "月消耗", "grain": ["近四季"], "form": "figures", "unit": "百万{币种} / 月", "data": ["funding.burn_4q"], "draws": ["fdnum.burn_4q", "fdunit.burn_4q", "fdsub.burn_4q"], "co": "fd-burn", "when": "非自给"},
-        {"id": "funds.runway", "name": "现金跑道", "role": "primary", "measure": "现金跑道", "grain": ["时点"], "form": "figures", "unit": "个月", "data": ["funding.runway"], "draws": ["fdnum.runway", "fdunit.runway", "fdsub.runway"], "co": "fd-runway", "when": "非自给"},
+        {"id": "funds.runway", "name": "现金跑道", "role": "primary", "measure": "现金跑道", "grain": ["时点"], "form": "timeline", "unit": "个月", "data": ["funding.runway"], "draws": ["fdnum.runway", "fdunit.runway", "fdsub.runway", "fdrunway"], "co": "fd-runway", "when": "非自给", "note": "跑道条：从报表日到跑道终点的时间轴，标出今天、公司指引和分级门槛；不在可用资金图上往后推。"},
         {"id": "funds.tier", "name": "资金分级", "role": "primary", "measure": "资金分级", "grain": ["时点"], "form": "figures", "unit": "—", "data": ["funding.tier", "funding.risk"], "draws": ["fdtier", "fdsub.risk"], "co": "fd-tier", "when": "非自给"},
-        {"id": "funds.net_cash", "name": "净现金", "role": "primary", "measure": "净现金", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["funding.net_cash", "funding.debt"], "draws": ["fdnum.net_cash", "fdsub.net_cash"], "note": "副行写出有息负债", "refs": [{"view": ["有息负债", "时点"], "of": "balance.debt"}]},
+        {"id": "funds.net_cash", "name": "净现金", "role": "primary", "measure": "净现金", "grain": ["时点"], "form": "figures", "unit": "亿{币种}", "data": ["funding.net_cash", "funding.debt"], "draws": ["fdlabel.net_cash", "fdnum.net_cash", "fdsub.net_cash"], "note": "副行写出有息负债；可用资金少于有息负债时名称换成“净负债”，写正数", "refs": [{"view": ["有息负债", "时点"], "of": "balance.debt"}]},
+        {"id": "funds.leverage", "name": "净负债 / 经营现金流", "role": "primary", "measure": "净负债 / 经营现金流", "grain": ["时点"], "form": "figures", "unit": "年", "data": ["funding.net_cash", "funding.cfo_4q"], "draws": ["fdnum.lev", "fdsub.lev"], "co": "fd-lev", "when": "有净负债", "note": "净负债 ÷ 近四季（半年报公司为近两个半年）经营现金流：按现在的经营现金流几年能还清"},
         {"id": "funds.dilution", "name": "近一年稀释", "role": "primary", "measure": "股本稀释", "grain": ["近一年"], "form": "figures", "unit": "%", "data": ["funding.dilution_1y"], "draws": ["fdnum.dilution_1y", "fdsub.dilution_1y"]},
-        {"id": "funds.chart", "name": "可用资金走势", "role": "primary", "measure": "可用资金", "grain": ["逐期"], "form": "trend", "unit": "亿{币种}", "data": ["funding_series.liq"], "draws": ["fdchart"], "note": "非自给时画出按消耗推算的走向"},
+        {"id": "funds.chart", "name": "可用资金走势", "role": "primary", "measure": "可用资金与净现金", "grain": ["逐期"], "form": "trend", "unit": "亿{币种}", "data": ["funding_series.liq", "funding_series.debt"], "draws": ["fdchart"], "note": "柱子是期末可用资金，折线是净现金（可用资金 − 有息负债，为负即净负债）；横轴到最新一期为止，不往后推"},
         {"id": "funds.text", "name": "资金要点", "role": "primary", "measure": "持续经营、公司指引、期后到账、提醒", "grain": ["时点"], "form": "text", "unit": "亿{币种}", "data": ["funding.doubt_text", "funding.guide_text", "funding.post_text", "funding.flags"], "draws": ["fdtext"]}
       ]
     },

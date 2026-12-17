@@ -15,12 +15,27 @@ class FundsPage(unittest.TestCase):
         rows = {"funding": [{"mcap": 10.0, "half": True}], "cash_flow": [{"quarter": "2026H1"}]}
         self.assertEqual(FD.drops(rows)["fd-avg"], "按最近两个半年平均")
         rows = {"funding": [{"mcap": 10.0}], "cash_flow": [{"quarter": "2026Q3"}]}
-        self.assertEqual(FD.drops(rows), {"fd-self": None, "miss-mk": None, "miss-cf": None})
+        self.assertEqual(FD.drops(rows), {"fd-self": None, "fd-lev": None, "miss-mk": None, "miss-cf": None})
         rows = {"funding": [{"mcap": None}], "cash_flow": []}
-        self.assertEqual(FD.drops(rows), {"fd-self": None, "market": None, "mk-dt": None, "mk-dd": None, "cashflow": None})
-        # 经营现金流为正（自给）：不出月消耗、跑道、分级三张卡
+        self.assertEqual(FD.drops(rows), {"fd-self": None, "fd-lev": None, "market": None, "mk-dt": None, "mk-dd": None, "cashflow": None})
+        # 经营现金流为正（自给）：不出月消耗、跑道条（含分级）；分级在跑道条里，先删
         rows = {"funding": [{"mcap": 1.0, "self_funded": True}], "cash_flow": [{"quarter": "2026Q3"}]}
-        self.assertEqual(FD.drops(rows), {"fd-burn": None, "fd-runway": None, "fd-tier": None, "miss-mk": None, "miss-cf": None})
+        self.assertEqual(FD.drops(rows), {"fd-burn": None, "fd-tier": None, "fd-runway": None, "fd-lev": None, "miss-mk": None, "miss-cf": None})
+        self.assertEqual(list(FD.drops(rows))[:3], ["fd-burn", "fd-tier", "fd-runway"])
+        # 有净负债、经营现金流为正：出“净负债 / 经营现金流”
+        rows = {"funding": [{"mcap": 1.0, "self_funded": True, "net_cash": -406.1, "cfo_4q": 300.0}], "cash_flow": [{"quarter": "2026Q3"}]}
+        self.assertNotIn("fd-lev", FD.drops(rows))
+        rows["funding"][0]["cfo_4q"] = -5.0         # 还在烧钱的公司不算“几年还清”
+        self.assertIn("fd-lev", FD.drops(rows))
+
+    def test_series_carries_debt_and_cfo_4q(self):
+        # 净现金走势要每期的有息负债；“净负债 / 经营现金流”要近四季经营现金流
+        f = {"id": "X", "metrics": {"asof": "2026-09-30", "liquidity": 89.0, "debt": 495.0, "cfo_4q": 306.4,
+                                    "series": [{"end": "2026-09-30", "fp": "2026Q3", "liq": 89.0, "debt": 495.0, "cfo": 114.0}]}}
+        out = FD.funding_rows(f, {})
+        self.assertEqual(out["funding_series"][0]["debt"], 495.0)
+        self.assertEqual(out["funding"][0]["cfo_4q"], 306.4)
+        self.assertTrue(FD.has_net_debt(out["funding"][0]))
 
     def test_rows(self):
         f = {"id": "X", "source_kind": "SEC 10-Q / 10-K", "risk": "留意", "risk_why": "w", "dilution_1y": 3.0, "flags": ["a", "b"],

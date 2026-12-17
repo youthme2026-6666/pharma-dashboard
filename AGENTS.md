@@ -11,6 +11,7 @@ python -m unittest discover -s agent/tests -t .      # 全部测试，不访问�
 python -m agent.core.run check                        # 核对公司清单和每家公司的数据
 python -m agent.core.run site                         # 生成网站 _site/
 python -m master.page_audit _site                     # 逐页检查公司页（无界面 Chrome，约 2 分钟）；--companies lly,hengrui 只查几家，--dump 目录 存下取到的文字
+python -m master.page_audit.shots _site --cards cashflow,funds --out 目录   # 把指定模块逐家截图拼成总览图（每张 4 家，--per 6、--companies 可改）；改公司页后交付前逐张看
 python -m agent.core.run backtest --company lly       # 回测解析器（需要 SEC_USER_AGENT 和网络）
 python -m agent.core.run selftest                     # 检查 SEC、港交所、巨潮能否访问（GPT 停用时 OpenAI 一项只报“已停用”）
 python -m agent.pipelines.run --company lilly         # 公司管线：每段排队给 Claude（state/pipelines/<公司>/llm/），答完再跑一次写原始记录（需要 SEC_USER_AGENT）；然后 (cd disease_pyramid && python3 pyr.py pipeline-build)
