@@ -117,6 +117,19 @@ def _dash_unit(cid, d, today):
     return ["%s：%s" % (b["id"], snip(b["text"], m)) for b in every(d) for m in re.finditer(r"— ?个百分点|— 亿", b["text"])][:5]
 
 
+@check("同一模块负号两种写法（- 和 −）", True)
+def _minus_mixed(cid, d, today):
+    # 公式里的“A − B”（后面跟空格）不算，只看紧跟数字的负号
+    out = []
+    for b in every(d):
+        t = b["text"]
+        u = re.search(r"−\d[\d,.]*", t)
+        a = re.search(r"(?<![\w.%)\]])-\d[\d,.]*", t)
+        if u and a:
+            out.append("%s：%s / %s" % (b["id"], u.group(0), a.group(0)))
+    return out[:5]
+
+
 @check("股价与估值币种混用", True)
 def _currency(cid, d, today):
     mk = re.sub(r"行情 [\d,.]+ 亿\S+ · 1 [^（\n]+（欧洲央行[^）]*）", "", B(d, "market"))   # 副行写明了换算前的数和汇率，不算混用

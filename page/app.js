@@ -2302,7 +2302,8 @@ dash.draw('cfbridge', (el) => {
     track.append(zero, bar);
     const val = make('span', 'ly-cfstep-val');
     // 扣除股东回报后 = 自由现金流 − 分红 − 回购，是页面算的，不带出处链接
-    val.append(s.calc ? document.createTextNode(fYs(s.v / 100)) : (s.v < 0 ? '−' : ''), s.calc ? '' : mark(s.k, Math.abs(s.v)));
+    // 负号和全页一样用 '-'（fYs 的写法），不用 '−'
+    val.append(s.calc ? document.createTextNode(fYs(s.v / 100)) : (s.v < 0 ? '-' : ''), s.calc ? '' : mark(s.k, Math.abs(s.v)));
     const sub = s.sub || (s.yoy != null ? `同比 ${fSPct(s.yoy)}` : null);
     if (sub) val.append(make('small', null, sub));
     row.append(name, track, val);
