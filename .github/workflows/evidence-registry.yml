@@ -1,0 +1,48 @@
+# 临床证据页的登记快照：按 evidence/registry/map.json 从 ClinicalTrials.gov 抓取每项试验的登记信息和登记库结果，
+# 精简后提交到触发它的分支（evidence/registry/NCT*.json、report.json）。手动触发；report.json 里“名字对不上”的要人工看过再用。
+name: 临床证据 · 登记快照
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "只抓这些试验（map.json 的键，如 hcc/cares310，空格分隔；留空为全部）"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evidence-registry-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 抓取
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then python3 evidence/registry.py fetch --only $ONLY; else python3 evidence/registry.py fetch; fi
+          python3 evidence/registry.py check
+
+      - name: 提交
+        run: |
+          git config user.name "pharma-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/registry
+          if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
+          git commit -m "临床证据登记快照 $(date -u +%F)"
+          for i in 1 2 3; do
+            if git push; then break; fi
+            git pull --rebase
+          done
