@@ -242,8 +242,9 @@ def build(root, out_dir, reg, updated, data_root=None):
         pages.append("compare/index.html")
         total += len(doc.encode("utf-8"))
         features.append(COMPARE_LINK)
+    ev_feed = evidence_feed(root)
     try:
-        idx = HB.build_index(root, reg, linked, feed, lambda c: summary(data_root, c), problems)
+        idx = HB.build_index(root, reg, linked, feed, lambda c: summary(data_root, c), problems, evidence=ev_feed)
     except Exception as ex:  # noqa: BLE001
         problems.append("全景页没有生成：%s" % ex)
         idx = None
@@ -265,6 +266,7 @@ def build(root, out_dir, reg, updated, data_root=None):
         pages.append("evidence/index.html")
         total += ev["bytes"]
         features.append(EVIDENCE_LINK)
+        have.add("hub_m_ev")
     cat = copy_catalyst(root, out_dir, catalog)
     if cat.get("error"):
         problems.append("临床催化剂没有放上网站：%s" % cat["error"])
@@ -312,6 +314,17 @@ def build(root, out_dir, reg, updated, data_root=None):
 
 
 # ---------------- 临床证据 ----------------
+def evidence_feed(root):
+    """全景页的“临床证据”一块：{实体键: [[试验, 网址]]}；没有 evidence/ 或出错时返回 {}。"""
+    if not os.path.isdir(os.path.join(root, "evidence", "data")):
+        return {}
+    try:
+        from evidence import build as EV
+        return EV.hub_feed(root)
+    except Exception:  # noqa: BLE001 — 证据页数据出问题时全景页照常生成
+        return {}
+
+
 def build_evidence(root, out_dir, updated=""):
     """生成 _site/evidence/（evidence/build.py）。仓库里没有 evidence/ 就不放（返回 {}）；数据核对不过返回 {"error"}。"""
     if not os.path.isdir(os.path.join(root, "evidence", "data")):
@@ -425,8 +438,8 @@ CATALYST_LINK = feature_link("catalyst/", "临床催化剂", "Clinical catalysts
                              "接下来会揭晓什么（时间带）、按月怎么排（日历）、已经揭晓的成没成（结果），以及相关公司的现金跑道",
                              "Upcoming readouts and approvals, a calendar, results, and each company's cash runway")
 EVIDENCE_LINK = feature_link("evidence/", "临床证据", "Clinical evidence",
-                             "常见癌种、肥胖、糖尿病、心衰、MASH 的关键试验放在同一把尺上：有共同对照才给间接比较的数字，单臂线索单独一层，每个差值写明能不能比",
-                             "Key trials across major cancers, obesity, diabetes, heart failure and MASH, compared only where a common comparator exists")
+                             "常见癌种、代谢病、心衰、MASH 和神经精神疾病的关键试验放在同一把尺上，每个差值写明能不能比；每项试验有完整的详情页",
+                             "Key trials in cancer, metabolic, cardio-hepatic and neuro-psychiatric diseases, compared only where comparable, each with a full trial page")
 PYRAMID_LINK = feature_link("pyramid/", "疾病金字塔", "Disease Pyramid",
                             "疾病在顶、技术在底的三维地图：一病多药（分型 × 治疗线）、一药多病（适应证扩张）、美国与中国的获批状态",
                             "Diseases, drugs, indications and technologies in one 3D view")

@@ -1,0 +1,655 @@
+{
+ "id": "pd",
+ "n": "帕金森病",
+ "en": "Parkinson's disease",
+ "group": "neu",
+ "view": "board",
+ "asof": "2026-12",
+ "intro": "三类试验分开看：已有运动波动的患者看每天“开”期多了几小时；早期患者看症状评分改善；延缓进展的试验看一年以上运动评分少恶化多少，后者至今没有一个 III 期阳性。",
+ "eps": {
+  "on": {
+   "n": "“开”期增加",
+   "unit": "小时/天",
+   "adj": "小时/天",
+   "max": 2.5,
+   "step": 0.5
+  },
+  "u23": {
+   "n": "MDS-UPDRS II+III 改善",
+   "unit": "分",
+   "adj": "分",
+   "max": 14,
+   "step": 2
+  },
+  "prog": {
+   "n": "运动评分少恶化",
+   "unit": "分（较基线恶化）",
+   "adj": "分",
+   "max": 4,
+   "step": 1,
+   "low": true,
+   "rmax": 12
+  }
+ },
+ "ests": {
+  "pri": "主要分析"
+ },
+ "pops": {
+  "fluct": "有运动波动（已用左旋多巴）",
+  "early": "早期 · 对症治疗",
+  "dm": "早期 · 延缓进展"
+ },
+ "ref": {
+  "fluct": "tempo3",
+  "early": "tempo1",
+  "dm": "lixipark"
+ },
+ "wk": [
+  8,
+  24
+ ],
+ "rows": [
+  {
+   "id": "tempo3",
+   "tn": "TEMPO-3",
+   "sn": "他伐帕东",
+   "dn": "他伐帕东 5–15 mg（加用于左旋多巴）",
+   "mech": "D1/D5 部分激动剂",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "fluct",
+   "reg": "gl",
+   "wk": 26,
+   "n": 507,
+   "v": {
+    "on": {
+     "pri": [
+      1.7,
+      0.6
+     ]
+    }
+   },
+   "adj": {
+    "on": {
+     "pri": 1.1
+    }
+   },
+   "ci": {
+    "on": {
+     "pri": [
+      0.6,
+      1.7
+     ]
+    }
+   },
+   "more": [
+    [
+     "每天“关”期减少",
+     "−1.88 对 −0.93 小时（差 −0.94）"
+    ]
+   ],
+   "safe": [
+    [
+     "不良事件",
+     "71.7%",
+     "55.1%"
+    ],
+    [
+     "恶心",
+     "14.3%",
+     null
+    ],
+    [
+     "异动症",
+     "10.0%",
+     null
+    ]
+   ],
+   "nct": "NCT04542499",
+   "drugs": [
+    "tavapadon"
+   ],
+   "co": [
+    "艾伯维"
+   ],
+   "src": [
+    "tempo3"
+   ]
+  },
+  {
+   "id": "fos",
+   "tn": "M15-736",
+   "sn": "福沙左旋多巴",
+   "dn": "福沙左旋多巴/福沙卡比多巴皮下持续输注",
+   "mech": "左旋多巴前药",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "fluct",
+   "reg": "gl",
+   "wk": 12,
+   "n": 141,
+   "v": {
+    "on": {
+     "pri": [
+      2.72,
+      0.97
+     ]
+    }
+   },
+   "adj": {
+    "on": {
+     "pri": 1.75
+    }
+   },
+   "ci": {
+    "on": {
+     "pri": [
+      0.46,
+      3.05
+     ]
+    }
+   },
+   "ctrl": "口服速释左旋多巴/卡比多巴（双模拟）",
+   "more": [
+    [
+     "每天“关”期减少",
+     "−2.75 对 −0.96 小时（差 −1.79）"
+    ]
+   ],
+   "safe": [
+    [
+     "不良事件",
+     "85%",
+     "63%"
+    ],
+    [
+     "严重不良事件",
+     "8%",
+     "6%"
+    ],
+    [
+     "输注部位红斑",
+     "27%",
+     null
+    ]
+   ],
+   "nct": "NCT04380142",
+   "drugs": [
+    "foslevodopa"
+   ],
+   "co": [
+    "艾伯维"
+   ],
+   "src": [
+    "fos"
+   ]
+  },
+  {
+   "id": "boundless",
+   "tn": "BouNDless",
+   "sn": "ND0612",
+   "dn": "左旋多巴/卡比多巴皮下持续输注（ND0612）",
+   "mech": "左旋多巴持续输注",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "fluct",
+   "reg": "gl",
+   "wk": 12,
+   "n": 259,
+   "v": {
+    "on": {
+     "pri": [
+      -0.48,
+      -2.2
+     ]
+    }
+   },
+   "adj": {
+    "on": {
+     "pri": 1.72
+    }
+   },
+   "ci": {
+    "on": {
+     "pri": [
+      1.08,
+      2.36
+     ]
+    }
+   },
+   "ctrl": "口服速释左旋多巴/卡比多巴（双模拟）",
+   "more": [
+    [
+     "每天“关”期差值",
+     "−1.40 小时"
+    ],
+    [
+     "MDS-UPDRS II 差值",
+     "−3.05"
+    ]
+   ],
+   "safe": [
+    [
+     "不良事件（双盲期）",
+     "80%",
+     "74%"
+    ]
+   ],
+   "notes": [
+    "随机前有开放期优化剂量；双盲期两组“开”期都较基线减少，对照组减少更多"
+   ],
+   "nct": "NCT04006210",
+   "drugs": [
+    "nd0612"
+   ],
+   "co": [
+    "田边三菱"
+   ],
+   "src": [
+    "bdl"
+   ]
+  },
+  {
+   "id": "tempo1",
+   "tn": "TEMPO-1",
+   "sn": "他伐帕东",
+   "dn": "他伐帕东 15 mg 单药",
+   "mech": "D1/D5 部分激动剂",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "early",
+   "reg": "gl",
+   "wk": 26,
+   "n": 529,
+   "v": {
+    "u23": {
+     "pri": [
+      10.2,
+      -1.8
+     ]
+    }
+   },
+   "adj": {
+    "u23": {
+     "pri": 12.1
+    }
+   },
+   "ci": {
+    "u23": {
+     "pri": [
+      9.8,
+      14.4
+     ]
+    }
+   },
+   "more": [
+    [
+     "5 mg 组差值",
+     "−11.5（−13.8 至 −9.2）"
+    ]
+   ],
+   "safe": [
+    [
+     "恶心",
+     "25.4%",
+     null
+    ],
+    [
+     "头痛",
+     "16.7%",
+     null
+    ],
+    [
+     "头晕",
+     "12.7%",
+     null
+    ]
+   ],
+   "notes": [
+    "安慰剂组评分较基线变差 1.8 分"
+   ],
+   "nct": "NCT04201093",
+   "drugs": [
+    "tavapadon"
+   ],
+   "co": [
+    "艾伯维"
+   ],
+   "src": [
+    "tempo1"
+   ]
+  },
+  {
+   "id": "tempo2",
+   "tn": "TEMPO-2",
+   "sn": "他伐帕东",
+   "dn": "他伐帕东 5–15 mg 灵活剂量",
+   "mech": "D1/D5 部分激动剂",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "early",
+   "reg": "gl",
+   "wk": 26,
+   "n": 304,
+   "v": {
+    "u23": {
+     "pri": [
+      10.3,
+      1.2
+     ]
+    }
+   },
+   "adj": {
+    "u23": {
+     "pri": 9.1
+    }
+   },
+   "ci": {
+    "u23": {
+     "pri": [
+      6.5,
+      11.7
+     ]
+    }
+   },
+   "safe": [
+    [
+     "因不良事件停药",
+     "24%",
+     "4%"
+    ],
+    [
+     "不良事件",
+     "76%",
+     "55%"
+    ]
+   ],
+   "notes": [
+    "退出率 38% 对 15%"
+   ],
+   "nct": "NCT04223193",
+   "drugs": [
+    "tavapadon"
+   ],
+   "co": [
+    "艾伯维"
+   ],
+   "src": [
+    "tempo2"
+   ]
+  },
+  {
+   "id": "lixipark",
+   "tn": "LIXIPARK",
+   "sn": "利司那肽",
+   "dn": "利司那肽皮下注射",
+   "mech": "GLP-1 受体激动剂",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "dm",
+   "reg": "gl",
+   "wk": 52,
+   "n": 156,
+   "v": {
+    "prog": {
+     "pri": [
+      -0.04,
+      3.04
+     ]
+    }
+   },
+   "adj": {
+    "prog": {
+     "pri": 3.08
+    }
+   },
+   "ci": {
+    "prog": {
+     "pri": [
+      0.86,
+      5.3
+     ]
+    }
+   },
+   "epdef": "MDS-UPDRS III（服药“开”状态）",
+   "more": [
+    [
+     "停药 2 个月后（第 14 个月）“关”状态运动评分",
+     "17.7 对 20.6"
+    ]
+   ],
+   "safe": [
+    [
+     "恶心",
+     "46%",
+     null
+    ],
+    [
+     "呕吐",
+     "13%",
+     null
+    ]
+   ],
+   "nct": "NCT03439943",
+   "drugs": [
+    "lixisenatide"
+   ],
+   "co": [
+    "法国卫生部等（学术）"
+   ],
+   "src": [
+    "lixi"
+   ]
+  },
+  {
+   "id": "exe3",
+   "tn": "Exenatide-PD3",
+   "sn": "艾塞那肽",
+   "dn": "艾塞那肽周制剂",
+   "mech": "GLP-1 受体激动剂",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "dm",
+   "reg": "gl",
+   "wk": 96,
+   "n": 194,
+   "v": {
+    "prog": {
+     "pri": [
+      5.7,
+      4.5
+     ]
+    }
+   },
+   "adj": {
+    "prog": {
+     "pri": -0.92
+    }
+   },
+   "ci": {
+    "prog": {
+     "pri": [
+      -3.39,
+      1.56
+     ]
+    }
+   },
+   "epdef": "MDS-UPDRS III（停药“关”状态）",
+   "met": false,
+   "safe": [
+    [
+     "严重不良事件",
+     "9%",
+     "11%"
+    ]
+   ],
+   "notes": [
+    "Lancet 对这篇论文发表了关注声明（expression of concern）",
+    "差值为校正系数，正值表示艾塞那肽组恶化更多"
+   ],
+   "nct": "NCT04232969",
+   "drugs": [
+    "exenatide"
+   ],
+   "co": [
+    "伦敦大学学院（学术）"
+   ],
+   "src": [
+    "exe"
+   ]
+  },
+  {
+   "id": "pasadena",
+   "tn": "PASADENA",
+   "sn": "普拉西奈单抗",
+   "dn": "普拉西奈单抗 4500 mg",
+   "mech": "抗 α-突触核蛋白抗体",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "dm",
+   "reg": "gl",
+   "wk": 52,
+   "n": 316,
+   "v": {
+    "prog": {
+     "pri": [
+      8.8,
+      9.4
+     ]
+    }
+   },
+   "adj": {
+    "prog": {
+     "pri": 0.6
+    }
+   },
+   "epdef": "MDS-UPDRS I–III 总分",
+   "met": false,
+   "safe": [
+    [
+     "严重不良事件",
+     "7.5%",
+     null
+    ],
+    [
+     "输注反应",
+     "34.0%",
+     null
+    ]
+   ],
+   "notes": [
+    "原文给的是 80% 区间（−2.8 至 1.6），不画区间",
+    "1500 mg 组差 −2.0"
+   ],
+   "nct": "NCT03100149",
+   "drugs": [
+    "prasinezumab"
+   ],
+   "co": [
+    "罗氏",
+    "Prothena"
+   ],
+   "src": [
+    "pas"
+   ]
+  },
+  {
+   "id": "spark",
+   "tn": "SPARK",
+   "sn": "辛帕奈单抗",
+   "dn": "辛帕奈单抗 3500 mg",
+   "mech": "抗 α-突触核蛋白抗体",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "dm",
+   "reg": "gl",
+   "wk": 52,
+   "n": 357,
+   "v": {
+    "prog": {
+     "pri": [
+      10.9,
+      10.8
+     ]
+    }
+   },
+   "adj": {
+    "prog": {
+     "pri": -0.1
+    }
+   },
+   "ci": {
+    "prog": {
+     "pri": [
+      -4.0,
+      3.8
+     ]
+    }
+   },
+   "epdef": "MDS-UPDRS I–III 总分",
+   "met": false,
+   "notes": [
+    "第 72 周期中分析因无效提前终止"
+   ],
+   "nct": "NCT03318523",
+   "drugs": [
+    "cinpanemab"
+   ],
+   "co": [
+    "渤健"
+   ],
+   "src": [
+    "spark"
+   ]
+  }
+ ],
+ "h2h": [],
+ "links": [],
+ "src": {
+  "tempo3": [
+   "TEMPO-3 · JAMA Neurol 2026",
+   "https://pubmed.ncbi.nlm.nih.gov/41860544/",
+   "A"
+  ],
+  "fos": [
+   "福沙左旋多巴 III 期 · Lancet Neurol 2022",
+   "https://pubmed.ncbi.nlm.nih.gov/36402160/",
+   "A"
+  ],
+  "bdl": [
+   "BouNDless · Lancet Neurol 2024",
+   "https://pubmed.ncbi.nlm.nih.gov/38499015/",
+   "A"
+  ],
+  "tempo1": [
+   "TEMPO-1 · JAMA Neurol 2026",
+   "https://pubmed.ncbi.nlm.nih.gov/41860533/",
+   "A"
+  ],
+  "tempo2": [
+   "TEMPO-2 · Lancet Neurol 2026",
+   "https://pubmed.ncbi.nlm.nih.gov/42456682/",
+   "A"
+  ],
+  "lixi": [
+   "LIXIPARK · NEJM 2024",
+   "https://pubmed.ncbi.nlm.nih.gov/38598572/",
+   "A"
+  ],
+  "exe": [
+   "Exenatide-PD3 · Lancet 2025",
+   "https://pubmed.ncbi.nlm.nih.gov/39919773/",
+   "A"
+  ],
+  "pas": [
+   "PASADENA · NEJM 2022",
+   "https://pubmed.ncbi.nlm.nih.gov/35921451/",
+   "A"
+  ],
+  "spark": [
+   "SPARK · NEJM 2022",
+   "https://pubmed.ncbi.nlm.nih.gov/35921450/",
+   "A"
+  ]
+ }
+}

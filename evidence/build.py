@@ -1,10 +1,15 @@
-"""临床证据页（/evidence/）：常见癌种、肥胖、2 型糖尿病、心衰、MASH 的临床结果，按“能不能比”组织。
+"""临床证据页（/evidence/）：常见癌种、代谢病、心衰、MASH 和神经精神疾病的临床结果，按“能不能比”组织。
 
 数据在 evidence/data/<疾病>.json，一个疾病一个文件，两种看法：
 - wall（证据墙）：按人群格子分；随机试验画 HR 森林图，选一个参照后自动找共同对照做锚定间接比较（Bucher 法），
   单臂线索只和水位比（二项分布漏斗）；用在肿瘤和心衰。
-- board（同口径比较台）：同一个连续终点（体重、HbA1c、活检应答率），只在同一估计口径、同一读数方式下比；
-  用在肥胖、2 型糖尿病、MASH。
+- board（同口径比较台）：同一个连续终点（体重、HbA1c、活检应答率、量表评分），只在同一估计口径、同一读数方式下比；
+  用在肥胖、2 型糖尿病、MASH 和神经精神疾病。终点写 low: true 的是“越低越好”（如 CDR-SB 恶化），
+  扣安慰剂值一律按“获益为正”存（安慰剂 − 药物）。
+
+每项试验另有详情页（同一页面，地址 #d=<病>&t=<试验>）：登记信息和登记库结果来自 ClinicalTrials.gov 快照
+（evidence/registry/，由 registry.py 在工作流里抓取），网站生成时只复制 map.json 里人工确认过（ok）的快照。
+links.json 把药物、公司、疾病对到看板公司页、全景页、检索页和催化剂结果页。
 
 非小细胞肺癌的试验不在这里另抄，从疾病金字塔（disease_pyramid/data/trials.json、regimens.json）读出，
 只读不改；金字塔的数据只能用它自己的 pyr.py 改。
@@ -16,10 +21,13 @@ import html
 import json
 import os
 import re
+import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = ("nsclc", "breast", "crc", "gastric", "hcc", "prostate", "pdac", "obesity", "t2d", "hf", "mash")
-GROUPS = (("onc", "肿瘤", "Oncology"), ("met", "代谢", "Metabolic"), ("cv", "心血管与肝", "Cardio-hepatic"))
+ORDER = ("nsclc", "breast", "crc", "gastric", "hcc", "prostate", "pdac", "obesity", "t2d", "hf", "mash",
+         "ad", "pd", "scz", "mdd", "migraine")
+GROUPS = (("onc", "肿瘤", "Oncology"), ("met", "代谢", "Metabolic"), ("cv", "心血管与肝", "Cardio-hepatic"),
+          ("neu", "神经与精神", "Neuro-psychiatric"))
 REGION = {"cn": "中国", "global": "全球"}
 
 
@@ -64,6 +72,7 @@ def import_pyramid(root, disease):
     base = os.path.join(root, "disease_pyramid", "data")
     trials = _load(os.path.join(base, "trials.json"))
     regs = {r["id"]: r for r in _load(os.path.join(base, "regimens.json")) if isinstance(r, dict) and "id" in r}
+    studies = {s["id"]: s.get("nct") for s in _load(os.path.join(base, "studies.json")) if isinstance(s, dict)}
     rx, out, src = dict(disease.get("rx") or {}), [], dict(disease.get("src") or {})
     for m in spec.get("map", []):
         for t in trials:
@@ -100,7 +109,8 @@ def import_pyramid(root, disease):
                    "region": REGION.get(t.get("region"), t.get("region") or "未录"), "design": t.get("design") or "随机",
                    "ep": ep, "pop": _pop_tags(t) + (["中国"] if t.get("region") == "cn" else []),
                    "popnote": t.get("population"), "flags": flags, "src": keys, "from": "pyramid",
-                   "checked": t.get("checked")}
+                   "checked": t.get("checked"), "nct": t.get("nct") or studies.get(t.get("study") or t["id"]),
+                   "drugs": list((regs.get(t["arm_rx"]) or {}).get("drugs") or ([t["drug"]] if t.get("drug") else []))}
             out.append({k: v for k, v in row.items() if v not in (None, [], "")})
     d = dict(disease)
     d["trials"] = list(disease.get("trials") or []) + out
@@ -183,6 +193,13 @@ def check(d):
                 for est in byest:
                     if est not in ests:
                         errs.append("%s：扣安慰剂值的口径 %s 没有登记" % (where, est))
+            for ek, byest in (r.get("ci") or {}).items():
+                for est, ci in byest.items():
+                    adj = ((r.get("adj") or {}).get(ek) or {}).get(est)
+                    if not (isinstance(ci, list) and len(ci) == 2 and ci[0] <= ci[1]):
+                        errs.append("%s：%s/%s 的区间要写成 [下限, 上限]" % (where, ek, est))
+                    elif adj is not None and not (ci[0] - 0.011 <= adj <= ci[1] + 0.011):
+                        errs.append("%s：%s/%s 的区间 %s 没有包住差值 %s" % (where, ek, est, ci, adj))
         for h in d.get("h2h", []):
             need_src("%s/%s" % (did, h["id"]), h.get("src"))
         for a, b in d.get("links", []):
@@ -190,6 +207,10 @@ def check(d):
                 errs.append("%s：II→III 连线 %s→%s 有一端不存在" % (did, a, b))
     else:
         errs.append("%s：view 只能是 wall 或 board" % did)
+    for t in d.get("trials", []) + d.get("pend", []) + d.get("clues", []) + d.get("rows", []) + d.get("h2h", []):
+        n = t.get("nct")
+        if n and not re.match(r"^NCT\d{8}$", n):
+            errs.append("%s/%s：登记号 %s 格式不对" % (did, t.get("id"), n))
     return errs
 
 
@@ -210,6 +231,159 @@ def load_all(root, data_dir=None):
         errs += check(d)
         ds.append(d)
     return ds, errs
+
+
+# ---------------- 和其他板块的链接 ----------------
+def _norm(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+def link_context(root):
+    """读看板公司清单、金字塔（公司、药物、疾病）、催化剂结果，返回给 attach_links 用的查找表。读不到的模块就不链。"""
+    ctx = {"cos": {}, "drugs": {}, "drug_cos": {}, "zh": {}, "dis": set(), "cat": {}, "links": {}}
+    try:
+        ctx["links"] = _load(os.path.join(HERE, "links.json"))
+    except (OSError, ValueError):
+        pass
+    try:
+        for c in _load(os.path.join(root, "companies", "registry.json"))["companies"]:
+            if c.get("status") == "active":
+                for nm in (c.get("name_zh"), c.get("name_en")):
+                    if nm:
+                        ctx["cos"][nm] = ("dash", c["id"])
+    except (OSError, ValueError, KeyError):
+        pass
+    base = os.path.join(root, "disease_pyramid", "data")
+    try:
+        dl = _load(os.path.join(root, "disease_pyramid", "config", "dashboard_links.json")).get("companies", {})
+        for c in _load(os.path.join(base, "companies.json")):
+            for nm in (c.get("name"), c.get("en")):
+                if nm and nm not in ctx["cos"]:
+                    ctx["cos"][nm] = ("dash", dl[c["id"]]) if c["id"] in dl else ("hub", c["id"])
+        pco = {}
+        for c in _load(os.path.join(base, "companies.json")):
+            pco[c["id"]] = c.get("name") or c.get("en") or c["id"]
+        for dr in _load(os.path.join(base, "drugs.json")):
+            for k in (dr["id"], dr.get("en")):
+                if k:
+                    ctx["drugs"].setdefault(_norm(k), (dr["id"], dr.get("name") or dr.get("en") or dr["id"]))
+            cs = [(x.get("c") if isinstance(x, dict) else x[0]) for x in (dr.get("cos") or [])]
+            ctx["drug_cos"][dr["id"]] = [pco[c] for c in cs if c in pco][:3]
+            if dr.get("name") and re.search(r"[\u4e00-\u9fff]", dr["name"]):
+                for k in (dr["id"], dr.get("en")):
+                    if k:
+                        ctx["zh"].setdefault(_norm(k), dr["name"])
+        ctx["dis"] = {d["id"] for d in _load(os.path.join(base, "diseases.json"))} | {d["id"] for d in _load(os.path.join(base, "catalog.json"))}
+    except (OSError, ValueError, KeyError):
+        pass
+    try:
+        cat = _load(os.path.join(root, "catalyst", "dist", "site", "catalysts.json"))
+        res = cat.get("results") or {}
+        for did, dr in (cat.get("drugs") or {}).items():
+            if dr.get("n") and re.search(r"[\u4e00-\u9fff]", dr["n"]):
+                for k in [did, dr.get("en")] + list(dr.get("aliases") or []):
+                    if k:
+                        ctx["zh"].setdefault(_norm(k), dr["n"])
+        for t in cat.get("trials", []):
+            if t.get("nct") and t.get("id") in res:
+                ctx["cat"][t["nct"]] = t["id"]
+    except (OSError, ValueError):
+        pass
+    return ctx
+
+
+def attach_links(d, ctx):
+    """给每项试验写 lk：{"d": [[药名, 网址]], "c": [[公司, 网址]], "cat": 催化剂结果页}；疾病写 lk_dis。网址相对 /evidence/。"""
+    L = ctx.get("links") or {}
+    rxmap, rowmap, dco = L.get("rx") or {}, L.get("rows") or {}, L.get("drug_co") or {}
+    alias = L.get("co_alias") or {}
+    pid = (L.get("dis") or {}).get(d["id"])
+    if pid and pid in ctx["dis"]:
+        d["lk_dis"] = "../hub/#dis/" + pid
+
+    def drug_link(inn):
+        hit = ctx["drugs"].get(_norm(inn))
+        label = (L.get("zh") or {}).get(inn) or ctx["zh"].get(_norm(inn)) or inn.replace("_", " ")
+        href = ("../hub/#drug/" + hit[0]) if hit else "../search/?q=" + inn.replace("_", " ")
+        return [label, href, inn]
+
+    def co_link(nm):
+        hit = ctx["cos"].get(nm) or ctx["cos"].get(alias.get(nm, ""))
+        if not hit:
+            return [nm, None]
+        return [nm, "../c/%s/" % hit[1] if hit[0] == "dash" else "../hub/#co/" + hit[1]]
+
+    for t in d.get("trials", []) + d.get("pend", []) + d.get("clues", []) + d.get("rows", []) + d.get("h2h", []):
+        inns = list(t.get("drugs") or [])
+        if not inns and t.get("a") in rxmap:
+            inns = list(rxmap[t["a"]])
+        if not inns:
+            inns = list(rowmap.get(d["id"] + "/" + t["id"], []))
+        cos = t.get("co") if isinstance(t.get("co"), list) else ([t["co"]] if t.get("co") else [])
+        if not cos:
+            for i in inns:
+                hit = ctx["drugs"].get(_norm(i))
+                for c in dco.get(i) or (ctx["drug_cos"].get(hit[0]) if hit else []) or []:
+                    if c not in cos:
+                        cos.append(c)
+        lk = {"d": [drug_link(i) for i in inns], "c": [co_link(c) for c in cos]}
+        if t.get("nct") and t["nct"] in ctx["cat"]:
+            lk["cat"] = "../catalyst/#results/r-" + ctx["cat"][t["nct"]]
+        t["lk"] = lk
+
+
+def hub_feed(root):
+    """给全景页：{实体键: [[试验名, 网址（相对 /hub/）], ...]}。实体键是金字塔的 drug/<id>、co/<id>、dis/<id>。
+    读不到或数据核对不过返回 {}（全景页照常生成，只是没有临床证据这一块）。"""
+    try:
+        ds, errs = load_all(root)
+    except (OSError, ValueError):
+        return {}
+    if errs:
+        return {}
+    ctx = link_context(root)
+    base = os.path.join(root, "disease_pyramid", "data")
+    try:
+        pco = {}
+        for c in _load(os.path.join(base, "companies.json")):
+            for nm in (c.get("name"), c.get("en")):
+                if nm:
+                    pco[nm] = c["id"]
+    except (OSError, ValueError):
+        pco = {}
+    alias = (ctx.get("links") or {}).get("co_alias") or {}
+    out = {}
+
+    def add(key, label, href):
+        lst = out.setdefault(key, [])
+        if [label, href] not in lst:
+            lst.append([label, href])
+    for d in ds:
+        attach_links(d, ctx)
+        if d.get("lk_dis"):
+            add(d["lk_dis"].split("#", 1)[1], d["n"], "../evidence/#d=" + d["id"])
+        for t in d.get("trials", []) + d.get("pend", []) + d.get("clues", []) + d.get("rows", []) + d.get("h2h", []):
+            name = t.get("tn") if d.get("view") == "board" else (t.get("n") or t.get("tn"))
+            label = "%s · %s" % (name, d["n"].split("（")[0])
+            href = "../evidence/#d=%s&t=%s" % (d["id"], t["id"])
+            for x in t["lk"]["d"]:
+                if x[1].startswith("../hub/#"):
+                    add(x[1].split("#", 1)[1], label, href)
+            for x in t["lk"]["c"]:
+                pid = pco.get(x[0]) or pco.get(alias.get(x[0], ""))
+                if pid:
+                    add("co/" + pid, label, href)
+    return out
+
+
+def registry_confirmed(root):
+    """map.json 里人工确认过（ok: true）、并且有快照的登记号：{"<病>/<试验>": NCT}。"""
+    reg = os.path.join(HERE, "registry")
+    try:
+        mp = _load(os.path.join(reg, "map.json"))
+    except (OSError, ValueError):
+        return {}
+    return {k: v["nct"] for k, v in mp.items() if v.get("ok") and v.get("nct") and os.path.exists(os.path.join(reg, v["nct"] + ".json"))}
 
 
 def render(root, diseases, updated=""):
@@ -241,12 +415,25 @@ def build(root, out_dir, updated=""):
         return {"error": str(e)}
     if errs:
         return {"error": "；".join(errs[:6]) + ("（共 %d 处）" % len(errs) if len(errs) > 6 else "")}
-    doc = render(root, ds, updated)
+    ctx = link_context(root)
+    conf = registry_confirmed(root)
     os.makedirs(out_dir, exist_ok=True)
+    reg_out, copied = os.path.join(out_dir, "reg"), set()
+    for d in ds:
+        attach_links(d, ctx)
+        for t in d.get("trials", []) + d.get("pend", []) + d.get("clues", []) + d.get("rows", []) + d.get("h2h", []):
+            n = conf.get(d["id"] + "/" + t["id"])
+            if n:
+                t["nct"], t["reg"] = n, 1
+                if n not in copied:
+                    os.makedirs(reg_out, exist_ok=True)
+                    shutil.copyfile(os.path.join(HERE, "registry", n + ".json"), os.path.join(reg_out, n + ".json"))
+                    copied.add(n)
+    doc = render(root, ds, updated)
     path = os.path.join(out_dir, "index.html")
     with open(path, "w", encoding="utf-8") as f:
         f.write(doc)
-    return {"bytes": len(doc.encode("utf-8")), "diseases": len(ds)}
+    return {"bytes": len(doc.encode("utf-8")), "diseases": len(ds), "registry": len(copied)}
 
 
 if __name__ == "__main__":

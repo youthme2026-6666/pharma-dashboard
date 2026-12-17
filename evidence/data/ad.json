@@ -1,0 +1,535 @@
+{
+ "id": "ad",
+ "n": "阿尔茨海默病（早期）",
+ "en": "Early Alzheimer's disease",
+ "group": "neu",
+ "view": "board",
+ "asof": "2026-12",
+ "intro": "抗淀粉样蛋白抗体的 III 期都在早期 AD（轻度认知障碍或轻度痴呆、淀粉样阳性）。主要终点 CDR-SB 是“恶化了多少”，药物组恶化得少就是获益；各试验读数周（76–116 周）和基线 CDR-SB 不同，差值只能打折比。",
+ "eps": {
+  "cdr": {
+   "n": "CDR-SB 少恶化",
+   "unit": "分（较基线恶化）",
+   "adj": "分",
+   "max": 1,
+   "step": 0.25,
+   "low": true,
+   "rmax": 4
+  },
+  "iadrs": {
+   "n": "iADRS 少恶化",
+   "unit": "分（较基线恶化）",
+   "adj": "分",
+   "max": 4,
+   "step": 1,
+   "low": true,
+   "rmax": 14
+  }
+ },
+ "ests": {
+  "pri": "主要分析"
+ },
+ "pops": {
+  "all": "早期 AD（淀粉样阳性）"
+ },
+ "ref": {
+  "all": "clarity"
+ },
+ "wk": [
+  8,
+  40
+ ],
+ "base": {
+  "k": "base",
+  "n": "基线 CDR-SB",
+  "tol": 0.4,
+  "unit": " 分"
+ },
+ "rows": [
+  {
+   "id": "clarity",
+   "tn": "CLARITY AD",
+   "sn": "仑卡奈单抗",
+   "dn": "仑卡奈单抗 10 mg/kg 每两周",
+   "mech": "抗 Aβ 原纤维抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 78,
+   "n": 1795,
+   "v": {
+    "cdr": {
+     "pri": [
+      1.21,
+      1.66
+     ]
+    }
+   },
+   "adj": {
+    "cdr": {
+     "pri": 0.45
+    }
+   },
+   "ci": {
+    "cdr": {
+     "pri": [
+      0.23,
+      0.67
+     ]
+    }
+   },
+   "base": 3.2,
+   "more": [
+    [
+     "ADAS-Cog14 差值",
+     "−1.44（−2.27 至 −0.61）"
+    ],
+    [
+     "ADCS-MCI-ADL 差值",
+     "+2.0（1.2 至 2.8）"
+    ],
+    [
+     "淀粉样 PET 差值",
+     "−59.1 centiloid"
+    ]
+   ],
+   "safe": [
+    [
+     "ARIA-E（脑水肿或积液）",
+     "12.6%",
+     null
+    ],
+    [
+     "输注反应",
+     "26.4%",
+     null
+    ]
+   ],
+   "notes": [
+    "18 个月读数（第 78 周）；CDR-SB 少恶化 27%"
+   ],
+   "nct": "NCT03887455",
+   "drugs": [
+    "lecanemab"
+   ],
+   "co": [
+    "卫材",
+    "渤健"
+   ],
+   "src": [
+    "clarity"
+   ]
+  },
+  {
+   "id": "tb2",
+   "tn": "TRAILBLAZER-ALZ 2",
+   "sn": "多奈单抗",
+   "dn": "多奈单抗（全部入组）",
+   "mech": "抗 Aβ 斑块抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 76,
+   "n": 1736,
+   "v": {
+    "cdr": {
+     "pri": [
+      1.72,
+      2.42
+     ]
+    },
+    "iadrs": {
+     "pri": [
+      10.2,
+      13.1
+     ]
+    }
+   },
+   "adj": {
+    "cdr": {
+     "pri": 0.7
+    },
+    "iadrs": {
+     "pri": 2.92
+    }
+   },
+   "ci": {
+    "cdr": {
+     "pri": [
+      0.45,
+      0.95
+     ]
+    },
+    "iadrs": {
+     "pri": [
+      1.51,
+      4.33
+     ]
+    }
+   },
+   "safe": [
+    [
+     "ARIA-E",
+     "24.0%",
+     "2.1%"
+    ],
+    [
+     "输注反应",
+     "8.7%",
+     "0.5%"
+    ],
+    [
+     "与治疗相关的死亡",
+     "3 例",
+     "1 例"
+    ]
+   ],
+   "notes": [
+    "主要分析人群是低/中 tau（见下一行），这里是全部入组者"
+   ],
+   "nct": "NCT04437511",
+   "drugs": [
+    "donanemab"
+   ],
+   "co": [
+    "礼来"
+   ],
+   "src": [
+    "tb2"
+   ]
+  },
+  {
+   "id": "tb2lm",
+   "tn": "TRAILBLAZER-ALZ 2",
+   "sn": "多奈单抗（低/中 tau）",
+   "dn": "多奈单抗 · 低/中 tau 亚群",
+   "mech": "抗 Aβ 斑块抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 76,
+   "n": 1182,
+   "v": {
+    "cdr": {
+     "pri": [
+      1.2,
+      1.88
+     ]
+    },
+    "iadrs": {
+     "pri": [
+      6.02,
+      9.27
+     ]
+    }
+   },
+   "adj": {
+    "cdr": {
+     "pri": 0.67
+    },
+    "iadrs": {
+     "pri": 3.25
+    }
+   },
+   "ci": {
+    "cdr": {
+     "pri": [
+      0.4,
+      0.95
+     ]
+    },
+    "iadrs": {
+     "pri": [
+      1.88,
+      4.62
+     ]
+    }
+   },
+   "popdef": "低/中 tau 亚群",
+   "notes": [
+    "预设的主要分析人群，占入组 68%"
+   ],
+   "nct": "NCT04437511",
+   "drugs": [
+    "donanemab"
+   ],
+   "co": [
+    "礼来"
+   ],
+   "src": [
+    "tb2"
+   ]
+  },
+  {
+   "id": "tb1",
+   "tn": "TRAILBLAZER-ALZ",
+   "sn": "多奈单抗",
+   "dn": "多奈单抗 · II 期",
+   "mech": "抗 Aβ 斑块抗体",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 76,
+   "n": 257,
+   "v": {
+    "iadrs": {
+     "pri": [
+      6.86,
+      10.06
+     ]
+    }
+   },
+   "adj": {
+    "iadrs": {
+     "pri": 3.2
+    }
+   },
+   "ci": {
+    "iadrs": {
+     "pri": [
+      0.12,
+      6.27
+     ]
+    }
+   },
+   "notes": [
+    "CDR-SB 等多数次要终点没有明显差别（摘要未给数）"
+   ],
+   "nct": "NCT03367403",
+   "drugs": [
+    "donanemab"
+   ],
+   "co": [
+    "礼来"
+   ],
+   "src": [
+    "tb1"
+   ]
+  },
+  {
+   "id": "emerge",
+   "tn": "EMERGE",
+   "sn": "阿杜卡奴单抗",
+   "dn": "阿杜卡奴单抗高剂量（10 mg/kg）",
+   "mech": "抗 Aβ 聚集体抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 78,
+   "n": 1638,
+   "adj": {
+    "cdr": {
+     "pri": 0.39
+    }
+   },
+   "ci": {
+    "cdr": {
+     "pri": [
+      0.09,
+      0.69
+     ]
+    }
+   },
+   "notes": [
+    "和 ENGAGE 一起因期中无效性分析提前终止，之后用更大数据集补做分析",
+    "两组各自的变化值摘要未给，只有差值"
+   ],
+   "nct": "NCT02484547",
+   "drugs": [
+    "aducanumab"
+   ],
+   "co": [
+    "渤健"
+   ],
+   "src": [
+    "adu"
+   ]
+  },
+  {
+   "id": "engage",
+   "tn": "ENGAGE",
+   "sn": "阿杜卡奴单抗",
+   "dn": "阿杜卡奴单抗高剂量（10 mg/kg）",
+   "mech": "抗 Aβ 聚集体抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 78,
+   "n": 1647,
+   "adj": {
+    "cdr": {
+     "pri": -0.03
+    }
+   },
+   "ci": {
+    "cdr": {
+     "pri": [
+      -0.33,
+      0.26
+     ]
+    }
+   },
+   "met": false,
+   "notes": [
+    "未达到主要终点；与 EMERGE 设计相同"
+   ],
+   "nct": "NCT02477800",
+   "drugs": [
+    "aducanumab"
+   ],
+   "co": [
+    "渤健"
+   ],
+   "src": [
+    "adu"
+   ]
+  },
+  {
+   "id": "grad1",
+   "tn": "GRADUATE I",
+   "sn": "甘特奈单抗",
+   "dn": "甘特奈单抗皮下注射",
+   "mech": "抗 Aβ 抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 116,
+   "n": 985,
+   "v": {
+    "cdr": {
+     "pri": [
+      3.35,
+      3.65
+     ]
+    }
+   },
+   "adj": {
+    "cdr": {
+     "pri": 0.31
+    }
+   },
+   "ci": {
+    "cdr": {
+     "pri": [
+      -0.05,
+      0.66
+     ]
+    }
+   },
+   "base": 3.7,
+   "met": false,
+   "safe": [
+    [
+     "ARIA-E（两项试验合计）",
+     "24.9%",
+     null
+    ],
+    [
+     "症状性 ARIA-E",
+     "5.0%",
+     null
+    ]
+   ],
+   "notes": [
+    "第 116 周读数，比 CLARITY AD 长 38 周"
+   ],
+   "nct": "NCT03444870",
+   "drugs": [
+    "gantenerumab"
+   ],
+   "co": [
+    "罗氏"
+   ],
+   "src": [
+    "grad"
+   ]
+  },
+  {
+   "id": "grad2",
+   "tn": "GRADUATE II",
+   "sn": "甘特奈单抗",
+   "dn": "甘特奈单抗皮下注射",
+   "mech": "抗 Aβ 抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 116,
+   "n": 980,
+   "v": {
+    "cdr": {
+     "pri": [
+      2.82,
+      3.01
+     ]
+    }
+   },
+   "adj": {
+    "cdr": {
+     "pri": 0.19
+    }
+   },
+   "ci": {
+    "cdr": {
+     "pri": [
+      -0.17,
+      0.55
+     ]
+    }
+   },
+   "base": 3.6,
+   "met": false,
+   "nct": "NCT03443973",
+   "drugs": [
+    "gantenerumab"
+   ],
+   "co": [
+    "罗氏"
+   ],
+   "src": [
+    "grad"
+   ]
+  }
+ ],
+ "h2h": [],
+ "links": [
+  [
+   "tb1",
+   "tb2"
+  ]
+ ],
+ "src": {
+  "clarity": [
+   "CLARITY AD · NEJM 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/36449413/",
+   "A"
+  ],
+  "tb2": [
+   "TRAILBLAZER-ALZ 2 · JAMA 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37459141/",
+   "A"
+  ],
+  "tb1": [
+   "TRAILBLAZER-ALZ · NEJM 2021",
+   "https://pubmed.ncbi.nlm.nih.gov/33720637/",
+   "A"
+  ],
+  "adu": [
+   "EMERGE 与 ENGAGE · J Prev Alzheimers Dis 2022",
+   "https://pubmed.ncbi.nlm.nih.gov/35542991/",
+   "A"
+  ],
+  "grad": [
+   "GRADUATE I 与 II · NEJM 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37966285/",
+   "A"
+  ]
+ }
+}

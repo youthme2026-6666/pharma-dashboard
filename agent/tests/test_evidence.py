@@ -15,7 +15,8 @@ class EvidenceTest(unittest.TestCase):
         ds, errs = EV.load_all(ROOT)
         self.assertEqual(errs, [])
         ids = [d["id"] for d in ds]
-        for want in ("nsclc", "breast", "crc", "gastric", "hcc", "prostate", "pdac", "obesity", "t2d", "hf", "mash"):
+        for want in ("nsclc", "breast", "crc", "gastric", "hcc", "prostate", "pdac", "obesity", "t2d", "hf", "mash",
+                     "ad", "pd", "scz", "mdd", "migraine"):
             self.assertIn(want, ids)
 
     def test_every_trial_has_a_source(self):
@@ -43,6 +44,28 @@ class EvidenceTest(unittest.TestCase):
             start = doc.index('<script id="ev-data" type="application/json">') + len('<script id="ev-data" type="application/json">')
             blob = json.loads(doc[start:doc.index("</script>", start)])
             self.assertEqual(len(blob["d"]), out["diseases"])
+
+    def test_board_ci_contains_difference(self):
+        """比较台的差值区间要包住差值；越低越好的终点（CDR-SB 恶化）扣安慰剂按 安慰剂 − 药物 算。"""
+        ds, _ = EV.load_all(ROOT)
+        ad = [x for x in ds if x["id"] == "ad"][0]
+        row = [r for r in ad["rows"] if r["id"] == "clarity"][0]
+        drug, pbo = row["v"]["cdr"]["pri"]
+        self.assertAlmostEqual(pbo - drug, row["adj"]["cdr"]["pri"], places=2)
+        self.assertTrue(ad["eps"]["cdr"]["low"])
+
+    def test_registry_snapshots_and_links(self):
+        from evidence import registry as REG
+        self.assertEqual(REG.check(), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            out = EV.build(ROOT, tmp, "2026-12-17")
+            self.assertGreater(out["registry"], 100)
+            with open(os.path.join(tmp, "reg", "NCT03764293.json"), encoding="utf-8") as f:
+                snap = json.load(f)
+            self.assertEqual(snap["nct"], "NCT03764293")
+        feed = EV.hub_feed(ROOT)
+        self.assertIn("drug/osimertinib", feed)
+        self.assertTrue(all(h.startswith("../evidence/#d=") for v in feed.values() for _l, h in v))
 
     def test_bucher_arithmetic_on_hcc(self):
         """IMbrave150 和 CARES-310 都对索拉非尼：间接 HR = 0.64 / 0.66，方差相加。"""

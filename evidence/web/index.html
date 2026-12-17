@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>临床证据 · 医药行业财务看板</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect x=%271%27 y=%279%27 width=%273%27 height=%276%27 fill=%27%232a78d6%27/%3E%3Crect x=%276.5%27 y=%275%27 width=%273%27 height=%2710%27 fill=%27%231baf7a%27/%3E%3Crect x=%2712%27 y=%271%27 width=%273%27 height=%2714%27 fill=%27%23eb6834%27/%3E%3C/svg%3E">
-<meta name="description" content="常见癌种、肥胖、2 型糖尿病、心衰和 MASH 的临床结果，按能不能比组织：随机试验画 HR 森林图并自动找共同对照做间接比较，单臂线索只和水位比，连续终点只在同一估计口径下比，每个差值都写明理由和来源。">
+<meta name="description" content="常见癌种、代谢病、心衰、MASH 和神经精神疾病的临床结果，按能不能比组织：随机试验画 HR 森林图并自动找共同对照做间接比较，单臂线索只和水位比，连续终点只在同一估计口径下比，每个差值都写明理由和来源。">
 <style>
 {{css}}
 </style>
@@ -14,19 +14,15 @@
 <nav class="site-nav"><a href="../">← 首页 <span class="site-en">Home</span></a><a class="site-hub" href="../hub/">全景 <span class="site-en">Project hub</span></a><a class="site-hub" href="../pyramid/">疾病金字塔 <span class="site-en">Pyramid</span></a></nav>
 <main class="site-main"><div class="ev-wrap">
 <header class="ev-head">
+<p class="ev-meta">{{n_dis}} 个疾病 · {{n_trials}} 项试验或读出 · 更新 {{updated}}</p>
 <h1>临床证据 <span class="ev-en">Clinical evidence</span></h1>
-<p>{{n_dis}} 个疾病，{{n_trials}} 项试验或读出。同一口径才放在同一把尺上；随机试验和早期线索分层；每个差值都写明能不能比、为什么，每个数都链到出处。</p>
+<p class="ev-desc">同一口径才放在同一把尺上，每个差值都写明能不能比。点任意一项试验看完整数据。</p>
 <nav class="ev-dis" data-draw="dis" aria-label="疾病"></nav>
 </header>
-<div class="ev-grid">
-<aside class="ev-rail" data-draw="rail" aria-label="格子与设置"></aside>
-<section class="ev-center" data-draw="center" aria-live="polite"></section>
-<aside class="ev-ledger" data-draw="ledger" aria-live="polite"></aside>
-</div>
+<div class="ev-main" data-draw="main" aria-live="polite"></div>
 </div></main>
 <footer class="site-foot">
-<p>怎么比：随机试验之间只在有共同对照时做锚定间接比较（Bucher 法，把各段的 log HR 相加、方差相加），不合并多条路径，也不做网络 Meta 分析；没有共同对照的只看方向。单臂缓解率只和这一格的水位比，用精确二项分布算 95% 漏斗。连续终点（体重、HbA1c、活检应答率）只在同一估计口径、同一读数方式下比，缺的数不补。</p>
-<p>非小细胞肺癌的试验读自疾病金字塔的同一份数据。非官方整理，仅供研究参考，不构成医疗或投资建议。最近生成 {{updated}}。</p>
+<p>随机试验之间只在有共同对照时做锚定间接比较（Bucher 法），没有共同对照只看方向；单臂缓解率只和水位比；连续终点只在同一估计口径、同一读数方式下比，缺的数不补。登记信息来自 ClinicalTrials.gov 快照。非官方整理，仅供研究参考，不构成医疗或投资建议。</p>
 </footer>
 <div class="ev-tip" data-draw="tip" hidden></div>
 <script id="ev-data" type="application/json">{{data}}</script>

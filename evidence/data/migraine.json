@@ -1,0 +1,561 @@
+{
+ "id": "migraine",
+ "n": "偏头痛（预防）",
+ "en": "Migraine prevention",
+ "group": "neu",
+ "view": "board",
+ "asof": "2026-12",
+ "intro": "CGRP 抗体和口服 gepant 的预防试验，主要终点是每月偏头痛天数比基线减少多少。发作性和慢性分开看；有的试验数的是“中重度头痛天数”或只算第 9–12 周，已在口径里标出。",
+ "eps": {
+  "mmd": {
+   "n": "每月偏头痛天数减少",
+   "unit": "天/月",
+   "adj": "天/月",
+   "max": 3,
+   "step": 0.5,
+   "rmax": 9
+  }
+ },
+ "ests": {
+  "pri": "主要分析"
+ },
+ "pops": {
+  "em": "发作性偏头痛（每月 4–14 天）",
+  "cm": "慢性偏头痛（每月头痛 ≥15 天）"
+ },
+ "ref": {
+  "em": "strive",
+  "cm": "promise2"
+ },
+ "wk": [
+  4,
+  12
+ ],
+ "rows": [
+  {
+   "id": "strive",
+   "tn": "STRIVE",
+   "sn": "依瑞奈尤单抗",
+   "dn": "依瑞奈尤单抗 140 mg 每月",
+   "mech": "抗 CGRP 受体抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "em",
+   "reg": "gl",
+   "wk": 24,
+   "n": 955,
+   "v": {
+    "mmd": {
+     "pri": [
+      3.7,
+      1.8
+     ]
+    }
+   },
+   "more": [
+    [
+     "≥50% 应答率",
+     "50.0% 对 26.6%"
+    ]
+   ],
+   "epdef": "第 4–6 月平均",
+   "nct": "NCT02456740",
+   "drugs": [
+    "erenumab"
+   ],
+   "co": [
+    "安进",
+    "诺华"
+   ],
+   "src": [
+    "strive"
+   ]
+  },
+  {
+   "id": "evolve1",
+   "tn": "EVOLVE-1",
+   "sn": "加卡奈珠单抗",
+   "dn": "加卡奈珠单抗 120 mg 每月",
+   "mech": "抗 CGRP 抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "em",
+   "reg": "gl",
+   "wk": 24,
+   "n": 858,
+   "v": {
+    "mmd": {
+     "pri": [
+      4.7,
+      2.8
+     ]
+    }
+   },
+   "epdef": "第 1–6 月平均",
+   "notes": [
+    "240 mg 组 −4.6"
+   ],
+   "nct": "NCT02614183",
+   "drugs": [
+    "galcanezumab"
+   ],
+   "co": [
+    "礼来"
+   ],
+   "src": [
+    "ev1"
+   ]
+  },
+  {
+   "id": "haloem",
+   "tn": "HALO EM",
+   "sn": "瑞玛奈珠单抗",
+   "dn": "瑞玛奈珠单抗每月给药",
+   "mech": "抗 CGRP 抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "em",
+   "reg": "gl",
+   "wk": 12,
+   "n": 875,
+   "adj": {
+    "mmd": {
+     "pri": 1.5
+    }
+   },
+   "ci": {
+    "mmd": {
+     "pri": [
+      0.93,
+      2.01
+     ]
+    }
+   },
+   "notes": [
+    "单次大剂量组差 −1.3"
+   ],
+   "nct": "NCT02629861",
+   "drugs": [
+    "fremanezumab"
+   ],
+   "co": [
+    "梯瓦"
+   ],
+   "src": [
+    "haloem"
+   ]
+  },
+  {
+   "id": "advance",
+   "tn": "ADVANCE",
+   "sn": "阿托吉泮",
+   "dn": "阿托吉泮 60 mg 每日口服",
+   "mech": "CGRP 受体拮抗剂（口服）",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "em",
+   "reg": "gl",
+   "wk": 12,
+   "n": 910,
+   "v": {
+    "mmd": {
+     "pri": [
+      4.2,
+      2.5
+     ]
+    }
+   },
+   "adj": {
+    "mmd": {
+     "pri": 1.7
+    }
+   },
+   "ci": {
+    "mmd": {
+     "pri": [
+      1.2,
+      2.3
+     ]
+    }
+   },
+   "nct": "NCT03777059",
+   "drugs": [
+    "atogepant"
+   ],
+   "co": [
+    "艾伯维"
+   ],
+   "src": [
+    "adv"
+   ]
+  },
+  {
+   "id": "promise1",
+   "tn": "PROMISE-1",
+   "sn": "艾普奈珠单抗",
+   "dn": "艾普奈珠单抗 300 mg 静脉每季度",
+   "mech": "抗 CGRP 抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "em",
+   "reg": "gl",
+   "wk": 12,
+   "n": 888,
+   "v": {
+    "mmd": {
+     "pri": [
+      4.3,
+      3.2
+     ]
+    }
+   },
+   "safe": [
+    [
+     "治疗期不良事件",
+     "57.6%",
+     "59.5%"
+    ]
+   ],
+   "nct": "NCT02559895",
+   "drugs": [
+    "eptinezumab"
+   ],
+   "co": [
+    "灵北"
+   ],
+   "src": [
+    "pr1"
+   ]
+  },
+  {
+   "id": "rime305",
+   "tn": "Study 305",
+   "sn": "瑞美吉泮",
+   "dn": "瑞美吉泮 75 mg 隔日口服",
+   "mech": "CGRP 受体拮抗剂（口服）",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "em",
+   "reg": "gl",
+   "wk": 12,
+   "n": 747,
+   "v": {
+    "mmd": {
+     "pri": [
+      4.3,
+      3.5
+     ]
+    }
+   },
+   "adj": {
+    "mmd": {
+     "pri": 0.8
+    }
+   },
+   "ci": {
+    "mmd": {
+     "pri": [
+      0.2,
+      1.46
+     ]
+    }
+   },
+   "epdef": "第 9–12 周",
+   "notes": [
+    "II/III 期"
+   ],
+   "nct": "NCT03732638",
+   "drugs": [
+    "rimegepant"
+   ],
+   "co": [
+    "辉瑞"
+   ],
+   "src": [
+    "rime"
+   ]
+  },
+  {
+   "id": "promise2",
+   "tn": "PROMISE-2",
+   "sn": "艾普奈珠单抗",
+   "dn": "艾普奈珠单抗 300 mg 静脉每季度",
+   "mech": "抗 CGRP 抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "cm",
+   "reg": "gl",
+   "wk": 12,
+   "n": 1072,
+   "v": {
+    "mmd": {
+     "pri": [
+      8.2,
+      5.6
+     ]
+    }
+   },
+   "safe": [
+    [
+     "治疗期不良事件",
+     "52.0%",
+     "46.7%"
+    ]
+   ],
+   "nct": "NCT02974153",
+   "drugs": [
+    "eptinezumab"
+   ],
+   "co": [
+    "灵北"
+   ],
+   "src": [
+    "pr2"
+   ]
+  },
+  {
+   "id": "progress",
+   "tn": "PROGRESS",
+   "sn": "阿托吉泮",
+   "dn": "阿托吉泮 60 mg 每日口服",
+   "mech": "CGRP 受体拮抗剂（口服）",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "cm",
+   "reg": "gl",
+   "wk": 12,
+   "n": 778,
+   "v": {
+    "mmd": {
+     "pri": [
+      6.9,
+      5.1
+     ]
+    }
+   },
+   "adj": {
+    "mmd": {
+     "pri": 1.8
+    }
+   },
+   "ci": {
+    "mmd": {
+     "pri": [
+      0.8,
+      2.9
+     ]
+    }
+   },
+   "more": [
+    [
+     "30 mg 每日两次组差值",
+     "−2.4（−3.5 至 −1.3）"
+    ]
+   ],
+   "safe": [
+    [
+     "便秘",
+     "10%",
+     "3%"
+    ]
+   ],
+   "nct": "NCT03855137",
+   "drugs": [
+    "atogepant"
+   ],
+   "co": [
+    "艾伯维"
+   ],
+   "src": [
+    "prog"
+   ]
+  },
+  {
+   "id": "regain",
+   "tn": "REGAIN",
+   "sn": "加卡奈珠单抗",
+   "dn": "加卡奈珠单抗 120 mg 每月",
+   "mech": "抗 CGRP 抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "cm",
+   "reg": "gl",
+   "wk": 12,
+   "n": null,
+   "v": {
+    "mmd": {
+     "pri": [
+      4.8,
+      2.7
+     ]
+    }
+   },
+   "epdef": "偏头痛头痛天数",
+   "notes": [
+    "240 mg 组 −4.6"
+   ],
+   "nct": "NCT02614261",
+   "drugs": [
+    "galcanezumab"
+   ],
+   "co": [
+    "礼来"
+   ],
+   "src": [
+    "regain"
+   ]
+  },
+  {
+   "id": "halocm",
+   "tn": "HALO CM",
+   "sn": "瑞玛奈珠单抗",
+   "dn": "瑞玛奈珠单抗每月给药",
+   "mech": "抗 CGRP 抗体",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "cm",
+   "reg": "gl",
+   "wk": 12,
+   "n": 1130,
+   "v": {
+    "mmd": {
+     "pri": [
+      4.6,
+      2.5
+     ]
+    }
+   },
+   "epdef": "中重度头痛天数（不是偏头痛天数）",
+   "more": [
+    [
+     "≥50% 应答率",
+     "41% 对 18%"
+    ]
+   ],
+   "nct": "NCT02621931",
+   "drugs": [
+    "fremanezumab"
+   ],
+   "co": [
+    "梯瓦"
+   ],
+   "src": [
+    "halocm"
+   ]
+  },
+  {
+   "id": "erecm",
+   "tn": "Study 295",
+   "sn": "依瑞奈尤单抗",
+   "dn": "依瑞奈尤单抗 70 或 140 mg",
+   "mech": "抗 CGRP 受体抗体",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "cm",
+   "reg": "gl",
+   "wk": 12,
+   "n": 667,
+   "v": {
+    "mmd": {
+     "pri": [
+      6.6,
+      4.2
+     ]
+    }
+   },
+   "adj": {
+    "mmd": {
+     "pri": 2.5
+    }
+   },
+   "ci": {
+    "mmd": {
+     "pri": [
+      1.4,
+      3.5
+     ]
+    }
+   },
+   "safe": [
+    [
+     "不良事件（140 mg）",
+     "47%",
+     "39%"
+    ]
+   ],
+   "notes": [
+    "两个剂量都是 −6.6 天"
+   ],
+   "nct": "NCT02066415",
+   "drugs": [
+    "erenumab"
+   ],
+   "co": [
+    "安进",
+    "诺华"
+   ],
+   "src": [
+    "erecm"
+   ]
+  }
+ ],
+ "h2h": [],
+ "links": [],
+ "src": {
+  "strive": [
+   "STRIVE · NEJM 2017",
+   "https://pubmed.ncbi.nlm.nih.gov/29171821/",
+   "A"
+  ],
+  "ev1": [
+   "EVOLVE-1 · JAMA Neurol 2018",
+   "https://pubmed.ncbi.nlm.nih.gov/29813147/",
+   "A"
+  ],
+  "haloem": [
+   "HALO EM · JAMA 2018",
+   "https://pubmed.ncbi.nlm.nih.gov/29800211/",
+   "A"
+  ],
+  "adv": [
+   "ADVANCE · NEJM 2021",
+   "https://pubmed.ncbi.nlm.nih.gov/34407343/",
+   "A"
+  ],
+  "pr1": [
+   "PROMISE-1 · Cephalalgia 2020",
+   "https://pubmed.ncbi.nlm.nih.gov/32075406/",
+   "A"
+  ],
+  "rime": [
+   "瑞美吉泮预防 · Lancet 2021",
+   "https://pubmed.ncbi.nlm.nih.gov/33338437/",
+   "A"
+  ],
+  "pr2": [
+   "PROMISE-2 · Neurology 2020",
+   "https://pubmed.ncbi.nlm.nih.gov/32209650/",
+   "A"
+  ],
+  "prog": [
+   "PROGRESS · Lancet 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37516125/",
+   "A"
+  ],
+  "regain": [
+   "REGAIN · Neurology 2018",
+   "https://pubmed.ncbi.nlm.nih.gov/30446596/",
+   "A"
+  ],
+  "halocm": [
+   "HALO CM · NEJM 2017",
+   "https://pubmed.ncbi.nlm.nih.gov/29171818/",
+   "A"
+  ],
+  "erecm": [
+   "依瑞奈尤单抗慢性偏头痛 II 期 · Lancet Neurol 2017",
+   "https://pubmed.ncbi.nlm.nih.gov/28460892/",
+   "A"
+  ]
+ }
+}

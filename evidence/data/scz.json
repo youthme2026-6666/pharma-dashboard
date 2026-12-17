@@ -1,0 +1,437 @@
+{
+ "id": "scz",
+ "n": "精神分裂症（急性加重）",
+ "en": "Schizophrenia, acute exacerbation",
+ "group": "neu",
+ "view": "board",
+ "asof": "2026-12",
+ "intro": "急性加重期的住院试验，主要终点是第 4–6 周 PANSS 总分下降。安慰剂组下降幅度在不同试验里从 6 分到 19 分不等，这是这一领域失败率高的主要原因，所以看扣除安慰剂的差值，并留意安慰剂组本身。",
+ "eps": {
+  "panss": {
+   "n": "PANSS 总分下降",
+   "unit": "分",
+   "adj": "分",
+   "max": 14,
+   "step": 2,
+   "rmax": 24
+  }
+ },
+ "ests": {
+  "pri": "主要分析"
+ },
+ "pops": {
+  "acute": "急性加重期成人"
+ },
+ "ref": {
+  "acute": "emergent2"
+ },
+ "wk": [
+  2,
+  6
+ ],
+ "rows": [
+  {
+   "id": "emergent2",
+   "tn": "EMERGENT-2",
+   "sn": "呫诺美林-曲司氯铵",
+   "dn": "呫诺美林-曲司氯铵（KarXT）",
+   "mech": "毒蕈碱 M1/M4 激动 + 外周拮抗",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "acute",
+   "reg": "gl",
+   "wk": 5,
+   "n": 252,
+   "v": {
+    "panss": {
+     "pri": [
+      21.2,
+      11.6
+     ]
+    }
+   },
+   "adj": {
+    "panss": {
+     "pri": 9.6
+    }
+   },
+   "ci": {
+    "panss": {
+     "pri": [
+      5.2,
+      13.9
+     ]
+    }
+   },
+   "base": 98.3,
+   "safe": [
+    [
+     "便秘",
+     "21%",
+     "10%"
+    ],
+    [
+     "消化不良",
+     "19%",
+     "8%"
+    ],
+    [
+     "恶心",
+     "19%",
+     "6%"
+    ]
+   ],
+   "notes": [],
+   "nct": "NCT04659161",
+   "drugs": [
+    "xanomeline_trospium"
+   ],
+   "co": [
+    "百时美施贵宝"
+   ],
+   "src": [
+    "em2"
+   ]
+  },
+  {
+   "id": "emergent3",
+   "tn": "EMERGENT-3",
+   "sn": "呫诺美林-曲司氯铵",
+   "dn": "呫诺美林-曲司氯铵（KarXT）",
+   "mech": "毒蕈碱 M1/M4 激动 + 外周拮抗",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "acute",
+   "reg": "gl",
+   "wk": 5,
+   "n": 256,
+   "v": {
+    "panss": {
+     "pri": [
+      20.6,
+      12.2
+     ]
+    }
+   },
+   "adj": {
+    "panss": {
+     "pri": 8.4
+    }
+   },
+   "ci": {
+    "panss": {
+     "pri": [
+      4.3,
+      12.4
+     ]
+    }
+   },
+   "safe": [
+    [
+     "因不良事件停药",
+     "6.4%",
+     "5.5%"
+    ],
+    [
+     "恶心",
+     "19.2%",
+     "1.6%"
+    ]
+   ],
+   "notes": [
+    "只在美国入组，61% 为非裔"
+   ],
+   "nct": "NCT04738123",
+   "drugs": [
+    "xanomeline_trospium"
+   ],
+   "co": [
+    "百时美施贵宝"
+   ],
+   "src": [
+    "em3"
+   ]
+  },
+  {
+   "id": "emergent1",
+   "tn": "EMERGENT-1",
+   "sn": "呫诺美林-曲司氯铵",
+   "dn": "呫诺美林-曲司氯铵 · II 期",
+   "mech": "毒蕈碱 M1/M4 激动 + 外周拮抗",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "acute",
+   "reg": "gl",
+   "wk": 5,
+   "n": 182,
+   "v": {
+    "panss": {
+     "pri": [
+      17.4,
+      5.9
+     ]
+    }
+   },
+   "adj": {
+    "panss": {
+     "pri": 11.6
+    }
+   },
+   "ci": {
+    "panss": {
+     "pri": [
+      7.1,
+      16.1
+     ]
+    }
+   },
+   "base": 97.7,
+   "notes": [
+    "安慰剂组只下降 5.9 分，明显低于 III 期"
+   ],
+   "nct": "NCT03697252",
+   "drugs": [
+    "xanomeline_trospium"
+   ],
+   "co": [
+    "百时美施贵宝"
+   ],
+   "src": [
+    "em1"
+   ]
+  },
+  {
+   "id": "lum301",
+   "tn": "Study 301",
+   "sn": "鲁美哌隆",
+   "dn": "鲁美哌隆 42 mg",
+   "mech": "5-HT2A / D2 调节",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "acute",
+   "reg": "gl",
+   "wk": 4,
+   "n": 450,
+   "adj": {
+    "panss": {
+     "pri": 4.2
+    }
+   },
+   "ci": {
+    "panss": {
+     "pri": [
+      0.6,
+      7.8
+     ]
+    }
+   },
+   "base": 89.8,
+   "more": [
+    [
+     "28 mg 组差值",
+     "−2.6（−6.2 至 1.1），未显著"
+    ]
+   ],
+   "notes": [
+    "第 28 天读数"
+   ],
+   "nct": "NCT02282761",
+   "drugs": [
+    "lumateperone"
+   ],
+   "co": [
+    "强生"
+   ],
+   "src": [
+    "lum"
+   ]
+  },
+  {
+   "id": "diamond2",
+   "tn": "DIAMOND 2",
+   "sn": "乌洛他龙",
+   "dn": "乌洛他龙 100 mg",
+   "mech": "TAAR1 激动剂",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "acute",
+   "reg": "gl",
+   "wk": 6,
+   "n": 464,
+   "v": {
+    "panss": {
+     "pri": [
+      18.1,
+      14.3
+     ]
+    }
+   },
+   "met": false,
+   "notes": [
+    "75 mg 组 −16.4；两个剂量都未显著优于安慰剂"
+   ],
+   "nct": "NCT04092686",
+   "drugs": [
+    "ulotaront"
+   ],
+   "co": [
+    "住友制药",
+    "大冢"
+   ],
+   "src": [
+    "dia"
+   ]
+  },
+  {
+   "id": "diamond1",
+   "tn": "DIAMOND 1",
+   "sn": "乌洛他龙",
+   "dn": "乌洛他龙 75 mg",
+   "mech": "TAAR1 激动剂",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "acute",
+   "reg": "gl",
+   "wk": 6,
+   "n": 435,
+   "v": {
+    "panss": {
+     "pri": [
+      19.6,
+      19.3
+     ]
+    }
+   },
+   "met": false,
+   "notes": [
+    "安慰剂组下降 19.3 分；50 mg 组 −16.9"
+   ],
+   "nct": "NCT04072354",
+   "drugs": [
+    "ulotaront"
+   ],
+   "co": [
+    "住友制药",
+    "大冢"
+   ],
+   "src": [
+    "dia"
+   ]
+  },
+  {
+   "id": "empower1",
+   "tn": "EMPOWER-1",
+   "sn": "emraclidine",
+   "dn": "emraclidine 30 mg",
+   "mech": "M4 正向变构调节剂",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "acute",
+   "reg": "gl",
+   "wk": 6,
+   "n": 379,
+   "v": {
+    "panss": {
+     "pri": [
+      16.5,
+      13.5
+     ]
+    }
+   },
+   "met": false,
+   "notes": [
+    "10 mg 组 −14.7"
+   ],
+   "nct": "NCT05227690",
+   "drugs": [
+    "emraclidine"
+   ],
+   "co": [
+    "艾伯维"
+   ],
+   "src": [
+    "emp"
+   ]
+  },
+  {
+   "id": "empower2",
+   "tn": "EMPOWER-2",
+   "sn": "emraclidine",
+   "dn": "emraclidine 30 mg",
+   "mech": "M4 正向变构调节剂",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "acute",
+   "reg": "gl",
+   "wk": 6,
+   "n": 373,
+   "v": {
+    "panss": {
+     "pri": [
+      14.2,
+      16.1
+     ]
+    }
+   },
+   "met": false,
+   "notes": [
+    "15 mg 组 −18.5（比安慰剂多 2.4 分，未显著）"
+   ],
+   "nct": "NCT05227703",
+   "drugs": [
+    "emraclidine"
+   ],
+   "co": [
+    "艾伯维"
+   ],
+   "src": [
+    "emp"
+   ]
+  }
+ ],
+ "h2h": [],
+ "links": [
+  [
+   "emergent1",
+   "emergent2"
+  ]
+ ],
+ "base": {
+  "k": "base",
+  "n": "基线 PANSS",
+  "tol": 5,
+  "unit": " 分"
+ },
+ "src": {
+  "em2": [
+   "EMERGENT-2 · Lancet 2024",
+   "https://pubmed.ncbi.nlm.nih.gov/38104575/",
+   "A"
+  ],
+  "em3": [
+   "EMERGENT-3 · JAMA Psychiatry 2024",
+   "https://pubmed.ncbi.nlm.nih.gov/38691387/",
+   "A"
+  ],
+  "em1": [
+   "EMERGENT-1 · NEJM 2021",
+   "https://pubmed.ncbi.nlm.nih.gov/33626254/",
+   "A"
+  ],
+  "lum": [
+   "鲁美哌隆 Study 301 · JAMA Psychiatry 2020",
+   "https://pubmed.ncbi.nlm.nih.gov/31913424/",
+   "A"
+  ],
+  "dia": [
+   "DIAMOND 1 与 2 顶线结果 · 大冢 / 住友制药（2023-07-31）",
+   "https://otsuka-us.com/news/sumitomo-pharma-and-otsuka-announce-topline-results-phase-3-diamond-1-and-diamond-2-clinical",
+   "B"
+  ],
+  "emp": [
+   "EMPOWER-1 与 2 结果 · 艾伯维（2024-11-11）",
+   "https://news.abbvie.com/2024-11-11-AbbVie-Provides-Update-on-Phase-2-Results-for-Emraclidine-in-Schizophrenia",
+   "B"
+  ]
+ }
+}

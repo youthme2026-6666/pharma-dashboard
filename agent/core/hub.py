@@ -20,7 +20,7 @@ import tempfile
 
 PYRAMID_DIR = "disease_pyramid"
 KINDS = ("co", "drug", "tech", "dis", "tgt")
-MODULES = ("hub_m_dash", "hub_m_pyr", "hub_m_pipe")
+MODULES = ("hub_m_dash", "hub_m_pyr", "hub_m_pipe", "hub_m_ev")
 
 
 # ---------------- 读各模块的数据 ----------------
@@ -139,7 +139,7 @@ def _phase_rank(feed):
     return {p: i for i, p in enumerate(order)}
 
 
-def build_index(root, reg, built, feed, fin, problems):
+def build_index(root, reg, built, feed, fin, problems, evidence=None):
     """返回 {"entities": {键: 实体}, "maps": 给各模块的跳转表, "meta": {...}}。
 
     built：已生成页面的看板公司 id；fin(公司) → 首页卡片同样的最新一期数字（site.summary）；problems 收集提醒。"""
@@ -259,6 +259,14 @@ def build_index(root, reg, built, feed, fin, problems):
         ix.mod(e, "hub_m_dash", href, rows, links=[["hub_m_compare", "../compare/"]] if rid in built else None)
         e["dash"] = rid
 
+    # ---- 临床证据：每个药、公司、病在证据页里的试验（evidence.build.hub_feed） ----
+    for key, items in (evidence or {}).items():
+        e = ix.ent.get(key)
+        if not e or not items:
+            continue
+        first = items[0][1].split("&t=")[0] if key.startswith("dis/") else items[0][1]
+        ix.mod(e, "hub_m_ev", first, [["hub_ev_n", len(items), "int"]], links=items[:8])
+
     # ---- 收尾：模块按固定顺序；相关实体只留存在的 ----
     order = {m: i for i, m in enumerate(MODULES)}
     for e in ix.ent.values():
@@ -372,7 +380,7 @@ HUB_BODY = """<main class="site-main"><div class="hb-wrap">
 <p>非官方看板，仅供参考，不构成投资建议。最近更新 {updated}。</p>
 </footer>"""
 
-MOD_HREF = (("hub_m_dash", "../"), ("hub_m_compare", "../compare/"), ("hub_m_pyr", "../pyramid/"))
+MOD_HREF = (("hub_m_dash", "../"), ("hub_m_compare", "../compare/"), ("hub_m_pyr", "../pyramid/"), ("hub_m_ev", "../evidence/"))
 
 
 def _only_built(idx, have):
@@ -384,7 +392,7 @@ def _only_built(idx, have):
             if x["m"] not in have:
                 x = {a: b for a, b in x.items() if a not in ("href", "links")}
             elif x.get("links"):
-                x = dict(x, links=[l for l in x["links"] if l[0] in have])
+                x = dict(x, links=[l for l in x["links"] if l[0] in have or not str(l[0]).startswith("hub_m_")])
             mods.append(x)
         ents[k] = dict(e, mods=mods)
     return ents

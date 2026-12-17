@@ -1,0 +1,269 @@
+{
+ "id": "mdd",
+ "n": "抑郁症",
+ "en": "Major depressive disorder",
+ "group": "neu",
+ "view": "board",
+ "asof": "2026-12",
+ "intro": "重度抑郁和难治性抑郁分开看。量表不同（MADRS、HAM-D17）不放在一把尺上；读数时间从第 2 周到第 6 周不等，起效快的药在早期读数上占便宜。",
+ "eps": {
+  "madrs": {
+   "n": "MADRS 下降",
+   "unit": "分",
+   "adj": "分",
+   "max": 8,
+   "step": 2,
+   "rmax": 20
+  },
+  "hamd": {
+   "n": "HAM-D17 下降",
+   "unit": "分",
+   "adj": "分",
+   "max": 8,
+   "step": 2,
+   "rmax": 20
+  }
+ },
+ "ests": {
+  "pri": "主要分析"
+ },
+ "pops": {
+  "mdd": "重度抑郁（MDD）",
+  "trd": "难治性抑郁（TRD）"
+ },
+ "ref": {
+  "mdd": "gemini",
+  "trd": "transform2"
+ },
+ "wk": [
+  2,
+  4
+ ],
+ "rows": [
+  {
+   "id": "gemini",
+   "tn": "GEMINI",
+   "sn": "右美沙芬-安非他酮",
+   "dn": "右美沙芬-安非他酮（AXS-05）",
+   "mech": "NMDA 拮抗 + σ1 激动",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "mdd",
+   "reg": "gl",
+   "wk": 6,
+   "n": 327,
+   "v": {
+    "madrs": {
+     "pri": [
+      15.9,
+      12.0
+     ]
+    }
+   },
+   "adj": {
+    "madrs": {
+     "pri": 3.87
+    }
+   },
+   "ci": {
+    "madrs": {
+     "pri": [
+      1.39,
+      6.36
+     ]
+    }
+   },
+   "base": 33.6,
+   "more": [
+    [
+     "缓解率",
+     "39.5% 对 17.3%"
+    ]
+   ],
+   "nct": "NCT04019704",
+   "drugs": [
+    "dextromethorphan_bupropion"
+   ],
+   "co": [
+    "Axsome"
+   ],
+   "src": [
+    "gem"
+   ]
+  },
+  {
+   "id": "waterfall",
+   "tn": "WATERFALL",
+   "sn": "祖拉诺龙",
+   "dn": "祖拉诺龙 50 mg（14 天疗程）",
+   "mech": "GABA-A 正向变构调节剂",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "mdd",
+   "reg": "gl",
+   "wk": 2,
+   "n": 543,
+   "v": {
+    "hamd": {
+     "pri": [
+      14.1,
+      12.3
+     ]
+    }
+   },
+   "more": [
+    [
+     "第 3 天 HAM-D 变化",
+     "−9.8 对 −6.8"
+    ]
+   ],
+   "notes": [
+    "第 15 天读数；差异名义上显著到第 12 天"
+   ],
+   "nct": "NCT04442490",
+   "drugs": [
+    "zuranolone"
+   ],
+   "co": [
+    "渤健",
+    "Sage"
+   ],
+   "src": [
+    "wf"
+   ]
+  },
+  {
+   "id": "transform2",
+   "tn": "TRANSFORM-2",
+   "sn": "艾司氯胺酮",
+   "dn": "艾司氯胺酮鼻喷 + 新换口服抗抑郁药",
+   "mech": "NMDA 拮抗",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "trd",
+   "reg": "gl",
+   "wk": 4,
+   "n": 227,
+   "adj": {
+    "madrs": {
+     "pri": 4.0
+    }
+   },
+   "ci": {
+    "madrs": {
+     "pri": [
+      0.64,
+      7.31
+     ]
+    }
+   },
+   "ctrl": "新换口服抗抑郁药 + 安慰剂鼻喷",
+   "safe": [
+    [
+     "因不良事件停药",
+     "7%",
+     "0.9%"
+    ]
+   ],
+   "notes": [
+    "第 28 天读数"
+   ],
+   "nct": "NCT02418585",
+   "drugs": [
+    "esketamine"
+   ],
+   "co": [
+    "强生"
+   ],
+   "src": [
+    "tf2"
+   ]
+  },
+  {
+   "id": "comp360",
+   "tn": "COMP360 IIb",
+   "sn": "裸盖菇素",
+   "dn": "裸盖菇素 25 mg 单次给药",
+   "mech": "5-HT2A 激动",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "trd",
+   "reg": "gl",
+   "wk": 3,
+   "n": 233,
+   "v": {
+    "madrs": {
+     "pri": [
+      12.0,
+      5.4
+     ]
+    }
+   },
+   "adj": {
+    "madrs": {
+     "pri": 6.6
+    }
+   },
+   "ci": {
+    "madrs": {
+     "pri": [
+      2.9,
+      10.2
+     ]
+    }
+   },
+   "ctrl": "裸盖菇素 1 mg（极低剂量对照）",
+   "safe": [
+    [
+     "不良事件（全部剂量组）",
+     "77%",
+     null
+    ]
+   ],
+   "notes": [
+    "第 3 周读数；第 12 周持续应答不支持",
+    "各剂量组都出现自杀意念或自伤"
+   ],
+   "nct": "NCT03775200",
+   "drugs": [
+    "psilocybin"
+   ],
+   "co": [
+    "Compass Pathways"
+   ],
+   "src": [
+    "comp"
+   ]
+  }
+ ],
+ "h2h": [],
+ "links": [],
+ "base": {
+  "k": "base",
+  "n": "基线 MADRS",
+  "tol": 3,
+  "unit": " 分"
+ },
+ "src": {
+  "gem": [
+   "GEMINI · J Clin Psychiatry 2022",
+   "https://pubmed.ncbi.nlm.nih.gov/35649167/",
+   "A"
+  ],
+  "wf": [
+   "WATERFALL · Am J Psychiatry 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37132201/",
+   "A"
+  ],
+  "tf2": [
+   "TRANSFORM-2 · Am J Psychiatry 2019",
+   "https://pubmed.ncbi.nlm.nih.gov/31109201/",
+   "A"
+  ],
+  "comp": [
+   "COMP360 IIb · NEJM 2022",
+   "https://pubmed.ncbi.nlm.nih.gov/36322843/",
+   "A"
+  ]
+ }
+}
