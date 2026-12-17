@@ -1,0 +1,258 @@
+{
+ "id": "prostate",
+ "n": "前列腺癌",
+ "en": "Prostate cancer",
+ "group": "onc",
+ "view": "wall",
+ "asof": "2026-12",
+ "intro": "两格：转移性激素敏感期（加在雄激素剥夺治疗上的新药，对照多是 ADT 单用；ARASENS 的对照是 ADT + 多西他赛）；转移性去势抵抗、用过新型内分泌药之后（三个试验的对照各不相同：标准治疗、换另一种新型内分泌药）。",
+ "eps": {
+  "os": "中位 OS",
+  "rpfs": "中位 rPFS"
+ },
+ "rx": {
+  "adt": "雄激素剥夺治疗（ADT）",
+  "adtdoc": "ADT + 多西他赛",
+  "darodoc": "达罗他胺 + ADT + 多西他赛",
+  "abiadt": "阿比特龙 + ADT",
+  "apaadt": "阿帕他胺 + ADT",
+  "enzadt": "恩扎卢胺 + ADT",
+  "soc": "标准治疗（不含化疗）",
+  "lupsma": "镥-177 PSMA-617 + 标准治疗",
+  "arpi": "换另一种新型内分泌药",
+  "caba": "卡巴他赛",
+  "ola": "奥拉帕利"
+ },
+ "cells": [
+  {
+   "k": "hspc",
+   "n": "转移性 · 激素敏感",
+   "ep": "os",
+   "note": "对照都是 ADT，但年代、高低危比例、是否允许多西他赛不同（ENZAMET 允许早期多西他赛）。ARASENS 的对照多了多西他赛，和其他几行不是同一个锚。",
+   "ref": "arches"
+  },
+  {
+   "k": "crpc2",
+   "n": "去势抵抗 · 用过新型内分泌药",
+   "ep": "os",
+   "note": "VISION 要求 PSMA 阳性且用过紫杉类化疗；PROfound A 组只收 BRCA1/2 或 ATM 突变；CARD 要求用过多西他赛。三项人群和对照都不同，彼此几乎没有共同对照。",
+   "ref": "vision"
+  }
+ ],
+ "trials": [
+  {
+   "id": "arasens",
+   "n": "ARASENS",
+   "cell": "hspc",
+   "a": "darodoc",
+   "c": "adtdoc",
+   "np": 1306,
+   "year": 2022,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "hr": 0.68,
+     "lo": 0.57,
+     "hi": 0.8
+    }
+   },
+   "src": [
+    "arasens",
+    "arasensu"
+   ]
+  },
+  {
+   "id": "enzamet",
+   "n": "ENZAMET",
+   "cell": "hspc",
+   "a": "enzadt",
+   "c": "adt",
+   "np": 1125,
+   "year": 2019,
+   "region": "澳新、英、加等",
+   "design": "开放标签",
+   "ep": {
+    "os": {
+     "hr": 0.7,
+     "lo": 0.58,
+     "hi": 0.84,
+     "note": "更新分析；用了早期多西他赛的亚组 HR 0.82（0.63–1.06）"
+    }
+   },
+   "flags": [
+    "对照组用的是非甾体抗雄药 + ADT"
+   ],
+   "src": [
+    "enzametu"
+   ]
+  },
+  {
+   "id": "titan",
+   "n": "TITAN",
+   "cell": "hspc",
+   "a": "apaadt",
+   "c": "adt",
+   "np": 1052,
+   "year": 2021,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "c": 52.2,
+     "hr": 0.65,
+     "lo": 0.53,
+     "hi": 0.79,
+     "note": "最终分析，中位随访 44.0 个月；阿帕他胺组中位 OS 未达到"
+    }
+   },
+   "flags": [
+    "揭盲后 39.5% 的安慰剂组病人交叉到阿帕他胺"
+   ],
+   "src": [
+    "titan",
+    "titan2"
+   ]
+  },
+  {
+   "id": "arches",
+   "n": "ARCHES",
+   "cell": "hspc",
+   "a": "enzadt",
+   "c": "adt",
+   "np": 1150,
+   "year": 2022,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "hr": 0.66,
+     "lo": 0.53,
+     "hi": 0.81,
+     "note": "最终预设分析"
+    }
+   },
+   "src": [
+    "arches"
+   ]
+  },
+  {
+   "id": "vision",
+   "n": "VISION",
+   "cell": "crpc2",
+   "a": "lupsma",
+   "c": "soc",
+   "np": 831,
+   "year": 2021,
+   "region": "北美、欧洲",
+   "design": "开放标签 · 2:1",
+   "ep": {
+    "os": {
+     "v": 15.3,
+     "c": 11.3,
+     "hr": 0.62,
+     "lo": 0.52,
+     "hi": 0.74
+    },
+    "rpfs": {
+     "v": 8.7,
+     "c": 3.4,
+     "hr": 0.4,
+     "note": "原文为 99.2% 区间 0.29–0.57"
+    }
+   },
+   "pop": [
+    "PSMA 阳性",
+    "用过紫杉类化疗"
+   ],
+   "flags": [
+    "标准治疗不允许化疗、免疫治疗、镭-223"
+   ],
+   "src": [
+    "vision",
+    "visiona"
+   ]
+  },
+  {
+   "id": "card",
+   "n": "CARD",
+   "cell": "crpc2",
+   "a": "caba",
+   "c": "arpi",
+   "np": 255,
+   "year": 2019,
+   "region": "欧洲 13 国",
+   "design": "开放标签",
+   "ep": {
+    "os": {
+     "v": 13.6,
+     "c": 11.0,
+     "hr": 0.64,
+     "lo": 0.46,
+     "hi": 0.89
+    },
+    "rpfs": {
+     "v": 8.0,
+     "c": 3.7,
+     "hr": 0.54,
+     "lo": 0.4,
+     "hi": 0.73
+    }
+   },
+   "pop": [
+    "用过多西他赛",
+    "12 个月内在另一种新型内分泌药上进展"
+   ],
+   "src": [
+    "card"
+   ]
+  }
+ ],
+ "src": {
+  "arasens": [
+   "ARASENS · NEJM 2022",
+   "https://iris.univr.it/bitstream/11562/1063633/1/nejmoa2119115.pdf",
+   "A"
+  ],
+  "arasensu": [
+   "ARASENS HR 0.68（0.57–0.80）· UroToday",
+   "https://www.urotoday.com/recent-abstracts/urologic-oncology/prostate-cancer/168191-efficacy-and-safety-of-darolutamide-in-combination-with-androgen-deprivation-therapy-and-docetaxel-in-european-patients-from-the-phase-3-arasens-trial.html",
+   "B"
+  ],
+  "enzametu": [
+   "ENZAMET 总体 HR 0.70（0.58–0.84）· ARANOTE 论文引言",
+   "https://research.dial.uclouvain.be/bitstreams/b0e2b147-9ebb-4bc5-8bf5-344735780d83/download",
+   "A"
+  ],
+  "titan": [
+   "TITAN 最终分析 HR 0.65（0.53–0.79）· OncLive",
+   "https://www.onclive.com/view/apalutamide-boosts-24-month-os-in-real-world-population-with-metastatic-castration-sensitive-prostate-cancer",
+   "B"
+  ],
+  "titan2": [
+   "TITAN 最终分析 · JCO 2021（ASCO Post）",
+   "https://ascopost.com/articles/2021/09-september/maintained-benefit-of-apalutamide-plus-androgen-deprivation-therapy-shown-in-metastatic-castration-sensitive-prostate-cancer/",
+   "B"
+  ],
+  "arches": [
+   "ARCHES 最终 OS · JCO 2022",
+   "https://pubmed.ncbi.nlm.nih.gov/35420921/",
+   "A"
+  ],
+  "vision": [
+   "VISION · NEJM 2021",
+   "https://pmc.ncbi.nlm.nih.gov/articles/8446332",
+   "A"
+  ],
+  "visiona": [
+   "VISION · ASCO Post",
+   "https://ascopost.com/articles/2021/09-september/adding-lupsma-to-standard-care-improves-outcomes-in-castration-resistant-prostate-cancer/",
+   "B"
+  ],
+  "card": [
+   "CARD · NEJM 2019",
+   "https://pubmed.ncbi.nlm.nih.gov/31566937/",
+   "A"
+  ]
+ }
+}

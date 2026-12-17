@@ -1,0 +1,377 @@
+{
+ "id": "hf",
+ "n": "心力衰竭",
+ "en": "Heart failure",
+ "group": "cv",
+ "view": "wall",
+ "asof": "2026-12",
+ "intro": "心衰的关键试验几乎都在“指南推荐治疗 + 安慰剂”之上加药，共同对照成立；但主要终点的定义不完全一样（有的算首次住院，有的算总住院次数，有的把急诊静脉用药也算进去），背景治疗随年代变化。",
+ "eps": {
+  "pri": "主要复合终点",
+  "cvd": "心血管死亡"
+ },
+ "unit": "hr",
+ "rx": {
+  "pbo": "安慰剂（加在背景治疗上）",
+  "enal": "依那普利",
+  "valsartan": "缬沙坦",
+  "sacval": "沙库巴曲缬沙坦",
+  "dapa": "达格列净",
+  "empa": "恩格列净",
+  "veri": "维立西呱",
+  "om": "omecamtiv mecarbil",
+  "fine": "非奈利酮",
+  "tzp": "替尔泊肽"
+ },
+ "cells": [
+  {
+   "k": "ref",
+   "n": "射血分数降低（HFrEF）",
+   "ep": "pri",
+   "note": "PARADIGM-HF 的对照是依那普利，不是安慰剂；VICTORIA 只收近期恶化的高危病人（事件率高），GALACTIC-HF 病情也更重。",
+   "ref": "dapahf"
+  },
+  {
+   "k": "pef",
+   "n": "射血分数轻度降低或保留（HFmrEF / HFpEF）",
+   "ep": "pri",
+   "note": "PARAGON-HF 的对照是缬沙坦；SUMMIT 只收肥胖的 HFpEF，样本小、事件少。",
+   "ref": "deliver"
+  }
+ ],
+ "trials": [
+  {
+   "id": "paradigm",
+   "n": "PARADIGM-HF",
+   "cell": "ref",
+   "a": "sacval",
+   "c": "enal",
+   "np": 8442,
+   "year": 2014,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.8,
+     "lo": 0.73,
+     "hi": 0.87
+    },
+    "cvd": {
+     "hr": 0.8,
+     "lo": 0.71,
+     "hi": 0.89
+    }
+   },
+   "epdef": "心血管死亡或首次心衰住院",
+   "src": [
+    "hfrtab",
+    "hfrbase"
+   ]
+  },
+  {
+   "id": "dapahf",
+   "n": "DAPA-HF",
+   "cell": "ref",
+   "a": "dapa",
+   "c": "pbo",
+   "np": 4744,
+   "year": 2019,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.74,
+     "lo": 0.65,
+     "hi": 0.85
+    },
+    "cvd": {
+     "hr": 0.82,
+     "lo": 0.69,
+     "hi": 0.98
+    }
+   },
+   "epdef": "心血管死亡或心衰恶化（住院或急诊静脉用药）",
+   "src": [
+    "hfrtab",
+    "hfr3"
+   ]
+  },
+  {
+   "id": "emperorr",
+   "n": "EMPEROR-Reduced",
+   "cell": "ref",
+   "a": "empa",
+   "c": "pbo",
+   "np": 3730,
+   "year": 2020,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.75,
+     "lo": 0.65,
+     "hi": 0.86
+    },
+    "cvd": {
+     "hr": 0.92,
+     "lo": 0.75,
+     "hi": 1.12
+    }
+   },
+   "epdef": "心血管死亡或心衰住院",
+   "src": [
+    "hfrtab",
+    "hfr3"
+   ]
+  },
+  {
+   "id": "victoria",
+   "n": "VICTORIA",
+   "cell": "ref",
+   "a": "veri",
+   "c": "pbo",
+   "np": 5050,
+   "year": 2020,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.9,
+     "lo": 0.82,
+     "hi": 0.98
+    },
+    "cvd": {
+     "hr": 0.93,
+     "lo": 0.81,
+     "hi": 1.06
+    }
+   },
+   "epdef": "心血管死亡或首次心衰住院",
+   "pop": [
+    "近期心衰恶化的高危病人"
+   ],
+   "src": [
+    "hfrtab",
+    "hfr3"
+   ]
+  },
+  {
+   "id": "galactic",
+   "n": "GALACTIC-HF",
+   "cell": "ref",
+   "a": "om",
+   "c": "pbo",
+   "np": 8256,
+   "year": 2021,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.92,
+     "lo": 0.86,
+     "hi": 0.99
+    },
+    "cvd": {
+     "hr": 1.01,
+     "lo": 0.92,
+     "hi": 1.11
+    }
+   },
+   "epdef": "心血管死亡或首次心衰事件",
+   "src": [
+    "hfrtab"
+   ]
+  },
+  {
+   "id": "emperorp",
+   "n": "EMPEROR-Preserved",
+   "cell": "pef",
+   "a": "empa",
+   "c": "pbo",
+   "np": 5988,
+   "year": 2021,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.79,
+     "lo": 0.69,
+     "hi": 0.9
+    }
+   },
+   "epdef": "心血管死亡或心衰住院",
+   "pop": [
+    "LVEF >40%"
+   ],
+   "src": [
+    "hfptab"
+   ]
+  },
+  {
+   "id": "deliver",
+   "n": "DELIVER",
+   "cell": "pef",
+   "a": "dapa",
+   "c": "pbo",
+   "np": 6263,
+   "year": 2022,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.82,
+     "lo": 0.73,
+     "hi": 0.92
+    }
+   },
+   "epdef": "心血管死亡或心衰恶化（住院或急诊）",
+   "pop": [
+    "LVEF >40%"
+   ],
+   "src": [
+    "hfptab",
+    "hfpx"
+   ]
+  },
+  {
+   "id": "finearts",
+   "n": "FINEARTS-HF",
+   "cell": "pef",
+   "a": "fine",
+   "c": "pbo",
+   "np": 6001,
+   "year": 2024,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.84,
+     "lo": 0.74,
+     "hi": 0.95,
+     "note": "总事件（率比）"
+    }
+   },
+   "epdef": "心血管死亡或总心衰事件",
+   "pop": [
+    "LVEF ≥40%"
+   ],
+   "src": [
+    "finearts",
+    "hfpx"
+   ]
+  },
+  {
+   "id": "paragon",
+   "n": "PARAGON-HF",
+   "cell": "pef",
+   "a": "sacval",
+   "c": "valsartan",
+   "np": 4822,
+   "year": 2019,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.87,
+     "lo": 0.75,
+     "hi": 1.01,
+     "note": "总事件率比，未达到统计学显著"
+    }
+   },
+   "epdef": "心血管死亡或总心衰住院",
+   "pop": [
+    "LVEF ≥45%"
+   ],
+   "flags": [
+    "主要终点未达到"
+   ],
+   "src": [
+    "paragon",
+    "hfpx"
+   ]
+  },
+  {
+   "id": "summit",
+   "n": "SUMMIT",
+   "cell": "pef",
+   "a": "tzp",
+   "c": "pbo",
+   "np": 731,
+   "year": 2024,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pri": {
+     "hr": 0.62,
+     "lo": 0.41,
+     "hi": 0.95
+    },
+    "cvd": {
+     "hr": 1.58,
+     "lo": 0.52,
+     "hi": 4.83,
+     "note": "例数很少（2.2% 对 1.4%）"
+    }
+   },
+   "epdef": "心血管死亡或心衰恶化事件",
+   "pop": [
+    "肥胖（BMI ≥30）",
+    "LVEF ≥50%"
+   ],
+   "flags": [
+    "只有 92 个主要终点事件"
+   ],
+   "src": [
+    "summit",
+    "summita"
+   ]
+  }
+ ],
+ "src": {
+  "hfrtab": [
+   "HFrEF 六项试验主要与次要终点汇总 · Cardiol J",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9536688/table/T2",
+   "A"
+  ],
+  "hfrbase": [
+   "HFrEF 试验基线与例数 · Karger",
+   "https://karger.com/view-large/15805742",
+   "A"
+  ],
+  "hfr3": [
+   "DAPA-HF、EMPEROR-Reduced、VICTORIA 对照表 · Drugs Context",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828868/table/t2-dic-2022-5-5",
+   "A"
+  ],
+  "hfptab": [
+   "DELIVER 与 EMPEROR-Preserved 终点和结果 · Cardiovasc Diabetol",
+   "https://cardiab.biomedcentral.com/articles/10.1186/s12933-023-02023-y/tables/1",
+   "A"
+  ],
+  "hfpx": [
+   "DELIVER、FINEARTS-HF、PARAGON-HF 跨试验分析 · Nat Med 2025",
+   "https://link.springer.com/10.1038/s41591-025-04037-3",
+   "A"
+  ],
+  "finearts": [
+   "FINEARTS-HF · NEJM 2024",
+   "https://pubmed.ncbi.nlm.nih.gov/39225278/",
+   "A"
+  ],
+  "paragon": [
+   "PARAGON-HF · NEJM 2019",
+   "https://pubmed.ncbi.nlm.nih.gov/31475794/",
+   "A"
+  ],
+  "summit": [
+   "SUMMIT · ACC 试验摘要",
+   "https://www.acc.org/latest-in-cardiology/clinical-trials/2024/11/15/15/13/summit",
+   "A"
+  ],
+  "summita": [
+   "SUMMIT 731 例 · AJMC",
+   "https://ajmc.com/view/for-obesity-and-hfpef-tirzepatide-cuts-risk-of-cv-death-or-worsening-hf-by-38-",
+   "B"
+  ]
+ }
+}

@@ -1,0 +1,359 @@
+{
+ "id": "hcc",
+ "n": "肝细胞癌",
+ "en": "Hepatocellular carcinoma",
+ "group": "onc",
+ "view": "wall",
+ "asof": "2026-12",
+ "intro": "不可切除肝细胞癌一线。除 LEAP-002（对照仑伐替尼）和 CheckMate 9DW（对照仑伐替尼或索拉非尼）外，随机试验都以索拉非尼为对照，所以大多数药之间能做共同对照的间接比较。",
+ "eps": {
+  "os": "中位 OS",
+  "pfs": "中位 PFS"
+ },
+ "rx": {
+  "pbo": "安慰剂",
+  "sor": "索拉非尼",
+  "len": "仑伐替尼",
+  "lensor": "仑伐替尼或索拉非尼",
+  "atebev": "阿替利珠单抗 + 贝伐珠单抗",
+  "stride": "度伐利尤单抗 + 替西木单抗（STRIDE）",
+  "camriv": "卡瑞利珠单抗 + 阿帕替尼",
+  "tis": "替雷利珠单抗",
+  "nivoipi": "纳武利尤单抗 + 伊匹木单抗",
+  "lenpem": "仑伐替尼 + 帕博利珠单抗"
+ },
+ "same": [
+  [
+   "lensor",
+   "sor",
+   "CheckMate 9DW 的对照是仑伐替尼或索拉非尼（研究者选择），当作索拉非尼计会有偏差"
+  ]
+ ],
+ "cells": [
+  {
+   "k": "l1",
+   "n": "一线 · 不可切除",
+   "ep": "os",
+   "note": "对照组的中位 OS 从 SHARP 的 7.9 个月（安慰剂）到 CheckMate 9DW 的 20.6 个月：同样叫“索拉非尼”，不同年代、不同人群的成绩差很多。",
+   "ref": "imbrave150"
+  }
+ ],
+ "trials": [
+  {
+   "id": "sharp",
+   "n": "SHARP",
+   "cell": "l1",
+   "a": "sor",
+   "c": "pbo",
+   "np": 602,
+   "year": 2008,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "v": 10.7,
+     "c": 7.9,
+     "hr": 0.69,
+     "lo": 0.55,
+     "hi": 0.87
+    }
+   },
+   "src": [
+    "reflectfda",
+    "hcctab"
+   ]
+  },
+  {
+   "id": "reflect",
+   "n": "REFLECT",
+   "cell": "l1",
+   "a": "len",
+   "c": "sor",
+   "np": 954,
+   "year": 2018,
+   "region": "全球",
+   "design": "开放标签 · 非劣效",
+   "ep": {
+    "os": {
+     "v": 13.6,
+     "c": 12.3,
+     "hr": 0.92,
+     "lo": 0.79,
+     "hi": 1.06
+    },
+    "pfs": {
+     "v": 7.4,
+     "c": 3.7,
+     "hr": 0.66,
+     "lo": 0.57,
+     "hi": 0.77,
+     "note": "研究者评估（mRECIST）"
+    }
+   },
+   "flags": [
+    "非劣效设计：达到非劣效，未证明优效"
+   ],
+   "src": [
+    "reflectfda"
+   ]
+  },
+  {
+   "id": "imbrave150",
+   "n": "IMbrave150",
+   "cell": "l1",
+   "a": "atebev",
+   "c": "sor",
+   "np": 501,
+   "year": 2020,
+   "region": "全球",
+   "design": "开放标签 · 2:1",
+   "ep": {
+    "os": {
+     "v": 19.2,
+     "c": 13.4,
+     "hr": 0.66,
+     "lo": 0.52,
+     "hi": 0.85,
+     "note": "更新分析（中位随访 15.6 个月）；主要分析 HR 0.58（0.42–0.79）"
+    },
+    "pfs": {
+     "v": 6.9,
+     "c": 4.3,
+     "hr": 0.65,
+     "lo": 0.53,
+     "hi": 0.81
+    }
+   },
+   "src": [
+    "imbu",
+    "imbr"
+   ]
+  },
+  {
+   "id": "himalaya",
+   "n": "HIMALAYA",
+   "cell": "l1",
+   "a": "stride",
+   "c": "sor",
+   "np": 782,
+   "year": 2022,
+   "region": "全球",
+   "design": "开放标签",
+   "ep": {
+    "os": {
+     "v": 16.43,
+     "c": 13.77,
+     "hr": 0.78,
+     "lo": 0.66,
+     "hi": 0.92,
+     "note": "主要分析；FDA 审评按 95% 区间 0.66–0.92（原文为 96.02% 区间 0.65–0.92）"
+    }
+   },
+   "flags": [
+    "PFS 没有改善（HR 0.90，0.77–1.05）"
+   ],
+   "src": [
+    "him4",
+    "himfda",
+    "hcctab"
+   ]
+  },
+  {
+   "id": "cares310",
+   "n": "CARES-310",
+   "cell": "l1",
+   "a": "camriv",
+   "c": "sor",
+   "np": 543,
+   "year": 2023,
+   "region": "国际（83% 亚洲）",
+   "design": "开放标签",
+   "ep": {
+    "os": {
+     "v": 23.8,
+     "c": 15.2,
+     "hr": 0.64,
+     "lo": 0.52,
+     "hi": 0.79,
+     "note": "最终分析；期中分析 22.1 对 15.2，HR 0.62"
+    },
+    "pfs": {
+     "v": 5.6,
+     "c": 3.7,
+     "hr": 0.52,
+     "lo": 0.41,
+     "hi": 0.65,
+     "note": "主要分析（盲态独立评估）"
+    }
+   },
+   "pop": [
+    "亚洲为主"
+   ],
+   "flags": [
+    "≥3 级治疗相关不良事件 81% 对 52%"
+   ],
+   "src": [
+    "cares",
+    "caresf"
+   ]
+  },
+  {
+   "id": "rationale301",
+   "n": "RATIONALE-301",
+   "cell": "l1",
+   "a": "tis",
+   "c": "sor",
+   "np": 674,
+   "year": 2022,
+   "region": "全球多区域",
+   "design": "开放标签 · 非劣效",
+   "ep": {
+    "os": {
+     "v": 15.9,
+     "c": 14.1,
+     "hr": 0.85,
+     "lo": 0.71,
+     "hi": 1.02,
+     "note": "原文为 95.003% 区间"
+    }
+   },
+   "flags": [
+    "非劣效达到，优效未达到"
+   ],
+   "src": [
+    "rat301"
+   ]
+  },
+  {
+   "id": "cm9dw",
+   "n": "CheckMate 9DW",
+   "cell": "l1",
+   "a": "nivoipi",
+   "c": "lensor",
+   "np": 668,
+   "year": 2025,
+   "region": "25 国",
+   "design": "开放标签",
+   "ep": {
+    "os": {
+     "v": 23.7,
+     "c": 20.6,
+     "hr": 0.79,
+     "lo": 0.65,
+     "hi": 0.96,
+     "note": "中位随访 35.2 个月"
+    }
+   },
+   "flags": [
+    "前 6 个月 OS 曲线不利于双免疫（HR 1.65），之后才分开",
+    "对照是仑伐替尼或索拉非尼"
+   ],
+   "src": [
+    "cm9dw",
+    "cm9dwn"
+   ]
+  },
+  {
+   "id": "leap002",
+   "n": "LEAP-002",
+   "cell": "l1",
+   "a": "lenpem",
+   "c": "len",
+   "np": 794,
+   "year": 2022,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "v": 21.2,
+     "c": 19.0,
+     "hr": 0.84,
+     "lo": 0.71,
+     "hi": 1.0,
+     "note": "预设界值未达到"
+    },
+    "pfs": {
+     "v": 8.2,
+     "c": 8.0,
+     "hr": 0.87,
+     "lo": 0.73,
+     "hi": 1.02
+    }
+   },
+   "flags": [
+    "两个主要终点都未达到"
+   ],
+   "src": [
+    "leap",
+    "hcctab2"
+   ]
+  }
+ ],
+ "src": {
+  "reflectfda": [
+   "FDA 审评摘要：REFLECT 与 SHARP · Oncologist 2021",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7930400",
+   "A"
+  ],
+  "hcctab": [
+   "一线肝癌 III 期汇总表 · J Liver Cancer",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10565543/table/t1-jlc-2023-07-17",
+   "A"
+  ],
+  "hcctab2": [
+   "一线肝癌 III 期汇总表 · Karger",
+   "https://karger.com/view-large/16031094",
+   "A"
+  ],
+  "imbu": [
+   "IMbrave150 更新分析 · J Hepatol 2022",
+   "https://pubmed.ncbi.nlm.nih.gov/34902530/",
+   "A"
+  ],
+  "imbr": [
+   "IMbrave150 更新 OS · 罗氏公告",
+   "https://www.roche.com/media/releases/med-cor-2021-01-12",
+   "B"
+  ],
+  "him4": [
+   "HIMALAYA 四年更新 · Ann Oncol",
+   "https://pubmed.ncbi.nlm.nih.gov/38382875/",
+   "A"
+  ],
+  "himfda": [
+   "HIMALAYA · FDA 审评（95% 区间）",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10841291/table/T4",
+   "A"
+  ],
+  "cares": [
+   "CARES-310 · Lancet 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37499670/",
+   "A"
+  ],
+  "caresf": [
+   "CARES-310 最终分析 · ASCO Post",
+   "https://ascopost.com/news/december-2025/camrelizumab-plus-rivoceranib-vs-sorafenib-for-the-first-line-treatment-of-unresectable-hepatocellular-carcinoma",
+   "B"
+  ],
+  "rat301": [
+   "RATIONALE-301 · JAMA Oncol 2023",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031",
+   "A"
+  ],
+  "cm9dw": [
+   "CheckMate 9DW · Lancet 2025",
+   "https://pubmed.ncbi.nlm.nih.gov/40349714/",
+   "A"
+  ],
+  "cm9dwn": [
+   "CheckMate 9DW HR 0.79（0.65–0.96）· CancerNetwork",
+   "https://www.cancernetwork.com/view/efficacy-data-support-nivolumab-ipilimumab-as-first-line-hcc-treatment",
+   "B"
+  ],
+  "leap": [
+   "LEAP-002 最终分析 · OncLive",
+   "https://onclive.com/view/treatment-paradigm-of-advanced-hcc-displays-exciting-growth-in-the-first-and-later-lines",
+   "B"
+  ]
+ }
+}

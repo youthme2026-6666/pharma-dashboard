@@ -1,0 +1,958 @@
+{
+ "id": "obesity",
+ "n": "肥胖",
+ "en": "Obesity",
+ "group": "met",
+ "view": "board",
+ "asof": "2026-12",
+ "intro": "减重是少数终点统一的领域，但同一个试验有两种估计口径（效力估计不计停药后的数据，治疗方案估计全算），读数周从 32 到 84 周不等。这里只在同一口径、同一读数方式下比，缺的数不补。",
+ "eps": {
+  "wl": {
+   "n": "体重下降",
+   "unit": "%",
+   "adj": "个百分点",
+   "max": 30,
+   "step": 5
+  }
+ },
+ "ests": {
+  "ee": "效力估计",
+  "tp": "治疗方案估计"
+ },
+ "pops": {
+  "no": "无糖尿病",
+  "t2d": "合并 2 型糖尿病"
+ },
+ "ref": {
+  "no": "sm1",
+  "t2d": "sm2"
+ },
+ "wk": [
+  8,
+  24
+ ],
+ "rows": [
+  {
+   "id": "sm1",
+   "tn": "SURMOUNT-1",
+   "sn": "替尔泊肽",
+   "dn": "替尔泊肽 15 mg",
+   "mech": "GIP/GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 72,
+   "n": 2539,
+   "v": {
+    "wl": {
+     "ee": [
+      22.5,
+      2.4
+     ],
+     "tp": [
+      20.9,
+      3.1
+     ]
+    }
+   },
+   "notes": [
+    "因不良事件停药：15 mg 6.2%，安慰剂 2.6%"
+   ],
+   "src": [
+    "sm1",
+    "sm1l"
+   ]
+  },
+  {
+   "id": "step1",
+   "tn": "STEP 1",
+   "sn": "司美 2.4",
+   "dn": "司美格鲁肽 2.4 mg",
+   "mech": "GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 68,
+   "n": 1961,
+   "v": {
+    "wl": {
+     "ee": [
+      16.9,
+      2.4
+     ],
+     "tp": [
+      14.9,
+      2.4
+     ]
+    }
+   },
+   "src": [
+    "step1"
+   ]
+  },
+  {
+   "id": "stepup",
+   "tn": "STEP UP",
+   "sn": "司美 7.2",
+   "dn": "司美格鲁肽 7.2 mg",
+   "mech": "GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 72,
+   "v": {
+    "wl": {
+     "ee": [
+      20.7,
+      2.4
+     ],
+     "tp": [
+      18.7,
+      null
+     ]
+    }
+   },
+   "notes": [
+    "治疗方案估计只找到药物组 18.7%，安慰剂组未录"
+   ],
+   "src": [
+    "stepup",
+    "stepupt"
+   ]
+  },
+  {
+   "id": "rd1",
+   "tn": "REDEFINE 1",
+   "sn": "CagriSema",
+   "dn": "CagriSema 2.4/2.4 mg",
+   "mech": "胰淀素 + GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 68,
+   "v": {
+    "wl": {
+     "ee": [
+      22.7,
+      null
+     ],
+     "tp": [
+      20.4,
+      3
+     ]
+    }
+   },
+   "notes": [
+    "效力估计只找到药物组 22.7%，安慰剂组未录"
+   ],
+   "src": [
+    "rd1",
+    "rd1e"
+   ]
+  },
+  {
+   "id": "at1",
+   "tn": "ATTAIN-1",
+   "sn": "orforglipron",
+   "dn": "orforglipron 36 mg（口服）",
+   "mech": "GLP-1（小分子）",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 72,
+   "v": {
+    "wl": {
+     "ee": [
+      12.4,
+      0.9
+     ],
+     "tp": [
+      11.2,
+      2.1
+     ]
+    }
+   },
+   "drug": "orf",
+   "src": [
+    "at1",
+    "at1e"
+   ]
+  },
+  {
+   "id": "oas4",
+   "tn": "OASIS 4",
+   "sn": "口服司美",
+   "dn": "口服司美格鲁肽 25 mg",
+   "mech": "GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 64,
+   "v": {
+    "wl": {
+     "ee": [
+      16.6,
+      null
+     ],
+     "tp": [
+      13.6,
+      2.2
+     ]
+    }
+   },
+   "notes": [
+    "效力估计只找到药物组 16.6%，安慰剂组未录"
+   ],
+   "src": [
+    "oas4",
+    "oas4e"
+   ]
+  },
+  {
+   "id": "tr1",
+   "tn": "TRIUMPH-1",
+   "sn": "瑞他鲁肽",
+   "dn": "瑞他鲁肽 12 mg",
+   "mech": "GIP/GLP-1/GCG",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 80,
+   "n": 2339,
+   "bmi": 40,
+   "v": {
+    "wl": {
+     "ee": [
+      28.3,
+      2.2
+     ],
+     "tp": [
+      25,
+      3.9
+     ]
+    }
+   },
+   "drug": "reta",
+   "notes": [
+    "因不良事件停药：12 mg 11.3%，安慰剂 4.9%（效力估计不计停药后的数据）",
+    "礼来公告没有直接给扣安慰剂值，这里是两组相减",
+    "基线 BMI 40.0"
+   ],
+   "src": [
+    "tr1"
+   ]
+  },
+  {
+   "id": "tr4",
+   "tn": "TRIUMPH-4",
+   "sn": "瑞他鲁肽 OA",
+   "dn": "瑞他鲁肽 12 mg",
+   "mech": "GIP/GLP-1/GCG",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 68,
+   "bmi": 40.4,
+   "comorb": "合并膝骨关节炎",
+   "v": {
+    "wl": {
+     "ee": [
+      28.7,
+      2.1
+     ],
+     "tp": [
+      23.7,
+      4.6
+     ]
+    }
+   },
+   "notes": [
+    "人群合并膝骨关节炎，基线 BMI 40.4",
+    "同一试验两种口径差 5.0 个百分点"
+   ],
+   "src": [
+    "tr4"
+   ]
+  },
+  {
+   "id": "syn1",
+   "tn": "SYNCHRONIZE-1",
+   "sn": "survodutide",
+   "dn": "survodutide 6.0 mg",
+   "mech": "GCG/GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 76,
+   "v": {
+    "wl": {
+     "ee": [
+      16.6,
+      3.2
+     ],
+     "tp": [
+      13,
+      5.4
+     ]
+    }
+   },
+   "drug": "surv",
+   "src": [
+    "syn1",
+    "syn1t",
+    "syn1e"
+   ]
+  },
+  {
+   "id": "gl1",
+   "tn": "GLORY-1",
+   "sn": "玛仕度肽",
+   "dn": "玛仕度肽 6 mg",
+   "mech": "GCG/GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "cn",
+   "wk": 48,
+   "n": 610,
+   "bmi": 31.1,
+   "v": {
+    "wl": {
+     "ee": [
+      14.84,
+      0.47
+     ],
+     "tp": [
+      14.01,
+      -0.3
+     ]
+    }
+   },
+   "notes": [
+    "中国人群，基线 BMI 31.1",
+    "主要终点在第 32 周（治疗方案估计 12.55% 对安慰剂 +0.45%）；为了和其他试验的周数靠近，这里用第 48 周",
+    "安慰剂组在治疗方案估计下体重略增（+0.30%）"
+   ],
+   "src": [
+    "gl1",
+    "gl1v",
+    "gl1e"
+   ]
+  },
+  {
+   "id": "gem1",
+   "tn": "GEMINI-1",
+   "sn": "HRS9531",
+   "dn": "HRS9531 最高剂量",
+   "mech": "GIP/GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "no",
+   "reg": "cn",
+   "wk": 48,
+   "v": {
+    "wl": {}
+   },
+   "unk": {
+    "wl": {
+     "v": 17.7,
+     "adj": 16.3
+    }
+   },
+   "notes": [
+    "只有顶线：主要分析最高 17.7%，扣安慰剂 16.3%",
+    "公告没写是哪种估计口径，所以不进任何一把尺"
+   ],
+   "src": [
+    "gem1",
+    "gem1a"
+   ]
+  },
+  {
+   "id": "reta2",
+   "tn": "瑞他鲁肽 II 期",
+   "sn": "瑞他鲁肽 II",
+   "dn": "瑞他鲁肽 12 mg",
+   "mech": "GIP/GLP-1/GCG",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 48,
+   "n": 338,
+   "v": {
+    "wl": {
+     "ee": [
+      24.2,
+      2.1
+     ]
+    }
+   },
+   "drug": "reta",
+   "notes": [
+    "主要终点在第 24 周（17.5%），48 周是次要终点",
+    "七个组按 2:1:1:1:1:2:2 随机，12 mg 组例数小"
+   ],
+   "src": [
+    "reta2",
+    "reta2l"
+   ]
+  },
+  {
+   "id": "orf2",
+   "tn": "orforglipron II 期",
+   "sn": "orforglipron II",
+   "dn": "orforglipron 最高一组",
+   "mech": "GLP-1（小分子）",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 36,
+   "n": 272,
+   "v": {
+    "wl": {
+     "ee": [
+      14.7,
+      2.3
+     ]
+    }
+   },
+   "plateau": false,
+   "drug": "orf",
+   "notes": [
+    "主要终点在第 26 周；36 周时还没到平台",
+    "36 mg、45 mg 各分两种起始方案"
+   ],
+   "src": [
+    "orf2",
+    "orf2l"
+   ]
+  },
+  {
+   "id": "sur2",
+   "tn": "survodutide II 期",
+   "sn": "survodutide II",
+   "dn": "survodutide 4.8 mg",
+   "mech": "GCG/GLP-1",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 46,
+   "n": 387,
+   "v": {
+    "wl": {
+     "ee": [
+      18.7,
+      2.3
+     ],
+     "tp": [
+      14.9,
+      2.8
+     ]
+    }
+   },
+   "approx": 1,
+   "drug": "surv",
+   "notes": [
+    "原文的两种分析叫“实际用药”和“计划用药”，这里分别近似放进效力估计和治疗方案估计",
+    "完成 46 周治疗的只有约 60%"
+   ],
+   "src": [
+    "sur2",
+    "sur2b"
+   ]
+  },
+  {
+   "id": "mtA",
+   "tn": "MariTide II 期",
+   "sn": "MariTide",
+   "dn": "MariTide 最高一组（每 4 周）",
+   "mech": "GLP-1 激动 + GIP 拮抗",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 52,
+   "n": 465,
+   "v": {
+    "wl": {
+     "ee": [
+      19.9,
+      2.6
+     ],
+     "tp": [
+      16.2,
+      2.5
+     ]
+    }
+   },
+   "plateau": false,
+   "notes": [
+    "52 周时还没到平台",
+    "III 期（72 周）在跑，未读出"
+   ],
+   "src": [
+    "mt2",
+    "mt2n",
+    "mt2d"
+   ]
+  },
+  {
+   "id": "ct388",
+   "tn": "CT388-103",
+   "sn": "CT-388",
+   "dn": "CT-388 24 mg",
+   "mech": "GLP-1/GIP",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 48,
+   "n": 469,
+   "nd": 1,
+   "v": {
+    "wl": {}
+   },
+   "adj": {
+    "wl": {
+     "ee": 22.5,
+     "tp": 18.3
+    }
+   },
+   "plateau": false,
+   "notes": [
+    "罗氏只公布了 24 mg 的扣安慰剂值，没有两组原值",
+    "五个剂量递增方案，各组例数未公布；469 例是设计例数",
+    "48 周时还没到平台",
+    "Gosset 首页把它标为 enicepatide"
+   ],
+   "src": [
+    "ct388"
+   ]
+  },
+  {
+   "id": "amy",
+   "tn": "阿米瑞汀 Ib/IIa 期",
+   "sn": "阿米瑞汀",
+   "dn": "阿米瑞汀皮下 20 mg",
+   "mech": "GLP-1 + 胰淀素",
+   "ph": "1",
+   "layer": "clue",
+   "pop": "no",
+   "reg": "gl",
+   "wk": 36,
+   "v": {
+    "wl": {}
+   },
+   "unk": {
+    "wl": {
+     "v": 22,
+     "pbo": -2
+    }
+   },
+   "notes": [
+    "C 部分 36 周 22.0%，安慰剂组体重增加约 2%",
+    "单中心、五个部分各自小样本；公告没写估计口径"
+   ],
+   "src": [
+    "amy",
+    "amyl"
+   ]
+  },
+  {
+   "id": "sm2",
+   "tn": "SURMOUNT-2",
+   "sn": "替尔泊肽 T2D",
+   "dn": "替尔泊肽 15 mg",
+   "mech": "GIP/GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "t2d",
+   "reg": "gl",
+   "wk": 72,
+   "n": 938,
+   "v": {
+    "wl": {
+     "ee": [
+      15.7,
+      3.3
+     ],
+     "tp": [
+      14.7,
+      3.2
+     ]
+    }
+   },
+   "src": [
+    "sm2",
+    "sm2l"
+   ]
+  },
+  {
+   "id": "syn2",
+   "tn": "SYNCHRONIZE-2",
+   "sn": "survodutide T2D",
+   "dn": "survodutide 最高剂量",
+   "mech": "GCG/GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "t2d",
+   "reg": "gl",
+   "wk": 76,
+   "n": 755,
+   "v": {
+    "wl": {
+     "ee": [
+      13.1,
+      3.1
+     ],
+     "tp": [
+      9.8,
+      3.9
+     ]
+    }
+   },
+   "notes": [
+    "效力估计按公告“最高 13.1%”；治疗方案估计为 6.0 mg 组"
+   ],
+   "src": [
+    "syn2"
+   ]
+  },
+  {
+   "id": "mtB",
+   "tn": "MariTide II 期（糖尿病组）",
+   "sn": "MariTide T2D",
+   "dn": "MariTide 最高一组",
+   "mech": "GLP-1 激动 + GIP 拮抗",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "t2d",
+   "reg": "gl",
+   "wk": 52,
+   "n": 127,
+   "v": {
+    "wl": {
+     "ee": [
+      17,
+      1.4
+     ],
+     "tp": [
+      12.3,
+      1.7
+     ]
+    }
+   },
+   "plateau": false,
+   "notes": [
+    "52 周时还没到平台"
+   ],
+   "src": [
+    "mt2",
+    "mt2d",
+    "mt2s"
+   ]
+  }
+ ],
+ "h2h": [
+  {
+   "id": "sm5",
+   "tn": "SURMOUNT-5",
+   "a": "替尔泊肽（最大耐受 10/15 mg）",
+   "b": "司美格鲁肽（最大耐受 1.7/2.4 mg）",
+   "sa": "替尔泊肽",
+   "sb": "司美",
+   "pop": "no",
+   "wk": 72,
+   "n": 751,
+   "v": {
+    "wl": {
+     "tp": [
+      20.2,
+      13.7
+     ]
+    }
+   },
+   "res": "替尔泊肽优效",
+   "src": [
+    "sm5"
+   ]
+  },
+  {
+   "id": "rd4",
+   "tn": "REDEFINE 4",
+   "a": "CagriSema",
+   "b": "替尔泊肽 15 mg",
+   "sa": "CagriSema",
+   "sb": "替尔泊肽",
+   "pop": "no",
+   "wk": 84,
+   "n": null,
+   "v": {
+    "wl": {
+     "tp": [
+      20.2,
+      23.6
+     ],
+     "ee": [
+      23,
+      25.5
+     ]
+    }
+   },
+   "res": "非劣效未达到",
+   "src": [
+    "rd4"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "reta2",
+   "tr1"
+  ],
+  [
+   "orf2",
+   "at1"
+  ],
+  [
+   "sur2",
+   "syn1"
+  ]
+ ],
+ "audit": {
+  "t": "复核 Gosset 首页三根柱",
+  "src": "gos",
+  "pick": [
+   [
+    "tr1",
+    26.1,
+    "瑞他鲁肽"
+   ],
+   [
+    "ct388",
+    22.5,
+    "CT-388（Gosset 标为 enicepatide）"
+   ],
+   [
+    "sm1",
+    20.1,
+    "替尔泊肽"
+   ]
+  ],
+  "lead": "Gosset 首页画了三根“扣除安慰剂减重”柱：瑞他鲁肽 26.1（80 周）、CT-388 22.5（48 周）、替尔泊肽 20.1（72 周），脚注写了“效力估计；不同研究，人群和周数不同”，每根柱链到新闻稿。"
+ },
+ "src": {
+  "step1": [
+   "STEP 1 · NEJM 2021",
+   "https://www.nejm.org/doi/full/10.1056/NEJMoa2032183",
+   "A"
+  ],
+  "sm1": [
+   "SURMOUNT-1 · NEJM 2022",
+   "https://www.ovid.com/journals/nejm/fulltext/10.1056/nejmoa2206038~tirzepatide-once-weekly-for-the-treatment-of-obesity",
+   "A"
+  ],
+  "sm1l": [
+   "SURMOUNT-1 · 礼来公告（两种口径、停药率）",
+   "https://investor.lilly.com/news-releases/news-release-details/lillys-tirzepatide-delivered-225-weight-loss-adults-obesity-or",
+   "B"
+  ],
+  "stepup": [
+   "STEP UP · 诺和公告（Healio）",
+   "https://www.healio.com/news/endocrinology/20250214/step-up-highdose-semaglutide-led-to-21-weight-loss-for-adults-with-obesity",
+   "B"
+  ],
+  "stepupt": [
+   "STEP UP 治疗方案估计 18.7%",
+   "https://www.appliedclinicaltrialsonline.com/step-up-trial-semaglutide-superior-weight-loss",
+   "B"
+  ],
+  "rd1": [
+   "REDEFINE 1 · NEJM 2025（ACC 速览）",
+   "https://www.acc.org/latest-in-cardiology/journal-scans/2025/07/02/14/43/redefine-1-and-redefine-2",
+   "A"
+  ],
+  "rd1e": [
+   "REDEFINE 1 效力估计 22.7%",
+   "https://www.hcplive.com/view/cagrisema-achieves-22-7-weight-loss-in-phase-3-redefine-1-trial",
+   "B"
+  ],
+  "at1": [
+   "ATTAIN-1 · NEJM 2025",
+   "https://pubmed.ncbi.nlm.nih.gov/40960239/",
+   "A"
+  ],
+  "at1e": [
+   "ATTAIN-1 · ACC 速览（效力估计）",
+   "https://www.acc.org/latest-in-cardiology/journal-scans/2025/09/24/16/48/attain-1",
+   "A"
+  ],
+  "oas4": [
+   "OASIS 4 · NEJM 2025",
+   "https://pubmed.ncbi.nlm.nih.gov/40934115/",
+   "A"
+  ],
+  "oas4e": [
+   "OASIS 4 效力估计 16.6%",
+   "https://sciencedaily.com/releases/2025/11/251106003913.htm",
+   "B"
+  ],
+  "gl1": [
+   "GLORY-1 · NEJM 2025",
+   "https://pubmed.ncbi.nlm.nih.gov/40421736/",
+   "A"
+  ],
+  "gl1v": [
+   "GLORY-1 第 32、48 周效力估计（VIR 报道）",
+   "https://vir.com.vn/nejm-publishes-phase-3-results-of-mazdutide-for-obesity-treatment-in-china-129107.html",
+   "B"
+  ],
+  "gl1e": [
+   "GLORY-1 · 信达公告（效力估计）",
+   "https://www.biospace.com/press-releases/phase-3-clinical-study-of-mazdutide-in-chinese-adults-with-overweight-or-obesity-glory-1-published-in-the-new-england-journal-of-medicine-nejm",
+   "B"
+  ],
+  "gem1": [
+   "GEMINI-1 · 恒瑞 / Kailera 公告",
+   "https://www.biospace.com/press-releases/hengrui-pharma-and-kailera-therapeutics-report-positive-topline-data-from-phase-3-obesity-trial-in-china-of-dual-glp-1-gip-receptor-agonist-hrs9531",
+   "B"
+  ],
+  "gem1a": [
+   "GEMINI-1 扣安慰剂 16.3%（Fierce）",
+   "https://www.fiercebiotech.com/biotech/hengruis-glp-1gip-agonist-reports-18-weight-loss-phase-3-trial-readies-china-push",
+   "B"
+  ],
+  "tr4": [
+   "TRIUMPH-4 · 礼来公告",
+   "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-weight-loss-average",
+   "B"
+  ],
+  "tr1": [
+   "TRIUMPH-1 · 礼来公告（两种口径、停药率）",
+   "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss",
+   "B"
+  ],
+  "syn1": [
+   "SYNCHRONIZE-1 · NEJM 2026（ACC 速览）",
+   "https://www.acc.org/latest-in-cardiology/journal-scans/2026/06/15/17/15/synchronize-1",
+   "A"
+  ],
+  "syn1t": [
+   "SYNCHRONIZE-1 治疗方案估计（AJMC）",
+   "https://www.ajmc.com/view/survodutide-phase-3-data-signal-metabolic-gains-beyond-weight-loss",
+   "B"
+  ],
+  "syn1e": [
+   "SYNCHRONIZE-1 效力估计 · BI 公告",
+   "https://pharmatimes.com/news/survodutide-delivers-16-6-weight-loss-in-major-phase-3-obesity-trial/",
+   "B"
+  ],
+  "sm2": [
+   "SURMOUNT-2 · Lancet 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37385275/",
+   "A"
+  ],
+  "sm2l": [
+   "SURMOUNT-2 · 礼来公告（效力估计 15.7% 对 3.3%）",
+   "https://investor.lilly.com/node/49096",
+   "B"
+  ],
+  "syn2": [
+   "SYNCHRONIZE-2 · BioPharm International",
+   "https://www.biopharminternational.com/view/survodutide-weight-loss-synchronize-obesity-type-2-diabetes",
+   "B"
+  ],
+  "sm5": [
+   "SURMOUNT-5 · NEJM 2025（ACC 速览）",
+   "https://www.acc.org/latest-in-cardiology/journal-scans/2025/07/10/09/09/SURMOUNT-5",
+   "A"
+  ],
+  "rd4": [
+   "REDEFINE 4 · 诺和公告（Epocrates）",
+   "https://epocrates.com/online/article/cagrisema-delivers-23-weight-loss-but-misses-primary-endpoint-in-redefine-4",
+   "B"
+  ],
+  "reta2": [
+   "瑞他鲁肽 II 期 · NEJM 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37366315/",
+   "A"
+  ],
+  "reta2l": [
+   "瑞他鲁肽 II 期 · 礼来公告（效力估计）",
+   "https://investor.lilly.com/news-releases/news-release-details/lillys-phase-2-retatrutide-results-published-new-england-journal",
+   "B"
+  ],
+  "orf2": [
+   "orforglipron II 期 · NEJM 2023",
+   "https://www.ovid.com/journals/nejm/fulltext/10.1056/nejmoa2302392~daily-oral-glp-1-receptor-agonist-orforglipron-for-adults",
+   "A"
+  ],
+  "orf2l": [
+   "orforglipron II 期 · 礼来公告（效力估计）",
+   "https://investor.lilly.com/node/49091",
+   "B"
+  ],
+  "sur2": [
+   "survodutide II 期 · Lancet Diabetes Endocrinol 2024",
+   "https://pubmed.ncbi.nlm.nih.gov/38330987/",
+   "A"
+  ],
+  "sur2b": [
+   "survodutide II 期 计划 / 实际用药两种分析 · PMC",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11885088",
+   "A"
+  ],
+  "mt2": [
+   "MariTide II 期 · 安进公告",
+   "https://www.amgen.com/newsroom/press-releases/2025/06/results-from-amgens-phase-2-obesity-study-of-monthly-maritide-presented-at-the-american-diabetes-association-85th-scientific-sessions",
+   "B"
+  ],
+  "mt2n": [
+   "MariTide II 期 · NEJM 2025",
+   "https://www.ovid.com/journals/nejm/fulltext/10.1056/nejmoa2504214~once-monthly-maridebart-cafraglutide-for-the-treatment-of",
+   "A"
+  ],
+  "mt2d": [
+   "MariTide 两组、两种口径的范围（DelveInsight）",
+   "https://www.delveinsight.com/blog/maritide-phase-ii-trial",
+   "B"
+  ],
+  "mt2s": [
+   "MariTide 糖尿病组安慰剂 1.7%（medwireNews）",
+   "https://www.springermedicine.com/obesity/ada-2025/phase-2-study-demonstrates-weight-loss-potential-of-maridebart-c/51180574",
+   "B"
+  ],
+  "ct388": [
+   "CT-388 II 期（CT388-103）· 罗氏公告 2026-01-27",
+   "https://www.roche.com/media/releases/med-cor-2026-01-27",
+   "B"
+  ],
+  "amy": [
+   "阿米瑞汀皮下 Ib/IIa 期 · Healio",
+   "https://www.healio.com/news/endocrinology/20250214/novel-obesity-drug-induces-up-to-22-weight-loss-with-no-safety-concerns",
+   "B"
+  ],
+  "amyl": [
+   "阿米瑞汀皮下 Ib/IIa 期 · Lancet 2025",
+   "https://doi.org/10.1016/S0140-6736(25)01185-7",
+   "A"
+  ],
+  "gos": [
+   "Gosset 首页“Placebo-adjusted weight loss”图",
+   "https://gosset.ai/",
+   "B"
+  ]
+ }
+}

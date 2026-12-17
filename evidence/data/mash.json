@@ -1,0 +1,192 @@
+{
+ "id": "mash",
+ "n": "MASH（代谢相关脂肪性肝炎）",
+ "en": "MASH",
+ "group": "cv",
+ "view": "board",
+ "asof": "2026-12",
+ "intro": "两个活检终点：MASH 缓解且纤维化不加重；纤维化改善至少一期且 MASH 不加重。各试验安慰剂组差别很大（MASH 缓解 9.7% 到 34.3%），较基线的百分比几乎不能直接比；缺失活检的处理方式也各不相同。",
+ "eps": {
+  "res": {
+   "n": "MASH 缓解",
+   "unit": "%",
+   "adj": "个百分点",
+   "max": 80,
+   "step": 20
+  },
+  "fib": {
+   "n": "纤维化改善",
+   "unit": "%",
+   "adj": "个百分点",
+   "max": 80,
+   "step": 20
+  }
+ },
+ "ests": {
+  "pri": "主要分析（原文口径）",
+  "ee": "效力估计"
+ },
+ "pops": {
+  "all": "活检确诊 MASH 伴纤维化"
+ },
+ "ref": {
+  "all": "maestro"
+ },
+ "wk": [
+  8,
+  24
+ ],
+ "rows": [
+  {
+   "id": "maestro",
+   "tn": "MAESTRO-NASH",
+   "sn": "瑞司美替罗",
+   "dn": "瑞司美替罗 100 mg（口服）",
+   "mech": "THR-β",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 52,
+   "n": 966,
+   "popdef": "F1B–F3",
+   "v": {
+    "res": {
+     "pri": [
+      29.9,
+      9.7
+     ]
+    },
+    "fib": {
+     "pri": [
+      25.9,
+      14.2
+     ]
+    }
+   },
+   "notes": [
+    "80 mg：MASH 缓解 25.9%、纤维化改善 24.2%"
+   ],
+   "src": [
+    "maestro",
+    "maestrog"
+   ]
+  },
+  {
+   "id": "essence",
+   "tn": "ESSENCE",
+   "sn": "司美格鲁肽",
+   "dn": "司美格鲁肽 2.4 mg",
+   "mech": "GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 72,
+   "n": 800,
+   "popdef": "F2–F3",
+   "v": {
+    "res": {
+     "pri": [
+      62.9,
+      34.3
+     ]
+    },
+    "fib": {
+     "pri": [
+      36.8,
+      22.4
+     ]
+    }
+   },
+   "notes": [
+    "第一部分 800 例；体重下降 10.5% 对 2.0%",
+    "安慰剂组 MASH 缓解率 34.3%，远高于其他试验"
+   ],
+   "src": [
+    "essence",
+    "essenceg"
+   ]
+  },
+  {
+   "id": "synergy",
+   "tn": "SYNERGY-NASH",
+   "sn": "替尔泊肽 II",
+   "dn": "替尔泊肽 15 mg",
+   "mech": "GIP/GLP-1",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 52,
+   "n": 190,
+   "popdef": "F2–F3",
+   "v": {
+    "res": {
+     "pri": [
+      62.4,
+      9.8
+     ],
+     "ee": [
+      73.3,
+      13.2
+     ]
+    },
+    "fib": {
+     "ee": [
+      54.2,
+      32.8
+     ]
+    }
+   },
+   "notes": [
+    "主要分析的纤维化改善：三个剂量 51%–55% 对 30%（15 mg 的确切值未录）",
+    "效力估计取自礼来公告，主要分析取自 NEJM"
+   ],
+   "src": [
+    "synergy",
+    "synergyl",
+    "synergyn"
+   ]
+  }
+ ],
+ "h2h": [],
+ "links": [],
+ "src": {
+  "maestro": [
+   "MAESTRO-NASH · NEJM 2024",
+   "https://pubmed.ncbi.nlm.nih.gov/38324483/",
+   "A"
+  ],
+  "maestrog": [
+   "MAESTRO-NASH 摘要 · ACG",
+   "https://gi.org/?p=59138",
+   "B"
+  ],
+  "essence": [
+   "ESSENCE 第一部分 · NEJM 2025（ACG 摘要）",
+   "https://gi.org/journals-publications/ebgi/kwo_sep2025/",
+   "B"
+  ],
+  "essenceg": [
+   "ESSENCE 二次分析 · 体重相关与无关的作用",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC12879062",
+   "A"
+  ],
+  "synergy": [
+   "SYNERGY-NASH · NEJM 2024",
+   "https://pubmed.ncbi.nlm.nih.gov/38856224/",
+   "A"
+  ],
+  "synergyl": [
+   "SYNERGY-NASH · 礼来公告（效力估计）",
+   "https://investor.lilly.com/news-releases/news-release-details/lillys-tirzepatide-was-superior-placebo-mash-resolution-and-more",
+   "B"
+  ],
+  "synergyn": [
+   "SYNERGY-NASH 安慰剂 9.8%、15 mg 62.4% · Healio",
+   "https://cm.healio.com/news/gastroenterology/20240620/nearly-62-achieve-mash-resolution-without-worsening-of-fibrosis-with-tirzepatide",
+   "B"
+  ]
+ }
+}

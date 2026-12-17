@@ -1,0 +1,1377 @@
+{
+ "id": "pdac",
+ "n": "胰腺癌（KRAS G12D）",
+ "en": "Pancreatic cancer, KRAS G12D",
+ "group": "onc",
+ "view": "wall",
+ "asof": "2026-12",
+ "intro": "按一位 KRAS G12D 转移性胰腺癌病人走过的治疗线分格。每格先给水位（已获批疗法的最好成绩）；随机试验看硬终点，单臂线索只看缓解率、只和水位比，用二项分布漏斗判断差距是不是偶然。",
+ "eps": {
+  "os": "中位 OS",
+  "pfs": "中位 PFS"
+ },
+ "rx": {
+  "nalirifox": "NALIRIFOX",
+  "gnp": "吉西他滨 + 白蛋白紫杉醇",
+  "dara": "daraxonrasib",
+  "chemo2": "研究者选择化疗"
+ },
+ "share": {
+  "k": "G12D",
+  "v": 0.4,
+  "n": "KRAS G12D 约 40%",
+  "src": [
+   "kras"
+  ]
+ },
+ "pnote": "病人数 = ACS 2026 新发 × SEER 远处转移 51% × 真实世界各线比例 × G12D 约 40%；不含术后复发转移，偏少。",
+ "psrc": [
+  "acs26",
+  "seer",
+  "oreilly",
+  "kras"
+ ],
+ "cells": [
+  {
+   "k": "g1",
+   "n": "一线",
+   "p": 25555,
+   "ep": "os",
+   "water": {
+    "orr": 41.8,
+    "pfs": 7.4,
+    "os": 11.1,
+    "by": "NALIRIFOX（NAPOLI 3，不分 KRAS）",
+    "when": "2024 年 2 月获批一线",
+    "src": [
+     "nap3fda",
+     "nap3p",
+     "nap3"
+    ],
+    "cov": "不分 KRAS",
+    "prev": {
+     "orr": 36.2,
+     "pfs": 5.6,
+     "os": 9.2,
+     "by": "吉西他滨 + 白蛋白紫杉醇"
+    }
+   }
+  },
+  {
+   "k": "g2",
+   "n": "二线",
+   "p": 9762,
+   "ep": "os",
+   "water": {
+    "orr": 33.2,
+    "pfs": 7.3,
+    "os": 13.2,
+    "by": "daraxonrasib（RASolute 302，RAS G12 人群）",
+    "when": "2026 年 8 月获批二线",
+    "src": [
+     "rs302h",
+     "dfda"
+    ],
+    "cov": "混合人群（主分析 RAS G12）",
+    "prev": {
+     "orr": 11.8,
+     "pfs": 3.5,
+     "os": 6.6,
+     "by": "二线化疗"
+    }
+   }
+  },
+  {
+   "k": "g3",
+   "n": "三线及以后",
+   "p": 3348,
+   "ep": "os",
+   "water": {
+    "orr": 20,
+    "clue": 1,
+    "refId": "dara1",
+    "by": "daraxonrasib 单药三线及以后（45 例，单臂）",
+    "when": "没有获批标准",
+    "src": [
+     "dara26b"
+    ],
+    "cov": "RAS 突变（含 G12D）"
+   }
+  },
+  {
+   "k": "x",
+   "n": "用过 RAS(ON) 抑制剂之后",
+   "inset": 1,
+   "note": "daraxonrasib 2026 年 8 月获批二线后，这群病人开始出现；人数未录。没有水位，也没有为这群人设计的试验。GFH375 中国 III 期明确排除用过 RAS 靶向药的病人，所以它的结果也回答不了这群人。"
+  }
+ ],
+ "trials": [
+  {
+   "id": "nap3",
+   "n": "NAPOLI 3",
+   "cells": [
+    "g1"
+   ],
+   "a": "nalirifox",
+   "c": "gnp",
+   "np": 770,
+   "year": 2023,
+   "region": "18 国",
+   "design": "开放标签",
+   "ep": {
+    "orr": {
+     "v": 41.8,
+     "c": 36.2,
+     "vlo": 36.8,
+     "vhi": 46.9
+    },
+    "pfs": {
+     "v": 7.4,
+     "c": 5.6,
+     "vlo": 6,
+     "vhi": 7.7
+    },
+    "os": {
+     "v": 11.1,
+     "c": 9.2,
+     "vlo": 10,
+     "vhi": 12.1
+    }
+   },
+   "cov": "不分 KRAS",
+   "note": "意向治疗人群，不分 KRAS 亚型",
+   "flags": [
+    "不分 KRAS 亚型"
+   ],
+   "saf": "≥3 级不良事件 87% 对 86%",
+   "ev": [
+    [
+     2023.05,
+     "res",
+     "ASCO GI：OS 11.1 对 9.2 个月",
+     "nap3"
+    ],
+    [
+     2023.75,
+     "res",
+     "Lancet 全文",
+     "nap3"
+    ],
+    [
+     2024.12,
+     "approve",
+     "FDA 获批一线",
+     "nap3fda"
+    ]
+   ],
+   "src": [
+    "nap3",
+    "nap3fda",
+    "nap3p",
+    "nap3s"
+   ]
+  },
+  {
+   "id": "rs302",
+   "n": "RASolute 302",
+   "cells": [
+    "g2"
+   ],
+   "a": "dara",
+   "c": "chemo2",
+   "np": 500,
+   "year": 2026,
+   "region": "北美、欧洲、亚洲",
+   "design": "开放标签",
+   "ep": {
+    "orr": {
+     "v": 33.2,
+     "c": 11.8
+    },
+    "pfs": {
+     "v": 7.3,
+     "c": 3.5,
+     "vlo": 6.3,
+     "vhi": 8.1
+    },
+    "os": {
+     "v": 13.2,
+     "c": 6.6,
+     "vlo": 10
+    }
+   },
+   "cov": "混合人群（主分析 RAS G12）",
+   "note": "RAS G12 人群（占 91.8%）；总体人群 OS 13.2 对 6.7、PFS 7.2 对 3.6 个月",
+   "flags": [
+    "混合人群：含 G13、Q61、未见 RAS 突变"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2026.29,
+     "res",
+     "顶线：OS、PFS 均显著",
+     "rs302h"
+    ],
+    [
+     2026.41,
+     "res",
+     "ASCO 全体大会 + NEJM",
+     "rs302"
+    ],
+    [
+     2026.65,
+     "approve",
+     "FDA 获批二线",
+     "dfda"
+    ]
+   ],
+   "src": [
+    "rs302",
+    "rs302h",
+    "rs302n",
+    "dfda"
+   ]
+  }
+ ],
+ "pend": [
+  {
+   "id": "rs303",
+   "n": "RASolute 303",
+   "s": "RASolute 303",
+   "cells": [
+    "g1"
+   ],
+   "drug": "daraxonrasib",
+   "co": "Revolution Medicines",
+   "region": "全球",
+   "start": 2026.3,
+   "st": "ong",
+   "ctrl": "吉西他滨 + 白蛋白紫杉醇",
+   "tags": [
+    "三组：单药 / 联合 GnP / GnP",
+    "RAS 突变或野生型均可"
+   ],
+   "ev": [
+    [
+     2026.3,
+     "time",
+     "开始入组（日期按 2026 年计，待核）",
+     "rs303"
+    ]
+   ],
+   "src": [
+    "rs303"
+   ],
+   "cov": "不分 KRAS"
+  },
+  {
+   "id": "rs305",
+   "n": "RASolute 305",
+   "s": "RASolute 305",
+   "cells": [
+    "g1"
+   ],
+   "drug": "zoldonrasib",
+   "co": "Revolution Medicines",
+   "region": "全球",
+   "start": 2026.5,
+   "st": "ong",
+   "ctrl": "安慰剂 + 化疗",
+   "tags": [
+    "双盲",
+    "只入组 G12D"
+   ],
+   "ev": [
+    [
+     2026.5,
+     "time",
+     "III 期启动：佐多 + 化疗 对 安慰剂 + 化疗",
+     "rs305"
+    ]
+   ],
+   "src": [
+    "rs305",
+    "gi102n"
+   ],
+   "cov": "只入组 G12D"
+  },
+  {
+   "id": "gfh3",
+   "n": "GFH375 中国 III 期",
+   "s": "GFH375 III 期",
+   "cells": [
+    "g2"
+   ],
+   "drug": "GFH375",
+   "co": "劲方医药",
+   "region": "中国",
+   "start": 2025.92,
+   "st": "ong",
+   "ctrl": "化疗",
+   "tags": [
+    "对照是化疗，不是 daraxonrasib",
+    "排除用过 RAS 靶向药"
+   ],
+   "ev": [
+    [
+     2025.92,
+     "time",
+     "计划 2025 年 12 月开始，588 例",
+     "gfh3"
+    ],
+    [
+     2027.45,
+     "time",
+     "预计完成",
+     "gfh3"
+    ],
+    [
+     2027.5,
+     "time",
+     "计划递交上市申请",
+     "gfhnda"
+    ]
+   ],
+   "src": [
+    "gfh3",
+    "gfhnda"
+   ],
+   "cov": "只入组 G12D"
+  },
+  {
+   "id": "hrs1",
+   "n": "HRS-4642 一线 III 期",
+   "s": "HRS-4642 III 期",
+   "cells": [
+    "g1"
+   ],
+   "drug": "HRS-4642",
+   "co": "恒瑞医药",
+   "region": "中国",
+   "start": 2025.92,
+   "st": "ong",
+   "ctrl": "未录",
+   "tags": [
+    "中国"
+   ],
+   "ev": [
+    [
+     2025.92,
+     "time",
+     "计划 2025 年 12 月开始",
+     "apx"
+    ]
+   ],
+   "src": [
+    "apx"
+   ],
+   "cov": "只入组 G12D"
+  },
+  {
+   "id": "dawn",
+   "n": "DAWN-303",
+   "s": "DAWN-303",
+   "cells": [
+    "g1"
+   ],
+   "drug": "INCB161734",
+   "co": "Incyte",
+   "region": "全球",
+   "start": 2026.21,
+   "st": "plan",
+   "ctrl": "安慰剂 + 化疗",
+   "tags": [
+    "双盲"
+   ],
+   "ev": [
+    [
+     2026.21,
+     "time",
+     "宣布一线 III 期（开始日期未录）",
+     "dawn"
+    ]
+   ],
+   "src": [
+    "dawn"
+   ],
+   "cov": "只入组 G12D"
+  },
+  {
+   "id": "seti3",
+   "n": "setidegrasib + 化疗 III 期",
+   "s": "setidegrasib III 期",
+   "cells": [
+    "g1"
+   ],
+   "drug": "setidegrasib",
+   "co": "安斯泰来",
+   "region": "全球",
+   "start": 2026,
+   "st": "ong",
+   "ctrl": "化疗",
+   "tags": [
+    "开始日期按计划计"
+   ],
+   "ev": [
+    [
+     2026,
+     "time",
+     "计划 2026 年开始，联合 mFOLFIRINOX 或 NALIRIFOX",
+     "apx"
+    ]
+   ],
+   "src": [
+    "apx",
+    "setiIII"
+   ],
+   "cov": "只入组 G12D"
+  }
+ ],
+ "clues": [
+  {
+   "id": "daragnp",
+   "n": "daraxonrasib + 吉西他滨/白紫（一线）",
+   "s": "dara+GnP",
+   "cells": [
+    "g1"
+   ],
+   "drug": "daraxonrasib",
+   "co": "Revolution Medicines",
+   "region": "美国等",
+   "tags": [
+    "单臂",
+    "新闻稿未写明 RAS 突变要求"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2026.89,
+     "res",
+     "EORTC-NCI-AACR：缓解率 60.7%，PFS 12.8 个月",
+     "daragnp"
+    ]
+   ],
+   "src": [
+    "daragnp"
+   ],
+   "cov": "不分 KRAS",
+   "reads": [
+    {
+     "t": 2026.89,
+     "n": 61,
+     "ep": {
+      "orr": {
+       "v": 60.7
+      },
+      "pfs": {
+       "v": 12.8
+      }
+     },
+     "note": "daraxonrasib 200 mg；中位随访 18.3 个月；12 个月生存 76.6%",
+     "src": [
+      "daragnp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dara1",
+   "n": "daraxonrasib 单药 I/II 期",
+   "s": "dara 单药",
+   "cells": [
+    "g2",
+    "g3"
+   ],
+   "drug": "daraxonrasib",
+   "co": "Revolution Medicines",
+   "region": "美国等",
+   "tags": [
+    "单臂"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2025.07,
+     "res",
+     "二线 KRAS G12X：缓解率 36%，PFS 8.8 个月",
+     "dara25"
+    ],
+    [
+     2026.35,
+     "res",
+     "NEJM：二线 RAS G12 缓解率 35%",
+     "dara26"
+    ]
+   ],
+   "src": [
+    "dara25",
+    "dara26",
+    "dara26b"
+   ],
+   "cov": "RAS 突变（含 G12D）",
+   "reads": [
+    {
+     "t": 2025.07,
+     "n": 22,
+     "ep": {
+      "orr": {
+       "v": 36
+      },
+      "pfs": {
+       "v": 8.8,
+       "lo": 8.5,
+       "hi": null
+      }
+     },
+     "note": "二线 · KRAS G12X · 300 mg",
+     "src": [
+      "dara25"
+     ],
+     "cells": [
+      "g2"
+     ]
+    },
+    {
+     "t": 2026.35,
+     "n": 26,
+     "ep": {
+      "orr": {
+       "v": 35,
+       "lo": 17,
+       "hi": 56
+      },
+      "pfs": {
+       "v": 8.5,
+       "lo": 6.7,
+       "hi": 10.5
+      },
+      "os": {
+       "v": 13.1,
+       "lo": 10.9,
+       "hi": null
+      }
+     },
+     "note": "二线 · RAS G12 · 300 mg",
+     "src": [
+      "dara26",
+      "dara26b"
+     ],
+     "cells": [
+      "g2"
+     ]
+    },
+    {
+     "t": 2026.35,
+     "n": 45,
+     "ep": {
+      "orr": {
+       "v": 20,
+       "lo": 10,
+       "hi": 35
+      }
+     },
+     "note": "三线及以后 · 任意 RAS 突变 · 300 mg",
+     "src": [
+      "dara26b"
+     ],
+     "cells": [
+      "g3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zmono",
+   "n": "佐多拉西布单药 I 期",
+   "s": "佐多单药",
+   "cells": [
+    "g2",
+    "g3"
+   ],
+   "drug": "zoldonrasib",
+   "co": "Revolution Medicines",
+   "region": "美国等",
+   "tags": [
+    "单臂",
+    "跨二线与三线"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2025.07,
+     "res",
+     "ASCO GI 2025：缓解率 30%（40 例）",
+     "zmono"
+    ]
+   ],
+   "src": [
+    "zmono"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2025.07,
+     "n": 40,
+     "ep": {
+      "orr": {
+       "v": 30
+      }
+     },
+     "note": "1200 mg/日（每日一次 20 例、分两次 20 例）；中位既往 2 线（0–6）",
+     "src": [
+      "zmono"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gi102a",
+   "n": "佐多 + mFOLFIRINOX（GI-102）",
+   "s": "佐多+mFFX",
+   "cells": [
+    "g1"
+   ],
+   "drug": "zoldonrasib",
+   "co": "Revolution Medicines",
+   "region": "美国",
+   "tags": [
+    "单臂",
+    "早期数据"
+   ],
+   "saf": "≥3 级治疗相关不良事件 61%",
+   "ev": [
+    [
+     2026.5,
+     "res",
+     "ESMO GI：缓解率 82%（22 例）",
+     "zcombo"
+    ]
+   ],
+   "src": [
+    "zcombo",
+    "gi102n"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2026.5,
+     "n": 22,
+     "ep": {
+      "orr": {
+       "v": 82,
+       "lo": 60,
+       "hi": 95
+      }
+     },
+     "note": "一线；可评估 22 例（入组 41 例）",
+     "src": [
+      "zcombo",
+      "gi102n"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gi102b",
+   "n": "佐多 + 吉西他滨/白紫（GI-102）",
+   "s": "佐多+GnP",
+   "cells": [
+    "g1"
+   ],
+   "drug": "zoldonrasib",
+   "co": "Revolution Medicines",
+   "region": "美国",
+   "tags": [
+    "单臂",
+    "早期数据"
+   ],
+   "saf": "≥3 级治疗相关不良事件 80%",
+   "ev": [
+    [
+     2026.5,
+     "res",
+     "ESMO GI：缓解率 61%（31 例）",
+     "zcombo"
+    ]
+   ],
+   "src": [
+    "zcombo",
+    "gi102n"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2026.5,
+     "n": 31,
+     "ep": {
+      "orr": {
+       "v": 61,
+       "lo": 42,
+       "hi": 78
+      }
+     },
+     "note": "一线；可评估 31 例（入组 40 例）",
+     "src": [
+      "zcombo",
+      "gi102n"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zd",
+   "n": "佐多 + daraxonrasib",
+   "s": "佐多+dara",
+   "cells": [
+    "g2",
+    "g3"
+   ],
+   "drug": "zoldonrasib + daraxonrasib",
+   "co": "Revolution Medicines",
+   "region": "美国",
+   "tags": [
+    "单臂",
+    "两种 RAS(ON) 抑制剂联用"
+   ],
+   "saf": "≥3 级治疗相关不良事件 35%",
+   "ev": [
+    [
+     2026.5,
+     "res",
+     "ESMO GI：二线 50%、三线及以后 47%",
+     "zcombo"
+    ]
+   ],
+   "src": [
+    "zcombo"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2026.5,
+     "n": 30,
+     "ep": {
+      "orr": {
+       "v": 50,
+       "lo": 31,
+       "hi": 69
+      },
+      "pfs": {
+       "v": 9.6,
+       "lo": 7.1,
+       "hi": null
+      }
+     },
+     "note": "二线 30 例；6 个月生存 89%",
+     "src": [
+      "zcombo"
+     ],
+     "cells": [
+      "g2"
+     ]
+    },
+    {
+     "t": 2026.5,
+     "n": 30,
+     "ep": {
+      "orr": {
+       "v": 47,
+       "lo": 28,
+       "hi": 66
+      },
+      "pfs": {
+       "v": 7.6,
+       "lo": 4.6,
+       "hi": 10.5
+      },
+      "os": {
+       "v": 10.5,
+       "lo": 6.7,
+       "hi": null
+      }
+     },
+     "note": "三线及以后 30 例",
+     "src": [
+      "zcombo"
+     ],
+     "cells": [
+      "g3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gfh12",
+   "n": "GFH375 I/II 期（中国）",
+   "s": "GFH375",
+   "cells": [
+    "g2",
+    "g3"
+   ],
+   "drug": "GFH375 / VS-7375",
+   "co": "劲方医药",
+   "region": "中国",
+   "tags": [
+    "单臂",
+    "中国",
+    "含未确认缓解",
+    "例数增加后缓解率从 52% 回落到 41%"
+   ],
+   "saf": "3–4 级治疗相关不良事件约 32%（21/66）；因不良事件停药 3–4%",
+   "ev": [
+    [
+     2025.42,
+     "res",
+     "ASCO 2025：缓解率 52%（23 例）",
+     "gfhasco"
+    ],
+    [
+     2025.8,
+     "res",
+     "ESMO 2025：缓解率 40.7%（59 例），PFS 5.52 个月",
+     "gfh"
+    ]
+   ],
+   "src": [
+    "gfhasco",
+    "gfh",
+    "gfhp"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2025.42,
+     "n": 23,
+     "ep": {
+      "orr": {
+       "v": 52
+      }
+     },
+     "note": "400 或 600 mg；75% 既往 ≥2 线",
+     "src": [
+      "gfhasco"
+     ]
+    },
+    {
+     "t": 2025.8,
+     "n": 59,
+     "ep": {
+      "orr": {
+       "v": 40.7
+      },
+      "pfs": {
+       "v": 5.52
+      }
+     },
+     "note": "600 mg；68% 既往 ≥2 线；含未确认缓解；中位随访 5.65 个月",
+     "src": [
+      "gfh",
+      "gfhp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tgd",
+   "n": "TARGET-D 101（VS-7375 海外）",
+   "s": "TARGET-D",
+   "cells": [
+    "g2",
+    "g3"
+   ],
+   "drug": "VS-7375",
+   "co": "Verastem",
+   "region": "海外",
+   "tags": [
+    "单臂",
+    "例数少"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2026.78,
+     "res",
+     "二线 50%（8 例），三、四线 36%（14 例）",
+     "tgd"
+    ]
+   ],
+   "src": [
+    "tgd"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2026.78,
+     "n": 8,
+     "ep": {
+      "orr": {
+       "v": 50
+      }
+     },
+     "note": "二线，确认缓解",
+     "src": [
+      "tgd"
+     ],
+     "cells": [
+      "g2"
+     ]
+    },
+    {
+     "t": 2026.78,
+     "n": 14,
+     "ep": {
+      "orr": {
+       "v": 36
+      }
+     },
+     "note": "三、四线",
+     "src": [
+      "tgd"
+     ],
+     "cells": [
+      "g3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hrsag",
+   "n": "HRS-4642 + 吉西他滨/白紫 Ib/II 期",
+   "s": "HRS-4642+GnP",
+   "cells": [
+    "g1"
+   ],
+   "drug": "HRS-4642",
+   "co": "恒瑞医药",
+   "region": "中国",
+   "tags": [
+    "单臂",
+    "中国",
+    "静脉给药"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2026.55,
+     "res",
+     "初治 30 例确认缓解率 63.3%",
+     "hrsag"
+    ]
+   ],
+   "src": [
+    "hrsag"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2026.55,
+     "n": 30,
+     "ep": {
+      "orr": {
+       "v": 63.3,
+       "lo": 43.9,
+       "hi": 80.1
+      }
+     },
+     "note": "II 期部分，初治 30 例；确认缓解；中位随访 12.3 个月",
+     "src": [
+      "hrsag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incbm",
+   "n": "INCB161734 单药 I 期",
+   "s": "INCB161734",
+   "cells": [
+    "g2",
+    "g3"
+   ],
+   "drug": "INCB161734",
+   "co": "Incyte",
+   "region": "全球",
+   "tags": [
+    "单臂",
+    "线数未细分"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2026.06,
+     "res",
+     "ASCO GI 2026：缓解率 37%（41 例）",
+     "incbm"
+    ]
+   ],
+   "src": [
+    "incbm"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2026.06,
+     "n": 41,
+     "ep": {
+      "orr": {
+       "v": 37
+      }
+     },
+     "note": "1200 mg；经过多线治疗（具体线数未录）",
+     "src": [
+      "incbm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incba",
+   "n": "INCB161734 + mFOLFIRINOX",
+   "s": "INCB+mFFX",
+   "cells": [
+    "g1"
+   ],
+   "drug": "INCB161734",
+   "co": "Incyte",
+   "region": "全球",
+   "tags": [
+    "单臂",
+    "报道未写明治疗线，按一线放置（待核）"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2026.8,
+     "res",
+     "ESMO 2026：确认缓解率 81%（28 例）",
+     "incbc"
+    ]
+   ],
+   "src": [
+    "incbc"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2026.8,
+     "n": 28,
+     "ep": {
+      "orr": {
+       "v": 81
+      }
+     },
+     "note": "确认缓解；6 个月无进展 90%",
+     "src": [
+      "incbc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incbb",
+   "n": "INCB161734 + 吉西他滨/白紫",
+   "s": "INCB+GnP",
+   "cells": [
+    "g1"
+   ],
+   "drug": "INCB161734",
+   "co": "Incyte",
+   "region": "全球",
+   "tags": [
+    "单臂",
+    "报道未写明治疗线，按一线放置（待核）"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2026.8,
+     "res",
+     "ESMO 2026：确认缓解率 58%（26 例）",
+     "incbc"
+    ]
+   ],
+   "src": [
+    "incbc"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2026.8,
+     "n": 26,
+     "ep": {
+      "orr": {
+       "v": 58
+      }
+     },
+     "note": "确认缓解；6 个月无进展 80%",
+     "src": [
+      "incbc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seti",
+   "n": "setidegrasib 单药 I 期",
+   "s": "setidegrasib",
+   "cells": [
+    "g2",
+    "g3"
+   ],
+   "drug": "setidegrasib（ASP3082）",
+   "co": "安斯泰来",
+   "region": "全球",
+   "tags": [
+    "单臂",
+    "降解剂",
+    "每周一次"
+   ],
+   "saf": null,
+   "ev": [
+    [
+     2026.23,
+     "res",
+     "NEJM：缓解率 24%（21 例）",
+     "seti"
+    ]
+   ],
+   "src": [
+    "seti"
+   ],
+   "cov": "只入组 G12D",
+   "reads": [
+    {
+     "t": 2026.23,
+     "n": 21,
+     "ep": {
+      "orr": {
+       "v": 24,
+       "lo": 8,
+       "hi": 47
+      }
+     },
+     "note": "600 mg 每周一次；二、三线（67% 三线）",
+     "src": [
+      "seti"
+     ]
+    }
+   ]
+  }
+ ],
+ "feeds": {
+  "daragnp": [
+   "rs303"
+  ],
+  "gi102a": [
+   "rs305"
+  ],
+  "gi102b": [
+   "rs305"
+  ],
+  "incba": [
+   "dawn"
+  ],
+  "incbb": [
+   "dawn"
+  ],
+  "hrsag": [
+   "hrs1"
+  ],
+  "gfh12": [
+   "gfh3"
+  ],
+  "dara1": [
+   "rs302"
+  ],
+  "seti": [
+   "seti3",
+   1
+  ],
+  "incbm": [
+   "dawn",
+   1
+  ],
+  "zmono": [
+   "rs305",
+   1
+  ]
+ },
+ "src": {
+  "kras": [
+   "KRAS 约 90%、G12D 约 40% · ASCO Post 2026",
+   "https://ascopost.com/articles/2026/07-july/kras-g12d-mutated-metastatic-pancreatic-cancer-zoldonrasib-plus-chemotherapy/",
+   "B"
+  ],
+  "nap3": [
+   "NAPOLI 3 · Lancet 2023（OS 11.1 对 9.2 个月）",
+   "https://pmc.ncbi.nlm.nih.gov/articles/11664154/",
+   "A"
+  ],
+  "nap3fda": [
+   "NALIRIFOX 一线获批摘要（ORR 41.8% 对 36.2%）· ONS",
+   "https://www.ons.org/publications-research/voice/news-views/02-2024/fda-approves-irinotecan-liposome-first-line",
+   "B"
+  ],
+  "nap3p": [
+   "NAPOLI 3 PFS 7.4 对 5.6 个月 · ONS",
+   "https://voice.ons.org/node/21551",
+   "B"
+  ],
+  "nap3s": [
+   "NAPOLI 3 ≥3 级不良事件 87% 对 86% · Lancet 摘要",
+   "https://publikationen.ub.uni-frankfurt.de/frontdoor/index/index/year/2024/docId/79127",
+   "A"
+  ],
+  "rs302": [
+   "RASolute 302 · NEJM 2026",
+   "https://pubmed.ncbi.nlm.nih.gov/42223072/",
+   "A"
+  ],
+  "rs302h": [
+   "RASolute 302 · RAS G12：PFS 7.3 对 3.5 月，ORR 33.2% 对 11.8% · OncLive",
+   "https://www.onclive.com/view/daraxonrasib-meets-all-primary-key-secondary-efficacy-end-points-in-pretreated-pdac",
+   "B"
+  ],
+  "rs302n": [
+   "RASolute 302 入组 500 例 · Dana-Farber",
+   "https://www.dana-farber.org/newsroom/news-releases/2026/rason-inhibitor-doubles-median-overall-survival-in-results-of-phase-3-trial-for-patients-with-metastatic-pancreatic-cancer",
+   "B"
+  ],
+  "dfda": [
+   "daraxonrasib 获批（2026-08-26）· FDA",
+   "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma",
+   "A"
+  ],
+  "rs303": [
+   "RASolute 303 · NCI 登记 NCT07491445",
+   "https://www.cancer.gov/clinicaltrials/NCI-2026-03710",
+   "A"
+  ],
+  "rs305": [
+   "RASolute 305（NCT07621718）· Clinical Trials Arena",
+   "https://www.clinicaltrialsarena.com/news/revoluion-medicines-zoldonrasib-pancreatic-cancer/",
+   "B"
+  ],
+  "dara25": [
+   "daraxonrasib 二线 I 期（2025-01）· OncLive",
+   "https://www.onclive.com/view/daraxonrasib-demonstrates-efficacy-potential-to-inhibit-major-ras-on-variants-in-ras-pdac",
+   "B"
+  ],
+  "dara26": [
+   "daraxonrasib I/II 期 · NEJM 2026",
+   "https://pubmed.ncbi.nlm.nih.gov/42090791/",
+   "A"
+  ],
+  "dara26b": [
+   "daraxonrasib I/II 期（含三线及以后 45 例）· OncLive",
+   "https://www.onclive.com/view/daraxonrasib-monotherapy-elicits-meaningful-responses-in-previously-treated-ras-mutated-pancreatic-cancer",
+   "B"
+  ],
+  "daragnp": [
+   "daraxonrasib + 吉西他滨/白蛋白紫杉醇一线 · EORTC-NCI-AACR 2026",
+   "https://www.eurekalert.org/news-releases/1152109",
+   "B"
+  ],
+  "zmono": [
+   "佐多拉西布单药 · ASCO GI 2025（Targeted Oncology）",
+   "https://targetedonc.com/view/zoldonrasib-shows-promise-in-kras-g12d-mutated-pdac",
+   "B"
+  ],
+  "zcombo": [
+   "佐多拉西布联合方案（例数与区间）· OncLive",
+   "https://www.onclive.com/view/zoldonrasib-combinations-show-compelling-antitumor-activity-in-ras-g12d-mutant-metastatic-pdac",
+   "B"
+  ],
+  "gi102n": [
+   "GI-102 一线 81 例 · ESMO 新闻稿",
+   "https://www.eurekalert.org/news-releases/1134638",
+   "B"
+  ],
+  "gfhasco": [
+   "GFH375 ASCO 2025（23 例，52%）· Verastem",
+   "https://www.businesswire.com/news/home/20250602539645/en",
+   "B"
+  ],
+  "gfh": [
+   "GFH375 ESMO 2025（59 例，40.7%）· Verastem",
+   "https://www.businesswire.com/news/home/20251019413455/en",
+   "B"
+  ],
+  "gfhp": [
+   "GFH375 中位 PFS 5.52 个月 · Verastem",
+   "https://www.barchart.com/story/news/35548118/verastem-oncology-announces-updated-data-from-partner-genfleet-therapeutics-phase-1-2-monotherapy-study-in-china-of-gfh375-vs-7375-in-advanced-kras-g12d-mutant-pancreatic-ductal-adenocarcinoma",
+   "B"
+  ],
+  "tgd": [
+   "TARGET-D 101（NCT07020221）· OncLive",
+   "https://www.onclive.com/view/vs-7375-elicits-responses-in-kras-g12d-mutated-pancreatic-cancer",
+   "B"
+  ],
+  "gfh3": [
+   "GFH375 中国 III 期 588 例 · ApexOnco",
+   "https://www.apexonco.com/genfleet-targets-relapsed-pancreatic-cancer",
+   "B"
+  ],
+  "gfhnda": [
+   "劲方 2026 中期公告（上市申请计划）",
+   "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0821/2026082100175.pdf",
+   "B"
+  ],
+  "apx": [
+   "HRS-4642 一线 III 期、setidegrasib III 期计划 · ApexOnco",
+   "https://www.oncologypipeline.com/apexonco/node/1791?page=50",
+   "B"
+  ],
+  "hrsag": [
+   "HRS-4642 + 化疗 Ib/II 期（初治 30 例 63.3%）· 法国国家癌症研究所文献速递",
+   "https://en-www.cancer.fr/professionnels-de-sante/veille/nota-bene-cancer/bulletin-n-692-du-27-juillet-2026/kras-g12d-inhibitor-hrs-4642-plus-chemotherapy-in-advanced-krasg12d-mutant-pancreatic-cancer-a-phase-1b-2-trial",
+   "B"
+  ],
+  "hrs2": [
+   "HRS-4642 + GnP ± 阿得贝利单抗 · ESMO 2026 LBA85",
+   "https://oncodaily.com/gastrointestinal-oncology/hrs-4642-esmo",
+   "B"
+  ],
+  "incbm": [
+   "INCB161734 单药 37%（15/41）· ASCO Post",
+   "https://ascopost.com/issues/march-25-2026/activity-observed-with-novel-kras-inhibitor-in-pancreatic-cancer/",
+   "B"
+  ],
+  "incbc": [
+   "INCB161734 + 化疗 · ESMO 2026（Fierce Biotech）",
+   "https://www.fiercebiotech.com/biotech/esmo-why-incyte-sees-itself-neck-and-neck-revmed-kras-g12d-race",
+   "B"
+  ],
+  "dawn": [
+   "DAWN-303 设计 · ASCO Post",
+   "https://ascopost.com/news/march-2026/activity-observed-with-novel-kras-inhibitor-in-pancreatic-cancer-1/",
+   "B"
+  ],
+  "seti": [
+   "setidegrasib · NEJM 2026（胰腺癌 21 例 24%）",
+   "https://pubmed.ncbi.nlm.nih.gov/41879829/",
+   "A"
+  ],
+  "setiIII": [
+   "setidegrasib + 化疗 III 期 · Roswell Park 试验页",
+   "https://www.roswellpark.org/clinical-trials/list/5965",
+   "B"
+  ],
+  "acs26": [
+   "ACS 2026：美国胰腺癌新发约 67,530 例",
+   "https://www.cancer.org/cancer/types/pancreatic-cancer/about/key-statistics.html",
+   "A"
+  ],
+  "seer": [
+   "SEER：胰腺癌诊断时远处转移 51%",
+   "https://seer.cancer.gov/statfacts/html/pancreas.html",
+   "A"
+  ],
+  "oreilly": [
+   "真实世界：74.2% 接受一线；其中 38.2% 进入二线；二线中 34.3% 进入三线 · Cancer Medicine 2020",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7666752/",
+   "A"
+  ]
+ }
+}

@@ -21,6 +21,7 @@
 | `agent/glossary.json` | 中英术语表，页面上的指标、报表行、图例都显示“中文 English” |
 | `disease_pyramid/` | 疾病金字塔（独立维护包，只用标准库；规则见它的 `AGENTS.md`）。网站生成时在子进程里运行 `pyr.py build --variant site` 和 `pyr.py export-hub` |
 | `agent/core/hub.py`、`agent/web/hub.js` | 全景页 `/hub/`：跨模块实体索引和页面 |
+| `evidence/` | 临床证据页 `/evidence/`（只用标准库；规则见 `evidence/README.md`）。`site.py` 的 `build_evidence` 调用 `evidence/build.py`，数据核对不过只记进 problems，不影响其他页面 |
 | `agent/funding/` | 资金层：看板全部公司 + 催化剂关注的中小型生物科技（`universe.json`，看板公司由 `universe.py` 从公司清单自动补齐）的可用资金、消耗、现金跑道、分级、融资申报、股本和行情；工作流 `funding.yml` 每个工作日 12:47 UTC（赶在网站生成之前）写 `agent/funding/out/funding.json` |
 
 ### 0.2 统一数据格式（所有适配器的约定，详见 `agent/core/schema.py`）
@@ -105,6 +106,11 @@ GPT 的职责：新增公司（按待加清单查清身份，再由程序用 SEC
 ### 0.7 检索与主数据
 
 检索入口和问题页读取 `master/catalog.py` 对照表。公司页、全景、疾病金字塔与催化剂共用名称规范和来源记录，保留原始链接。品牌、成分、公司和研发项目分别编号。含糊的名称只提供候选。导入、审核与测试步骤见 [主数据使用说明](../master/README.md)。
+
+
+### 0.8 临床证据页
+
+`/evidence/` 把常见癌种、肥胖、2 型糖尿病、心衰、MASH 的关键试验放在一页。两种视图：**证据墙**（肿瘤、心衰）按人群格子画随机试验的 HR 森林图，右列是对参照试验的锚定间接比较（Bucher：路径上逐段 log HR 相加、方差相加，只取最短路径，不做网络 Meta 分析；没有共同对照只给方向）；胰腺癌另有单臂线索层（缓解率对水位的精确二项漏斗）。**同口径比较台**（肥胖、糖尿病、MASH）只把同一估计口径、同一读数方式的数放在一把尺上，缺数不补。每个差值按规则分三档（能比 / 打折比 / 只看方向），取最差一条，理由逐条写出。数据在 `evidence/data/<病>.json`，每个数字带来源；非小细胞肺癌的试验在生成时从金字塔 `trials.json` 读（只读）。CSS 类 `ev-`，只用 `theme.css` 的变量。
 
 ---
 

@@ -1,0 +1,202 @@
+{
+ "id": "crc",
+ "n": "结直肠癌",
+ "en": "Colorectal cancer",
+ "group": "onc",
+ "view": "wall",
+ "asof": "2026-12",
+ "intro": "转移性结直肠癌三线及以后。瑞戈非尼、TAS-102、呋喹替尼都对安慰剂；SUNLIGHT 的对照是 TAS-102 单药，要经 RECOURSE 两步锚定才能和安慰剂对照的试验放在一起。",
+ "eps": {
+  "os": "中位 OS",
+  "pfs": "中位 PFS"
+ },
+ "rx": {
+  "pbo": "安慰剂（最佳支持治疗）",
+  "rego": "瑞戈非尼",
+  "tas": "曲氟尿苷替匹嘧啶（TAS-102）",
+  "tasbev": "TAS-102 + 贝伐珠单抗",
+  "fruq": "呋喹替尼"
+ },
+ "cells": [
+  {
+   "k": "l3",
+   "n": "三线及以后 · 难治",
+   "ep": "os",
+   "note": "FRESCO-2 的病人都用过 TAS-102 或瑞戈非尼，比 CORRECT、RECOURSE 的病人更后线；FRESCO 只在中国。对照组 OS 从 4.8 到 6.6 个月不等。",
+   "ref": "recourse"
+  }
+ ],
+ "trials": [
+  {
+   "id": "correct",
+   "n": "CORRECT",
+   "cell": "l3",
+   "a": "rego",
+   "c": "pbo",
+   "np": 760,
+   "year": 2013,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "v": 6.4,
+     "c": 5.0,
+     "hr": 0.77,
+     "lo": 0.64,
+     "hi": 0.94
+    }
+   },
+   "src": [
+    "crcto",
+    "correct"
+   ]
+  },
+  {
+   "id": "recourse",
+   "n": "RECOURSE",
+   "cell": "l3",
+   "a": "tas",
+   "c": "pbo",
+   "np": 800,
+   "year": 2015,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "v": 7.1,
+     "c": 5.3,
+     "hr": 0.68,
+     "lo": 0.58,
+     "hi": 0.81
+    }
+   },
+   "src": [
+    "recourse",
+    "crcho"
+   ]
+  },
+  {
+   "id": "fresco2",
+   "n": "FRESCO-2",
+   "cell": "l3",
+   "a": "fruq",
+   "c": "pbo",
+   "np": 691,
+   "year": 2023,
+   "region": "全球",
+   "design": "双盲 · 2:1",
+   "ep": {
+    "os": {
+     "v": 7.4,
+     "c": 4.8,
+     "hr": 0.66,
+     "lo": 0.55,
+     "hi": 0.8
+    }
+   },
+   "pop": [
+    "用过 TAS-102 或瑞戈非尼"
+   ],
+   "src": [
+    "fresco2",
+    "crcto"
+   ]
+  },
+  {
+   "id": "fresco",
+   "n": "FRESCO",
+   "cell": "l3",
+   "a": "fruq",
+   "c": "pbo",
+   "np": 416,
+   "year": 2018,
+   "region": "中国",
+   "design": "双盲 · 2:1",
+   "ep": {
+    "os": {
+     "v": 9.3,
+     "c": 6.6,
+     "hr": 0.65,
+     "lo": 0.51,
+     "hi": 0.83
+    }
+   },
+   "src": [
+    "fresco"
+   ]
+  },
+  {
+   "id": "sunlight",
+   "n": "SUNLIGHT",
+   "cell": "l3",
+   "a": "tasbev",
+   "c": "tas",
+   "np": 492,
+   "year": 2023,
+   "region": "全球",
+   "design": "开放标签",
+   "ep": {
+    "os": {
+     "v": 10.8,
+     "c": 7.5,
+     "hr": 0.61,
+     "lo": 0.49,
+     "hi": 0.77
+    },
+    "pfs": {
+     "v": 5.6,
+     "c": 2.4,
+     "hr": 0.44,
+     "lo": 0.36,
+     "hi": 0.54
+    }
+   },
+   "src": [
+    "sunlight",
+    "crcsun"
+   ]
+  }
+ ],
+ "src": {
+  "crcto": [
+   "三线结直肠癌证据回顾（CORRECT、FRESCO-2）· Targeted Oncology",
+   "https://www.targetedonc.com/view/illuminating-the-sequence-of-third-line-therapies-in-metastatic-crc",
+   "B"
+  ],
+  "correct": [
+   "CORRECT · Lancet 2013",
+   "https://pubmed.ncbi.nlm.nih.gov/23177514/",
+   "A"
+  ],
+  "recourse": [
+   "RECOURSE · NEJM 2015",
+   "https://pubmed.ncbi.nlm.nih.gov/25970050/",
+   "A"
+  ],
+  "crcho": [
+   "三线药物汇总表（RECOURSE 7.1 对 5.3）· Clin Adv Hematol Oncol 2026",
+   "https://www.hematologyandoncology.net/files/2026/01/ho0126_feature_hoyek_V2.pdf",
+   "B"
+  ],
+  "fresco2": [
+   "FRESCO-2 · Lancet 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37331369/",
+   "A"
+  ],
+  "fresco": [
+   "FRESCO · JAMA 2018",
+   "https://pubmed.ncbi.nlm.nih.gov/29946728/",
+   "A"
+  ],
+  "sunlight": [
+   "SUNLIGHT · NEJM 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37133585/",
+   "A"
+  ],
+  "crcsun": [
+   "SUNLIGHT OS 10.8 对 7.5，HR 0.61 · Targeted Oncology",
+   "https://www.targetedonc.com/view/sunlight-trial-defines-crc-in-the-refractory-setting",
+   "B"
+  ]
+ }
+}

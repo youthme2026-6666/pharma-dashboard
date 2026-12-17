@@ -1,0 +1,278 @@
+{
+ "id": "t2d",
+ "n": "2 型糖尿病",
+ "en": "Type 2 diabetes",
+ "group": "met",
+ "view": "board",
+ "asof": "2026-12",
+ "intro": "终点统一（HbA1c 较基线下降），但基线 HbA1c 越高，降得越多；同一个试验也有两种估计口径。这里加了一条规则：基线差超过 0.5 个百分点就打折。",
+ "eps": {
+  "a1c": {
+   "n": "HbA1c 下降",
+   "unit": "个百分点",
+   "adj": "个百分点",
+   "max": 3,
+   "step": 0.5
+  }
+ },
+ "ests": {
+  "ee": "效力估计",
+  "tp": "治疗方案估计"
+ },
+ "pops": {
+  "all": "2 型糖尿病"
+ },
+ "ref": {
+  "all": "surpass1"
+ },
+ "wk": [
+  8,
+  24
+ ],
+ "base": {
+  "k": "base",
+  "n": "基线 HbA1c",
+  "tol": 0.5,
+  "unit": "%"
+ },
+ "rows": [
+  {
+   "id": "surpass1",
+   "tn": "SURPASS-1",
+   "sn": "替尔泊肽",
+   "dn": "替尔泊肽 15 mg",
+   "mech": "GIP/GLP-1",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 40,
+   "n": 478,
+   "base": 7.9,
+   "v": {
+    "a1c": {
+     "ee": [
+      2.07,
+      -0.04
+     ]
+    }
+   },
+   "notes": [
+    "单药（饮食和运动控制不佳）",
+    "效力估计：三个剂量较安慰剂分别 −1.91、−1.93、−2.11"
+   ],
+   "src": [
+    "sp1tab"
+   ]
+  },
+  {
+   "id": "achieve1",
+   "tn": "ACHIEVE-1",
+   "sn": "orforglipron",
+   "dn": "orforglipron 36 mg（口服）",
+   "mech": "GLP-1（小分子）",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 40,
+   "base": 8.0,
+   "v": {
+    "a1c": {
+     "ee": [
+      1.5,
+      0.1
+     ],
+     "tp": [
+      1.5,
+      0.4
+     ]
+    }
+   },
+   "notes": [
+    "12 mg 组降得最多（效力估计 1.6）",
+    "单药（饮食和运动控制不佳）"
+   ],
+   "src": [
+    "ach1"
+   ]
+  },
+  {
+   "id": "achieve5",
+   "tn": "ACHIEVE-5",
+   "sn": "orforglipron + 胰岛素",
+   "dn": "orforglipron 12 mg（加在甘精胰岛素上）",
+   "mech": "GLP-1（小分子）",
+   "ph": "3",
+   "layer": "reg",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 40,
+   "n": 546,
+   "popdef": "已用基础胰岛素",
+   "unk": {
+    "a1c": {
+     "v": 1.88,
+     "pbo": 0.79
+    }
+   },
+   "notes": [
+    "报道没写估计口径，所以不上尺",
+    "人群是已用基础胰岛素的长病程病人"
+   ],
+   "src": [
+    "ach5"
+   ]
+  },
+  {
+   "id": "reta2t2d",
+   "tn": "瑞他鲁肽 II 期（糖尿病）",
+   "sn": "瑞他鲁肽 II",
+   "dn": "瑞他鲁肽 12 mg",
+   "mech": "GIP/GLP-1/GCG",
+   "ph": "2",
+   "layer": "clue",
+   "pop": "all",
+   "reg": "gl",
+   "wk": 24,
+   "n": 281,
+   "base": 8.3,
+   "v": {
+    "a1c": {
+     "ee": [
+      2.02,
+      0.01
+     ]
+    }
+   },
+   "approx": 1,
+   "notes": [
+    "主要终点在第 24 周；第 36 周最多降 2.16",
+    "按礼来二期惯例记为效力估计，原文措辞未逐字核对（标近似口径）",
+    "全试验 281 例，12 mg 组 46 例"
+   ],
+   "src": [
+    "ret2t2d",
+    "ret2t2da"
+   ]
+  }
+ ],
+ "h2h": [
+  {
+   "id": "surpass2",
+   "tn": "SURPASS-2",
+   "a": "替尔泊肽 15 mg",
+   "b": "司美格鲁肽 1 mg",
+   "sa": "替尔泊肽",
+   "sb": "司美 1 mg",
+   "pop": "all",
+   "wk": 40,
+   "n": 1879,
+   "v": {
+    "a1c": {
+     "tp": [
+      2.3,
+      1.86
+     ]
+    }
+   },
+   "res": "替尔泊肽优效（三个剂量都优于司美 1 mg）",
+   "src": [
+    "sp2"
+   ]
+  },
+  {
+   "id": "achieve2",
+   "tn": "ACHIEVE-2",
+   "a": "orforglipron 36 mg",
+   "b": "达格列净 10 mg",
+   "sa": "orforglipron",
+   "sb": "达格列净",
+   "pop": "all",
+   "wk": 40,
+   "n": null,
+   "v": {
+    "a1c": {
+     "tp": [
+      1.56,
+      0.81
+     ]
+    }
+   },
+   "res": "各剂量均非劣效",
+   "src": [
+    "ach2"
+   ]
+  },
+  {
+   "id": "sustainforte",
+   "tn": "SUSTAIN FORTE",
+   "a": "司美格鲁肽 2.0 mg",
+   "b": "司美格鲁肽 1.0 mg",
+   "sa": "司美 2.0",
+   "sb": "司美 1.0",
+   "pop": "all",
+   "wk": 40,
+   "n": 961,
+   "v": {
+    "a1c": {
+     "ee": [
+      2.2,
+      1.9
+     ],
+     "tp": [
+      2.1,
+      1.9
+     ]
+    }
+   },
+   "res": "2.0 mg 优效；基线 HbA1c 8.9%；效力估计一栏为诺和的“试验药物估计”",
+   "src": [
+    "sf"
+   ]
+  }
+ ],
+ "links": [],
+ "src": {
+  "sp1tab": [
+   "SURPASS 系列汇总表（SURPASS-1 较安慰剂差值）· Diabetes Ther",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10697893/table/Tab2",
+   "A"
+  ],
+  "ach1": [
+   "ACHIEVE-1 · 礼来公告（两种口径）",
+   "https://investor.lilly.com/node/52521/pdf",
+   "B"
+  ],
+  "ach5": [
+   "ACHIEVE-5 · ADA 2026（CCJM）",
+   "https://www.ccjm.org/page/ada-2026/orforglipron-hba1c",
+   "B"
+  ],
+  "ret2t2d": [
+   "瑞他鲁肽糖尿病 II 期 · Lancet 2023",
+   "https://pesquisa.bvsalud.org/fiocruz/resource/pt/mdl-37385280",
+   "A"
+  ],
+  "ret2t2da": [
+   "瑞他鲁肽糖尿病 II 期 −2.02 对 −0.01 · medwireNews",
+   "https://springermedicine.com/type-2-diabetes/ada-scientific-sessions/retatrutide-glycemic-control-weight-loss-type-2-diabetes/25804476",
+   "B"
+  ],
+  "sp2": [
+   "SURPASS-2 · NEJM 2021（AJMC）",
+   "https://ajmc.com/view/complete-data-show-tirzepatide-lilly-s-dual-action-diabetes-drug-brings-greater-a1c-reduction-weight-loss-than-semaglutide",
+   "B"
+  ],
+  "ach2": [
+   "ACHIEVE-2 · Lancet 2026",
+   "https://pubmed.ncbi.nlm.nih.gov/42259339/",
+   "A"
+  ],
+  "sf": [
+   "SUSTAIN FORTE · Lancet Diabetes Endocrinol 2021",
+   "https://pubmed.ncbi.nlm.nih.gov/34293304/",
+   "A"
+  ]
+ }
+}

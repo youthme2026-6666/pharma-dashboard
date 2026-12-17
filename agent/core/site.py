@@ -258,6 +258,13 @@ def build(root, out_dir, reg, updated, data_root=None):
         total += pyr["bytes"]
         features.append(PYRAMID_LINK)
         have.update(("hub_m_pyr", "hub_m_pipe"))       # 公司管线在金字塔里（#pl-公司）
+    ev = build_evidence(root, out_dir, updated)
+    if ev.get("error"):
+        problems.append("临床证据页没有生成：%s" % ev["error"])
+    elif ev:
+        pages.append("evidence/index.html")
+        total += ev["bytes"]
+        features.append(EVIDENCE_LINK)
     cat = copy_catalyst(root, out_dir, catalog)
     if cat.get("error"):
         problems.append("临床催化剂没有放上网站：%s" % cat["error"])
@@ -302,6 +309,18 @@ def build(root, out_dir, reg, updated, data_root=None):
         SEARCH.inject_widget(os.path.join(out_dir, "search"), out_dir)   # 每个页面右下角的检索入口
     open(os.path.join(out_dir, ".nojekyll"), "w").close()
     return {"pages": pages, "bytes": total, "problems": problems}
+
+
+# ---------------- 临床证据 ----------------
+def build_evidence(root, out_dir, updated=""):
+    """生成 _site/evidence/（evidence/build.py）。仓库里没有 evidence/ 就不放（返回 {}）；数据核对不过返回 {"error"}。"""
+    if not os.path.isdir(os.path.join(root, "evidence", "data")):
+        return {}
+    try:
+        from evidence import build as EV
+        return EV.build(root, os.path.join(out_dir, "evidence"), updated)
+    except Exception as ex:  # noqa: BLE001 — 证据页出错只记进 problems，不影响其他页面
+        return {"error": str(ex)}
 
 
 # ---------------- 临床催化剂 ----------------
@@ -405,6 +424,9 @@ COMPARE_LINK = feature_link("compare/", "横向比较", "Compare companies",
 CATALYST_LINK = feature_link("catalyst/", "临床催化剂", "Clinical catalysts",
                              "接下来会揭晓什么（时间带）、按月怎么排（日历）、已经揭晓的成没成（结果），以及相关公司的现金跑道",
                              "Upcoming readouts and approvals, a calendar, results, and each company's cash runway")
+EVIDENCE_LINK = feature_link("evidence/", "临床证据", "Clinical evidence",
+                             "常见癌种、肥胖、糖尿病、心衰、MASH 的关键试验放在同一把尺上：有共同对照才给间接比较的数字，单臂线索单独一层，每个差值写明能不能比",
+                             "Key trials across major cancers, obesity, diabetes, heart failure and MASH, compared only where a common comparator exists")
 PYRAMID_LINK = feature_link("pyramid/", "疾病金字塔", "Disease Pyramid",
                             "疾病在顶、技术在底的三维地图：一病多药（分型 × 治疗线）、一药多病（适应证扩张）、美国与中国的获批状态",
                             "Diseases, drugs, indications and technologies in one 3D view")

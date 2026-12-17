@@ -1,0 +1,58 @@
+{
+ "id": "nsclc",
+ "n": "非小细胞肺癌",
+ "en": "Non-small cell lung cancer",
+ "group": "onc",
+ "view": "wall",
+ "asof": "2026-12",
+ "intro": "三格的试验都从疾病金字塔读出（同一份数据，不另抄）：EGFR 突变一线、ALK 阳性一线、无驱动基因一线。对照方案用金字塔的方案归类，所以能自动找共同对照——例如中国的三代 EGFR 抑制剂都对一代药，可以经 FLAURA 和奥希替尼放到一起。",
+ "eps": {
+  "pfs": "中位 PFS",
+  "os": "中位 OS"
+ },
+ "cells": [
+  {
+   "k": "egfr1",
+   "n": "EGFR 突变 · 一线",
+   "ep": "pfs",
+   "note": "中国的几项三代药试验只在中国入组、对照是吉非替尼；FLAURA 的对照是吉非替尼或厄洛替尼。和奥希替尼比要两步：先经一代药，再经 FLAURA。",
+   "ref": "flaura"
+  },
+  {
+   "k": "alk1",
+   "n": "ALK 阳性 · 一线",
+   "ep": "pfs",
+   "note": "五项试验都以克唑替尼为对照，共同对照成立；但 CROWN 的克唑替尼组 PFS 9.1 个月、INSPIRE 的 14.6 个月，对照组成绩相差很大。",
+   "ref": "alex"
+  },
+  {
+   "k": "io1",
+   "n": "无驱动基因 · 一线",
+   "ep": "pfs",
+   "note": "大多数对照是含铂化疗，但鳞癌和非鳞的化疗不同、PD-L1 入组条件不同；HARMONi-2、HARMONi-3 等对照是帕博利珠单抗（±化疗），要两步才能和化疗对照的试验比。",
+   "ref": "keynote_189"
+  }
+ ],
+ "import": {
+  "from": "pyramid",
+  "map": [
+   {
+    "cell": "egfr1",
+    "sub": "nsclc:egfr",
+    "setting": "l1"
+   },
+   {
+    "cell": "alk1",
+    "sub": "nsclc:alk",
+    "setting": "l1"
+   },
+   {
+    "cell": "io1",
+    "sub": "nsclc:io",
+    "setting": "l1"
+   }
+  ]
+ },
+ "rx": {},
+ "src": {}
+}

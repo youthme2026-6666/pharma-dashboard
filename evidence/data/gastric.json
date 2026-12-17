@@ -1,0 +1,249 @@
+{
+ "id": "gastric",
+ "n": "胃癌 / 胃食管结合部腺癌",
+ "en": "Gastric / GEJ adenocarcinoma",
+ "group": "onc",
+ "view": "wall",
+ "asof": "2026-12",
+ "intro": "HER2 阴性晚期一线。六项随机试验都以“氟尿嘧啶类 + 铂类化疗”为对照，共同对照成立；但入组人群差别大：两项只收 CLDN18.2 阳性，CheckMate 649 的主要人群是 PD-L1 CPS≥5，ORIENT-16 只在中国。",
+ "eps": {
+  "os": "中位 OS",
+  "pfs": "中位 PFS"
+ },
+ "rx": {
+  "chemo": "氟尿嘧啶类 + 铂类化疗",
+  "nivochemo": "纳武利尤单抗 + 化疗",
+  "pemchemo": "帕博利珠单抗 + 化疗",
+  "tischemo": "替雷利珠单抗 + 化疗",
+  "sinchemo": "信迪利单抗 + 化疗",
+  "zolfox": "佐妥昔单抗 + mFOLFOX6",
+  "zolcapox": "佐妥昔单抗 + CAPOX"
+ },
+ "cells": [
+  {
+   "k": "l1",
+   "n": "一线 · HER2 阴性",
+   "ep": "os",
+   "note": "CLDN18.2 阳性约占三到四成，PD-L1 CPS≥5 约占六成，两群人有重叠。同一张森林图里，人群不同的两行即使对照相同，也只能打折比。",
+   "ref": "kn859"
+  }
+ ],
+ "trials": [
+  {
+   "id": "cm649",
+   "n": "CheckMate 649",
+   "cell": "l1",
+   "a": "nivochemo",
+   "c": "chemo",
+   "np": 955,
+   "year": 2021,
+   "region": "全球",
+   "design": "开放标签",
+   "ep": {
+    "os": {
+     "v": 14.4,
+     "c": 11.1,
+     "hr": 0.71,
+     "lo": 0.59,
+     "hi": 0.86,
+     "note": "主要人群 PD-L1 CPS≥5（955 例），原文为 98.4% 区间；全部随机者 13.8 对 11.6，HR 0.79（0.71–0.88）"
+    },
+    "pfs": {
+     "v": 7.7,
+     "c": 6.1,
+     "hr": 0.68,
+     "note": "CPS≥5，原文为 98% 区间 0.56–0.81"
+    }
+   },
+   "pop": [
+    "PD-L1 CPS≥5"
+   ],
+   "src": [
+    "cm649l",
+    "cm649u",
+    "cm649a"
+   ]
+  },
+  {
+   "id": "kn859",
+   "n": "KEYNOTE-859",
+   "cell": "l1",
+   "a": "pemchemo",
+   "c": "chemo",
+   "np": 1579,
+   "year": 2023,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "v": 12.9,
+     "c": 11.5,
+     "hr": 0.78,
+     "lo": 0.7,
+     "hi": 0.87,
+     "note": "意向治疗人群，期中分析"
+    },
+    "pfs": {
+     "v": 6.9,
+     "c": 5.6,
+     "hr": 0.76,
+     "lo": 0.67,
+     "hi": 0.85
+    }
+   },
+   "src": [
+    "kn859e",
+    "kn859a"
+   ]
+  },
+  {
+   "id": "rat305",
+   "n": "RATIONALE-305",
+   "cell": "l1",
+   "a": "tischemo",
+   "c": "chemo",
+   "np": 997,
+   "year": 2023,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "v": 15.0,
+     "c": 12.9,
+     "hr": 0.79,
+     "note": "意向治疗人群，三年随访；分层 HR，区间未录"
+    },
+    "pfs": {
+     "v": 6.9,
+     "c": 6.2,
+     "hr": 0.79,
+     "note": "研究者评估"
+    }
+   },
+   "src": [
+    "rat305"
+   ]
+  },
+  {
+   "id": "spotlight",
+   "n": "SPOTLIGHT",
+   "cell": "l1",
+   "a": "zolfox",
+   "c": "chemo",
+   "np": 565,
+   "year": 2023,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "v": 18.23,
+     "c": 15.54,
+     "hr": 0.75,
+     "lo": 0.601,
+     "hi": 0.936
+    },
+    "pfs": {
+     "v": 10.61,
+     "c": 8.67,
+     "hr": 0.751,
+     "lo": 0.589,
+     "hi": 0.942
+    }
+   },
+   "pop": [
+    "CLDN18.2 阳性"
+   ],
+   "flags": [
+    "对照是 mFOLFOX6"
+   ],
+   "src": [
+    "spotglow",
+    "spota"
+   ]
+  },
+  {
+   "id": "glow",
+   "n": "GLOW",
+   "cell": "l1",
+   "a": "zolcapox",
+   "c": "chemo",
+   "np": 507,
+   "year": 2023,
+   "region": "全球（亚洲为主）",
+   "design": "双盲",
+   "ep": {
+    "os": {
+     "v": 14.39,
+     "c": 12.16,
+     "hr": 0.771,
+     "lo": 0.615,
+     "hi": 0.965
+    },
+    "pfs": {
+     "v": 8.21,
+     "c": 6.8,
+     "hr": 0.687,
+     "lo": 0.544,
+     "hi": 0.866
+    }
+   },
+   "pop": [
+    "CLDN18.2 阳性"
+   ],
+   "flags": [
+    "对照是 CAPOX"
+   ],
+   "src": [
+    "glow",
+    "spotglow"
+   ]
+  }
+ ],
+ "src": {
+  "cm649l": [
+   "CheckMate 649 · Lancet 2021",
+   "https://pubmed.ncbi.nlm.nih.gov/34102137/",
+   "A"
+  ],
+  "cm649u": [
+   "CheckMate 649 两年更新 · Nature 2022",
+   "https://pmc.ncbi.nlm.nih.gov/articles/8967713/",
+   "A"
+  ],
+  "cm649a": [
+   "CheckMate 649 CPS≥5 PFS 7.7 对 6.1 · ASCO Post",
+   "https://ascopost.com/articles/2021/03-march/nivolumab-plus-chemotherapy-new-standard-of-care-in-advanced-gastric-cancer/",
+   "B"
+  ],
+  "kn859e": [
+   "KEYNOTE-859 期中分析 · ESMO 摘要",
+   "https://oncologypro.esmo.org/meeting-resources/esmo-virtual-plenary-resources/keynote-859-pembrolizumab-plus-chemotherapy-as-first-line-therapy-for-advanced-her2-negative-gastric-or-gastroesophageal-junction-cancer",
+   "A"
+  ],
+  "kn859a": [
+   "KEYNOTE-859 · Lancet Oncol（ASCO Post）",
+   "https://ascopost.com/articles/2023/11-november/addition-of-first-line-pembrolizumab-to-chemotherapy-in-her2-negative-advanced-gastric-cancer/",
+   "B"
+  ],
+  "rat305": [
+   "RATIONALE-305 三年随访 · Adv Ther 2026",
+   "https://link.springer.com/article/10.1007/s12325-025-03415-0",
+   "A"
+  ],
+  "spotglow": [
+   "SPOTLIGHT 与 GLOW 汇总 · Cell Rep Med 2023",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10591046",
+   "A"
+  ],
+  "spota": [
+   "SPOTLIGHT · ASCO GI 2023（ASCO Post）",
+   "https://ascopost.com/articles/2023/01-january/subset-of-patients-with-advanced-gastricgej-cancer-may-benefit-from-cldn182-targeted-drug-zolbetuximab/",
+   "B"
+  ],
+  "glow": [
+   "GLOW · Nat Med 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/37524953/",
+   "A"
+  ]
+ }
+}

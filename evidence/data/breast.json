@@ -1,0 +1,350 @@
+{
+ "id": "breast",
+ "n": "乳腺癌",
+ "en": "Breast cancer",
+ "group": "onc",
+ "view": "wall",
+ "asof": "2026-12",
+ "intro": "三格：HR+/HER2− 一线（三个 CDK4/6 抑制剂都对芳香化酶抑制剂单药）；HER2 阳性二线（T-DXd 对 T-DM1，T-DM1 又对拉帕替尼 + 卡培他滨，可两步锚定）；HER2 阴性化疗后（两个 ADC 都对医生选择的化疗，但人群一个是三阴性、一个是 HER2 低表达）。",
+ "eps": {
+  "pfs": "中位 PFS",
+  "os": "中位 OS"
+ },
+ "rx": {
+  "ai": "芳香化酶抑制剂（来曲唑或阿那曲唑）",
+  "palai": "哌柏西利 + 来曲唑",
+  "riboai": "瑞波西利 + 来曲唑",
+  "abemai": "阿贝西利 + 芳香化酶抑制剂",
+  "lapcap": "拉帕替尼 + 卡培他滨",
+  "tdm1": "T-DM1",
+  "tdxd": "T-DXd",
+  "tpc": "医生选择的化疗",
+  "sg": "戈沙妥珠单抗"
+ },
+ "cells": [
+  {
+   "k": "hr1",
+   "n": "HR+/HER2− · 一线",
+   "ep": "pfs",
+   "note": "三项试验的 PFS 获益几乎一样（HR 0.54–0.58），OS 却分开了：只有 MONALEESA-2 达到统计学显著。看 PFS 能比，看 OS 要注意随访长度和后续治疗。",
+   "ref": "monaleesa2"
+  },
+  {
+   "k": "her2_2",
+   "n": "HER2 阳性 · 二线",
+   "ep": "pfs",
+   "note": "DESTINY-Breast03 的对照 T-DM1，正是 EMILIA 的试验组；两步锚定可以把 T-DXd 和拉帕替尼 + 卡培他滨放在同一把尺上，但跨了十年。",
+   "ref": "db03"
+  },
+  {
+   "k": "post",
+   "n": "HER2 阴性 · 化疗后",
+   "ep": "os",
+   "note": "两个 ADC 都对“医生选择的化疗”，形式上有共同对照；但 ASCENT 是三阴性，DESTINY-Breast04 以 HR 阳性为主，人群不同，最多打折比。",
+   "ref": "db04"
+  }
+ ],
+ "trials": [
+  {
+   "id": "paloma2",
+   "n": "PALOMA-2",
+   "cell": "hr1",
+   "a": "palai",
+   "c": "ai",
+   "np": 666,
+   "year": 2016,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pfs": {
+     "v": 24.8,
+     "c": 14.5,
+     "hr": 0.58,
+     "lo": 0.46,
+     "hi": 0.72
+    },
+    "os": {
+     "v": 53.9,
+     "c": 51.2,
+     "hr": 0.96,
+     "lo": 0.78,
+     "hi": 1.18,
+     "note": "OS 未达到统计学显著"
+    }
+   },
+   "flags": [
+    "OS 未显著"
+   ],
+   "src": [
+    "p2pfs",
+    "p2os"
+   ]
+  },
+  {
+   "id": "monaleesa2",
+   "n": "MONALEESA-2",
+   "cell": "hr1",
+   "a": "riboai",
+   "c": "ai",
+   "np": 668,
+   "year": 2016,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pfs": {
+     "v": 25.3,
+     "c": 16.0,
+     "hr": 0.568,
+     "lo": 0.457,
+     "hi": 0.704,
+     "note": "更新分析"
+    },
+    "os": {
+     "v": 63.9,
+     "c": 51.4,
+     "hr": 0.76,
+     "lo": 0.63,
+     "hi": 0.93,
+     "note": "最终分析，NEJM 2022"
+    }
+   },
+   "src": [
+    "ml2os",
+    "ml2a"
+   ]
+  },
+  {
+   "id": "monarch3",
+   "n": "MONARCH 3",
+   "cell": "hr1",
+   "a": "abemai",
+   "c": "ai",
+   "np": 493,
+   "year": 2017,
+   "region": "全球",
+   "design": "双盲",
+   "ep": {
+    "pfs": {
+     "v": 28.18,
+     "c": 14.76,
+     "hr": 0.54,
+     "lo": 0.418,
+     "hi": 0.698
+    },
+    "os": {
+     "v": 66.8,
+     "c": 53.7,
+     "hr": 0.804,
+     "lo": 0.637,
+     "hi": 1.015,
+     "note": "最终分析，P=0.0664，未显著"
+    }
+   },
+   "flags": [
+    "OS 未显著"
+   ],
+   "src": [
+    "mon3pfs",
+    "mon3os"
+   ]
+  },
+  {
+   "id": "emilia",
+   "n": "EMILIA",
+   "cell": "her2_2",
+   "a": "tdm1",
+   "c": "lapcap",
+   "np": 991,
+   "year": 2012,
+   "region": "全球",
+   "design": "开放标签",
+   "ep": {
+    "pfs": {
+     "v": 9.6,
+     "c": 6.4,
+     "hr": 0.65,
+     "lo": 0.55,
+     "hi": 0.77
+    },
+    "os": {
+     "v": 30.9,
+     "c": 25.1,
+     "hr": 0.68,
+     "lo": 0.55,
+     "hi": 0.85
+    }
+   },
+   "src": [
+    "emilia",
+    "db03a"
+   ]
+  },
+  {
+   "id": "db03",
+   "n": "DESTINY-Breast03",
+   "cell": "her2_2",
+   "a": "tdxd",
+   "c": "tdm1",
+   "np": 524,
+   "year": 2022,
+   "region": "全球",
+   "design": "开放标签",
+   "ep": {
+    "pfs": {
+     "v": 28.8,
+     "c": 6.8,
+     "hr": 0.33,
+     "lo": 0.26,
+     "hi": 0.43,
+     "note": "更新分析（盲态独立评估）；首次分析 HR 0.28"
+    },
+    "os": {
+     "c": null,
+     "hr": 0.64,
+     "lo": 0.47,
+     "hi": 0.87,
+     "note": "两组中位 OS 都未达到"
+    }
+   },
+   "flags": [
+    "间质性肺病 15.2% 对 3.1%"
+   ],
+   "src": [
+    "db03",
+    "db03r"
+   ]
+  },
+  {
+   "id": "ascent",
+   "n": "ASCENT",
+   "cell": "post",
+   "a": "sg",
+   "c": "tpc",
+   "np": 468,
+   "year": 2021,
+   "region": "美欧",
+   "design": "开放标签",
+   "ep": {
+    "pfs": {
+     "v": 5.6,
+     "c": 1.7,
+     "hr": 0.41,
+     "lo": 0.32,
+     "hi": 0.52
+    },
+    "os": {
+     "v": 12.1,
+     "c": 6.7,
+     "hr": 0.48,
+     "lo": 0.38,
+     "hi": 0.59
+    }
+   },
+   "pop": [
+    "三阴性",
+    "无脑转移人群"
+   ],
+   "src": [
+    "ascent"
+   ]
+  },
+  {
+   "id": "db04",
+   "n": "DESTINY-Breast04",
+   "cell": "post",
+   "a": "tdxd",
+   "c": "tpc",
+   "np": 557,
+   "year": 2022,
+   "region": "全球",
+   "design": "开放标签",
+   "ep": {
+    "pfs": {
+     "v": 9.9,
+     "c": 5.1,
+     "hr": 0.5,
+     "lo": 0.4,
+     "hi": 0.63,
+     "note": "全部患者"
+    },
+    "os": {
+     "v": 23.4,
+     "c": 16.8,
+     "hr": 0.64,
+     "lo": 0.49,
+     "hi": 0.84,
+     "note": "全部患者"
+    }
+   },
+   "pop": [
+    "HER2 低表达",
+    "以 HR 阳性为主"
+   ],
+   "src": [
+    "db04"
+   ]
+  }
+ ],
+ "src": {
+  "p2pfs": [
+   "PALOMA-2 · NEJM 2016",
+   "https://pubmed.ncbi.nlm.nih.gov/27959613/",
+   "A"
+  ],
+  "mon3os": [
+   "MONARCH 3 最终 OS · Ann Oncol 2024",
+   "https://pubmed.ncbi.nlm.nih.gov/38729566/",
+   "A"
+  ],
+  "ml2os": [
+   "MONALEESA-2 最终 OS · NEJM 2022（ASCO Post）",
+   "https://ascopost.com/articles/2022/03-march/final-overall-survival-analysis-of-monaleesa-2/",
+   "B"
+  ],
+  "ml2a": [
+   "MONALEESA-2 OS 63.9 对 51.4 · ASCO Post",
+   "https://ascopost.com/articles/2021/10-october/monaleesa-2-overall-survival-benefit-with-first-line-ribociclib-plus-letrozole/",
+   "B"
+  ],
+  "emilia": [
+   "EMILIA · NEJM 2012",
+   "https://pubmed.ncbi.nlm.nih.gov/23020162/",
+   "A"
+  ],
+  "db03a": [
+   "EMILIA PFS 9.6 对 6.4（AJMC）",
+   "https://www.ajmc.com/view/destiny-breast-data-add-to-accolades-for-trastuzumab-deruxtecan",
+   "B"
+  ],
+  "db03": [
+   "DESTINY-Breast03 更新 · Lancet 2023",
+   "https://pubmed.ncbi.nlm.nih.gov/36495879/",
+   "A"
+  ],
+  "db03r": [
+   "DESTINY-Breast03 OS · AACR",
+   "https://www.aacr.org/about-the-aacr/newsroom/news-releases/t-dxd-yields-longer-overall-survival-than-t-dm1-in-patients-with-her2-positive-metastatic-breast-cancer/",
+   "B"
+  ],
+  "ascent": [
+   "ASCENT · NEJM 2021",
+   "https://pubmed.ncbi.nlm.nih.gov/33882206/",
+   "A"
+  ],
+  "db04": [
+   "DESTINY-Breast04 · NEJM 2022",
+   "https://pubmed.ncbi.nlm.nih.gov/35665782/",
+   "A"
+  ],
+  "p2os": [
+   "PALOMA-2 OS · J Clin Oncol 2024（53.9 对 51.2 月，HR 0.96）",
+   "https://pubmed.ncbi.nlm.nih.gov/38252901/",
+   "A"
+  ],
+  "mon3pfs": [
+   "MONARCH 3 最终 PFS · npj Breast Cancer 2019",
+   "https://pubmed.ncbi.nlm.nih.gov/30675515/",
+   "A"
+  ]
+ }
+}
