@@ -1,0 +1,63 @@
+{
+ "key": "revenue-items-22a84ea631",
+ "company": "junshi",
+ "task": "revenue-items",
+ "created": "2026-12-17",
+ "instructions": "下面是一家公司收入构成里的各项（来自公司财报的收入拆分表）。给“待定”的每一项定一个类型，只按材料里的名字、分组、所在方向和金额占比判断，不补、不猜：\n- product：单一品牌或产品线（药品品牌、疫苗、器械或工具公司的产品线，例如 Keytruda、Knees、Diabetes Care）；\n- brand_group：多品牌合计（某领域的“其他产品”“成熟产品”“仿制药”等，范围会随单列的产品变）；\n- line：业务线或治疗领域（公司按业务、领域、技术平台、产品类别分的大类，例如 Oncology、MedSurg、小分子CDMO、中成药）；\n- revenue_type：收入类型（按收入性质分：产品销售、许可、合作、分成、服务、补助、经常性 / 非经常性收入等）；\n- residual：余额（其他、差额、未单列、抵销等凑齐营收的项）；\n- region：地区（国家、地区、境内境外；只用于地区方向或按地区设的分部）。\n同一个名字的分部和分组是一回事时，类型要一致。只有 revenue_type 且中文名为空或不是中文的项，可以在 zh 里从这几个叫法里选一个：产品销售、许可收入、合作收入、分成收入、服务收入、补助收入、经常性收入、非经常性收入、其他收入；其余不填 zh。\n“已定”的项只供参考，不用答。",
+ "schema": {
+  "type": "object",
+  "required": [
+   "items"
+  ],
+  "properties": {
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "axis",
+      "member",
+      "kind"
+     ],
+     "properties": {
+      "axis": {
+       "type": "string"
+      },
+      "member": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "product",
+        "brand_group",
+        "line",
+        "revenue_type",
+        "residual",
+        "region"
+       ]
+      },
+      "zh": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "input": "公司：君实生物（Shanghai Junshi Biosciences）\n方向说明：product=公司“按产品或服务”拆的表，segment=分部，geography=地区。\n\n待定（每项都要答）：\n- product | AntiTumorDrugs | 英文名 Anti-tumor drugs | 中文名 抗肿瘤类药物 | 分组 — | 3 期（2023FY–2025FY） | 最近一期占营收 85.6%\n\n已定（参考）：\n- geography | Domestic | 英文名 Domestic | 中文名 境内 | 分组 — | 4 期（2023FY–2026H1） | 最近一期占营收 92.6% | 类型 region\n- geography | Overseas | 英文名 Overseas | 中文名 境外 | 分组 — | 4 期（2023FY–2026H1） | 最近一期占营收 2.8% | 类型 region\n- geography | OtherNotItemized | 英文名 Other (not itemized) | 中文名 其他（未单列） | 分组 — | 4 期（2023FY–2026H1） | 最近一期占营收 4.6% | 类型 residual\n- product | OtherBusiness | 英文名 Other business | 中文名 其他业务收入 | 分组 — | 1 期（2023FY–2023FY） | 最近一期占营收 19.9% | 类型 residual\n- product | TechnologyLicenseAndRoyaltyIncome | 英文名 Technology license and royalty income | 中文名 技术许可及特许权使用收入 | 分组 — | 4 期（2023FY–2026H1） | 最近一期占营收 14.7% | 类型 revenue_type\n- product | OtherNotItemized | 英文名 Other (not itemized) | 中文名 其他（未单列） | 分组 — | 3 期（2024FY–2026H1） | 最近一期占营收 4.6% | 类型 residual\n- product | DrugSales | 英文名 Drug sales | 中文名 药品销售 | 分组 — | 1 期（2026H1–2026H1） | 最近一期占营收 76.6% | 类型 revenue_type\n- product | TechnologyServicesAndOthers | 英文名 Technology services and others | 中文名 技术服务及其他 | 分组 — | 1 期（2026H1–2026H1） | 最近一期占营收 4.1% | 类型 revenue_type\n",
+ "meta": {
+  "pending": [
+   "product|AntiTumorDrugs"
+  ],
+  "items": {
+   "product|AntiTumorDrugs": {
+    "axis": "product",
+    "member": "AntiTumorDrugs",
+    "name_en": "Anti-tumor drugs",
+    "name_zh": "抗肿瘤类药物",
+    "group": ""
+   }
+  }
+ }
+}

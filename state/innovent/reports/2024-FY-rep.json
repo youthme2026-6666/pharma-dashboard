@@ -182,19 +182,36 @@
  "segments": {
   "axes": {
    "geography": {
+    "evidence": [
+     {
+      "name": "The PRC",
+      "page": 142,
+      "value": "8,983,416"
+     },
+     {
+      "name": "United States of America ( \"USA\")",
+      "page": 142,
+      "value": "411,594"
+     },
+     {
+      "name": "Other",
+      "page": 142,
+      "value": "26,878"
+     }
+    ],
     "items": [
      [
       "ThePRC",
       "The PRC",
       "The PRC",
-      "中国内地",
+      "中国",
       8983.416000000001,
       0.0005
      ],
      [
-      "UnitedStatesOfAmericaUSA",
-      "United States of America ( “USA”)",
-      "United States of America USA",
+      "UnitedStatesOfAmericaUSA2",
+      "United States of America ( \"USA\")",
+      "United States of America",
       "美国",
       411.594,
       0.0005
@@ -212,9 +229,60 @@
     "other_kind": null,
     "page": 142,
     "scope": "total",
-    "unit": "RMB’000"
+    "unit": "RMB'000"
+   },
+   "product": {
+    "evidence": [
+     {
+      "name": "Sales of pharmaceutical products",
+      "page": 31,
+      "value": "8,227,869"
+     },
+     {
+      "name": "License fee income",
+      "page": 31,
+      "value": "1,100,236"
+     },
+     {
+      "name": "R&D service fee income",
+      "page": 31,
+      "value": "93,783"
+     }
+    ],
+    "items": [
+     [
+      "SalesOfPharmaceuticalProducts",
+      "Sales of pharmaceutical products",
+      "Sales of pharmaceutical products",
+      "药品销售",
+      8227.869,
+      0.0005
+     ],
+     [
+      "LicenseFeeIncome",
+      "License fee income",
+      "License fee income",
+      "授权费收入",
+      1100.236,
+      0.0005
+     ],
+     [
+      "RDServiceFeeIncome",
+      "R&D service fee income",
+      "R&D service fee income",
+      "研发服务费收入",
+      93.783,
+      0.0005
+     ]
+    ],
+    "other": null,
+    "other_kind": null,
+    "page": 31,
+    "scope": "total",
+    "unit": "RMB'000"
    }
   },
+  "by": "Claude",
   "pages": [
    31,
    141,
@@ -222,12 +290,10 @@
    143,
    173
   ],
-  "problems": [
-   "产品 表：名称“Licence fee income (a point in time)”原文里没有；名称“Licence fee income (over time)”原文里没有"
-  ],
-  "processed": "2026-12-10",
+  "problems": [],
+  "processed": "2026-12-17",
   "status": "ok",
-  "v": 2
+  "v": 5
  },
  "signatures": {
   "balance": "a1f60201bda78401",

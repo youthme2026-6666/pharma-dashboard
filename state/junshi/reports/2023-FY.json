@@ -177,11 +177,23 @@
  "segments": {
   "axes": {
    "geography": {
+    "evidence": [
+     {
+      "name": "境内",
+      "page": 47,
+      "value": "1,162,154,912.58"
+     },
+     {
+      "name": "境外",
+      "page": 47,
+      "value": "311,995,901.23"
+     }
+    ],
     "items": [
      [
       "Domestic",
       "境内",
-      "Domestic",
+      "Mainland China",
       "境内",
       1162.15491258,
       5e-09
@@ -199,21 +211,57 @@
     "other_kind": "OtherNotItemized",
     "page": 47,
     "scope": "main_business",
-    "unit": "单位:元 币种:人民币"
+    "unit": "单位:元"
+   },
+   "product": {
+    "evidence": [
+     {
+      "name": "抗肿瘤类药物",
+      "page": 47,
+      "value": "919,485,869.85"
+     },
+     {
+      "name": "技术许可及特许权使用收入",
+      "page": 47,
+      "value": "283,724,802.97"
+     }
+    ],
+    "items": [
+     [
+      "AntiTumorDrugs",
+      "抗肿瘤类药物",
+      "Anti-tumor drugs",
+      "抗肿瘤类药物",
+      919.48586985,
+      5e-09
+     ],
+     [
+      "TechnologyLicenseAndRoyaltyIncome",
+      "技术许可及特许权使用收入",
+      "Technology licensing and royalty income",
+      "技术许可及特许权使用收入",
+      283.72480297000004,
+      5e-09
+     ]
+    ],
+    "other": 299.3392429299997,
+    "other_kind": "OtherBusiness",
+    "page": 47,
+    "scope": "main_business",
+    "unit": "单位:元"
    }
   },
+  "by": "Claude",
   "pages": [
    47,
    48,
    49,
    54
   ],
-  "problems": [
-   "产品 表：各项之和 1203.2 与表里的合计 1474.2 对不上"
-  ],
-  "processed": "2026-12-10",
+  "problems": [],
+  "processed": "2026-12-17",
   "status": "ok",
-  "v": 2
+  "v": 5
  },
  "signatures": {
   "balance": "015895ac747a76c3",
