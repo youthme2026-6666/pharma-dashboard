@@ -1,19 +1,19 @@
 # 催化剂 · 内容巡检报告
 
-机器人在 2026-12-17 02:36 UTC 点遍了“公司”页（数据截至 2026-12-17）。只报告，不改数据；规则在 `catalyst/config/inspect_rules.json`。
+机器人在 2026-12-17 19:57 UTC 点遍了“公司”页（数据截至 2026-12-17）。只报告，不改数据；规则在 `catalyst/config/inspect_rules.json`。
 
 | 级别 | 条数 | 上次 |
 |---|---|---|
 | 错误 | 0 | 0 |
 | 过期 | 0 | 0 |
-| 缺失 | 278 | 278 |
+| 缺失 | 277 | 278 |
 | 提示 | 44 | 44 |
 
 ## 按栏目
 
 | 栏目 | 错误 | 过期 | 缺失 | 提示 |
 |---|---|---|---|---|
-| 药物详情 | 0 | 0 | 210 | 0 |
+| 药物详情 | 0 | 0 | 209 | 0 |
 | 揭晓 | 0 | 0 | 20 | 38 |
 | 产品 | 0 | 0 | 17 | 6 |
 | 资金 | 0 | 0 | 12 | 0 |
@@ -138,12 +138,11 @@
 - [缺失 · 药物详情] 药“AK158D1”没有适应证 `#companies/c-9926.hk/d-a_akeso_ak158d1`
 - [缺失 · 药物详情] 在研药“AK158D1”没有管线原文记录 `#companies/c-9926.hk/d-a_akeso_ak158d1`
 
-### TAK 武田（14 条）
+### TAK 武田（13 条）
 - [缺失 · 资金] 资金层还没有这家公司 `#companies/c-tak/t-cash`
 - [缺失 · 药物详情] 药“免疫球蛋白组合”没有适应证 `#companies/c-tak/d-a_takeda_gammagard`
 - [缺失 · 药物详情] 在研药“TAK-928”没有管线原文记录 `#companies/c-tak/d-a_takeda_ibi363`
 - [缺失 · 药物详情] 在研药“arcotatug tavatecan”没有管线原文记录 `#companies/c-tak/d-a_takeda_tak_921_ibi343`
-- [缺失 · 药物详情] III 期药“arcotatug tavatecan”没有登记接下来的读出或审批 `#companies/c-tak/d-a_takeda_tak_921_ibi343`
 - [缺失 · 药物详情] 在研药“elritercept”没有管线原文记录 `#companies/c-tak/d-a_takeda_tak_226`
 - [缺失 · 药物详情] 在研药“mezagitamab”没有管线原文记录 `#companies/c-tak/d-a_takeda_tak_079`
 - [缺失 · 药物详情] 在研药“zasocitinib”没有管线原文记录 `#companies/c-tak/d-a_takeda_tak_279`
