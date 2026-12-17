@@ -196,7 +196,7 @@ class Conditions(unittest.TestCase):
     """清单里写的出现条件，和 pagedata.card_subs、funds.drops 里删卡的规则一致；还没有代码实现的条件要登记在 debts。"""
     FLAGS = {"有营收": "has_revenue", "有产品收入": "has_products", "有收入构成": "has_mix", "有价量拆分": "has_prv",
              "有外购在研": "has_iprd", "美股季报": "us_quarterly", "产品超过两项": "product_tree"}
-    FUNDS = {"有资金数据", "有市值", "有现金流量表", "非自给", "自给"}
+    FUNDS = {"有资金数据", "有市值", "有现金流量表", "非自给", "自给", "有净负债"}
 
     def subs(self, cond, ok):
         if cond in self.FLAGS:
@@ -215,6 +215,8 @@ class Conditions(unittest.TestCase):
             row["self_funded"] = not ok
         elif cond == "自给":
             row["self_funded"] = ok
+        elif cond == "有净负债":
+            row.update(self_funded=True, net_cash=-100.0 if ok else 50.0, cfo_4q=40.0)
         return funds.drops(rows)
 
     def units(self):

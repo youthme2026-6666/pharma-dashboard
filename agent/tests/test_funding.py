@@ -527,6 +527,15 @@ class DebtNow(unittest.TestCase):
         # 一年多以前的债务不算
         self.assertEqual(B.debt_now([self.row("2024-12-31", total=50.0), self.row("2026-06-30")]), (0.0, None))
 
+    def test_dashboard_debt_blank_is_unknown(self):
+        # 看板报表（港股、A 股、外国发行人）：诺华半年报不单列有息负债，不能当成 0
+        bal = [{"period_end": "2025-12-31", "total_debt": "28729"}, {"period_end": "2026-06-30", "total_debt": ""}]
+        d, note = B.dash_debt(bal)
+        self.assertIsNone(d)
+        self.assertIn("2025-12-31 有息负债 287.3 亿", note)
+        self.assertEqual(B.dash_debt([{"period_end": "2023-12-31", "total_debt": "50"}, {"period_end": "2026-06-30", "total_debt": ""}]), (0.0, None))
+        self.assertEqual(B.dash_debt([{"period_end": "2026-06-30", "total_debt": "120"}]), (120.0, None))
+
     def test_alt_value_with_note(self):
         d, note = B.debt_now([self.row("2026-06-30", alt=98.273, tags=["SecuredDebtCurrent", "SecuredLongTermDebt"])])
         self.assertEqual(d, 98.273)

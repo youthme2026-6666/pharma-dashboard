@@ -299,8 +299,11 @@ def sec_metrics(sec, dash=None):
             l = (c2 if c2 is not None else (_f(bb.get("cash")) or 0) + (_f(bb.get("short_term_investments")) or 0)) + (_f(bb.get("lti")) or 0)
             if _f(bb.get("short_term_investments")) is None and _f(bb.get("sti_alt")):
                 l += _f(bb["sti_alt"])
+        # 这一期末的有息负债：和最新一期同一个取法（debt_now 只看到这一期为止的报表）；用了看板报表的期取看板的有息负债
+        idx = next((i for i, x in enumerate(bal) if x["period_end"] == r["period_end"]), None)
+        dd = debt_now(bal[:idx + 1])[0] if idx is not None else (_f(bb.get("total_debt")) if bb else None)
         series.append({"end": r["period_end"], "fp": "%s%s" % (r["fiscal_year"], r["fiscal_period"]), "cfo": r1(_f(r["cfo"])),
-                       "liq": r1(l), "equity_in": r1(f.get("equity_in")), "debt_in": r1(f.get("debt_in")), "rnd": r1(f.get("rnd"))})
+                       "liq": r1(l), "debt": r1(dd), "equity_in": r1(f.get("equity_in")), "debt_in": r1(f.get("debt_in")), "rnd": r1(f.get("rnd"))})
     debt, debt_note = debt_now(bal)
     return {
         "asof": b["period_end"], "source": b.get("source"), "currency": sec.get("currency", "USD"),
@@ -416,6 +419,23 @@ def sec_texts(sec):
 
 
 # ---------------- 一家公司：港股 / A 股（财务看板） ----------------
+def dash_debt(bal):
+    """看板报表里这一期的有息负债（百万）和说明，取法同 debt_now：这一期没单列、一年内又有过债务的写 None（页面“—”），
+    不当成 0（诺华半年报不单列有息负债，以前算成 0，净现金和企业价值都错）；一年内都没有债务的算 0。"""
+    b = bal[-1]
+    d = _f(b.get("total_debt"))
+    if d is not None:
+        return d, None
+    end = _date(b["period_end"])
+    for r in reversed(bal[:-1]):
+        if (end - _date(r["period_end"])).days > 400:
+            break
+        p = _f(r.get("total_debt"))
+        if p:
+            return None, "这一期报表没有单列有息负债（%s 有息负债 %s 亿），看原文" % (r["period_end"], yi_text(p))
+    return 0.0, None
+
+
 def dash_metrics(dash_id):
     d = os.path.join(ROOT, "data", dash_id)
     bal = sorted(read_csv(os.path.join(d, "balance.csv")), key=lambda r: r["period_end"])
@@ -462,13 +482,15 @@ def dash_metrics(dash_id):
         if bb:
             c2 = _f(bb.get("cash_and_sti"))
             l = c2 if c2 is not None else (_f(bb.get("cash")) or 0) + (_f(bb.get("short_term_investments")) or 0)
+        idx = next((i for i, x in enumerate(bal) if x["period_end"] == r["period_end"]), None)
         series.append({"end": r["period_end"], "fp": r.get("label") or "%s%s" % (r.get("fiscal_year"), r.get("fiscal_period")),
-                       "cfo": r1(_f(r["cfo"])), "liq": r1(l), "equity_in": None, "debt_in": None, "rnd": None})
+                       "cfo": r1(_f(r["cfo"])), "liq": r1(l), "debt": r1(dash_debt(bal[:idx + 1])[0]) if idx is not None else None,
+                       "equity_in": None, "debt_in": None, "rnd": None})
     inc = read_csv(os.path.join(d, "income.csv"))
     fy = sorted([r for r in inc if r.get("fiscal_period") == "FY"], key=lambda r: r["period_end"])
     rev = _f(fy[-1].get("revenue")) if fy else None
     return {"asof": b["period_end"], "source": b.get("source"), "currency": b.get("currency") or "CNY",
-            "cash": r1(cash), "sti": r1(sti), "lti": None, "liquidity": r1(liq), "debt": r1(_f(b.get("total_debt")) or 0.0),
+            "cash": r1(cash), "sti": r1(sti), "lti": None, "liquidity": r1(liq), "debt": r1(dash_debt(bal)[0]), "debt_note": dash_debt(bal)[1],
             "burn_q": r1(burn_q), "burn_4q": r1(burn_4q), "burn_q_period": per, "cfo_4q": r1(cfo4),
             "equity_in_4q": None, "debt_in_4q": None, "rnd_4q": None, "revenue_4q": r1(rev), "revenue_is_fy": True,
             "shares_m": None, "shares_m_1y": None, "series": series, "half_yearly": not use_q}

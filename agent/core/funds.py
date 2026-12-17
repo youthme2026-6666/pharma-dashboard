@@ -5,7 +5,7 @@
 - cash_flow：每期一行（季度，港股为半年）：经营现金流、资本开支、自由现金流、分红、回购（统一格式 cashflow.csv），
   美股另有股权融资、借款所得（资金层按 SEC 申报算的单季数，按期末日期对上）。期间名和利润表一致（2026Q3、2026H1）。
 - funding：一行，资金层对这家公司的结论（可用资金、消耗、跑道、分级、指引原话、市值……），见 funding.json 的口径。
-- funding_series：资金层的季末（半年末）可用资金和单期经营现金流。
+- funding_series：资金层的季末（半年末）可用资金、有息负债（同一取法，算净现金走势）和单期经营现金流。
 - funding_events：融资相关申报（424B、S-3、8-K 1.01 / 2.03 / 3.02 等），最近的在前。
 - price_weekly：周收盘价（行情，C 级）。
 资金层没有这家公司时，后四个数据集为空，页面上对应的两块整块不出现。
@@ -101,7 +101,7 @@ def funding_rows(f, common):
         "liquidity": m.get("liquidity"), "liquidity_book": m.get("liquidity_book", m.get("liquidity")), "cash": m.get("cash"),
         "sti": m.get("sti"), "lti": m.get("lti"), "debt": m.get("debt"), "debt_note": m.get("debt_note"),
         "net_cash": None if m.get("liquidity") is None or m.get("debt") is None else round(m["liquidity"] - m["debt"], 1),
-        "burn_q": m.get("burn_q"), "burn_4q": m.get("burn_4q"),
+        "burn_q": m.get("burn_q"), "burn_4q": m.get("burn_4q"), "cfo_4q": m.get("cfo_4q"),
         "runway_q": q.get("months"), "runway_q_end": q.get("end"), "runway_4q": y.get("months"), "runway_4q_end": y.get("end"),
         "runway_left": y.get("left") if y.get("left") is not None else q.get("left"),
         "self_funded": bool(y.get("self_funded") and (q.get("self_funded") or not q)),
@@ -122,7 +122,7 @@ def funding_rows(f, common):
         "quote_symbol": md.get("symbol"),
     }
     row.update(_guide(f))
-    series = [{"end": s.get("end"), "period": s.get("fp"), "liq": s.get("liq"), "cfo": s.get("cfo")} for s in m.get("series") or []]
+    series = [{"end": s.get("end"), "period": s.get("fp"), "liq": s.get("liq"), "debt": s.get("debt"), "cfo": s.get("cfo")} for s in m.get("series") or []]
     events = [{"date": e.get("date"), "form": e.get("form"), "what": e.get("what") or e.get("type"), "url": e.get("url")}
               for e in (f.get("events") or [])[:20]]
     weekly = [{"date": d, "close": c} for d, c in md.get("weekly") or []]
@@ -136,6 +136,11 @@ def page_rows(data_dir, f, common):
     return out
 
 
+def has_net_debt(f):
+    """有息负债多于可用资金、近四季经营现金流为正（page/contents.json 的条件“有净负债”）。"""
+    return bool(f) and f.get("net_cash") is not None and f["net_cash"] < 0 and (f.get("cfo_4q") or 0) > 0
+
+
 def drops(rows):
     """没有数据的块整块删掉（page/index.html 里带 data-co 的元素）；有数据时删掉“尚未包含”里对应的条目。"""
     have_f = bool(rows.get("funding"))
@@ -144,10 +149,14 @@ def drops(rows):
     d = {}
     if have_f:
         # 经营现金流为正（自给）：月消耗、跑道、分级三张卡没有意义，换成一句话；否则去掉那句话
+        # 分级在跑道条里，先删里面的再删外面的（apply_subs 按顺序找元素）
         if rows["funding"][0].get("self_funded"):
-            d.update({"fd-burn": None, "fd-runway": None, "fd-tier": None})
+            d.update({"fd-burn": None, "fd-tier": None, "fd-runway": None})
         else:
             d["fd-self"] = None
+        # 净负债 ÷ 近四季经营现金流（几年的经营现金流能还清）：只在有净负债、经营现金流为正时有意义
+        if not has_net_debt(rows["funding"][0]):
+            d["fd-lev"] = None
         # 只有半年报的公司（港股、A 股）没有“近四季”，平均按最近两个半年
         if rows["funding"][0].get("half"):
             d["fd-avg"] = "按最近两个半年平均"
