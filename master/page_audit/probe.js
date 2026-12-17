@@ -18,6 +18,15 @@
       (kinds[r.product] = kinds[r.product] || {})[r.kind || 'product'] = true;
     });
     o.products = Object.keys(drawn).map(function (n) { return { name: n, kinds: Object.keys(kinds[n] || {}) }; });
+    // 看得见、但里面什么都没画的图框（股价走势、图表区）：要在隐藏图形之前取
+    o.emptyCharts = Array.prototype.map.call(document.querySelectorAll('main .ly-chart'), function (e) {
+      if (!e.checkVisibility || !e.checkVisibility({ visibilityProperty: true })) return null;
+      if (e.querySelector('svg, canvas, table, img, [data-product]') || T(e.innerText)) return null;
+      var card = e.closest('[id]');
+      return (card ? card.id : '?') + ':' + (e.getAttribute('data-draw') || e.className);
+    }).filter(Boolean);
+    var mk = document.getElementById('market');
+    o.priceChart = mk && mk.checkVisibility && mk.checkVisibility() ? !!mk.querySelector('[data-draw="pxchart"] svg') : null;
     var st = document.createElement('style'); st.textContent = 'select, option, svg { display: none !important; }'; document.head.appendChild(st);
     var eb = document.getElementById('dash-errors'); o.err = eb && !eb.hidden ? T(eb.textContent) : null;
     o.jsErrors = window.__auditErrors || [];       // render.py 在 <head> 开头注入的监听收到的脚本错误

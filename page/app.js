@@ -2524,9 +2524,10 @@ dash.draw('mksub', (el) => {
 });
 dash.draw('pxchart', (el) => {
   el.replaceChildren();
-  if (!hasRaw('price_weekly')) return;
-  const rows = (rowsOf('price_weekly') || []).map((r) => ({ d: new Date(`${r.date}T00:00:00`), v: Number(r.close), date: r.date })).filter((r) => Number.isFinite(r.v));
-  if (rows.length < 4) return;
+  const rows = !hasRaw('price_weekly') ? [] : (rowsOf('price_weekly') || []).map((r) => ({ d: new Date(`${r.date}T00:00:00`), v: Number(r.close), date: r.date })).filter((r) => Number.isFinite(r.v));
+  // 行情没取到日线时整块不出现，不留空框（2026-12-16 晚腾讯日线接口整批出错）
+  el.hidden = rows.length < 4;
+  if (el.hidden) return;
   const f = fund(), c = f ? CCY_ZH[f.mcap_ccy] || '' : '';
   const W = Math.max(320, el.clientWidth || 600), H = 200, bottom = H - 22, topY = 10;
   const svg = svgIn(el, W, H);

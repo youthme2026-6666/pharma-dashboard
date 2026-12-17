@@ -137,6 +137,19 @@ class BlockingChecks(unittest.TestCase):
         self.assertTrue(hits(p, "板块顺序不对"))
         self.assertEqual(hits(p, "空板块还显示着"), ["sec-events"])
 
+    def test_empty_chart_box(self):
+        p = good()
+        self.assertEqual(hits(p, "图框是空的（看得见、但什么都没画）"), [])
+        p["emptyCharts"] = ["market:pxchart"]
+        self.assertEqual(hits(p, "图框是空的（看得见、但什么都没画）"), ["market:pxchart"])
+
+    def test_missing_price_chart_reported(self):
+        p = good()
+        p["priceChart"] = True
+        self.assertEqual(hits(p, "股价与估值没有股价走势（行情日线没取到）"), [])
+        p["priceChart"] = False
+        self.assertEqual(hits(p, "股价与估值没有股价走势（行情日线没取到）"), ["market"])
+
     def test_module_period_select(self):
         p = good()
         p["selects"].append("tree:版图期间")
