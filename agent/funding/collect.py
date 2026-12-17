@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -517,8 +518,28 @@ def tencent_history(symbol, n=760):
     return [[r[0], round(float(r[2]), 4)] for r in k if len(r) > 2]
 
 
-def prices(co):
-    """腾讯行情（免费、第三方）：现价、总市值和日线。美股代码写成 usXXXX，日线要带交易所后缀（.OQ 纳斯达克 / .N 纽交所）。"""
+MIN_HISTORY = 20         # 少于这么多个交易日、又有别的写法出错时，不当成取到了日线
+HISTORY_TRIES = 2        # 日线接口偶尔整批返回 501（2026-12-16 晚 85 家取不到），隔几秒再试一次
+KEEP_HISTORY_DAYS = 7    # 还取不到时沿用上次取到的日线，但那份日线最多是这么多天前取的（再旧就当没有：日线停得太早会被当成停牌）
+
+
+def keep_history(out, old, today=None):
+    """这次日线没取到：上次的原始记录里有、而且是近几天取的，就沿用，并记下是哪天取的。
+    按“哪天取的”算，不按日线最后一天：停牌的股票（微创医疗）日线本来就停在几个月前，照样沿用。"""
+    if out.get("history") or not old or not old.get("history"):
+        return out
+    today = today or dt.date.today()
+    fetched = (old.get("history_kept") or {}).get("fetched") or old.get("fetched")
+    if not fetched or (today - dt.date.fromisoformat(fetched)).days > KEEP_HISTORY_DAYS:
+        return out
+    out["history"], out["history_symbol"] = old["history"], old.get("history_symbol")
+    out["history_kept"] = {"fetched": fetched, "last": old["history"][-1][0]}
+    return out
+
+
+def prices(co, old=None, sleep=time.sleep):
+    """腾讯行情（免费、第三方）：现价、总市值和日线。美股代码写成 usXXXX，日线要带交易所后缀（.OQ 纳斯达克 / .N 纽交所）。
+    old 是上次的行情记录：日线这次取不到时沿用（keep_history）。"""
     q = co["quote"]
     sym = "us" + q[:-3].upper() if q.endswith(".us") else q
     out = {"symbol": sym, "fetched": dt.date.today().isoformat(), "source": "腾讯行情"}
@@ -530,16 +551,31 @@ def prices(co):
     tries = [sym] if not sym.startswith("us") else [sym + ".OQ", sym + ".N", sym + ".AM", sym]
     if sym.startswith("us") and len(out["quote_fields"]) > 2 and "." in out["quote_fields"][2]:
         tries.insert(0, "us" + out["quote_fields"][2])
-    for t in tries:
-        try:
-            h = tencent_history(t)
-        except Exception as e:  # noqa: BLE001
-            out["history_error"] = str(e)[:200]
-            continue
-        if h:
-            out["history"], out["history_symbol"] = h, t
+    best = None
+    for attempt in range(HISTORY_TRIES):
+        failed = False
+        for t in tries:
+            try:
+                h = tencent_history(t)
+            except Exception as e:  # noqa: BLE001
+                out["history_error"], failed = str(e)[:200], True
+                continue
+            if h and (best is None or len(h) > len(best[0])):
+                best = (h, t)
+            if h and len(h) >= MIN_HISTORY:
+                break
+        # 正确的代码写法出错时，别的交易所后缀可能只回一天的数（2026-12-16 晚 usNVS.AM 只有当天一条），不能当成日线
+        if best and (len(best[0]) >= MIN_HISTORY or not failed):
+            out["history"], out["history_symbol"] = best
             out.pop("history_error", None)
+            return out
+        if not failed:          # 接口正常、只是没有这只股票的日线，再试也一样
             break
+        if attempt + 1 < HISTORY_TRIES:
+            sleep(3)
+    keep_history(out, old)
+    if not out.get("history") and best:     # 没有可沿用的，几天的数也比没有强（现价、停牌判断还用得上）
+        out["history"], out["history_symbol"] = best
     return out
 
 
@@ -580,9 +616,9 @@ def main(argv=None):
                 rec["sec"] = sec_company(sec, co, tickers_json)
             except (SecError, urllib.error.URLError, ValueError, KeyError) as e:
                 rec["sec"] = {"error": str(e)[:300]}
-        rec["price"] = prices(co)
         path = os.path.join(RAW, co["id"].replace(".", "_") + ".json")
         old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
+        rec["price"] = prices(co, (old or {}).get("price"))
         if old:
             rec["collected"] = old.get("collected") if {k: v for k, v in old.items() if k != "collected"} == \
                 {k: v for k, v in rec.items() if k != "collected"} else rec["collected"]
@@ -590,7 +626,8 @@ def main(argv=None):
         s = rec.get("sec") or {}
         report.append("%-10s sec=%s bal=%d fin=%d text=%s price=%s" % (
             co["id"], s.get("error") or s.get("kind") or "-", len(s.get("balance") or []), len(s.get("financing") or []),
-            sum(len(t.get("runway") or []) for t in s.get("texts") or []), rec["price"].get("error") or len(rec["price"].get("history") or [])))
+            sum(len(t.get("runway") or []) for t in s.get("texts") or []), rec["price"].get("error") or "%d%s" % (len(rec["price"].get("history") or []),
+                                                    "（日线没取到，沿用 %s 取的）" % rec["price"]["history_kept"]["fetched"] if rec["price"].get("history_kept") else "")))
     if not only:
         changed += _write(os.path.join(RAW, "_fx.json"), {"fx": fx_rates()})
     print("\n".join(report))

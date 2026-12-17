@@ -188,6 +188,11 @@ def _order(cid, d, today):
     return [" ".join(got)] if got != want or not got else []
 
 
+@check("图框是空的（看得见、但什么都没画）", True)
+def _empty_chart(cid, d, today):
+    return list(d.get("emptyCharts") or [])
+
+
 @check("空板块还显示着", True)
 def _empty_section(cid, d, today):
     return [x["id"] for x in d.get("sections", []) if x["shown"] and not x["cards"]]
@@ -246,6 +251,11 @@ def _equity_zero(cid, d, today):
     if "近四季股权融资 0.00" in fd and (dil and float(dil.group(1)) > 5 or "没认出" in cf):
         return ["稀释 +" + (dil.group(1) if dil else "?") + "%"]
     return []
+
+
+@check("股价与估值没有股价走势（行情日线没取到）", False)
+def _no_price_chart(cid, d, today):
+    return ["market"] if d.get("priceChart") is False else []
 
 
 @check("产品详情当期收入显示 0.0", False)

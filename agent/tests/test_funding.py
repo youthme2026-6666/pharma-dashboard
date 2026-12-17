@@ -255,6 +255,87 @@ class StaleQuote(unittest.TestCase):
         self.assertEqual(mk["price_date"], "2026-09-03")
         self.assertEqual(B.stale_flag(mk), [])
 
+class PriceHistory(unittest.TestCase):
+    """日线接口整批出错时（2026-12-16 晚 85 家 HTTP 501）：再试一次，还不行就沿用上次够新的日线，不拿空的覆盖。"""
+
+    def setUp(self):
+        self._q, self._h = C.tencent_quote, C.tencent_history
+        C.tencent_quote = lambda sym: ["200", "Lilly", "LLY.N"] + ["0"] * 50
+
+    def tearDown(self):
+        C.tencent_quote, C.tencent_history = self._q, self._h
+
+    def test_retry_then_ok(self):
+        calls = []
+
+        def hist(sym):
+            calls.append(sym)
+            if len(calls) <= 5:          # 第一轮 5 个代码写法全出错
+                raise RuntimeError("HTTP Error 501: Not Implemented")
+            return [["2026-12-16", 1331.11]]
+        C.tencent_history = hist
+        slept = []
+        out = C.prices({"quote": "lly.us"}, sleep=slept.append)
+        self.assertEqual(out["history"], [["2026-12-16", 1331.11]])
+        self.assertNotIn("history_error", out)
+        self.assertNotIn("history_kept", out)
+        self.assertEqual(slept, [3])
+
+    def test_keep_recent_old_history(self):
+        def hist(sym):
+            raise RuntimeError("HTTP Error 501: Not Implemented")
+        C.tencent_history = hist
+        old = {"fetched": dt.date.today().isoformat(), "history": [[(dt.date.today() - dt.timedelta(days=1)).isoformat(), 10.0]],
+               "history_symbol": "usLLY.N"}
+        out = C.prices({"quote": "lly.us"}, old, sleep=lambda s: None)
+        self.assertEqual(out["history"], old["history"])
+        self.assertEqual(out["history_kept"]["fetched"], old["fetched"])
+        self.assertIn("501", out["history_error"])
+
+    def test_old_history_too_old_not_kept(self):
+        old = {"fetched": "2026-12-01", "history": [["2026-12-01", 10.0]]}
+        out = C.keep_history({"history_error": "x"}, old, today=dt.date(2026, 12, 16))
+        self.assertNotIn("history", out)
+
+    def test_suspended_stock_history_kept(self):
+        # 停牌股的日线停在几个月前，只要是近几天取的就沿用，停牌判断（build.STALE_DAYS）才不会丢
+        old = {"fetched": "2026-12-16", "history": [["2026-09-01", 20.0]]}
+        out = C.keep_history({"history_error": "x"}, old, today=dt.date(2026, 12, 17))
+        self.assertEqual(out["history"], [["2026-09-01", 20.0]])
+
+    def test_kept_twice_keeps_first_fetch_date(self):
+        old = {"fetched": "2026-12-16", "history": [["2026-12-15", 10.0]], "history_kept": {"fetched": "2026-12-15", "last": "2026-12-15"}}
+        out = C.keep_history({}, old, today=dt.date(2026, 12, 17))
+        self.assertEqual(out["history_kept"]["fetched"], "2026-12-15")
+
+    def test_one_day_stub_is_not_history(self):
+        # 正确的写法 501，别的后缀只回当天一条：不算取到，沿用上次的
+        def hist(sym):
+            if sym == "usLLY.N":
+                raise RuntimeError("HTTP Error 501: Not Implemented")
+            return [["2026-12-16", 1331.11]] if sym == "usLLY.AM" else []
+        C.tencent_history = hist
+        old = {"fetched": dt.date.today().isoformat(), "history": [["2026-12-%02d" % d, 10.0] for d in range(1, 26)], "history_symbol": "usLLY.N"}
+        out = C.prices({"quote": "lly.us"}, old, sleep=lambda s: None)
+        self.assertEqual(len(out["history"]), 25)
+        self.assertIn("history_kept", out)
+        out = C.prices({"quote": "lly.us"}, None, sleep=lambda s: None)
+        self.assertEqual(out["history"], [["2026-12-16", 1331.11]])    # 没有可沿用的，就用这一条
+
+    def test_short_history_ok_when_nothing_failed(self):
+        # 刚上市的股票日线本来就短；没有写法出错时照收
+        C.tencent_history = lambda sym: [["2026-12-15", 9.0], ["2026-12-16", 9.5]] if sym == "hk09999" else []
+        out = C.prices({"quote": "hk09999"}, sleep=lambda s: self.fail("不该等"))
+        self.assertEqual(len(out["history"]), 2)
+
+    def test_no_data_is_not_retried(self):
+        calls = []
+        C.tencent_history = lambda sym: calls.append(sym) or []
+        out = C.prices({"quote": "hk00013"}, sleep=lambda s: self.fail("不该等"))
+        self.assertNotIn("history", out)
+        self.assertEqual(calls, ["hk00013"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
