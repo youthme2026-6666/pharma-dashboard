@@ -4,7 +4,7 @@
 
 | 归类 | 检查项 | 条数 |
 |---|---|---|
-| 材料没找到 | 三期 / 已申报药没有接下来的揭晓（`no_event`） | 20 |
+| 材料没找到 | 三期 / 已申报药没有接下来的揭晓（`no_event`） | 19 |
 | 材料不全 | 财报产品对不上药（`prod_unlinked`） | 228 |
 | 材料不全 | 药物库阶段落后（公司申报更靠后或已批准）（`phase_mismatch`） | 14 |
 | 计算 / 渲染 | 治疗方案混进药物清单（`regimen`） | 0 |
@@ -12,7 +12,7 @@
 | 提示 | 已上市药一条揭晓都没有（`no_event_appr`） | 152 |
 | 提示 | 研发代号标成已上市（`approved_code`） | 3 |
 
-## 材料没找到 · 三期 / 已申报药没有接下来的揭晓（20）
+## 材料没找到 · 三期 / 已申报药没有接下来的揭晓（19）
 - **AZN 阿斯利康**（3）：已申报药“anselamimab”（CAEL-101）没有接下来的读出、递交或审批 `#companies/c-azn/d-a_az_cael_101`；III 期药“cliramitug”（ALXN2220）没有接下来的读出、递交或审批 `#companies/c-azn/d-a_az_alxn2220`；III 期药“eneboparatide”（AZP-3601）没有接下来的读出、递交或审批 `#companies/c-azn/d-a_az_azp_3601`
 - **IONS Ionis**（3）：III 期药“salanersen”（ION306 / BIIB115）没有接下来的读出、递交或审批 `#companies/c-ions/d-a_ionis_ion306_biib115`；III 期药“sefaxersen”（IONIS-FB-LRx）没有接下来的读出、递交或审批 `#companies/c-ions/d-a_ionis_ionis_fb_lrx`；III 期药“ulefnersen”（ION363）没有接下来的读出、递交或审批 `#companies/c-ions/d-a_ionis_ion363`
 - **NVO 诺和诺德**（2）：III 期药“coramitug”（）没有接下来的读出、递交或审批 `#companies/c-nvo/d-a_novo_coramitug`；III 期药“efruxifermin”（）没有接下来的读出、递交或审批 `#companies/c-nvo/d-a_novo_efruxifermin`
@@ -22,7 +22,6 @@
 - **JNJ 强生**（1）：III 期药“erdafitinib intravesical delivery system”（erda-iDRS）没有接下来的读出、递交或审批 `#companies/c-jnj/d-a_jnj_erda_idrs`
 - **VRTX 福泰制药**（1）：III 期药“atumelnant”（CRN04894）没有接下来的读出、递交或审批 `#companies/c-vrtx/d-a_vertex_crn04894`
 - **ROG 罗氏**（1）：III 期药“vamikibart”（RG6179）没有接下来的读出、递交或审批 `#companies/c-rog/d-a_roche_rg6179`
-- **TAK 武田**（1）：III 期药“arcotatug tavatecan”（TAK-921 / IBI343）没有接下来的读出、递交或审批 `#companies/c-tak/d-a_takeda_tak_921_ibi343`
 - **BNTX BioNTech**（1）：III 期药“elfetabart drozuntecan”（BNT324 / DB-1311）没有接下来的读出、递交或审批 `#companies/c-bntx/d-a_biontech_bnt324_db_1311`
 - **600276.SH 恒瑞医药**（1）：III 期药“口服瑞普泊肽”（oral ribupatide / HRS9531-T / KAI-9531-T）没有接下来的读出、递交或审批 `#companies/c-600276.sh/d-oral_ribupatide`
 - **MRNA Moderna**（1）：已申报药“流感/新冠联合疫苗”（mRNA-1083）没有接下来的读出、递交或审批 `#companies/c-mrna/d-a_m1083`
