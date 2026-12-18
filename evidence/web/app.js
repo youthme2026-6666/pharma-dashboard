@@ -29,8 +29,8 @@
   function rulesHtml(rs) {
     return '<ul class="ev-rules">' + rs.map(function (x) { return '<li class="ev-r' + x[0] + '"><i>' + (x[0] === "ok" ? "✓" : x[0] === "warn" ? "△" : "✗") + "</i>" + esc(x[1]) + "</li>"; }).join("") + "</ul>";
   }
-  function kpi(label, num, unit, sub, cls) {
-    return '<div class="ev-kpi' + (cls ? " " + cls : "") + '"><p class="ev-kl">' + label + '</p><p class="ev-kv"><b>' + num + "</b>" + (unit ? "<span>" + unit + "</span>" : "") + "</p>" + (sub ? '<p class="ev-ks">' + sub + "</p>" : "") + "</div>";
+  function kpi(label, num, unit, sub, cls, viz) {
+    return '<div class="ev-kpi' + (cls ? " " + cls : "") + '"><p class="ev-kl">' + label + '</p><p class="ev-kv"><b>' + num + "</b>" + (unit ? "<span>" + unit + "</span>" : "") + "</p>" + (viz ? '<div class="ev-kviz">' + viz + "</div>" : "") + (sub ? '<p class="ev-ks">' + sub + "</p>" : "") + "</div>";
   }
   function linkChips(lk) {
     if (!lk) return "";
@@ -218,12 +218,12 @@
     var cnt = { ok: 0, disc: 0, dir: 0 };
     ts.forEach(function (t) { var v = vsRef(d, c, ep, t, R); if (v.k === "ind") cnt[!v.ind ? "dir" : v.g]++; });
     var W = c.water;
-    if (W) h += kpi(W.clue ? "参照（线索级）" : "水位 · " + esc(W.by.split("（")[0]), fx(W.orr), "% 缓解率", W.os ? "中位 OS " + fx(W.os) + " 月" + (W.prev ? " · 上一代 " + fx(W.prev.os) : "") : "", "ev-kgold");
-    h += kpi("随机试验", ts.length, "项", pendIn(d, c.k).length ? "另有 III 期在跑 " + pendIn(d, c.k).length + " 项" : "这一格");
-    if (best) h += kpi("最低 HR · " + esc(d.eps[ep]), f2(best.ep[ep].hr), "", esc(best.n), "ev-kblue");
-    if (ctr.length > 1) h += kpi("对照组" + esc(d.eps[ep]), fx(Math.min.apply(null, ctr)) + " – " + fx(Math.max.apply(null, ctr)), "月", "同一类对照，成绩差这么多");
-    if (R && ts.length > 1) h += kpi("和参照 " + esc(R.n) + " 比", cnt.ok + " · " + cnt.disc + " · " + cnt.dir, "", '<span class="ev-tok">能比</span> · <span class="ev-tdisc">打折比</span> · <span class="ev-tdir">只看方向</span>');
-    if (cluesIn(d, c.k).length) h += kpi("单臂线索", cluesIn(d, c.k).length, "条", "只和水位比");
+    if (W) h += kpi(W.clue ? "参照（线索级）" : "水位 · " + esc(W.by.split("（")[0]), fx(W.orr), "% 缓解率", W.prev && W.os ? "上一代 → 现在的中位 OS" : "", "ev-kgold", W.prev && W.os ? miniPair(W.os, W.prev.os).replace("ev-c-a", "ev-c-ok") : miniBar(W.orr / 100, "a"));
+    var nPh = pendIn(d, c.k).length, nCl = cluesIn(d, c.k).length;
+    h += kpi("这一格的试验", ts.length + nPh + nCl, "项", "", "", miniStack([[ts.length, "a", "已读出的随机试验"], [nPh, "g3", "在跑的 III 期"], [nCl, "p2", "单臂线索"]]) + kleg([[ts.length, "a", "随机"], [nPh, "g3", "在跑"], [nCl, "p2", "线索"]]));
+    if (best) h += kpi("最好的 · " + esc(best.n), (best.ep[ep].hr < 1 ? "风险↓ " : "风险↑ ") + Math.round(Math.abs(1 - best.ep[ep].hr) * 100), "%", esc(riskName(d, ep)), "ev-kblue", riskMeter(best.ep[ep]));
+    if (ctr.length > 1) h += kpi("对照组" + esc(d.eps[ep]), fx(Math.min.apply(null, ctr)) + "–" + fx(Math.max.apply(null, ctr)), "月", "同一类对照，各试验差这么多", "", miniStrip(ctr, -1));
+    if (R && ts.length > 1) h += kpi("和参照 " + esc(R.n) + " 比", "", "", "", "", miniStack([[cnt.ok, "ok", "能比 " + cnt.ok + " 项"], [cnt.disc, "disc", "打折比 " + cnt.disc + " 项"], [cnt.dir, "dir", "只看方向 " + cnt.dir + " 项"]]) + kleg([[cnt.ok, "ok", "能比"], [cnt.disc, "disc", "打折比"], [cnt.dir, "dir", "只看方向"]]));
     return '<div class="ev-kpis">' + h + "</div>";
   }
   function renderWall(d) {
@@ -266,11 +266,16 @@
     var cl = cluesIn(d, c.k).filter(function (x) { return x.r.ep && x.r.ep.orr; });
     if (cl.length && c.water) h += cluesSection(d, c, cl);
     el.innerHTML = h + rulesFooter(d);
-    bindWall(d, c, ep);
+    bindWall(d, c, ep); bindTips(el);
   }
   function medBar(v, mx, k) {
     if (v == null) return '<span class="ev-mb ev-mb' + k + '"><i style="width:0"></i><em>未达到</em></span>';
     return '<span class="ev-mb ev-mb' + k + '"><i style="width:' + Math.max(2, v / (mx || 1) * 100) + '%"></i><em>' + fx(v) + "</em></span>";
+  }
+  /* 右栏：和参照差多少，画成以中线为 0 的小条（右 = 好于参照） */
+  function vsBar(f, g, label) {
+    f = Math.max(-1, Math.min(1, f || 0));
+    return '<span class="ev-vsr"><span class="ev-vsb"><i class="ev-zero"></i><i class="ev-c-' + g + '" style="' + (f >= 0 ? "left:50%" : "right:50%") + ";width:" + Math.max(3, Math.abs(f) * 50) + '%"></i></span><b>' + label + "</b></span>";
   }
   function forestRow(d, c, ep, t, R, mx) {
     var e = t.ep[ep], v = vsRef(d, c, ep, t, R), sigp = e && e.hi != null && e.hi < 1, h = "";
@@ -289,7 +294,7 @@
     if (v.k === "ref") vs = '<span class="ev-refchip">参照</span>';
     else if (v.k === "same") vs = '<span class="ev-dim">同一方案</span>';
     else if (v.k === "nohr") vs = '<span class="ev-dim">缺 HR</span>';
-    else if (v.k === "ind") vs = (!v.ind || v.g === "dir" ? '<b class="ev-vdir">' + (v.ind ? (v.ind.hr < 1 ? "↓ 更低" : "↑ 更高") : "无共同对照") + "</b>" : "<b>" + f2(v.ind.hr) + "</b>") + gchip(v.ind ? v.g : "dir");
+    else if (v.k === "ind") vs = (!v.ind || v.g === "dir" ? '<b class="ev-vdir">' + (v.ind ? (v.ind.hr < 1 ? "↓ 风险更低" : "↑ 风险更高") : "无共同对照") + "</b>" : vsBar(-Math.log(v.ind.hr) / Math.log(2.5), v.g, (v.ind.hr < 1 ? "风险↓ " : "风险↑ ") + Math.round(Math.abs(1 - v.ind.hr) * 100) + "%")) + gchip(v.ind ? v.g : "dir");
     h += '<span class="ev-vs">' + vs + "</span></a>";
     return h;
   }
@@ -475,11 +480,11 @@
   function boardKpis(d, S) {
     var h = "", top = S.has.slice().sort(function (a, b) { return S.b.rd === "raw" && S.E.low ? a[1].v - b[1].v : b[1].v - a[1].v; })[0], unit = S.b.rd === "adj" ? S.E.adj : S.E.unit;
     var n3 = S.has.filter(function (x) { return PH(x[0]) === 3; }).length;
-    h += kpi("这把尺上", S.has.length, "项", "III 期 " + n3 + " · 早期 " + (S.has.length - n3) + (S.miss.length ? " · 缺数 " + S.miss.length : ""));
-    if (S.f && !S.fv.miss) h += kpi("参照 · " + esc(S.f.tn), fx(S.fv.v), esc(unit), esc(S.f.dn), "ev-kgold");
-    if (top) h += kpi((S.b.rd === "raw" && S.E.low ? "最少 · " : "最高 · ") + esc(top[0].tn), fx(top[1].v), esc(unit), esc(top[0].dn), "ev-kblue");
     var neg = S.has.filter(function (x) { return x[0].met === false; });
-    if (neg.length) h += kpi("未达主要终点", neg.length, "项", neg.map(function (x) { return esc(x[0].tn); }).slice(0, 3).join("、"), "ev-kbad");
+    h += kpi("这把尺上", S.has.length, "项", "", "", miniStack([[n3 - neg.filter(function (x) { return PH(x[0]) === 3; }).length, "a", "III 期"], [S.has.length - n3 - neg.filter(function (x) { return PH(x[0]) !== 3; }).length, "p2", "早期"], [neg.length, "fail", "未达主要终点"], [S.miss.length, "dir", "缺数没画"]]) + kleg([[1, "a", "III 期"], [S.has.length - n3, "p2", "早期"], [neg.length, "fail", "未达终点"], [S.miss.length, "dir", "缺数"]]));
+    var vmax = top ? Math.max(Math.abs(top[1].v), S.fv.miss ? 0 : Math.abs(S.fv.v)) || 1 : 1;
+    if (top) h += kpi((S.b.rd === "raw" && S.E.low ? "最少 · " : "最高 · ") + esc(top[0].tn), fx(top[1].v), esc(unit), esc(top[0].dn), "ev-kblue", miniBar(Math.abs(top[1].v) / vmax, PH(top[0]) === 3 ? "a" : "p2"));
+    if (S.f && !S.fv.miss) h += kpi("参照 · " + esc(S.f.tn), fx(S.fv.v), esc(unit), esc(S.f.dn), "ev-kgold", miniBar(Math.abs(S.fv.v) / vmax, "ref"));
     return '<div class="ev-kpis">' + h + "</div>";
   }
   function renderBoard(d) {
@@ -524,14 +529,15 @@
     h += "</article></section>";
     h += '<section class="ev-sect"><h2 class="ev-st">读数周 × ' + esc(E.n) + ' <span class="ev-en">Readout week</span></h2><article class="ev-card"><div class="ev-scat" data-scat="1"></div><div class="ev-scap" data-cap="1"></div></article></section>';
     el.innerHTML = h + rulesFooter(d);
-    bindBoard(d, S);
+    bindBoard(d, S); bindTips(el);
   }
   function boardRow(d, r, v, S, px, lo) {
     var f = S.f, isRef = f && r.id === f.id, vs = "";
     if (isRef) vs = '<span class="ev-refchip">参照</span>';
     else if (!f || S.fv.miss) vs = '<span class="ev-dim">参照缺数</span>';
     else { var rs = brules(d, r, f), g = grade(rs), dv = S.b.rd === "raw" && S.E.low ? S.fv.v - v.v : v.v - S.fv.v;
-      vs = (g === "dir" ? '<b class="ev-vdir">' + (dv > 0 ? "↑ 好于参照" : dv < 0 ? "↓ 不如参照" : "持平") + "</b>" : "<b>" + sg(dv) + "</b>") + gchip(g); }
+      if (S._vm == null) { S._vm = 0; S.has.forEach(function (x) { S._vm = Math.max(S._vm, Math.abs(x[1].v - S.fv.v)); }); }
+      vs = (g === "dir" ? '<b class="ev-vdir">' + (dv > 0 ? "↑ 好于参照" : dv < 0 ? "↓ 不如参照" : "持平") + "</b>" : vsBar(dv / (S._vm || 1), g, sg(dv))) + gchip(g); }
     var x0 = px(Math.min(0, v.v)), x1 = px(Math.max(0, v.v));
     var tags = []; if (r.reg === "cn") tags.push("中国"); if (r.popdef || r.comorb) tags.push(r.popdef || r.comorb); if (r.ctrl) tags.push("对照非安慰剂"); if (r.met === false) tags.push("未达主要终点");
     return '<a class="ev-brow' + (isRef ? " ev-isref" : "") + '" href="' + hashFor(d.id, r.id) + '" data-t="' + r.id + '"><span class="ev-lab"><b>' + esc(r.dn) + "</b><small>" + esc(r.tn) + " · 第 " + r.wk + " 周" + (r.n ? " · " + nfmt(r.n) + " 例" : "") + "</small>" +
@@ -606,7 +612,7 @@
   }
 
   /* ================================================================
-     试验详情页
+     试验详情页：图在前，数字只作图上的标注；原始表格收进“看数字”
      ================================================================ */
   var REG = {};
   function loadReg(nct, cb) {
@@ -628,7 +634,103 @@
     if (cs.indexOf(c.k) >= 0) return c;
     return find(d.cells, function (x) { return x.k === cs[0]; }) || c;
   }
-  function section(title, en, body) { return '<section class="ev-sect"><h2 class="ev-st">' + title + ' <span class="ev-en">' + en + "</span></h2>" + body + "</section>"; }
+  function section(title, en, body, sub) { return '<section class="ev-sect"><h2 class="ev-st">' + title + ' <span class="ev-en">' + en + "</span></h2>" + (sub ? '<p class="ev-ssub">' + sub + "</p>" : "") + body + "</section>"; }
+  function tipAttr(html) { return html ? ' data-tip="' + esc(html) + '"' : ""; }
+  function bindTips(el) { el.querySelectorAll("[data-tip]").forEach(function (x) { hoverTip(x, function () { return x.getAttribute("data-tip"); }); }); }
+  function nums(summary, body) { return '<details class="ev-nums"><summary>' + (summary || "看数字") + "</summary>" + body + "</details>"; }
+
+  /* ---- 通用条形图：一行一条，数值标在右边一栏；可带区间须线和参照线 ---- */
+  function hbars(rows, o) {
+    o = o || {};
+    var vals = [];
+    rows.forEach(function (r) { [r.v, r.lo, r.hi].forEach(function (x) { if (x != null && !isNaN(x)) vals.push(x); }); });
+    if (o.ref != null) vals.push(o.ref);
+    var lo = Math.min.apply(null, [0].concat(vals)), hi = Math.max.apply(null, [0].concat(vals));
+    if (o.max != null) hi = Math.max(hi, o.max);
+    if (o.min != null) lo = Math.min(lo, o.min);
+    if (hi === lo) hi = lo + 1;
+    var X = function (v) { return (v - lo) / (hi - lo) * 100; };
+    return '<div class="ev-hb' + (o.cls ? " " + o.cls : "") + '">' + rows.map(function (r) {
+      if (r.head) return '<div class="ev-hbh">' + r.head + "</div>";
+      var has = r.v != null && !isNaN(r.v), x0 = X(Math.min(0, has ? r.v : 0)), x1 = X(Math.max(0, has ? r.v : 0));
+      var open = r.href ? '<a class="ev-hbr' + (r.me ? " ev-me" : "") + '" href="' + r.href + '"' + (r.id ? ' data-t="' + r.id + '"' : "") : '<div class="ev-hbr' + (r.me ? " ev-me" : "") + '"';
+      return open + tipAttr(r.t) + '><span class="ev-hbl">' + r.l + '</span><span class="ev-hbt">' + (lo < 0 ? '<i class="ev-zero" style="left:' + X(0) + '%"></i>' : "") +
+        (has ? '<i class="ev-hbb ev-c-' + (r.cls || "a") + '" style="left:' + x0 + "%;width:" + Math.max(0.6, x1 - x0) + '%"></i>' : "") +
+        (r.lo != null && r.hi != null ? '<i class="ev-bci" style="left:' + X(r.lo) + "%;width:" + Math.max(0.3, X(r.hi) - X(r.lo)) + '%"></i>' : "") +
+        (o.ref != null ? '<i class="ev-rl" style="left:' + X(o.ref) + '%"></i>' : "") +
+        '</span><span class="ev-hbv">' + (r.val != null ? r.val : has ? fx(r.v) : "—") + "</span>" + (r.href ? "</a>" : "</div>");
+    }).join("") + (o.legend ? '<div class="ev-hbleg">' + o.legend + "</div>" : "") + "</div>";
+  }
+  /* ---- 风险表：把 HR 画成“风险降低多少”的条（0–100%），区间画成须线 ---- */
+  function riskMeter(e, big) {
+    if (!e || e.hr == null) return '<span class="ev-risk ev-rnone">没有 HR</span>';
+    var red = (1 - e.hr) * 100, up = red < 0, w = Math.min(100, Math.abs(red));
+    var sig = e.hi != null && e.hi < 1, worse = e.lo != null && e.lo > 1;
+    var ci = "";
+    if (e.lo != null && e.hi != null) {
+      var a = (1 - e.hi) * 100, b = (1 - e.lo) * 100;
+      if (!up) ci = '<i class="ev-rci" style="left:' + Math.max(0, Math.min(100, a)) + "%;width:" + Math.max(0.5, Math.min(100, b) - Math.max(0, Math.min(100, a))) + '%"></i>';
+    }
+    var cls = up ? (worse ? "ev-rbad" : "ev-rns") : (sig ? "ev-rok" : "ev-rns");
+    return '<span class="ev-risk ' + cls + (big ? " ev-rbig" : "") + '"' + tipAttr("HR " + f2(e.hr) + (e.lo != null ? "（95% 区间 " + f2(e.lo) + "–" + f2(e.hi) + "）" : "") + "<br>" + (up ? "风险升高 " : "风险降低 ") + Math.round(Math.abs(red)) + "%" + (e.lo != null ? (sig ? "，区间不跨 1：差别站得住" : worse ? "，区间在 1 以上：确实更差" : "，区间跨过 1：差别可能是偶然") : "")) +
+      '><b>' + (up ? "风险↑ " : "风险↓ ") + Math.round(Math.abs(red)) + '%</b><span class="ev-rbar"><i class="ev-rfill" style="width:' + w + '%"></i>' + ci + "</span></span>";
+  }
+  /* ---- 森林图列表（对数轴）：用于“和其他试验比” ---- */
+  function forestList(rows, o) {
+    o = o || {};
+    var lo = 1, hi = 1;
+    rows.forEach(function (r) { if (r.hr == null) return; lo = Math.min(lo, r.lo != null && r.g !== "dir" ? r.lo : r.hr); hi = Math.max(hi, r.hi != null && r.g !== "dir" ? r.hi : r.hr); });
+    var A = Math.log(Math.max(0.05, lo / 1.2)), B = Math.log(Math.min(8, Math.max(1.25, hi * 1.15)));
+    var X = function (v) { return Math.max(0, Math.min(100, (Math.log(v) - A) / (B - A) * 100)); };
+    var ticks = [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 5].filter(function (v) { var l = Math.log(v); return l >= A && l <= B; });
+    var h = '<div class="ev-fl"><div class="ev-flh"><span></span><span class="ev-fax">' + ticks.map(function (v) { return '<i style="left:' + X(v) + '%">' + v + "</i>"; }).join("") +
+      '</span><span></span></div><div class="ev-fldir"><span></span><span><b>← ' + esc(o.left || "本试验更好") + "</b><b>" + esc(o.right || "对方更好") + " →</b></span><span></span></div>";
+    rows.forEach(function (r) {
+      var open = r.href ? '<a class="ev-flr" href="' + r.href + '" data-t="' + r.id + '"' : '<div class="ev-flr"';
+      h += open + tipAttr(r.t) + '><span class="ev-hbl">' + r.l + '</span><span class="ev-trk"><i class="ev-one" style="left:' + X(1) + '%"></i>';
+      if (r.hr == null) h += '<em class="ev-na">' + esc(r.na || "没有可比的数") + "</em>";
+      else if (r.g === "dir") h += '<i class="ev-arr ' + (r.hr < 1 ? "ev-arrl" : "ev-arrr") + '" style="' + (r.hr < 1 ? "right:" + (100 - X(1)) : "left:" + X(1)) + '%"></i>';
+      else {
+        if (r.lo != null) h += '<i class="ev-ci ev-g-' + r.g + '" style="left:' + X(r.lo) + "%;width:" + Math.max(0.4, X(r.hi) - X(r.lo)) + '%"></i>';
+        h += '<i class="ev-fdt ev-g-' + r.g + '" style="left:' + X(r.hr) + '%"></i>';
+      }
+      h += '</span><span class="ev-flg">' + (r.chip || "") + "</span>" + (r.href ? "</a>" : "</div>");
+    });
+    return h + "</div>";
+  }
+  /* ---- 发散条：差值以 0 为中线，正 = 本试验更好 ---- */
+  function divBars(rows) {
+    var m = 0; rows.forEach(function (r) { m = Math.max(m, Math.abs(r.v || 0), Math.abs(r.lo || 0), Math.abs(r.hi || 0)); });
+    m = m || 1;
+    var X = function (v) { return 50 + v / m * 48; };
+    var h = '<div class="ev-dv"><div class="ev-fldir"><span></span><span><b>← 对方更好</b><b>本试验更好 →</b></span><span></span></div>';
+    rows.forEach(function (r) {
+      var open = r.href ? '<a class="ev-flr" href="' + r.href + '" data-t="' + r.id + '"' : '<div class="ev-flr"';
+      h += open + tipAttr(r.t) + '><span class="ev-hbl">' + r.l + '</span><span class="ev-trk"><i class="ev-zero" style="left:50%"></i>';
+      if (r.g === "dir") h += '<i class="ev-arr ' + (r.v < 0 ? "ev-arrl" : "ev-arrr") + '" style="' + (r.v < 0 ? "right:50" : "left:50") + '%"></i>';
+      else h += '<i class="ev-hbb ev-c-' + r.g + '" style="left:' + Math.min(X(0), X(r.v)) + "%;width:" + Math.max(0.6, Math.abs(X(r.v) - X(0))) + '%"></i><em class="ev-dvv" style="' + (r.v >= 0 ? "left:calc(" + X(r.v) + "% + 6px)" : "right:calc(" + (100 - X(r.v)) + "% + 6px)") + '">' + (r.val || "") + "</em>";
+      h += '</span><span class="ev-flg">' + (r.chip || "") + "</span>" + (r.href ? "</a>" : "</div>");
+    });
+    return h + "</div>";
+  }
+  /* ---- 迷你图（指标卡里用） ---- */
+  function miniBar(frac, cls) { return '<span class="ev-mini1"><i class="ev-c-' + (cls || "a") + '" style="width:' + Math.max(2, Math.min(100, frac * 100)) + '%"></i></span>'; }
+  function miniPair(a, c) {
+    var m = Math.max(a || 0, c || 0) || 1;
+    return '<span class="ev-mini2"><i class="ev-c-a" style="width:' + ((a || 0) / m * 100) + '%"></i><i class="ev-c-c" style="width:' + ((c || 0) / m * 100) + '%"></i></span>';
+  }
+  function miniStack(segs) {
+    var tot = 0; segs.forEach(function (s) { tot += s[0]; });
+    return '<span class="ev-mini3">' + segs.filter(function (s) { return s[0] > 0; }).map(function (s) { return '<i class="ev-c-' + s[1] + '" style="flex:' + s[0] + '"' + tipAttr(s[2]) + ">" + s[0] + "</i>"; }).join("") + "</span>";
+  }
+  function miniRef(v, ref) { return '<span class="ev-mini5"><i class="ev-c-p2" style="width:' + Math.min(100, v) + '%"></i>' + (ref != null ? '<b style="left:' + ref + '%"></b>' : "") + "</span>"; }
+  function miniCI(lo, hi, v, ref) { return '<span class="ev-mini6">' + (lo != null ? '<i class="ev-band" style="left:' + lo + "%;width:" + Math.max(1, hi - lo) + '%"></i>' : "") + '<i class="ev-dot" style="left:' + v + '%"></i><b style="left:' + ref + '%"></b></span>'; }
+  function kleg(items) { return '<span class="ev-kleg">' + items.filter(function (x) { return x[0] > 0; }).map(function (x) { return '<span><b class="ev-c-' + x[1] + '"></b>' + x[2] + "</span>"; }).join("") + "</span>"; }
+  function miniStrip(vals, hl) {
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), sp = hi - lo || 1;
+    return '<span class="ev-mini4">' + vals.map(function (v, i) { return '<i class="' + (i === hl ? "ev-on" : "") + '" style="left:' + ((v - lo) / sp * 100) + '%"></i>'; }).join("") + "</span>";
+  }
+
   function renderDetail(d, t) {
     var k = kindOf(d, t), el = $("main"), h = "";
     var back = d.view === "wall" ? curCellFor(d, t) : null;
@@ -652,52 +754,68 @@
     h += section("来源", "Sources", '<article class="ev-card">' + srcs(d, t.src) + (t.from === "pyramid" ? '<p class="ev-cap">这项试验的数字读自疾病金字塔' + (t.checked ? "（核对于 " + esc(t.checked) + "）" : "") + "。</p>" : "") + "</article>");
     el.innerHTML = h;
     el.querySelector("[data-back]").onclick = function (e) { e.preventDefault(); go(d.id, null, true); };
-    bindLinks(el, d);
+    bindLinks(el, d); bindTips(el);
     el.querySelectorAll("[data-seg]").forEach(function (s) { s.onclick = function (e) { var b = e.target.closest("button"); if (!b) return;
       if (s.dataset.seg === "dep") st.ep[d.id + "/" + back.k] = b.dataset.v; renderAll(); }; });
     var sr = el.querySelector("[data-setref]"); if (sr) sr.onclick = function () {
       if (k === "trial") st.ref[d.id + "/" + back.k + "/" + curEp(d, back)] = t.id; else bs(d).ref[t.pop] = t.id;
       go(d.id, null, true); };
+    var tl = el.querySelector("[data-cluechart]"); if (tl) clueChart(tl, d, t, back);
     var regEl = el.querySelector('[data-draw="reg"]');
-    if (t.reg && t.nct) { regEl.innerHTML = '<p class="ev-loading">正在读 ClinicalTrials.gov 登记快照…</p>'; loadReg(t.nct, function () { if (st.t === t.id) regEl.innerHTML = regHtml(REG[t.nct]); }); }
+    if (t.reg && t.nct) {
+      regEl.innerHTML = '<p class="ev-loading">正在读 ClinicalTrials.gov 登记快照…</p>';
+      loadReg(t.nct, function () { if (st.t !== t.id) return; regEl.innerHTML = regHtml(REG[t.nct]); bindTips(regEl); var tln = regEl.querySelector("[data-timeline]"); if (tln) timeline(tln, REG[t.nct].data); });
+    }
   }
-  function epTable(d, t) {
-    return '<table class="ev-tbl"><tr><th>终点</th><th>试验组</th><th>对照</th><th>差</th><th>HR（95% 区间）</th></tr>' + Object.keys(t.ep).map(function (k) { var e = t.ep[k];
-      return "<tr><td>" + esc(d.eps[k] || (k === "orr" ? "缓解率" : k)) + (e.note ? '<small class="ev-tn">' + esc(e.note) + "</small>" : "") + "</td><td><b>" + (e.v != null ? fx(e.v) : "未达到") + "</b></td><td>" + (e.c != null ? fx(e.c) : "—") + "</td><td>" + (e.v != null && e.c != null ? sg(e.v - e.c, f1) : "—") + "</td><td>" + (e.hr != null ? "<b>" + f2(e.hr) + "</b>" + (e.lo != null ? "（" + f2(e.lo) + "–" + f2(e.hi) + "）" : "") : "—") + "</td></tr>"; }).join("") + "</table>";
-  }
+
+  /* ---------- 随机试验（证据墙） ---------- */
+  var MONTHLY = /OS|PFS|生存|无进展|缓解持续|EFS|DFS|rPFS/;
+  function epUnit(d, k) { return k === "orr" ? "%" : MONTHLY.test(d.eps[k] || k) ? "月" : ""; }
+  function riskName(d, k) { var n = (d.eps[k] || k).replace(/^中位\s*/, ""); return n + " 风险"; }
   function detailTrial(d, t, c) {
     var ep = curEp(d, c), e = t.ep[ep] || {}, ts = trialsIn(d, c.k), R = find(ts, function (x) { return x.id === refOf(d, c, ep); }), v = vsRef(d, c, ep, t, R), h = "";
     hrRange(ts, ep);
-    var sig = e.hi != null && e.hi < 1;
+    var maxNp = Math.max.apply(null, [1].concat(ts.map(function (x) { return x.np || 0; })));
     h += '<div class="ev-kpis">';
-    h += kpi(esc(d.eps[ep] || "") + " · 风险比", e.hr != null ? f2(e.hr) : "—", "", e.lo != null ? "95% 区间 " + f2(e.lo) + "–" + f2(e.hi) : "区间未录", sig ? "ev-kblue" : "");
-    h += kpi(esc(d.eps[ep] || ""), (e.v != null ? fx(e.v) : "未达到") + " 对 " + fx(e.c), "月", e.v != null && e.c != null ? '<span class="ev-tok">' + sg(e.v - e.c, f1) + " 月</span>" : "");
-    h += kpi("入组", nfmt(t.np), t.np ? "例" : "", esc(t.region || "") + (t.year ? " · " + t.year + " 年读出" : ""));
-    if (v.k === "ind" && v.ind) h += kpi("和参照 " + esc(R.n) + " 比", v.g === "dir" ? (v.ind.hr < 1 ? "↓" : "↑") : f2(v.ind.hr), "", GN[v.g] + (v.ind.lo != null && v.g !== "dir" ? " · " + f2(v.ind.lo) + "–" + f2(v.ind.hi) : ""), "ev-k" + v.g);
+    if (e.hr != null) h += kpi(esc(riskName(d, ep)), (e.hr < 1 ? "降低 " : "升高 ") + Math.round(Math.abs(1 - e.hr) * 100), "%", e.lo != null ? (e.hi < 1 ? "区间不跨 1：差别站得住" : e.lo > 1 ? "区间在 1 以上" : "区间跨过 1：可能是偶然") : "区间未录", e.hi != null && e.hi < 1 ? "ev-kblue" : "", riskMeter(e));
+    if (e.v != null && e.c != null) h += kpi(esc(d.eps[ep]) + " 多出", sg(e.v - e.c, f1), "月", "试验组 " + fx(e.v) + " · 对照 " + fx(e.c), "", miniPair(e.v, e.c));
+    h += kpi("入组", nfmt(t.np), t.np ? "例" : "", (t.year ? t.year + " 年读出" : "") + (ts.length > 1 ? " · 这一格最大 " + nfmt(maxNp) : ""), "", t.np ? miniBar(t.np / maxNp, "c") : "");
+    if (v.k === "ind" && v.ind) h += kpi("和参照 " + esc(R.n) + " 比", GN[v.g], "", v.g === "dir" ? (v.ind.hr < 1 ? "方向：本试验更好" : "方向：参照更好") : (v.ind.hr < 1 ? "本试验风险低 " : "本试验风险高 ") + Math.round(Math.abs(1 - v.ind.hr) * 100) + "%", "ev-k" + v.g, gchip(v.g));
     else if (v.k === "ref") h += kpi("参照", "本试验", "", "同一格其他试验都和它比", "ev-kgold");
     h += "</div>";
-    var eps = epsIn(d, c.k).filter(function (k) { return t.ep[k]; });
+    /* 结果一眼看：每个终点两条（试验组、对照），右边是风险降低条 */
+    var keys = Object.keys(t.ep), mxT = 0, mxP = 0;
+    keys.forEach(function (k) { var x = t.ep[k]; (epUnit(d, k) === "%" ? function (m) { mxP = Math.max(mxP, m); } : function (m) { mxT = Math.max(mxT, m); })(Math.max(x.v || 0, x.c || 0)); });
+    var ebody = '<div class="ev-eps">' + keys.map(function (k) {
+      var x = t.ep[k], u = epUnit(d, k), mx = u === "%" ? (mxP || 100) : (mxT || 1);
+      var bars = x.v != null || x.c != null ? '<span class="ev-pair"><span class="ev-mb ev-mbA"><i style="width:' + ((x.v || 0) / mx * 100) + '%"></i><em>' + (x.v != null ? fx(x.v) + (u ? " " + u : "") : "未达到") + '</em></span><span class="ev-mb ev-mbC"><i style="width:' + ((x.c || 0) / mx * 100) + '%"></i><em>' + (x.c != null ? fx(x.c) + (u ? " " + u : "") : "—") + "</em></span></span>" : '<span class="ev-dim">只有 HR</span>';
+      return '<div class="ev-epr' + (k === ep ? " ev-on" : "") + '"><span class="ev-epl"' + tipAttr(x.note ? esc(x.note) : "") + ">" + esc(d.eps[k] || (k === "orr" ? "缓解率" : k)) + (x.note ? ' <i class="ev-info">i</i>' : "") + "</span>" + bars + (k === "orr" ? '<span class="ev-dim"></span>' : riskMeter(x)) + "</div>";
+    }).join("") + '</div><div class="ev-hbleg"><b class="ev-lgA">试验组</b><b class="ev-lgC">对照</b><span>风险条：越长越好，须线是 95% 区间</span></div>';
     var mini = ts.filter(function (x) { return x.ep[ep] && x.ep[ep].hr != null; }).sort(function (a, b) { return a.ep[ep].hr - b.ep[ep].hr; }).map(function (x) {
       var ee = x.ep[ep], me = x.id === t.id, s2 = ee.hi != null && ee.hi < 1;
-      return '<a class="ev-mrow' + (me ? " ev-me" : "") + '" href="' + hashFor(d.id, x.id) + '" data-t="' + x.id + '"><span>' + esc(x.n) + '</span><span class="ev-trk"><i class="ev-one" style="left:' + hx(1) + '%"></i>' + (ee.lo != null ? '<i class="ev-ci' + (s2 ? "" : " ev-ns") + '" style="left:' + hx(ee.lo) + "%;width:" + (hx(ee.hi) - hx(ee.lo)) + '%"></i>' : "") + '<i class="ev-pt' + (s2 ? "" : " ev-ns") + '" style="left:' + hx(ee.hr) + '%"></i></span><em>' + f2(ee.hr) + "</em></a>"; }).join("");
-    h += section("主要结果", "Results", '<div class="ev-two"><article class="ev-card"><div class="ev-ch"><h3>各终点</h3></div>' + epTable(d, t) +
-      (t.popnote || (t.pop || []).length ? '<p class="ev-cap">人群：' + esc(t.popnote || t.pop.join("、")) + "</p>" : "") + "</article>" +
-      '<article class="ev-card"><div class="ev-ch"><h3>在「' + esc(c.n) + "」里的位置</h3>" + (eps.length > 1 ? '<div class="ev-ctl">' + seg("dep", eps.map(function (k) { return [k, d.eps[k]]; }), ep) + "</div>" : "") + '</div><div class="ev-mini">' + mini + "</div></article></div>");
-    h += compareTable(d, c, ep, t, ts);
+      return '<a class="ev-mrow' + (me ? " ev-me" : "") + '" href="' + hashFor(d.id, x.id) + '" data-t="' + x.id + '"' + tipAttr("<b>" + esc(x.n) + "</b><br>HR " + f2(ee.hr) + (ee.lo != null ? "（" + f2(ee.lo) + "–" + f2(ee.hi) + "）" : "")) + '><span>' + esc(x.n) + '</span><span class="ev-trk"><i class="ev-one" style="left:' + hx(1) + '%"></i>' + (ee.lo != null ? '<i class="ev-ci' + (s2 ? "" : " ev-ns") + '" style="left:' + hx(ee.lo) + "%;width:" + (hx(ee.hi) - hx(ee.lo)) + '%"></i>' : "") + '<i class="ev-pt' + (s2 ? "" : " ev-ns") + '" style="left:' + hx(ee.hr) + '%"></i></span></a>'; }).join("");
+    var eps = epsIn(d, c.k).filter(function (k) { return t.ep[k]; });
+    h += section("结果一眼看", "Results at a glance", '<div class="ev-two"><article class="ev-card"><div class="ev-ch"><h3>各终点</h3></div>' + ebody + nums("看数字", epTable(d, t)) + "</article>" +
+      '<article class="ev-card"><div class="ev-ch"><h3>在「' + esc(c.n) + "」里的位置</h3>" + (eps.length > 1 ? '<div class="ev-ctl">' + seg("dep", eps.map(function (k) { return [k, d.eps[k]]; }), ep) + "</div>" : "") + '</div><div class="ev-mini">' + mini + '</div><p class="ev-cap">越靠左越好；蓝色是区间不跨 1 的。</p></article></div>');
+    /* 和其他试验比：对数轴森林图，颜色就是能不能比 */
+    var others = ts.filter(function (x) { return x.id !== t.id; });
+    if (others.length && e.hr != null) {
+      var rows = others.map(function (o) {
+        if (!o.ep[ep] || o.ep[ep].hr == null) return { l: esc(o.n), href: hashFor(d.id, o.id), id: o.id, hr: null, na: "对方缺 HR" };
+        var ind = indirect(d, c, ep, t, o), rs = rulesInd(d, c, ep, t, o, ind), g = grade(rs);
+        if (ind && ind.same) return { l: esc(o.n), href: hashFor(d.id, o.id), id: o.id, hr: null, na: "同一方案" };
+        return { l: esc(o.n), href: hashFor(d.id, o.id), id: o.id, hr: ind ? ind.hr : null, lo: ind && ind.lo, hi: ind && ind.hi, g: ind ? g : "dir", na: "没有共同对照", chip: gchip(ind ? g : "dir"),
+          t: "<b>" + esc(rxn(d, t.a)) + " 对 " + esc(rxn(d, o.a)) + "</b><br>" + (ind ? (g === "dir" ? "只看方向：" + (ind.hr < 1 ? "本试验更好" : "对方更好") : "HR " + f2(ind.hr) + (ind.lo != null ? "（" + f2(ind.lo) + "–" + f2(ind.hi) + "）" : "")) : "没有共同对照") + "<br>" + rs.map(function (x) { return (x[0] === "ok" ? "✓ " : x[0] === "warn" ? "△ " : "✗ ") + esc(x[1]); }).join("<br>") };
+      }).sort(function (a, b) { return (a.hr == null) - (b.hr == null) || (a.hr || 9) - (b.hr || 9); });
+      h += section("和同一格其他试验比", "vs other trials · " + esc(d.eps[ep]), '<article class="ev-card">' + forestList(rows) + '<div class="ev-hbleg"><span class="ev-key ev-g-ok"></span>能比<span class="ev-key ev-g-disc"></span>打折比<span class="ev-key ev-g-dir"></span>只看方向（不给大小）<span>鼠标移上去看理由</span></div></article>');
+    }
     h += notesSection(t.flags, t.saf ? [["安全性", t.saf]] : null);
     if (R && R.id !== t.id && e.hr != null) h += '<p class="ev-actions"><button type="button" class="ev-btn" data-setref="1">把它设为「' + esc(c.n) + "」的参照</button></p>";
     return h;
   }
-  function compareTable(d, c, ep, t, ts) {
-    var others = ts.filter(function (x) { return x.id !== t.id; });
-    if (!others.length || !t.ep[ep] || t.ep[ep].hr == null) return "";
-    var h = '<article class="ev-card"><table class="ev-tbl ev-cmp"><tr><th>对</th><th>HR（本试验方案 对 对方方案）</th><th>能不能比</th><th>主要理由（点开看全部）</th></tr>';
-    others.forEach(function (o) {
-      if (!o.ep[ep] || o.ep[ep].hr == null) { h += '<tr><td><a href="' + hashFor(d.id, o.id) + '" data-t="' + o.id + '">' + esc(o.n) + '</a></td><td colspan="3" class="ev-dim">对方缺 HR</td></tr>'; return; }
-      var ind = indirect(d, c, ep, t, o), rs = rulesInd(d, c, ep, t, o, ind), g = grade(rs), w = worst(rs);
-      h += '<tr><td><a href="' + hashFor(d.id, o.id) + '" data-t="' + o.id + '">' + esc(o.n) + "</a></td><td>" + (ind && ind.same ? "同一方案" : !ind ? "—" : g === "dir" ? (ind.hr < 1 ? "↓ 风险更低" : "↑ 风险更高") : "<b>" + f2(ind.hr) + "</b>" + (ind.lo != null ? "（" + f2(ind.lo) + "–" + f2(ind.hi) + "）" : "")) + "</td><td>" + gchip(g) + "</td><td><details><summary>" + esc(w ? w[1] : rs[0][1]) + "</summary>" + rulesHtml(rs) + "</details></td></tr>";
-    });
-    return section("和同一格其他试验比", "Indirect comparison · " + esc(d.eps[ep]), h + "</table></article>");
+  function epTable(d, t) {
+    return '<table class="ev-tbl"><tr><th>终点</th><th>试验组</th><th>对照</th><th>差</th><th>HR（95% 区间）</th></tr>' + Object.keys(t.ep).map(function (k) { var e = t.ep[k];
+      return "<tr><td>" + esc(d.eps[k] || (k === "orr" ? "缓解率" : k)) + (e.note ? '<small class="ev-tn">' + esc(e.note) + "</small>" : "") + "</td><td><b>" + (e.v != null ? fx(e.v) : "未达到") + "</b></td><td>" + (e.c != null ? fx(e.c) : "—") + "</td><td>" + (e.v != null && e.c != null ? sg(e.v - e.c, f1) : "—") + "</td><td>" + (e.hr != null ? "<b>" + f2(e.hr) + "</b>" + (e.lo != null ? "（" + f2(e.lo) + "–" + f2(e.hi) + "）" : "") : "—") + "</td></tr>"; }).join("") + "</table>";
   }
   function notesSection(flags, extra) {
     var items = (flags || []).map(function (f) { return esc(f); });
@@ -705,145 +823,256 @@
     if (!items.length) return "";
     return section("要留意", "Notes", '<article class="ev-card"><ul class="ev-notes">' + items.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></article>");
   }
-  function safeBars(list) {
-    var num = function (s) { var m = /([\d.]+)\s*%/.exec(s || ""); return m ? parseFloat(m[1]) : null; };
-    var mx = 0; list.forEach(function (x) { mx = Math.max(mx, num(x[1]) || 0, num(x[2]) || 0); });
-    return '<div class="ev-safe">' + list.map(function (x) {
-      var a = num(x[1]), c = num(x[2]);
-      return '<div class="ev-srow"><span>' + esc(x[0]) + '</span><span class="ev-sbars">' + (a != null ? '<span class="ev-mb ev-mbA"><i style="width:' + (a / (mx || 1) * 100) + '%"></i><em>' + esc(x[1]) + "</em></span>" : '<span class="ev-sv">' + esc(x[1]) + "</span>") +
-        (x[2] != null ? (c != null ? '<span class="ev-mb ev-mbC"><i style="width:' + (c / (mx || 1) * 100) + '%"></i><em>' + esc(x[2]) + "</em></span>" : '<span class="ev-sv ev-dim">' + esc(x[2]) + "</span>") : '<span class="ev-sv ev-dim">对照未公布</span>') + "</span></div>"; }).join("") + "</div>";
+  function pctOf(s) { var m = /(-?[\d.]+)\s*%/.exec(s || ""); return m ? parseFloat(m[1]) : null; }
+  function safeChart(list) {
+    var rows = [];
+    list.forEach(function (x) {
+      var a = pctOf(x[1]), c = pctOf(x[2]);
+      rows.push({ head: esc(x[0]) });
+      rows.push({ l: "试验组", v: a, val: esc(x[1]), cls: "a" });
+      rows.push({ l: "对照", v: c, val: x[2] == null ? "未公布" : esc(x[2]), cls: "c" });
+    });
+    return hbars(rows, { cls: "ev-hbsafe" });
   }
+
+  /* ---------- 同口径比较台 ---------- */
   function detailRow(d, r) {
     var b = bs(d);
     if (b.pop !== r.pop) { b.pop = r.pop; b.ep = null; bs(d); }
     var S = boardState(d), E = S.E, v = bval(d, r), h = "", unit = b.rd === "adj" ? E.adj : E.unit;
+    var maxV = Math.max.apply(null, [0.0001].concat(S.has.map(function (x) { return x[1].v; }))), maxN = Math.max.apply(null, [1].concat(S.has.map(function (x) { return x[0].n || 0; })));
     h += '<div class="ev-kpis">';
-    h += kpi(esc(E.n) + " · " + (b.rd === "adj" ? (E.low ? "比对照少恶化" : "扣除对照") : "较基线"), v.miss ? "—" : fx(v.v), v.miss ? "" : esc(unit), v.miss ? esc(v.miss) : (v.ci ? "95% 区间 " + fx(v.ci[0]) + " 至 " + fx(v.ci[1]) : v.kind + (v.f ? "：" + v.f : "")), r.met === false ? "ev-kbad" : "ev-kblue");
+    h += kpi(esc(E.n) + (b.rd === "adj" ? " · 对" + (r.ctrl ? "照" : "安慰剂") : " · 较基线"), v.miss ? "—" : sg(v.v).replace("+", ""), v.miss ? "" : esc(unit), v.miss ? esc(v.miss) : v.ci ? (v.ci[0] > 0 ? "区间不跨 0：差别站得住" : "区间跨过 0：可能是偶然") : "这一组里最高 " + fx(maxV), r.met === false ? "ev-kbad" : "ev-kblue", v.miss ? "" : miniBar(Math.max(0, v.v) / maxV, r.met === false ? "fail" : PH(r) === 3 ? "a" : "p2"));
     var a = r.v && r.v[b.ep] && r.v[b.ep][b.est];
-    if (a) h += kpi("试验组 对 " + (r.ctrl ? "对照" : "安慰剂"), fx(a[0]) + " 对 " + (a[1] != null ? fx(a[1]) : "—"), esc(E.unit), esc(d.ests[b.est]));
-    h += kpi("入组", nfmt(r.n), r.n ? "例" : "", "第 " + r.wk + " 周读数" + (r.reg === "cn" ? " · 中国" : ""));
-    if (S.f && S.f.id !== r.id && !v.miss && !S.fv.miss) { var rs = brules(d, r, S.f), g = grade(rs), dv = v.v - S.fv.v; h += kpi("和参照 " + esc(S.f.tn) + " 比", g === "dir" ? (dv > 0 ? "↑" : "↓") : sg(dv), g === "dir" ? "" : esc(unit), GN[g], "ev-k" + g); }
+    if (a && a[1] != null) h += kpi("药物组 对 " + (r.ctrl ? "对照" : "安慰剂"), fx(a[0]) + " · " + fx(a[1]), esc(E.unit), E.low ? "恶化越少越好" : "越多越好", "", miniPair(Math.abs(a[0]), Math.abs(a[1])));
+    h += kpi("入组", nfmt(r.n), r.n ? "例" : "", "第 " + r.wk + " 周读数", "", r.n ? miniBar(r.n / maxN, "c") : "");
+    if (S.f && S.f.id !== r.id && !v.miss && !S.fv.miss) { var rs = brules(d, r, S.f), g = grade(rs), dv = v.v - S.fv.v; h += kpi("和参照 " + esc(S.f.tn) + " 比", GN[g], "", g === "dir" ? (dv > 0 ? "方向：本试验更好" : "方向：参照更好") : (dv >= 0 ? "多 " : "少 ") + fx(Math.abs(dv)) + " " + esc(unit), "ev-k" + g, gchip(g)); }
     else if (S.f && S.f.id === r.id) h += kpi("参照", "本试验", "", "同一人群其他试验都和它比", "ev-kgold");
     h += "</div>";
-    var rowsT = "";
-    Object.keys(d.eps).forEach(function (ek) { Object.keys(d.ests).forEach(function (es) {
-      var aa = r.v && r.v[ek] && r.v[ek][es], ad = bval(d, r, es, "adj", ek), un = r.unk && r.unk[ek];
-      if (!aa && ad.miss && !un) return;
-      if (un) { if (es === Object.keys(d.ests)[0]) rowsT += "<tr><td>" + esc(d.eps[ek].n) + "</td><td>口径未写明</td><td>" + fx(un.v) + "</td><td>" + (un.pbo != null ? fx(un.pbo) : "未公布") + "</td><td>—</td><td>—</td></tr>"; return; }
-      rowsT += '<tr class="' + (es === b.est && ek === b.ep ? "ev-on" : "") + '"><td>' + esc(d.eps[ek].n) + "</td><td>" + esc(d.ests[es]) + "</td><td><b>" + (aa && aa[0] != null ? fx(aa[0]) : "未公布") + "</b></td><td>" + (aa && aa[1] != null ? fx(aa[1]) : "未公布") + "</td><td><b>" + (ad.miss ? "—" : fx(ad.v)) + "</b>" + (ad.calc ? '<small class="ev-tn">两组相减</small>' : "") + "</td><td>" + (ad.ci ? fx(ad.ci[0]) + " 至 " + fx(ad.ci[1]) : "—") + "</td></tr>";
-    }); });
-    var facts = [r.mech ? "机制：" + esc(r.mech) : "", r.ctrl ? "对照：" + esc(r.ctrl) : "", r.epdef ? "终点口径：" + esc(r.epdef) : "", r.popdef ? "人群：" + esc(r.popdef) : "", d.base && r[d.base.k] != null ? esc(d.base.n) + " " + fx(r[d.base.k]) + esc(d.base.unit || "") : ""].filter(Boolean).join(" · ");
+    /* 结果一眼看：每个终点一组条 —— 药物组、对照（较基线），和差值（带区间） */
+    var blocks = "", tableRows = "";
+    Object.keys(d.eps).forEach(function (ek) {
+      var Ek = d.eps[ek];
+      Object.keys(d.ests).forEach(function (es) {
+        var aa = r.v && r.v[ek] && r.v[ek][es], ad = bval(d, r, es, "adj", ek), un = r.unk && r.unk[ek];
+        if (!aa && ad.miss && !un) return;
+        var rows = [];
+        if (aa && aa[0] != null) rows.push({ l: "药物组", v: aa[0], cls: PH(r) === 3 ? "a" : "p2", val: fx(aa[0]) });
+        if (aa && aa[1] != null) rows.push({ l: r.ctrl ? "对照" : "安慰剂", v: aa[1], cls: "c", val: fx(aa[1]) });
+        if (un) rows.push({ l: "药物组（口径未写明）", v: un.v, cls: "c", val: fx(un.v) });
+        var diff = !ad.miss ? [{ l: Ek.low ? "少恶化" : "差值", v: ad.v, lo: ad.ci && ad.ci[0], hi: ad.ci && ad.ci[1], cls: r.met === false ? "fail" : PH(r) === 3 ? "a" : "p2", val: sg(ad.v), t: ad.ci ? "95% 区间 " + fx(ad.ci[0]) + " 至 " + fx(ad.ci[1]) : ad.kind + (ad.f ? "：" + ad.f : "") }] : [];
+        var dom = [0]; rows.concat(diff).forEach(function (q) { [q.v, q.lo, q.hi].forEach(function (z) { if (z != null && !isNaN(z)) dom.push(z); }); });
+        var sc = { max: Math.max.apply(null, dom), min: Math.min.apply(null, dom) };
+        blocks += '<div class="ev-eblk' + (ek === b.ep && es === b.est ? " ev-on" : "") + '"><p class="ev-ebt">' + esc(Ek.n) + (Object.keys(d.ests).length > 1 ? " · " + esc(d.ests[es]) : "") + "</p>" +
+          (rows.length ? '<p class="ev-ebs">较基线（' + esc(Ek.unit) + (Ek.low ? "，越短越好" : "") + "）</p>" + hbars(rows, sc) : "") +
+          (diff.length ? '<p class="ev-ebs">' + (Ek.low ? "比对照少恶化" : "比对照多") + "（" + esc(Ek.adj) + "，须线是 95% 区间；和上面同一把尺）</p>" + hbars(diff, { cls: "ev-hbdiff", max: sc.max, min: sc.min }) : "") + "</div>";
+        tableRows += "<tr><td>" + esc(Ek.n) + "</td><td>" + esc(d.ests[es]) + "</td><td>" + (aa && aa[0] != null ? fx(aa[0]) : un ? fx(un.v) : "—") + "</td><td>" + (aa && aa[1] != null ? fx(aa[1]) : "—") + "</td><td>" + (ad.miss ? "—" : fx(ad.v)) + "</td><td>" + (ad.ci ? fx(ad.ci[0]) + " 至 " + fx(ad.ci[1]) : "—") + "</td></tr>";
+      });
+    });
     var list = S.has.slice().sort(function (x, y) { return y[1].v - x[1].v; });
-    var vals = list.map(function (x) { return x[1].v; }), mx = Math.max.apply(null, [E.max].concat(vals)), mn = Math.min.apply(null, [0].concat(vals));
-    var mini = list.map(function (x) {
-      var me = x[0].id === r.id, p0 = (Math.min(0, x[1].v) - mn) / (mx - mn || 1) * 100, p1 = (Math.max(0, x[1].v) - mn) / (mx - mn || 1) * 100;
-      return '<a class="ev-mrow' + (me ? " ev-me" : "") + '" href="' + hashFor(d.id, x[0].id) + '" data-t="' + x[0].id + '"><span>' + esc(x[0].tn) + '</span><span class="ev-btrk"><i class="ev-bar ev-p' + PH(x[0]) + (x[0].met === false ? " ev-fail" : "") + '" style="left:' + p0 + "%;width:" + Math.max(0.6, p1 - p0) + '%"></i></span><em>' + fx(x[1].v) + "</em></a>"; }).join("");
-    h += section("主要结果", "Results", '<div class="ev-two"><article class="ev-card"><div class="ev-ch"><h3>全部终点与口径</h3></div><table class="ev-tbl"><tr><th>终点</th><th>口径</th><th>试验组</th><th>' + (r.ctrl ? "对照" : "安慰剂") + "</th><th>差值</th><th>95% 区间</th></tr>" + rowsT + "</table>" +
-      ((r.more || []).length ? '<table class="ev-tbl ev-more">' + r.more.map(function (m) { return "<tr><td>" + esc(m[0]) + "</td><td>" + esc(m[1]) + "</td></tr>"; }).join("") + "</table>" : "") + (facts ? '<p class="ev-cap">' + facts + "</p>" : "") + "</article>" +
-      '<article class="ev-card"><div class="ev-ch"><h3>在「' + esc(d.pops[r.pop]) + "」里的位置 · " + esc(E.n) + '</h3></div><div class="ev-mini">' + mini + "</div></article></div>");
+    var dupe = {}; list.forEach(function (x) { dupe[x[0].tn] = (dupe[x[0].tn] || 0) + 1; });
+    var posRows = list.map(function (x) { return { l: esc(x[0].tn) + (dupe[x[0].tn] > 1 ? "<small>" + esc(x[0].sn || x[0].dn) + "</small>" : ""), v: x[1].v, lo: x[1].ci && x[1].ci[0], hi: x[1].ci && x[1].ci[1], cls: x[0].met === false ? "fail" : PH(x[0]) === 3 ? "a" : "p2", me: x[0].id === r.id, href: hashFor(d.id, x[0].id), id: x[0].id, val: fx(x[1].v), t: "<b>" + esc(x[0].dn) + "</b><br>" + esc(x[0].tn) + " · 第 " + x[0].wk + " 周" }; });
+    var facts = [r.mech ? "机制：" + esc(r.mech) : "", r.ctrl ? "对照：" + esc(r.ctrl) : "", r.epdef ? "终点口径：" + esc(r.epdef) : "", r.popdef ? "人群：" + esc(r.popdef) : ""].filter(Boolean).join(" · ");
+    h += section("结果一眼看", "Results at a glance", '<div class="ev-two"><article class="ev-card"><div class="ev-ch"><h3>两组怎么变的</h3><span class="ev-lg"><b class="ev-lgA">药物组</b><b class="ev-lgC">对照</b></span></div>' + blocks +
+      (facts ? '<p class="ev-cap">' + facts + "</p>" : "") + nums("看数字", '<table class="ev-tbl"><tr><th>终点</th><th>口径</th><th>药物组</th><th>对照</th><th>差值</th><th>95% 区间</th></tr>' + tableRows + "</table>" + ((r.more || []).length ? '<table class="ev-tbl ev-more">' + r.more.map(function (m) { return "<tr><td>" + esc(m[0]) + "</td><td>" + esc(m[1]) + "</td></tr>"; }).join("") + "</table>" : "")) + "</article>" +
+      '<article class="ev-card"><div class="ev-ch"><h3>在「' + esc(d.pops[r.pop]) + "」里排第 " + (list.findIndex(function (x) { return x[0].id === r.id; }) + 1 || "—") + " · " + esc(E.n) + "</h3></div>" + hbars(posRows, { cls: "ev-hbpos" }) + '<p class="ev-cap">蓝色 III 期，橙色 II 期及更早，斜纹是未达主要终点。</p></article></div>');
     var others = S.has.filter(function (x) { return x[0].id !== r.id; });
     if (others.length && !v.miss) {
-      h += section("和同一人群其他试验比", "Cross-trial", '<article class="ev-card"><table class="ev-tbl ev-cmp"><tr><th>对</th><th>差（本试验 − 对方）</th><th>能不能比</th><th>主要理由（点开看全部）</th></tr>' + others.map(function (x) {
-        var rs = brules(d, r, x[0]), g = grade(rs), w = worst(rs), dv = v.v - x[1].v;
-        return '<tr><td><a href="' + hashFor(d.id, x[0].id) + '" data-t="' + x[0].id + '">' + esc(x[0].tn) + '</a><small class="ev-tn">' + esc(x[0].dn) + "</small></td><td>" + (g === "dir" ? (dv > 0 ? "↑ 好于对方" : "↓ 不如对方") : "<b>" + sg(dv) + "</b>") + "</td><td>" + gchip(g) + "</td><td><details><summary>" + esc(w ? w[1] : rs[0][1]) + "</summary>" + rulesHtml(rs) + "</details></td></tr>"; }).join("") + "</table></article>");
+      var rows2 = others.map(function (x) {
+        var rs = brules(d, r, x[0]), g = grade(rs), dv = v.v - x[1].v;
+        return { l: esc(x[0].tn) + '<small>' + esc(x[0].sn || "") + "</small>", v: dv, g: g, val: sg(dv), href: hashFor(d.id, x[0].id), id: x[0].id, chip: gchip(g),
+          t: "<b>本试验 " + (g === "dir" ? (dv > 0 ? "方向上更好" : "方向上更差") : (dv >= 0 ? "多 " : "少 ") + fx(Math.abs(dv)) + " " + esc(unit)) + "</b><br>" + rs.map(function (z) { return (z[0] === "ok" ? "✓ " : z[0] === "warn" ? "△ " : "✗ ") + esc(z[1]); }).join("<br>") };
+      }).sort(function (a2, b2) { return b2.v - a2.v; });
+      h += section("和同一人群其他试验比", "vs other trials", '<article class="ev-card">' + divBars(rows2) + '<div class="ev-hbleg"><span class="ev-key ev-g-ok"></span>能比<span class="ev-key ev-g-disc"></span>打折比<span class="ev-key ev-g-dir"></span>只看方向<span>条越长差得越多；鼠标移上去看理由</span></div></article>');
     }
-    if ((r.safe || []).length) h += section("安全性", "Safety", '<article class="ev-card"><div class="ev-ch"><h3>论文或公告里的不良事件</h3><span class="ev-lg"><b class="ev-lgA">试验组</b><b class="ev-lgC">对照</b></span></div>' + safeBars(r.safe) + "</article>");
+    if ((r.safe || []).length) h += section("安全性", "Safety", '<article class="ev-card"><div class="ev-ch"><h3>论文或公告里的不良事件</h3><span class="ev-lg"><b class="ev-lgA">试验组</b><b class="ev-lgC">对照</b></span></div>' + safeChart(r.safe) + "</article>");
     var ln = find(d.links || [], function (l) { return l.indexOf(r.id) >= 0; }), extra = [];
-    if (ln) { var o = find(d.rows, function (x) { return x.id === (ln[0] === r.id ? ln[1] : ln[0]); }); extra.push([r.layer === "clue" ? "后来的 III 期" : "早先的 II 期", o.tn + " · " + o.dn]); }
+    if (ln) { var o2 = find(d.rows, function (x) { return x.id === (ln[0] === r.id ? ln[1] : ln[0]); }); extra.push([r.layer === "clue" ? "后来的 III 期" : "早先的 II 期", o2.tn + " · " + o2.dn]); }
     h += notesSection(r.notes, extra);
     if (S.f && S.f.id !== r.id && !v.miss) h += '<p class="ev-actions"><button type="button" class="ev-btn" data-setref="1">把它设为「' + esc(d.pops[r.pop]) + "」的参照</button></p>";
     return h;
   }
   function detailH2h(d, x) {
-    var ek = Object.keys(x.v)[0], es = Object.keys(x.v[ek])[0], a = x.v[ek][es], h = '<div class="ev-kpis">';
-    h += kpi(esc(d.eps[ek].n) + " · " + esc(d.ests[es]), fx(a[0]) + " 对 " + fx(a[1]), esc(d.eps[ek].unit), esc(x.sa) + " 对 " + esc(x.sb), "ev-kblue");
-    h += kpi("组间差", sg(a[0] - a[1]), esc(d.eps[ek].unit), "同一试验内直接比", "ev-kok");
-    h += kpi("入组", nfmt(x.n), x.n ? "例" : "", "第 " + x.wk + " 周");
-    h += "</div>";
-    var rowsT = Object.keys(x.v).map(function (k) { return Object.keys(x.v[k]).map(function (s) { var p = x.v[k][s]; return "<tr><td>" + esc(d.eps[k].n) + "</td><td>" + esc(d.ests[s]) + "</td><td><b>" + fx(p[0]) + "</b></td><td>" + fx(p[1]) + "</td><td><b>" + sg(p[0] - p[1]) + "</b></td></tr>"; }).join(""); }).join("");
-    return h + section("结果", "Results", '<article class="ev-card"><table class="ev-tbl"><tr><th>终点</th><th>口径</th><th>' + esc(x.sa) + "</th><th>" + esc(x.sb) + "</th><th>差</th></tr>" + rowsT + "</table>" + (x.res ? '<p class="ev-cap">' + esc(x.res) + "</p>" : "") + "</article>");
+    var h = "", blocks = "";
+    Object.keys(x.v).forEach(function (k) { Object.keys(x.v[k]).forEach(function (s) {
+      var p = x.v[k][s];
+      blocks += '<div class="ev-eblk"><p class="ev-ebt">' + esc(d.eps[k].n) + " · " + esc(d.ests[s]) + "（" + esc(d.eps[k].unit) + "）</p>" + hbars([{ l: esc(x.sa), v: p[0], cls: "h2", val: fx(p[0]) }, { l: esc(x.sb), v: p[1], cls: "c", val: fx(p[1]) }]) + "</div>";
+    }); });
+    var ek = Object.keys(x.v)[0], es = Object.keys(x.v[ek])[0], a = x.v[ek][es];
+    h += '<div class="ev-kpis">' + kpi("组间差 · " + esc(d.eps[ek].n), sg(a[0] - a[1]).replace("+", ""), esc(d.eps[ek].unit), esc(x.sa) + " 多", "ev-kok", miniPair(a[0], a[1])) + kpi("入组", nfmt(x.n), x.n ? "例" : "", "第 " + x.wk + " 周 · 同一试验内直接比") + "</div>";
+    return h + section("结果一眼看", "Results at a glance", '<article class="ev-card">' + blocks + (x.res ? '<p class="ev-cap">' + esc(x.res) + "</p>" : "") + "</article>");
   }
+
+  /* ---------- 在跑的 III 期、单臂线索 ---------- */
   function detailPend(d, t, c) {
     var fb = Object.keys(d.feeds || {}).filter(function (k) { return d.feeds[k][0] === t.id; }), W = c && c.water, h = '<div class="ev-kpis">';
     h += kpi("状态", t.st === "plan" ? "已宣布" : "在跑", "", t.start ? (t.st === "plan" ? "宣布 " : "开始 ") + ym(t.start) : "");
     h += kpi("对照", esc(t.ctrl || "未录"), "", W && !W.clue && /NALIRIFOX/.test(W.by) && /NALIRIFOX/.test(t.ctrl || "") ? "就是水位方案：读出后可以直接改写水位" : W ? "不是水位方案：读出后仍是间接比较" : "");
     h += kpi("喂进来的线索", fb.length, "条", fb.length ? "" : "没有录到对应的早期线索");
     h += "</div>";
-    if (fb.length) h += section("喂进来的线索", "Feeding signals", '<div class="ev-pgrid">' + fb.map(function (k) { var x = find(d.clues, function (y) { return y.id === k; }); return x ? '<a class="ev-pc" href="' + hashFor(d.id, x.id) + '" data-t="' + x.id + '"><b>' + esc(x.n) + "</b><span>" + esc(x.co) + "</span>" + (d.feeds[k][1] ? "<em>跨线</em>" : "") + "</a>" : ""; }).join("") + "</div>");
+    if (fb.length && W) {
+      var rows = fb.map(function (k) { var x = find(d.clues, function (y) { return y.id === k; }); if (!x) return null; var cx = find(cluesIn(d, c.k), function (y) { return y.t.id === k; }) || { r: x.reads[x.reads.length - 1] }; var o = orrOf(cx.r);
+        return { l: esc(x.s || x.n), v: o ? o.v : null, lo: o && o.lo, hi: o && o.hi, cls: "p2", href: hashFor(d.id, x.id), id: x.id, val: o ? fx(o.v) + "%" : "—", t: esc(x.n) + "<br>" + (cx.r.n || "—") + " 例" }; }).filter(Boolean);
+      h += section("喂进来的线索", "Feeding signals", '<article class="ev-card"><div class="ev-ch"><h3>缓解率 · 竖线是水位 ' + fx(W.orr) + "%</h3></div>" + hbars(rows, { ref: W.orr, max: 100 }) + "</article>");
+    }
     h += notesSection(t.tags, (t.ev || []).map(function (e) { return [ym(e[0]), e[2]]; }));
     return h;
   }
   function detailClue(d, t, c) {
     var cx = c ? find(cluesIn(d, c.k), function (y) { return y.t.id === t.id; }) : null, h = '<div class="ev-kpis">';
-    var last = cx ? cx.r : t.reads[t.reads.length - 1], o = orrOf(last);
-    if (o) h += kpi("缓解率（最新读出）", fx(o.v), "%", (last.n || "—") + " 例" + (o.lo != null ? " · 95% 区间 " + f1(o.lo) + "–" + f1(o.hi) + (o.est ? "（推算）" : "") : ""), "ev-kblue");
-    if (c && c.water && o) { var v = verdict(o.v, last.n, c.water.orr, c.water.clue ? "参照" : "水位"); h += kpi("对" + (c.water.clue ? "参照 " : "水位 ") + fx(c.water.orr) + "%", v.s, "", esc(v.d), v.t === "up" ? "ev-kok" : ""); }
+    var last = cx ? cx.r : t.reads[t.reads.length - 1], o = orrOf(last), W = c && c.water;
+    if (o) h += kpi("缓解率（最新读出）", fx(o.v), "%", (last.n || "—") + " 例" + (W ? " · 竖线是" + (W.clue ? "参照" : "水位") : ""), "ev-kblue", miniRef(o.v, W && W.orr));
+    if (W && o) { var v = verdict(o.v, last.n, W.orr, W.clue ? "参照" : "水位"); h += kpi("和" + (W.clue ? "参照" : "水位") + "比", v.s, "", o.lo != null ? "须线是 95% 区间，" + (o.lo > W.orr ? "整段在竖线右边" : o.hi < W.orr ? "整段在竖线左边" : "跨过了竖线") : "", v.t === "up" ? "ev-kok" : "", miniCI(o.lo, o.hi, o.v, W.orr)); }
     h += kpi("读出次数", t.reads.length, "次", esc(t.region || ""));
     h += "</div>";
-    h += section("全部读出", "Readouts", '<article class="ev-card"><table class="ev-tbl"><tr><th>时间</th><th>例数</th><th>结果</th><th>说明</th></tr>' + t.reads.slice().sort(function (a, b) { return a.t - b.t; }).map(function (r) {
-      var p = [], ee = r.ep || {}; if (ee.orr) { var oo = orrOf(r); p.push("缓解率 <b>" + fx(ee.orr.v) + "%</b>" + (oo && oo.lo != null ? "（" + f1(oo.lo) + "–" + f1(oo.hi) + "）" : "")); }
-      if (ee.pfs) p.push("PFS " + fx(ee.pfs.v) + " 月"); if (ee.os) p.push("OS " + fx(ee.os.v) + " 月");
-      return "<tr><td>" + ym(r.t) + "</td><td>" + (r.n || "—") + "</td><td>" + p.join("；") + "</td><td>" + esc(r.note || "") + "</td></tr>"; }).join("") + "</table></article>");
-    if (cx && c.water) { var rs = rulesClue(d, c, t, cx.r); h += section("能不能和" + (c.water.clue ? "参照" : "水位") + "比", "Comparability", '<article class="ev-card">' + (c.water.refId === t.id ? "" : "<p>" + gchip(grade(rs)) + "</p>") + rulesHtml(rs) + "</article>"); }
+    h += section("缓解率怎么变的", "Readouts over time", '<article class="ev-card"><div class="ev-cluechart" data-cluechart="1"></div><div class="ev-hbleg"><span>点的大小是例数，须线是 95% 区间' + (W ? "，虚线是" + (W.clue ? "参照 " : "水位 ") + fx(W.orr) + "%" : "") + "</span></div>" +
+      nums("看数字", '<table class="ev-tbl"><tr><th>时间</th><th>例数</th><th>结果</th><th>说明</th></tr>' + t.reads.slice().sort(function (a, b) { return a.t - b.t; }).map(function (r) {
+        var p = [], ee = r.ep || {}; if (ee.orr) { var oo = orrOf(r); p.push("缓解率 <b>" + fx(ee.orr.v) + "%</b>" + (oo && oo.lo != null ? "（" + f1(oo.lo) + "–" + f1(oo.hi) + "）" : "")); }
+        if (ee.pfs) p.push("PFS " + fx(ee.pfs.v) + " 月"); if (ee.os) p.push("OS " + fx(ee.os.v) + " 月");
+        return "<tr><td>" + ym(r.t) + "</td><td>" + (r.n || "—") + "</td><td>" + p.join("；") + "</td><td>" + esc(r.note || "") + "</td></tr>"; }).join("") + "</table>") + "</article>");
+    if (cx && W) { var rs = rulesClue(d, c, t, cx.r); h += section("能不能和" + (W.clue ? "参照" : "水位") + "比", "Comparability", '<article class="ev-card">' + (W.refId === t.id ? "" : "<p>" + gchip(grade(rs)) + "</p>") + rulesHtml(rs) + "</article>"); }
     var f = (d.feeds || {})[t.id], p2 = f && find((d.pend || []).concat(d.trials || []), function (y) { return y.id === f[0]; });
     var extra = [["它喂给哪个 III 期", p2 ? p2.n + (f[1] ? "（跨线）" : "") : "孤立线索：没有录到对应的 III 期"]];
     if (t.saf) extra.push(["安全性", t.saf]);
     h += notesSection(t.tags, extra);
     return h;
   }
-  /* 登记快照（ClinicalTrials.gov） */
+  function clueChart(box, d, t, c) {
+    var W = c && c.water, Wd = box.clientWidth, Hh = box.clientHeight; if (!Wd) return;
+    var reads = t.reads.filter(function (r) { return r.ep && r.ep.orr; }).slice().sort(function (a, b) { return a.t - b.t; });
+    if (!reads.length) { box.innerHTML = '<p class="ev-cap">没有缓解率读出。</p>'; return; }
+    var t0 = reads[0].t - 0.25, t1 = reads[reads.length - 1].t + 0.25;
+    var ymax = 100, mg = { l: 40, r: 16, t: 14, b: 30 };
+    var X = function (v) { return mg.l + (v - t0) / (t1 - t0) * (Wd - mg.l - mg.r); }, Y = function (v) { return mg.t + (ymax - v) / ymax * (Hh - mg.t - mg.b); };
+    var h = "";
+    [0, 25, 50, 75, 100].forEach(function (v) { h += '<line x1="' + mg.l + '" x2="' + (Wd - mg.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="ev-grid"/><text class="ev-ax" x="' + (mg.l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + "%</text>"; });
+    reads.forEach(function (r) { h += '<text class="ev-ax" x="' + X(r.t) + '" y="' + (Hh - 8) + '" text-anchor="middle">' + ym(r.t) + "</text>"; });
+    if (W) h += '<line x1="' + mg.l + '" x2="' + (Wd - mg.r) + '" y1="' + Y(W.orr) + '" y2="' + Y(W.orr) + '" class="ev-wline ev-dash"/><text x="' + (Wd - mg.r - 2) + '" y="' + (Y(W.orr) - 6) + '" text-anchor="end" class="ev-wlab">' + (W.clue ? "参照 " : "水位 ") + fx(W.orr) + "%</text>";
+    var pts = reads.map(function (r) { var o = orrOf(r); return { r: r, o: o, cx: X(r.t), cy: Y(o.v), rad: Math.max(5, Math.min(14, Math.sqrt(r.n || 9) * 1.3)) }; });
+    h += '<path d="' + pts.map(function (p, i) { return (i ? "L" : "M") + p.cx + "," + p.cy; }).join("") + '" class="ev-arrow" />';
+    pts.forEach(function (p) {
+      if (p.o.lo != null) h += '<line x1="' + p.cx + '" x2="' + p.cx + '" y1="' + Y(p.o.lo) + '" y2="' + Y(p.o.hi) + '" class="ev-cline' + (p.o.est ? " ev-dash" : "") + '"/>';
+      h += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + p.rad + '" class="ev-fdot"/><text x="' + p.cx + '" y="' + (Math.min(p.cy - p.rad, p.o.hi != null ? Y(p.o.hi) : p.cy) - 8) + '" text-anchor="middle" class="ev-clab">' + fx(p.o.v) + "% · " + (p.r.n || "?") + " 例</text>";
+    });
+    box.innerHTML = '<svg role="img" aria-label="缓解率随时间">' + h + "</svg>";
+  }
+
+  /* ---------- 登记快照（ClinicalTrials.gov）：设计画成时间轴和分组条，结果画成条形图 ---------- */
   var MASK = { NONE: "开放标签", SINGLE: "单盲", DOUBLE: "双盲", TRIPLE: "三盲", QUADRUPLE: "四盲" };
   var STATUS = { COMPLETED: "已完成", ACTIVE_NOT_RECRUITING: "在随访，不再入组", RECRUITING: "正在入组", NOT_YET_RECRUITING: "尚未入组", TERMINATED: "提前终止", WITHDRAWN: "撤回", SUSPENDED: "暂停", ENROLLING_BY_INVITATION: "邀请入组", UNKNOWN: "状态不明" };
   var PHASE = { PHASE1: "I 期", PHASE2: "II 期", PHASE3: "III 期", PHASE4: "IV 期", EARLY_PHASE1: "早期 I 期", NA: "不适用" };
   var ARM = { EXPERIMENTAL: "试验组", ACTIVE_COMPARATOR: "阳性对照", PLACEBO_COMPARATOR: "安慰剂对照", NO_INTERVENTION: "不干预", OTHER: "其他", SHAM_COMPARATOR: "假手术对照" };
+  function gShort(s) { s = String(s || "").replace(/\s*\b(Arm|Group|Cohort)\b\s*$/i, "").replace(/\s+/g, " ").trim(); return s.length > 30 ? s.slice(0, 29) + "…" : s; }
+  var CTRL = { PLACEBO_COMPARATOR: 1, ACTIVE_COMPARATOR: 1, SHAM_COMPARATOR: 1, NO_INTERVENTION: 1 }, ARMS = [];
+  function normT(x) { return String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+  function isCtrl(title) {
+    if (/placebo|sham|vehicle/i.test(title)) return true;
+    var n = normT(String(title).replace(/\b(arm|group|cohort)\b/ig, "")), best = null, bs = 0;
+    ARMS.forEach(function (x) {
+      [x.label, x.desc].concat((x.iv || []).map(function (v) { return String(v).replace(/^[A-Za-z ]+:\s*/, ""); })).forEach(function (c) {
+        var m = normT(c), sc = 0; if (!m || !n) return;
+        if (m === n) sc = 100 + m.length; else if (m.length > 5 && n.indexOf(m) >= 0) sc = m.length; else if (n.length > 5 && m.indexOf(n) >= 0) sc = n.length;
+        if (sc > bs) { bs = sc; best = x; }
+      });
+    });
+    return !!(best && CTRL[best.type]);
+  }
+  function gCls(title, i, groups) {
+    if (isCtrl(title)) return "c";
+    var k = groups ? groups.slice(0, i).filter(function (g) { return !isCtrl(g.t) && !/total/i.test(g.t); }).length : i;
+    return k === 0 ? "a" : ["g3", "g4", "g5", "g6"][(k - 1) % 4];
+  }
+  function num(v) { var x = parseFloat(String(v == null ? "" : v).replace(/,/g, "")); return isNaN(x) ? null : x; }
+  function ymd(s) { if (!s) return null; var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s); return m ? +m[1] + (+m[2] - 1) / 12 + ((m[3] ? +m[3] : 15) - 1) / 365 : null; }
+  function regOutcome(o) {
+    var groups = o.groups || [], rows = [], allNum = true;
+    (o.classes || []).forEach(function (cl) { (cl.cats || []).forEach(function (ct) {
+      var label = [cl.t, ct.t].filter(Boolean).join(" · ");
+      if (label || (o.classes.length > 1 || (cl.cats || []).length > 1)) rows.push({ head: esc(label || "") });
+      groups.forEach(function (g, i) {
+        var m = find(ct.v, function (x) { return x.g === g.id; }); if (!m) return;
+        var v = num(m.v), lo = num(m.lo), hi = num(m.hi);
+        if (v == null) allNum = false;
+        rows.push({ l: esc(gShort(g.t)), v: v, lo: lo, hi: hi, cls: gCls(g.t, i, groups), val: esc(m.v) + (m.sp != null && m.sp !== "" ? "<small> ±" + esc(m.sp) + "</small>" : ""), t: esc(g.t) + (lo != null ? "<br>95% 区间 " + esc(m.lo) + "–" + esc(m.hi) : "") });
+      });
+    }); });
+    var an = (o.an || []).filter(function (a) { return a.v != null || a.p != null; }).slice(0, 2).map(function (a) {
+      var isHr = /hazard|odds|risk ratio/i.test(a.param || ""), hv = num(a.v), name = esc((a.param || "").replace(/\s*\(.*\)/, ""));
+      if (!isHr && hv != null) return '<div class="ev-an2"><p class="ev-ebs">' + name + (a.p ? " · p " + esc(a.p) : "") + "（须线是 95% 区间）</p>" + hbars([{ l: "组间差", v: hv, lo: num(a.lo), hi: num(a.hi), cls: "a", val: esc(a.v) }], { cls: "ev-hbdiff" }) + "</div>";
+      return '<p class="ev-an">' + (isHr && hv != null ? riskMeter({ hr: hv, lo: num(a.lo), hi: num(a.hi) }) + " " : "") + name + " <b>" + esc(a.v == null ? "" : a.v) + "</b>" + (a.lo != null ? "（" + esc(a.lo) + "–" + esc(a.hi) + "）" : "") + (a.p ? " · p " + esc(a.p) : "") + "</p>";
+    }).join("");
+    var head = '<p class="ev-rot"><i class="' + (o.type === "PRIMARY" ? "ev-tpri" : "ev-tsec") + '">' + (o.type === "PRIMARY" ? "主要" : "次要") + '</i><span class="ev-en">' + esc(o.t) + "</span>" + (o.unit ? ' <small class="ev-en">· ' + esc(o.unit) + "</small>" : "") + "</p>";
+    var chart = allNum && rows.some(function (r) { return r.v != null; }) ? hbars(rows.slice(0, 28), { cls: "ev-hbreg" }) : "";
+    var tbl = '<div class="ev-scroll"><table class="ev-tbl"><tr><th></th>' + groups.map(function (g) { return '<th class="ev-en">' + esc(g.t) + "</th>"; }).join("") + "</tr>" +
+      (o.classes || []).map(function (cl) { return (cl.cats || []).map(function (ct) { return '<tr><td class="ev-en">' + esc([cl.t, ct.t].filter(Boolean).join(" · ")) + "</td>" + groups.map(function (g) { var m = find(ct.v, function (x) { return x.g === g.id; }); return "<td>" + (m ? esc(m.v) + (m.lo != null ? "<small>（" + esc(m.lo) + "–" + esc(m.hi) + "）</small>" : "") : "") + "</td>"; }).join("") + "</tr>"; }).join(""); }).join("") + "</table></div>";
+    return '<div class="ev-rout">' + head + (chart || tbl) + an + (chart ? nums("看数字", tbl) : "") + "</div>";
+  }
   function regHtml(R) {
     if (!R || R.err || !R.data) return '<p class="ev-cap">登记快照读不到。</p>';
-    var s = R.data, h = "";
-    var facts = [["登记号", '<a href="https://clinicaltrials.gov/study/' + esc(s.nct) + '" target="_blank" rel="noopener">' + esc(s.nct) + "</a>"], ["申办方", esc(s.sponsor) + (s.collab && s.collab.length ? "<small> · 合作 " + esc(s.collab.join("、")) + "</small>" : "")],
-      ["状态", esc(STATUS[s.status] || s.status) + (s.why_stopped ? "<small>（" + esc(s.why_stopped) + "）</small>" : "")], ["期别", (s.phases || []).map(function (p) { return PHASE[p] || p; }).join(" / ")],
-      ["设计", [s.allocation === "RANDOMIZED" ? "随机" : s.allocation === "NON_RANDOMIZED" ? "非随机" : "", MASK[s.masking] || "", s.model === "PARALLEL" ? "平行分组" : s.model === "SINGLE_GROUP" ? "单组" : s.model === "SEQUENTIAL" ? "序贯" : ""].filter(Boolean).join(" · ")],
-      ["入组", nfmt(s.enroll) + " 例" + (s.enroll_type === "ESTIMATED" ? "（计划）" : "")], ["开始", esc(s.start || "—")], ["主要终点完成", esc(s.pc || "—")],
-      ["地区", s.countries && s.countries.length ? esc(s.countries.slice(0, 5).map(function (c) { return c[0]; }).join("、")) + (s.countries.length > 5 ? " 等 " + s.countries.length + " 个" : "") + "<small> · " + s.sites + " 个中心</small>" : "—"],
-      ["登记更新", esc(s.updated || "—") + (s.results_posted ? "<small> · 结果上传 " + esc(s.results_posted) + "</small>" : "")]];
-    h += '<div class="ev-two"><article class="ev-card"><div class="ev-ch"><h3>设计</h3></div><dl class="ev-facts">' + facts.map(function (f) { return "<dt>" + f[0] + "</dt><dd>" + f[1] + "</dd>"; }).join("") + "</dl></article>";
-    h += '<article class="ev-card"><div class="ev-ch"><h3>分组与终点</h3></div><ul class="ev-arms">' + (s.arms || []).map(function (a) { return "<li><b>" + esc(a.label) + "</b>" + (a.type ? '<small class="ev-tn">' + esc(ARM[a.type] || a.type) + "</small>" : "") + (a.desc ? '<details><summary>给药方案</summary><p class="ev-en">' + esc(a.desc) + "</p></details>" : "") + "</li>"; }).join("") + "</ul>" +
-      '<p class="ev-sub2">主要终点</p><ul class="ev-notes ev-en">' + (s.primary || []).map(function (o) { return "<li>" + esc(o.m) + (o.t ? " <small>· " + esc(o.t) + "</small>" : "") + "</li>"; }).join("") + "</ul>" +
-      ((s.secondary || []).length ? '<details><summary>次要终点 ' + s.secondary.length + ' 个</summary><ul class="ev-notes ev-en">' + s.secondary.map(function (o) { return "<li>" + esc(o.m) + "</li>"; }).join("") + "</ul></details>" : "") +
-      (s.criteria ? '<details><summary>入排标准（原文）</summary><pre class="ev-crit">' + esc(s.criteria) + "</pre></details>" : "") + "</article></div>";
-    var res = s.results;
-    if (res) {
-      var gname = function (groups, id) { var g = find(groups || [], function (x) { return x.id === id; }); return g ? g.t : id; };
-      var outs = (res.outcomes || []).filter(function (o) { return o.type === "PRIMARY"; }).concat((res.outcomes || []).filter(function (o) { return o.type !== "PRIMARY"; }).slice(0, 3));
-      if (outs.length) {
-        h += '<article class="ev-card ev-regres"><div class="ev-ch"><h3>登记库里的结果</h3><span class="ev-cap">申办方上传到 ClinicalTrials.gov 的数，数据截止日可能和论文不同</span></div>';
-        outs.forEach(function (o) {
-          var groups = o.groups || [];
-          h += '<div class="ev-rout"><p class="ev-en"><i class="' + (o.type === "PRIMARY" ? "ev-tpri" : "ev-tsec") + '">' + (o.type === "PRIMARY" ? "主要" : "次要") + "</i>" + esc(o.t) + (o.tf ? " <small>· " + esc(o.tf) + "</small>" : "") + '</p><div class="ev-scroll"><table class="ev-tbl"><tr><th></th>' + groups.map(function (g) { return '<th class="ev-en">' + esc(g.t) + "</th>"; }).join("") + "</tr>";
-          if (o.n && o.n.length) h += '<tr><td class="ev-dim">分析人数</td>' + groups.map(function (g) { var c = find(o.n, function (x) { return x.g === g.id; }); return "<td>" + (c ? esc(c.v) : "") + "</td>"; }).join("") + "</tr>";
-          (o.classes || []).forEach(function (cl) { (cl.cats || []).forEach(function (ct) {
-            h += '<tr><td class="ev-en">' + esc([cl.t, ct.t].filter(Boolean).join(" · ") || (o.unit || "")) + "</td>" + groups.map(function (g) { var m = find(ct.v, function (x) { return x.g === g.id; }); return "<td>" + (m ? "<b>" + esc(m.v) + "</b>" + (m.lo != null ? "<small>（" + esc(m.lo) + "–" + esc(m.hi) + "）</small>" : m.sp != null ? "<small>±" + esc(m.sp) + "</small>" : "") : "") + "</td>"; }).join("") + "</tr>";
-          }); });
-          h += "</table></div>";
-          (o.an || []).slice(0, 2).forEach(function (a) { if (a.v == null && a.p == null) return; h += '<p class="ev-an">' + esc((a.g || []).map(function (id) { return gname(groups, id); }).join(" 对 ")) + "：" + (a.param ? esc(a.param) + " " : "") + "<b>" + esc(a.v == null ? "" : a.v) + "</b>" + (a.lo != null ? "（" + esc(a.ci || 95) + "% 区间 " + esc(a.lo) + "–" + esc(a.hi) + "）" : "") + (a.p ? " · p " + esc(a.p) : "") + "</p>"; });
-          h += "</div>";
-        });
-        h += "</article>";
-      }
-      if (res.ae && res.ae.groups && res.ae.groups.length) {
-        var pct = function (x) { return x && x[1] ? x[0] / x[1] * 100 : null; };
-        var rowsA = [["严重不良事件", "serious"], ["死亡", "death"], ["其他不良事件（≥ " + (res.ae.threshold || 5) + "%）", "other"]];
-        h += '<article class="ev-card"><div class="ev-ch"><h3>登记库里的不良事件</h3><span class="ev-cap ev-en">' + esc(res.ae.tf || "") + '</span></div><div class="ev-scroll"><table class="ev-tbl"><tr><th></th>' + res.ae.groups.map(function (g) { return '<th class="ev-en">' + esc(g.t) + "</th>"; }).join("") + "</tr>" +
-          rowsA.map(function (ra) { return "<tr><td>" + ra[0] + "</td>" + res.ae.groups.map(function (g) { var x = g[ra[1]], p = pct(x); return "<td>" + (x && x[0] != null ? "<b>" + (p != null ? f1(p) + "%" : "") + "</b><small> " + x[0] + "/" + x[1] + "</small>" : "—") + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div>" +
-          ((res.ae.serious || []).length ? '<details><summary>最常见的严重不良事件</summary><div class="ev-scroll"><table class="ev-tbl ev-en"><tr><th></th>' + res.ae.groups.map(function (g) { return "<th>" + esc(g.t) + "</th>"; }).join("") + "</tr>" + res.ae.serious.slice(0, 8).map(function (e) { return "<tr><td>" + esc(e.term) + "</td>" + res.ae.groups.map(function (g) { var x = find(e.s, function (y) { return y.g === g.id; }); return "<td>" + (x ? x.n + "/" + x.at : "") + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div></details>" : "") + "</article>";
-      }
-      if (res.baseline && res.baseline.measures && res.baseline.measures.length) {
-        var bg = res.baseline.groups || [];
-        h += '<details class="ev-card ev-det"><summary>登记库里的基线特征</summary><div class="ev-scroll"><table class="ev-tbl ev-en"><tr><th></th>' + bg.map(function (g) { return "<th>" + esc(g.t) + "</th>"; }).join("") + "</tr>" +
-          res.baseline.measures.slice(0, 8).map(function (m) { return (m.classes || []).map(function (cl) { return (cl.cats || []).slice(0, 6).map(function (ct) { return "<tr><td>" + esc([m.t, cl.t, ct.t].filter(Boolean).join(" · ")) + "</td>" + bg.map(function (g) { var x = find(ct.v, function (y) { return y.g === g.id; }); return "<td>" + (x ? esc(x.v) + (x.sp ? " ±" + esc(x.sp) : "") : "") + "</td>"; }).join("") + "</tr>"; }).join(""); }).join(""); }).join("") + "</table></div></details>";
-      }
-    } else h += '<p class="ev-cap">登记库里还没有上传结果。</p>';
+    var s = R.data, h = "", res = s.results;
+    ARMS = s.arms || [];
+    /* 设计：时间轴 + 每组人数 + 地区 */
+    var groupsN = [];
+    if (res && res.baseline && res.baseline.n && res.baseline.n.length) {
+      res.baseline.groups.forEach(function (g, i) { var c = find(res.baseline.n, function (x) { return x.g === g.id; }); if (c && !/total/i.test(g.t)) groupsN.push([num(c.v) || 0, gCls(g.t, i, res.baseline.groups), esc(g.t) + "：" + esc(c.v) + " 例", gShort(g.t)]); });
+    }
+    var facts = '<div class="ev-dchips"><span>' + esc((s.phases || []).map(function (p) { return PHASE[p] || p; }).join(" / ")) + "</span><span>" + (s.allocation === "RANDOMIZED" ? "随机" : s.allocation === "NON_RANDOMIZED" ? "非随机" : "单组") + "</span><span>" + esc(MASK[s.masking] || "") + "</span><span>" + esc(STATUS[s.status] || s.status) + "</span><span>" + nfmt(s.enroll) + " 例" + (s.enroll_type === "ESTIMATED" ? "（计划）" : "") + "</span><span>申办方 " + esc(s.sponsor) + "</span></div>";
+    var alloc = groupsN.length > 1 ? '<p class="ev-ebs">每组入组人数</p><div class="ev-alloc">' + groupsN.map(function (g) { return '<i class="ev-c-' + g[1] + '" style="flex:' + g[0] + '"' + tipAttr(g[2]) + "><b>" + esc(g[3]) + "</b><em>" + nfmt(g[0]) + "</em></i>"; }).join("") + "</div>" : "";
+    var ctry = (s.countries || []).slice(0, 8).map(function (c) { return { l: esc(c[0]), v: c[1], cls: "c", val: c[1] + " 个" }; });
+    h += '<div class="ev-two"><article class="ev-card"><div class="ev-ch"><h3>设计与进度</h3><a class="ev-lchip" href="https://clinicaltrials.gov/study/' + esc(s.nct) + '" target="_blank" rel="noopener">' + esc(s.nct) + "</a></div>" + facts +
+      '<div class="ev-tline" data-timeline="1"></div>' + alloc + "</article>" +
+      '<article class="ev-card"><div class="ev-ch"><h3>在哪些地方做 · ' + (s.sites || 0) + " 个中心</h3></div>" + (ctry.length ? hbars(ctry) : '<p class="ev-cap">登记没写中心。</p>') + (s.countries && s.countries.length > 8 ? '<p class="ev-cap">另有 ' + (s.countries.length - 8) + " 个国家或地区。</p>" : "") + "</article></div>";
+    /* 登记库里的结果 */
+    if (res && res.outcomes && res.outcomes.length) {
+      var outs = res.outcomes.filter(function (o) { return o.type === "PRIMARY"; }).concat(res.outcomes.filter(function (o) { return o.type !== "PRIMARY"; }).slice(0, 3));
+      h += '<article class="ev-card ev-regres"><div class="ev-ch"><h3>登记库里的结果</h3><span class="ev-cap">申办方上传到 ClinicalTrials.gov 的数，截止日可能和论文不同</span></div>' + outs.map(regOutcome).join("") + "</article>";
+    }
+    if (res && res.ae && res.ae.groups && res.ae.groups.length) {
+      var pct = function (x) { return x && x[1] ? Math.round(x[0] / x[1] * 1000) / 10 : null; }, rows = [];
+      [["严重不良事件", "serious"], ["死亡", "death"], ["其他不良事件（≥" + (res.ae.threshold || 5) + "%）", "other"]].forEach(function (ra) {
+        rows.push({ head: ra[0] });
+        res.ae.groups.forEach(function (g, i) { var x = g[ra[1]]; if (!x || x[0] == null) return; rows.push({ l: esc(gShort(g.t)), v: pct(x), cls: gCls(g.t, i, res.ae.groups), val: pct(x) + "%", t: esc(g.t) + "：" + x[0] + "/" + x[1] }); });
+      });
+      var top = (res.ae.serious || []).slice(0, 6), trows = [];
+      top.forEach(function (e) { trows.push({ head: esc(e.term) }); res.ae.groups.forEach(function (g, i) { var x = find(e.s, function (y) { return y.g === g.id; }); if (!x) return; trows.push({ l: esc(gShort(g.t)), v: x.at ? Math.round(x.n / x.at * 1000) / 10 : 0, cls: gCls(g.t, i, res.ae.groups), val: x.n + "/" + x.at }); }); });
+      h += '<div class="ev-two"><article class="ev-card"><div class="ev-ch"><h3>不良事件（登记库）</h3></div>' + hbars(rows, { cls: "ev-hbsafe" }) + "</article>" +
+        (trows.length ? '<article class="ev-card"><div class="ev-ch"><h3>最常见的严重不良事件</h3><span class="ev-cap">占各组人数 %</span></div>' + hbars(trows, { cls: "ev-hbsafe" }) + "</article>" : "") + "</div>";
+    }
+    if (!res) h += '<p class="ev-cap">登记库里还没有上传结果。</p>';
+    /* 文字材料收起来 */
+    var txt = '<div class="ev-txt"><details><summary>分组与给药</summary><ul class="ev-arms">' + (s.arms || []).map(function (a) { return "<li><b>" + esc(a.label) + "</b>" + (a.type ? '<small class="ev-tn">' + esc(ARM[a.type] || a.type) + "</small>" : "") + (a.desc ? '<p class="ev-en">' + esc(a.desc) + "</p>" : "") + "</li>"; }).join("") + "</ul></details>" +
+      '<details><summary>登记的终点（主要 ' + (s.primary || []).length + "，次要 " + (s.secondary || []).length + '）</summary><ul class="ev-notes ev-en">' + (s.primary || []).map(function (o) { return "<li><b>主要</b> " + esc(o.m) + (o.t ? " <small>· " + esc(o.t) + "</small>" : "") + "</li>"; }).join("") + (s.secondary || []).map(function (o) { return "<li>" + esc(o.m) + "</li>"; }).join("") + "</ul></details>" +
+      (s.criteria ? '<details><summary>入排标准（原文）</summary><pre class="ev-crit">' + esc(s.criteria) + "</pre></details>" : "") +
+      (res && res.baseline && res.baseline.measures && res.baseline.measures.length ? '<details><summary>基线特征（登记库）</summary><div class="ev-scroll"><table class="ev-tbl ev-en"><tr><th></th>' + res.baseline.groups.map(function (g) { return "<th>" + esc(g.t) + "</th>"; }).join("") + "</tr>" +
+        res.baseline.measures.slice(0, 8).map(function (m) { return (m.classes || []).map(function (cl) { return (cl.cats || []).slice(0, 6).map(function (ct) { return "<tr><td>" + esc([m.t, cl.t, ct.t].filter(Boolean).join(" · ")) + "</td>" + res.baseline.groups.map(function (g) { var x = find(ct.v, function (y) { return y.g === g.id; }); return "<td>" + (x ? esc(x.v) + (x.sp ? " ±" + esc(x.sp) : "") : "") + "</td>"; }).join("") + "</tr>"; }).join(""); }).join(""); }).join("") + "</table></div></details>" : "") + "</div>";
+    h += '<article class="ev-card">' + txt + "</article>";
     return section("登记信息", "ClinicalTrials.gov", h);
   }
+  function timeline(box, s) {
+    var W0 = box.clientWidth; if (!W0) return;
+    var now = new Date(), today = now.getFullYear() + now.getMonth() / 12 + (now.getDate() - 1) / 365;
+    var ev = [["开始入组", ymd(s.start)], ["主要终点完成", ymd(s.pc)], ["全部完成", ymd(s.done)], ["结果上传", ymd(s.results_posted)]].filter(function (e) { return e[1] != null; });
+    if (!ev.length) { box.innerHTML = ""; return; }
+    var t0 = Math.min.apply(null, ev.map(function (e) { return e[1]; }).concat([today])) - 0.3, t1 = Math.max.apply(null, ev.map(function (e) { return e[1]; }).concat([today])) + 0.3;
+    var mg = 14, AX = 46, H = 112, X = function (v) { return mg + (v - t0) / (t1 - t0) * (W0 - 2 * mg); }, h = "";
+    h += '<line x1="' + mg + '" x2="' + (W0 - mg) + '" y1="' + AX + '" y2="' + AX + '" class="ev-tlaxis"/>';
+    var dS = ymd(s.start), dP = ymd(s.pc);
+    if (dS != null && dP != null) h += '<line x1="' + X(dS) + '" x2="' + X(Math.min(dP, Math.max(dS, today))) + '" y1="' + AX + '" y2="' + AX + '" class="ev-tlrun"/>' + (dP > today ? '<line x1="' + X(Math.max(dS, today)) + '" x2="' + X(dP) + '" y1="' + AX + '" y2="' + AX + '" class="ev-tlplan"/>' : "");
+    var step = t1 - t0 > 9 ? 2 : 1;
+    for (var y = Math.ceil(t0); y <= t1; y += step) h += '<line x1="' + X(y) + '" x2="' + X(y) + '" y1="' + (AX - 3) + '" y2="' + (AX + 3) + '" class="ev-tlaxis"/><text x="' + X(y) + '" y="' + (H - 4) + '" text-anchor="middle" class="ev-ax">' + y + "</text>";
+    /* 标签排位：上一、下一、上二、下二，挨得近就换一行 */
+    var rows = [AX - 14, AX + 22, AX - 30, AX + 38], used = [[], [], [], []];
+    function place(x, txt) {
+      var w = txt.length * 12 + 10, cx = Math.max(w / 2, Math.min(W0 - w / 2, x));
+      for (var k = 0; k < rows.length; k++) if (used[k].every(function (u) { return cx + w / 2 < u[0] || cx - w / 2 > u[1]; })) { used[k].push([cx - w / 2, cx + w / 2]); return [cx, rows[k]]; }
+      return [cx, rows[0]];
+    }
+    var tp = place(X(today), "今天");
+    h += '<line x1="' + X(today) + '" x2="' + X(today) + '" y1="' + (tp[1] + 4) + '" y2="' + (AX + 8) + '" class="ev-today"/><text x="' + tp[0] + '" y="' + tp[1] + '" text-anchor="middle" class="ev-tltoday">今天</text>';
+    ev.forEach(function (e) { var p = place(X(e[1]), e[0]); h += '<line x1="' + X(e[1]) + '" x2="' + X(e[1]) + '" y1="' + AX + '" y2="' + (p[1] < AX ? p[1] + 4 : p[1] - 11) + '" class="ev-tltick"/><circle cx="' + X(e[1]) + '" cy="' + AX + '" r="5" class="ev-tldot' + (e[1] > today ? " ev-future" : "") + '"/><text x="' + p[0] + '" y="' + p[1] + '" text-anchor="middle" class="ev-tllab">' + e[0] + "</text>"; });
+    box.innerHTML = '<svg viewBox="0 0 ' + W0 + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="试验进度">' + h + "</svg>";
+  }
+
 
   /* ---------- 总调度 ---------- */
   function renderAll() {
