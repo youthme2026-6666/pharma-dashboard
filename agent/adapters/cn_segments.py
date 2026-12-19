@@ -97,7 +97,10 @@ def candidate_pages(pages):
 # ---------------------------------------------------------------- 核对
 def _squash(s):
     """比对用：NFKC（全角冒号、括号、逗号→半角）后去掉空白；原文和答案两边都这样处理。"""
-    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", s or "").replace("’", "'").replace("‘", "'"))
+    s = unicodedata.normalize("NFKC", s or "")
+    for a, b in (("’", "'"), ("‘", "'"), ("“", '"'), ("”", '"')):     # 弯引号和直引号当成同一个（同一份报告不同年份写法不一）
+        s = s.replace(a, b)
+    return re.sub(r"\s+", "", s)
 
 
 def unit_scale(unit):
@@ -259,12 +262,31 @@ def _ascii_key(en):
     return "".join(w[:1].upper() + w[1:] for w in words)[:60]
 
 
+def _canonical(ids):
+    """同一名称（只差引号写法）以前生成过几个键时取最短的那个（后生成的都是在它后面加序号）。"""
+    return min(ids, key=lambda i: (len(i), i))
+
+
+def member_aliases(members):
+    """(方向, 成员键) → 规范键：同一名称只差引号写法、以前生成了两个键的，合成一个（报告记录里存的旧键照样能用）。"""
+    out = {}
+    for axis, tab in (members or {}).items():
+        groups = {}
+        for k, v in tab.items():
+            groups.setdefault(_key(k), []).append(v["id"])
+        for ids in groups.values():
+            for i in ids:
+                out[(axis, i)] = _canonical(ids)
+    return out
+
+
 def member_of(members, axis, name, name_en):
     """原文名称 → 跨期稳定的 member 键（第一次见到时用英文译名生成，同方向内不重复）。members 是 state 里的表，会被更新。"""
     tab = members.setdefault(axis, {})
     k = _key(name)
-    if k in tab:
-        return tab[k]["id"]
+    same = [v["id"] for kk, v in tab.items() if kk == k or _key(kk) == k]    # 旧键可能是统一引号之前存的
+    if same:
+        return _canonical(same)
     base = _ascii_key(name if re.fullmatch(r"[\x00-\x7f]+", name) else name_en) or \
         "M" + hashlib.sha1(k.encode("utf-8")).hexdigest()[:8]          # 没有英文名：用原文名称的指纹（同样跨期稳定）
     used = {v["id"] for v in tab.values()}
@@ -388,6 +410,7 @@ def rows(records, company, members):
     for axis, tab in (members or {}).items():
         for v in tab.values():
             names[(axis, v["id"])] = v
+    alias = member_aliases(members)
     pick = {}
     for rs in _targets(records):
         r = next((x for x in rs if _ok(x)), None)
@@ -401,6 +424,7 @@ def rows(records, company, members):
         for axis, b in r["segments"]["axes"].items():
             vals = {}
             for mid, nm, en, zh, v, _half in b["items"]:
+                mid = alias.get((axis, mid), mid)
                 vals[mid] = (v, "reported", en or nm, zh or (nm if re.search(r"[㐀-鿿]", nm) else ""))
             if b.get("other"):
                 k = b["other_kind"]
