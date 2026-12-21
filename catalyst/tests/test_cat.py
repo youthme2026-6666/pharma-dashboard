@@ -140,11 +140,20 @@ class Precedents(unittest.TestCase):
             for l in (e.get("pre") or {}).get("links", []):
                 p = self.ev[l["p"]]
                 self.assertTrue(p.get("past"))
-                groups = {cat.gkey(self.ev[c["id"]]) for c in e["cand"]}
-                self.assertIn(cat.gkey(p), groups)
+                if "cand" in e:  # 已揭晓的事件不再算候选，只查待揭晓的
+                    groups = {cat.gkey(self.ev[c["id"]]) for c in e["cand"]}
+                    self.assertIn(cat.gkey(p), groups)
                 self.assertIn(e["id"], p["cited"])
                 n += 1
         self.assertGreater(n, 10)
+
+    def test_revealed_judged_event_no_false_warning(self):
+        cx = cat.Ctx("2026-12-21")
+        ev = cat.assemble(cx)
+        revealed = [e for e in ev.values() if e.get("past") and (e.get("pre") or {}).get("links")]
+        self.assertTrue(revealed)
+        ids = {e["id"] for e in revealed}
+        self.assertFalse([i for i in cx.issues if i["id"] in ids and "不在确定性候选里" in i["msg"]])
 
     def test_candidates_never_future_or_self(self):
         for e in self.ev.values():

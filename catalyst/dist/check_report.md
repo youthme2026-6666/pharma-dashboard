@@ -1,11 +1,11 @@
-# 核对报告（2026-12-17）
+# 核对报告（2026-12-21）
 
 ## 错误（必须修）：0
 
 ## 提醒：1
 - `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出 — 读法待复核：时间窗变了（写读法时 2027-02-01 ~ 2027-05-31（Q），现在 2027-04-01 ~ 2027-07-31（Q））
 
-## 信息：55
+## 信息：56
 - `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
 - `t.maritime.readout` MARITIME 读出 — 时间未公布
 - `t.amaze.readout` AMAZE 读出 — 时间未公布
@@ -32,7 +32,6 @@
 - `t.artemide_lung03.readout` ARTEMIDE-Lung03 读出 — 时间未公布
 - `t.artemide_lung04.readout` ARTEMIDE-Lung04 读出 — 时间未公布
 - `t.tropion_lung14.readout` TROPION-Lung14 读出 — 时间未公布
-- `cagrisema_fda` CagriSema FDA 决定（肥胖） — 窗口只剩 14 天
 - `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `vanquish1` VANQUISH-1 顶线（VK2735 皮下每周，无糖尿病肥胖） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -50,11 +49,13 @@
 - `ak120_cn_dec` 曼多奇单抗（AK120）中国审批（中重度特应性皮炎） — 时间未公布
 - `hrs7535_cn_dec` HRS-7535 片中国审批（成人 2 型糖尿病） — 时间未公布
 - `ibi343_cn_dec` arcotatug tavatecan（IBI343）中国审批（CLDN18.2 阳性晚期胃癌 / 胃食管结合部腺癌，经治） — 时间未公布
+- `moonrise1_full` MoonRISe-1 完整结果公布（erda-iDRS，中危 NMIBC） — 时间未公布
 - `hrs9531_cn_dec_t2d` 瑞普泊肽（HRS9531）中国审批（成人 2 型糖尿病） — 时间未公布
 - `trenibote_us_resub` TrenibotE 回复 FDA 完全回应函（重新递交） — 时间未公布
-- `g.amgen.a_amgen_dazodalibep.readout.663b16` dazodalibep 数据读出（Sjögren’s patients with moderate-to-seve） — 窗口只剩 14 天
-- `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 14 天
-- `g.vertex.a_vertex_vx_670.readout.9bcc71` VX-670 数据读出（DM1） — 窗口只剩 14 天
+- `g.amgen.a_amgen_dazodalibep.readout.663b16` dazodalibep 数据读出（Sjögren’s patients with moderate-to-seve） — 窗口只剩 10 天
+- `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 10 天
+- `g.vertex.a_vertex_vx_670.readout.9bcc71` VX-670 数据读出（DM1） — 窗口只剩 10 天
+- `cagrisema_fda` CagriSema FDA 决定（肥胖） — 药物库里 CagriSema 还是 filed，已有批准事件（2026-12-17），按已上市显示；金字塔待更新
 - `neladalkib_appr` FDA 批准 neladalkib（ALK 阳性、ALK TKI 经治 NSCLC） — 药物库里 neladalkib 还是 filed，已有批准事件（2026-11-17），按已上市显示；金字塔待更新
 - `efsitora_us_appr` FDA 批准 Onswik（insulin efsitora alfa，每周一次基础胰岛素） — 药物库里 insulin efsitora alfa 还是 filed，已有批准事件（2026-09-24），按已上市显示；金字塔待更新
 - `sovleplenib_cn_appr` NMPA 批准 SYVIK（索乐匹尼布）：ITP 和温抗体型自身免疫性溶血性贫血 — 药物库里 sovleplenib 还是 filed，已有批准事件（2026-11-19），按已上市显示；金字塔待更新
