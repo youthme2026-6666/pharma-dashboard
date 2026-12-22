@@ -9,10 +9,10 @@ dash.calc('kpi', {
   fn: (income_statement, income_annual) => {
     const num = (v) => (v === '' || v == null ? null : Number(v));
     const pick = (r) => (r ? { revenue: num(r.revenue), gross: num(r.gross_margin), rnd: num(r.rnd), op: num(r.operating_income), pt: num(r.pretax_income), ni: num(r.net_income), eps: num(r.eps_diluted), epsNg: num(r.ng_eps_diluted), iprd: num(r.acquired_iprd) } : null);
-    const r4 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10000) / 10000);
+    const r8 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 1e8) / 1e8);   // 比率不先取到 0.01%：取两次位会和首页、横向比较差 0.1（恒瑞 2026Q3 同比 20.551% 曾显示 20.5%）
     const yi = (m) => (m == null ? null : m / 100);   // 亿，不先取整：页面显示时按统一规则取位一次（先取整再取位会和报表差一位）
     const ratio = (a, b) => (a == null || !b ? null : a / b);
-    const growth = (a, b) => (a == null || b == null || b <= 0 ? null : r4(a / b - 1));
+    const growth = (a, b) => (a == null || b == null || b <= 0 ? null : r8(a / b - 1));
     const diff = (a, b) => (a == null || b == null ? null : Math.round((a - b) * 1000) / 10);
     // 营业利润率超过 ±1000%（营业利润或亏损是营收的 10 倍以上）不给数，标 op_margin_nm：营收太小，比率没有可比性
     const OP_MARGIN_CAP = 10;
@@ -27,17 +27,17 @@ dash.calc('kpi', {
         period, kind, months,
         revenue_yi: yi(c.revenue),
         revenue_yoy: p ? growth(c.revenue, p.revenue) : null,
-        gross_margin: r4(gm),
+        gross_margin: r8(gm),
         gross_margin_pp: p ? diff(gm, ratio(p.gross, p.revenue)) : null,
         rnd_yi: yi(c.rnd),
         rnd_yoy: p ? growth(c.rnd, p.rnd) : null,
-        rnd_ratio: r4(rd),
+        rnd_ratio: r8(rd),
         rnd_ratio_nm: rd == null && ratio(c.rnd, c.revenue) != null,
         rnd_ratio_pp: p ? diff(rd, rdRatio(p)) : null,
-        op_margin: r4(opm),
+        op_margin: r8(opm),
         op_margin_nm: opm == null && ratio(c.op, c.revenue) != null,
         op_margin_pp: p ? diff(opm, opRatio(p)) : null,
-        pretax_margin: r4(ptm),
+        pretax_margin: r8(ptm),
         pretax_margin_nm: ptm == null && ratio(c.pt, c.revenue) != null,
         pretax_margin_pp: p ? diff(ptm, ptRatio(p)) : null,
         net_income_yi: yi(c.ni),

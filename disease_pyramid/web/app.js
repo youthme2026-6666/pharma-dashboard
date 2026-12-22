@@ -673,7 +673,7 @@ const trOfSub = b => TRL.map((t, n) => [t, n]).filter(([t]) => t.b === b).map(([
 function panelDisease(i) {
   const d = D[i], g = GAP[d.gap] || {}, gs = STI.get(d.gapStage), grp = GRP_OF[d.id], c = checksOf(d);
   const tg = uniq(d.sb.flatMap(b => SB[b].tg)), inIx = new Set(d.ixs.map(n => IXS[n].q)), rest = byPhase(d.dr.filter(q => !inIx.has(q)));
-  const pane1 = sec('一病多药', gridDisease(i), ixCount(d.ixs)) + sec(d.ixs.length ? '其它药物（还没有细到治疗线）' : '药物', chips(rest.slice(0, 40).map(chipR)) + (rest.length > 40 ? `<p class="note">另有 ${rest.length - 40} 个，可用搜索找到。</p>` : ''), rest.length + ' 个');
+  const pane1 = sec('一病多药', gridDisease(i), ixCount(d.ixs)) + sec(d.ixs.length ? '其它药物（还没有细到治疗线；标的是这个药最靠前的阶段，不一定是在本病）' : '药物', chips(rest.slice(0, 40).map(chipR)) + (rest.length > 40 ? `<p class="note">另有 ${rest.length - 40} 个，可用搜索找到。</p>` : ''), rest.length + ' 个');
   const pane2 = sec('分型', chips(d.sb.map(chipS)), d.sb.length + ' 个') + sec('涉及的靶点', chips(tg.map(chipG)), tg.length + ' 个')
     + sec('完整度', `<ul class="checks">${CHECKS.map((n, k) => `<li class="${c[k] ? 'ok' : ''}">${c[k] ? '✓' : '·'} ${esc(n)}</li>`).join('')}</ul>`, `${c.filter(Boolean).length} / 6`);
   const pane3 = researchBlock(d.research) + ((d.src || []).length ? sec('出处', `<ul class="pts">${d.src.map(s => `<li>${/^https?:/.test(s) ? `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s)}</li>`).join('')}</ul>`) : '') + corpus(d.cp);
@@ -690,7 +690,7 @@ function panelCatalog(i) {
   return `${ptop(`${tag('疾病目录', AREAC[AREAI.get(x.area) || 0])}${tag((AREA[x.area] || {}).name + (grp ? ' › ' + grp.name : ''), '#9fb3c8', 'ghost')}`)}
   <h2>${esc(x.name)}</h2><p class="desc">轻量条目：只记录名称与领域，药物通过适应证连到这里。要做分型、靶点和缺口，请把它升级为深度疾病（见维护手册）。</p>
   ${sec('一病多药', gridOne('x' + i, x.ixs, x.name), ixCount(x.ixs))}
-  ${sec(x.ixs.length ? '其它药物（还没有细到治疗线）' : '药物', chips(rest.map(chipR)), rest.length + ' 个')}${corpus(x.cp)}`;
+  ${sec(x.ixs.length ? '其它药物（还没有细到治疗线；标的是这个药最靠前的阶段，不一定是在本病）' : '药物', chips(rest.map(chipR)), rest.length + ' 个')}${corpus(x.cp)}`;
 }
 function panelSub(b) {
   const s = SB[b], d = D[s.di], inIx = new Set(s.ixs.map(n => IXS[n].q)), rest = byPhase(s.dr.filter(q => !inIx.has(q)));
