@@ -1,0 +1,36 @@
+{
+ "key": "confirm-5a4f9759ba",
+ "company": "lly",
+ "task": "lilly-confirm",
+ "created": "2026-12-22",
+ "instructions": "打开给定的礼来新闻稿网址，逐字摘录正文开头的电头（地点和日期，例如 'INDIANAPOLIS, Sept. 25, 2026'）和新闻稿标题。打不开就都填空字符串，不要凭记忆填写。只输出 JSON。（排队回答：需要联网查的，用网络搜索或打开网页查，只用上面允许的网站；把你实际打开过的网页网址逐个填进 sources，调用方会核对答案里的网址在 sources 里。）",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "dateline",
+   "headline",
+   "sources"
+  ],
+  "properties": {
+   "dateline": {
+    "type": "string"
+   },
+   "headline": {
+    "type": "string"
+   },
+   "sources": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "input": "https://investor.lilly.com/news-releases/news-release-details/european-commission-approves-lillys-foundayo-orforglipron-once",
+ "web_search": true,
+ "allowed_domains": [
+  "lilly.com",
+  "sec.gov"
+ ]
+}
