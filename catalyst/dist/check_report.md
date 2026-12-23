@@ -2,14 +2,9 @@
 
 ## 错误（必须修）：0
 
-## 提醒：5
-- `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — 读法待复核：时间窗变了（写读法时 2027-01-01 ~ 2027-06-30（H），现在 2027-01-01 ~ 2027-03-31（Q））
-- `t.keynote_c93_gog_3064_engot_en15.readout` KEYNOTE-C93 达到 PFS：K药单药对化疗，dMMR 子宫内膜癌一线 — 读法待复核：已经揭晓，读法还是揭晓前写的
-- `t.tropion_breast05.readout` TROPION-Breast05 读出 — 读法待复核：时间窗变了（写读法时 2027-08-01 ~ 2027-11-30（Q），现在 2027-07-01 ~ 2027-12-31（H））
-- `t.tropion_breast03.readout` TROPION-Breast03 读出 — 读法待复核：时间窗变了（写读法时 2027-10-01 ~ 2028-01-30（Q），现在 2027-07-01 ~ 2027-12-31（H））
-- `t.surmount_mmo.readout` SURMOUNT-MMO 读出 — 读法待复核：时间窗变了（写读法时 2027-11-01 ~ 2028-02-29（Q），现在 2027-09-01 ~ 2027-12-31（H））
+## 提醒：0
 
-## 信息：134
+## 信息：133
 - `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `hrs7535_cn_dec` HRS-7535 中国审批（2 型糖尿病） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `ibi343_cn_dec` IBI343 中国审批（胃癌，CLDN18.2 阳性） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
@@ -32,7 +27,6 @@
 - `kn026_cn_bcneo` 安尼妥单抗（KN026） 中国审批（HER2 阳性乳腺癌，手术前） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `kn026_cn_bc1l` 安尼妥单抗（KN026） 中国审批（乳腺癌一线） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `db1303_cn_dec` DB-1303 中国审批（HER2 阳性乳腺癌，经治） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `sunray01_tl` SUNRAY-01 首批三期数据：olomorasib 用于 KRAS G12C 肺癌一线 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `saruparib_evopar` EvoPAR-PR01 顶线：saruparib 用于激素敏感性前列腺癌 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `bluestar_endo01` Bluestar-Endometrial01 顶线：puxitatug samrotecan 用于 B7-H4 阳性子宫内膜癌 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
