@@ -637,7 +637,8 @@
      "u": "https://egocap.substack.com/p/the-2027-biotech-readout-list",
      "n": "The 2027 Biotech Readout List（转引登记）"
     }
-   ]
+   ],
+   "asof": "2026-12-23"
   },
   {
    "id": "sactmt_pdufa",
@@ -669,7 +670,7 @@
    "setting": "l3",
    "title": "anito-cel FDA 决定（复发 / 难治多发性骨髓瘤，四线及以后）",
    "q": "第二款 BCMA CAR-T 能否在美国上市，与西达基奥仑赛竞争？",
-   "date": "2026-12-23",
+   "date": "2026-12-22",
    "basis": "official",
    "grade": "A",
    "w": 2,
@@ -689,9 +690,17 @@
     {
      "u": "https://www.2minutemedicine.com/?p=83226",
      "n": "2 Minute Medicine"
+    },
+    {
+     "u": "https://investors.gilead.com/news/news-details/2026/FDA-Approves-ZENDDMYA-anitocabtagene-autoleucel-or-anito-cel-a-Single-Infusion-CAR-T-Cell-Therapy-for-Relapsed-or-Refractory-Multiple-Myeloma/default.aspx",
+     "n": "吉利德新闻稿（2026-12-22）"
     }
    ],
-   "drug": "a_gilead_anitocabtagene_autoleucel"
+   "drug": "a_gilead_anitocabtagene_autoleucel",
+   "outcome": {
+    "res": "approved",
+    "text": "FDA 加速批准（商品名 Zenddmya），用于至少三线治疗后的复发难治多发性骨髓瘤；带黑框警告，后续要确证试验"
+   }
   },
   {
    "id": "lorundrostat_pdufa",
@@ -4339,7 +4348,6 @@
    "title": "Gazyvaro 欧盟决定（系统性红斑狼疮，罗氏）",
    "ind": "系统性红斑狼疮",
    "ty": "ext",
-   "win": "2026-12-22~2027-01-18",
    "basis": "rule",
    "grade": "C",
    "note": "CHMP 已给正面意见，欧盟委员会一般在意见后 67 天内决定",
@@ -4348,8 +4356,17 @@
     {
      "u": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-9-12-november-2026",
      "n": "EMA 11 月评审会"
+    },
+    {
+     "u": "https://www.roche.com/media/releases/med-cor-2026-12-21",
+     "n": "罗氏新闻稿（2026-12-21）"
     }
-   ]
+   ],
+   "outcome": {
+    "res": "approved",
+    "text": "欧盟批准，用于标准治疗后仍活动的中重度系统性红斑狼疮"
+   },
+   "date": "2026-12-21"
   },
   {
    "id": "eu_sonrotoclax_dec",
@@ -6315,6 +6332,107 @@
    ],
    "trial_name": "HIBISCUS 2",
    "note": "诺和诺德 12 月 15 日说仍在入组，终点看 52 周，推 2028 年"
+  },
+  {
+   "id": "khondaya_us",
+   "drug": "a_novartis_vay736",
+   "title": "FDA 批准 Khondaya（ianalumab）：重度干燥综合征",
+   "ind": "干燥综合征",
+   "ty": "new",
+   "date": "2026-12-14",
+   "outcome": {
+    "res": "approved",
+    "text": "干燥综合征第一个对因治疗的药"
+   },
+   "src": [
+    {
+     "u": "https://www.sec.gov/Archives/edgar/data/0001114448/000117184326008043/f6k_121526.htm",
+     "n": "诺华 6-K（2026-12-15）"
+    }
+   ],
+   "w": 2,
+   "kind": "decision",
+   "region": "us",
+   "basis": "official",
+   "grade": "A"
+  },
+  {
+   "id": "sunharbo_us",
+   "drug": "a_bayer_bay_2433334",
+   "title": "FDA 批准 Sunharbo（asundexian）：卒中二级预防",
+   "ind": "卒中二级预防",
+   "ty": "new",
+   "date": "2026-11-09",
+   "outcome": {
+    "res": "approved",
+    "text": "第一个 FXIa 抑制剂；同类 milvexian 的卒中试验一个月后失败"
+   },
+   "src": [
+    {
+     "u": "https://www.fiercepharma.com/pharma/bayer-brings-factor-xia-us-stroke-prevention-fda-nod-1st-class-asundexian",
+     "n": "Fierce Pharma"
+    }
+   ],
+   "w": 2,
+   "kind": "decision",
+   "region": "us",
+   "basis": "official",
+   "grade": "A"
+  },
+  {
+   "id": "giredestrant_early_us",
+   "drug": "a_roche_rg6171",
+   "title": "FDA 批准 Wilserdly（giredestrant）：早期乳腺癌术后辅助",
+   "ind": "HR 阳性早期乳腺癌",
+   "ty": "ext",
+   "date": "2026-11-23",
+   "dis": "breast",
+   "outcome": {
+    "res": "approved",
+    "text": "lidERA：36 个月无浸润复发生存 92.4% 对 89.6%，HR 0.7"
+   },
+   "src": [
+    {
+     "u": "https://www.healio.com/news/hematology-oncology/20261123/wilserdly-gets-fda-ok-for-earlystage-estrogen-receptorpositive-breast-cancer",
+     "n": "Healio（2026-11-23）"
+    }
+   ],
+   "w": 2,
+   "kind": "decision",
+   "region": "us",
+   "basis": "official",
+   "grade": "A"
+  },
+  {
+   "id": "cervino_tl",
+   "kind": "readout",
+   "drug": "a_abbvie_abbv_383",
+   "trial_name": "CERVINO",
+   "title": "CERVINO 达到：etentamig 用于复发难治多发性骨髓瘤",
+   "ind": "复发难治多发性骨髓瘤",
+   "dis": "mm",
+   "date": "2026-09-03",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "covers": [
+    "reg.NCT06158841"
+   ],
+   "outcome": {
+    "res": "pos",
+    "text": "应答率和无进展生存两个主要终点都达到"
+   },
+   "src": [
+    {
+     "u": "https://news.abbvie.com/2026-09-03-AbbVie-Announces-Positive-Topline-Results-from-the-Phase-3-CERVINO-Trial-Showing-Etentamig-Significantly-Improved-Response-Rate-and-Progression-Free-Survival-in-Patients-with-Relapsed-Refractory-Multiple-Myeloma",
+     "n": "艾伯维新闻稿（2026-09-03）"
+    },
+    {
+     "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+     "n": "10-Q（2026-11-03）",
+     "q": "In September 2026, AbbVie announced positive topline results from the Phase 3 CERVINO trial evaluating etentamig, a next-generation BCMA x CD3 bispecific"
+    }
+   ]
   }
  ]
 }

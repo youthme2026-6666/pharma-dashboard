@@ -4,7 +4,7 @@
 
 ## 提醒：0
 
-## 信息：133
+## 信息：134
 - `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `hrs7535_cn_dec` HRS-7535 中国审批（2 型糖尿病） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `ibi343_cn_dec` IBI343 中国审批（胃癌，CLDN18.2 阳性） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
@@ -56,7 +56,6 @@
 - `t.tropion_lung14.readout` TROPION-Lung14 读出 — 时间未公布
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `vanquish1` VANQUISH-1 顶线（VK2735 皮下每周，无糖尿病肥胖） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `anitocel_pdufa` anito-cel FDA 决定（复发 / 难治多发性骨髓瘤，四线及以后） — 窗口只剩 0 天
 - `nrdl27_plan` 2027 年医保目录调整工作方案 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `nrdl27_nego` 2027 年医保目录现场谈判 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `nrdl27_pub` 2027 年版国家医保目录公布 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -88,8 +87,6 @@
 - `eu_baxdrostat_dec` baxdrostat 欧盟决定（高血压，阿斯利康） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_sintilimab_dec` 信迪利单抗 欧盟决定（非鳞 NSCLC，信达生物） — 窗口只剩 26 天
 - `eu_sintilimab_dec` 信迪利单抗 欧盟决定（非鳞 NSCLC，信达生物） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `eu_gazyva_sle_dec` Gazyvaro 欧盟决定（系统性红斑狼疮，罗氏） — 窗口只剩 26 天
-- `eu_gazyva_sle_dec` Gazyvaro 欧盟决定（系统性红斑狼疮，罗氏） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_sonrotoclax_dec` sonrotoclax 欧盟决定（套细胞淋巴瘤，经治，百济神州） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_enlicitide_dec` enlicitide 欧盟决定（高胆固醇血症，口服，默沙东） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_mflusiva_dec` mFlusiva 欧盟决定（流感预防，50 岁以上，Moderna） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -131,6 +128,7 @@
 - `cn.sintilimab.2025-06-05` 信迪利单抗 中国审批（晚期肾细胞癌） — 窗口只剩 12 天
 - `cn.mazdutide.2025-11-25` 玛仕度肽（信达生物） 中国审批（2025-11-25 受理） — 窗口只剩 11 天
 - `cagrisema_fda` CagriSema FDA 决定（肥胖） — 药物库里 CagriSema 还是 filed，已有批准事件（2026-12-17），按已上市显示；金字塔待更新
+- `anitocel_pdufa` anito-cel FDA 决定（复发 / 难治多发性骨髓瘤，四线及以后） — 药物库里 anito-cel 还是 filed，已有批准事件（2026-12-22），按已上市显示；金字塔待更新
 - `neladalkib_appr` FDA 批准 neladalkib（ALK 阳性、ALK TKI 经治 NSCLC） — 药物库里 neladalkib 还是 filed，已有批准事件（2026-11-17），按已上市显示；金字塔待更新
 - `efsitora_us_appr` FDA 批准 Onswik（insulin efsitora alfa，每周一次基础胰岛素） — 药物库里 insulin efsitora alfa 还是 filed，已有批准事件（2026-09-24），按已上市显示；金字塔待更新
 - `sovleplenib_cn_appr` NMPA 批准 SYVIK（索乐匹尼布）：ITP 和温抗体型自身免疫性溶血性贫血 — 药物库里 sovleplenib 还是 filed，已有批准事件（2026-11-19），按已上市显示；金字塔待更新
@@ -138,3 +136,6 @@
 - `cemdisiran_us_appr` FDA 批准 Livsayis（cemdisiran）：全身型重症肌无力 — 药物库里 cemdisiran 还是 filed，已有批准事件（2026-11-18），按已上市显示；金字塔待更新
 - `gefurulimab_us_appr` FDA 批准 Klygefa（gefurulimab）：全身型重症肌无力 — 药物库里 gefurulimab 还是 filed，已有批准事件（2026-11-16），按已上市显示；金字塔待更新
 - `bepirovirsen_us` FDA 批准 Hibsago（bepirovirsen）：慢性乙肝 — 药物库里 bepirovirsen 还是 p3，已有批准事件（2026-10-20），按已上市显示；金字塔待更新
+- `khondaya_us` FDA 批准 Khondaya（ianalumab）：重度干燥综合征 — 药物库里 ianalumab 还是 filed，已有批准事件（2026-12-14），按已上市显示；金字塔待更新
+- `sunharbo_us` FDA 批准 Sunharbo（asundexian）：卒中二级预防 — 药物库里 asundexian 还是 filed，已有批准事件（2026-11-09），按已上市显示；金字塔待更新
+- `giredestrant_early_us` FDA 批准 Wilserdly（giredestrant）：早期乳腺癌术后辅助 — 药物库里 giredestrant 还是 filed，已有批准事件（2026-11-23），按已上市显示；金字塔待更新
