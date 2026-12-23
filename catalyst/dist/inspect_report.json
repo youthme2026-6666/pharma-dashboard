@@ -1,26 +1,25 @@
 {
- "at": "2026-12-23 02:38 UTC",
+ "at": "2026-12-23 18:10 UTC",
  "data_asof": "2026-12-23",
- "built": "2026-12-23 02:35",
+ "built": "2026-12-23 18:07",
  "only": null,
  "counts": {
   "error": 0,
-  "stale": 1,
-  "gap": 277,
-  "info": 44
+  "stale": 0,
+  "gap": 267,
+  "info": 38
  },
  "by_area": {
   "ev": {
-   "stale": 1,
-   "gap": 20,
-   "info": 38
+   "gap": 14,
+   "info": 32
   },
   "prod": {
    "gap": 17,
    "info": 6
   },
   "drug": {
-   "gap": 209
+   "gap": 205
   },
   "pipe": {
    "gap": 9
@@ -33,14 +32,6 @@
   }
  },
  "items": [
-  {
-   "level": "stale",
-   "co": "MLYS",
-   "name": "",
-   "area": "ev",
-   "what": "日期已过还没更新结果：lorundrostat FDA 决定（高血压）（窗口到 2026-12-22）",
-   "where": "#e-lorundrostat_pdufa"
-  },
   {
    "level": "gap",
    "co": "RARE",
@@ -64,14 +55,6 @@
    "area": "prod",
    "what": "看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）",
    "where": "#companies/c-ntla/t-prod"
-  },
-  {
-   "level": "gap",
-   "co": "NTLA",
-   "name": "Intellia",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-ntla/t-ev"
   },
   {
    "level": "info",
@@ -104,14 +87,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-cgem/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "INSM",
-   "name": "Insmed",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-insm/t-ev"
   },
   {
    "level": "info",
@@ -275,14 +250,6 @@
   },
   {
    "level": "info",
-   "co": "PRAX",
-   "name": "Praxis",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-prax/t-ev"
-  },
-  {
-   "level": "info",
    "co": "MLYS",
    "name": "Mineralys",
    "area": "prod",
@@ -290,11 +257,11 @@
    "where": "#companies/c-mlys/t-prod"
   },
   {
-   "level": "info",
+   "level": "gap",
    "co": "MLYS",
    "name": "Mineralys",
    "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
+   "what": "没有登记这家公司自己的读出或审批",
    "where": "#companies/c-mlys/t-ev"
   },
   {
@@ -866,28 +833,12 @@
    "where": "#companies/c-0013.hk/d-a_hutchmed_hmpl_a830"
   },
   {
-   "level": "gap",
-   "co": "1093.HK",
-   "name": "石药集团",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-1093.hk/t-ev"
-  },
-  {
    "level": "info",
    "co": "1093.HK",
    "name": "石药集团",
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-1093.hk/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "1177.HK",
-   "name": "中国生物制药",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-1177.hk/t-ev"
   },
   {
    "level": "info",
@@ -944,22 +895,6 @@
    "area": "ev",
    "what": "过去一年没有登记已揭晓的读出或审批",
    "where": "#companies/c-300122.sz/t-ev"
-  },
-  {
-   "level": "gap",
-   "co": "3692.HK",
-   "name": "翰森制药",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-3692.hk/t-ev"
-  },
-  {
-   "level": "info",
-   "co": "3692.HK",
-   "name": "翰森制药",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-3692.hk/t-ev"
   },
   {
    "level": "gap",
@@ -1182,6 +1117,14 @@
    "co": "ABBV",
    "name": "艾伯维",
    "area": "drug",
+   "what": "III 期药“lutikizumab”没有登记接下来的读出或审批",
+   "where": "#companies/c-abbv/d-a_abbvie_abt_981"
+  },
+  {
+   "level": "gap",
+   "co": "ABBV",
+   "name": "艾伯维",
+   "area": "drug",
    "what": "在研药“telisotuzumab adizutecan”没有管线原文记录",
    "where": "#companies/c-abbv/d-a_abbvie_abbv_400_temab_a"
   },
@@ -1346,14 +1289,6 @@
    "where": "#companies/c-azn/d-a_az_azp_3601"
   },
   {
-   "level": "gap",
-   "co": "BMRN",
-   "name": "BioMarin",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-bmrn/t-ev"
-  },
-  {
    "level": "info",
    "co": "BMRN",
    "name": "BioMarin",
@@ -1434,14 +1369,6 @@
    "where": "#companies/c-gild/d-a_gilead_kite_753"
   },
   {
-   "level": "info",
-   "co": "GILD",
-   "name": "吉利德",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-gild/t-ev"
-  },
-  {
    "level": "gap",
    "co": "GSK",
    "name": "GSK",
@@ -1479,14 +1406,6 @@
    "name": "强生",
    "area": "drug",
    "what": "在研药“erdafitinib intravesical delivery system”没有管线原文记录",
-   "where": "#companies/c-jnj/d-a_jnj_erda_idrs"
-  },
-  {
-   "level": "gap",
-   "co": "JNJ",
-   "name": "强生",
-   "area": "drug",
-   "what": "III 期药“erdafitinib intravesical delivery system”没有登记接下来的读出或审批",
    "where": "#companies/c-jnj/d-a_jnj_erda_idrs"
   },
   {
@@ -1567,14 +1486,6 @@
    "name": "礼来",
    "area": "drug",
    "what": "在研药“ixoberogene soroparvovec”没有管线原文记录",
-   "where": "#companies/c-lly/d-a_lilly_ly5389922_ixo_vec"
-  },
-  {
-   "level": "gap",
-   "co": "LLY",
-   "name": "礼来",
-   "area": "drug",
-   "what": "III 期药“ixoberogene soroparvovec”没有登记接下来的读出或审批",
    "where": "#companies/c-lly/d-a_lilly_ly5389922_ixo_vec"
   },
   {
@@ -1746,14 +1657,6 @@
    "where": "#companies/c-sny/t-ev"
   },
   {
-   "level": "gap",
-   "co": "SRPT",
-   "name": "Sarepta",
-   "area": "ev",
-   "what": "没有登记这家公司自己的读出或审批",
-   "where": "#companies/c-srpt/t-ev"
-  },
-  {
    "level": "info",
    "co": "SRPT",
    "name": "Sarepta",
@@ -1784,14 +1687,6 @@
    "area": "drug",
    "what": "在研药“VX-272”没有管线原文记录",
    "where": "#companies/c-vrtx/d-a_vertex_vx_272"
-  },
-  {
-   "level": "info",
-   "co": "VRTX",
-   "name": "福泰制药",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-vrtx/t-ev"
   },
   {
    "level": "gap",
@@ -2298,28 +2193,12 @@
    "where": "#companies/c-aclx/t-pipe"
   },
   {
-   "level": "info",
-   "co": "ACLX",
-   "name": "Arcellx",
-   "area": "ev",
-   "what": "过去一年没有登记已揭晓的读出或审批",
-   "where": "#companies/c-aclx/t-ev"
-  },
-  {
    "level": "gap",
    "co": "NOVN",
    "name": "诺华",
    "area": "cash",
    "what": "资金层还没有这家公司",
    "where": "#companies/c-novn/t-cash"
-  },
-  {
-   "level": "gap",
-   "co": "NOVN",
-   "name": "诺华",
-   "area": "drug",
-   "what": "在研药“ianalumab”没有管线原文记录",
-   "where": "#companies/c-novn/d-a_novartis_vay736"
   },
   {
    "level": "gap",
@@ -2392,14 +2271,6 @@
    "area": "cash",
    "what": "资金层还没有这家公司",
    "where": "#companies/c-rog/t-cash"
-  },
-  {
-   "level": "gap",
-   "co": "ROG",
-   "name": "罗氏",
-   "area": "drug",
-   "what": "在研药“giredestrant”没有管线原文记录",
-   "where": "#companies/c-rog/d-a_roche_rg6171"
   },
   {
    "level": "gap",
@@ -2479,14 +2350,6 @@
    "name": "罗氏",
    "area": "drug",
    "what": "在研药“vamikibart”没有管线原文记录",
-   "where": "#companies/c-rog/d-a_roche_rg6179"
-  },
-  {
-   "level": "gap",
-   "co": "ROG",
-   "name": "罗氏",
-   "area": "drug",
-   "what": "III 期药“vamikibart”没有登记接下来的读出或审批",
    "where": "#companies/c-rog/d-a_roche_rg6179"
   },
   {

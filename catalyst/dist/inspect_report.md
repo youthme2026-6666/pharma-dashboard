@@ -1,31 +1,26 @@
 # 催化剂 · 内容巡检报告
 
-机器人在 2026-12-23 02:38 UTC 点遍了“公司”页（数据截至 2026-12-23）。只报告，不改数据；规则在 `catalyst/config/inspect_rules.json`。
+机器人在 2026-12-23 18:10 UTC 点遍了“公司”页（数据截至 2026-12-23）。只报告，不改数据；规则在 `catalyst/config/inspect_rules.json`。
 
 | 级别 | 条数 | 上次 |
 |---|---|---|
 | 错误 | 0 | 0 |
-| 过期 | 1 | 0 |
-| 缺失 | 277 | 277 |
-| 提示 | 44 | 44 |
+| 过期 | 0 | 1 |
+| 缺失 | 267 | 277 |
+| 提示 | 38 | 44 |
 
 ## 按栏目
 
 | 栏目 | 错误 | 过期 | 缺失 | 提示 |
 |---|---|---|---|---|
-| 药物详情 | 0 | 0 | 209 | 0 |
-| 揭晓 | 0 | 1 | 20 | 38 |
+| 药物详情 | 0 | 0 | 205 | 0 |
+| 揭晓 | 0 | 0 | 14 | 32 |
 | 产品 | 0 | 0 | 17 | 6 |
 | 资金 | 0 | 0 | 12 | 0 |
 | 经营 | 0 | 0 | 10 | 0 |
 | 管线 | 0 | 0 | 9 | 0 |
 
 ## 按公司（错误、过期在前）
-
-### MLYS （3 条）
-- [过期 · 揭晓] 日期已过还没更新结果：lorundrostat FDA 决定（高血压）（窗口到 2026-12-22） `#e-lorundrostat_pdufa`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-mlys/t-ev`
-- [提示 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺） `#companies/c-mlys/t-prod`
 
 ### 300558.SZ 贝达药业（22 条）
 - [缺失 · 资金] 资金数据待接入：不在财务看板里，港股 / A 股报表还没接入 `#companies/c-300558.sz/t-cash`
@@ -70,25 +65,6 @@
 - [缺失 · 药物详情] 在研药“HMPL-A83”没有管线原文记录 `#companies/c-0013.hk/d-a_hutchmed_hmpl_a83`
 - [缺失 · 药物详情] 药“HMPL-A830”没有适应证 `#companies/c-0013.hk/d-a_hutchmed_hmpl_a830`
 - [缺失 · 药物详情] 在研药“HMPL-A830”没有管线原文记录 `#companies/c-0013.hk/d-a_hutchmed_hmpl_a830`
-
-### ROG 罗氏（17 条）
-- [缺失 · 资金] 资金层还没有这家公司 `#companies/c-rog/t-cash`
-- [缺失 · 药物详情] 在研药“giredestrant”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6171`
-- [缺失 · 药物详情] 在研药“cevostamab”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6160`
-- [缺失 · 药物详情] 在研药“divarasib”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6330`
-- [缺失 · 药物详情] 在研药“enicepatide”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6640_ct_388`
-- [缺失 · 药物详情] 在研药“fenebrutinib”没有管线原文记录 `#companies/c-rog/d-a_roche_rg7845`
-- [缺失 · 药物详情] 在研药“pegozafermin”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6881`
-- [缺失 · 药物详情] 药“prasinezumab”没有适应证 `#companies/c-rog/d-a_roche_rg7935`
-- [缺失 · 药物详情] 在研药“prasinezumab”没有管线原文记录 `#companies/c-rog/d-a_roche_rg7935`
-- [缺失 · 药物详情] 药“trontinemab”没有适应证 `#companies/c-rog/d-a_roche_rg6102`
-- [缺失 · 药物详情] 在研药“trontinemab”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6102`
-- [缺失 · 药物详情] 在研药“vamikibart”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6179`
-- [缺失 · 药物详情] III 期药“vamikibart”没有登记接下来的读出或审批 `#companies/c-rog/d-a_roche_rg6179`
-- [缺失 · 药物详情] 在研药“zemocimig”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6512_nxt007`
-- [缺失 · 药物详情] 在研药“petrelintide”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6849`
-- [缺失 · 经营] 看板里还没有这家公司的财报 `#companies/c-rog/t-fin`
-- [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-rog/t-prod`
 
 ### 3696.HK 英矽智能（16 条）
 - [缺失 · 药物详情] 在研药“rentosertib”没有管线原文记录 `#companies/c-3696.hk/d-a_rentosertib`
@@ -143,6 +119,38 @@
 - [缺失 · 药物详情] 药“AK158D1”没有适应证 `#companies/c-9926.hk/d-a_akeso_ak158d1`
 - [缺失 · 药物详情] 在研药“AK158D1”没有管线原文记录 `#companies/c-9926.hk/d-a_akeso_ak158d1`
 
+### ROG 罗氏（15 条）
+- [缺失 · 资金] 资金层还没有这家公司 `#companies/c-rog/t-cash`
+- [缺失 · 药物详情] 在研药“cevostamab”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6160`
+- [缺失 · 药物详情] 在研药“divarasib”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6330`
+- [缺失 · 药物详情] 在研药“enicepatide”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6640_ct_388`
+- [缺失 · 药物详情] 在研药“fenebrutinib”没有管线原文记录 `#companies/c-rog/d-a_roche_rg7845`
+- [缺失 · 药物详情] 在研药“pegozafermin”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6881`
+- [缺失 · 药物详情] 药“prasinezumab”没有适应证 `#companies/c-rog/d-a_roche_rg7935`
+- [缺失 · 药物详情] 在研药“prasinezumab”没有管线原文记录 `#companies/c-rog/d-a_roche_rg7935`
+- [缺失 · 药物详情] 药“trontinemab”没有适应证 `#companies/c-rog/d-a_roche_rg6102`
+- [缺失 · 药物详情] 在研药“trontinemab”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6102`
+- [缺失 · 药物详情] 在研药“vamikibart”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6179`
+- [缺失 · 药物详情] 在研药“zemocimig”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6512_nxt007`
+- [缺失 · 药物详情] 在研药“petrelintide”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6849`
+- [缺失 · 经营] 看板里还没有这家公司的财报 `#companies/c-rog/t-fin`
+- [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-rog/t-prod`
+
+### ABBV 艾伯维（13 条）
+- [缺失 · 药物详情] 在研药“ABBV-RGX-314”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_rgx_314`
+- [缺失 · 药物详情] III 期药“lutikizumab”没有登记接下来的读出或审批 `#companies/c-abbv/d-a_abbvie_abt_981`
+- [缺失 · 药物详情] 在研药“telisotuzumab adizutecan”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_400_temab_a`
+- [缺失 · 药物详情] 药“ABBV-932”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_932`
+- [缺失 · 药物详情] 在研药“ABBV-932”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_932`
+- [缺失 · 药物详情] 药“AGN-193408”没有适应证 `#companies/c-abbv/d-a_abbvie_agn_193408`
+- [缺失 · 药物详情] 在研药“AGN-193408”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_agn_193408`
+- [缺失 · 药物详情] 在研药“zumilokibart”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_apg777`
+- [缺失 · 药物详情] 药“ABBV-1042”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_1042`
+- [缺失 · 药物详情] 在研药“ABBV-1042”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_1042`
+- [缺失 · 药物详情] 药“ABBV-243”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_243`
+- [缺失 · 药物详情] 在研药“ABBV-243”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_243`
+- [缺失 · 药物详情] 在研药“ABBV-295”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_295`
+
 ### TAK 武田（13 条）
 - [缺失 · 资金] 资金层还没有这家公司 `#companies/c-tak/t-cash`
 - [缺失 · 药物详情] 药“免疫球蛋白组合”没有适应证 `#companies/c-tak/d-a_takeda_gammagard`
@@ -157,20 +165,6 @@
 - [缺失 · 药物详情] 在研药“TAK-495”没有管线原文记录 `#companies/c-tak/d-a_takeda_tak_495`
 - [缺失 · 经营] 看板里还没有这家公司的财报 `#companies/c-tak/t-fin`
 - [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-tak/t-prod`
-
-### ABBV 艾伯维（12 条）
-- [缺失 · 药物详情] 在研药“ABBV-RGX-314”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_rgx_314`
-- [缺失 · 药物详情] 在研药“telisotuzumab adizutecan”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_400_temab_a`
-- [缺失 · 药物详情] 药“ABBV-932”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_932`
-- [缺失 · 药物详情] 在研药“ABBV-932”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_932`
-- [缺失 · 药物详情] 药“AGN-193408”没有适应证 `#companies/c-abbv/d-a_abbvie_agn_193408`
-- [缺失 · 药物详情] 在研药“AGN-193408”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_agn_193408`
-- [缺失 · 药物详情] 在研药“zumilokibart”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_apg777`
-- [缺失 · 药物详情] 药“ABBV-1042”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_1042`
-- [缺失 · 药物详情] 在研药“ABBV-1042”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_1042`
-- [缺失 · 药物详情] 药“ABBV-243”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_243`
-- [缺失 · 药物详情] 在研药“ABBV-243”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_243`
-- [缺失 · 药物详情] 在研药“ABBV-295”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_295`
 
 ### PFE 辉瑞（12 条）
 - [缺失 · 药物详情] 在研药“PF-08634404”没有管线原文记录 `#companies/c-pfe/d-a_pfizer_ssgj_707`
@@ -199,27 +193,16 @@
 - [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-688192.sh/t-prod`
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-688192.sh/t-ev`
 
-### JNJ 强生（10 条）
+### JNJ 强生（9 条）
 - [缺失 · 药物详情] 在研药“JNJ-1900”没有管线原文记录 `#companies/c-jnj/d-a_jnj_nbtxr3`
 - [缺失 · 药物详情] 在研药“JNJ-4804”没有管线原文记录 `#companies/c-jnj/d-a_jnj_co_antibody_therapy`
 - [缺失 · 药物详情] 在研药“bleximenib”没有管线原文记录 `#companies/c-jnj/d-a_jnj_jnj_75276617`
 - [缺失 · 药物详情] 在研药“erdafitinib intravesical delivery system”没有管线原文记录 `#companies/c-jnj/d-a_jnj_erda_idrs`
-- [缺失 · 药物详情] III 期药“erdafitinib intravesical delivery system”没有登记接下来的读出或审批 `#companies/c-jnj/d-a_jnj_erda_idrs`
 - [缺失 · 药物详情] 在研药“ramantamig”没有管线原文记录 `#companies/c-jnj/d-a_jnj_jnj_79635322`
 - [缺失 · 药物详情] 在研药“seltorexant”没有管线原文记录 `#companies/c-jnj/d-a_jnj_jnj_42847922`
 - [缺失 · 药物详情] 在研药“ITI-1284”没有管线原文记录 `#companies/c-jnj/d-a_jnj_iti_1284`
 - [缺失 · 药物详情] 在研药“JNJ-2056”没有管线原文记录 `#companies/c-jnj/d-a_jnj_tau_active_immunotherapy`
 - [缺失 · 药物详情] 在研药“pasritamig”没有管线原文记录 `#companies/c-jnj/d-a_jnj_jnj_78278343`
-
-### NOVN 诺华（8 条）
-- [缺失 · 资金] 资金层还没有这家公司 `#companies/c-novn/t-cash`
-- [缺失 · 药物详情] 在研药“ianalumab”没有管线原文记录 `#companies/c-novn/d-a_novartis_vay736`
-- [缺失 · 药物详情] III 期药“del-brax”没有登记接下来的读出或审批 `#companies/c-novn/d-a_novartis_dwh213`
-- [缺失 · 药物详情] 药“del-desiran”没有适应证 `#companies/c-novn/d-a_novartis_ewf980`
-- [缺失 · 药物详情] 在研药“del-desiran”没有管线原文记录 `#companies/c-novn/d-a_novartis_ewf980`
-- [缺失 · 药物详情] III 期药“del-desiran”没有登记接下来的读出或审批 `#companies/c-novn/d-a_novartis_ewf980`
-- [缺失 · 药物详情] 在研药“zigakibart”没有管线原文记录 `#companies/c-novn/d-a_novartis_bion_1301`
-- [缺失 · 药物详情] 在研药“rapcabtagene autoleucel”没有管线原文记录 `#companies/c-novn/d-a_novartis_ytb323`
 
 ### ALNY Alnylam（7 条）
 - [缺失 · 药物详情] 药“GIVLAARI”没有适应证 `#companies/c-alny/d-a_alnylam_givosiran`
@@ -230,15 +213,6 @@
 - [缺失 · 药物详情] 在研药“ALN-6222”没有管线原文记录 `#companies/c-alny/d-a_alnylam_aln_6222`
 - [缺失 · 药物详情] 在研药“ALN-HTT02”没有管线原文记录 `#companies/c-alny/d-a_alnylam_aln_htt02`
 
-### GILD 吉利德（7 条）
-- [缺失 · 药物详情] 在研药“BIC/LEN”没有管线原文记录 `#companies/c-gild/d-a_gilead_bictegravir_lenacapavir`
-- [缺失 · 药物详情] 在研药“emvistegrast”没有管线原文记录 `#companies/c-gild/d-a_gilead_gs_1427`
-- [缺失 · 药物详情] 药“gamgertamig”没有适应证 `#companies/c-gild/d-a_gilead_om336`
-- [缺失 · 药物详情] 在研药“gamgertamig”没有管线原文记录 `#companies/c-gild/d-a_gilead_om336`
-- [缺失 · 药物详情] 在研药“tilpisertib fosmecarbil”没有管线原文记录 `#companies/c-gild/d-a_gilead_tilpisertib_fosmecarbil`
-- [缺失 · 药物详情] 在研药“KITE-753”没有管线原文记录 `#companies/c-gild/d-a_gilead_kite_753`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-gild/t-ev`
-
 ### MRNA Moderna（7 条）
 - [缺失 · 药物详情] 已申报药“流感/新冠联合疫苗”没有登记接下来的读出或审批 `#companies/c-mrna/d-a_m1083`
 - [缺失 · 药物详情] 药“EBV疫苗”没有适应证 `#companies/c-mrna/d-a_moderna_mrna_1189`
@@ -248,6 +222,15 @@
 - [缺失 · 药物详情] 在研药“mRNA-6007”没有管线原文记录 `#companies/c-mrna/d-a_m6007`
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-mrna/t-ev`
 
+### NOVN 诺华（7 条）
+- [缺失 · 资金] 资金层还没有这家公司 `#companies/c-novn/t-cash`
+- [缺失 · 药物详情] III 期药“del-brax”没有登记接下来的读出或审批 `#companies/c-novn/d-a_novartis_dwh213`
+- [缺失 · 药物详情] 药“del-desiran”没有适应证 `#companies/c-novn/d-a_novartis_ewf980`
+- [缺失 · 药物详情] 在研药“del-desiran”没有管线原文记录 `#companies/c-novn/d-a_novartis_ewf980`
+- [缺失 · 药物详情] III 期药“del-desiran”没有登记接下来的读出或审批 `#companies/c-novn/d-a_novartis_ewf980`
+- [缺失 · 药物详情] 在研药“zigakibart”没有管线原文记录 `#companies/c-novn/d-a_novartis_bion_1301`
+- [缺失 · 药物详情] 在研药“rapcabtagene autoleucel”没有管线原文记录 `#companies/c-novn/d-a_novartis_ytb323`
+
 ### 4568.T 第一三共（6 条）
 - [缺失 · 资金] 资金层还没有这家公司 `#companies/c-4568.t/t-cash`
 - [缺失 · 药物详情] 药“DS-3939”没有适应证 `#companies/c-4568.t/d-a_daiichi_ds_3939`
@@ -255,6 +238,14 @@
 - [缺失 · 药物详情] 在研药“DS3790”没有管线原文记录 `#companies/c-4568.t/d-a_daiichi_ds3790`
 - [缺失 · 经营] 看板里还没有这家公司的财报 `#companies/c-4568.t/t-fin`
 - [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-4568.t/t-prod`
+
+### GILD 吉利德（6 条）
+- [缺失 · 药物详情] 在研药“BIC/LEN”没有管线原文记录 `#companies/c-gild/d-a_gilead_bictegravir_lenacapavir`
+- [缺失 · 药物详情] 在研药“emvistegrast”没有管线原文记录 `#companies/c-gild/d-a_gilead_gs_1427`
+- [缺失 · 药物详情] 药“gamgertamig”没有适应证 `#companies/c-gild/d-a_gilead_om336`
+- [缺失 · 药物详情] 在研药“gamgertamig”没有管线原文记录 `#companies/c-gild/d-a_gilead_om336`
+- [缺失 · 药物详情] 在研药“tilpisertib fosmecarbil”没有管线原文记录 `#companies/c-gild/d-a_gilead_tilpisertib_fosmecarbil`
+- [缺失 · 药物详情] 在研药“KITE-753”没有管线原文记录 `#companies/c-gild/d-a_gilead_kite_753`
 
 ### 2696.HK 复宏汉霖（5 条）
 - [缺失 · 资金] 资金数据待接入：不在财务看板里，港股 / A 股报表还没接入 `#companies/c-2696.hk/t-cash`
@@ -277,13 +268,6 @@
 - [缺失 · 经营] 看板里还没有这家公司的财报 `#companies/c-688578.sh/t-fin`
 - [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-688578.sh/t-prod`
 
-### ACLX Arcellx（5 条）
-- [缺失 · 资金] 资金层还没有这家公司 `#companies/c-aclx/t-cash`
-- [缺失 · 经营] 看板里还没有这家公司的财报 `#companies/c-aclx/t-fin`
-- [缺失 · 管线] 疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司） `#companies/c-aclx/t-pipe`
-- [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-aclx/t-prod`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-aclx/t-ev`
-
 ### 600276.SH 恒瑞医药（4 条）
 - [缺失 · 药物详情] 在研药“HRS-7535”没有管线原文记录 `#companies/c-600276.sh/d-a_hengrui_kai_7535`
 - [缺失 · 药物详情] 在研药“Ribupatide”没有管线原文记录 `#companies/c-600276.sh/d-a_hengrui_hrs9531_kai_9531`
@@ -302,17 +286,17 @@
 - [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-9606.hk/t-prod`
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-9606.hk/t-ev`
 
+### ACLX Arcellx（4 条）
+- [缺失 · 资金] 资金层还没有这家公司 `#companies/c-aclx/t-cash`
+- [缺失 · 经营] 看板里还没有这家公司的财报 `#companies/c-aclx/t-fin`
+- [缺失 · 管线] 疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司） `#companies/c-aclx/t-pipe`
+- [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-aclx/t-prod`
+
 ### BNTX BioNTech（4 条）
 - [缺失 · 药物详情] 在研药“elfetabart drozuntecan”没有管线原文记录 `#companies/c-bntx/d-a_biontech_bnt324_db_1311`
 - [缺失 · 药物详情] III 期药“elfetabart drozuntecan”没有登记接下来的读出或审批 `#companies/c-bntx/d-a_biontech_bnt324_db_1311`
 - [缺失 · 药物详情] 药“BNT166”没有适应证 `#companies/c-bntx/d-a_biontech_bnt166`
 - [缺失 · 药物详情] 在研药“BNT166”没有管线原文记录 `#companies/c-bntx/d-a_biontech_bnt166`
-
-### VRTX 福泰制药（4 条）
-- [缺失 · 药物详情] 药“PALSONIFY”没有适应证 `#companies/c-vrtx/d-a_vertex_paltusotine`
-- [缺失 · 药物详情] III 期药“atumelnant”没有登记接下来的读出或审批 `#companies/c-vrtx/d-a_vertex_crn04894`
-- [缺失 · 药物详情] 在研药“VX-272”没有管线原文记录 `#companies/c-vrtx/d-a_vertex_vx_272`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-vrtx/t-ev`
 
 ### 000661.SZ 长春高新（3 条）
 - [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-000661.sz/t-ev`
@@ -359,20 +343,10 @@
 - [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-legn/t-prod`
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-legn/t-ev`
 
-### LLY 礼来（3 条）
-- [缺失 · 药物详情] 药“ixoberogene soroparvovec”没有适应证 `#companies/c-lly/d-a_lilly_ly5389922_ixo_vec`
-- [缺失 · 药物详情] 在研药“ixoberogene soroparvovec”没有管线原文记录 `#companies/c-lly/d-a_lilly_ly5389922_ixo_vec`
-- [缺失 · 药物详情] III 期药“ixoberogene soroparvovec”没有登记接下来的读出或审批 `#companies/c-lly/d-a_lilly_ly5389922_ixo_vec`
-
 ### MRK 默沙东（3 条）
 - [缺失 · 药物详情] 药“Gardasil / Gardasil 9”没有适应证 `#companies/c-mrk/d-a_merck_gardasil_gardasil_9`
 - [缺失 · 药物详情] III 期药“remigromig”没有登记接下来的读出或审批 `#companies/c-mrk/d-a_merck_mk_3000`
 - [缺失 · 药物详情] 在研药“frespaciguat”没有管线原文记录 `#companies/c-mrk/d-a_merck_mk_5475`
-
-### NTLA Intellia（3 条）
-- [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-ntla/t-ev`
-- [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-ntla/t-prod`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-ntla/t-ev`
 
 ### NVO 诺和诺德（3 条）
 - [缺失 · 药物详情] III 期药“coramitug”没有登记接下来的读出或审批 `#companies/c-nvo/d-a_novo_coramitug`
@@ -384,37 +358,30 @@
 - [缺失 · 药物详情] 药“SGR-3515”没有适应证 `#companies/c-sdgr/d-a_schrodinger_sgr_3515`
 - [缺失 · 药物详情] 在研药“SGR-3515”没有管线原文记录 `#companies/c-sdgr/d-a_schrodinger_sgr_3515`
 
-### 1093.HK 石药集团（2 条）
-- [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-1093.hk/t-ev`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-1093.hk/t-ev`
-
-### 1177.HK 中国生物制药（2 条）
-- [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-1177.hk/t-ev`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-1177.hk/t-ev`
+### VRTX 福泰制药（3 条）
+- [缺失 · 药物详情] 药“PALSONIFY”没有适应证 `#companies/c-vrtx/d-a_vertex_paltusotine`
+- [缺失 · 药物详情] III 期药“atumelnant”没有登记接下来的读出或审批 `#companies/c-vrtx/d-a_vertex_crn04894`
+- [缺失 · 药物详情] 在研药“VX-272”没有管线原文记录 `#companies/c-vrtx/d-a_vertex_vx_272`
 
 ### 1530.HK 三生制药（2 条）
 - [缺失 · 管线] 疾病金字塔还没有这家公司的管线（公司管线采集里没有这家公司） `#companies/c-1530.hk/t-pipe`
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-1530.hk/t-ev`
 
-### 3692.HK 翰森制药（2 条）
-- [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-3692.hk/t-ev`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-3692.hk/t-ev`
-
-### BMRN BioMarin（2 条）
-- [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-bmrn/t-ev`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-bmrn/t-ev`
-
 ### CRSP CRISPR Therapeutics（2 条）
 - [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-crsp/t-ev`
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-crsp/t-ev`
 
-### INSM Insmed（2 条）
-- [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-insm/t-ev`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-insm/t-ev`
+### LLY 礼来（2 条）
+- [缺失 · 药物详情] 药“ixoberogene soroparvovec”没有适应证 `#companies/c-lly/d-a_lilly_ly5389922_ixo_vec`
+- [缺失 · 药物详情] 在研药“ixoberogene soroparvovec”没有管线原文记录 `#companies/c-lly/d-a_lilly_ly5389922_ixo_vec`
 
-### PRAX Praxis（2 条）
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-prax/t-ev`
-- [提示 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺） `#companies/c-prax/t-prod`
+### MLYS Mineralys（2 条）
+- [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-mlys/t-ev`
+- [提示 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺） `#companies/c-mlys/t-prod`
+
+### NTLA Intellia（2 条）
+- [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-ntla/t-prod`
+- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-ntla/t-ev`
 
 ### RARE Ultragenyx（2 条）
 - [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-rare/t-ev`
@@ -424,10 +391,6 @@
 - [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-sny/t-ev`
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-sny/t-ev`
 
-### SRPT Sarepta（2 条）
-- [缺失 · 揭晓] 没有登记这家公司自己的读出或审批 `#companies/c-srpt/t-ev`
-- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-srpt/t-ev`
-
 ### VKTX Viking（2 条）
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-vktx/t-ev`
 - [提示 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺） `#companies/c-vktx/t-prod`
@@ -435,6 +398,12 @@
 ### ZLAB 再鼎医药（2 条）
 - [缺失 · 药物详情] 在研药“齐帕勒替尼（CLN-081/TAS6417）”没有管线原文记录 `#companies/c-zlab/d-zipalertinib`
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-zlab/t-ev`
+
+### 1093.HK 石药集团（1 条）
+- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-1093.hk/t-ev`
+
+### 1177.HK 中国生物制药（1 条）
+- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-1177.hk/t-ev`
 
 ### 1801.HK 信达生物（1 条）
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-1801.hk/t-ev`
@@ -460,6 +429,9 @@
 ### BBIO BridgeBio（1 条）
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-bbio/t-ev`
 
+### BMRN BioMarin（1 条）
+- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-bmrn/t-ev`
+
 ### CERT Certara（1 条）
 - [缺失 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入） `#companies/c-cert/t-prod`
 
@@ -472,8 +444,17 @@
 ### GSK GSK（1 条）
 - [缺失 · 药物详情] 在研药“efimosfermin”没有管线原文记录 `#companies/c-gsk/d-a_gsk_bos_580`
 
+### INSM Insmed（1 条）
+- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-insm/t-ev`
+
+### PRAX Praxis（1 条）
+- [提示 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺） `#companies/c-prax/t-prod`
+
 ### REGN 再生元（1 条）
 - [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-regn/t-ev`
 
 ### SMMT Summit（1 条）
 - [提示 · 产品] 看板里这家公司没有产品或业务拆分（申报里没有，或还没接入）（营收很少，没有产品拆分不算缺） `#companies/c-smmt/t-prod`
+
+### SRPT Sarepta（1 条）
+- [提示 · 揭晓] 过去一年没有登记已揭晓的读出或审批 `#companies/c-srpt/t-ev`
