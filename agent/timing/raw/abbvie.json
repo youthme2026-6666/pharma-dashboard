@@ -1,13 +1,13 @@
 {
  "id": "abbvie",
  "cik": 1551152,
- "rules": "e73f7955a4",
+ "rules": "a188ca6056",
  "docs": [
   {
    "a": "0001551152-26-000037",
    "form": "10-Q",
    "d": "2026-11-03",
-   "n": 2
+   "n": 7
   },
   {
    "a": "0001551152-26-000033",
@@ -43,7 +43,7 @@
    "a": "0001551152-26-000026",
    "form": "10-Q",
    "d": "2026-08-03",
-   "n": 2
+   "n": 3
   },
   {
    "a": "0001551152-26-000023",
@@ -67,7 +67,7 @@
    "a": "0001551152-26-000017",
    "form": "10-Q",
    "d": "2026-05-08",
-   "n": 2
+   "n": 4
   },
   {
    "a": "0001551152-26-000013",
@@ -79,15 +79,76 @@
    "a": "0001551152-26-000008",
    "form": "10-K",
    "d": "2026-02-20",
-   "n": 2
+   "n": 5
   }
  ],
  "rows": [
+  {
+   "drug": "asset:abbvie.epcoritamab",
+   "name": "Epkinly",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": "DLBCL-2",
+   "reg": null,
+   "quote": "In October 2026, AbbVie announced positive topline results from the Phase 3 EPCORE DLBCL-2 trial evaluating fixed treatment duration Epkinly in combination with standard of care rituximab, cyclophosphamide, doxorubicin hydrochloride, vincristine, and prednisone (R-CHOP), compared to R-CHOP alone, in newly diagnosed patients with DLBCL.",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "form": "10-Q",
+   "doc": "10-Q",
+   "filed": "2026-11-03",
+   "i": "e44aeee26e53"
+  },
+  {
+   "drug": "a_abbvie_abt_981",
+   "name": "lutikizumab",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": "INTREPID",
+   "reg": null,
+   "quote": "In October 2026, AbbVie announced positive topline results from the Phase 3 INTREPID study, which evaluated lutikizumab in adults and adolescents with moderate to severe hidradenitis suppurativa (HS).",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "form": "10-Q",
+   "doc": "10-Q",
+   "filed": "2026-11-03",
+   "i": "d8bff7f60ce4"
+  },
+  {
+   "drug": "asset:abbvie.epcoritamab",
+   "name": "Epkinly",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": "DLBCL-4",
+   "reg": null,
+   "quote": "In June 2026, AbbVie announced topline results from the Phase 3 EPCORE DLBCL-4 trial evaluating Epkinly plus lenalidomide compared to rituximab plus gemcitabine plus oxaliplatin in adult patients with R/R DLBCL who received at least one prior line of therapy.",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "form": "10-Q",
+   "doc": "10-Q",
+   "filed": "2026-11-03",
+   "i": "bd2fa9955a6f"
+  },
+  {
+   "drug": "a_abbvie_abbv_383",
+   "name": "etentamig",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": "CERVINO",
+   "reg": null,
+   "quote": "In September 2026, AbbVie announced positive topline results from the Phase 3 CERVINO trial evaluating etentamig, a next-generation BCMA x CD3 bispecific T-cell engager versus investigator's choice of standard available therapies in triple-class exposed adults in R/R multiple myeloma (MM).",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "form": "10-Q",
+   "doc": "10-Q",
+   "filed": "2026-11-03",
+   "i": "b05d55e586c7"
+  },
   {
    "drug": "a_abbvie_tavapadon_juvmo",
    "name": "Juvmo",
    "kind": "outcome",
    "what": "approved",
+   "trial": null,
    "reg": "us",
    "quote": "In September 2026, AbbVie announced the U.S. FDA approved Juvmo (tavapadon) for the treatment of adult patients with Parkinson's disease (PD).",
    "co": "abbvie",
@@ -98,10 +159,26 @@
    "i": "7695ebe39554"
   },
   {
+   "drug": "asset:abbvie.qulipta",
+   "name": "Qulipta",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": "LUNA",
+   "reg": null,
+   "quote": "In September 2026, AbbVie announced positive topline results from the Phase 3 LUNA study, which evaluated Qulipta for the preventive treatment of menstrual migraine in adults.",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "form": "10-Q",
+   "doc": "10-Q",
+   "filed": "2026-11-03",
+   "i": "70084a93c44f"
+  },
+  {
    "drug": "a_abbvie_risankizumab",
    "name": "Skyrizi",
    "kind": "outcome",
    "what": "approved",
+   "trial": null,
    "reg": "eu",
    "quote": "In June 2026, AbbVie announced the European Commission (EC) approved Skyrizi for the treatment of children six years of age and older with moderate-to-severe plaque psoriasis who are candidates for systemic therapy.",
    "co": "abbvie",
@@ -139,6 +216,7 @@
    "name": "trenibotulinumtoxinE",
    "kind": "outcome",
    "what": "crl",
+   "trial": null,
    "reg": "us",
    "quote": "In April 2026, AbbVie announced it received a Complete Response Letter (CRL) from the U.S. FDA regarding the Biologics License Application (BLA) for trenibotulinumtoxinE for the treatment of moderate to severe glabellar lines.",
    "co": "abbvie",
@@ -153,6 +231,7 @@
    "name": "Skyrizi",
    "kind": "outcome",
    "what": "approved",
+   "trial": null,
    "reg": "eu",
    "quote": "In June 2026, AbbVie announced the European Commission (EC) approved Skyrizi for the treatment of children six years of age and older with moderate-to-severe plaque psoriasis who are candidates for systemic therapy.",
    "co": "abbvie",
@@ -161,6 +240,21 @@
    "doc": "10-Q",
    "filed": "2026-08-03",
    "i": "bc22c20d32a1"
+  },
+  {
+   "drug": "asset:abbvie.epcoritamab",
+   "name": "Epkinly",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": "DLBCL-4",
+   "reg": null,
+   "quote": "In June 2026, AbbVie announced topline results from the Phase 3 EPCORE DLBCL-4 trial evaluating Epkinly plus lenalidomide compared to rituximab plus gemcitabine plus oxaliplatin in adult patients with R/R DLBCL who received at least one prior line of therapy.",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000026/abbv-20260630.htm",
+   "form": "10-Q",
+   "doc": "10-Q",
+   "filed": "2026-08-03",
+   "i": "6995550a3418"
   },
   {
    "drug": "a_abbvie_apg777",
@@ -186,10 +280,26 @@
    "i": "fedcb58e7254"
   },
   {
+   "drug": "a_abbvie_risankizumab",
+   "name": "Skyrizi",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": "AFFIRM",
+   "reg": null,
+   "quote": "In February 2026, AbbVie announced positive topline results from the Phase 3 AFFIRM trial evaluating Skyrizi subcutaneous induction in adult patients with moderately to severely active Crohn’s disease (CD).",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000017/abbv-20260331.htm",
+   "form": "10-Q",
+   "doc": "10-Q",
+   "filed": "2026-05-08",
+   "i": "d53a336dc51d"
+  },
+  {
    "drug": "asset:abbvie.venclexta",
    "name": "Venclexta",
    "kind": "outcome",
    "what": "approved",
+   "trial": null,
    "reg": "us",
    "quote": "In February 2026, AbbVie announced that the U.S. FDA approved the combination regimen of Venclexta with acalabrutinib for the treatment of previously untreated adult patients with chronic lymphocytic leukemia (CLL).",
    "co": "abbvie",
@@ -204,6 +314,7 @@
    "name": "trenibotulinumtoxinE",
    "kind": "outcome",
    "what": "crl",
+   "trial": null,
    "reg": "us",
    "quote": "In April 2026, AbbVie announced it received a Complete Response Letter (CRL) from the U.S. FDA regarding the Biologics License Application (BLA) for trenibotulinumtoxinE (TrenibotE) for the treatment of moderate to severe glabellar lines.",
    "co": "abbvie",
@@ -212,6 +323,21 @@
    "doc": "10-Q",
    "filed": "2026-05-08",
    "i": "03a929bb8a3f"
+  },
+  {
+   "drug": "asset:abbvie.epcoritamab",
+   "name": "Epkinly",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": null,
+   "reg": null,
+   "quote": "In January 2026, AbbVie announced topline results from the Phase 3 trial evaluating Epkinly compared to investigator's choice of chemoimmunotherapy in adult patients with relapsed/refractory (R/R) diffuse large B-cell lymphoma (DLBCL).",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000017/abbv-20260331.htm",
+   "form": "10-Q",
+   "doc": "10-Q",
+   "filed": "2026-05-08",
+   "i": "0064e9e6d875"
   },
   {
    "drug": "a_abbvie_risankizumab",
@@ -240,7 +366,53 @@
    "drug": "a_abbvie_upadacitinib",
    "name": "Rinvoq",
    "kind": "outcome",
+   "what": "readout",
+   "trial": null,
+   "reg": null,
+   "quote": "In October 2025, AbbVie announced positive topline results from two replicate Phase 3 studies evaluating the efficacy and safety of Rinvoq in adult and adolescent patients with non-segmental vitiligo.",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+   "form": "10-K",
+   "doc": "10-K",
+   "filed": "2026-02-20",
+   "i": "debd04f3431e"
+  },
+  {
+   "drug": "a_abbvie_upadacitinib",
+   "name": "Rinvoq",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": "SELECT",
+   "reg": null,
+   "quote": "In October 2025, AbbVie announced positive topline results from the Phase 3b/4 head-to-head SELECT-SWITCH study evaluating the efficacy and safety of Rinvoq compared to Humira in adult patients with moderate to severe rheumatoid arthritis (RA), who had an inadequate response or intolerance to a single TNF inhibitor other than Humira.",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+   "form": "10-K",
+   "doc": "10-K",
+   "filed": "2026-02-20",
+   "i": "ccecc69e6f28"
+  },
+  {
+   "drug": "asset:abbvie.epcoritamab",
+   "name": "Epkinly",
+   "kind": "outcome",
+   "what": "readout",
+   "trial": null,
+   "reg": null,
+   "quote": "In January 2026, AbbVie announced topline results from the Phase 3 trial evaluating Epkinly compared to investigator's choice of chemoimmunotherapy in adult patients with R/R diffuse large B-cell lymphoma (DLBCL).",
+   "co": "abbvie",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+   "form": "10-K",
+   "doc": "10-K",
+   "filed": "2026-02-20",
+   "i": "6526946958fc"
+  },
+  {
+   "drug": "a_abbvie_upadacitinib",
+   "name": "Rinvoq",
+   "kind": "outcome",
    "what": "approved",
+   "trial": null,
    "reg": "us",
    "quote": "In October 2025, AbbVie announced that the U.S. FDA approved a supplemental New Drug Application (sNDA) that updates the indication statement for Rinvoq for the treatment of adults with moderately to severely active ulcerative colitis and moderately to severely active Crohn's disease.",
    "co": "abbvie",
@@ -255,6 +427,7 @@
    "name": "Epkinly",
    "kind": "outcome",
    "what": "approved",
+   "trial": null,
    "reg": "us",
    "quote": "In November 2025, AbbVie announced that the U.S. FDA approved Epkinly plus rituximab and lenalidomide for the treatment of adult patients with R/R follicular lymphoma.",
    "co": "abbvie",

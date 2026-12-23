@@ -2,8 +2,8 @@
  "asof": "2026-12-23",
  "stats": {
   "companies": 80,
-  "docs": 1167,
-  "rows": 1367,
+  "docs": 1168,
+  "rows": 1498,
   "groups": 268,
   "cn_pairs": 62,
   "ema": 16,
@@ -1402,16 +1402,8 @@
    "dis": null,
    "s": "2027-01-01",
    "e": "2027-04-30",
-   "n": 3,
-   "hist": [
-    {
-     "win": "2026-10-01~2027-03-31",
-     "said": "late 2026 or early 2027",
-     "filed": "2026-02-13",
-     "form": "10-K",
-     "u": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000056/vrtx-20251231.htm"
-    }
-   ]
+   "n": 1,
+   "hist": []
   },
   {
    "co": "vertex",
@@ -1433,8 +1425,23 @@
    "dis": null,
    "s": "2027-01-01",
    "e": "2027-04-30",
-   "n": 1,
-   "hist": []
+   "n": 4,
+   "hist": [
+    {
+     "win": "2026-H2",
+     "said": "second half of 2026",
+     "filed": "2026-05-04",
+     "form": "8-K",
+     "u": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000171/ex-991_q12026.htm"
+    },
+    {
+     "win": "2026-10-01~2027-03-31",
+     "said": "late 2026 or early 2027",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "u": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000056/vrtx-20251231.htm"
+    }
+   ]
   },
   {
    "co": "vertex",
@@ -3438,15 +3445,8 @@
    "dis": null,
    "s": "2027-01-01",
    "e": "2027-12-31",
-   "n": 8,
+   "n": 5,
    "hist": [
-    {
-     "win": "2027-H1",
-     "said": "H1 2027",
-     "filed": "2026-05-07",
-     "form": "8-K",
-     "u": "https://www.sec.gov/Archives/edgar/data/1582313/000119312526211843/xene-ex99_1.htm"
-    },
     {
      "win": "2026-03",
      "said": "March 2026",
@@ -3461,6 +3461,7 @@
    "drug": "x_azetukalner",
    "name": "azetukalner",
    "kind": "readout",
+   "trial": "X-NOVA2",
    "win": "2026-12",
    "said": "December 2026",
    "prose": true,
@@ -7359,6 +7360,54 @@
  "outcome": [
   {
    "co": "abbvie",
+   "drug": "asset:abbvie.epcoritamab",
+   "name": "Epkinly",
+   "what": "readout",
+   "trial": "DLBCL-2",
+   "dis": "lymphoma",
+   "filed": "2026-11-03",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "quote": "In October 2026, AbbVie announced positive topline results from the Phase 3 EPCORE DLBCL-2 trial evaluating fixed treatment duration Epkinly in combination with standard of care rituximab, cyclophosphamide, doxorubicin hydrochloride, vincristine, and prednisone (R-CHOP), compared to R-CHOP alone, in newly diagnosed patients with DLBCL."
+  },
+  {
+   "co": "abbvie",
+   "drug": "a_abbvie_abt_981",
+   "name": "lutikizumab",
+   "what": "readout",
+   "trial": "INTREPID",
+   "dis": "hidradenitis",
+   "filed": "2026-11-03",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "quote": "In October 2026, AbbVie announced positive topline results from the Phase 3 INTREPID study, which evaluated lutikizumab in adults and adolescents with moderate to severe hidradenitis suppurativa (HS)."
+  },
+  {
+   "co": "abbvie",
+   "drug": "asset:abbvie.epcoritamab",
+   "name": "Epkinly",
+   "what": "readout",
+   "trial": "DLBCL-4",
+   "dis": "lymphoma",
+   "filed": "2026-11-03",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "quote": "In June 2026, AbbVie announced topline results from the Phase 3 EPCORE DLBCL-4 trial evaluating Epkinly plus lenalidomide compared to rituximab plus gemcitabine plus oxaliplatin in adult patients with R/R DLBCL who received at least one prior line of therapy."
+  },
+  {
+   "co": "abbvie",
+   "drug": "a_abbvie_abbv_383",
+   "name": "etentamig",
+   "what": "readout",
+   "trial": "CERVINO",
+   "dis": "mm",
+   "filed": "2026-11-03",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "quote": "In September 2026, AbbVie announced positive topline results from the Phase 3 CERVINO trial evaluating etentamig, a next-generation BCMA x CD3 bispecific T-cell engager versus investigator's choice of standard available therapies in triple-class exposed adults in R/R multiple myeloma (MM)."
+  },
+  {
+   "co": "abbvie",
    "drug": "a_abbvie_tavapadon_juvmo",
    "name": "Juvmo",
    "what": "approved",
@@ -7368,6 +7417,17 @@
    "form": "10-Q",
    "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
    "quote": "In September 2026, AbbVie announced the U.S. FDA approved Juvmo (tavapadon) for the treatment of adult patients with Parkinson's disease (PD)."
+  },
+  {
+   "co": "abbvie",
+   "drug": "asset:abbvie.qulipta",
+   "name": "Qulipta",
+   "what": "readout",
+   "trial": "LUNA",
+   "filed": "2026-11-03",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "quote": "In September 2026, AbbVie announced positive topline results from the Phase 3 LUNA study, which evaluated Qulipta for the preventive treatment of menstrual migraine in adults."
   },
   {
    "co": "abbvie",
@@ -7394,6 +7454,27 @@
    "quote": "Agios announced that the U.S. Food and Drug Administration (FDA) has extended the Prescription Drug User Fee Act (PDUFA) goal date for its mitapivat sickle cell disease supplemental New Drug Application (sNDA) by three months, from November 1, 2026, to February 1, 2027."
   },
   {
+   "co": "alnylam",
+   "drug": "a_alnylam_aln_htt02",
+   "name": "brezosiran",
+   "what": "readout",
+   "filed": "2026-10-29",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/alny-20260930.htm",
+   "quote": "In October 2025, we initiated a Phase 1b clinical trial of brezosiran in adult patients with HD and in October 2026 reported positive initial clinical trial results and announced that we plan to initiate a placebo-controlled pivotal study in 2027, pending regulatory alignment, to evaluate the ability of brezosiran to slow disease progression in adults living with HD."
+  },
+  {
+   "co": "amgen",
+   "drug": "a_amgen_dazodalibep",
+   "name": "dazodalibep",
+   "what": "readout",
+   "trial": "OASIZ 301",
+   "filed": "2026-11-04",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000155/amgn-20260930.htm",
+   "quote": "In September 2026, we announced positive topline results from the Phase 3 OASIZ 301 study evaluating dazodalibep in adults with Sjögren’s disease and moderate-to-severe systemic disease activity."
+  },
+  {
    "co": "aquestive",
    "drug": "x_anaphylm",
    "name": "Anaphylm",
@@ -7414,6 +7495,27 @@
    "quote": "Anaphylm (dibutepinephrine) sublingual film (SEVERE ALLERGIES, ANAPHYLAXIS) Received CRL on January 30, 2026 – expect to resubmit in Q3 2026 >$1B1 Annual Revenue Libervant® (diazepam) buccal film (ACUTE REPETITIVE SEIZURES) >$100M2 Annual Revenue AQST-108 (epinephrine) topical gel >$500M1 Annual Revenue Proprietary Growth Drivers Preclinical Clinical Filed Marketed Opportunity Size (ATOPIC DERMATITIS & other dermatol"
   },
   {
+   "co": "argenx",
+   "drug": "x_vyvgart",
+   "name": "VYVGART",
+   "what": "readout",
+   "filed": "2026-10-22",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm",
+   "quote": "Reported positive Phase 3 ALKIVIA results with consistent and clinically meaningful treatment effects observed across immune-mediated necrotizing myopathy (IMNM) and dermatomyositis (DM); sBLA for VYVGART Hytrulo in IMNM on track for submission by year-end 2026, supported by Breakthrough Therapy Designation, with plans to conduct an additional registrational study in DM."
+  },
+  {
+   "co": "arrowhead",
+   "drug": "a_arrowhead_plozasiran_aro_apoc3",
+   "name": "plozasiran",
+   "what": "readout",
+   "dis": "hs_tg",
+   "filed": "2026-11-12",
+   "form": "10-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/arwr-20260930.htm",
+   "quote": "On July 22, 2026, the Company announced topline results for the global Phase 3 SHASTA-3 and SHASTA-4 clinical studies of plozasiran in patients with severe hypertriglyceridemia (sHTG)."
+  },
+  {
    "co": "axsome",
    "drug": "x_axs_12",
    "name": "AXS-12",
@@ -7423,6 +7525,51 @@
    "form": "10-Q",
    "u": "https://www.sec.gov/Archives/edgar/data/1579428/000119312526443752/axsm-20260930.htm",
    "quote": "Although we submitted NDAs to the FDA for AUVELITY to treat MDD (which was approved), SYMBRAVO (which was approved), and AXS-14 (which received a Refuse to File letter from the FDA, and which we plan to resubmit), as well as submitted a supplemental New Drug Application (sNDA) for AXS-05 to treat ADA (which was approved) and an NDA for AXS-12 for the treatment of cataplexy in narcolepsy (which was accepted for filing"
+  },
+  {
+   "co": "az",
+   "drug": "olaparib",
+   "name": "Lynparza",
+   "what": "readout",
+   "trial": "MONO-OLA1",
+   "filed": "2026-10-30",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/901832/000165495426009256/a0835b.htm",
+   "quote": "Phase III readout | MONO-OLA1 Q3 2026 New disclosure | * Positive high-level results from the MONO-OLA1 Phase III trial showed that both primary endpoints were met, with Lynparza demonstrating statistically significant improvements in PFS versus placebo in both the BRCAwt HRD-positive and BRCAwt populations when used as 1st-line maintenance treatment for patients with newly diagnosed high grade serous or endometrioid"
+  },
+  {
+   "co": "az",
+   "drug": "a_wainua",
+   "name": "Wainua",
+   "what": "readout",
+   "dis": "ttr",
+   "filed": "2026-10-30",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/901832/000165495426009256/a0835b.htm",
+   "quote": "Data presentationESC | CARDIO-TTRansform August 2026 | * Wainua in patients with ATTR-CM did not meet the primary efficacy endpoint of the composite outcome of CV mortality and recurrent CV clinical events up to 140 weeks compared with placebo (rate ratio (RR) 0.89, 95% CI, 0.73-1.09, P=0.277)."
+  },
+  {
+   "co": "az",
+   "drug": "asset:az.camizestrant",
+   "name": "Etcamah",
+   "what": "readout",
+   "trial": "SERENA-4",
+   "dis": "breast",
+   "filed": "2026-10-30",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/901832/000165495426009256/a0835b.htm",
+   "quote": "Phase III readout | SERENA-4 September 2026 | * The SERENA-4 Phase III trial of Etcamah in combination with palbociclib did not meet the primary endpoint of PFS, however a numerical improvement was observed in the upfront 1st-line treatment of patients with ER-positive, HER2-negative advanced breast cancer who have not received any systemic treatment for advanced disease."
+  },
+  {
+   "co": "beone",
+   "drug": "x_zanidatamab",
+   "name": "ZIIHERA",
+   "what": "readout",
+   "dis": "gastric",
+   "filed": "2026-11-05",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026070477/bgne-20260930.htm",
+   "quote": "On August 31, 2026, we announced positive topline results from the second interim analysis of the Phase 3 HERIZON-GEA-01 trial evaluating ZIIHERA® (zanidatamab), in combination with chemotherapy, with and without TEVIMBRA® (tislelizumab), as first-line treatment for HER2-positive (“HER2+”) locally advanced or metastatic gastroesophageal adenocarcinoma (“GEA”)."
   },
   {
    "co": "beone",
@@ -7435,6 +7582,60 @@
    "form": "10-Q",
    "u": "https://www.sec.gov/Archives/edgar/data/1651308/000162828026070477/bgne-20260930.htm",
    "quote": "On August 25, 2026, we announced that the U.S. Food and Drug Administration (“FDA”) approved the supplemental Biologics License Application (“sBLA”) for TEVIMBRA in combination with ZIIHERA and chemotherapy for the first-line treatment of adult patients with unresectable locally advanced or metastatic HER2+ gastric, gastroesophageal junction, or GEA."
+  },
+  {
+   "co": "biontech",
+   "drug": "x_db1303",
+   "name": "trastuzumab pamirtecan",
+   "what": "readout",
+   "dis": "breast",
+   "filed": "2026-11-03",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1776985/000177698526000081/bntxq32026ex991quarterlyre.htm",
+   "quote": "In October 2026, we announced that the DYNASTY-Breast02 global Phase 3 clinical trial met its primary endpoint demonstrating a statistically significant, yet modest improvement in PFS with trastuzumab pamirtecan compared to investigator’s choice of chemotherapy in chemotherapy-naïve patients with HR+/HER2-low metastatic breast cancer who have progressed on endocrine therapy."
+  },
+  {
+   "co": "biontech",
+   "drug": "x_db1303",
+   "name": "trastuzumab pamirtecan",
+   "what": "readout",
+   "dis": "breast",
+   "filed": "2026-10-26",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1776985/000177698526000074/form6-ktpamtoplineresultsb.htm",
+   "quote": "On October 26, 2026, BioNTech SE (Nasdaq: BNTX, “BioNTech”) and DualityBiologics (Suzhou) Co., Ltd. (“DualityBio”, HKEX: 9606.HK) announced topline results of the DYNASTY-Breast02 global Phase 3 clinical trial evaluating trastuzumab pamirtecan in HR+/HER2-low metastatic breast cancer."
+  },
+  {
+   "co": "biontech",
+   "drug": "x_db1303",
+   "name": "trastuzumab pamirtecan",
+   "what": "readout",
+   "filed": "2026-10-26",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1776985/000177698526000074/a991261025_bntxdbxtpamxtop.htm",
+   "quote": "MAINZ, Germany and SHANGHAI, China, October 26, 2026 – BioNTech SE (Nasdaq: BNTX, “BioNTech”) and DualityBiologics (Suzhou) Co., Ltd. (“DualityBio”, HKEX: 9606.HK) announced today that the DYNASTY-Breast02 global Phase 3 clinical trial (NCT06018337) met its primary endpoint demonstrating a statistically significant, yet modest improvement in progression-free survival (“PFS”) with trastuzumab pamirtecan (BNT323/DB-130"
+  },
+  {
+   "co": "biontech",
+   "drug": "bnt162b2",
+   "name": "mRNA",
+   "what": "readout",
+   "trial": "AHEAD-MERIT",
+   "filed": "2026-10-13",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1776985/000177698526000067/a991261013_bntxbnt113xprim.htm",
+   "quote": "MAINZ, Germany, October 13, 2026 – BioNTech SE (Nasdaq: BNTX, “BioNTech” or “the Company”) today announced the first topline results from the AHEAD-MERIT Phase 2/3 clinical trial (NCT04534205) for its investigational mRNA cancer immunotherapy BNT113 (tenumomeran/raplemomeran or “tenu-ra”)."
+  },
+  {
+   "co": "biontech",
+   "drug": "bnt162b2",
+   "name": "mRNA",
+   "what": "readout",
+   "trial": "AHEAD-MERIT",
+   "filed": "2026-10-13",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1776985/000177698526000067/form6-kbnt113primaryanalys.htm",
+   "quote": "On October 13, 2026, BioNTech SE announced the first topline results from the AHEAD-MERIT Phase 2/3 clinical trial (NCT04534205) for its investigational mRNA cancer immunotherapy BNT113 (tenumomeran/raplemomeran or “tenu-ra”)."
   },
   {
    "co": "biontech",
@@ -7460,6 +7661,17 @@
   },
   {
    "co": "bms",
+   "drug": "a_bms_bl_b01d1",
+   "name": "izalontamab brengitecan",
+   "what": "readout",
+   "dis": "breast",
+   "filed": "2026-10-29",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+   "quote": "izalontamab brengitecan (iza-bren) | | | Breast Cancer | | | October 2026 | | | Announced, with SystImmune, that SystImmune’s parent company Sichuan Biokin Pharmaceutical, Ltd. (Biokin) reported positive results from a prespecified interim analysis of the randomized Phase III PANKU-Breast01 study, evaluating iza-bren, an investigational, potentially first-in-class, dual-targeting EGFRxHER3 bispecific antibody-drug co"
+  },
+  {
+   "co": "bms",
    "drug": "a_bms_cc_220",
    "name": "Zenbexus",
    "what": "approved",
@@ -7468,6 +7680,49 @@
    "form": "10-Q",
    "u": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
    "quote": "August 2026 | | | The FDA approved Zenbexus (iberdomide) in combination with daratumumab and hyaluronidase-fihj and dexamethasone (ZDd) for the treatment of adult patients with MM who have received at least one prior line of therapy including a proteasome inhibitor and an immunomodulatory agent."
+  },
+  {
+   "co": "bms",
+   "drug": "asset:bms.arlo_cel",
+   "name": "arlo-cel",
+   "what": "readout",
+   "trial": "QUINTESSENTIAL",
+   "filed": "2026-10-29",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+   "quote": "arlo-cel | | | RRMM | | | September 2026 | | | Announced positive Phase II results from the registrational QUINTESSENTIAL trial of arlocabtagene autoleucel (arlo-cel BMS-986393) in adult patients with quadruple-class exposed RRMM."
+  },
+  {
+   "co": "bms",
+   "drug": "a_bms_cc_220",
+   "name": "Zenbexus",
+   "what": "readout",
+   "trial": "EXCALIBER-RRMM",
+   "filed": "2026-10-29",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+   "quote": "Zenbexus (iberdomide) | | | RRMM | | | October 2026 | | | Announced positive topline results from the Phase III EXCALIBER-RRMM study, evaluating Zenbexus (iberdomide) in combination with daratumumab and dexamethasone (ZDd) in 800 patients with MM, as early as first relapse."
+  },
+  {
+   "co": "bms",
+   "drug": "asset:bms.ryz101",
+   "name": "RYZ101",
+   "what": "readout",
+   "trial": "ACTION-1",
+   "filed": "2026-10-29",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+   "quote": "RYZ101 | | | GEP-NETs | | | October 2026 | | | Announced positive topline results from the planned interim analysis of the ACTION-1 trial conducted by RayzeBio, Inc., a BMS company."
+  },
+  {
+   "co": "bms",
+   "drug": "asset:bms.deucravacitinib",
+   "name": "Sotyktu",
+   "what": "readout",
+   "filed": "2026-10-29",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+   "quote": "Sotyktu | | | PsA | | | September 2026 | | | Announced positive results from the Phase III POETYK PsA-2 trial, and its open-label extension, of Sotyktu for treatment of adults with active psoriatic arthritis, in which the safety profile of Sotyktu remained consistent through two years of treatment."
   },
   {
    "co": "celcuity",
@@ -7562,6 +7817,17 @@
   },
   {
    "co": "ionis",
+   "drug": "a_ionis_ionis_fb_lrx",
+   "name": "sefaxersen",
+   "what": "readout",
+   "dis": "igan",
+   "filed": "2026-11-09",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm",
+   "quote": "In September 2026, we and Roche announced positive interim data from the ongoing Phase 3 IMAgINATION study evaluating investigational sefaxersen in adults with primary IgAN, which were presented in October 2026 at the American Society of Nephrology, or ASN."
+  },
+  {
+   "co": "ionis",
    "drug": "a_bepirovirsen",
    "name": "HIBSAGO",
    "what": "approved",
@@ -7581,6 +7847,29 @@
    "form": "10-Q",
    "u": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm",
    "quote": "In September 2026, the FDA approved ZANVASTRO (zilganersen) for the treatment of Alexander disease, or AxD, in pediatric and adult patients."
+  },
+  {
+   "co": "ionis",
+   "drug": "a_wainua",
+   "name": "eplontersen",
+   "what": "readout",
+   "dis": "ttr",
+   "filed": "2026-11-09",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm",
+   "quote": "In July 2026, we and AstraZeneca announced that the CARDIO-TTRansform trial for eplontersen in patients with ATTR-CM missed the primary efficacy endpoint of the composite outcome of cardiovascular, or CV, mortality and recurrent CV clinical events up to Week 140 compared with placebo."
+  },
+  {
+   "co": "ionis",
+   "drug": "a_ionis_ion363",
+   "name": "ulefnersen",
+   "what": "readout",
+   "trial": "FUSION",
+   "dis": "als",
+   "filed": "2026-11-09",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000271/form10q.htm",
+   "quote": "In September 2026, we and Otsuka announced positive topline results from the Phase 3 FUSION study of ulefnersen in juvenile and adult patients with FUS-ALS."
   },
   {
    "co": "ionis",
@@ -7607,6 +7896,28 @@
   },
   {
    "co": "ionis",
+   "drug": "a_ionis_ionis_fb_lrx",
+   "name": "sefaxersen",
+   "what": "readout",
+   "dis": "igan",
+   "filed": "2026-09-23",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/874015/000114036126037371/ef20082626_8k.htm",
+   "quote": "On September 23, 2026, Ionis and its partner, Roche, announced positive prespecified interim results from the ongoing Phase 3 IMAgINATION study evaluating investigational sefaxersen in adults with IgAN."
+  },
+  {
+   "co": "ionis",
+   "drug": "a_ionis_ionis_fb_lrx",
+   "name": "sefaxersen",
+   "what": "readout",
+   "dis": "igan",
+   "filed": "2026-09-23",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/874015/000114036126037371/ef20082626_ex99-1.htm",
+   "quote": "CARLSBAD, Calif., September 23, 2026 -- Ionis Pharmaceuticals, Inc. (Nasdaq: IONS) and partner Roche today announced positive prespecified interim results from the ongoing Phase 3 IMAgINATION study evaluating investigational sefaxersen in adults with primary IgA nephropathy (IgAN)."
+  },
+  {
+   "co": "ionis",
    "drug": "a_zanvastro",
    "name": "ZANVASTRO",
    "what": "approved",
@@ -7626,6 +7937,16 @@
    "form": "8-K",
    "u": "https://www.sec.gov/Archives/edgar/data/874015/000114036126035657/ef20081649_8k.htm",
    "quote": "On September 3, 2026, Ionis announced that the U.S. FDA has approved ZANVASTRO™ (zilganersen) for the treatment of AxD in pediatric and adult patients."
+  },
+  {
+   "co": "kyverna",
+   "drug": "x_miv_cel",
+   "name": "miv-cel",
+   "what": "readout",
+   "filed": "2026-09-24",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1994702/000119312526400062/kytx-ex99_1.htm",
+   "quote": "EMERYVILLE, Calif., Sept. 24, 2026 -- Kyverna Therapeutics, Inc. (Nasdaq: KYTX), a late-stage clinical immunology company pioneering transformative therapies for people with neurologic autoimmune diseases, today announced positive one-year topline data from KYSA-8, its registrational trial of miv-cel (mivocabtagene autoleucel, KYV-101) in patients with stiff person syndrome (SPS), and positive topline longer-term fol"
   },
   {
    "co": "merck",
@@ -7719,6 +8040,28 @@
    "quote": "COVID vaccines: In August 2026, we announced that the FDA has approved the supplemental Biologics License Applications (sBLA) for the 2026-2027 formulas for Spikevax and mNEXSPIKE, containing the JN.1-lineage XFG subvariant of SARS-CoV-2 to help prevent COVID-19."
   },
   {
+   "co": "novartis",
+   "drug": "a_pelacarsen",
+   "name": "del-desiran",
+   "what": "readout",
+   "filed": "2026-10-27",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000014/a261027-99_2.htm",
+   "quote": "1 Q3 2026 and 9M 2026 intangible assets impairment charges include the partial impairment on the del-desiran IPR&D intangible asset (USD 1.9 billion) acquired through the Avidity business acquisition (see below for further information), write-downs of IPR&D following a clinical trial that did not meet its primary endpoints (TQJ230: USD 0.3 billion), and on the cessation of clinical research and clinical development p"
+  },
+  {
+   "co": "novartis",
+   "drug": "a_novartis_ewf980",
+   "name": "delpacibart etedesiran",
+   "what": "readout",
+   "trial": "HARBOR",
+   "dis": "dm1",
+   "filed": "2026-10-27",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000014/a261027-99_2.htm",
+   "quote": "In September 2026, the global Phase III HARBOR study evaluating delpacibart etedesiran (del-desiran) in patients with myotonic dystrophy type 1 (DM1) did not meet its primary endpoint."
+  },
+  {
    "co": "novo",
    "drug": "semaglutide",
    "name": "Ozempic",
@@ -7799,12 +8142,44 @@
    "co": "palvella",
    "drug": "x_qtorin",
    "name": "QTORIN",
+   "what": "readout",
+   "filed": "2026-11-05",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526448638/pvla-20260930.htm",
+   "quote": "We recently completed SELVA, a Phase 3, single-arm, baseline-controlled clinical trial evaluating once-daily QTORIN rapamycin in individuals aged ≥ 3 years with microcystic LMs and announced positive topline results."
+  },
+  {
+   "co": "palvella",
+   "drug": "x_qtorin",
+   "name": "QTORIN",
    "what": "approved",
    "reg": "us",
    "filed": "2026-10-28",
    "form": "8-K",
    "u": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526435113/pvla-ex99_1.htm",
    "quote": "WAYNE, Pa., October 28, 2026 (GLOBE NEWSWIRE) — Palvella Therapeutics, Inc. (Nasdaq: PVLA) (“Palvella” or the “Company”), a clinical-stage biopharmaceutical company focused on developing and commercializing novel therapies for serious, rare skin diseases and vascular anomalies for which there are no U.S. Food and Drug Administration (FDA)-approved therapies, today announced that the FDA has accepted for filing and gr"
+  },
+  {
+   "co": "pfizer",
+   "drug": "a_pfizer_sgn_b6a",
+   "name": "sigvotatug vedotin",
+   "what": "readout",
+   "trial": "SigVie-002",
+   "dis": "nsclc",
+   "filed": "2026-11-03",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm",
+   "quote": "In June 2026, we announced topline results from the Phase 3 SigVie-002 study evaluating sigvotatug vedotin, an investigational antibody-drug conjugate, in patients with previously treated, locally advanced, unresectable or metastatic non-squamous NSCLC."
+  },
+  {
+   "co": "pharming",
+   "drug": "x_joenja",
+   "name": "leniolisib",
+   "what": "readout",
+   "filed": "2026-12-02",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1828316/000182831626000055/pharmingreportspositivepha.htm",
+   "quote": "Leiden, the Netherlands, November 30, 2026: Pharming (Euronext Amsterdam: PHARM/Nasdaq: PHAR), a global biotechnology company focused on rare immune and genetic diseases, today announced positive topline results from its Phase II trial evaluating leniolisib in patients with common variable immunodeficiency (CVID) with immune dysregulation."
   },
   {
    "co": "pharming",
@@ -7827,6 +8202,16 @@
    "form": "6-K",
    "u": "https://www.sec.gov/Archives/edgar/data/1828316/000182831626000041/pharmingannouncesusfdaacce.htm",
    "quote": "The FDA approved Joenja for adults and pediatric patients aged 12 years and older with APDS in March 2023 and expanded the approval in September 2026 to include children aged 4 to 11 years weighing at least 27 kg."
+  },
+  {
+   "co": "pharming",
+   "drug": "x_joenja",
+   "name": "leniolisib",
+   "what": "readout",
+   "filed": "2026-09-22",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1828316/000182831626000039/pharmingannouncespositivep.htm",
+   "quote": "Leiden, the Netherlands, September 22, 2026: Pharming (Euronext Amsterdam: PHARM/Nasdaq: PHAR), a global biotechnology company focused on rare immune and genetic diseases, today announced that a late-breaking abstract highlighting positive topline data from its Phase II trial with leniolisib in genetically identifiable primary immunodeficiencies (PIDs) with immune dysregulation linked to PI3Kd signaling has been acce"
   },
   {
    "co": "pharming",
@@ -7885,6 +8270,38 @@
    "quote": "In August 2026, the FDA approved Pasatru to reduce formation of new heterotopic ossification lesions and clinician-assessed flare-ups in adults with FOP."
   },
   {
+   "co": "regeneron",
+   "drug": "asset:regeneron.regn7544",
+   "name": "REGN7544",
+   "what": "readout",
+   "filed": "2026-10-30",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm",
+   "quote": "Baloncibart (REGN7544) Antagonist antibody to NPR1 | | | | | | –Postural orthostatic tachycardia syndrome (\"POTS\") | | | | | | | | | | | | | | | | | | –Phase 2 study in sepsis-induced hypotension did not meet primary endpoint | | | | | | –Report results from Phase 2 study in POTS (fourth quarter 2026)"
+  },
+  {
+   "co": "summit",
+   "drug": "ivonescimab",
+   "name": "ivonescimab",
+   "what": "readout",
+   "trial": "HARMONi-3",
+   "filed": "2026-12-01",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000099/smmt-20261130.htm",
+   "quote": "On November 30, 2026, Summit Therapeutics Inc. announced positive topline results for ivonescimab from the squamous cohort of the global Phase III HARMONi-3 clinical trial (“HARMONi-3”)."
+  },
+  {
+   "co": "summit",
+   "drug": "ivonescimab",
+   "name": "ivonescimab",
+   "what": "readout",
+   "trial": "HARMONi-3",
+   "filed": "2026-11-30",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a2026_prx1130xharmoni-3s.htm",
+   "quote": "No New Safety Signals Observed Summit to Engage with Regulatory Agencies Regarding Next Steps Miami, Florida, November 30, 2026 – Summit Therapeutics Inc. (NASDAQ: SMMT) today announced positive topline results for ivonescimab, an investigational novel PD-1 x VEGF bispecific antibody, from the squamous cohort of the global Phase III HARMONi-3 clinical trial."
+  },
+  {
    "co": "summit",
    "drug": "ivonescimab",
    "name": "Ivonescimab",
@@ -7896,6 +8313,30 @@
    "quote": "1 Summit Therapeutics Provides Update Regarding Ivonescimab Biologics License Application Complete Response Letter Received from FDA for BLA Application Based on HARMONi Study Miami, Florida, November 15, 2026 – Summit Therapeutics Inc. (NASDAQ: SMMT) today announced that the U.S. Food and Drug Administration (FDA) has issued a Complete Response Letter (CRL) regarding the Biologics License Application (BLA) for ivone"
   },
   {
+   "co": "summit",
+   "drug": "ivonescimab",
+   "name": "Ivonescimab",
+   "what": "readout",
+   "trial": "HARMONi-2",
+   "dis": "nsclc",
+   "filed": "2026-09-03",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000076/a2026_prx0902xharmoni-2o.htm",
+   "quote": "1 Ivonescimab Monotherapy Demonstrates Statistically Significant Overall Survival Benefit Compared to Pembrolizumab Monotherapy in PD-L1-Positive Advanced NSCLC in HARMONi-2 Study Conducted by Akeso in China Summit is Conducting HARMONi-7 in Patients with PD-L1 High-Expressing NSCLC Miami, Florida, September 2, 2026 – Summit Therapeutics Inc. (NASDAQ: SMMT) today noted that its partner Akeso Inc. announced positive o"
+  },
+  {
+   "co": "summit",
+   "drug": "ivonescimab",
+   "name": "Ivonescimab",
+   "what": "readout",
+   "trial": "HARMONi",
+   "dis": "btc",
+   "filed": "2026-08-26",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000074/a2026_prx0825xharmoni-gi.htm",
+   "quote": "1 Ivonescimab Plus Chemotherapy Demonstrates Statistically Significant Overall Survival Benefit Compared to Durvalumab Plus Chemotherapy in First-Line Advanced Biliary Tract Cancer in Single-Region Trial Conducted by Akeso in China HARMONi-GI1 Conducted in China by Akeso Is First Known Phase III Study in Advanced BTC to Demonstrate OS Superiority vs. Anti-PD-(L)1 Plus Chemotherapy First Phase III Ivonescimab Readout "
+  },
+  {
    "co": "takeda",
    "drug": "a_takeda_tak_861_oveporexton",
    "name": "ORZEYFUL",
@@ -7905,6 +8346,68 @@
    "form": "6-K",
    "u": "https://www.sec.gov/Archives/edgar/data/1395064/000139506426000345/form6k-2_102926.htm",
    "quote": "In July 2026, Takeda announced that the National Medical Products Administration (NMPA) of China approved the use of ORZEYFUL (oveporexton) for the treatment of NT1 in adolescents aged 16 years and older and adults."
+  },
+  {
+   "co": "takeda",
+   "drug": "a_takeda_tak_921_ibi343",
+   "name": "arcotatug tavatecan",
+   "what": "readout",
+   "dis": "gastric",
+   "filed": "2026-10-29",
+   "form": "6-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1395064/000139506426000345/form6k-2_102926.htm",
+   "quote": "In October 2026, Takeda announced positive results from the Phase 3 G-HOPE-001 study of arcotatug tavatecan in patients with Claudin (CLDN) 18.2-positive, previously treated, advanced gastric or gastroesophageal junction adenocarcinoma (G/GEJA)."
+  },
+  {
+   "co": "tg_tx",
+   "drug": "x_briumvi",
+   "name": "BRIUMVI",
+   "what": "readout",
+   "filed": "2026-11-09",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1001316/000162828026071870/q3-26earningsprxexx991.htm",
+   "quote": "Announce topline Phase 3 data for subcutaneous BRIUMVI year-end 2026/first quarter 2027"
+  },
+  {
+   "co": "ultragenyx",
+   "drug": "asset:ultragenyx.apazunersen",
+   "name": "GTX-102",
+   "what": "readout",
+   "filed": "2026-11-04",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1515673/000119312526445718/rare-20260930.htm",
+   "quote": "Similarly, in September 2026, we announced that our Phase 3 Aspire study of GTX-102 in Angelman syndrome did not achieve its primary endpoint or key secondary endpoints, and as a result, we initiated additional significant expense reductions in November 2026."
+  },
+  {
+   "co": "viking",
+   "drug": "x_vk2735",
+   "name": "VK2735",
+   "what": "readout",
+   "filed": "2026-10-29",
+   "form": "10-Q",
+   "u": "https://www.sec.gov/Archives/edgar/data/1607678/000119312526436432/vktx-20260930.htm",
+   "quote": "In August 2025, we announced positive top-line results from our Phase 2 clinical trial of the oral tablet formulation of VK2735, and in October 2026, we announced the initiation of our SUNRISE Phase 3 clinical program for oral VK2735."
+  },
+  {
+   "co": "viking",
+   "drug": "x_vk2735",
+   "name": "VK2735",
+   "what": "readout",
+   "filed": "2026-09-22",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1607678/000119312526397219/vktx-ex99_1.htm",
+   "quote": "SAN DIEGO, CA – September 22, 2026 – Viking Therapeutics, Inc. (“Viking”) (NASDAQ: VKTX), a clinical-stage biopharmaceutical company focused on the development of novel therapies for metabolic and endocrine disorders, today announced positive top-line results from the company’s maintenance study of VK2735, the company’s dual agonist of the glucagon-like peptide 1 (GLP-1) and glucose-dependent insulinotropic polypepti"
+  },
+  {
+   "co": "zenas",
+   "drug": "x_obexelimab",
+   "name": "obexelimab",
+   "what": "readout",
+   "dis": "sle",
+   "filed": "2026-11-30",
+   "form": "8-K",
+   "u": "https://www.sec.gov/Archives/edgar/data/1953926/000110465926132606/tm2630810d1_ex99-1.htm",
+   "quote": "diseases, today announced topline results from the Phase 2 SunStone trial of obexelimab in Systemic Lupus Erythematosus (SLE)."
   }
  ],
  "cn": [
