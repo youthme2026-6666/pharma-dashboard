@@ -7,7 +7,8 @@
 - `relutrigine_pdufa` relutrigine FDA 决定（SCN2A / SCN8A 发育性癫痫性脑病） — 读法待复核：已经揭晓，读法还是揭晓前写的
 - `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出 — 读法待复核：时间窗变了（写读法时 2027-02-01 ~ 2027-05-31（Q），现在 2027-04-01 ~ 2027-07-31（Q））
 
-## 信息：145
+## 信息：146
+- `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `hrs7535_cn_dec` HRS-7535 中国审批（2 型糖尿病） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `ibi343_cn_dec` IBI343 中国审批（胃癌，CLDN18.2 阳性） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `hrs9531_cn_dec_t2d` 瑞普泊肽（HRS9531） 中国审批（2 型糖尿病） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）

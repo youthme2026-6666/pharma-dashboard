@@ -1156,12 +1156,14 @@ def apply_timing(cx, ev, tm=None):
             continue
         a, b = d(g["s"]), d(g["e"])
         said = "%s 原话“%s”" % (g.get("form") or "", g["said"])
+        # 待揭晓里正好有同一天的目标日：就是它，别的适应证有没有结果都不影响
+        exact = g.get("hard") and g["s"] == g["e"] and any(not p.get("past") and p["kind"] == "decision" and p.get("s") and p.get("e") and p["s"] <= a <= p["e"] for p in idx.get(g["drug"], []))
         # 说这话之后同一类事已经有结果了：旧话，不用
-        if any(p.get("past") and p["kind"] in TM_KIND[g["kind"]] and p.get("s") and iso(p["s"]) >= g["filed"] and (not g.get("reg") or not p.get("region") or p["region"] == g["reg"])
+        if not exact and any(p.get("past") and p["kind"] in TM_KIND[g["kind"]] and p.get("s") and iso(p["s"]) >= g["filed"] and (not g.get("reg") or not p.get("region") or p["region"] == g["reg"])
                and (not g.get("trial") or not p.get("tn") or _tn(p["tn"]) == _tn(g["trial"])) for p in idx.get(g["drug"], [])):
             log.append(("past", g["drug"], "", g["win"]))
             continue
-        dn = next((x for x in done if x[0] == g["drug"] and x[1] >= g["filed"] and x[2] == (g.get("reg") or "us")), None) if g["kind"] == "decision" else None
+        dn = next((x for x in done if x[0] == g["drug"] and x[1] >= g["filed"] and x[2] == (g.get("reg") or "us")), None) if g["kind"] == "decision" and not exact else None
         if dn:                                                   # 说了目标日之后，又有文件写着已经批了 / 被拒了：提醒去核对，不当待揭晓
             if not any(p.get("past") and p["kind"] == "decision" and p.get("s") and abs(_days(p["s"], d(dn[1]))) <= 60 for p in idx.get(g["drug"], [])):
                 todo.append({"t": "可能已有结果", "why": "%s 的文件写已%s" % (dn[1], dn[3]), "id": None, "drug": nm(g["drug"]), "kind": "decision", "win": g["win"], "filed": g["filed"], "u": dn[4], "q": dn[5][:300]})
@@ -1215,7 +1217,7 @@ def apply_timing(cx, ev, tm=None):
         if act in ("set", "narrow", "move"):
             if s0:
                 _hist_add(e, last[:10] or (g.get("hist") or [{}])[-1].get("filed") or e.get("asof") or g["filed"], s0, e0, e.get("p"), "原来的时间窗", (e.get("src") or [{}])[0].get("u"), e.get("basis"))
-            _hist_add(e, g["filed"], a, b, "D" if a == b else prec_of_span(a, b), "公司%s" % said, g["u"])
+            _hist_add(e, g["filed"], a, b, "D" if a == b else prec_of_span(a, b), "公司 %s" % said, g["u"])
             e.update(s=a, e=b, p="D" if a == b else prec_of_span(a, b), basis="official" if g.get("hard") else "company", grade="A" if e.get("grade") == "A" or g.get("hard") else "B")
             e.pop("date", None)
             if a == b:
@@ -1231,7 +1233,7 @@ def apply_timing(cx, ev, tm=None):
         elif act == "hold":
             todo.append({"t": "要人看", "why": "带“可能 / 如果”或上下文不够确定", "id": e.get("cid") or e["id"], "was": was, "drug": nm(g["drug"]), **{k: rec[k] for k in ("kind", "win", "filed", "u", "q")}})
         if act == "old" and g.get("hard") and a == b and s0 and a < s0:
-            _hist_add(e, g["filed"], a, b, "D", "公司%s" % said, g["u"], "official")      # 旧文件里的目标日比现在早：说明推迟过，记进预告史
+            _hist_add(e, g["filed"], a, b, "D", "公司 %s" % said, g["u"], "official")      # 旧文件里的目标日比现在早：说明推迟过，记进预告史
         if act != "old":
             cur = e.get("tm")
             if not cur or cur.get("act") in ("hold", "confirm") or act in ("set", "narrow", "move"):
