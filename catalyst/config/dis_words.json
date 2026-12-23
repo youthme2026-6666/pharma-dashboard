@@ -1,0 +1,600 @@
+{
+ "_说明": "适应证的英文写法（认公司文件里的原话说的是不是同一个适应证）和中文短名。en：键 → 正则（不分大小写，从词首开始认）；zh：键 → 中文名；key：中文里出现什么词算哪个键，按顺序。疾病金字塔已有的疾病用它的 id，别的自己起。agent/timing 和 cat.py 共用。",
+ "en": {
+  "nsclc": "NSCLC|non[- ]small[- ]cell",
+  "sclc": "SCLC|(?<!non-)(?<!non )small[- ]cell lung",
+  "obesity": "obes|overweight|weight (?:management|loss|reduction)",
+  "t2d": "type 2 diabetes|T2D",
+  "breast": "breast cancer|mBC|TNBC",
+  "mash": "MASH|steatohepatitis",
+  "masld": "MASLD",
+  "htn": "hypertension",
+  "crc": "colorectal|CRC",
+  "gastric": "gastric|gastroesophageal|GEA",
+  "melanoma": "melanoma",
+  "mm": "myeloma",
+  "bladder": "bladder|urothelial|NMIBC|MIBC",
+  "hf": "heart failure|HFpEF",
+  "af": "atrial fibrillation|LIBREXIA-AF",
+  "epilepsy": "epilep|seizure|DEEs?",
+  "dmd": "Duchenne|DMD",
+  "psoriasis": "psoria",
+  "copd": "COPD|chronic obstructive",
+  "igan": "IgAN|IgA nephropathy",
+  "osa": "sleep apnea|OSA",
+  "ascvd": "ASCVD|cardiovascular (?:outcomes|events)",
+  "endometrial": "endometrial",
+  "btc": "biliary|BTC|cholangiocarcinoma",
+  "knee_oa": "osteoarthritis",
+  "et": "essential tremor",
+  "achondroplasia": "achondroplasia",
+  "sle": "lupus|SLE",
+  "hcc": "hepatocellular|HCC",
+  "ovarian": "ovarian",
+  "mg": "myasthenia|gMG",
+  "scd": "sickle cell",
+  "hae": "angioedema|HAE",
+  "pah": "pulmonary arterial hypertension|PAH",
+  "ibd": "Crohn|ulcerative colitis",
+  "hidradenitis": "hidradenitis",
+  "ad": "Alzheimer",
+  "pd": "Parkinson",
+  "wamd": "macular degeneration|AMD",
+  "dme": "diabetic macular edema|DME",
+  "itp": "thrombocytopenia|ITP",
+  "cll": "CLL|chronic lymphocytic",
+  "lymphoma": "lymphoma|DLBCL",
+  "mf": "myelofibrosis",
+  "prostate": "prostate|mCRPC|mHSPC|castration",
+  "aml": "myeloid leukemia|AML",
+  "dpn": "diabetic peripheral neuropathy|DPN",
+  "hbv": "hepatitis B",
+  "hiv": "HIV",
+  "rsv": "RSV|syncytial",
+  "gist": "gastrointestinal stromal|GIST",
+  "rectal": "rectal cancer",
+  "sma": "spinal muscular atrophy|SMA\\b",
+  "dm1": "myotonic dystrophy|DM1\\b",
+  "fshd": "facioscapulohumeral|FSHD",
+  "sm": "systemic mastocytosis|\\bNonAdvSM|\\bAdvSM",
+  "als": "amyotrophic|ALS\\b",
+  "ms": "multiple sclerosis",
+  "sca": "spinocerebellar",
+  "ipf": "pulmonary fibrosis|IPF\\b",
+  "asthma": "asthma",
+  "atopic": "atopic dermatitis",
+  "psa": "psoriatic arthritis",
+  "ra": "rheumatoid arthritis",
+  "mdd": "major depressive|MDD\\b",
+  "gmg_oc": "ocular (?:MG|myasthenia)",
+  "cidp": "CIDP|demyelinating polyneuropathy",
+  "mmn": "multifocal motor|MMN\\b",
+  "ttr": "ATTR|transthyretin",
+  "lpa": "Lp\\(a\\)",
+  "hs_tg": "hypertriglyceridemia|sHTG|FCS\\b",
+  "hnscc": "HNSCC|head and neck",
+  "rcc": "renal cell|RCC\\b",
+  "pdac": "pancreatic|PDAC",
+  "prurigo": "prurigo",
+  "vitiligo": "vitiligo",
+  "alopecia": "alopecia",
+  "mening": "meningioma|glioma",
+  "adpkd": "polycystic kidney|ADPKD",
+  "amkd": "APOL1|AMKD",
+  "pmn": "membranous nephropathy|pMN\\b",
+  "hypopara": "hypoparathyroid",
+  "adh1": "hypocalcemia|ADH1",
+  "t1d": "type 1 diabetes|T1D\\b",
+  "ntd": "narcolepsy",
+  "stargardt": "Stargardt",
+  "huntington": "Huntington",
+  "binge": "binge eating",
+  "adhd": "attention[- ]deficit|ADHD"
+ },
+ "zh": {
+  "mg": "重症肌无力",
+  "scd": "镰状细胞病",
+  "hae": "遗传性血管性水肿",
+  "pah": "肺动脉高压",
+  "ibd": "炎症性肠病",
+  "hidradenitis": "化脓性汗腺炎",
+  "ad": "阿尔茨海默病",
+  "pd": "帕金森病",
+  "wamd": "湿性黄斑变性",
+  "dme": "糖尿病黄斑水肿",
+  "itp": "免疫性血小板减少症",
+  "cll": "慢性淋巴细胞白血病",
+  "lymphoma": "淋巴瘤",
+  "mf": "骨髓纤维化",
+  "prostate": "前列腺癌",
+  "aml": "急性髓系白血病",
+  "dpn": "糖尿病周围神经痛",
+  "hbv": "乙型肝炎",
+  "hiv": "HIV",
+  "rsv": "RSV",
+  "gist": "胃肠间质瘤",
+  "rectal": "直肠癌",
+  "sle": "系统性红斑狼疮",
+  "hcc": "肝细胞癌",
+  "ovarian": "卵巢癌",
+  "crc": "结直肠癌",
+  "endometrial": "子宫内膜癌",
+  "btc": "胆道癌",
+  "et": "特发性震颤",
+  "achondroplasia": "软骨发育不全",
+  "epilepsy": "癫痫",
+  "dmd": "杜氏肌营养不良",
+  "copd": "慢阻肺",
+  "igan": "IgA 肾病",
+  "psoriasis": "银屑病",
+  "htn": "高血压",
+  "mm": "多发性骨髓瘤",
+  "sma": "脊髓性肌萎缩",
+  "dm1": "1 型强直性肌营养不良",
+  "fshd": "面肩肱型肌营养不良",
+  "sm": "系统性肥大细胞增多症",
+  "als": "渐冻症",
+  "ms": "多发性硬化",
+  "sca": "脊髓小脑共济失调",
+  "ipf": "特发性肺纤维化",
+  "asthma": "哮喘",
+  "atopic": "特应性皮炎",
+  "psa": "银屑病关节炎",
+  "ra": "类风湿关节炎",
+  "mdd": "重度抑郁",
+  "gmg_oc": "眼肌型重症肌无力",
+  "cidp": "慢性炎性脱髓鞘性多发性神经病",
+  "mmn": "多灶性运动神经病",
+  "ttr": "ATTR 淀粉样变",
+  "lpa": "Lp(a) 升高",
+  "hs_tg": "严重高甘油三酯血症",
+  "hnscc": "头颈鳞癌",
+  "rcc": "肾细胞癌",
+  "pdac": "胰腺癌",
+  "prurigo": "结节性痒疹",
+  "vitiligo": "白癜风",
+  "alopecia": "斑秃",
+  "mening": "脑瘤",
+  "adpkd": "多囊肾病",
+  "amkd": "APOL1 肾病",
+  "pmn": "膜性肾病",
+  "hypopara": "甲状旁腺功能减退",
+  "adh1": "常染色体显性低钙血症 1 型",
+  "t1d": "1 型糖尿病",
+  "ntd": "发作性睡病",
+  "stargardt": "Stargardt 病",
+  "huntington": "亨廷顿病",
+  "binge": "暴食症",
+  "adhd": "多动症"
+ },
+ "key": [
+  [
+   "mg",
+   "重症肌无力"
+  ],
+  [
+   "scd",
+   "镰状细胞"
+  ],
+  [
+   "hae",
+   "血管性水肿"
+  ],
+  [
+   "pah",
+   "肺动脉高压"
+  ],
+  [
+   "hidradenitis",
+   "汗腺炎"
+  ],
+  [
+   "wamd",
+   "湿性黄斑"
+  ],
+  [
+   "dme",
+   "黄斑水肿"
+  ],
+  [
+   "itp",
+   "血小板减少症"
+  ],
+  [
+   "lymphoma",
+   "淋巴瘤"
+  ],
+  [
+   "mf",
+   "骨髓纤维化"
+  ],
+  [
+   "dpn",
+   "周围神经痛"
+  ],
+  [
+   "hbv",
+   "乙肝"
+  ],
+  [
+   "hiv",
+   "HIV"
+  ],
+  [
+   "rsv",
+   "RSV"
+  ],
+  [
+   "gist",
+   "胃肠间质瘤"
+  ],
+  [
+   "rectal",
+   "直肠癌"
+  ],
+  [
+   "sle",
+   "红斑狼疮"
+  ],
+  [
+   "igan",
+   "IgA"
+  ],
+  [
+   "obesity",
+   "肥胖"
+  ],
+  [
+   "t2d",
+   "2 型糖尿病"
+  ],
+  [
+   "nsclc",
+   "NSCLC"
+  ],
+  [
+   "breast",
+   "乳腺癌"
+  ],
+  [
+   "endometrial",
+   "子宫内膜癌"
+  ],
+  [
+   "dmd",
+   "杜氏"
+  ],
+  [
+   "achondroplasia",
+   "软骨发育"
+  ],
+  [
+   "epilepsy",
+   "癫痫"
+  ],
+  [
+   "bladder",
+   "膀胱癌"
+  ],
+  [
+   "mm",
+   "骨髓瘤"
+  ],
+  [
+   "htn",
+   "高血压"
+  ],
+  [
+   "osa",
+   "睡眠呼吸暂停"
+  ],
+  [
+   "btc",
+   "胆道癌"
+  ],
+  [
+   "prostate",
+   "前列腺癌"
+  ],
+  [
+   "et",
+   "特发性震颤"
+  ],
+  [
+   "ibd",
+   "炎症性肠病"
+  ],
+  [
+   "ibd",
+   "克罗恩"
+  ],
+  [
+   "ibd",
+   "溃疡性结肠炎"
+  ],
+  [
+   "copd",
+   "慢阻肺"
+  ],
+  [
+   "ad",
+   "阿尔茨海默"
+  ],
+  [
+   "pd",
+   "帕金森"
+  ],
+  [
+   "cll",
+   "慢性淋巴细胞"
+  ],
+  [
+   "aml",
+   "髓系白血病"
+  ],
+  [
+   "psoriasis",
+   "银屑病"
+  ],
+  [
+   "hcc",
+   "肝细胞癌"
+  ],
+  [
+   "ovarian",
+   "卵巢癌"
+  ],
+  [
+   "crc",
+   "结直肠癌"
+  ],
+  [
+   "melanoma",
+   "黑色素瘤"
+  ],
+  [
+   "sclc",
+   "小细胞肺癌"
+  ],
+  [
+   "mash",
+   "MASH"
+  ],
+  [
+   "osa",
+   "睡眠呼吸"
+  ],
+  [
+   "knee_oa",
+   "骨关节炎"
+  ],
+  [
+   "hf",
+   "心衰"
+  ],
+  [
+   "hf",
+   "心力衰竭"
+  ],
+  [
+   "af",
+   "房颤"
+  ],
+  [
+   "scd",
+   "镰状细胞病"
+  ],
+  [
+   "hae",
+   "遗传性血管性水肿"
+  ],
+  [
+   "hidradenitis",
+   "化脓性汗腺炎"
+  ],
+  [
+   "ad",
+   "阿尔茨海默病"
+  ],
+  [
+   "pd",
+   "帕金森病"
+  ],
+  [
+   "wamd",
+   "湿性黄斑变性"
+  ],
+  [
+   "dme",
+   "糖尿病黄斑水肿"
+  ],
+  [
+   "itp",
+   "免疫性血小板减少症"
+  ],
+  [
+   "cll",
+   "慢性淋巴细胞白血病"
+  ],
+  [
+   "aml",
+   "急性髓系白血病"
+  ],
+  [
+   "dpn",
+   "糖尿病周围神经痛"
+  ],
+  [
+   "hbv",
+   "乙型肝炎"
+  ],
+  [
+   "sle",
+   "系统性红斑狼疮"
+  ],
+  [
+   "achondroplasia",
+   "软骨发育不全"
+  ],
+  [
+   "dmd",
+   "杜氏肌营养不良"
+  ],
+  [
+   "igan",
+   "IgA 肾病"
+  ],
+  [
+   "mm",
+   "多发性骨髓瘤"
+  ],
+  [
+   "sma",
+   "脊髓性肌萎缩"
+  ],
+  [
+   "dm1",
+   "1 型强直性肌营养不良"
+  ],
+  [
+   "fshd",
+   "面肩肱型肌营养不良"
+  ],
+  [
+   "sm",
+   "系统性肥大细胞增多症"
+  ],
+  [
+   "als",
+   "渐冻症"
+  ],
+  [
+   "ms",
+   "多发性硬化"
+  ],
+  [
+   "sca",
+   "脊髓小脑共济失调"
+  ],
+  [
+   "ipf",
+   "特发性肺纤维化"
+  ],
+  [
+   "asthma",
+   "哮喘"
+  ],
+  [
+   "atopic",
+   "特应性皮炎"
+  ],
+  [
+   "psa",
+   "银屑病关节炎"
+  ],
+  [
+   "ra",
+   "类风湿关节炎"
+  ],
+  [
+   "mdd",
+   "重度抑郁"
+  ],
+  [
+   "gmg_oc",
+   "眼肌型重症肌无力"
+  ],
+  [
+   "cidp",
+   "慢性炎性脱髓鞘性多发性神经病"
+  ],
+  [
+   "mmn",
+   "多灶性运动神经病"
+  ],
+  [
+   "ttr",
+   "ATTR 淀粉样变"
+  ],
+  [
+   "lpa",
+   "Lp(a) 升高"
+  ],
+  [
+   "hs_tg",
+   "严重高甘油三酯血症"
+  ],
+  [
+   "hnscc",
+   "头颈鳞癌"
+  ],
+  [
+   "rcc",
+   "肾细胞癌"
+  ],
+  [
+   "pdac",
+   "胰腺癌"
+  ],
+  [
+   "prurigo",
+   "结节性痒疹"
+  ],
+  [
+   "vitiligo",
+   "白癜风"
+  ],
+  [
+   "alopecia",
+   "斑秃"
+  ],
+  [
+   "mening",
+   "脑瘤"
+  ],
+  [
+   "adpkd",
+   "多囊肾病"
+  ],
+  [
+   "amkd",
+   "APOL1 肾病"
+  ],
+  [
+   "pmn",
+   "膜性肾病"
+  ],
+  [
+   "hypopara",
+   "甲状旁腺功能减退"
+  ],
+  [
+   "adh1",
+   "常染色体显性低钙血症 1 型"
+  ],
+  [
+   "t1d",
+   "1 型糖尿病"
+  ],
+  [
+   "ntd",
+   "发作性睡病"
+  ],
+  [
+   "stargardt",
+   "Stargardt 病"
+  ],
+  [
+   "huntington",
+   "亨廷顿病"
+  ],
+  [
+   "binge",
+   "暴食症"
+  ],
+  [
+   "adhd",
+   "多动症"
+  ]
+ ]
+}

@@ -1,0 +1,66 @@
+# 时间线索：催化剂到底哪天。读公司向 SEC 交的 8-K、6-K、10-Q、10-K、20-F 全文（时间常常只写在正文小字里），抄下“预计何时”的原话；
+# 同时取 EMA 药品总表、FDA 专家会通知、openFDA 新批准和公开的拒批信。代码在 agent/timing/，规则固定，不用模型。
+# 工作日一天三次：美股开盘前、收盘后、晚间（公司多在这两段发 8-K）；有变化才提交，然后触发催化剂同步，页面跟着更新。
+name: 时间线索
+on:
+  schedule:
+    - cron: "41 12 * * 1-5"   # 美东早上，盘前公告
+    - cron: "17 21 * * 1-5"   # 美东收盘后
+    - cron: "33 1 * * 2-6"    # 美东晚上
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "只读这些公司（空格分隔的公司 id；留空为全部）"
+        type: string
+        default: ""
+  push:
+    branches: ["claude/timing-**"]
+    paths: ["agent/timing/**", ".github/workflows/timing.yml"]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: timing-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 缓存从 SEC 下载的文件（归档文件不会变；规则改了从缓存重读）
+        uses: actions/cache@v6
+        with:
+          path: agent/.cache/timing
+          key: timing-v1-${{ github.run_id }}
+          restore-keys: timing-v1-
+      - name: 单元测试
+        run: if [ -f agent/tests/test_timing.py ]; then python -m unittest agent.tests.test_timing -v; fi
+      - name: 采集
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then python -u -m agent.timing.collect --only $ONLY; else python -u -m agent.timing.collect; fi
+      - name: 归并
+        run: python -m agent.timing.build
+      - name: 有变化才提交
+        id: commit
+        run: |
+          git config user.name "pharma-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add agent/timing/raw agent/timing/out
+          if git diff --cached --quiet -- agent/timing/raw; then echo "没有新文件"; exit 0; fi
+          git commit -q -m "时间线索 $(date -u +%F)"
+          ok=0
+          for i in 1 2 3 4 5; do git -c rebase.autoStash=true pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && { ok=1; break; }; sleep $((RANDOM % 20 + 5)); done
+          if [ "$ok" != 1 ]; then echo "推送失败"; exit 1; fi
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+      - name: 催化剂用上新的时间
+        if: steps.commit.outputs.pushed == '1' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run catalyst-daily.yml --ref main

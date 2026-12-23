@@ -1,0 +1,232 @@
+{
+ "_说明": "时间线索的公司范围：看板里有 SEC 申报的公司、催化剂股票清单里有美股代码的公司自动在内；这里登记另外要盯的（多是等 FDA 决定的中小公司）。id 用催化剂 data/mech.json companies_extra 里的公司 id；ticker 按 SEC 代码清单查 CIK；fye 是财年结束月（日本公司按开始那年叫，写负数）。加一家公司：这里加一行，mech.json 的 named 里登记它的药和叫法。",
+ "extra": [
+  {
+   "id": "cogent",
+   "ticker": "COGT"
+  },
+  {
+   "id": "agios",
+   "ticker": "AGIO"
+  },
+  {
+   "id": "pharming",
+   "ticker": "PHAR"
+  },
+  {
+   "id": "argenx",
+   "ticker": "ARGX"
+  },
+  {
+   "id": "verastem",
+   "ticker": "VSTM"
+  },
+  {
+   "id": "arcutis",
+   "ticker": "ARQT"
+  },
+  {
+   "id": "palvella",
+   "ticker": "PVLA"
+  },
+  {
+   "id": "aquestive",
+   "ticker": "AQST"
+  },
+  {
+   "id": "corcept",
+   "ticker": "CORT"
+  },
+  {
+   "id": "eton",
+   "ticker": "ETON"
+  },
+  {
+   "id": "unicycive",
+   "ticker": "UNCY"
+  },
+  {
+   "id": "atara",
+   "ticker": "ATRA"
+  },
+  {
+   "id": "incyte",
+   "ticker": "INCY"
+  },
+  {
+   "id": "teva",
+   "ticker": "TEVA"
+  },
+  {
+   "id": "united_tx",
+   "ticker": "UTHR"
+  },
+  {
+   "id": "harmony",
+   "ticker": "HRMY"
+  },
+  {
+   "id": "inhibrx",
+   "ticker": "INBX"
+  },
+  {
+   "id": "jazz",
+   "ticker": "JAZZ"
+  },
+  {
+   "id": "pharvaris",
+   "ticker": "PHVS"
+  },
+  {
+   "id": "organogenesis",
+   "ticker": "ORGO"
+  },
+  {
+   "id": "immunome",
+   "ticker": "IMNM"
+  },
+  {
+   "id": "axsome",
+   "ticker": "AXSM"
+  },
+  {
+   "id": "uniqure",
+   "ticker": "QURE"
+  },
+  {
+   "id": "belite",
+   "ticker": "BLTE"
+  },
+  {
+   "id": "zenas",
+   "ticker": "ZBIO"
+  },
+  {
+   "id": "ideaya",
+   "ticker": "IDYA"
+  },
+  {
+   "id": "urogen",
+   "ticker": "URGN"
+  },
+  {
+   "id": "kyverna",
+   "ticker": "KYTX"
+  },
+  {
+   "id": "celcuity",
+   "ticker": "CELC"
+  },
+  {
+   "id": "karyopharm",
+   "ticker": "KPTI"
+  },
+  {
+   "id": "tg_tx",
+   "ticker": "TGTX"
+  },
+  {
+   "id": "gossamer",
+   "ticker": "GOSS"
+  },
+  {
+   "id": "xenon",
+   "ticker": "XENE"
+  },
+  {
+   "id": "dbv",
+   "ticker": "DBVT"
+  },
+  {
+   "id": "moonlake",
+   "ticker": "MLTX"
+  },
+  {
+   "id": "viatris",
+   "ticker": "VTRS"
+  },
+  {
+   "id": "savara",
+   "ticker": "SVRA"
+  },
+  {
+   "id": "nuvation",
+   "ticker": "NUVB"
+  },
+  {
+   "id": "eyepoint",
+   "ticker": "EYPT"
+  },
+  {
+   "id": "polaritybio",
+   "ticker": "PBIO"
+  },
+  {
+   "id": "takeda",
+   "ticker": "TAK",
+   "fye": -3
+  },
+  {
+   "id": "biohaven",
+   "ticker": "BHVN"
+  }
+ ],
+ "fye": {
+  "arrowhead": 9
+ },
+ "_aliases": "药物库里没登记、申报文件里却常用的商品名：药 id → 叫法",
+ "aliases": {
+  "taletrectinib": [
+   "IBTROZI"
+  ],
+  "a_takeda_tak_279": [
+   "TAK-279",
+   "zasocitinib"
+  ],
+  "a_biontech_bnt316_onc_392": [
+   "BNT316",
+   "ONC-392",
+   "gotistobart"
+  ],
+  "a_gilead_anitocabtagene_autoleucel": [
+   "anito-cel",
+   "anitocabtagene autoleucel"
+  ],
+  "a_az_medi3506": [
+   "tozorakimab"
+  ],
+  "a_merck_mk_8591d": [
+   "MK-8591A",
+   "doravirine/islatravir"
+  ],
+  "a_menarini_gzr18": [
+   "GZR18",
+   "bofanglutide"
+  ],
+  "a_pfizer_vla15": [
+   "LB6V",
+   "PF-07307405",
+   "VLA15"
+  ],
+  "a_abbvie_upadacitinib": [
+   "upadacitinib"
+  ]
+ },
+ "_cn": "公告里的中文药名 → 药 id。名录里查得到的不用写；写公告里出现的写法",
+ "cn": {
+  "瑞普泊肽": "a_hengrui_hrs9531_kai_9531",
+  "HRS9531": "a_hengrui_hrs9531_kai_9531",
+  "IBI343": "a_takeda_tak_921_ibi343",
+  "芦康沙妥珠单抗": "a_merck_mk_2870",
+  "瑞康立伏妥塔单抗": "x_hs20093",
+  "HS-20093": "x_hs20093",
+  "TQB2102": "x_tqb2102",
+  "TQH2722": "x_tqh2722",
+  "氘索昔替尼": "x_hs10374",
+  "奥莱泊肽": "x_olatorepatide",
+  "卓托奇拜单抗": "x_shr_1819",
+  "瑞康芦泽妥塔单抗": "x_shr_a2009",
+  "安尼妥单抗": "x_kn026",
+  "DB-1303": "x_db1303"
+ }
+}

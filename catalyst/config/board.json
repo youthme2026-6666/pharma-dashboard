@@ -1,0 +1,1416 @@
+{
+ "_说明": "催化剂线索台（catalyst/board.py）的归类表：一行一条管线（药 × 适应症）。tg：药 id → 靶点或类别的短名；nm：药 id → 显示名；ind：事件标题里含左边的字 → 适应症短名、领域（事件自带 ind 的不用写）；nct：登记号 → 适应症、领域；ids：事件 id → 领域；ar：适应症里出现什么词归哪个领域，按顺序；reg：指引里没写地区的事件 → 地区；rid：行编号沿用旧写法的药。新药、新试验没归类时 board.py 会列出来。",
+ "tg": {
+  "a_abbvie_abbv_383": "BCMA",
+  "a_abbvie_abbv_rgx_314": "VEGF",
+  "a_abbvie_abt_981": "IL-1",
+  "a_abbvie_trenibote_boe": "肉毒毒素",
+  "a_akeso_ak117": "CD47",
+  "a_akeso_ak120": "IL-4Rα",
+  "a_alnylam_aln_6400": "PLG siRNA",
+  "a_alnylam_aln_cc5": "补体 C5",
+  "a_amgen_dazodalibep": "CD40L",
+  "a_amgen_maridebart_cafraglutide_amg_": "GLP-1 家族",
+  "a_arrowhead_amg890": "Lp(a)",
+  "a_arrowhead_aro_aat": "SERPINA1 siRNA",
+  "a_arrowhead_plozasiran_aro_apoc3": "APOC3",
+  "a_az_alxn1720": "补体 C5",
+  "a_az_alxn1850": "碱性磷酸酶替代",
+  "a_az_azd2936": "PD-1×TIGIT",
+  "a_az_azd5305": "PARP1",
+  "a_az_azd8205": "B7-H4 ADC",
+  "a_az_medi3506": "IL-33",
+  "a_bepirovirsen": "HBV RNA",
+  "a_betta_eyp_1901": "VEGF",
+  "a_biontech_bnt316_onc_392": "CTLA-4",
+  "a_bms_bl_b01d1": "HER 家族 ADC",
+  "a_bms_bms_986177": "FXI / FXIa",
+  "a_bms_bms_986278": "LPA1",
+  "a_bms_cc_92480": "CELMoD",
+  "a_bms_luspatercept": "激活素",
+  "a_daiichi_i_dxd_ds_7300": "B7-H3 ADC",
+  "a_daiichi_r_dxd_ds_6000": "CDH6 ADC",
+  "a_gilead_anitocabtagene_autoleucel": "BCMA",
+  "a_gilead_bictegravir_ftc_taf": "HIV 整合酶",
+  "a_gilead_lenacapavir": "HIV 衣壳",
+  "a_gsk_bos_580": "FGF21",
+  "a_gsk_dostarlimab": "PD-(L)1 单抗",
+  "a_gsk_idrx_42": "KIT",
+  "a_gsk_nvl_655": "ALK",
+  "a_hengrui_hrs9531_kai_9531": "GLP-1 家族",
+  "a_hengrui_kai_7535": "GLP-1 家族",
+  "a_hengrui_shr_a1811": "HER 家族 ADC",
+  "a_hutchmed_hmpl_453": "FGFR",
+  "a_hutchmed_hmpl_760": "BTK",
+  "a_ionis_ion582": "UBE3A 反义",
+  "a_jnj_co_antibody_therapy": "IL-23 + TNF",
+  "a_jnj_jnj_42847922": "食欲素 2 受体",
+  "a_jnj_nbtxr3": "放疗增敏",
+  "a_lilly_foundayo_orforglipron": "GLP-1 家族",
+  "a_lilly_ly3437943": "GLP-1 家族",
+  "a_lilly_ly3537031": "GLP-1 家族",
+  "a_lilly_ly3537982": "KRAS G12C",
+  "a_lilly_ly3841136": "胰淀素",
+  "a_lilly_ly5389922_ixo_vec": "VEGF",
+  "a_m1018": "流感 mRNA",
+  "a_m1403": "诺如病毒 mRNA",
+  "a_m3927": "PCCA/PCCB mRNA",
+  "a_menarini_nexpovio": "XPO1",
+  "a_merck_mk_1084": "KRAS G12C",
+  "a_merck_mk_2870": "TROP2 ADC",
+  "a_merck_mk_3543": "LSD1",
+  "a_merck_mk_7240": "TL1A",
+  "a_merck_mk_8527": "HIV 易位抑制剂",
+  "a_merck_mk_8591d": "HIV 易位抑制剂",
+  "a_mflusiva": "流感 mRNA",
+  "a_novartis_aaa817": "PSMA",
+  "a_novartis_bion_1301": "APRIL",
+  "a_novartis_dak539": "BET",
+  "a_novartis_ewf980": "DMPK siRNA",
+  "a_novartis_maa868": "FXI / FXIa",
+  "a_novartis_vay736": "BAFF-R",
+  "a_novo_etavopivat": "丙酮酸激酶",
+  "a_novo_ziltivekimab": "IL-6",
+  "a_nucresiran": "TTR",
+  "a_pfizer_pf_07817883": "新冠 Mpro",
+  "a_pfizer_sgn_b6a": "B6A ADC",
+  "a_roche_rg6102": "Aβ",
+  "a_roche_rg6160": "FcRH5×CD3",
+  "a_roche_rg6171": "口服 SERD",
+  "a_roche_rg6179": "IL-6",
+  "a_roche_rg6330": "KRAS G12C",
+  "a_roche_rg6512_nxt007": "FIXa×FX",
+  "a_roche_rg6640_ct_388": "GLP-1 家族",
+  "a_roche_rg6881": "FGF21",
+  "a_takeda_ibi363": "PD-1×IL-2",
+  "a_takeda_tak_079": "CD38",
+  "a_takeda_tak_226": "激活素",
+  "a_takeda_tak_279": "TYK2",
+  "a_takeda_tak_921_ibi343": "CLDN18.2 ADC",
+  "a_takeda_vedolizumab": "整合素 α4β7",
+  "a_tryngolza": "APOC3",
+  "a_vertex_suzetrigine": "NaV1.8",
+  "a_vertex_vx_006": "BAFF / APRIL",
+  "a_vertex_vx_147": "APOL1",
+  "a_vertex_vx_670": "DMPK 反义",
+  "a_vertex_vx_880": "干细胞胰岛",
+  "a_vertex_vx_993": "NaV1.8",
+  "aumolertinib": "EGFR TKI",
+  "cagrisema": "GLP-1 家族",
+  "cemiplimab": "PD-(L)1 单抗",
+  "datopotamab_deruxtecan": "TROP2 ADC",
+  "ivonescimab": "PD-1×VEGF",
+  "mazdutide": "GLP-1 家族",
+  "pembrolizumab": "PD-(L)1 单抗",
+  "sacituzumab_govitecan": "TROP2 ADC",
+  "savolitinib": "MET",
+  "semaglutide": "GLP-1 家族",
+  "sintilimab": "PD-(L)1 单抗",
+  "taletrectinib": "ROS1",
+  "tirzepatide": "GLP-1 家族",
+  "tislelizumab": "PD-(L)1 单抗",
+  "trastuzumab_deruxtecan": "HER 家族 ADC",
+  "x_ad109": "去甲肾上腺素 + 抗毒蕈碱",
+  "x_amikacin": "吸入阿米卡星",
+  "x_amt_130": "HTT 基因治疗",
+  "x_anaphylm": "肾上腺素",
+  "x_avmapki_fakzynja": "MEK / FAK",
+  "x_axs_12": "去甲肾上腺素",
+  "x_azetukalner": "Kv7 钾通道",
+  "x_baxdrostat": "醛固酮合酶",
+  "x_bezuclastinib": "KIT",
+  "x_briumvi": "CD20",
+  "x_casimersen": "DMD 外显子跳跃",
+  "x_clesrovimab": "RSV F",
+  "x_darovasertib": "PKC",
+  "x_db1303": "HER 家族 ADC",
+  "x_deucrictibant": "缓激肽 B2",
+  "x_ecopipam": "多巴胺 D1",
+  "x_encaleret": "钙敏感受体",
+  "x_enlicitide": "PCSK9",
+  "x_enspryng": "IL-6",
+  "x_epidiolex": "大麻二酚",
+  "x_garetosmab": "激活素",
+  "x_gazyvaro": "CD20",
+  "x_gedatolisib": "PI3K / mTOR",
+  "x_hdm1002": "GLP-1 家族",
+  "x_hs10374": "TYK2",
+  "x_hs20093": "B7-H3 ADC",
+  "x_infigratinib": "FGFR3",
+  "x_joenja": "PI3Kδ",
+  "x_khindivi": "糖皮质激素",
+  "x_kn026": "HER2 双抗",
+  "x_libervant": "GABA-A",
+  "x_linerixibat": "IBAT",
+  "x_litfulo": "JAK3",
+  "x_lonvo_z": "KLKB1 基因编辑",
+  "x_lorundrostat": "醛固酮合酶",
+  "x_lunsumio_velo_polivy": "CD20×CD3",
+  "x_mitapivat": "丙酮酸激酶",
+  "x_miv_cel": "CD19",
+  "x_molgramostim": "GM-CSF",
+  "x_mr_107a_02": "COX",
+  "x_obexelimab": "CD19×FcγRIIb",
+  "x_odronextamab": "CD20×CD3",
+  "x_olatorepatide": "GLP-1 家族",
+  "x_olc": "磷结合剂",
+  "x_ozekibart": "DR5",
+  "x_pitolisant": "H3 受体",
+  "x_povorcitinib": "JAK1",
+  "x_qtorin": "mTOR",
+  "x_ralinepag": "前列环素",
+  "x_relacorilant": "糖皮质激素受体",
+  "x_relutrigine": "钠通道",
+  "x_renu": "羊膜制剂",
+  "x_roflumilast": "PDE4",
+  "x_seralutinib": "PDGFR",
+  "x_shr_1819": "IL-4Rα",
+  "x_shr_a2009": "HER3 ADC",
+  "x_skinte": "自体皮肤组织",
+  "x_sonelokimab": "IL-17A/F",
+  "x_sonrotoclax": "BCL-2",
+  "x_tab_cel": "EBV T 细胞",
+  "x_tinlarebant": "RBP4",
+  "x_tqb2102": "HER 家族 ADC",
+  "x_tqh2722": "IL-4Rα",
+  "x_troriluzole": "谷氨酸调节",
+  "x_tyvaso": "前列环素",
+  "x_ugn_103": "丝裂霉素凝胶",
+  "x_ulixacaltamide": "T 型钙通道",
+  "x_varegacestat": "γ 分泌酶",
+  "x_viaskin": "表皮免疫",
+  "x_vk2735": "GLP-1 家族",
+  "x_vosoritide": "CNP",
+  "x_vyvgart": "FcRn",
+  "x_zanidatamab": "HER2 双抗",
+  "x_zanzalintinib": "VEGFR / MET / TAM",
+  "x_zrostudirsen": "DMD 外显子跳跃",
+  "zidesamtinib": "ROS1",
+  "zipalertinib": "EGFR TKI",
+  "a_novo_amycretin": "GLP-1 家族",
+  "a_pfizer_pf_07307405": "OspA",
+  "a_pf_07307405": "OspA",
+  "a_pfizer_vla15": "OspA",
+  "a_menarini_gzr18": "GLP-1 家族",
+  "a_abbvie_upadacitinib": "JAK1",
+  "x_sema_generic": "GLP-1 家族",
+  "a_bayer_bay_2433334": "FXI / FXIa"
+ },
+ "nm": {
+  "a_abbvie_abt_981": "lutikizumab",
+  "a_akeso_ak117": "莱法利单抗（AK117）",
+  "a_akeso_ak120": "曼多奇单抗（AK120）",
+  "a_arrowhead_plozasiran_aro_apoc3": "plozasiran",
+  "a_az_azd2936": "rilvegostomig",
+  "a_az_medi3506": "tozorakimab",
+  "a_betta_eyp_1901": "DURAVYU",
+  "a_biontech_bnt316_onc_392": "gotistobart",
+  "a_bms_bl_b01d1": "iza-bren",
+  "a_bms_cc_92480": "mezigdomide",
+  "a_bms_luspatercept": "Reblozyl",
+  "a_gilead_anitocabtagene_autoleucel": "anito-cel",
+  "a_gilead_bictegravir_ftc_taf": "Biktarvy",
+  "a_gilead_lenacapavir": "lenacapavir",
+  "a_gsk_dostarlimab": "Jemperli",
+  "a_gsk_nvl_655": "neladalkib",
+  "a_hengrui_hrs9531_kai_9531": "瑞普泊肽（HRS9531）",
+  "a_hengrui_kai_7535": "HRS-7535",
+  "a_hengrui_shr_a1811": "瑞康曲妥珠单抗（SHR-A1811）",
+  "a_lilly_foundayo_orforglipron": "orforglipron",
+  "a_lilly_ly3437943": "retatrutide",
+  "a_lilly_ly3819469": "lepodisiran",
+  "a_lilly_ly5389922_ixo_vec": "Ixo-Vec",
+  "a_m1018": "mRNA-1018",
+  "a_m1403": "mRNA-1403",
+  "a_m3927": "mRNA-3927",
+  "a_menarini_nexpovio": "Xpovio",
+  "a_merck_mk_2870": "sac-TMT",
+  "a_merck_mk_8591d": "Idvynso",
+  "a_mflusiva": "mFlusiva",
+  "a_novartis_aaa817": "²²⁵Ac-PSMA-617",
+  "a_novartis_bion_1301": "zigakibart",
+  "a_novartis_dak539": "pelabresib",
+  "a_roche_rg6179": "vamikibart",
+  "a_takeda_tak_279": "zasocitinib",
+  "a_takeda_tak_921_ibi343": "IBI343",
+  "a_vertex_suzetrigine": "JOURNAVX",
+  "a_vertex_vx_006": "povetacicept",
+  "aumolertinib": "阿美替尼",
+  "cemiplimab": "Libtayo",
+  "datopotamab_deruxtecan": "Dato-DXd",
+  "ivonescimab": "依沃西",
+  "pembrolizumab": "K药",
+  "sacituzumab_govitecan": "戈沙妥珠单抗",
+  "sintilimab": "信迪利单抗",
+  "taletrectinib": "他雷替尼（taletrectinib）",
+  "tirzepatide": "替尔泊肽",
+  "tislelizumab": "替雷利珠单抗",
+  "trastuzumab_deruxtecan": "T-DXd",
+  "x_ad109": "AD109",
+  "x_amikacin": "Arikayce",
+  "x_amt_130": "AMT-130",
+  "x_anaphylm": "Anaphylm",
+  "x_avmapki_fakzynja": "Avmapki Fakzynja",
+  "x_axs_12": "AXS-12",
+  "x_azetukalner": "azetukalner",
+  "x_baxdrostat": "baxdrostat",
+  "x_bezuclastinib": "bezuclastinib",
+  "x_briumvi": "Briumvi",
+  "x_casimersen": "Amondys 45 和 Vyondys 53",
+  "x_clesrovimab": "Enflonsia",
+  "x_darovasertib": "darovasertib",
+  "x_deucrictibant": "deucrictibant",
+  "x_ecopipam": "ecopipam",
+  "x_encaleret": "encaleret",
+  "x_enlicitide": "enlicitide",
+  "x_enspryng": "Enspryng",
+  "x_epidiolex": "Epidiolex 胶囊",
+  "x_garetosmab": "garetosmab",
+  "x_gazyvaro": "Gazyvaro",
+  "x_gedatolisib": "gedatolisib",
+  "x_gotistobart": "gotistobart",
+  "x_infigratinib": "infigratinib（口服）",
+  "x_joenja": "Joenja",
+  "x_libervant": "Libervant",
+  "x_lonvo_z": "lonvo-z",
+  "x_lunsumio_velo_polivy": "Lunsumio VELO + Polivy",
+  "x_mitapivat": "mitapivat",
+  "x_miv_cel": "miv-cel",
+  "x_mr_107a_02": "速效美洛昔康（MR-107A-02）",
+  "x_obexelimab": "obexelimab",
+  "x_odronextamab": "Ordspono",
+  "x_olc": "碳酸氧镧（OLC）",
+  "x_ozekibart": "ozekibart",
+  "x_pitolisant": "pitolisant 肠溶片",
+  "x_povorcitinib": "povorcitinib",
+  "x_qtorin": "QTORIN 雷帕霉素凝胶",
+  "x_ralinepag": "ralinepag",
+  "x_relacorilant": "relacorilant",
+  "x_renu": "ReNu",
+  "x_roflumilast": "Zoryve 0.05%",
+  "x_seralutinib": "seralutinib",
+  "x_skinte": "SkinTE",
+  "x_sonelokimab": "sonelokimab",
+  "x_sonrotoclax": "sonrotoclax",
+  "x_tab_cel": "tab-cel",
+  "x_tinlarebant": "tinlarebant",
+  "x_tqb2102": "TQB2102",
+  "x_tqh2722": "TQH2722",
+  "x_tyvaso": "Tyvaso",
+  "x_ugn_103": "UGN-103",
+  "x_varegacestat": "varegacestat",
+  "x_viaskin": "Viaskin 花生贴",
+  "x_vosoritide": "Voxzogo",
+  "x_vyvgart": "Vyvgart",
+  "x_zanidatamab": "泽尼达妥单抗",
+  "x_zrostudirsen": "z-rostudirsen",
+  "zidesamtinib": "Jideytro",
+  "zipalertinib": "zipalertinib",
+  "x_zanzalintinib": "zanzalintinib",
+  "a_novo_amycretin": "zenagamtide（amycretin）",
+  "a_menarini_gzr18": "博凡格鲁肽（GZR18）",
+  "a_pfizer_vla15": "莱姆病疫苗（VLA15）",
+  "a_abbvie_upadacitinib": "Rinvoq",
+  "x_sema_generic": "国产司美格鲁肽",
+  "a_bayer_bay_2433334": "asundexian"
+ },
+ "ind": [
+  [
+   "povetacicept FDA",
+   "IgA 肾病",
+   "肾病"
+  ],
+  [
+   "TrenibotE",
+   "眉间纹",
+   "皮肤"
+  ],
+  [
+   "ALN-6400",
+   "遗传性出血性毛细血管扩张症",
+   "血液"
+  ],
+  [
+   "cemdisiran 欧盟",
+   "重症肌无力",
+   "神经"
+  ],
+  [
+   "dazodalibep",
+   "干燥综合征",
+   "自身免疫"
+  ],
+  [
+   "MARITIME-1",
+   "肥胖",
+   "减重与代谢"
+  ],
+  [
+   "efzimfotase",
+   "低磷酸酯酶症",
+   "罕见病"
+  ],
+  [
+   "ARTEMIDE-Lung02",
+   "鳞状 NSCLC 一线",
+   "肺癌"
+  ],
+  [
+   "ARTEMIDE-Lung03",
+   "非鳞 NSCLC 一线",
+   "肺癌"
+  ],
+  [
+   "ARTEMIDE-Lung04",
+   "NSCLC 一线，PD-L1 高表达",
+   "肺癌"
+  ],
+  [
+   "bepirovirsen",
+   "慢性乙肝",
+   "感染"
+  ],
+  [
+   "COMO、CAPRI",
+   "糖尿病黄斑水肿",
+   "眼科"
+  ],
+  [
+   "IZABRIGHT-Lung01",
+   "EGFR 突变 NSCLC，TKI 之后",
+   "肺癌"
+  ],
+  [
+   "LIBREXIA-AF",
+   "房颤卒中预防",
+   "心血管"
+  ],
+  [
+   "velzatinib",
+   "胃肠间质瘤",
+   "消化道肿瘤"
+  ],
+  [
+   "neladalkib 递交",
+   "ALK 阳性 NSCLC，经治（地区没写明）",
+   "肺癌"
+  ],
+  [
+   "retatrutide",
+   "肥胖",
+   "减重与代谢"
+  ],
+  [
+   "ARTEMIS 顶线（Ixo",
+   "湿性黄斑变性",
+   "眼科"
+  ],
+  [
+   "mRNA-3927",
+   "丙酸血症",
+   "罕见病"
+  ],
+  [
+   "KANDLELIT-004",
+   "KRAS G12C NSCLC 一线",
+   "肺癌"
+  ],
+  [
+   "sac-TMT 美国",
+   "子宫内膜癌，经治",
+   "妇科与乳腺肿瘤"
+  ],
+  [
+   "TroFuse-007",
+   "NSCLC 一线，PD-L1 高表达",
+   "肺癌"
+  ],
+  [
+   "Be6A Lung-02",
+   "NSCLC 一线，PD-L1 高表达",
+   "肺癌"
+  ],
+  [
+   "JOURNAVX",
+   "糖尿病周围神经痛",
+   "神经"
+  ],
+  [
+   "povetacicept 数据",
+   "重症肌无力",
+   "神经"
+  ],
+  [
+   "inaxaplin",
+   "APOL1 肾病",
+   "肾病"
+  ],
+  [
+   "VX-670",
+   "1 型强直性肌营养不良",
+   "神经"
+  ],
+  [
+   "VX-993",
+   "糖尿病周围神经痛",
+   "神经"
+  ],
+  [
+   "REDEFINE 11",
+   "肥胖",
+   "减重与代谢"
+  ],
+  [
+   "西米普利",
+   "已获批的各适应症，减少给药次数",
+   "其他肿瘤"
+  ],
+  [
+   "AVANZAR",
+   "非鳞 NSCLC 一线，加度伐利尤单抗",
+   "肺癌"
+  ],
+  [
+   "TROPION-Lung07",
+   "非鳞 NSCLC 一线，PD-L1 低表达，加K药和化疗",
+   "肺癌"
+  ],
+  [
+   "TROPION-Lung08",
+   "非鳞 NSCLC 一线，PD-L1 高表达，加K药",
+   "肺癌"
+  ],
+  [
+   "TROPION-Breast05",
+   "三阴性乳腺癌一线，PD-L1 阳性",
+   "妇科与乳腺肿瘤"
+  ],
+  [
+   "TROPION-Breast03",
+   "三阴性乳腺癌，术后有残留",
+   "妇科与乳腺肿瘤"
+  ],
+  [
+   "TROPION-Lung14",
+   "EGFR 突变 NSCLC 一线",
+   "肺癌"
+  ],
+  [
+   "TROPION-Breast06",
+   "乳腺癌二线",
+   "妇科与乳腺肿瘤"
+  ],
+  [
+   "TROPION-Breast04",
+   "三阴性乳腺癌，手术前后",
+   "妇科与乳腺肿瘤"
+  ],
+  [
+   "HARMONi-3 鳞",
+   "鳞状 NSCLC 一线",
+   "肺癌"
+  ],
+  [
+   "HARMONi-3 NSQ",
+   "非鳞 NSCLC 一线",
+   "肺癌"
+  ],
+  [
+   "HARMONi-7 读出",
+   "NSCLC 一线，PD-L1 高表达",
+   "肺癌"
+  ],
+  [
+   "KEYNOTE-992",
+   "肌层浸润性膀胱癌，保膀胱",
+   "泌尿肿瘤"
+  ],
+  [
+   "AMBASSADOR",
+   "尿路上皮癌术后辅助",
+   "泌尿肿瘤"
+  ],
+  [
+   "KEYNOTE-676",
+   "高危非肌层浸润性膀胱癌",
+   "泌尿肿瘤"
+  ],
+  [
+   "ASCENT-05",
+   "三阴性乳腺癌，术后有残留",
+   "妇科与乳腺肿瘤"
+  ],
+  [
+   "SURMOUNT-MMO",
+   "肥胖，心血管结局",
+   "减重与代谢"
+  ],
+  [
+   "替雷利珠单抗 监管",
+   "HER2 阳性胃食管癌一线",
+   "消化道肿瘤"
+  ],
+  [
+   "DESTINY-BTC01",
+   "HER2 胆道癌一线",
+   "消化道肿瘤"
+  ],
+  [
+   "DESTINY-Gastric05",
+   "HER2 阳性胃癌一线",
+   "消化道肿瘤"
+  ],
+  [
+   "gotistobart",
+   "鳞状 NSCLC，免疫治疗之后",
+   "肺癌"
+  ],
+  [
+   "infigratinib FDA",
+   "软骨发育不全",
+   "罕见病"
+  ],
+  [
+   "lorundrostat FDA",
+   "高血压",
+   "心血管"
+  ],
+  [
+   "relutrigine FDA",
+   "SCN2A / SCN8A 癫痫脑病",
+   "神经"
+  ],
+  [
+   "tozorakimab FDA",
+   "慢阻肺",
+   "呼吸"
+  ],
+  [
+   "ulixacaltamide",
+   "特发性震颤",
+   "神经"
+  ],
+  [
+   "VANQUISH-1",
+   "肥胖",
+   "减重与代谢"
+  ],
+  [
+   "zanzalintinib",
+   "结直肠癌，经治",
+   "消化道肿瘤"
+  ],
+  [
+   "zasocitinib FDA",
+   "斑块状银屑病",
+   "皮肤"
+  ],
+  [
+   "z-rostudirsen",
+   "杜氏肌营养不良，51 外显子",
+   "罕见病"
+  ],
+  [
+   "Jideytro（zidesamtinib）FDA",
+   "ROS1 阳性 NSCLC，初治",
+   "肺癌"
+  ],
+  [
+   "Jideytro（zidesamtinib） 递交",
+   "ROS1 阳性 NSCLC，经治（地区没写明）",
+   "肺癌"
+  ],
+  [
+   "zipalertinib FDA",
+   "EGFR 20 外显子插入 NSCLC，经治",
+   "肺癌"
+  ],
+  [
+   "anito-cel",
+   "多发性骨髓瘤，四线及以后",
+   "血液肿瘤"
+  ],
+  [
+   "BEYOND",
+   "IgA 肾病",
+   "肾病"
+  ],
+  [
+   "ENTYVIO",
+   "炎症性肠病，皮下注射",
+   "自身免疫"
+  ],
+  [
+   "赛沃替尼",
+   "EGFR 突变 NSCLC，MET 扩增，加奥希替尼",
+   "肺癌"
+  ],
+  [
+   "azetukalner 读出",
+   "重度抑郁",
+   "精神"
+  ],
+  [
+   "lutikizumab 递交",
+   "化脓性汗腺炎",
+   "皮肤"
+  ],
+  [
+   "玛仕度肽",
+   "肥胖，9 mg 高剂量",
+   "减重与代谢"
+  ],
+  [
+   "HARBOR",
+   "1 型强直性肌营养不良",
+   "神经"
+  ],
+  [
+   "EMERALD",
+   "发育性癫痫性脑病",
+   "神经"
+  ],
+  [
+   "infigratinib 递交",
+   "软骨发育不全",
+   "罕见病"
+  ],
+  [
+   "TRYNGOLZA",
+   "重度高甘油三酯血症",
+   "减重与代谢"
+  ],
+  [
+   "AMAZE",
+   "肥胖",
+   "减重与代谢"
+  ],
+  [
+   "KEYNOTE-C93",
+   "dMMR 子宫内膜癌一线，对化疗",
+   "妇科与乳腺肿瘤"
+  ],
+  [
+   "ATHENA",
+   "心力衰竭",
+   "心血管"
+  ],
+  [
+   "ALOFT-PPF",
+   "进展性肺纤维化",
+   "呼吸"
+  ],
+  [
+   "ALOFT-IPF",
+   "特发性肺纤维化",
+   "呼吸"
+  ]
+ ],
+ "nct": {
+  "06158841": [
+   "复发难治多发性骨髓瘤",
+   "血液肿瘤"
+  ],
+  "04704921": [
+   "湿性黄斑变性",
+   "眼科"
+  ],
+  "05407636": [
+   "湿性黄斑变性",
+   "眼科"
+  ],
+  "06468228": [
+   "化脓性汗腺炎",
+   "皮肤"
+  ],
+  "06601335": [
+   "头颈鳞癌，加依沃西",
+   "其他肿瘤"
+  ],
+  "06953999": [
+   "胰腺癌，加依沃西",
+   "消化道肿瘤"
+  ],
+  "05581303": [
+   "Lp(a) 升高，心血管结局",
+   "心血管"
+  ],
+  "07293260": [
+   "Lp(a) 升高，冠脉斑块",
+   "心血管"
+  ],
+  "06165341": [
+   "α1 抗胰蛋白酶缺乏肝病",
+   "罕见病"
+  ],
+  "06120491": [
+   "激素敏感性前列腺癌",
+   "泌尿肿瘤"
+  ],
+  "07044336": [
+   "子宫内膜癌，B7-H4 阳性",
+   "妇科与乳腺肿瘤"
+  ],
+  "05624450": [
+   "重症病毒性肺炎",
+   "呼吸"
+  ],
+  "05671510": [
+   "鳞状 NSCLC，免疫治疗之后",
+   "肺癌"
+  ],
+  "06003426": [
+   "特发性肺纤维化",
+   "呼吸"
+  ],
+  "06025578": [
+   "进展性肺纤维化",
+   "呼吸"
+  ],
+  "06203210": [
+   "小细胞肺癌二线",
+   "肺癌"
+  ],
+  "06644781": [
+   "食管鳞癌二线",
+   "消化道肿瘤"
+  ],
+  "06925737": [
+   "去势抵抗性前列腺癌",
+   "泌尿肿瘤"
+  ],
+  "06161025": [
+   "铂耐药卵巢癌",
+   "妇科与乳腺肿瘤"
+  ],
+  "06413498": [
+   "多发性骨髓瘤，二至四线",
+   "血液肿瘤"
+  ],
+  "07047716": [
+   "HIV 预防，一年一针",
+   "感染"
+  ],
+  "07221188": [
+   "代谢性脂肪肝炎",
+   "减重与代谢"
+  ],
+  "07221227": [
+   "代谢性脂肪肝炎",
+   "减重与代谢"
+  ],
+  "04353375": [
+   "肝内胆管癌",
+   "消化道肿瘤"
+  ],
+  "07409428": [
+   "弥漫大 B 细胞淋巴瘤，经治",
+   "血液肿瘤"
+  ],
+  "06914609": [
+   "Angelman 综合征",
+   "罕见病"
+  ],
+  "07782827": [
+   "Angelman 综合征",
+   "罕见病"
+  ],
+  "07577843": [
+   "克罗恩病",
+   "自身免疫"
+  ],
+  "07577856": [
+   "溃疡性结肠炎",
+   "自身免疫"
+  ],
+  "06559306": [
+   "抑郁症伴失眠，辅助治疗",
+   "精神"
+  ],
+  "07573176": [
+   "抑郁症，单药",
+   "精神"
+  ],
+  "04892173": [
+   "头颈癌放疗",
+   "其他肿瘤"
+  ],
+  "07412756": [
+   "抑郁症",
+   "精神"
+  ],
+  "07219953": [
+   "酒精使用障碍",
+   "精神"
+  ],
+  "07219966": [
+   "酒精使用障碍",
+   "精神"
+  ],
+  "06119581": [
+   "KRAS G12C NSCLC 一线",
+   "肺癌"
+  ],
+  "07282600": [
+   "肥胖合并 2 型糖尿病",
+   "减重与代谢"
+  ],
+  "07353931": [
+   "肥胖合并膝骨关节炎",
+   "减重与代谢"
+  ],
+  "07369011": [
+   "肥胖合并睡眠呼吸暂停",
+   "减重与代谢"
+  ],
+  "07496450": [
+   "H5 流感预防",
+   "感染"
+  ],
+  "06592794": [
+   "诺如病毒预防",
+   "感染"
+  ],
+  "06079879": [
+   "原发性血小板增多症，二线",
+   "血液"
+  ],
+  "06456346": [
+   "原发性血小板增多症，对羟基脲",
+   "血液"
+  ],
+  "06430801": [
+   "克罗恩病",
+   "自身免疫"
+  ],
+  "07044297": [
+   "HIV 预防，每月一片",
+   "感染"
+  ],
+  "07071623": [
+   "HIV 预防，每月一片",
+   "感染"
+  ],
+  "06780670": [
+   "去势抵抗性前列腺癌，Pluvicto 之后",
+   "泌尿肿瘤"
+  ],
+  "06855277": [
+   "去势抵抗性前列腺癌一线",
+   "泌尿肿瘤"
+  ],
+  "05852938": [
+   "IgA 肾病",
+   "肾病"
+  ],
+  "07850752": [
+   "IgA 肾病，加阿曲生坦",
+   "肾病"
+  ],
+  "07357727": [
+   "骨髓纤维化",
+   "血液肿瘤"
+  ],
+  "05712200": [
+   "房颤卒中预防",
+   "心血管"
+  ],
+  "05653349": [
+   "免疫性血小板减少症一线",
+   "血液"
+  ],
+  "05639114": [
+   "系统性红斑狼疮",
+   "自身免疫"
+  ],
+  "05624749": [
+   "系统性红斑狼疮",
+   "自身免疫"
+  ],
+  "06612268": [
+   "镰状细胞病",
+   "血液"
+  ],
+  "06200207": [
+   "心力衰竭",
+   "心血管"
+  ],
+  "06118281": [
+   "急性心梗",
+   "心血管"
+  ],
+  "07276282": [
+   "急性心梗，冠脉斑块",
+   "心血管"
+  ],
+  "07223203": [
+   "遗传性 ATTR 神经病变",
+   "神经"
+  ],
+  "07013474": [
+   "新冠",
+   "感染"
+  ],
+  "06679140": [
+   "新冠",
+   "感染"
+  ],
+  "07169578": [
+   "早期阿尔茨海默病",
+   "神经"
+  ],
+  "07170150": [
+   "早期阿尔茨海默病",
+   "神经"
+  ],
+  "06065748": [
+   "HR 阳性乳腺癌一线",
+   "妇科与乳腺肿瘤"
+  ],
+  "05296798": [
+   "HER2 阳性乳腺癌一线维持",
+   "妇科与乳腺肿瘤"
+  ],
+  "06793215": [
+   "KRAS G12C NSCLC 一线",
+   "肺癌"
+  ],
+  "07416526": [
+   "血友病 A",
+   "血液"
+  ],
+  "07416604": [
+   "血友病 A，对艾美赛珠单抗",
+   "血液"
+  ],
+  "07838194": [
+   "血友病 A，儿童",
+   "血液"
+  ],
+  "07670416": [
+   "肥胖",
+   "减重与代谢"
+  ],
+  "07351045": [
+   "肥胖",
+   "减重与代谢"
+  ],
+  "07351058": [
+   "肥胖合并 2 型糖尿病",
+   "减重与代谢"
+  ],
+  "06419374": [
+   "代谢性脂肪肝炎肝硬化",
+   "减重与代谢"
+  ],
+  "07217301": [
+   "鳞状 NSCLC，免疫治疗之后",
+   "肺癌"
+  ],
+  "06722235": [
+   "免疫性血小板减少症",
+   "血液"
+  ],
+  "06963827": [
+   "IgA 肾病",
+   "肾病"
+  ],
+  "06499285": [
+   "骨髓增生异常综合征贫血",
+   "血液"
+  ],
+  "06671483": [
+   "银屑病关节炎",
+   "自身免疫"
+  ],
+  "06671496": [
+   "银屑病关节炎",
+   "自身免疫"
+  ],
+  "07752108": [
+   "掌跖银屑病",
+   "皮肤"
+  ],
+  "06832410": [
+   "1 型糖尿病，肾移植后",
+   "减重与代谢"
+  ],
+  "04786262": [
+   "1 型糖尿病，严重低血糖",
+   "减重与代谢"
+  ],
+  "07555938": [
+   "复发难治多发性骨髓瘤",
+   "血液肿瘤"
+  ],
+  "07500506": [
+   "莱姆病预防",
+   "感染"
+  ],
+  "07226882": [
+   "莱姆病预防",
+   "感染"
+  ],
+  "03178552": [
+   "KRAS G12C NSCLC，经治",
+   "肺癌"
+  ],
+  "06203132": [
+   "HIV 治疗，每周一片",
+   "感染"
+  ],
+  "04573478": [
+   "IgA 肾病",
+   "肾病"
+  ],
+  "07827573": [
+   "HR 阳性早期乳腺癌",
+   "妇科与乳腺肿瘤"
+  ],
+  "07947732": [
+   "HIV 治疗，一年两针",
+   "感染"
+  ],
+  "05552976": [
+   "复发难治多发性骨髓瘤",
+   "血液肿瘤"
+  ]
+ },
+ "ids": {
+  "viatris_melox_dec": {
+   "ar": "神经"
+  },
+  "bezu_nonadv_dec": {
+   "ar": "血液"
+  },
+  "bezu_adv_dec": {
+   "ar": "血液"
+  },
+  "enspryng_mogad_dec": {
+   "ar": "神经"
+  },
+  "arikayce_dec": {
+   "ar": "感染"
+  },
+  "joenja_dec": {
+   "ar": "罕见病"
+  },
+  "mitapivat_scd_dec": {
+   "ar": "血液"
+  },
+  "yeztugo_weekly_dec": {
+   "ar": "感染"
+  },
+  "avmapki_dec": {
+   "ar": "妇科与乳腺肿瘤"
+  },
+  "lunsumio_lbcl_dec": {
+   "ar": "血液肿瘤"
+  },
+  "vyvgart_ped_dec": {
+   "ar": "神经"
+  },
+  "ordspono_dec": {
+   "ar": "血液肿瘤"
+  },
+  "zoryve_dec": {
+   "ar": "皮肤"
+  },
+  "ad109_dec": {
+   "ar": "呼吸"
+  },
+  "voxzogo_full_dec": {
+   "ar": "罕见病"
+  },
+  "qtorin_dec": {
+   "ar": "罕见病"
+  },
+  "srpt_45_53_dec": {
+   "ar": "罕见病"
+  },
+  "lonvoz_dec": {
+   "ar": "罕见病"
+  },
+  "reblozyl_mf_dec": {
+   "ar": "血液肿瘤"
+  },
+  "anaphylm_dec": {
+   "ar": "自身免疫"
+  },
+  "skinte_dec": {
+   "ar": "皮肤"
+  },
+  "relacorilant_dec": {
+   "ar": "罕见病"
+  },
+  "enflonsia_2_dec": {
+   "ar": "感染"
+  },
+  "libervant_dec": {
+   "ar": "神经"
+  },
+  "biktarvy_ped_dec": {
+   "ar": "感染"
+  },
+  "olc_dec": {
+   "ar": "肾病"
+  },
+  "tabcel_dec": {
+   "ar": "血液肿瘤"
+  },
+  "povorcitinib_dec": {
+   "ar": "皮肤"
+  },
+  "ecopipam_dec": {
+   "ar": "神经"
+  },
+  "tyvaso_ipf_dec": {
+   "ar": "呼吸"
+  },
+  "pitolisant_gr_dec": {
+   "ar": "神经"
+  },
+  "ozekibart_dec": {
+   "ar": "其他肿瘤"
+  },
+  "epidiolex_cap_dec": {
+   "ar": "神经"
+  },
+  "idvynso_dec": {
+   "ar": "感染"
+  },
+  "deucrictibant_dec": {
+   "ar": "罕见病"
+  },
+  "renu_dec": {
+   "ar": "自身免疫"
+  },
+  "varegacestat_dec": {
+   "ar": "其他肿瘤"
+  },
+  "axs12_dec": {
+   "ar": "神经"
+  },
+  "amt130_dec": {
+   "ar": "神经"
+  },
+  "plozasiran_shtg_dec": {
+   "ar": "减重与代谢"
+  },
+  "encaleret_dec": {
+   "ar": "罕见病"
+  },
+  "tinlarebant_dec": {
+   "ar": "眼科"
+  },
+  "mezi_dec": {
+   "ar": "血液肿瘤"
+  },
+  "obexelimab_dec": {
+   "ar": "自身免疫"
+  },
+  "voxzogo_hch_dec": {
+   "ar": "罕见病"
+  },
+  "darovasertib_dec": {
+   "ar": "其他肿瘤"
+  },
+  "ugn103_dec": {
+   "ar": "泌尿肿瘤"
+  },
+  "mivcel_dec": {
+   "ar": "神经"
+  },
+  "ralinepag_dec": {
+   "ar": "呼吸"
+  },
+  "gedatolisib_dec": {
+   "ar": "妇科与乳腺肿瘤"
+  },
+  "selinexor_mf_dec": {
+   "ar": "血液肿瘤"
+  },
+  "vamikibart_dec": {
+   "ar": "眼科"
+  },
+  "briumvi_dec": {
+   "ar": "神经"
+  },
+  "keytruda_ec_dec": {
+   "ar": "妇科与乳腺肿瘤"
+  },
+  "isl_len_dec": {
+   "ar": "感染"
+  },
+  "seralutinib_dec": {
+   "ar": "呼吸"
+  },
+  "azetukalner_dec": {
+   "ar": "神经"
+  },
+  "viaskin_dec": {
+   "ar": "自身免疫"
+  },
+  "sonelokimab_dec": {
+   "ar": "皮肤"
+  },
+  "eu_baxdrostat_dec": {
+   "ar": "心血管"
+  },
+  "eu_aumolertinib_dec": {
+   "ar": "肺癌"
+  },
+  "eu_sintilimab_dec": {
+   "ar": "肺癌"
+  },
+  "eu_gazyva_sle_dec": {
+   "ar": "自身免疫"
+  },
+  "eu_sonrotoclax_dec": {
+   "ar": "血液肿瘤"
+  },
+  "eu_enlicitide_dec": {
+   "ar": "心血管"
+  },
+  "eu_mflusiva_dec": {
+   "ar": "感染"
+  },
+  "eu_garetosmab_dec": {
+   "ar": "罕见病"
+  },
+  "eu_taletrectinib_dec": {
+   "ar": "肺癌"
+  },
+  "eu_gazyva_mn_dec": {
+   "ar": "肾病"
+  },
+  "cn_zanidatamab_dec": {
+   "ar": "消化道肿瘤"
+  },
+  "ivonescimab_btc_cn_dec": {
+   "ar": "消化道肿瘤"
+  },
+  "troriluzole_adcom": {
+   "ar": "神经"
+  },
+  "troriluzole_dec": {
+   "ar": "神经"
+  },
+  "khindivi_pas": {
+   "ar": "罕见病"
+  },
+  "libervant_12_dec": {
+   "ar": "神经"
+  },
+  "sema_cn_generic": {
+   "ar": "减重与代谢"
+  },
+  "relacorilant_eu": {
+   "ar": "妇科与乳腺肿瘤"
+  },
+  "enspryng_ted_us": {
+   "ar": "眼科"
+  },
+  "molgramostim_dec": {
+   "ar": "呼吸"
+  },
+  "hs20093_cn_osteo": {
+   "ar": "其他肿瘤"
+  },
+  "linerixibat_cn_dec": {
+   "ar": "肝胆"
+  }
+ },
+ "ar": [
+  [
+   "NSCLC|肺癌",
+   "肺癌"
+  ],
+  [
+   "肥胖|减重|体重|2 型糖尿病|1 型糖尿病|脂肪肝|甘油三酯",
+   "减重与代谢"
+  ],
+  [
+   "乳腺癌|子宫内膜|卵巢癌|LGSOC",
+   "妇科与乳腺肿瘤"
+  ],
+  [
+   "胃癌|胃食管|结直肠|直肠癌|胆道|肝癌|肝细胞|胰腺|食管|胃肠",
+   "消化道肿瘤"
+  ],
+  [
+   "前列腺|膀胱|尿路|肾细胞|肾癌",
+   "泌尿肿瘤"
+  ],
+  [
+   "骨髓瘤|淋巴瘤|白血病|骨髓纤维化|移植后淋巴",
+   "血液肿瘤"
+  ],
+  [
+   "黑色素瘤|头颈|骨肉瘤|软骨肉瘤|硬纤维|胶质|脑瘤",
+   "其他肿瘤"
+  ],
+  [
+   "重症肌无力|癫痫|阿尔茨海默|帕金森|肌萎缩|亨廷顿|多发性硬化|疼痛|共济失调|发作性睡病|周围神经|震颤|强直性",
+   "神经"
+  ],
+  [
+   "抑郁|酒精|精神|暴食|多动",
+   "精神"
+  ],
+  [
+   "高血压|心衰|心力|房颤|心梗|胆固醇|Lp|卒中",
+   "心血管"
+  ],
+  [
+   "IgA|肾病|透析",
+   "肾病"
+  ],
+  [
+   "特应性皮炎|银屑病$|斑块状|白癜风|斑秃|汗腺炎|痒疹|荨麻疹",
+   "皮肤"
+  ],
+  [
+   "狼疮|克罗恩|溃疡性|关节炎|干燥综合征|IgG4|过敏",
+   "自身免疫"
+  ],
+  [
+   "HIV|乙肝|流感|RSV|新冠|莱姆|疫苗|预防",
+   "感染"
+  ],
+  [
+   "慢阻肺|哮喘|肺纤维化|肺动脉|囊性纤维化|肺泡蛋白|呼吸暂停|肺炎",
+   "呼吸"
+  ],
+  [
+   "黄斑|葡萄膜|Stargardt|眼",
+   "眼科"
+  ],
+  [
+   "胆管炎|PBC",
+   "肝胆"
+  ],
+  [
+   "杜氏|软骨发育|血管性水肿|低钙|库欣|血友病|Angelman|丙酸血症|低磷酸酯酶",
+   "罕见病"
+  ],
+  [
+   "血小板|镰状|贫血",
+   "血液"
+  ]
+ ],
+ "rid": {
+  "a_biontech_bnt316_onc_392": "x-gotistobart",
+  "a_gilead_anitocabtagene_autoleucel": "x-anitocel",
+  "a_takeda_tak_279": "x-zasocitinib",
+  "a_az_medi3506": "x-tozorakimab",
+  "a_merck_mk_8591d": "x-idvynso"
+ },
+ "drop": [
+  "reg.NCT03178552",
+  "reg.NCT05552976"
+ ],
+ "reg": {
+  "g.beone.tislelizumab.decision.2a7c35": "中国"
+ }
+}

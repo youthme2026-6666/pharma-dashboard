@@ -1,0 +1,323 @@
+<title>催化剂线索台</title>
+<meta name="claude:search" content="医药催化剂的观察台，一行一条管线（药 × 适应症），每个日期写明出处和原话。按两周内、1 个月内、1–3 个月、3–12 个月看可能的获批和数据读出，也能按公司、靶点、疾病分组，收藏自己关心的管线，查新消息、提问、粘贴新闻归档。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+/* 颜色、字体、控件和线上 /catalyst/ 页同一套：深蓝底，橙=审批，蓝=数据，金=现在选中的 */
+:root{color-scheme:dark;--bg:#050b16;--surface:#0a1422;--panel:#0d1a2b;--panel-2:#11223a;--panel-3:#162a46;--ink:#e8eef6;--ink-2:#a9b8c9;--ink-3:#8194aa;--hair:rgba(148,188,226,.12);--hair-2:rgba(148,188,226,.22);--axis:#3a4a5e;--gold:#f0b45a;--gold-2:#ffd28a;--good:#41d98a;--bad:#ff6b7f;--read:#338ced;--read-2:#7db9f7;--reg:#e76624;--reg-2:#ff9a5f;--acc:#00a888;--sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--serif:"Noto Serif SC","Songti SC",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}
+h1,h2{font-family:var(--serif);font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+a{color:var(--read-2);text-underline-offset:3px;text-decoration-color:var(--axis)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.top{background:var(--surface);border-bottom:1px solid var(--hair-2)}
+.in{max-width:104rem;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.head{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-block:12px}
+h1{font-size:21px;line-height:1.2;letter-spacing:.02em}.dim{color:var(--ink-3);font-size:12.5px}
+.ask{position:relative;flex:1 1 22rem;max-width:44rem;z-index:40}
+#q{display:block;width:100%;font:inherit;font-size:16px;line-height:22px;min-height:40px;max-height:180px;padding:8px 14px;border:1px solid var(--hair-2);border-radius:8px;background:var(--bg);color:var(--ink);resize:none}
+#q:focus{border-color:var(--gold);outline:0}#q::placeholder{color:var(--ink-3);font-size:14px}
+.pop{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--panel-2);border:1px solid var(--hair-2);border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);overflow:hidden}
+.pop button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;padding:8px 14px;align-items:center;min-height:44px}
+.pop button+button{border-top:1px solid var(--hair)}.pop button[aria-selected=true],.pop button:hover{background:var(--panel-3)}
+.pop small{color:var(--ink-3);font-size:12.5px}.pop b{font-weight:500}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:10px 12px}
+.seg{display:inline-flex;border:1px solid var(--hair-2);border-radius:7px;overflow:hidden;background:var(--panel)}
+.seg button{min-height:32px;padding:3px 12px;font-size:13px;color:var(--ink-2);display:inline-flex;gap:7px;align-items:center;white-space:nowrap}.seg button+button{border-left:1px solid var(--hair)}
+.seg button:hover{color:var(--ink)}.seg [aria-pressed=true]{background:var(--panel-3);color:var(--gold-2);box-shadow:inset 0 -2px 0 var(--gold)}
+.sw{width:9px;height:9px;background:var(--reg);flex:none}.sw.r{background:var(--read);border-radius:50%}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 12px;border:1px solid var(--hair-2);border-radius:7px;background:var(--panel);font-size:13px;color:var(--ink-2);text-decoration:none}
+.btn:hover{border-color:var(--gold);color:var(--ink)}.btn.pri{color:var(--gold-2);border-color:var(--gold)}.btn[disabled]{opacity:.5;cursor:default}
+.chip{display:inline-flex;gap:6px;align-items:center;min-height:32px;padding:3px 4px 3px 12px;border-radius:7px;border:1px solid var(--gold);color:var(--gold-2);font-size:13px}.chip button{width:26px;height:26px;display:grid;place-items:center;font-size:16px;line-height:1}
+.lk{color:var(--read-2);font-size:12.5px;min-height:26px}.lk:hover{text-decoration:underline}
+.ans{border:1px solid var(--hair-2);border-radius:8px;background:var(--panel);padding:12px 16px;margin:0 0 14px;max-width:62rem}.ans .tx{white-space:pre-wrap;font-size:15px;line-height:1.75}
+.evb{display:inline;color:var(--read-2);text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:3px}
+/* 左板右栏 */
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 25.5rem;gap:0;align-items:start;padding-bottom:90px}
+.bd{--l:40px;--n:minmax(0,19rem);--p:68px;padding-top:14px}
+.g{display:grid;grid-template-columns:var(--l) var(--n) minmax(0,1fr)}
+.mx{display:grid;grid-template-columns:var(--p) repeat(5,minmax(0,1fr));gap:3px 0;align-content:center;padding:6px 0;background-image:linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:calc((100% - var(--p))/5) 100%;background-position:var(--p) 0}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:12;background:var(--bg);border-bottom:1px solid var(--axis)}
+.hd .mx{padding:0;align-items:end}.hd .cn{align-self:end;padding:0 0 9px 2px;font-size:12.5px;color:var(--ink-3)}
+.zn{display:block;padding:8px 8px 7px;border-bottom:2px solid transparent;height:100%}
+.zn:hover{background:var(--surface)}.zn[aria-pressed=true]{background:var(--panel);border-bottom-color:var(--gold)}
+.zn .h{display:flex;align-items:flex-end;gap:1px;height:30px;margin-bottom:5px;border-bottom:1px solid var(--axis)}.zn .h i{flex:1;display:flex;flex-direction:column-reverse;gap:1px;max-width:14px}.zn .h i b{display:block;background:var(--reg);min-height:3px}.zn .h i b.q{background:var(--read)}
+.zn span{display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap}.zn strong{font:700 14.5px/1.3 var(--serif)}.zn em{font:500 14px var(--mono);color:var(--gold-2)}.zn small{color:var(--ink-3);font:12px var(--mono);white-space:nowrap}
+.sec{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;padding:20px 12px 7px;border-bottom:1px solid var(--hair-2)}.sec h2{font-size:17px;line-height:1.3}
+.r{border-bottom:1px solid var(--hair);cursor:pointer}.r:hover{background-color:var(--surface)}.r.open{background-color:var(--panel-2);box-shadow:inset 3px 0 0 var(--gold)}
+.st{width:40px;min-height:40px;display:grid;place-items:center;align-self:center;font-size:17px;line-height:1;color:var(--axis)}.st:hover{color:var(--gold)}.st[aria-pressed=true]{color:var(--gold)}
+.nm{padding:7px 12px 7px 0;align-self:center;line-height:1.4}.nm b{font-weight:500;font-size:14.5px;color:#fff}.nm .i{color:var(--ink-2)}.nm small{display:block;color:var(--ink-3);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.new{font-style:normal;color:var(--gold-2)}
+/* 节点：实心橙方块 = 审批到日；线 = 时间窗；虚线 = 推算或第三方 */
+.nd{margin:0 4px 0 6px;min-height:22px;font-size:12.5px;line-height:1.35;display:flex;align-items:center;gap:6px;color:var(--ink-2);position:relative;border-radius:3px}
+.nd:hover{color:#fff}.nd.on{color:var(--gold-2)}.nd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nd .m{width:10px;height:10px;flex:none;background:var(--reg)}.nd.read .m{background:var(--read);border-radius:50%}.nd.fil .m{background:none;border:1.5px solid var(--ink-3);border-radius:50%}.nd.adc .m{background:none;border:2px solid var(--reg);transform:rotate(45deg) scale(.86)}
+.nd.est .m{background:none;border:1.5px dashed var(--reg)}.nd.read.est .m{border-color:var(--read)}
+.nd time{font:500 13.5px var(--mono);color:var(--ink)}.nd.on time{color:var(--gold-2)}.nd.on .m{box-shadow:0 0 0 3px rgba(240,180,90,.35)}
+.nd.win{flex-direction:column;align-items:stretch;gap:3px;padding:2px 0 3px}.nd.win .ln{height:3px;background:var(--reg);border-radius:2px}.nd.win.read .ln{background:var(--read)}.nd.win.fil .ln{background:var(--axis)}
+.nd.win.est .ln{background:repeating-linear-gradient(90deg,var(--reg) 0 5px,transparent 5px 9px)}.nd.win.est.read .ln{background:repeating-linear-gradient(90deg,var(--read) 0 5px,transparent 5px 9px)}.nd.win.est.fil .ln{background:repeating-linear-gradient(90deg,var(--axis) 0 5px,transparent 5px 9px)}
+.nd.win.on .ln{box-shadow:0 0 0 2px rgba(240,180,90,.35)}
+.nd.no{grid-column:2/-1;color:var(--ink-3)}
+.pt{grid-column:1;font-size:12px;line-height:1.3;padding:0 4px 0 4px;color:var(--ink-3);align-self:center}.pt b{font-weight:500;display:block}.pt i{font:12px var(--mono)}.ok{color:var(--good)}.no{color:var(--bad)}.mix{color:var(--gold-2)}.nil{color:var(--ink-2)}
+.gr{border-bottom:1px solid var(--hair);cursor:pointer}.gr:hover{background-color:var(--surface)}.gr .nm b{font:700 15px var(--serif)}.gr .ar{display:grid;place-items:center;font-size:12px;color:var(--ink-3)}
+.gr.on{border-bottom-color:var(--axis)}.ct{margin:0 8px;font:500 13.5px var(--mono);display:flex;gap:12px;align-items:center;color:var(--ink)}.ct i{font-style:normal;display:inline-flex;gap:6px;align-items:center}
+.kids{border-bottom:1px solid var(--axis);background:rgba(13,26,43,.45)}
+.fold{display:block;width:100%;padding:9px 16px 9px 40px;font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--hair);min-height:40px}.fold:hover{background:var(--surface);color:var(--ink)}
+.none{padding:22px 16px 26px 40px;color:var(--ink-2)}
+/* 右栏 */
+.side{position:sticky;top:0;max-height:100vh;overflow:auto;overscroll-behavior:contain;border-left:1px solid var(--hair-2);background:var(--surface);min-height:100vh;margin-left:18px;padding:18px 20px 60px;scrollbar-width:thin;scrollbar-color:var(--axis) transparent}
+.side h3{font:500 12.5px var(--sans);color:var(--ink-3);display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px;margin-top:18px;border-bottom:1px solid var(--hair-2);padding-bottom:4px;margin-bottom:4px}
+.side .kk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.tagx{font-size:12px;padding:1px 8px;border-radius:4px;border:1px solid var(--hair-2);color:var(--ink-2)}.tagx.dec,.tagx.adc{color:var(--reg-2);border-color:rgba(231,102,36,.5)}.tagx.read{color:var(--read-2);border-color:rgba(51,140,237,.5)}
+.side h2{font-size:20px;line-height:1.4}.side h2 span{display:block;font:400 14.5px/1.5 var(--sans);color:var(--ink-2)}
+.side .x{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;font-size:20px;color:var(--ink-3);border-radius:6px}.side .x:hover{background:var(--panel-2);color:var(--ink)}
+.big{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;flex-wrap:wrap}.big b{font:500 44px/1 var(--mono);color:var(--gold-2);letter-spacing:-.02em}.big b.w{font:700 27px/1.25 var(--serif);letter-spacing:0}.big span{color:var(--ink-2);font-size:14px}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:10px 0 2px}.lv i{height:4px;background:var(--panel-3);border-radius:2px}.lv i.f{background:var(--gold)}.lvt{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}.lvt b{color:var(--gold-2);font-weight:500}
+.qt{margin:8px 0;padding:10px 12px;background:var(--panel);border-left:2px solid var(--axis);font-size:13px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}.qt mark{background:rgba(240,180,90,.22);color:var(--gold-2);border-radius:2px;padding:0 2px}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 12px;align-items:center;font-size:12px;color:var(--ink-3);margin:8px 0}.tl time{font-family:var(--mono)}.tl .t{position:relative;height:30px}.tl .t i{position:absolute;bottom:4px;height:5px;min-width:7px;background:var(--axis);border-radius:2px}.tl .t u{position:absolute;top:0;text-decoration:none;white-space:nowrap;color:var(--ink-2)}.tl .t.c i{background:var(--gold)}.tl .t.c u{color:var(--gold-2)}
+.it{padding:9px 0;border-top:1px solid var(--hair)}.it:first-child{border-top:0}.it b{font-weight:500;color:#fff}.it .dim{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}.it.cur{box-shadow:-12px 0 0 var(--surface),-14px 0 0 var(--gold)}
+.it button.go{font-weight:500;color:#fff}.it button.go:hover{color:var(--gold-2)}
+.tag{color:var(--gold-2)}.up{color:var(--good)}.dn{color:var(--bad)}
+.wh{display:inline-flex;border:1px solid var(--hair-2);border-radius:6px;overflow:hidden}.wh button{padding:1px 10px;min-height:28px;font-size:12.5px;color:var(--ink-2)}.wh button+button{border-left:1px solid var(--hair-2)}.wh [aria-pressed=true].y{background:var(--good);color:#04140b}.wh [aria-pressed=true].n{background:var(--bad);color:#25040a}
+.sim{background:var(--panel);border-radius:6px;padding:9px 12px;margin-top:8px;font-size:13px}
+.lb2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+textarea.nt{width:100%;min-height:78px;padding:9px 12px;border:1px solid var(--hair-2);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;resize:vertical;margin-top:6px}
+.dist{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:12.5px;color:var(--ink-2);margin:8px 0}.dist i{height:7px;background:var(--gold);border-radius:2px}.dist b{font:500 13px var(--mono);color:var(--ink)}
+.kf{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px 10px;align-items:center;font-size:12.5px;color:var(--ink-2);margin:8px 0}.kf .nd{margin:0;min-height:0}.kf .ln{width:22px}
+.foot{padding:16px 12px 0;max-width:64rem;line-height:1.7}
+.wait::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--gold);animation:bl 1s infinite alternate}@keyframes bl{to{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.wait::after{animation:none}}
+@media (min-width:1700px){.bd{--n:minmax(0,22rem)}}
+@media (max-width:1240px){.wrap{grid-template-columns:minmax(0,1fr)}.bd{--n:minmax(0,17rem)}
+ .side{display:none;position:fixed;z-index:60;inset:0 0 0 auto;width:min(27rem,100vw);max-height:none;min-height:0;margin:0;box-shadow:-20px 0 60px rgba(0,0,0,.6);padding-bottom:max(60px,env(safe-area-inset-bottom,0px))}.side.on{display:block}}
+@media (max-width:760px){
+ .in{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.head{gap:8px}.ask{flex-basis:100%}
+ .bd{--l:40px;margin-inline:-16px;padding-top:0}.g{grid-template-columns:var(--l) minmax(0,1fr)}.g>.mx{grid-column:1/-1;grid-template-columns:minmax(0,1fr);background:none;padding:0 16px 10px 40px;gap:5px}.mx>*{grid-column:1!important}
+ .nd{margin:0}.nd.win{width:min(100%,15rem)}.nd span{white-space:normal}.pt{padding:0}.pt b{display:inline}.nm small{white-space:normal}
+ .hd .g>span,.hd .cn,.hd .mx>span{display:none}.hd .mx{display:flex!important;overflow-x:auto;padding:0;overscroll-behavior-x:contain}.hd .mx button{flex:none;width:8.6rem}
+ .gr .mx{display:flex;flex-wrap:wrap;gap:2px 14px}.gr .ct{margin:0}.gr .mx>span:empty{display:none}.ct[data-l]::before{content:attr(data-l);color:var(--ink-3);font:12px var(--sans)}
+ .side{width:100vw;padding-inline:16px}.seg button,.btn,.chip{min-height:38px}}
+</style>
+<div class="top"><div class="in head"><h1>催化剂线索台</h1>
+<div class="ask"><label for="q" hidden>找管线、提问或粘贴新闻</label>
+<textarea id="q" rows="1" placeholder="找药、公司、靶点或疾病；直接提问；或者粘贴一条新闻" autocomplete="off" spellcheck="false"></textarea>
+<div class="pop" id="pop" role="listbox" hidden></div></div><p class="dim" id="as">正在载入…</p></div></div>
+<div class="in"><div class="ctl" id="ctl"></div><div id="ans"></div>
+<div class="wrap"><div class="bd" id="bd"><div class="hd" id="hd"></div><div id="rows"></div><p class="dim foot" id="ft"></p></div>
+<aside class="side" id="side" aria-label="详情"></aside></div></div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),DAY=864e5,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=s=>{const[a,b,c]=String(s).split('-');return Date.UTC(+a,(b||1)-1,+c||1)},ds=t=>new Date(t).toISOString().slice(0,10);
+const nowD=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
+const LS={g(k){try{return JSON.parse(localStorage.getItem('desk.'+k)||'null')}catch{return null}},s(k,v){try{localStorage.setItem('desk.'+k,JSON.stringify(v))}catch{}}};
+let T=nowD(),B,EN=new Map(),AL=[],ALS=[],SL=new Map(),ROW=new Map(),LINES=[],NEWS=[],RUNS={},PREF={},db=null,sample=null,web=false,ready=false,busy='',open='',sel='',A={},hits=[],hi=0,ANS=null;
+let S={g:'time',mine:false,ks:{},...(LS.g('view')||{})};S.z=null;S.f=null;const unf=new Set(),grp=new Set();
+const D=s=>(dt(s)-T)/DAY;
+const eom=d=>{const x=new Date(T+d*DAY);return(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)-T)/DAY},ZN=[['两周内',14],['1 个月内',31],['1–3 个月',eom(88)],['3–12 个月',365],['一年以后',1e9]],zone=d=>ZN.findIndex(z=>d<=z[1]);
+const KIND={drug:'药',co:'公司',dis:'疾病',tgt:'靶点',cls:'一类药',trial:'试验',asset:'在研资产',tg:'靶点',ar:'领域'};
+const RES={approved:['ok','获批'],pos:['ok','达到终点'],neg:['no','没达到'],crl:['no','被拒'],mixed:['mix','好坏参半'],info:['nil','有进展'],time:['nil','时间变了']};
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* 名字：和网站检索同一套规则 */
+const GR={'α':'alpha','β':'beta','γ':'gamma','δ':'delta','ε':'epsilon','κ':'kappa','λ':'lambda','μ':'mu','ω':'omega'},PU=/[\s\-‐-―_.,·・/\\()（）\[\]【】'’‘"“”:：;；+®™©*、，。?？!！]+/g;
+const key=s=>{let t=String(s??'').normalize('NFKC').toLowerCase();for(const g in GR)t=t.split(g).join(GR[g]);return t.replace(PU,'').replace(/([a-z])tm$/,'$1')};
+const RK={drug:0,tg:1,cls:1,co:2,dis:3,ar:3,tgt:4,trial:5,asset:6},CLS={pd1vegf:['PD-1×VEGF'],io_mab:['PD-(L)1 单抗'],io_bsab:['PD-1×TIGIT','PD-1×IL-2'],trop2_adc:['TROP2 ADC'],her_adc:['HER 家族 ADC'],egfr_tki:['EGFR TKI'],alk_tki:['ALK','ROS1'],kras:['KRAS G12C'],incretin:['GLP-1 家族'],aldo:['醛固酮合酶'],bcma_cell:['BCMA'],il33_copd:['IL-33'],tyk2:['TYK2'],ctla4:['CTLA-4'],other_adc:['B7-H3 ADC','B7-H4 ADC','B6A ADC','CDH6 ADC','CLDN18.2 ADC']},DIS={nsclc:/NSCLC/,sclc:/小细胞肺癌/,obesity:/肥胖/,t2d:/2 型糖尿病/,breast:/乳腺癌/,mm:/骨髓瘤/,bladder:/膀胱|尿路/,mcrpc:/前列腺癌/,mhspc:/前列腺癌/,gastric:/胃癌|胃食管/,crc:/结直肠|直肠癌/,igan:/IgA/,sle:/红斑狼疮/,mash:/脂肪肝/,masld:/脂肪肝/,ibd:/克罗恩|溃疡性/,epilepsy:/癫痫/,dmd:/杜氏/,osa:/睡眠呼吸暂停/,hae:/血管性水肿/,ad:/阿尔茨海默/,wamd:/黄斑变性/,af:/房颤/,hiv:/HIV/,rsv:/RSV/,covid:/新冠/,flu:/流感/,shtg:/甘油三酯/,bcell:/淋巴瘤/,ad_skin:/特应性皮炎/,lpa:/Lp\(a\)/,pah:/肺动脉高压/,ipf:/肺纤维化/,hbv:/乙肝/,hd:/亨廷顿/,als:/肌萎缩侧索/,scd:/镰状/,psoriasis:/银屑/,mdd:/抑郁/,t1d:/1 型糖尿病/};
+/* 一个名字对应哪些管线 */
+function match(id){const e=EN.get(id),[k,v]=[id.slice(0,id.indexOf(':')),id.slice(id.indexOf(':')+1)],n=e?e[1]:v;return r=>k==='tg'?r.tg===v:k==='ar'?r.ar===v:k==='q'?hay(r).includes(key(v)):r.o.includes(id)||r.co.includes(id)||(k==='cls'&&(CLS[v]||[]).includes(r.tg))||(k==='dis'&&(DIS[v.split(':')[0]]?DIS[v.split(':')[0]].test(r.ind):r.ind.includes(n)))||(k==='tgt'&&(v==='pd1'&&/^PD-/.test(r.tg)||key(r.tg).includes(key(n))||evR(r).some(x=>x.o.includes(id))))||(k==='trial'&&evR(r).some(x=>x.o.includes(id)))}
+const hay=r=>r._h||(r._h=key([r.n,r.ind,r.tg,r.ar,...r.co.map(c=>EN.get(c)?.[1]),...(EN.get(r.o[0])?.[2]||[])].join('|')));
+function find(q,n=6){const k=key(q);if(k.length<(/[㐀-鿿]/.test(q)?1:2))return[];const b=new Map();for(const[a,id,t]of AL){const p=a===k?0:a.startsWith(k)?1:a.includes(k)&&k.length>2?2:9;if(p>8)continue;const c=CNT(id);if(!c&&p>1)continue;const s=p*100+(c?0:160)+RK[id.split(':')[0]]*8+Math.min(7,a.length-k.length)-Math.min(6,c);if(!b.has(id)||s<b.get(id)[0])b.set(id,[s,t])}return[...b].sort((x,y)=>x[1][0]-y[1][0]).slice(0,n).map(([id,[,t]])=>({id,t}))}
+const CC=new Map(),CNT=id=>{if(!CC.has(id))CC.set(id,B.rows.filter(match(id)).length);return CC.get(id)};
+function inText(q){const k=key(q),out=[],used=[];for(const[a,id]of ALS){if(a.length<(/[㐀-鿿]/.test(a)?2:3)||/^(tg|ar)/.test(id))continue;let i=k.indexOf(a);if(i<0)continue;if(/^[a-z0-9]+$/.test(a)&&a.length<4&&!(new RegExp('(^|[^a-z0-9])'+a+'($|[^a-z0-9])','i')).test(q))continue;if(used.some(([s,e])=>i<e&&i+a.length>s))continue;used.push([i,i+a.length]);if(!out.includes(id))out.push(id);if(out.length>5)break}return out.sort((a,b)=>RK[a.split(':')[0]]-RK[b.split(':')[0]])}
+/* 事件 = 底稿 + 盯到的新消息 */
+let LIVE=[],LV=new Map(),BR=new Map();
+const okN=n=>n.st!=='no',evR=r=>BR.get(r.i)||[];
+function weave(){
+ const by=new Map();for(const n of NEWS)if(n.st==='ok'&&n.ev){const a=by.get(n.ev)||[];a.push(n);by.set(n.ev,a)}
+ LIVE=B.ev.map(e=>{const ns=(by.get(e.i)||[]).sort((a,b)=>a.d<b.d?1:-1),r=ns.find(n=>RES[n.r]&&n.r!=='time'&&n.r!=='info'),t=ns.find(n=>n.r==='time');if(r&&!e.past)return{...e,past:1,res:r.r,date:r.d,rt:r.x,src:[[r.n,r.u]],fresh:r.i};if(t&&!e.past&&t.s)return{...e,s:t.s,e:t.e||t.s,fl:'',fresh:t.i,src:[[t.n,t.u]]};return e});
+ for(const n of NEWS)if(n.st==='ok'&&n.nk&&n.s){const d=(n.o||[]).find(i=>i.startsWith('drug')),rw=n.row||LV0(n.ev)||B.rows.filter(r=>r.o.includes(d))[0]?.i;LIVE.push({i:'n-'+n.i,k:n.nk,t:n.nt||n.t,d:n.nd||'',s:n.s,e:n.e||n.s,g:'B',w:2,o:n.o||[],src:[[n.n,n.u]],fresh:n.i,say:n.nx||'',row:rw,reg:n.reg||''})}
+ LV=new Map(LIVE.map(e=>[e.i,e]));BR=new Map();for(const e of LIVE)if(e.row){const a=BR.get(e.row)||[];a.push(e);BR.set(e.row,a)}}
+const LV0=i=>B.ev.find(e=>e.i===i)?.row;
+const alive=e=>{let u=e.up,n=0,s=1;while(u&&n++<6){if(A[u]==='n')return 0;const p=LV.get(u);if(p&&p.past&&['neg','crl'].includes(p.res))return 0;if(A[u]!=='y')s=.5;u=p&&p.up}return s};
+const lineOf=r=>LINES.find(l=>l.row===r.i),mine=r=>{const l=lineOf(r);return!!l&&!l.off};
+const newsOf=r=>NEWS.filter(n=>okN(n)&&(n.row===r.i||(!n.row&&(n.ev?LV0(n.ev)===r.i:(n.o||[]).some(i=>r.o.includes(i)))))).sort((a,b)=>a.d<b.d?1:-1);
+const unread=r=>{const l=lineOf(r);return l&&!l.off?newsOf(r).filter(n=>(n.at||n.d)>(l.seen||'0')):[]};
+const runOf=r=>RUNS['o-'+slug(r.o[0])];
+/* 一行里能画的节点 */
+const kOf=()=>S.ks[S.g]||(S.g==='time'&&!S.f?'dec':'all');
+const upc=r=>evR(r).filter(e=>!e.past&&!(e.k==='fil'&&e.up)&&e.k!=='talk'&&e.k!=='deal'&&e.s&&D(e.e)>=-30&&alive(e)!==0).sort((a,b)=>D(a.e)-D(b.e)||D(a.s)-D(b.s));
+const undat=r=>evR(r).filter(e=>!e.past&&!e.s&&e.k==='dec');
+const lastR=r=>evR(r).filter(e=>e.past&&e.date&&-D(e.date)<=90).sort((a,b)=>a.date<b.date?1:-1);
+const main=r=>{const k=kOf(),u=upc(r).filter(e=>k==='all'?e.k!=='fil'||!upc(r).some(x=>x.k!=='fil'&&!x.up):e.k===k);return u[0]};
+/* 时间写法 */
+const Q='一二三四';
+function win(e){if(e.op)return e.s.slice(0,4)+' 年以后';const y=e.s.slice(0,4),y2=e.e.slice(0,4),m=+e.s.slice(5,7),m2=+e.e.slice(5,7),n=(y2-y)*12+m2-m+1,cy=String(new Date(T).getUTCFullYear()),h=y===cy?'':y+' 年 ';
+ if(D(e.s)<=7&&D(e.e)>=0)return(e.est?'多半 ':'最晚 ')+(+e.e.slice(5,7))+' 月 '+(+e.e.slice(8))+' 日'+(e.est?'前':'');
+ if(y===y2){if(n===12)return h.trim()+'全年';if(n===6&&m%6===1)return h.trim()+(m===1?'上半年':'下半年');if(n===3&&m%3===1)return h.trim()+'第'+Q[(m-1)/3]+'季度';return n===1?`${h}${m} 月`:`${h}${m}–${m2} 月`}return`${y}.${m}–${y2}.${m2}`}
+function when(e){if(!e.s)return'日期没公布';if(e.s!==e.e)return D(e.e)<0?'时间窗已过，结果待查':win(e);const a=Math.round(D(e.s)),y=e.s.slice(0,4),t=(a>330?y+' 年 ':'')+(+e.s.slice(5,7))+' 月 '+(+e.s.slice(8))+' 日';return a<0?t+'已过，结果待查':t+(a===0?'，今天':a===1?'，明天':a<=45?`，${a} 天后`:'')}
+const LV5=['到日','一个月内','一个季度内','半年内','更宽'],lvl=e=>{if(!e.s)return 5;if(e.op)return 4;if(e.s===e.e)return 0;const w=(dt(e.e)-Math.max(dt(e.s),T))/DAY;return w<=31?1:w<=92?2:w<=184?3:4};
+const md=s=>s.slice(5),RP=/ (FDA |欧盟|中国|日本|监管)?决定.*$/;
+function lab(e,r){const w=when(e);if(e.fl)return`${e.reg||''} ${w}，${e.fl}`;if(e.k==='dec')return`${e.up?(LV.get(e.up)?.k==='fil'&&!LV.get(e.up).up?'递交后，':'若成功，'):''}${e.reg||(e.up?'FDA':'')} ${w}`.trim();if(e.k==='adc')return`${e.reg||'FDA'} 专家会 ${w}`;if(e.k==='fil')return`递交申请 ${w}`;
+ const t=(e.t||'').replace(/（.*?）/g,'').replace(/ ?(数据)?(读出|顶线)$/,'').replace(r.n,'').replace(EN.get(r.o[0])?.[1]||'~','').trim();return`${/[A-Za-z]{3}|\d/.test(t)&&t.length<26&&!/^NCT/.test(t)?t+'，':'读出 '}${w}`}
+const src1=e=>(e.src||[]).slice(0,1).map(s=>link(s[0],s[1])).join('');
+const link=(n,u)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n||u.split('/')[2])}</a>`:esc(n);
+function nodes(r){const k=kOf(),u=upc(r).filter(e=>k==='all'||e.k===k||e.k==='fil'&&k==='dec'&&!upc(r).some(x=>x.k==='dec'&&!x.up)),p=lastR(r)[0],seen=new Set();
+ let h=p?`<span class="pt" title="${esc(p.t)}${p.rt?'：'+esc(p.rt):''}"><b class="${RES[p.res]?.[0]||'nil'}">${RES[p.res]?.[1]||'有进展'}</b><i>${md(p.date)}</i></span>`:'';
+ u.slice(0,4).forEach(e=>{const a=zone(Math.max(0,D(e.s))),b=e.op?4:zone(Math.max(0,D(e.e))),l=lab(e,r),x=a+l;if(seen.has(x))return;seen.add(x);const pt=e.s===e.e,far=D(e.s)>365,nm=nlab(e,r);
+  h+=`<span class="nd ${e.k==='dec'?'dec':e.k==='adc'?'adc':e.k==='fil'?'fil':'read'}${e.est||e.up?' est':''}${pt?'':' win'}${open===r.i&&sel===e.i?' on':''}" data-nd="${esc(e.i)}" style="grid-column:${a+2}/${b+3}" title="${esc(e.t)}，${esc(when(e))}">${pt?`<i class="m"></i><time>${far?e.s:md(e.s)}</time><span>${esc(e.fl||nm)}</span>`:`<span>${esc([nm,win(e)].filter(Boolean).join(' '))}${e.fl?'，'+esc(e.fl):''}</span><i class="ln"></i>`}</span>`});
+ if(!u.length){const n=undat(r)[0];h+=n?`<span class="nd no">${esc(n.reg)}在审，日期没公布</span>`:p?'':'<span class="nd no">没有登记接下来的事件</span>'}return h}
+/* 节点旁边的短字：谁的决定、哪个试验 */
+function nlab(e,r){if(e.k==='dec')return(e.up?(LV.get(e.up)?.k==='fil'&&!LV.get(e.up).up?'递交后 ':'若成功 '):'')+(e.reg||(e.up?'FDA':''));if(e.k==='adc')return(e.reg||'FDA')+' 专家会';if(e.k==='fil')return'递交';
+ const t=(e.t||'').replace(/（.*?）/g,'').replace(/ ?(数据)?(读出|顶线)$/,'').replace(r.n,'').replace(EN.get(r.o[0])?.[1]||'~','').trim();return/[A-Za-z]{3}|\d/.test(t)&&t.length<26&&!/^NCT/.test(t)?t:'读出'}
+const cos=r=>r.co.map(c=>EN.get(c)?.[1]||'').filter(Boolean).slice(0,3).map(s=>s.replace(/（.*/,'')).join('、');
+function rowH(r){const m=mine(r),o=open===r.i,n=main(r),nw=unread(r).length;return`<div class="g r${o?' open':''}" data-r="${esc(r.i)}" role="button" tabindex="0" aria-expanded="${o}"><button class="st" data-st="${esc(r.i)}" aria-pressed="${m}" aria-label="${m?'不再盯':'盯住'} ${esc(r.n)} ${esc(r.ind)}">${m?'★':'☆'}</button><div class="nm">${nw?`<i class="new">新消息 </i>`:''}<b>${esc(r.n)}</b> <span class="i">${esc(r.ind)}</span><small>${esc([S.g==='co'&&r.co.length<2?'':cos(r),S.g==='tg'&&r.tg.length<30&&(S.f||!unf.has('one'))?'':r.tg].filter(Boolean).join(' · '))}${r.ty==='new'&&n&&n.k==='dec'?' · <i class="new">首次审批</i>':''}</small></div><div class="mx">${nodes(r)}</div></div>`}
+/* 点开 */
+const sites=r=>{const o=[];r.o.concat(r.co).forEach(i=>{const x=EN.get(i);if(!x)return;if(x[5].c)o.push([x[1]+' 财报',x[5].c]);if(x[5].h&&i.startsWith('drug'))o.push(['药物全景',x[5].h]);else if(x[5].p&&i.startsWith('drug'))o.push(['疾病金字塔',x[5].p])});const d=evR(r).flatMap(e=>e.o).find(i=>B.evd[i]);if(d)o.push([EN.get(d)[1]+' 临床证据',B.evd[d]]);evR(r).filter(e=>e.rx).slice(0,1).forEach(e=>o.push(['结果页','catalyst/#results/r-'+e.rx]));return o.slice(0,6)};
+function simH(e){const v=A[e.i];if(!v)return'';const w=[],l=[];for(const[c,n,s]of e.fx||[])if(s!=='±')((s==='+')===(v==='y')?w:l).push(n);
+ const af=LIVE.filter(z=>!z.past&&z.row&&z.i!==e.i&&(z.pre||[]).some(p=>p[0]===e.i)||!z.past&&z.row&&!z.up&&z.i!==e.i&&z.k==='read'&&z.bar&&e.o.some(o=>o.startsWith('cls:')&&z.o.includes(o))&&e.o.some(o=>o.startsWith('dis:')&&z.o.includes(o))).slice(0,6);
+ const o=[w.length?`<span class="up">受益</span> ${w.map(esc).join('、')}`:'',l.length?`<span class="dn">受压</span> ${l.map(esc).join('、')}`:''].filter(Boolean).join('　');
+ return`<div class="sim">${o||'网站里还没有登记谁会受影响。'}${af.length?`<br>接着要重新看：${af.map(z=>`<button class="evb" data-ev="${z.i}">${esc(z.t)}</button>`).join('、')}`:''}<br><span class="dim">按谁拥有、谁是对照、谁是同类推出来的，不是投资建议。</span></div>`}
+const mark=(q,said)=>{const h=esc(q),m=said&&esc(said);return m&&h.includes(m)?h.replace(m,`<mark>${m}</mark>`):h.replace(/((?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}, 20\d\d)|(?:(?:first|second|third|fourth) (?:quarter|half) of (?:calendar (?:year )?)?20\d\d)|(?:Q[1-4] ?20\d\d|[12]H ?20?\d\d|H[12] ?20\d\d|mid-20\d\d))/,'<mark>$1</mark>')};
+const sp=(a,b)=>a===b?a:a.slice(0,7)===b.slice(0,7)?a.slice(0,7):`${a.slice(0,7)} ~ ${b.slice(0,7)}`;
+/* 改过几次：每次说的时间窗画在同一条时间轴上 */
+function hist(e){const h=e.h||[];if(h.length<2)return'';const lo=Math.min(...h.map(x=>dt(x[1]))),hi=Math.max(...h.map(x=>dt(x[2]))),w=Math.max(hi-lo,40*DAY),x=t=>(t-lo)/w*100;
+ const f=h[h.length-2],l=h[h.length-1],d=Math.round((dt(l[2])-dt(f[2]))/DAY),nar=dt(l[1])>=dt(f[1])&&dt(l[2])<=dt(f[2]);
+ return`<h3>这个时间改过 ${h.length-1} 次<span>${nar?'上次是说得更准':d>0?'上次往后推了 '+(d>45?Math.round(d/30.4)+' 个月':d+' 天'):d<0?'上次提前了 '+(-d>45?Math.round(-d/30.4)+' 个月':-d+' 天'):''}</span></h3><div class="tl">${h.map((y,i)=>{const a=x(dt(y[1])),b=x(dt(y[2])),r=a>55;return`<time title="${esc(y[3])}">${i<h.length-1&&(y[5]||y[0]===h[i+1][0])&&y[3]==='原来的时间窗'?'原先':esc(y[0])}</time><div class="t${i===h.length-1?' c':''}" title="${esc(y[3])}"><i style="left:${a}%;width:${Math.max(0,b-a)}%"></i><u style="${r?'right:'+(100-Math.min(100,Math.max(b,a+3)))+'%':'left:'+a+'%'}">${esc(sp(y[1],y[2]))}${y[5]?'（第三方）':''}</u></div>`}).join('')}</div>`}
+function why(e){if(!e.s)return`<p style="margin-top:8px">监管机构和公司都没公布日期。</p>${e.say?`<p class="dim">${esc(e.say)}</p>`:''}<p class="dim">${src1(e)}</p>`;
+ const b=e.bs||[],n=lvl(e),s=b[2]||(e.src||[])[0]?.[0],u=b[3]||(e.src||[])[0]?.[1];
+ return`<div class="lv" role="img" aria-label="时间准到${LV5[n]}">${LV5.map((_,i)=>`<i class="${i<=4-n?'f':''}"></i>`).join('')}</div><p class="lvt"><b>准到${n?LV5[n]:'哪一天'}</b><span>${esc(e.up?'按惯例推算':b[0]||'')}</span></p>
+ ${b[1]?`<blockquote class="qt">${mark(b[1])}</blockquote>`:''}${b[4]?`<p style="font-size:13px;margin-top:8px">${esc(b[4])}</p>`:e.up?`<p style="font-size:13px;margin-top:8px">要等“${esc(LV.get(e.up)?.t||'上一步')}”有结果，之后按常规间隔推。</p>`:''}${s&&!e.up?`<p class="dim">${b[1]?'原文':'出处'}：${link(s,u)}</p>`:''}${hist(e)}`}
+function panel(){
+ const el=$('#side'),r=open&&ROW.get(open);el.classList.toggle('on',!!r);if(!r){el.innerHTML=over();return}
+ const L=lineOf(r),ns=newsOf(r),un=new Set(unread(r).map(n=>n.i)),run=runOf(r),u=upc(r),nd=undat(r),past=evR(r).filter(e=>e.past&&!ns.some(n=>n.i===e.fresh)).sort((a,b)=>a.date<b.date?1:-1).slice(0,5),m=mine(r);
+ const e=[...u,...nd].find(x=>x.i===sel)||main(r)||u[0]||nd[0];
+ const big=!e?'':!e.s?'<div class="big"><b class="w">日期没公布</b></div>':e.s===e.e?(x=>`<div class="big"><b>${x<0?-x:x}</b><span>${x<0?'天前到期，结果待查':x===0?'就是今天':'天后'}　<span class="mono">${esc(e.s)}</span></span></div>`)(Math.round(D(e.s))):`<div class="big"><b class="w">${esc(win(e))}</b><span class="mono">${esc(e.s<ds(T)?ds(T):e.s)} ~ ${e.op?'':esc(e.e)}</span></div>`;
+ const fu=[...u,...nd].map(x=>`<li class="it${e&&x.i===e.i?' cur':''}"><p><button class="go" data-sel="${esc(x.i)}">${esc(lab(x,r))}</button>${x.up?' <span class="tag">按惯例推</span>':x.est?` <span class="tag">${x.bk==='third'?'第三方日历':'推算'}</span>`:''}</p>${x.bar&&x.k!=='dec'?`<p>要过的线：${esc(x.bar)}</p>`:''}${x.say&&x.s?`<p class="dim">${esc(x.say)}</p>`:''}${x.s&&!x.up&&(x.fx||[]).length?`<p style="margin-top:5px"><span class="wh" role="group" aria-label="假设"><button class="y" data-a="${x.i}" data-v="y" aria-pressed="${A[x.i]==='y'}">${x.k==='dec'?'假设批了':'假设成了'}</button><button class="n" data-a="${x.i}" data-v="n" aria-pressed="${A[x.i]==='n'}">没${x.k==='dec'?'批':'成'}</button></span></p>`:''}${simH(x)}</li>`).join('');
+ const tl=ns.map(n=>`<li class="it"><p>${un.has(n.i)?'<span class="tag">新 </span>':''}<b>${esc(n.t)}</b></p>${n.x?`<p>${esc(n.x)}</p>`:''}<p class="dim"><span class="mono">${esc(n.d)}</span>${link(n.n,n.u)}${n.st==='claim'?`<span class="tag">Claude 查到，待核</span><button class="lk" data-ok="${n.i}">采用</button><button class="lk" data-no="${n.i}">不对</button>`:''}</p></li>`).join('')+past.map(x=>`<li class="it"><p><span class="${RES[x.res]?.[0]||''}">${RES[x.res]?.[1]||''}</span> ${esc(x.t)}</p>${x.rt&&x.rt!==RES[x.res]?.[1]?`<p class="dim">${esc(x.rt)}</p>`:''}<p class="dim"><span class="mono">${esc(x.date)}</span>${src1(x)}</p></li>`).join('');
+ const cT=B.rows.filter(x=>x.tg===r.tg).length-1,st=sites(r);
+ el.innerHTML=`<div class="kk">${e?`<span class="tagx ${e.k==='read'?'read':e.k}">${esc(e.k==='dec'?(e.reg||'')+(r.ty==='new'?' 首次审批':r.ty==='ext'?' 扩适应症':r.ty==='min'?' 小变更':' 审批'):e.k==='adc'?'FDA 专家会':e.k==='fil'?'递交申请':'数据读出')}</span>`:''}<span class="tagx">${esc(r.tg)}</span><button class="x" data-shut aria-label="关上">×</button></div>
+ <h2>${esc(r.n)}<span>${esc(r.ind)}</span></h2><p class="dim">${esc(cos(r))}</p>${big}${e?why(e):''}
+ <h3>接下来</h3><ul>${fu||'<li class="it dim">还没有登记这条管线接下来的事件。</li>'}</ul>
+ <h3>已经发生${sample?`<button class="btn" data-chk="${esc(r.i)}" ${busy?'disabled':''}>${busy===r.i?'正在查…':'查新消息'}</button>`:''}</h3><p class="dim">${run?`${esc(new Date(run.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))} 查过${run.n?'':'，没有新消息'}`:''}</p><ul>${tl||'<li class="it dim">最近没有登记的结果。</li>'}</ul>
+ <h3>我的想法<button class="btn${m?'':' pri'}" data-st="${esc(r.i)}">${m?'★ 在盯':'☆ 盯住'}</button></h3>${m?`<label for="nt" hidden>我为什么盯它</label><textarea class="nt" id="nt" data-nt="${esc(r.i)}" placeholder="为什么盯它？看到什么会改变主意？">${esc(L.why||'')}</textarea>`:'<p class="dim">盯住之后可以记想法，也会一起查新消息。</p>'}
+ <h3>放在一起看</h3><div class="lb2">${cT?`<button class="btn" data-f="tg:${esc(r.tg)}">${esc(r.tg)}，另有 ${cT} 条</button>`:''}${r.co.slice(0,3).map(c=>{const n=CNT(c)-1;return n>0?`<button class="btn" data-f="${esc(c)}">${esc(EN.get(c)[1].replace(/（.*/,''))}，另有 ${n} 条</button>`:''}).join('')}${st.map(([n,h])=>`<a class="btn" href="${B.site+h}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div>`}
+/* 没点开时的右栏：最近哪些时间变了、整体准到什么程度、图例 */
+function over(){const P=pool(),ok=new Set(P.map(r=>r.i)),ch=LIVE.filter(e=>!e.past&&e.row&&ok.has(e.row)&&(e.h||[]).length>1&&e.s&&-D(e.h[e.h.length-1][0])<=75).sort((a,b)=>a.h[a.h.length-1][0]<b.h[b.h.length-1][0]?1:-1).slice(0,9);
+ const y=LIVE.filter(e=>!e.past&&!e.up&&e.row&&ok.has(e.row)&&(e.k==='dec'||e.k==='read')&&e.s&&D(e.e)>=0&&D(e.e)<=365),n=LV5.map((_,i)=>y.filter(e=>lvl(e)===i).length),mx=Math.max(1,...n);
+ return`<h2 style="font-size:17px">最近变了时间的</h2><ul>${ch.map(e=>{const r=ROW.get(e.row),h=e.h,a=h[h.length-2],b=h[h.length-1];return`<li class="it"><p><button class="go" data-ev="${esc(e.i)}">${esc(r.n)}</button> <span class="dim" style="display:inline">${esc(r.ind)}</span></p><p class="mono" style="font-size:12.5px;color:var(--ink-3)">${esc(sp(a[1],a[2]))} → <span class="tag">${esc(sp(b[1],b[2]))}</span></p></li>`}).join('')||'<li class="it dim">这个范围里最近没有改过时间的。</li>'}</ul>
+ <h3>一年内的 ${y.length} 个节点，时间准到什么程度</h3><div class="dist">${LV5.map((t,i)=>`<span>${t}</span><i style="width:${Math.max(n[i]?3:0,n[i]/mx*100)}%"></i><b>${n[i]}</b>`).join('')}</div>
+ <h3>图上怎么看</h3><div class="kf"><span class="nd dec"><i class="m"></i></span><span>审批，哪天已经定了</span><span class="nd read"><i class="m"></i></span><span>数据读出</span><span class="nd adc"><i class="m"></i></span><span>FDA 专家会</span><span class="nd dec win"><i class="ln"></i></span><span>只知道一段时间，公司或监管机构说的</span><span class="nd dec win est"><i class="ln"></i></span><span>虚线是推算的，或只见于第三方日历</span></div>
+ <p class="dim" style="margin-top:10px;line-height:1.7">点任何一行，这里会写出日期的出处、原话和改过几次。</p>`}
+/* 画 */
+const cmp=(a,b)=>{const x=main(a),y=main(b);return(x?D(x.e):1e6)-(y?D(y.e):1e6)||(x&&y?D(x.s)-D(y.s):0)||(mine(b)-mine(a))};
+const zOf=r=>{const n=main(r);return n?(n.op?4:zone(Math.max(0,D(n.e)))):-1};
+function pool(){let a=B.rows;if(S.f)a=a.filter(match(S.f.id));if(S.mine)a=a.filter(mine);return a}
+function draw(){
+ if(!B)return;const ae=document.activeElement;if(ae&&ae.dataset&&ae.dataset.nt)return;
+ const all=pool(),k=kOf(),dated=all.filter(r=>main(r)),cnt=ZN.map((_,i)=>dated.filter(r=>zOf(r)===i).length);
+ ctl();
+ const bins=[[0,14,1],[15,31,1],[32,ZN[2][1],7],[ZN[2][1]+1,365,30.5],[366,1100,92]],hs=bins.map(([lo,hi,st],i)=>{const n=Math.max(1,Math.ceil((hi-lo+1)/st)),o=Array.from({length:n},()=>[0,0]);dated.forEach(r=>{if(zOf(r)!==i)return;const m=main(r),x=Math.min(n-1,Math.max(0,Math.floor((Math.max(0,D(m.e))-lo)/st)));o[x][m.k==='read'?1:0]++});return o}),top=Math.max(3,...hs.flat().map(x=>x[0]+x[1]));
+ const zd=i=>{const f=x=>(x.getUTCMonth()+1)+'-'+String(x.getUTCDate()).padStart(2,'0'),e=new Date(T+ZN[Math.min(i,3)][1]*DAY);return i===4?e.getUTCFullYear()+1+' 起':'到 '+(i===3?String(e.getUTCFullYear()).slice(2)+'-':'')+f(e)};
+ $('#hd').innerHTML=`<div class="g"><span></span><span class="cn">${S.mine?'我盯的 ':''}${all.filter(r=>main(r)||undat(r).length).length} 条管线</span><div class="mx" role="group" aria-label="时间段"><span class="cn">近 90 天</span>${ZN.map((z,i)=>`<button class="zn" data-z="${i}" aria-pressed="${S.z===i}" aria-label="${z[0]}，${cnt[i]} 条"><div class="h" aria-hidden="true">${hs[i].map(x=>`<i>${x[0]?`<b style="height:${x[0]/top*28}px"></b>`:''}${x[1]?`<b class="q" style="height:${x[1]/top*28}px"></b>`:''}</i>`).join('')}</div><span><strong>${z[0]}</strong><em>${cnt[i]}</em></span><small>${zd(i)}</small></button>`).join('')}</div></div>`;
+ let h='';const inz=a=>S.z==null?a:a.filter(r=>zOf(r)===S.z);
+ if(S.g==='time'){
+  ZN.forEach((z,i)=>{if(S.z!=null&&S.z!==i)return;const a=dated.filter(r=>zOf(r)===i).sort(cmp);if(!a.length){if(S.z===i||(!S.f&&!S.mine&&i<3))h+=`<div class="sec"><h2>${z[0]}</h2><span class="dim">没有登记${k==='dec'?'可能获批的':k==='read'?'数据读出的':''}管线</span></div>`;return}
+   const mi=a.filter(r=>r.ty==='min'&&main(r).k==='dec'&&!mine(r)),big=a.filter(r=>!mi.includes(r)),cap=i>=3&&!S.f&&!S.mine&&!unf.has('m'+i)?30:1e3;
+   h+=`<div class="sec"><h2>${z[0]}${k==='dec'?'可能获批':k==='read'?'会有数据':''}</h2><span class="dim">${a.length} 条</span></div>${big.slice(0,cap).map(rowH).join('')}${big.length>cap?`<button class="fold" data-uf="m${i}">还有 ${big.length-cap} 条，展开</button>`:''}${mi.length?`<button class="fold" data-uf="s${i}" aria-expanded="${unf.has('s'+i)}">${unf.has('s'+i)?'收起':'另有'} ${mi.length} 条是换剂型、低龄儿童或转完全批准</button>${unf.has('s'+i)?mi.map(rowH).join(''):''}`:''}`});
+  if(S.z==null){const nd=all.filter(r=>!main(r)&&undat(r).length&&k!=='read').sort((a,b)=>mine(b)-mine(a)||a.ar.localeCompare(b.ar));
+   if(nd.length)h+=`<div class="sec"><h2>已经在审，日期没公布</h2><span class="dim">${nd.length} 条，国内审批一般不公布日期</span></div>${nd.map(rowH).join('')}`;
+   const rc=all.filter(r=>{const p=lastR(r)[0];return p&&-D(p.date)<=30&&(k==='all'?!main(r):k==='dec'?p.k==='dec':p.k!=='dec')&&!(main(r))&&!undat(r).length}).sort((a,b)=>lastR(a)[0].date<lastR(b)[0].date?1:-1);
+   if(rc.length)h+=`<div class="sec"><h2>最近 30 天已有结果</h2><span class="dim">${rc.length} 条</span></div>${rc.map(rowH).join('')}`}
+  if(!h.includes('data-r='))h=empty()+h}
+ 
+ else{const live=inz(all.filter(r=>main(r)||(S.z==null&&(undat(r).length||lastR(r).length)))),m=new Map(),add=(k,r)=>{const a=m.get(k)||[];a.push(r);m.set(k,a)};live.forEach(r=>S.g==='co'?r.co.forEach(c=>(!S.f||!S.f.id.startsWith('co:')||c===S.f.id)&&add(c,r)):add(S.g==='tg'?'tg:'+r.tg:'ar:'+r.ar,r));
+  let gs=[...m].map(([k,a])=>[k,a.sort(cmp)]).sort((x,y)=>(S.g==='ar'?y[1].length-x[1].length:cmp(x[1][0],y[1][0])));const multi=S.f||S.g==='ar'?gs:gs.filter(g=>g[1].length>1),one=S.f||S.g==='ar'?[]:gs.filter(g=>g[1].length<2);if(S.g!=='ar')multi.sort((x,y)=>y[1].length-x[1].length||cmp(x[1][0],y[1][0]));
+  h+=multi.map(([k,a])=>{const on=multi.length===1||grp.has(k),n=k.startsWith('co:')?EN.get(k)[1].replace(/（.*/,''):k.slice(3),nx=main(a[0]);
+   return`<div class="g gr${on?' on':''}" data-g="${esc(k)}" role="button" tabindex="0" aria-expanded="${on}"><span class="ar">${on?'▾':'▸'}</span><div class="nm"><b>${esc(n)}</b><small>${a.length} 条管线${nx?'，最近：'+esc(when(nx)):''}</small></div><div class="mx"><span></span>${ZN.map((z,i)=>{const x=a.filter(r=>zOf(r)===i),d=x.filter(r=>main(r).k==='dec').length,q=x.length-d;return`<span class="ct" style="grid-column:${i+2}" ${x.length?`data-l="${z[0]}"`:''}>${d?`<i title="${d} 条审批"><span class="sw"></span>${d}</i>`:''}${q?`<i title="${q} 条数据读出"><span class="sw r"></span>${q}</i>`:''}</span>`}).join('')}</div></div>${on?`<div class="kids">${a.map(rowH).join('')}</div>`:''}`}).join('');
+  if(one.length){const s=[...new Set(one.map(g=>g[1][0]))].sort(cmp),on=unf.has('one');h+=`<button class="fold" data-uf="one" aria-expanded="${on}">${on?'收起':'另有'} ${one.length} ${S.g==='co'?'家公司':'个靶点'}各只有一条管线</button>${on?s.map(rowH).join(''):''}`}
+  if(!h)h=empty()}
+ if(S.mine&&LINES.some(l=>!l.off)&&LINES.every(l=>l.by==='claude'))h=`<p class="none" style="padding-block:16px 4px">这些是先替你挑的：肺癌、减重、TROP2 ADC 和 PD-1 类里有明确下一步的，加上马上要批的 anito-cel。不要的点 ★ 去掉，要加的在“全部”里点 ☆。</p>`+h;
+ $('#rows').innerHTML=h;panel();
+ $('#as').textContent=`数据到 ${B.asof}${NEWS.filter(okN).length?`，另收了 ${NEWS.filter(okN).length} 条新消息`:''}`}
+const empty=()=>`<p class="none">${S.mine&&!LINES.some(l=>!l.off)?'还没有盯任何管线。切到“全部”，点行首的 ☆ 就会收进来。':'这个范围里没有管线。'}${S.f||S.z!=null||S.mine?' <button class="lk" data-reset>看全部</button>':''}</p>`;
+function ctl(){const k=kOf(),nm=LINES.filter(l=>!l.off&&ROW.has(l.row)).length,b=(a,v,t,c,x='')=>`<button data-${a}="${v}" aria-pressed="${c}">${x}${t}</button>`,un=LINES.filter(l=>!l.off&&ROW.has(l.row)).reduce((a,l)=>a+unread(ROW.get(l.row)).length,0);
+ $('#ctl').innerHTML=`<span class="seg" role="group" aria-label="范围">${b('mine','',`全部`,!S.mine)}${b('mine','1',`★ 我盯的 ${nm}`,S.mine)}</span><span class="seg" role="group" aria-label="怎么排">${[['time','按时间'],['co','按公司'],['tg','按靶点'],['ar','按疾病']].map(x=>b('by',x[0],x[1],S.g===x[0])).join('')}</span><span class="seg" role="group" aria-label="看什么">${b('k','dec','获批',k==='dec','<span class="sw"></span>')}${b('k','read','数据读出',k==='read','<span class="sw r"></span>')}${b('k','all','都看',k==='all')}</span>${S.f?`<span class="chip">只看 ${esc(S.f.n)}<button data-unf aria-label="去掉">×</button></span>`:''}${sample&&nm?`<button class="btn" data-sweep ${busy?'disabled':''}>${busy?'<span class="wait">正在查</span>':'给盯的管线查新消息'}</button>`:''}${un?`<button class="btn" data-read>${un} 条新消息，标为看过</button>`:''}`}
+/* 存 */
+const strip=o=>{const c={...o};delete c.i;return JSON.parse(JSON.stringify(c))};
+if(matchMedia('(max-width:760px)').matches)$('#q').placeholder='找管线、提问、粘贴新闻';
+let nt;const FT=()=>`每条按最晚日期归到时间段；FDA 可能提前批，也可能延期。国内审批不公布日期，按受理日加近年真实先例用的天数推。没有日期的读出（${B.cut.undated} 项）和 2029 年以后才读出的（${B.cut.far} 项）没有列。`,note=t=>{$('#ft').textContent=t;clearTimeout(nt);nt=setTimeout(()=>{$('#ft').innerHTML=FT()},9000)};
+async function put(col,o){const a=col==='lines'?LINES:NEWS,j=a.findIndex(x=>x.i===o.i);j<0?a.push(o):a[j]=o;if(col==='news')weave();if(db)try{await db.doc(col+'/'+o.i).set(strip(o))}catch(e){note('没存上：'+(e.code||e.message))}else if(col==='lines')LS.s('lines2',LINES)}
+function star(i){const r=ROW.get(i),l=lineOf(r),t=new Date().toISOString();if(l)put('lines',{...l,off:!l.off,seen:t,by:'me'});else put('lines',{i:'r-'+i,row:i,o:r.o,k:'pipe',n:r.n+'｜'+r.ind,why:'',by:'me',at:t,seen:t});draw()}
+/* 查 */
+async function check(r){
+ busy=r.i;draw();const e=EN.get(r.o[0]),L=lineOf(r),kn=[...newsOf(r).slice(0,10).map(n=>`${n.d} ${n.t}`),...evR(r).filter(e=>e.past).slice(0,6).map(e=>`${e.date} ${e.t} ${e.rt||''}`)],fut=upc(r).concat(undat(r)).filter(e=>!e.up).slice(0,8);
+ const p=`今天是 ${ds(T)}。你在替一位医药行业研究者盯一条管线：${r.n}（别名 ${(e?.[2]||[]).slice(0,6).join('、')||'无'}），适应症 ${r.ind}，公司 ${cos(r)}。${L&&L.why?`他盯它的原因：${L.why}\n`:''}
+请联网查最近 30 天内这条管线的新进展：监管决定、审评延期、数据读出、递交、重要交易。优先公司公告、监管机构、SEC 或交易所文件。只写这个药的，同类药不写。
+已经知道的（不要重复）：
+${kn.join('\n')||'无'}
+登记的接下来事件（如果新进展就是其中一条的结果或改期，写它的 ev 编号）：
+${fut.map(e=>`${e.i} | ${e.t} | ${e.s?e.s+' 到 '+e.e:'日期没公布'}`).join('\n')||'无'}
+只输出一个 JSON 数组，最多 3 条，没有就输出 []。每条：{"d":"YYYY-MM-DD 公布日期","t":"不超过 26 字的中文标题，写清结果","x":"不超过 80 字的中文说明，数字照抄原文","u":"原文 https 链接","n":"来源名","ev":"对应的 ev 编号或空","r":"approved|crl|pos|neg|mixed|info|time 之一；只有延期或改时间才用 time","s":"r 为 time 时新的最早日期","e":"r 为 time 时新的最晚日期"}。查不到原文链接的不要写。不要写传闻和股价评论。`;
+ let n=0;try{const q=await sample.json(p,web?{webSearch:true,cache:false}:{cache:false}),lo=T-45*DAY,dd=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v:'';for(const z of Array.isArray(q)?q.slice(0,3):[]){if(!dd(z.d)||dt(z.d)>T+DAY||dt(z.d)<lo||!/^https:\/\//.test(z.u||'')||!z.t)continue;if(NEWS.some(y=>y.u===z.u&&y.row===r.i||key(y.t)===key(z.t)))continue;n++;await put('news',{i:'p'+Date.now().toString(36)+n,o:r.o,row:r.i,ev:fut.some(e=>e.i===z.ev)?z.ev:'',d:z.d,t:String(z.t).slice(0,60),x:String(z.x||'').slice(0,200),u:z.u,n:String(z.n||'').slice(0,60),r:RES[z.r]?z.r:'info',s:dd(z.s),e:dd(z.e),st:'claim',by:'page',at:new Date().toISOString()})}
+  const id='o-'+slug(r.o[0]),run={at:new Date().toISOString(),n};RUNS[id]=run;if(db)db.doc('runs/'+id).set(run).catch(()=>{});busy='';draw();return true}
+ catch(e){busy='';note({not_granted:'没有得到使用 Claude 的许可，查新消息先停用。',rate_limited:'查得太频繁了，过一会儿再试。',invalid_json:'这次没读懂查到的内容，再试一次。'}[e.code]||'这次没查成，稍后再试。');if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(e.code))sample=null;draw();return false}}
+async function sweep(max){const seen=new Set(),l=LINES.filter(l=>!l.off&&ROW.has(l.row)).map(l=>ROW.get(l.row)).sort((a,b)=>(runOf(a)?.at||'0')<(runOf(b)?.at||'0')?-1:1).filter(r=>!seen.has(r.o[0])&&seen.add(r.o[0])).slice(0,max);for(const r of l)if(!await check(r))return;note(`查完了 ${l.length} 条，先查最久没查的。再点一次接着查下一批。`)}
+/* 问、收 */
+const brief=e=>{const r=ROW.get(e.row);return`[e:${e.i}] ${r?r.n+'｜'+r.ind+'｜'+cos(r)+'｜'+r.tg+'｜':''}${e.t}：${e.past?`${e.date} ${RES[e.res]?.[1]||''} ${e.rt||''}`:`${when(e)}${e.est?'（推算或第三方日历）':e.bs&&e.bs[2]?'（'+e.bs[2]+'）':''}${e.bar?'；要过的线 '+e.bar:''}${e.say?'；'+e.say:''}`}`};
+async function askQ(q){
+ const ids=inText(q);let rs=ids.length?B.rows.filter(r=>ids.every(i=>match(i)(r))):[];if(!rs.length&&ids.length)rs=B.rows.filter(r=>ids.some(i=>match(i)(r)));if(!ids.length)rs=B.rows.filter(r=>(S.mine?mine(r):true)&&main(r)).sort(cmp).slice(0,60);
+ const ev=rs.sort(cmp).flatMap(r=>[...lastR(r).slice(0,1),...upc(r).slice(0,2),...undat(r).slice(0,1)]).slice(0,60),ns=NEWS.filter(n=>okN(n)&&(!ids.length||rs.some(r=>r.o.some(o=>(n.o||[]).includes(o))))).slice(0,20);
+ ANS={q,tx:'',src:[],go:1};showAns();
+ const p=`今天是 ${ds(T)}。回答一位医药行业研究者的问题：“${q}”\n\n他自己网站里的管线和催化剂（截至 ${B.asof}）：\n${ev.map(brief).join('\n')||'没有直接相关的'}\n\n之后盯到的新消息：\n${ns.map(n=>`${n.d} ${n.t}。${n.x||''}（${n.st==='claim'?'待核，':''}${n.n||''}）`).join('\n')||'无'}\n\n要求：用中文，先给结论，再给依据，全文不超过 6 句，不用列表和标题。提到上面某个事件时，在它后面原样带上编号，如 [e:avanzar-tl]。新消息比网站资料更新，两者不一致时以新消息为准。资料里没有的就说没有${web?'，需要时联网查，并说明是网上查到的':''}。不给买卖建议。`;
+ try{const o={onText:({text})=>{ANS&&ANS.q===q&&(ANS.tx=text,showAns())},cache:false};if(web)o.webSearch=true;const r=await sample(p,o);ANS={...ANS,tx:r.text,src:(r.sources||[]).slice(0,5),go:0}}catch(e){ANS={...ANS,go:0,tx:e.text||({not_granted:'没有得到使用 Claude 的许可，暂时不能提问。',rate_limited:'问得太频繁了，过一会儿再试。'}[e.code]||'这次没答上来，稍后再试。')}}
+ showAns()}
+function showAns(){if(!ANS){$('#ans').innerHTML='';return}const t=esc(ANS.tx).replace(/\[e:([a-z0-9-]+)\]/g,(m,i)=>LV.has(i)?`<button class="evb" data-ev="${i}">${esc(LV.get(i).t)}</button>`:'');
+ $('#ans').innerHTML=`<div class="ans"><p class="dim">${esc(ANS.q)}</p><p class="tx${ANS.go?' wait':''}">${t||'正在想…'}</p>${ANS.src.length?`<p class="dim">${ANS.src.map(s=>link(s.title,s.url)).join('　')}</p>`:''}${ANS.go?'':'<p><button class="lk" data-cl>收起</button></p>'}</div>`}
+async function file(tx){const ids=inText(tx),dr=ids.filter(i=>i.startsWith('drug')),rs=B.rows.filter(r=>r.o.some(o=>dr.includes(o))),ev=LIVE.filter(e=>!e.past&&!e.up&&e.row&&rs.some(r=>r.i===e.row)).slice(0,30);ANS={q:'归档一段文字',tx:'正在读这段文字…',src:[],go:1};showAns();
+ try{const z=await sample.json(`今天是 ${ds(T)}。从下面这段文字里抽出最重要的一条医药进展，只用文字里有的内容，不补不猜。\n\n文字：\n${tx.slice(0,6000)}\n\n可能对应的管线：\n${rs.slice(0,30).map(r=>`${r.i} | ${r.n} | ${r.ind}`).join('\n')||'无'}\n可能对应的已登记事件：\n${ev.map(e=>`${e.i} | ${e.t} | ${e.s||''} 到 ${e.e||''}`).join('\n')||'无'}\n\n只输出 JSON：{"d":"YYYY-MM-DD，文字里没有日期就写空","t":"不超过 26 字的中文标题","x":"不超过 80 字的说明，数字照抄","u":"文字里的 https 链接或空","n":"来源名或空","row":"对应的管线编号或空","ev":"对应的事件编号或空","r":"approved|crl|pos|neg|mixed|info|time"}`,{cache:false});
+  if(!z||!z.t)throw{};const v=ev.find(e=>e.i===z.ev),rw=v?v.row:rs.some(r=>r.i===z.row)?z.row:rs.length===1?rs[0].i:'',n={i:'f'+Date.now().toString(36),o:dr.slice(0,3),row:rw,ev:v?z.ev:'',d:/^\d{4}-\d\d-\d\d$/.test(z.d||'')&&dt(z.d)<=T+DAY?z.d:ds(T),t:String(z.t).slice(0,60),x:String(z.x||'').slice(0,200),u:/^https:\/\//.test(z.u||'')?z.u:'',n:String(z.n||'我粘贴的文字').slice(0,60),r:RES[z.r]?z.r:'info',st:'claim',by:'paste',at:new Date().toISOString()};
+  await put('news',n);const r=ROW.get(rw);ANS={q:'归档一段文字',tx:r?`收进了“${r.n} ${r.ind}”：${n.t}。现在标着“待核”，点开那一行可以采用。`:`记下了：${n.t}。但没认出它说的是哪条管线。`,src:[],go:0};if(r)goRow(r.i);else draw()}
+ catch(e){ANS={q:'归档一段文字',tx:'没读出一条明确的进展，换一段试试。',src:[],go:0}}showAns()}
+/* 入口 */
+const isQ=s=>/[?？]|什么|怎么|怎样|如何|为什么|哪|谁|吗|多少|会不会|能不能|是否|几个|比较|对比/.test(s);
+function pop(){const v=$('#q').value.trim(),p=$('#pop');if(!v||!B){p.hidden=true;return}const long=v.length>90||/https?:\/\//.test(v);hits=[];
+ if(long)hits.push({f:1});else{if(isQ(v)&&sample)hits.push({q:1});if(!isQ(v)){const f=find(v);f.forEach(h=>hits.push(h));const n=B.rows.filter(match('q:'+v)).length;if(n&&!(f.length===1&&CNT(f[0].id)>=n))hits.push({x:v,n})}if(!isQ(v)&&sample)hits.push({q:1})}
+ hi=Math.min(hi,Math.max(0,hits.length-1));p.innerHTML=hits.map((h,i)=>{const o=`<button role="option" data-h="${i}" aria-selected="${i===hi}">`;if(h.f)return`${o}<span><b>收进对应的管线</b><br><small>读这段文字，认出是哪个药、哪件事，存成一条待核的消息</small></span><small>回车</small></button>`;if(h.q)return`${o}<span><b>问 Claude：${esc(v)}</b></span><small>${web?'先查网站资料，不够再联网':'只用网站资料'}</small></button>`;if(h.x)return`${o}<span><b>名字里带“${esc(v)}”的管线</b></span><small>${h.n} 条</small></button>`;const e=EN.get(h.id),k=h.id.split(':')[0],n=CNT(h.id);return`${o}<span><b>${esc(e[1])}</b> <small>${KIND[k]}${key(h.t)!==key(e[1])?'，又叫 '+esc(h.t):''}</small></span><small>${n?n+' 条管线':'没有登记的管线'}</small></button>`}).join('');
+ p.hidden=!hits.length;if(!hits.length&&v.length>1){p.hidden=false;p.innerHTML='<p style="padding:12px 16px" class="dim">没找到。换个叫法试试，中英文名、代号、股票代码都行。</p>'}}
+function filt(id,n){S.f={id,n:n||(EN.get(id)?EN.get(id)[1].replace(/（.*/,''):id.slice(id.indexOf(':')+1))};S.z=null;open='';S.mine=false;const k=id.split(':')[0];S.g=k==='co'?'co':k==='tg'||k==='cls'||k==='tgt'?'tg':'time';draw();scrollTo({top:0})}
+function goRow(i,e){const r=ROW.get(i);if(!r)return;open=i;sel=e||'';if(!document.querySelector(`[data-r="${CSS.escape(i)}"]`)||!pool().includes(r)){S.f={id:r.o[0],n:r.n};S.g='time';S.z=null;S.mine=false}draw();document.querySelector(`[data-r="${CSS.escape(i)}"]`)?.scrollIntoView({block:'center'})}
+function go(i){const h=hits[i],v=$('#q').value.trim();if(!h)return;$('#q').value='';grow();$('#pop').hidden=true;$('#q').blur();if(h.f)return sample?file(v):note('归档要用到 Claude，这里暂时用不了。');if(h.q)return askQ(v);if(h.x)return filt('q:'+h.x,'“'+h.x+'”');filt(h.id)}
+const grow=()=>{const q=$('#q');q.style.height='auto';q.style.height=Math.min(180,q.scrollHeight+3)+'px'},save=()=>LS.s('view',{g:S.g,mine:S.mine,ks:S.ks});
+$('#q').addEventListener('input',()=>{hi=0;grow();pop()});$('#q').addEventListener('focus',pop);
+$('#q').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(hits.length){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;pop()}}else if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();go(hi)}else if(e.key==='Escape'){$('#pop').hidden=true;$('#q').blur()}});
+function toggle(i,e){open=open===i&&!e?'':i;sel=open?e||'':'';const r=ROW.get(i);if(open)$('#side').scrollTop=0;if(open&&unread(r).length)setTimeout(()=>{const l=lineOf(r);if(l)put('lines',{...l,seen:new Date().toISOString()})},4000);draw()}
+document.addEventListener('click',ev=>{const t=ev.target,d=s=>t.closest(`[data-${s}]`);let n;
+ if(!t.closest('.ask'))$('#pop').hidden=true;
+ if(n=d('h'))return go(+n.dataset.h);if(n=d('st'))return star(n.dataset.st);
+ if(n=d('z')){const z=+n.dataset.z;S.z=S.z===z?null:z;return draw()}if(n=d('mine')){S.mine=!!n.dataset.mine;save();return draw()}if(n=d('by')){S.g=n.dataset.by;if(S.f&&S.g!=='time'&&S.f.id.startsWith('co:')!==(S.g==='co'))0;open='';save();return draw()}if(n=d('k')){S.ks={...S.ks,[S.g]:n.dataset.k};save();return draw()}
+ if(d('unf')){S.f=null;return draw()}if(d('reset')){S.f=null;S.z=null;S.mine=false;return draw()}if(n=d('uf')){const k=n.dataset.uf;unf.has(k)?unf.delete(k):unf.add(k);return draw()}
+ if(n=d('f'))return filt(n.dataset.f);if(n=d('chk'))return check(ROW.get(n.dataset.chk));if(d('sweep'))return sweep(6);
+ if(d('read')){const s=new Date().toISOString();LINES.filter(l=>ROW.has(l.row)&&unread(ROW.get(l.row)).length).forEach(l=>put('lines',{...l,seen:s}));return draw()}
+ if(n=d('ok')||d('no')){const i=n.dataset.ok||n.dataset.no,z=NEWS.find(x=>x.i===i);return z&&put('news',{...z,st:n.dataset.ok?'ok':'no'}),draw()}
+ if(n=d('a')){const i=n.dataset.a,v=n.dataset.v;A[i]===v?delete A[i]:A[i]=v;return draw()}
+ if(n=d('ev')){const e=LV.get(n.dataset.ev);return e&&(e.row?goRow(e.row,e.i):e.o[0]&&filt(e.o[0]))}if(d('cl')){ANS=null;return showAns()}
+ if(n=d('sel')){sel=n.dataset.sel;$('#side').scrollTop=0;return draw()}if(d('shut')){open='';sel='';return draw()}if(t.closest('a,textarea,.side'))return;if(n=d('nd')){const w=t.closest('[data-r]');return toggle(w.dataset.r,n.dataset.nd)}if(n=d('g')){const k=n.dataset.g;grp.has(k)?grp.delete(k):grp.add(k);return draw()}if(n=d('r'))toggle(n.dataset.r)});
+document.addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('.r,.gr');if(n===e.target&&n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();n.dataset.r?toggle(n.dataset.r):n.click()}else if(n&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&!/TEXTAREA/.test(e.target.tagName)){e.preventDefault();const a=[...document.querySelectorAll('.r,.gr')].filter(x=>!x.closest('.side')),j=a.indexOf(n)+(e.key==='ArrowDown'?1:-1);a[j]&&a[j].focus()}else if(e.key==='Escape'&&open&&e.target.id!=='q'){open='';sel='';draw()}else if(e.key==='/'&&!/TEXTAREA|INPUT/.test(e.target.tagName)){e.preventDefault();$('#q').focus()}});
+document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.nt;if(i){const L=lineOf(ROW.get(i));if(L)put('lines',{...L,why:e.target.value.slice(0,1200)})}});
+/* 开场 */
+async function boot(){
+ const r=await fetch('base.json');if(!r.ok)throw 0;B=await r.json();for(const e of B.ents)EN.set(e[0],e);for(const g of B.tgs)EN.set('tg:'+g,['tg:'+g,g,[],'',[],{}]);for(const a of new Set(B.rows.map(r=>r.ar)))EN.set('ar:'+a,['ar:'+a,a,[],'',[],{}]);for(const r of B.rows)ROW.set(r.i,r);
+ const TM={glp1r:'GLP-1 家族',trop2:'TROP2 ADC',ctla4:'CTLA-4',kras:'KRAS G12C',alk:'ALK',ros1:'ROS1',ttr:'TTR',vegf:'VEGF',lpa:'Lp(a)',psma:'PSMA',pcsk9:'PCSK9',apoc3:'APOC3',hbv_rna:'HBV RNA'},dup=new Set();for(const e of EN.values())for(const a of[e[1],...e[2]]){const k=key(a),v=e[0].split(':'),m=v[0]==='cls'?CLS[v[1]]?.length===1&&CLS[v[1]][0]:v[0]==='tgt'&&TM[v[1]],id=m&&EN.has('tg:'+m)?'tg:'+m:e[0];if(k&&!dup.has(k+id)){dup.add(k+id);AL.push([k,id,a])}}ALS=[...AL].sort((a,b)=>b[0].length-a[0].length||RK[a[1].split(':')[0]]-RK[b[1].split(':')[0]]);for(const e of B.ents)SL.set(slug(e[0]),e[0]);
+ weave();$('#ft').innerHTML=FT();const local=LS.g('lines2');if(local)LINES=local;draw();
+ const c=window.claude;if(!c||!c.use){ready=true;return}
+ c.use('sample').then(async s=>{sample=s;if(s){const l=await s.limits().catch(()=>null);web=!!(l&&l.webSearch)}draw()});
+ db=await c.use('db');ready=true;if(!db){note('现在连不上存储，盯住的管线只会留在这台设备上。');return}
+ const tm=setTimeout(()=>note('存储还没有回应，先显示网站已有的数据。'),10000),sub=(c,f)=>db.collection(c).onSnapshot(s=>{clearTimeout(tm);f(s.docs.map(d=>({i:d.id,...d.data()})));draw()},()=>{clearTimeout(tm);note('存储断开了，刷新页面可以重连。')});
+ sub('lines',a=>LINES=a.filter(l=>l.row));sub('news',a=>{NEWS=a;weave()});sub('runs',a=>{RUNS={};a.forEach(x=>RUNS[x.i]=x)})}
+function route(){const m=/^(w|r)-(.+)$/.exec(location.hash.slice(1));if(!m||!B)return;if(m[1]==='r'&&ROW.has(m[2]))goRow(m[2]);else if(SL.has(m[2]))filt(SL.get(m[2]))}
+addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&nowD()!==T){T=nowD();draw()}});
+boot().then(route).catch(()=>{$('#as').textContent='数据没有载入，刷新页面再试。'});
+}
+</script>

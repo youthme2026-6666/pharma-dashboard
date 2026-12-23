@@ -15,6 +15,7 @@
     python3 cat.py pull-pyramid clinical.html index.html   用金字塔新发布的页面刷新快照
     python3 cat.py pull-dashboard ../pharma-dashboard       复制财务看板各公司的事件文件
     python3 cat.py pull-funding ../pharma-dashboard/agent/funding/out/funding.json
+    python3 cat.py pull-timing ../agent/timing/out/timing.json   # 时间线索：SEC 文件原话、EMA、FDA、国内受理
                                     用资金层的新输出刷新快照（现金跑道、融资、市值）
 
 数据：data/curated.json（人工核对）、data/_pyramid_*.json（疾病金字塔快照）、
@@ -176,6 +177,9 @@ class Ctx:
         self.guidance, self.drug_names = g.get("rows") or [], g.get("names") or {}
         # 按药名在 ClinicalTrials.gov 找到的 III 期试验（cat.py discover ctgov，在能联网的工作流里跑）
         self.discovered = load("data/_ctgov_discover.json") if os.path.exists(D("data/_ctgov_discover.json")) else {}
+        self.board = load("config/board.json")          # 适应症短名、领域、靶点短名的归类表
+        # 时间线索快照（同仓库 agent/timing：SEC 文件里“预计何时”的原话、国内受理到批准的推算、EMA / FDA 官方记录）
+        self.timing = load("data/_timing.json") if os.path.exists(D("data/_timing.json")) else {}
 
         # 公司 → 股票
         self.co2t = {}
@@ -539,6 +543,9 @@ def curated_to_event(cx, c):
         e.update(s=None, e=None, p="O")
     if c.get("disclosed"):
         e["disc"] = c["disclosed"]
+    for k1 in ("ind", "ty", "acc", "cnk", "asof"):  # 适应症短名、审批类型（new / ext / min）、国内受理日、国内审评类别、这个日期是哪天核对的
+        if c.get(k1):
+            e[k1] = c[k1]
     oc = c.get("outcome")
     if oc:
         e["res"] = oc.get("res")
@@ -826,7 +833,8 @@ def attach_precedents(cx, ev):
                 continue
             cand_ids = {x["id"] for x in e.get("cand", [])}
             cand_groups = {gkey(ev[x]) for x in cand_ids}
-            if pid not in cand_ids and gkey(pe) not in cand_groups:
+            # 候选只给待揭晓的事件算；事件揭晓后没有候选，判断是揭晓前做的、当时已核对过，不再比
+            if "cand" in e and pid not in cand_ids and gkey(pe) not in cand_groups:
                 cx.issue("warn", key, "先例 %s 不在确定性候选里（模型越界挑选，请人工确认）" % l["p"])
             texts += [pe.get("title") or "", pe.get("rt") or "", json.dumps(pe.get("eps") or [], ensure_ascii=False), pe.get("tn") or "", pe.get("pop") or ""]
             for sib in ev.values():  # 同一试验的其它结果（如 OS 更新）里的数字也算
@@ -1034,6 +1042,382 @@ def apply_registry(cx, ev, snap=None):
         e["status"] = status_of(cx, e)
         n += 1
     return n
+
+
+# ---------- 时间线索：把“什么时候”尽量说准（agent/timing 每天读 SEC 文件全文、EMA、FDA、国内受理公告） ----------
+# 疾病 → 原话里会出现的英文写法（config/dis_words.json）。只用来判断“这句话说的是不是同一个适应证”，认不出就不算同一个。
+_DW = load("config/dis_words.json")
+DIS_ZH, IND_KEY = _DW["zh"], _DW["key"]
+_DIS_RX = {k: re.compile(r"\b(?:%s)" % v, re.I) for k, v in _DW["en"].items()}
+TM_KIND = {"decision": ("decision",), "readout": ("readout", "interim"), "filing": ("filing",), "adcom": ("adcom",)}
+TM_NAME = {"decision": "监管决定", "readout": "数据读出", "filing": "递交上市申请", "adcom": "FDA 专家会"}
+REG_ZH = {"us": "FDA", "eu": "欧盟", "cn": "中国", "jp": "日本"}
+
+
+def _tn(s):
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"（.*?）|\(.*?\)|\b(?:SQ|NSQ)\b", "", s or "").lower())
+
+
+def ev_dis(e):
+    """事件的适应证键：事件自带的疾病，没有就从适应症短名、标题里认。"""
+    if e.get("dis"):
+        return {e["dis"]}
+    t = (e.get("ind") or "") + (e.get("title") or "")
+    got = {k for k, w in IND_KEY if w in t}
+    return got or {k for k, rx in _DIS_RX.items() if rx.search(t)}
+
+
+def _days(a, b):
+    return (b - a).days if a and b else 9999
+
+
+def _hist_add(e, asof, s, t, p, by, u, basis="company"):
+    e.setdefault("hist", [])
+    if not any(h.get("s") == iso(s) and h.get("e") == iso(t) and h.get("a") == asof for h in e["hist"]):
+        e["hist"].append({"a": asof, "early": False, "s": iso(s), "e": iso(t), "p": p, "by": by, "src": u, "b": basis})
+        e["hist"].sort(key=lambda h: h["a"])
+
+
+def _tm_src(e, g):
+    n = "%s（%s）" % (g.get("form") or "公司文件", g.get("filed"))
+    if not any(x.get("u") == g["u"] for x in e.get("src") or []):
+        e["src"] = [{"u": g["u"], "n": n, "q": (g.get("quote") or "")[:300]}] + list(e.get("src") or [])
+
+
+def bounds2(win):
+    a, b, _ = parse_win(win)
+    return a, b
+
+
+def tm_match(ev, g, idx):
+    """一组时间说法 → 对应的待揭晓事件。返回 (事件, 原因)；对不准时事件为 None。"""
+    c = [e for e in idx.get(g["drug"], []) if e["kind"] in TM_KIND[g["kind"]] and not e.get("past") and (not g.get("reg") or not e.get("region") or e["region"] == g["reg"])]
+    if not c:
+        return None, "没有对应的事件"
+    if g.get("hard") and g["s"] == g["e"]:                       # 写死的目标日：日期一样的就是同一件事；只有一个时间窗装得下它的，也是
+        for test in (lambda e: e.get("s") == e.get("e") == d(g["s"]), lambda e: e.get("s") and e.get("e") and e["s"] <= d(g["s"]) <= e["e"]):
+            hit = [e for e in c if test(e)]
+            if len(hit) == 1:
+                return hit[0], ""
+    if g.get("trial"):
+        same = [e for e in c if e.get("tn") and _tn(e["tn"]) == _tn(g["trial"])]
+        if len(same) == 1:
+            return same[0], ""
+        if len(same) > 1:                                          # 同一试验分鳞癌、非鳞癌两个队列
+            q = g.get("quote") or ""
+            nsq = bool(re.search(r"non-?\s?squamous", q, re.I))
+            sq = bool(re.search(r"(?<!non-)(?<!non )(?<!non)squamous", q, re.I))
+            co = [e for e in same if re.search(r"\bNSQ\b" if nsq else r"\bSQ\b", e["tn"])] if nsq != sq else []
+            if len(co) == 1:
+                return co[0], ""
+            return None, "同一试验有几个待揭晓"
+        c = [e for e in c if not e.get("tn")]
+        if not c:
+            return None, "试验对不上"
+    said = {k for k, rx in _DIS_RX.items() if rx.search((g.get("quote") or "") + " " + (g.get("ctx") or ""))}
+    if said:
+        hit = [e for e in c if ev_dis(e) & said]
+        if len(hit) == 1:
+            return hit[0], ""
+        if hit:
+            return None, "同一适应证有几个待揭晓"
+        c = [e for e in c if not ev_dis(e)]
+        if not c:
+            return None, "适应证对不上"
+    if len(c) == 1 and (g.get("hard") or g.get("reg") or len([e for e in idx.get(g["drug"], []) if not e.get("past")]) == 1):
+        return c[0], ""
+    return None, "这个药有几个待揭晓，原话没写是哪个"
+
+
+def apply_timing(cx, ev, tm=None):
+    """用公司文件里的原话、官方记录和国内受理日，把待揭晓事件的时间收窄、改期或确认。
+    规矩：只用对得准的（同一个药、同一类事，试验名或适应证也对得上，或者只有这一个待揭晓）；带“可能”“如果”的不拿来改；
+    对不准的、互相矛盾的、像是已经有结果的，全部列进 dist/timing_todo.md 由维护会话去查，不自动改。"""
+    tm = cx.timing if tm is None else tm
+    cx.tm = {"todo": [], "log": []}
+    if not tm:
+        return
+    T, todo, log = cx.today, cx.tm["todo"], cx.tm["log"]
+    covered = {i for c in cx.cur["events"] for i in c.get("covers") or []}        # 人工事件已经写明取代的，不再自动生成
+    idx = {}
+    for e in ev.values():
+        if e.get("drug"):
+            idx.setdefault(e["drug"], []).append(e)
+
+    def nm(i):
+        return (cx.drugs.get(i) or {}).get("name") or i
+
+    ZH = {"approved": "批准", "crl": "拒批"}
+    done = [(x["drug"], x["filed"], x.get("reg") or "us", ZH[x["what"]], x["u"], x["quote"]) for x in tm.get("outcome") or [] if x["what"] in ZH]
+    done += [(x["drug"], x["d"], "us", "批准", "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=" + re.sub(r"\D", "", x.get("app") or ""), "openFDA：" + "、".join(x.get("names") or [])) for x in tm.get("fda") or []]
+
+    # 1) 公司原话
+    for g in tm.get("st") or []:
+        if g["kind"] not in TM_KIND or g["drug"] not in cx.drugs or d(g["e"]) < T:
+            continue
+        a, b = d(g["s"]), d(g["e"])
+        said = "%s 原话“%s”" % (g.get("form") or "", g["said"])
+        # 待揭晓里正好有同一天的目标日：就是它，别的适应证有没有结果都不影响
+        exact = g.get("hard") and g["s"] == g["e"] and any(not p.get("past") and p["kind"] == "decision" and p.get("s") and p.get("e") and p["s"] <= a <= p["e"] for p in idx.get(g["drug"], []))
+        # 说这话之后同一类事已经有结果了：旧话，不用
+        if not exact and any(p.get("past") and p["kind"] in TM_KIND[g["kind"]] and p.get("s") and iso(p["s"]) >= g["filed"] and (not g.get("reg") or not p.get("region") or p["region"] == g["reg"])
+               and (not g.get("trial") or not p.get("tn") or _tn(p["tn"]) == _tn(g["trial"])) for p in idx.get(g["drug"], [])):
+            log.append(("past", g["drug"], "", g["win"]))
+            continue
+        dn = next((x for x in done if x[0] == g["drug"] and x[1] > g["filed"] and x[2] == (g.get("reg") or "us")), None) if g["kind"] == "decision" and not exact else None
+        if dn:                                                   # 说了目标日之后，又有文件写着已经批了 / 被拒了：提醒去核对，不当待揭晓
+            if not any(p.get("past") and p["kind"] == "decision" and p.get("s") and abs(_days(p["s"], d(dn[1]))) <= 60 for p in idx.get(g["drug"], [])):
+                todo.append({"t": "可能已有结果", "why": "%s 的文件写已%s" % (dn[1], dn[3]), "id": None, "drug": nm(g["drug"]), "kind": "decision", "win": g["win"], "filed": g["filed"], "u": dn[4], "q": dn[5][:300]})
+            continue
+        e, why = tm_match(ev, g, idx)
+        rec = {"drug": g["drug"], "kind": g["kind"], "win": g["win"], "said": g["said"], "filed": g["filed"], "form": g.get("form"), "u": g["u"], "q": (g.get("quote") or "")[:300]}
+        if e is None:
+            ds = [g["dis"]] if g.get("dis") else []
+            if g.get("hard") or g["kind"] == "adcom" or (g.get("prose") and not g.get("hedge") and not g.get("vague") and g.get("carry", 0) == 0 and _days(a, b) <= 185 and (g.get("trial") or ds)):
+                dup = _has_upcoming(ev, g["drug"], TM_KIND[g["kind"]], a, b)
+                if not dup:
+                    zh = "、".join(DIS_ZH.get(k) or cx.cln["dis"].get(k, {}).get("name") or k for k in ds[:2])
+                    eid = "tm.%s.%s.%s" % (g["drug"], g["kind"], hashlib.md5(("%s|%s|%s" % (g["win"], g.get("reg"), g.get("trial"))).encode()).hexdigest()[:6])
+                    if eid in covered:
+                        continue
+                    lab = g.get("trial") or zh
+                    ev[eid] = {"id": eid, "kind": g["kind"], "drug": g["drug"], "region": g.get("reg"), "tn": g.get("trial"), "dis": ds[0] if len(ds) == 1 and ds[0] in cx.cln["dis"] else None,
+                               "title": "%s %s%s%s" % (nm(g["drug"]), (REG_ZH.get(g.get("reg")) or "") + " " if g["kind"] == "decision" and g.get("reg") else "", {"decision": "决定", "readout": "读出"}.get(g["kind"], TM_NAME[g["kind"]]), "（%s）" % lab if lab else ""),
+                               "ind": zh or None, "s": a, "e": b, "p": prec_of_span(a, b) if a != b else "D", "basis": "official" if g.get("hard") else "company", "grade": "B", "from": "timing", "past": False, "w": 2,
+                               "note": "公司%s（%s 申报），程序从文件正文里抄出" % (said, g["filed"]), "tm": dict(rec, act="new"), "src": []}
+                    if a == b:
+                        ev[eid]["date"] = iso(a)
+                    _tm_src(ev[eid], g)
+                    idx.setdefault(g["drug"], []).append(ev[eid])
+                    log.append(("new", eid, "", g["win"]))
+                    continue
+            todo.append({"t": "对不上", "why": why, "drug": nm(g["drug"]), **{k: rec[k] for k in ("kind", "win", "filed", "u", "q")}})
+            continue
+        s0, e0 = e.get("s"), e.get("e")
+        was = fmt_span(s0, e0)
+        last = max([h["a"] for h in e.get("hist") or []] + [e.get("asof") or ""])
+        soft = not g.get("hard") and (g.get("hedge") or g.get("vague") or not g.get("prose", True) or g.get("carry", 0) > 1)
+        alt = [bounds2(w) for w in g.get("alts") or []]           # 同一批文件里对同一类事的别的说法
+        if not s0:
+            act = "hold" if soft else "set"
+        elif a == s0 and b == e0:
+            act = "confirm"
+        elif s0 == e0 and e.get("basis") == "official" and not g.get("hard"):
+            act = "confirm" if a <= s0 <= b else "hold"          # 已经有目标日了，笼统的说法不改它
+        elif a >= s0 and e0 and b <= e0 or e0 is None and a >= s0:
+            act = "hold" if soft else "narrow"
+        elif e0 and e.get("basis") in ("registry", "history") and not soft and a <= e0 and b >= s0 and not (a <= s0 and e0 <= b) and _days(a, b) <= 185:
+            act = "move"                                         # 登记推算的有一截落在公司说的时间外面：听公司的
+        elif e0 and a <= e0 and b >= s0 and _days(a, b) >= _days(s0, e0):
+            act = "confirm"                                      # 新说法更宽、包得住原来的
+        elif s0 and any(x <= (e0 or x) and y >= s0 for x, y in alt):
+            act = "confirm"                                      # 同一批文件里另一句和现在的对得上：说的是两件事，不改
+        elif g["filed"] <= last[:10]:
+            act = "old"                                          # 文件比已知的最近一次改期还早
+        else:
+            act = "hold" if soft or _days(a, b) > 185 or (s0 == e0 and e.get("from") == "curated" and not last and not g.get("hard")) else "move"
+        rec.update(act=act, was=was)
+        if act in ("set", "narrow", "move"):
+            if s0:
+                _hist_add(e, last[:10] or (g.get("hist") or [{}])[-1].get("filed") or e.get("asof") or g["filed"], s0, e0, e.get("p"), "原来的时间窗", (e.get("src") or [{}])[0].get("u"), e.get("basis"))
+            _hist_add(e, g["filed"], a, b, "D" if a == b else prec_of_span(a, b), "公司 %s" % said, g["u"])
+            e.update(s=a, e=b, p="D" if a == b else prec_of_span(a, b), basis="official" if g.get("hard") else "company", grade="A" if e.get("grade") == "A" or g.get("hard") else "B")
+            e.pop("date", None)
+            if a == b:
+                e["date"] = iso(a)
+            _tm_src(e, g)
+            log.append((act, e["id"], was, g["win"]))
+        elif act == "confirm":
+            # 公司说的只在和现在一样细、或更细时才算“公司给的时间”；公司只说到年，登记推算到季度的，仍算推算
+            if e.get("grade") == "C" and e0 and _days(a, b) <= _days(s0, e0) * 1.5 + 1:
+                e["grade"] = "B"
+                e["basis"] = "official" if g.get("hard") else "company"
+            _tm_src(e, g)
+            log.append((act, e["id"], was, g["win"]))
+        elif act == "hold":
+            todo.append({"t": "要人看", "why": "带“可能 / 如果”或上下文不够确定", "id": e.get("cid") or e["id"], "was": was, "drug": nm(g["drug"]), **{k: rec[k] for k in ("kind", "win", "filed", "u", "q")}})
+        if act == "old" and g.get("hard") and a == b and s0 and a < s0:
+            _hist_add(e, g["filed"], a, b, "D", "公司 %s" % said, g["u"], "official")      # 旧文件里的目标日比现在早：说明推迟过，记进预告史
+        if act != "old":
+            cur = e.get("tm")
+            rec["pr"] = bool(g.get("prose", True))
+            rank = lambda r: (r.get("act") in ("set", "narrow", "move"), r.get("act") == "confirm", bool(r.get("pr")), r["filed"])      # 同样是确认：成句的话优先于幻灯片，再看新旧
+            if not cur or rank(rec) >= rank(cur):
+                e["tm"] = rec
+
+    # 2) EMA：评审会给了正面意见的，欧盟委员会 67 天内决定；已经决定的直接记结果（官方总表）
+    for x in tm.get("ema") or []:
+        if x["drug"] not in cx.drugs:
+            continue
+        near = [e for e in idx.get(x["drug"], []) if e["kind"] == "decision" and e.get("region") == "eu"]
+        src = {"u": x.get("u") or "https://www.ema.europa.eu/en/medicines/download-medicine-data", "n": "EMA 药品总表（%s）" % (x.get("n") or "")}
+        done = x.get("ma")
+        if x.get("due") and d(x["due"]) < T:                         # 期限过了，总表还没更新（总表常比委员会决定晚两三周）
+            if not any(e.get("past") and e.get("s") and e["s"] >= d(x["op"]) for e in near):
+                todo.append({"t": "可能已有结果", "why": "欧盟委员会 67 天期限 %s 已过，EMA 总表还没更新" % x["due"], "id": None, "drug": nm(x["drug"]), "kind": "decision", "win": "", "filed": x["op"], "u": src["u"], "q": "%s（%s）" % (x.get("n"), (x.get("ind") or "")[:160])})
+        elif x.get("due"):
+            pend = [e for e in near if not e.get("past")]
+            a, b = max(T, d(x["op"])), max(T, d(x["due"]))
+            if len(pend) == 1:
+                pend[0].update(s=a, e=b, p="D" if a == b else prec_of_span(a, b), note="CHMP %s 给了正面意见；欧盟委员会一般在 67 天内（%s 前）决定" % (x["op"], x["due"]))
+                pend[0].pop("date", None)
+                pend[0]["src"] = [src] + [q for q in pend[0].get("src") or [] if q.get("u") != src["u"]]
+            elif not pend and not [e for e in near if e.get("past") and e.get("s") and _days(d(x["op"]), e["s"]) >= 0]:
+                eid = "ema.%s.%s" % (x["drug"], x["op"])
+                ev[eid] = {"id": eid, "kind": "decision", "region": "eu", "drug": x["drug"], "title": "%s 欧盟决定" % nm(x["drug"]), "s": a, "e": b, "p": prec_of_span(a, b) if a != b else "D", "basis": "rule", "grade": "C", "from": "timing",
+                           "past": False, "w": 2, "note": "CHMP %s 给了正面意见；欧盟委员会一般在 67 天内（%s 前）决定。适应证：%s" % (x["op"], x["due"], (x.get("ind") or "")[:160]), "src": [src]}
+                idx.setdefault(x["drug"], []).append(ev[eid])
+                log.append(("new", eid, "", x["due"]))
+        elif done and _days(d(done), T) <= 120:
+            pend = [e for e in near if not e.get("past") and (not e.get("s") or e["s"] <= d(done) + dt.timedelta(days=100))]
+            if len(pend) == 1:
+                pend[0].update(past=True, res="approved", rt="欧盟委员会批准（%s）" % (x.get("n") or ""), s=d(done), e=d(done), p="D", date=done, basis="official", grade="A")
+                pend[0]["src"] = [src] + list(pend[0].get("src") or [])
+                log.append(("done", pend[0]["id"], "", done))
+
+    # 3) 国内：受理日 + 真实先例的天数
+    m = tm.get("cn_model") or {}
+    KN = {"new": "新药首次申请", "ext": "增加适应症", "pri": "优先审评"}
+    bydrug = {}
+    for x in tm.get("cn") or []:
+        if x.get("drug") in cx.drugs and not x.get("late"):
+            bydrug.setdefault(x["drug"], []).append(x)
+        elif x.get("drug") in cx.drugs:
+            todo.append({"t": "国内审批超过八成先例", "why": "受理 %s，已经比八成先例都久：可能已经批了、在补资料，或撤回了" % x["acc"], "drug": nm(x["drug"]), "kind": "decision", "win": "", "filed": x["acc"], "u": x["u"], "q": x["t"]})
+
+    def cn_note(x):
+        s = m.get(x["kind"]) or {}
+        like = "%s，近年 %d 个先例" % (KN[x["kind"]], s.get("n") or 0) if not s.get("as") else "%s，这类先例太少，借用%s的 %d 个先例" % (KN[x["kind"]], {"ext": "增加适应症"}.get(s["as"], "各类申请"), s.get("n") or 0)
+        return "%s 受理。%s：中间六成从受理到批准用了 %s–%s 天（中位 %s）" % (x["acc"], like, s.get("p20"), s.get("p80"), s.get("p50"))
+    for e in list(ev.values()):
+        if e["kind"] != "decision" or e.get("region") != "cn" or e.get("past") or (e.get("s") and e.get("basis") in ("company", "official")):
+            continue
+        xs = bydrug.get(e.get("drug")) or []
+        x = next((x for x in xs if e.get("acc") and abs(_days(d(x["acc"]), d(e["acc"]))) <= 21), None) or (xs[0] if len(xs) == 1 and not e.get("acc") else None)
+        if not x and e.get("acc") and m.get(e.get("cnk") or "new"):
+            q = m[e.get("cnk") or "new"]
+            lo, hi = (d(e["acc"]) + dt.timedelta(days=q[k]) for k in ("p20", "p80"))
+            if hi >= T:
+                x = {"acc": e["acc"], "kind": e.get("cnk") or "new", "s": iso(max(lo, T)), "e": iso(hi), "u": None}
+        if x:
+            a, b = d(x["s"]), d(x["e"])
+            e.update(s=a, e=b, p=prec_of_span(a, b), basis="rule", grade="C", note="；".join(q for q in (e.get("note"), cn_note(x)) if q))
+            if x.get("u"):
+                e["src"] = list(e.get("src") or []) + [{"u": x["u"], "n": "受理公告（%s）" % x["acc"]}]
+                x["used"] = True
+            log.append(("cn", e["id"], "", "%s~%s" % (x["s"], x["e"])))
+    for xs in bydrug.values():
+        for x in xs:
+            if x.pop("used", None) or any(e["kind"] == "decision" and e.get("region") == "cn" and e.get("acc") and abs(_days(d(x["acc"]), d(e["acc"]))) <= 21 for e in idx.get(x["drug"], [])):
+                continue
+            eid = "cn.%s.%s" % (x["drug"], x["acc"])
+            if eid in covered:
+                continue
+            a, b = d(x["s"]), d(x["e"])
+            t = re.search(r"治疗(.{2,18}?)(?:的?新药|的?新增|的?上市|适应症|上市许可|$)|用于(?:治疗)?(.{2,18}?)的", x["t"])
+            ind = next((g for g in (t.groups() if t else ()) if g), None)
+            tk = next((t for t in cx.tickers.values() if t.get("dash") == x.get("co")), {})
+            first = (cx.drugs[x["drug"]].get("cos") or [None])[0]
+            who = tk.get("name") if first and first not in (tk.get("pyr") or []) else ""      # 不是原研公司的（合作方、仿制药）标明是谁的申请
+            ev[eid] = {"id": eid, "kind": "decision", "region": "cn", "drug": x["drug"], "ind": ind, "title": "%s%s 中国审批（%s）" % (nm(x["drug"]), "（%s）" % who if who else "", ind or "%s 受理" % x["acc"]), "acc": x["acc"], "s": a, "e": b, "p": prec_of_span(a, b),
+                       "basis": "rule", "grade": "C", "from": "timing", "past": False, "w": 2, "note": cn_note(x), "src": [{"u": x["u"], "n": "受理公告（%s）" % x["acc"]}]}
+            idx.setdefault(x["drug"], []).append(ev[eid])
+            log.append(("new", eid, "", "%s~%s" % (x["s"], x["e"])))
+
+    # 4) 像是已经有结果的：只提醒，不自动改（补充申请分不清是哪个适应证）
+    WH = {"approved": "批准", "crl": "完全回应函", "extended": "审评延期"}
+    # 数据读出：公司文件里写着“达到 / 没达到主要终点”“公布顶线”，而这个药同一试验、同一适应证（或唯一一个）的读出还列着待揭晓
+    seenr = set()
+    for x in sorted((x for x in tm.get("outcome") or [] if x["what"] == "readout"), key=lambda x: x["filed"], reverse=True):
+        up = [e for e in idx.get(x["drug"], []) if e["kind"] in ("readout", "interim") and not e.get("past") and e.get("from") != "rule"]
+        same = [e for e in up if x.get("trial") and e.get("tn") and _tn(e["tn"]) == _tn(x["trial"])]
+        if not same and not (x.get("trial") and all(e.get("tn") and not e["tn"].startswith("NCT") for e in up)):
+            same = [e for e in up if x.get("dis") and x["dis"] in ev_dis(e) and not (x.get("trial") and e.get("tn") and not e["tn"].startswith("NCT"))]
+            same = same or (up if len(up) == 1 and not (x.get("dis") and ev_dis(up[0])) and not (x.get("trial") and up[0].get("tn") and not up[0]["tn"].startswith("NCT")) else [])
+        for e in same:
+            known = max([h["a"][:10] for h in e.get("hist") or []] + [e.get("asof") or ""])
+            if e["id"] in seenr or x["filed"] <= known or any(p.get("past") and p["kind"] in ("readout", "interim", "update") and p.get("s") and abs(_days(p["s"], d(x["filed"]))) <= 60 for p in idx.get(x["drug"], [])):
+                continue
+            seenr.add(e["id"])
+            todo.append({"t": "可能已有结果", "why": "公司文件写到读出结果", "id": e.get("cid") or e["id"], "was": fmt_span(e.get("s"), e.get("e")), "drug": nm(x["drug"]), "kind": "readout", "win": "", "filed": x["filed"], "u": x["u"], "q": x["quote"][:300]})
+    sig = [(x["drug"], x["what"], x["filed"], x["u"], x["quote"], x.get("reg")) for x in tm.get("outcome") or [] if x["what"] in WH]
+    sig += [(x["drug"], "approved", x["d"], "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=" + re.sub(r"\D", "", x.get("app") or ""), "openFDA：%s %s %s" % ("、".join(x.get("names") or []), x.get("type"), x.get("cls") or ""), "us") for x in tm.get("fda") or []]
+    sig += [(i, "crl", x["d"], "https://open.fda.gov/apis/transparency/completeresponseletters", "FDA 公开的拒批信：%s %s" % (x.get("co") or "", x.get("app") or ""), "us") for x in tm.get("crl") or [] for i in x["drugs"]]
+    sig += [(x["drug"], "approved", x["d"], x["u"], x["t"], "cn") for x in tm.get("cn_approved") or []]
+    seen = set()
+    for i, what, day, u, q, reg in sorted(sig, key=lambda z: z[2], reverse=True):
+        if i not in cx.drugs or _days(d(day), T) > 75:
+            continue
+        for e in idx.get(i, []):
+            if e["kind"] != "decision" or e.get("past") or reg and e.get("region") and e["region"] != reg or not e.get("s") or _days(T, e["s"]) > 200:
+                continue
+            # 结果日之后又核对过、或公司文件里仍写着待决的，说的是别的适应证
+            if day <= max([h["a"][:10] for h in e.get("hist") or []] + [e.get("asof") or "", (e.get("tm") or {}).get("filed") or ""]):
+                continue
+            # 同一天前后已经记过结果的（别的适应证）不再提醒
+            if any(p.get("past") and p["kind"] == "decision" and p.get("s") and abs(_days(p["s"], d(day))) <= 45 for p in idx.get(i, [])) or (e["id"], what) in seen:
+                continue
+            seen.add((e["id"], what))
+            todo.append({"t": "可能已有结果", "why": WH[what], "id": e.get("cid") or e["id"], "was": fmt_span(e.get("s"), e.get("e")), "drug": nm(i), "kind": "decision", "win": "", "filed": day, "u": u, "q": q[:300]})
+    # 5) 写死了目标日、但药没登记的；没对上药的专家会：最值得补的漏项
+    for x in tm.get("unknown") or []:
+        todo.append({"t": "没登记的药", "why": "公司写了目标日，药库里没有", "drug": "%s（%s）" % (x.get("name") or "？", x["co"]), "kind": "decision", "win": x["win"], "filed": x["filed"], "u": x["u"], "q": x["quote"]})
+    for x in tm.get("cn") or []:
+        if not x.get("drug") and _days(d(x["acc"]), T) <= 60 and re.search(r"[A-Z]{2,5}-?\d{3,}|「|新药", x["t"] + x["n"]):
+            todo.append({"t": "没登记的药", "why": "国内刚受理，药库里没有", "drug": "%s（%s）" % (x["n"], x["co"]), "kind": "decision", "win": "", "filed": x["acc"], "u": x["u"], "q": x["t"]})
+    for x in tm.get("adcom_unknown") or []:
+        todo.append({"t": "没登记的药", "why": "FDA 专家会", "drug": x["t"].split("-")[-1][:80], "kind": "adcom", "win": x["win"], "filed": x["pub"], "u": x["u"], "q": x["t"]})
+    # 6) 专家会通知
+    for x in tm.get("adcom") or []:
+        for i in x["drugs"]:
+            if i in cx.drugs and not _has_upcoming(ev, i, ("adcom",)):
+                a, b, p = parse_win(x["win"])
+                eid = "adcom.%s.%s" % (i, x["win"])
+                ev[eid] = {"id": eid, "kind": "adcom", "region": "us", "drug": i, "title": "%s FDA 专家会" % nm(i), "s": a, "e": b, "p": p, "date": x["win"] if p == "D" else None, "basis": "official", "grade": "A", "from": "timing", "past": False, "w": 3,
+                           "note": x["t"], "src": [{"u": x["u"], "n": "Federal Register（%s）" % x["pub"]}]}
+                idx.setdefault(i, []).append(ev[eid])
+
+
+def fmt_span(a, b):
+    return "没有日期" if not a else iso(a) if a == b else "%s 以后" % iso(a) if not b else "%s ~ %s" % (iso(a), iso(b))
+
+
+def timing_report(cx, ev):
+    """dist/timing_todo.md：时间上还要人查的，按要紧程度排；同时算“一年内的审批和读出，时间准到什么程度”。"""
+    T, out = cx.today, []
+    up = [e for e in ev.values() if not e.get("past") and e["kind"] in ("decision", "readout", "interim", "adcom") and e.get("from") != "rule" and e.get("s") and e.get("e") and 0 <= (e["e"] - T).days <= 365]
+    lv = {"到日": 0, "一个月内": 0, "一个季度内": 0, "半年内": 0, "更宽": 0}
+    for e in up:
+        w = (e["e"] - max(e["s"], T)).days
+        lv["到日" if e["s"] == e["e"] else "一个月内" if w <= 31 else "一个季度内" if w <= 92 else "半年内" if w <= 184 else "更宽"] += 1
+    offi = sum(1 for e in up if e.get("basis") in ("official", "company", "statutory"))
+    cx.tm_stats = {"n": len(up), "levels": lv, "company": offi}
+    tm = getattr(cx, "tm", None) or {"todo": [], "log": []}
+    n = {}
+    for a, *_ in tm["log"]:
+        n[a] = n.get(a, 0) + 1
+    st = (cx.timing or {}).get("stats") or {}
+    out += ["# 催化剂时间：还要查的（%s）" % T, "",
+            "这次读了 %s 家公司 %s 份文件、%s 条时间说法。自动处理：收窄 %d，改期 %d，补上日期 %d，确认 %d，新增 %d，国内按先例推 %d，已有结果 %d。" % (
+                st.get("companies", 0), st.get("docs", 0), st.get("rows", 0), n.get("narrow", 0), n.get("move", 0), n.get("set", 0), n.get("confirm", 0), n.get("new", 0), n.get("cn", 0), n.get("done", 0)),
+            "一年内的审批和读出 %d 条：%s；其中 %d 条的时间来自公司或官方。" % (len(up), "，".join("%s %d" % kv for kv in lv.items()), offi), ""]
+    for a, i, was, win in tm["log"]:
+        if a in ("move", "narrow", "set"):
+            out.append("- %s `%s`：%s → %s" % ({"move": "改期", "narrow": "收窄", "set": "补上"}[a], (ev.get(i) or {}).get("cid") or i, was, win))
+    order = ["可能已有结果", "没登记的药", "要人看", "国内审批超过八成先例", "对不上"]
+    for t in order:
+        xs = [x for x in tm["todo"] if x["t"] == t]
+        if not xs:
+            continue
+        out += ["", "## %s（%d）" % (t, len(xs)), ""]
+        for x in sorted(xs, key=lambda x: x["filed"], reverse=True)[:60]:
+            out.append("- %s%s %s：%s%s [%s](%s)｜%s" % ("`%s` " % x["id"] if x.get("id") else "", x["drug"], TM_NAME.get(x["kind"], x["kind"]), x["why"], "，文件写 %s，现在记的是 %s" % (x["win"], x.get("was")) if x.get("was") and x["win"] else "，文件写 %s" % x["win"] if x["win"] else "", x["filed"], x["u"], x["q"][:220].replace("\n", " ")))
+    wide = sorted((e for e in up if (e["e"] - max(e["s"], T)).days > 92 and (e["s"] - T).days <= 200), key=lambda e: (-e.get("w", 1), e["e"]))
+    out += ["", "## 时间还太宽的（%d）：去财报电话会、投资者演示、会议日程、行业报道里找更具体的说法" % len(wide), "",
+            "找法：先搜“药名 + topline / data + 年份”和“公司名 + investor day / JPM / earnings call transcript”；再看会议摘要标题和日程；入组完成日 + 随访期也能推。找到后用 set-window 写入，第三方说法只能 C 级。", ""]
+    for e in wide[:50]:
+        out.append("- `%s` %s｜%s（%s）" % (e.get("cid") or e["id"], e.get("title"), fmt_span(e["s"], e["e"]), cx.cfg["basis"].get(e.get("basis"), {}).get("name", "")))
+    return "\n".join(out) + "\n"
 
 
 # ---------- 结果页：每个试验一份“先看结论”的结果卡 ----------
@@ -1269,6 +1653,7 @@ def attach_results(cx, ev):
 
 def assemble(cx):
     ev = build_events(cx)
+    apply_timing(cx, ev)
     for e in ev.values():
         e["mech"] = cx.mech_of(e.get("drug"))
     derive(cx, ev)
@@ -1388,6 +1773,31 @@ def promote_approved(cx, ev):
             cx.us_approved.add(e["drug"])
 
 
+def where(C, e):
+    """事件 → [适应症短名, 领域]，认不出是 None。C 是 config/board.json（归类表）。线索台的行和时间带的泳道都用它。"""
+    t = e.get("title") or ""
+    hit = C["nct"].get((e.get("nct") or "")[3:]) if e.get("from") == "registry" else None
+    hit = hit or next((x[1:] for x in C["ind"] if x[0] in t), None)
+    ind = e.get("ind") if e.get("ind") and re.search(r"[一-龥A-Z]", e["ind"]) and len(e["ind"]) <= 30 else None
+    if ind and (not hit or e.get("from") == "curated" and e.get("ty")):
+        ar = (C["ids"].get(e.get("cid") or e["id"]) or {}).get("ar") or next((a for w, a in C["ar"] if re.search(w, ind)), None)
+        return [ind, ar or (hit or [None, "其他"])[1]]
+    return hit
+
+
+def lane_of(cx, ev, e, depth=0):
+    """时间带的泳道：先按疾病，再按归类表的领域，推算的下一步跟着它的上一步。"""
+    L = cx.cfg["lanes"]
+    got = L["ids"].get(e["id"]) or next((x["id"] for x in L["list"] if e.get("dis") in x["dis"]), None)
+    if not got and e.get("up") in ev and depth < 6:
+        got = lane_of(cx, ev, ev[e["up"]], depth + 1)
+        got = None if got == L["list"][-1]["id"] else got
+    if not got:
+        w = where(cx.board, e) or [None, next((a for x, a in cx.board["ar"] if re.search(x, e.get("title") or "")), None)]
+        got = next((x["id"] for x in L["list"] if w[1] in (x.get("area") or [])), None)
+    return got or L["list"][-1]["id"]
+
+
 def to_json(cx, ev):
     T = cx.today
     promote_approved(cx, ev)
@@ -1397,8 +1807,7 @@ def to_json(cx, ev):
         tr = cx.trials.get(e.get("trial") or "") if isinstance(cx.trials, dict) else None
         if tr and tr.get("nct"):
             o["nct"] = tr["nct"]
-        L = cx.cfg["lanes"]
-        o["lane"] = L["ids"].get(e["id"]) or next((l["id"] for l in L["list"] if e.get("dis") in l["dis"]), L["list"][-1]["id"])
+        o["lane"] = lane_of(cx, ev, e)
         o["arm_rx"] = e.get("arm_rx")
         o["s"], o["e"] = iso(e.get("s")), iso(e.get("e"))
         o["from"] = e.get("from")
@@ -1542,6 +1951,8 @@ def cmd_build(args):
     save("dist/site/catalysts.json", data, indent=None)
     write_ics(cx, ev)
     write_report(cx, ev)
+    with open(D("dist/timing_todo.md"), "w", encoding="utf-8") as f:
+        f.write(timing_report(cx, ev))
     n = data["meta"]["counts"]
     errs = [i for i in cx.issues if i["level"] == "error"]
     print("事件 %d（已揭晓 %d，待揭晓 %d）；问题：错误 %d，提醒 %d，信息 %d" % (n["events"], n["past"], n["future"], len(errs),
@@ -1743,6 +2154,14 @@ def cmd_discover(args):
     print("ClinicalTrials.gov：查了 %d 个 III 期 / 已申报药，%d 个找到对得上的 III 期试验，失败 %d 次 → data/_ctgov_discover.json" % (
         len(targets), len(snap["drugs"]), len(snap["errors"])))
     return 0
+
+
+def cmd_pull_timing(args):
+    """时间线索（同仓库 agent/timing/out/timing.json）→ data/_timing.json。"""
+    with open(args.file, encoding="utf-8") as fh:
+        t = json.load(fh)
+    save("data/_timing.json", t, indent=None)
+    print("时间线索：%s" % json.dumps(t.get("stats"), ensure_ascii=False))
 
 
 def cmd_sync(args):
@@ -2410,6 +2829,8 @@ def main():
     q.add_argument("--fixture", help="测试用：药名 → 检索结果的本地样例")
     q.add_argument("--force", action="store_true", help="快照不旧也重查")
     q.add_argument("--max-age", type=int, default=6, help="快照不到这么多天不重查（默认 6）")
+    q = sp.add_parser("pull-timing", help="用时间线索（agent/timing）的输出刷新快照")
+    q.add_argument("file")
     q = sp.add_parser("pull-funding", help="用资金层输出刷新快照")
     q.add_argument("path", help="pharma-dashboard/agent/funding/out/funding.json")
     q = sp.add_parser("ls")
@@ -2460,7 +2881,7 @@ def main():
     a = p.parse_args()
     fn = {"build": cmd_build, "check": cmd_check, "ls": cmd_ls, "show": cmd_show, "set-window": cmd_set_window,
           "happen": cmd_happen, "brief": cmd_brief, "ics": cmd_ics, "sync": cmd_sync,
-          "pull-pyramid": cmd_pull_pyramid, "pull-dashboard": cmd_pull_dashboard, "pull-funding": cmd_pull_funding, "discover": cmd_discover,
+          "pull-pyramid": cmd_pull_pyramid, "pull-dashboard": cmd_pull_dashboard, "pull-funding": cmd_pull_funding, "pull-timing": cmd_pull_timing, "discover": cmd_discover,
           "judge-brief": cmd_judge_brief, "digest-brief": cmd_digest_brief, "sync-registry": cmd_sync_registry, "results-brief": cmd_results_brief, "import-results": cmd_import_results, "import-digest": cmd_import_digest, "import-precedents": cmd_import_precedents}[a.cmd]
     sys.exit(fn(a) or 0)
 
