@@ -826,7 +826,8 @@ def attach_precedents(cx, ev):
                 continue
             cand_ids = {x["id"] for x in e.get("cand", [])}
             cand_groups = {gkey(ev[x]) for x in cand_ids}
-            if pid not in cand_ids and gkey(pe) not in cand_groups:
+            # 候选只给待揭晓的事件算；事件揭晓后没有候选，判断是揭晓前做的、当时已核对过，不再比
+            if "cand" in e and pid not in cand_ids and gkey(pe) not in cand_groups:
                 cx.issue("warn", key, "先例 %s 不在确定性候选里（模型越界挑选，请人工确认）" % l["p"])
             texts += [pe.get("title") or "", pe.get("rt") or "", json.dumps(pe.get("eps") or [], ensure_ascii=False), pe.get("tn") or "", pe.get("pop") or ""]
             for sib in ev.values():  # 同一试验的其它结果（如 OS 更新）里的数字也算
