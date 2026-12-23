@@ -81,7 +81,7 @@ def trial_names():
     out = set()
     for t in _load("disease_pyramid/data/trials.json"):
         for p in re.split(r"\s*/\s*", t.get("name") or ""):
-            out.add(re.sub(r"（.*?）", "", p).strip())
+            out.add(re.sub(r"\s*(?:SQ|NSQ)$", "", re.sub(r"（.*?）", "", p).strip()))
     disc = os.path.join(ROOT, "catalyst/data/_ctgov_discover.json")
     if os.path.exists(disc):
         for rs in (_load("catalyst/data/_ctgov_discover.json").get("drugs") or {}).values():

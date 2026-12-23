@@ -162,7 +162,7 @@ def bounds(win):
 
 APP = r"(?:s?NDA|s?BLA|s?MAA|new drug application|biologics license application|marketing authori[sz]ation(?: application)?|regulatory (?:submission|filing|application)s?|J?NDA)"
 KINDS = [
-    ("adcom", re.compile(r"\badvisory committee\b(?!.{0,40}\b(?:audit|scientific advisory board)\b)|\badcomm?\b", re.I)),
+    ("adcom", re.compile(r"(?<!no )(?<!not )(?<!without )(?<!an )\badvisory committee\b(?!s? (?:is |are |was )?(?:not|no longer))(?!.{0,40}\b(?:audit|scientific advisory board)\b)|\badcomm?\b", re.I)),
     ("decision", re.compile(r"\bPDUFA\b|\btarget action date\b|\baction date\b|\bgoal date\b|\b(?:regulatory|approval|FDA|EMA|EC|European Commission|NMPA|MHLW|PMDA|agency|CHMP)(?:'s)?\s+(?:final\s+)?(?:decisions?|actions?|opinion)\b"
                             r"|\bdecisions?\b.{0,60}?\b(?:from|by)\s+(?:the\s+)?(?:FDA|EMA|EC|European Commission|NMPA|MHLW|regulator\w*)\b"
                             r"|\b(?:potential|anticipated|expected|possible)\s+(?:U\.?S\.?\s+|EU\s+|FDA\s+|regulatory\s+|accelerated\s+|marketing\s+)*approvals?\b"
@@ -173,10 +173,12 @@ KINDS = [
     ("enroll", re.compile(r"\b(?:complet\w+|finish\w*|conclud\w+)\s+(?:of\s+)?(?:patient\s+|target\s+|full\s+)?(?:enrol\w+|recruitment|dosing)\b|\b(?:enrol\w+|recruitment)\b.{0,40}?\bcomplet\w+", re.I)),
     ("readout", re.compile(r"\btop-?\s?line\b|\bread-?\s?outs?\b|\b(?:share|report|announce|present|disclose|release|provide|deliver|unveil)\w*\b.{0,80}?\b(?:results|data|findings|analysis)\b"
                            r"|\b(?:results|data|analysis|analyses)\b.{0,60}?\b(?:expected|anticipated|planned|available|due|on track)\b|\b(?:expect|anticipat)\w*\b.{0,60}?\b(?:results|data|analysis)\b"
+                           r"|\b(?:initial|additional|updated|pivotal|preliminary|first)\s+(?:\w+\s+){0,2}(?:results|data)\b"
                            r"|\b(?:interim|primary|final|pre-?specified)\s+(?:efficacy\s+|overall survival\s+|OS\s+|PFS\s+)*(?:analysis|analyses|completion)\b", re.I)),
 ]
 FUTURE = re.compile(r"\b(?:expect\w*|anticipat\w*|plans?|planned|planning|on track|on schedule|will|intends?|guid\w*|project(?:ed|s)|target(?:s|ed|ing)?|goal|assigned|scheduled|estimat\w+|upcoming|"
                     r"remain\w*|aim\w*|due|potential|possible|could|may|look(?:ing)? forward|slated|later|extended?|set|by)\b", re.I)
+LEAD = re.compile(r"\b(?:we|company|and)\s+(?:\w+\s+)?(?:plans?|expects?|anticipates?|intends?|will|remains? on track)\b", re.I)      # 一句里前半说“计划……”，后半并列的第二件事也算
 PAST = re.compile(r"\b(?:was|were|has been|have been|had|received|achieved|completed|announced|submitted|granted|approved|presented|reported|initiated|dosed|accepted)\b", re.I)
 HARD = re.compile(r"\b(?:PDUFA|target action date|goal date|action date)\b", re.I)
 HEDGE = re.compile(r"\b(?:could|may|might|as early as|potential(?:ly)?|possible|if|assuming|subject to|no earlier than)\b", re.I)
@@ -241,6 +243,8 @@ def _lookup(amap, s):
 
 
 # 原话里“某某 study / trial”，名字全大写、又不在已知试验名里的
+# “比目标日提前四个月获批”：目标日已经用不上了
+EARLY = re.compile(r"\b(?:approv\w+|granted|cleared)\b.{0,220}?\b(?:ahead of|earlier than|in advance of|prior to|before)\b.{0,60}?\b(?:PDUFA|target action|goal|action date|\w+ \d{1,2}, 20\d\d)", re.I)
 TRIAL_WORD = re.compile(r"(?<![A-Za-z0-9-])([A-Z][A-Z0-9]{3,}(?:-[A-Z0-9]+)?(?:\s\d{1,2})?)\s+(?:(?:Phase\s+\S+|clinical|pivotal|registrational|extension|cardiovascular outcomes?|outcomes?)\s+){0,2}(?:study|trial)\b")
 NOT_TRIAL = {"NSCLC", "SCLC", "COVID", "COVID-19", "MASH", "COPD", "PDUFA", "TNBC", "ATTR", "ATTR-CM", "HFPEF", "HER2", "EGFR", "KRAS", "GLP-1", "PSMA", "TROP2", "BCMA", "CD19", "MDD", "ADHD", "HNSCC", "ASCVD", "STUDY", "PIVOTAL", "PHASE", "GLOBAL", "MRNA", "RNAI", "DLBCL", "MCRPC", "CIDP", "IGAN", "LGMD2I", "ADPKD", "NMIBC", "HCC", "UK", "US"}
 VAGUE = re.compile(r"\b(?:coming|next few|next several)\b", re.I)          # “未来几周 / 几个月”：不够准，不能用来改掉已有的时间窗
@@ -248,7 +252,11 @@ VAGUE = re.compile(r"\b(?:coming|next few|next several)\b", re.I)          # “
 
 def prose(u, n_win):
     """是一句完整的话，还是幻灯片、表格里挤在一起的一堆字。后者里“哪个药配哪个日期”靠不住。"""
-    return len(re.findall(r"[•|▪●]", u)) == 0 and n_win <= 3 and (bool(re.search(r"[.;!?][”\"')\]\d]*\s*$", u)) and len(u) <= 900 or n_win == 1 and len(u) < 240)
+    if re.search(r"[•|▪●]", u) or n_win > 3 or len(re.findall(r"\bPhase\b", u)) > 2 and len(u) > 260:
+        return False
+    if not re.search(r"\b(?:expect|anticipat|plan|will|intend|remain|target|project|schedul|has|have|is|are|was|were|be|set|assigned|now)\w*\b", u, re.I):
+        return False
+    return bool(re.search(r"[.;!?][”\"')\]\d]*\s*$", u)) and len(u) <= 700 or n_win == 1 and len(u) < 240
 
 
 CARRY = 4          # 句子里没写药名时，往前最多看几句（小标题、上一句）
@@ -276,7 +284,7 @@ def statements(text, filed, aliases, trials=(), fye=12):
     rx, amap = _alias_rx(aliases)
     if rx is None:
         return []
-    trx = re.compile(r"(?<![A-Za-z0-9])(?:%s)(?![A-Za-z0-9])" % "|".join(sorted((re.escape(t).replace(r"\-", r"[-‑–\s]?") for t in trials if len(t) >= 4), key=len, reverse=True))) if any(len(t) >= 4 for t in trials) else None
+    trx = re.compile(r"(?<![A-Za-z0-9])(?:%s)(?![A-Za-z0-9]|[-‑–]\d)" % "|".join(sorted((re.escape(t).replace(r"\-", r"[-‑–\s]?") for t in trials if len(t) >= 4), key=len, reverse=True))) if any(len(t) >= 4 for t in trials) else None
     us, out, seen = units(text), [], set()
     names = [[(m.start(), _lookup(amap, m.group(0)), m.group(0)) for m in rx.finditer(u)] for u in us]
     tset = set(trials)
@@ -311,7 +319,9 @@ def statements(text, filed, aliases, trials=(), fye=12):
                 continue
             _, kind, x, y = best
             near = u[max(0, min(a, x) - 90):max(b, y) + 60]
-            if not (FUTURE.search(near) or (kind == "decision" and HARD.search(near))):
+            if not (FUTURE.search(near) or LEAD.search(u[:min(a, x)]) or (kind == "decision" and HARD.search(near))):
+                continue
+            if kind == "decision" and EARLY.search(u):
                 continue
             if NOT_EXPECTED.search(u[max(0, min(a, x) - 70):max(b, y) + 10]):
                 continue
@@ -340,7 +350,7 @@ def statements(text, filed, aliases, trials=(), fye=12):
                 if not hard:
                     continue
                 did, nm = "?", next((f[1] for f in alien if f[0] <= max(a, x)), alien[0][1] if alien else "")      # 写死的目标日、但药没登记：留着给人看
-            ctx = " ".join(us[max(0, i - carry):i])[-360:] if carry else ""
+            ctx = " ".join(us[max(0, i - (carry or (3 if did == "?" else 0))):i])[-360:]
             tr = [re.sub(r"[‑–]", "-", m.group(0)) for m in trx.finditer(u)] if trx else []
             if not tr and trx and carry:
                 tr = [re.sub(r"[‑–]", "-", m.group(0)) for m in trx.finditer(ctx)][-1:]

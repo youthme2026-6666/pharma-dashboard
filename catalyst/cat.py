@@ -1102,7 +1102,13 @@ def tm_match(ev, g, idx):
         same = [e for e in c if e.get("tn") and _tn(e["tn"]) == _tn(g["trial"])]
         if len(same) == 1:
             return same[0], ""
-        if len(same) > 1:
+        if len(same) > 1:                                          # 同一试验分鳞癌、非鳞癌两个队列
+            q = g.get("quote") or ""
+            nsq = bool(re.search(r"non-?\s?squamous", q, re.I))
+            sq = bool(re.search(r"(?<!non-)(?<!non )(?<!non)squamous", q, re.I))
+            co = [e for e in same if re.search(r"\bNSQ\b" if nsq else r"\bSQ\b", e["tn"])] if nsq != sq else []
+            if len(co) == 1:
+                return co[0], ""
             return None, "同一试验有几个待揭晓"
         c = [e for e in c if not e.get("tn")]
         if not c:
@@ -1139,6 +1145,10 @@ def apply_timing(cx, ev, tm=None):
     def nm(i):
         return (cx.drugs.get(i) or {}).get("name") or i
 
+    ZH = {"approved": "批准", "crl": "拒批"}
+    done = [(x["drug"], x["filed"], x.get("reg") or "us", ZH[x["what"]], x["u"], x["quote"]) for x in tm.get("outcome") or [] if x["what"] in ZH]
+    done += [(x["drug"], x["d"], "us", "批准", "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=" + re.sub(r"\D", "", x.get("app") or ""), "openFDA：" + "、".join(x.get("names") or [])) for x in tm.get("fda") or []]
+
     # 1) 公司原话
     for g in tm.get("st") or []:
         if g["kind"] not in TM_KIND or g["drug"] not in cx.drugs or d(g["e"]) < T:
@@ -1149,6 +1159,11 @@ def apply_timing(cx, ev, tm=None):
         if any(p.get("past") and p["kind"] in TM_KIND[g["kind"]] and p.get("s") and iso(p["s"]) >= g["filed"] and (not g.get("reg") or not p.get("region") or p["region"] == g["reg"])
                and (not g.get("trial") or not p.get("tn") or _tn(p["tn"]) == _tn(g["trial"])) for p in idx.get(g["drug"], [])):
             log.append(("past", g["drug"], "", g["win"]))
+            continue
+        dn = next((x for x in done if x[0] == g["drug"] and x[1] >= g["filed"] and x[2] == (g.get("reg") or "us")), None) if g["kind"] == "decision" else None
+        if dn:                                                   # 说了目标日之后，又有文件写着已经批了 / 被拒了：提醒去核对，不当待揭晓
+            if not any(p.get("past") and p["kind"] == "decision" and p.get("s") and abs(_days(p["s"], d(dn[1]))) <= 60 for p in idx.get(g["drug"], [])):
+                todo.append({"t": "可能已有结果", "why": "%s 的文件写已%s" % (dn[1], dn[3]), "id": None, "drug": nm(g["drug"]), "kind": "decision", "win": g["win"], "filed": g["filed"], "u": dn[4], "q": dn[5][:300]})
             continue
         e, why = tm_match(ev, g, idx)
         rec = {"drug": g["drug"], "kind": g["kind"], "win": g["win"], "said": g["said"], "filed": g["filed"], "form": g.get("form"), "u": g["u"], "q": (g.get("quote") or "")[:300]}

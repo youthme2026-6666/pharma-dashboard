@@ -101,6 +101,7 @@ def main(argv=None):
         rows += d.get("rows") or []
         ndoc += len(d.get("docs") or [])
         cos += 1
+    # 公司文件或 openFDA 已经写了批准 / 拒批的：更早的“目标日是哪天”就作废
     st = []
     for (drug, kind, reg, trial, dis), b, hist, n in groups(rows, today):
         s, e = G.bounds(b["win"])
@@ -112,7 +113,7 @@ def main(argv=None):
         k = (r["co"], r["win"])
         if k not in seen and G.bounds(r["win"])[1] >= today and not any(x["win"] == r["win"] and x["co"] == r["co"] and x.get("hard") and not x["drug"].startswith("asset:") for x in st):
             seen.add(k)
-            unk.append(pick(r, "co", "name", "win", "said", "filed", "form", "u", "quote"))
+            unk.append(pick(r, "co", "name", "win", "said", "filed", "form", "u", "quote", "ctx"))
     # 结果：公司自己的文件里写的批准 / 拒批 / 延期
     oc = [pick(r, "co", "drug", "name", "what", "reg", "filed", "form", "u", "quote") for r in rows if r["kind"] == "outcome" and r.get("what") in ("approved", "crl", "extended") and (today - dt.date.fromisoformat(r["filed"])).days <= 120]
     drugs = N.drug_names()

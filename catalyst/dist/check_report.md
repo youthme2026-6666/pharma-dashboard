@@ -7,7 +7,7 @@
 - `relutrigine_pdufa` relutrigine FDA 决定（SCN2A / SCN8A 发育性癫痫性脑病） — 读法待复核：已经揭晓，读法还是揭晓前写的
 - `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出 — 读法待复核：时间窗变了（写读法时 2027-02-01 ~ 2027-05-31（Q），现在 2027-04-01 ~ 2027-07-31（Q））
 
-## 信息：96
+## 信息：98
 - `hrs7535_cn_dec` HRS-7535 片中国审批（成人 2 型糖尿病） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `hrs9531_cn_dec_t2d` 瑞普泊肽（HRS9531）中国审批（成人 2 型糖尿病） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `ad109_dec` AD109 FDA 决定（睡眠呼吸暂停，口服药，Apnimed） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
@@ -20,8 +20,9 @@
 - `eu_taletrectinib_dec` taletrectinib 欧盟决定（ROS1 阳性 NSCLC，Nuvation Bio） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `cn_zanidatamab_dec` 泽尼达妥单抗 中国决定（HER2 阳性胃食管癌一线，百济神州） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `emerald_tl` EMERALD 顶线：relutrigine 用于发育性癫痫性脑病 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `tm.a_gilead_bictegravir_lenacapavir.decision.8f50bc` BIC/LEN FDA 决定（HIV） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `tm.a_nuvation_ds_1001.decision.6a4769` safusidenib FDA 决定（非小细胞肺癌） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `tm.a_novartis_bion_1301.readout.c4268a` zigakibart 读出（BEYOND） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `tm.x_azetukalner.readout.ba54d8` azetukalner 读出（重度抑郁） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `tm.x_obexelimab.readout.5b378b` obexelimab 读出（系统性红斑狼疮） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
 - `t.maritime.readout` MARITIME 读出 — 时间未公布
 - `t.optimum_1.readout` OPTIMUM-1 读出 — 时间未公布
@@ -49,7 +50,6 @@
 - `t.tropion_lung14.readout` TROPION-Lung14 读出 — 时间未公布
 - `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `vanquish1` VANQUISH-1 顶线（VK2735 皮下每周，无糖尿病肥胖） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `anitocel_pdufa` anito-cel FDA 决定（复发 / 难治多发性骨髓瘤，四线及以后） — 窗口只剩 0 天
 - `tozorakimab_copd` tozorakimab FDA 决定（COPD） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `nrdl27_plan` 2027 年医保目录调整工作方案 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -87,13 +87,15 @@
 - `eu_sonrotoclax_dec` sonrotoclax 欧盟决定（套细胞淋巴瘤，经治，百济神州） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_enlicitide_dec` enlicitide 欧盟决定（高胆固醇血症，口服，默沙东） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_mflusiva_dec` mFlusiva 欧盟决定（流感预防，50 岁以上，Moderna） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `eu_garetosmab_dec` garetosmab 欧盟决定（进行性骨化性纤维发育不良，再生元） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_taletrectinib_dec` taletrectinib 欧盟决定（ROS1 阳性 NSCLC，Nuvation Bio） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_gazyva_mn_dec` Gazyvaro 欧盟决定（膜性肾病，罗氏） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `g.alnylam.a_alnylam_aln_6400.readout.07a94b` ALN-6400 数据读出（hereditary hemorrhagic telangiectasia (H） — 窗口只剩 8 天
 - `g.amgen.a_amgen_dazodalibep.readout.663b16` dazodalibep 数据读出（Sjögren’s patients with moderate-to-seve） — 窗口只剩 8 天
 - `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 8 天
 - `tm.a_gilead_anitocabtagene_autoleucel.decision.f72e38` anito-cel FDA 决定 — 窗口只剩 0 天
+- `tm.x_azetukalner.readout.ba54d8` azetukalner 读出（重度抑郁） — 窗口只剩 8 天
+- `tm.x_infigratinib.filing.63baf8` 口服 infigratinib 递交上市申请（软骨发育不全） — 窗口只剩 8 天
+- `tm.x_obexelimab.readout.5b378b` obexelimab 读出（系统性红斑狼疮） — 窗口只剩 8 天
 - `cn.sintilimab.2025-06-05` 信迪利单抗 中国审批（晚期肾细胞癌） — 窗口只剩 12 天
 - `cn.semaglutide.2025-12-08` 司美格鲁肽（石药集团） 中国审批（2025-12-08 受理） — 窗口只剩 24 天
 - `cn.mazdutide.2025-11-25` 玛仕度肽（信达生物） 中国审批（2025-11-25 受理） — 窗口只剩 11 天

@@ -93,6 +93,18 @@ class Statements(unittest.TestCase):
         r = st("Cash will last into late 2028, well past the PDUFA date for povetacicept.")
         self.assertFalse(any(x["hard"] for x in r))
 
+    def test_approved_ahead_of_the_goal_date_is_not_pending(self):
+        r = st("The FDA approved a supplemental application for suzetrigine, four months ahead of the January 4, 2027, target action date.")
+        self.assertEqual([(x["kind"], x.get("what")) for x in r], [("outcome", "approved")])
+
+    def test_no_advisory_committee_planned(self):
+        r = st("Suzetrigine was accepted with Priority Review (PDUFA May 8, 2027), with no advisory committee planned.")
+        self.assertEqual([(x["kind"], x["win"]) for x in r], [("decision", "2027-05-08")])
+
+    def test_two_results_in_one_sentence(self):
+        r = st("We plan to share additional data for suzetrigine from the Phase 1 trial in the fourth quarter of 2026 and initial results from the Phase 2 trial in the first quarter of 2027.")
+        self.assertEqual({x["win"] for x in r if x["kind"] == "readout"}, {"2026-Q4", "2027-Q1"})
+
     def test_unknown_trial_name_is_kept(self):
         r = st("Povetacicept is being evaluated in the Phase III BEYOND study in adults with IgAN, with readout anticipated in the first half of 2027.")
         self.assertEqual([(x["trial"], x["win"], x["prose"]) for x in r], [("BEYOND", "2027-H1", True)])
