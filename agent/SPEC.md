@@ -108,7 +108,14 @@ GPT 的职责：新增公司（按待加清单查清身份，再由程序用 SEC
 检索入口和问题页读取 `master/catalog.py` 对照表。公司页、全景、疾病金字塔与催化剂共用名称规范和来源记录，保留原始链接。品牌、成分、公司和研发项目分别编号。含糊的名称只提供候选。导入、审核与测试步骤见 [主数据使用说明](../master/README.md)。
 
 
-### 0.8 临床证据页
+### 0.8 时间线索（`agent/timing/`）
+
+催化剂到底哪天：工作流 `timing.yml` 工作日一天三次读公司向 SEC 交的 8-K、6-K、10-Q、10-K、20-F 全文，抄下“预计何时”的原话（`grammar.py` 固定规则，不用模型；只存那句原话和链接到 `raw/<公司>.json`），
+并取 EMA 药品总表、FDA 专家会通知（Federal Register）、openFDA 新批准和拒批信（`raw/_official.json`）。`build.py` 不联网，归并成 `out/timing.json`：每个药、每类事、每个地区、每个适应证最新最准的说法和以前说过的；
+国内没有目标日，`china.py` 用 `state/*/announcements.json` 里真实的受理 → 批准配对算天数再推。`raw/`、`out/` 只由工作流写。规则改了（`grammar.py` 的指纹变了）会从缓存全部重读。
+催化剂用 `cat.py pull-timing` 读它，怎么用到事件上见 `catalyst/README.md`“时间从哪里来”。测试 `agent/tests/test_timing.py`、`catalyst/tests/test_timing_apply.py`。
+
+### 0.9 临床证据页
 
 `/evidence/` 把常见癌种、代谢病、心衰、MASH 和神经精神疾病的关键试验放在一页，每项试验有详情页（`#d=<病>&t=<试验>`，含 ClinicalTrials.gov 登记快照：`evidence/registry/`，由手动触发的工作流 `evidence-registry.yml` 抓取、人工确认后才用）。全景页每个药、公司、病多一块“临床证据”（`hub_m_ev`，数据来自 `evidence.build.hub_feed`）。两种视图：**证据墙**（肿瘤、心衰）按人群格子画随机试验的 HR 森林图，右列是对参照试验的锚定间接比较（Bucher：路径上逐段 log HR 相加、方差相加，只取最短路径，不做网络 Meta 分析；没有共同对照只给方向）；胰腺癌另有单臂线索层（缓解率对水位的精确二项漏斗）。**同口径比较台**（肥胖、糖尿病、MASH）只把同一估计口径、同一读数方式的数放在一把尺上，缺数不补。每个差值按规则分三档（能比 / 打折比 / 只看方向），取最差一条，理由逐条写出。数据在 `evidence/data/<病>.json`，每个数字带来源；非小细胞肺癌的试验在生成时从金字塔 `trials.json` 读（只读）。CSS 类 `ev-`，只用 `theme.css` 的变量。
 

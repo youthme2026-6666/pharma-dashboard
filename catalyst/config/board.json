@@ -1,5 +1,5 @@
 {
- "_说明": "催化剂线索台（catalyst/board.py）的归类表：一行一条管线（药 × 适应症）。tg：药 id → 靶点或类别的短名；nm：药 id → 显示名；ind：事件标题里含左边的字 → 适应症短名、领域（事件自带 ind 的不用写）；nct：登记号 → 适应症、领域；ids：事件 id → 领域；ar：适应症里出现什么词归哪个领域，按顺序；rid：行编号沿用旧写法的药。新药、新试验没归类时 board.py 会列出来。",
+ "_说明": "催化剂线索台（catalyst/board.py）的归类表：一行一条管线（药 × 适应症）。tg：药 id → 靶点或类别的短名；nm：药 id → 显示名；ind：事件标题里含左边的字 → 适应症短名、领域（事件自带 ind 的不用写）；nct：登记号 → 适应症、领域；ids：事件 id → 领域；ar：适应症里出现什么词归哪个领域，按顺序；reg：指引里没写地区的事件 → 地区；rid：行编号沿用旧写法的药。新药、新试验没归类时 board.py 会列出来。",
  "tg": {
   "a_abbvie_abbv_383": "BCMA",
   "a_abbvie_abbv_rgx_314": "VEGF",
@@ -61,7 +61,7 @@
   "a_merck_mk_3543": "LSD1",
   "a_merck_mk_7240": "TL1A",
   "a_merck_mk_8527": "HIV 易位抑制剂",
-  "a_merck_mk_8591d": "HIV 衣壳",
+  "a_merck_mk_8591d": "HIV 易位抑制剂",
   "a_mflusiva": "流感 mRNA",
   "a_novartis_aaa817": "PSMA",
   "a_novartis_bion_1301": "APRIL",
@@ -119,7 +119,6 @@
   "x_azetukalner": "Kv7 钾通道",
   "x_baxdrostat": "醛固酮合酶",
   "x_bezuclastinib": "KIT",
-  "x_bofanglutide": "GLP-1 家族",
   "x_briumvi": "CD20",
   "x_casimersen": "DMD 外显子跳跃",
   "x_clesrovimab": "RSV F",
@@ -137,7 +136,6 @@
   "x_hdm1002": "GLP-1 家族",
   "x_hs10374": "TYK2",
   "x_hs20093": "B7-H3 ADC",
-  "x_idvynso": "HIV 易位抑制剂",
   "x_infigratinib": "FGFR3",
   "x_joenja": "PI3Kδ",
   "x_khindivi": "糖皮质激素",
@@ -164,7 +162,6 @@
   "x_relacorilant": "糖皮质激素受体",
   "x_relutrigine": "钠通道",
   "x_renu": "羊膜制剂",
-  "x_rinvoq": "JAK1",
   "x_roflumilast": "PDE4",
   "x_seralutinib": "PDGFR",
   "x_shr_1819": "IL-4Rα",
@@ -183,7 +180,6 @@
   "x_varegacestat": "γ 分泌酶",
   "x_viaskin": "表皮免疫",
   "x_vk2735": "GLP-1 家族",
-  "x_vla15": "OspA",
   "x_vosoritide": "CNP",
   "x_vyvgart": "FcRn",
   "x_zanidatamab": "HER2 双抗",
@@ -192,7 +188,12 @@
   "zidesamtinib": "ROS1",
   "zipalertinib": "EGFR TKI",
   "a_novo_amycretin": "GLP-1 家族",
-  "a_pfizer_pf_07307405": "OspA"
+  "a_pfizer_pf_07307405": "OspA",
+  "a_pf_07307405": "OspA",
+  "a_pfizer_vla15": "OspA",
+  "a_menarini_gzr18": "GLP-1 家族",
+  "a_abbvie_upadacitinib": "JAK1",
+  "x_sema_generic": "GLP-1 家族"
  },
  "nm": {
   "a_abbvie_abt_981": "lutikizumab",
@@ -223,7 +224,7 @@
   "a_m3927": "mRNA-3927",
   "a_menarini_nexpovio": "Xpovio",
   "a_merck_mk_2870": "sac-TMT",
-  "a_merck_mk_8591d": "islatravir + lenacapavir",
+  "a_merck_mk_8591d": "Idvynso",
   "a_mflusiva": "mFlusiva",
   "a_novartis_aaa817": "²²⁵Ac-PSMA-617",
   "a_novartis_bion_1301": "zigakibart",
@@ -253,7 +254,6 @@
   "x_azetukalner": "azetukalner",
   "x_baxdrostat": "baxdrostat",
   "x_bezuclastinib": "bezuclastinib",
-  "x_bofanglutide": "博凡格鲁肽（GZR18）",
   "x_briumvi": "Briumvi",
   "x_casimersen": "Amondys 45 和 Vyondys 53",
   "x_clesrovimab": "Enflonsia",
@@ -268,7 +268,6 @@
   "x_gazyvaro": "Gazyvaro",
   "x_gedatolisib": "gedatolisib",
   "x_gotistobart": "gotistobart",
-  "x_idvynso": "Idvynso",
   "x_infigratinib": "infigratinib（口服）",
   "x_joenja": "Joenja",
   "x_libervant": "Libervant",
@@ -307,7 +306,11 @@
   "zidesamtinib": "Jideytro",
   "zipalertinib": "zipalertinib",
   "x_zanzalintinib": "zanzalintinib",
-  "a_novo_amycretin": "zenagamtide（amycretin）"
+  "a_novo_amycretin": "zenagamtide（amycretin）",
+  "a_menarini_gzr18": "博凡格鲁肽（GZR18）",
+  "a_pfizer_vla15": "莱姆病疫苗（VLA15）",
+  "a_abbvie_upadacitinib": "Rinvoq",
+  "x_sema_generic": "国产司美格鲁肽"
  },
  "ind": [
   [
@@ -684,6 +687,11 @@
    "KEYNOTE-C93",
    "dMMR 子宫内膜癌一线，对化疗",
    "妇科与乳腺肿瘤"
+  ],
+  [
+   "ATHENA",
+   "心力衰竭",
+   "心血管"
   ]
  ],
  "nct": {
@@ -1379,9 +1387,13 @@
   "a_biontech_bnt316_onc_392": "x-gotistobart",
   "a_gilead_anitocabtagene_autoleucel": "x-anitocel",
   "a_takeda_tak_279": "x-zasocitinib",
-  "a_az_medi3506": "x-tozorakimab"
+  "a_az_medi3506": "x-tozorakimab",
+  "a_merck_mk_8591d": "x-idvynso"
  },
  "drop": [
   "reg.NCT05552976"
- ]
+ ],
+ "reg": {
+  "g.beone.tislelizumab.decision.2a7c35": "中国"
+ }
 }

@@ -1,72 +1,40 @@
 # 催化剂时间：还要查的（2026-12-23）
 
-这次读了 78 家公司 1148 份文件、1556 条时间说法。自动处理：收窄 3，改期 0，补上日期 1，确认 62，新增 6，国内按先例推 27，已有结果 0。
-一年内的审批和读出 153 条：到日 67，一个月内 14，一个季度内 21，半年内 42，更宽 9；其中 82 条的时间来自公司或官方。
+这次读了 80 家公司 1167 份文件、1366 条时间说法。自动处理：收窄 3，改期 0，补上日期 1，确认 86，新增 7，国内按先例推 27，已有结果 0。
+一年内的审批和读出 154 条：到日 67，一个月内 14，一个季度内 21，半年内 43，更宽 9；其中 87 条的时间来自公司或官方。
 
 - 补上 `t.amaze.readout`：没有日期 → 2028-H2
 - 收窄 `libervant_dec`：2027-03-01 ~ 2027-03-31 → 2027-03-29
 - 收窄 `tyvaso_ipf_dec`：2027-04-01 ~ 2027-04-30 → 2027-04-26
 - 收窄 `vyvgart_ped_dec`：2027-02-01 ~ 2027-02-28 → 2027-02-18
 
-## 可能已有结果（34）
+## 可能已有结果（2）
 
-- `pitolisant_gr_dec` pitolisant 肠溶片 监管决定：批准 [2026-12-16](https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-ex99d1.htm)｜Our first medicine, WAKIX® (pitolisant), is the first and only FDA-approved non-scheduled treatment for excessive daytime sleepiness or cataplexy in patients 6 years of age and older with narcolepsy.
-- miv-cel 监管决定：2026-12-15 的文件写已批准，文件写 2027-06-15 [2026-12-15](https://www.sec.gov/Archives/edgar/data/1994702/000119312526496751/kytx-ex99_1.htm)｜The BLA was submitted based on the positive clinical results of KYSA-8, the Company’s open-label, single-arm, multicenter Phase 2 registrational trial evaluating miv-cel in SPS, a debilitating and progressive disease wit
-- QTORIN 雷帕霉素凝胶 监管决定：2026-12-15 的文件写已批准，文件写 2027-02-28 [2026-12-15](https://www.sec.gov/Archives/edgar/data/1583648/000119312526496727/pvla-ex99_1.htm)｜RADNOR, Pa., December 15, 2026 (GLOBE NEWSWIRE) — Palvella Therapeutics, Inc. (Nasdaq: PVLA) (“Palvella” or the “Company”), a clinical-stage biopharmaceutical company focused on developing and commercializing novel thera
-- `mivcel_dec` miv-cel 监管决定：批准 [2026-12-15](https://www.sec.gov/Archives/edgar/data/1994702/000119312526496751/kytx-ex99_1.htm)｜The BLA was submitted based on the positive clinical results of KYSA-8, the Company’s open-label, single-arm, multicenter Phase 2 registrational trial evaluating miv-cel in SPS, a debilitating and progressive disease wit
-- 赛沃替尼 监管决定：2026-11-30 的文件写已批准，文件写 2027-Q2 [2026-11-30](https://www.sec.gov/Archives/edgar/data/1648257/000164825726000087/hcm-ex99d2.htm)｜HKEX:13) today announces that the New Drug Application (“NDA”) for the combination of ORPATHYS® (savolitinib) and TAGRISSO® (osimertinib) has been accepted and granted Priority Review in the US for the treatment of adult
-- `g.gsk.a_bepirovirsen.decision.9fb1cc` bepirovirsen 监管决定：批准 [2026-11-27](https://www.sec.gov/Archives/edgar/data/1131399/000165495426010144/a7209e.htm)｜Administration (NMPA) has approved Hibsago (bepirovirsen) in combination with nucleos(t)ide
-- tab-cel 监管决定：2026-11-10 的文件写已批准，文件写 2027-03-31 [2026-11-10](https://www.sec.gov/Archives/edgar/data/1604464/000110465926125192/tmb-20260930x10q.htm)｜There are currently no FDA-approved products for the treatment of relapsed and/or refractory of EBV+ PTLD, and there are no EC-approved products for this indication except for Ebvallo.
-- `briumvi_dec` Briumvi 监管决定：批准 [2026-11-09](https://www.sec.gov/Archives/edgar/data/1001316/000162828026072257/tgtx-20260930.htm)｜In addition to a research pipeline, TG Therapeutics has received approval from the U.S. Food and Drug Administration (FDA) for BRIUMVI (ublituximab-xiiy) to treat adult patients with relapsing forms of multiple sclerosis
-- Avmapki Fakzynja 监管决定：2026-11-05 的文件写已批准，文件写 2027-02-07 [2026-11-05](https://www.sec.gov/Archives/edgar/data/1526119/000110465926123305/vstm-20260930x10q.htm)｜We market AVMAPKI FAKZYNJA CO-PACK (avutometinib capsules; defactinib tablets) in the United States (“U.S.”), the first treatment specifically FDA-approved for adults with KRAS-mutated LGSOC who have received prior syste
-- mitapivat 监管决定：2026-11-05 的文件写已批准，文件写 2027-02-01 [2026-11-05](https://www.sec.gov/Archives/edgar/data/1439222/000143922226000131/agio-20260930.htm)｜Our wholly owned product, PYRUKYND®, received approval from the FDA on February 17, 2022, for the treatment of hemolytic anemia in adults with PK deficiency in the United States.
-- mitapivat 监管决定：2026-11-05 的文件写已批准，文件写 2027-02-01 [2026-11-05](https://www.sec.gov/Archives/edgar/data/1439222/000143922226000131/agio-20260930.htm)｜Our wholly owned product, PYRUKYND®, received approval from the FDA on February 17, 2022, for the treatment of hemolytic anemia in adults with PK deficiency in the United States.
-- `gedatolisib_dec` gedatolisib 监管决定：批准 [2026-11-05](https://www.sec.gov/Archives/edgar/data/1603454/000119312526450161/celc-20260930.htm)｜The Company’s first FDA-approved product is REVTORPYK, a potent pan-PI3K and mTORC1/2 inhibitor that comprehensively blocks the phosphatidylinositol 3-kinase (“PI3K”), serine/threonine-protein kinase protein kinase B (“A
-- `avmapki_dec` Avmapki Fakzynja 监管决定：批准 [2026-11-05](https://www.sec.gov/Archives/edgar/data/1526119/000110465926123305/vstm-20260930x10q.htm)｜We market AVMAPKI FAKZYNJA CO-PACK (avutometinib capsules; defactinib tablets) in the United States (“U.S.”), the first treatment specifically FDA-approved for adults with KRAS-mutated LGSOC who have received prior syste
-- Idvynso 监管决定：2026-11-04 的文件写已批准，文件写 2027-04-22 [2026-11-04](https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm)｜In April 2026, the FDA approved Idvynso, a once-daily, two-drug single-tablet regimen of doravirine, a non-nucleoside reverse transcriptase inhibitor, and islatravir, a next-generation nucleoside analog reverse transcrip
-- pitolisant 肠溶片 监管决定：2026-12-16 的文件写已批准，文件写 2027-04-01 [2026-11-04](https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-ex99d1.htm)｜Our first medicine, WAKIX® (pitolisant), is the first and only FDA-approved non-scheduled treatment for excessive daytime sleepiness or cataplexy in patients 6 years of age and older with narcolepsy.
-- pitolisant 肠溶片 监管决定：2026-12-16 的文件写已批准，文件写 2027-04-01 [2026-11-04](https://www.sec.gov/Archives/edgar/data/1802665/000110465926137591/hrmy-ex99d1.htm)｜Our first medicine, WAKIX® (pitolisant), is the first and only FDA-approved non-scheduled treatment for excessive daytime sleepiness or cataplexy in patients 6 years of age and older with narcolepsy.
-- UGN-103 监管决定：2026-11-04 的文件写已批准，文件写 2027-06-14 [2026-11-04](https://www.sec.gov/Archives/edgar/data/1668243/000143774926034780/urgn20260930_10q.htm)｜On April 15, 2020, the FDA approved our NDA for Jelmyto (mitomycin) for pyelocalyceal solution, formerly known as UGN-101, for the treatment of adult patients with low-grade UTUC.
-- UGN-103 监管决定：2026-11-04 的文件写已批准，文件写 2027-06-14 [2026-11-04](https://www.sec.gov/Archives/edgar/data/1668243/000143774926034780/urgn20260930_10q.htm)｜On April 15, 2020, the FDA approved our NDA for Jelmyto (mitomycin) for pyelocalyceal solution, formerly known as UGN-101, for the treatment of adult patients with low-grade UTUC.
-- UGN-103 监管决定：2026-11-04 的文件写已批准，文件写 2027-06-14 [2026-11-04](https://www.sec.gov/Archives/edgar/data/1668243/000143774926034780/urgn20260930_10q.htm)｜On April 15, 2020, the FDA approved our NDA for Jelmyto (mitomycin) for pyelocalyceal solution, formerly known as UGN-101, for the treatment of adult patients with low-grade UTUC.
-- `idvynso_dec` Idvynso 监管决定：批准 [2026-11-04](https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm)｜In April 2026, the FDA approved Idvynso, a once-daily, two-drug single-tablet regimen of doravirine, a non-nucleoside reverse transcriptase inhibitor, and islatravir, a next-generation nucleoside analog reverse transcrip
-- `ugn103_dec` UGN-103 监管决定：批准 [2026-11-04](https://www.sec.gov/Archives/edgar/data/1668243/000143774926034780/urgn20260930_10q.htm)｜On April 15, 2020, the FDA approved our NDA for Jelmyto (mitomycin) for pyelocalyceal solution, formerly known as UGN-101, for the treatment of adult patients with low-grade UTUC.
-- AXS-12 监管决定：2026-11-02 的文件写已批准，文件写 2027-05-01 [2026-11-02](https://www.sec.gov/Archives/edgar/data/1579428/000119312526443752/axsm-20260930.htm)｜Although we submitted NDAs to the FDA for AUVELITY to treat MDD (which was approved), SYMBRAVO (which was approved), and AXS-14 (which received a Refuse to File letter from the FDA, and which we plan to resubmit), as wel
-- AXS-12 监管决定：2026-11-02 的文件写已批准，文件写 2027-05-01 [2026-11-02](https://www.sec.gov/Archives/edgar/data/1579428/000119312526443752/axsm-20260930.htm)｜Although we submitted NDAs to the FDA for AUVELITY to treat MDD (which was approved), SYMBRAVO (which was approved), and AXS-14 (which received a Refuse to File letter from the FDA, and which we plan to resubmit), as wel
-- `axs12_dec` AXS-12 监管决定：批准 [2026-11-02](https://www.sec.gov/Archives/edgar/data/1579428/000119312526443752/axsm-20260930.htm)｜Although we submitted NDAs to the FDA for AUVELITY to treat MDD (which was approved), SYMBRAVO (which was approved), and AXS-14 (which received a Refuse to File letter from the FDA, and which we plan to resubmit), as wel
-- Idvynso 监管决定：2026-11-04 的文件写已批准，文件写 2027-04-22 [2026-10-29](https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm)｜In April 2026, the FDA approved Idvynso, a once-daily, two-drug single-tablet regimen of doravirine, a non-nucleoside reverse transcriptase inhibitor, and islatravir, a next-generation nucleoside analog reverse transcrip
-- Joenja 监管决定：2026-10-27 的文件写已批准，文件写 2027-01-30 [2026-10-27](https://www.sec.gov/Archives/edgar/data/1828316/000182831626000049/a2026q3pressrelease.htm)｜On September 11, 2026, we announced that the U.S. Food and Drug Administration (FDA) had approved our supplemental New Drug Application (sNDA) for 40 mg and 50 mg twice-daily dosing of Joenja as a treatment for children 
-- bepirovirsen 监管决定：2026-10-21 的文件写已批准，文件写 2026-10-21~2027-03-21 [2026-10-21](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009062/a7767z.htm)｜Administration (FDA) has approved Hibsago (bepirovirsen) for the treatment of chronic
-- Anaphylm 监管决定：2026-10-15 的文件写已拒批，文件写 2027-03-16 [2026-10-15](https://www.sec.gov/Archives/edgar/data/1398733/000139873326000058/a2026-10x19aquestivepduf.htm)｜Aquestive submitted the resubmission to the Anaphylm NDA on September 16, 2026, following the August 2026 announcement of positive topline results from human factors and pharmacokinetic (PK) studies conducted to address 
-- AXS-12 监管决定：2026-11-02 的文件写已批准，文件写 2027-05-01 [2026-08-10](https://www.sec.gov/Archives/edgar/data/1579428/000119312526443752/axsm-20260930.htm)｜Although we submitted NDAs to the FDA for AUVELITY to treat MDD (which was approved), SYMBRAVO (which was approved), and AXS-14 (which received a Refuse to File letter from the FDA, and which we plan to resubmit), as wel
-- AXS-12 监管决定：2026-11-02 的文件写已批准，文件写 2027-05-01 [2026-08-10](https://www.sec.gov/Archives/edgar/data/1579428/000119312526443752/axsm-20260930.htm)｜Although we submitted NDAs to the FDA for AUVELITY to treat MDD (which was approved), SYMBRAVO (which was approved), and AXS-14 (which received a Refuse to File letter from the FDA, and which we plan to resubmit), as wel
+- `gedatolisib_dec` gedatolisib 监管决定：批准 [2026-11-05](https://www.sec.gov/Archives/edgar/data/1603454/000119312526450161/celc-20260930.htm)｜On July 14, 2026, the FDA approved our NDA for REVTORPYK in HR+/HER2- ABC, for use in adult patients without a PIK3CA mutation detected following progression on or after treatment with at least one line of endocrine ther
 - 司美格鲁肽 监管决定：2026-12-18 的文件写已批准，文件写 2027-Q1 [2026-08-04](https://www.sec.gov/Archives/edgar/data/353278/000117184326008170/f6k_121726.htm)｜of Ozempic® and Wegovy®, today announced that the US Food and Drug Administration (FDA) has approved Glemway® (once-weekly
-- Briumvi 监管决定：2026-11-09 的文件写已批准，文件写 2028 [2026-06-03](https://www.sec.gov/Archives/edgar/data/1001316/000162828026072257/tgtx-20260930.htm)｜In addition to a research pipeline, TG Therapeutics has received approval from the U.S. Food and Drug Administration (FDA) for BRIUMVI (ublituximab-xiiy) to treat adult patients with relapsing forms of multiple sclerosis
-- lonvo-z 监管决定：2026-11-05 的文件写已批准，文件写 2027-H1 [2026-04-30](https://www.sec.gov/Archives/edgar/data/1652130/000119312526449862/ntla-20260930.htm)｜We believe the BLA for lonvo-z is the first application before the FDA for an in vivo gene editing-based therapeutic, and the FDA has only approved one ex vivo CRISPR/Cas9 genome editing therapy for human therapeutic use
-- lonvo-z 监管决定：2026-11-05 的文件写已批准，文件写 2027-H1 [2026-04-27](https://www.sec.gov/Archives/edgar/data/1652130/000119312526449862/ntla-20260930.htm)｜We believe the BLA for lonvo-z is the first application before the FDA for an in vivo gene editing-based therapeutic, and the FDA has only approved one ex vivo CRISPR/Cas9 genome editing therapy for human therapeutic use
 
-## 没登记的药（8）
+## 没登记的药（7）
 
 - HRS-9231（hengrui） 监管决定：国内刚受理，药库里没有 [2026-12-01](http://static.cninfo.com.cn/finalpage/2026-12-01/1225696130.PDF)｜恒瑞医药关于药品上市许可申请获受理的提示性公告
 - ？（intellia） 监管决定：公司写了目标日，药库里没有，文件写 2026-H2 [2026-11-13](https://www.sec.gov/Archives/edgar/data/1652130/000119312526460948/ntla-ex99_1.htm)｜2025 24 months prior to PDUFA H1'26 12 months prior to PDUFA H2'26 Six months prior to PDUFA PAYER ACCOUNT TEAM REIMBURSEMENT TEAM STRATEGIC ACCOUNT TEAM FIELD MEDICAL TEAM SALES TEAM PATIENT SERVICES TEAM NURSE CASE MAN
-- ？（eton） 监管决定：公司写了目标日，药库里没有，文件写 2027-05-28 [2026-11-05](https://www.sec.gov/Archives/edgar/data/1710340/000171034026000006/eton-2026q332026xexx991.htm)｜KHINDIVI label expansion Prior Approval Supplement (PAS) accepted for review and assigned May 28, 2027 PDUFA date.
 - Valtoco（aquestive） 监管决定：公司写了目标日，药库里没有，文件写 2027-03-23 [2026-11-03](https://www.sec.gov/Archives/edgar/data/1398733/000139873326000074/aqst-20260930.htm)｜Final FDA approval for patients twelve years of age and older is subject to expiration of the orphan drug exclusivity for Valtoco® on January 10, 2027, and final FDA action, with a PDUFA goal date of March 23, 2027.
 - ？（aquestive） 监管决定：公司写了目标日，药库里没有，文件写 2027-03-29 [2026-11-03](https://www.sec.gov/Archives/edgar/data/1398733/000139873326000074/aqst-20260930.htm)｜The Company has also submitted a Type 9 NDA seeking to add patients six to eleven years of age to the label, with a PDUFA goal date of March 29, 2027.
 - ？（gsk） 监管决定：公司写了目标日，药库里没有，文件写 2027-02 [2026-08-24](https://www.sec.gov/Archives/edgar/data/1131399/000165495426007798/a7607r.htm)｜FDA has assigned a PDUFA action date of February 2027.
 - ？（ultragenyx） 监管决定：公司写了目标日，药库里没有，文件写 2026-H2 [2026-08-04](https://www.sec.gov/Archives/edgar/data/1515673/000119312526332802/rare-ex99_1.htm)｜Catalysts in second half of 2026 include two PDUFA dates and pivotal data readout from
 - ？（merck） 监管决定：公司写了目标日，药库里没有，文件写 2026-H2 [2026-05-04](https://www.sec.gov/Archives/edgar/data/310158/000162828026029802/mrk-20260331.htm)｜The FDA set PDUFA dates in the second half of 2026 for these applications.
 
-## 要人看（3）
+## 要人看（4）
 
 - `ozekibart_dec` ozekibart 监管决定：带“可能 / 如果”或上下文不够确定，文件写 2026-H2，现在记的是 2027-04-14 [2026-09-28](https://www.sec.gov/Archives/edgar/data/2007919/000200791926000050/inhibrxpresentation_sept.htm)｜n to meet with FDA to discuss 1L CRC registrational trial design and potential accelerated regulatory pathway for 4L CRC INBRX-106 Initiation of Phase 3 portion of HexAgon study Ozekibart (INBRX-109) Potential approval a
 - `g.vertex.a_vertex_vx_147.readout.d03cca` inaxaplin 数据读出：带“可能 / 如果”或上下文不够确定，文件写 2027-01-01~2027-04-30，现在记的是 2027-01-01 ~ 2027-06-30 [2026-08-04](https://www.sec.gov/Archives/edgar/data/875320/000087532026000259/vrtx-20260630.htm)｜We expect to share data from the interim analysis of the AMPLITUDE clinical trial in early 2027.
+- `briumvi_dec` Briumvi 监管决定：带“可能 / 如果”或上下文不够确定，文件写 2028，现在记的是 2027-07-10 [2026-06-03](https://www.sec.gov/Archives/edgar/data/1001316/000143774926019262/ex_970980.htm)｜We look forward to reporting Phase 3 data later this year or early next year and, if successful, advancing toward a potential approval in 2028.”
 - `g.vertex.a_vertex_vx_147.readout.d03cca` inaxaplin 数据读出：带“可能 / 如果”或上下文不够确定，文件写 2027-01-01~2027-04-30，现在记的是 2027-01-01 ~ 2027-06-30 [2026-05-05](https://www.sec.gov/Archives/edgar/data/875320/000087532026000173/vrtx-20260331.htm)｜We expect to share data from the interim analysis in early 2027.
 
 ## 国内审批超过八成先例（1）
 
 - 玛仕度肽 监管决定：受理 2024-08-01，已经比八成先例都久：可能已经批了、在补资料，或撤回了 [2024-08-01](https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0801/2024080101259_c.pdf)｜自愿公告 - 国家药品监督管理局受理玛仕度肽治疗2型糖尿病的新药上市申请
 
-## 对不上（88）
+## 对不上（91）
 
 - mezagitamab 数据读出：这个药有几个待揭晓，原话没写是哪个，文件写 2027-04-01~2028-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜ine protein-to-creatinine ratio (UPCR) at 96 weeks Renal function (eGFR) stable over 96 weeks UPCR: −53.4%, 95% CI −72.6 to −20.7 eGFR: +3.2 mL/min/1.73 m², 95% CI −1.1 to +7.5 Phase 3 study ongoing, readout expected FY2
 - zasocitinib 监管决定：没有对应的事件，文件写 2028-04-01~2029-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜FY2026 U.S. PDUFA date for PsO +11 target PsO submissions encompassing 44 countries FY2027 – FY2028 Continued expansion EU, Japan and China anticipated PsO approval decisions +PsO target submissions in an additional 22 c
@@ -120,6 +88,7 @@
 - encaleret 数据读出：没有对应的事件，文件写 2028-01-01~2028-04-30 [2026-10-29](https://www.sec.gov/Archives/edgar/data/1743881/000174388126000033/bbio-20260930xex991.htm)｜Topline data are expected in early 2028, representing a potential second indication in an estimated population of 200,000 patients in the U.S. and EU
 - 口服 infigratinib 监管决定：没有对应的事件，文件写 2027-H2 [2026-10-29](https://www.sec.gov/Archives/edgar/data/1743881/000174388126000033/bbio-20260930xex991.htm)｜The MAA is now under EMA review with potential EU approval in the second half of 2027.
 - povorcitinib 数据读出：没有对应的事件，文件写 2026-10-29~2026-12-31 [2026-10-29](https://www.sec.gov/Archives/edgar/data/879169/000087916926000063/incy-q32026xexx991.htm)｜Phase 3 data expected by year-end for povorcitinib in prurigo nodularis (PN) and ruxolitinib cream in hidradenitis suppurativa (HS)
+- troriluzole 数据读出：没有对应的事件，文件写 2026-H2 [2026-10-29](https://www.sec.gov/Archives/edgar/data/1935979/000193597926000093/a2026q3bhvnearningsprex991.htm)｜Topline results for Phase 2/3 study expected in 2H 2026.
 - zanzalintinib + 阿替利珠单抗 数据读出：没有对应的事件，文件写 2027-Q1 [2026-10-29](https://www.sec.gov/Archives/edgar/data/939767/000093976726000114/exel20260930exhibit991.htm)｜Topline Results for Phase 3 STELLAR-304 Pivotal Trial Expected in First Quarter of 2027.
 - zanzalintinib + 阿替利珠单抗 数据读出：没有对应的事件，文件写 2027-Q1 [2026-10-29](https://www.sec.gov/Archives/edgar/data/939767/000093976726000114/exel20260930exhibit991.htm)｜Today, Exelixis announced it expects topline results from the phase 3 STELLAR-304 pivotal trial in the first quarter of 2027.
 - Viaskin 花生贴 递交上市申请：没有对应的事件，文件写 2027 [2026-10-28](https://www.sec.gov/Archives/edgar/data/1613780/000162828026067930/dbvt-20260930.htm)｜We will continue the regulatory dialogue with FDA over the next few months and expect to submit the BLA for Viaskin Peanut in toddlers 1 through 3 years old in 2027, and we expect to will provide further update once the 
@@ -127,9 +96,8 @@
 - Vyvgart 数据读出：没有对应的事件，文件写 2026-10-22~2026-12-31 [2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm)｜Reported positive Phase 3 ALKIVIA results with consistent and clinically meaningful treatment effects observed across immune-mediated necrotizing myopathy (IMNM) and dermatomyositis (DM); sBLA for VYVGART Hytrulo in IMNM
 - Vyvgart 数据读出：没有对应的事件，文件写 2027-H2 [2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm)｜Topline results from Phase 3 EMVIGORATE and EMNERGIZE studies in CIDP anticipated in the second half of 2027
 - Vyvgart 数据读出：没有对应的事件，文件写 2026-12 [2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm)｜Phase 3 MMN data for empasiprubart expected in December 2026
-- Vyvgart 数据读出：没有对应的事件，文件写 2027-H1 [2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm)｜Topline results from Phase 3 ADVANCE-NEXT study in primary ITP expected in first half of 2027
 
-## 时间还太宽的（47）：去财报电话会、投资者演示、会议日程、行业报道里找更具体的说法
+## 时间还太宽的（48）：去财报电话会、投资者演示、会议日程、行业报道里找更具体的说法
 
 找法：先搜“药名 + topline / data + 年份”和“公司名 + investor day / JPM / earnings call transcript”；再看会议摘要标题和日程；入组完成日 + 随访期也能推。找到后用 set-window 写入，第三方说法只能 C 级。
 
@@ -154,8 +122,9 @@
 - `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周）｜2027-01-01 ~ 2027-06-30（第三方）
 - `efzimfotase_us_pdufa` efzimfotase alfa FDA 决定（低磷酸酯酶症，2 岁及以上）｜2027-01-01 ~ 2027-06-30（公司指引）
 - `cn_zanidatamab_dec` 泽尼达妥单抗 中国决定（HER2 阳性胃食管癌一线，百济神州）｜2027-01-01 ~ 2027-06-30（公司指引）
+- `bepirovirsen_eu_dec` bepirovirsen 欧盟决定（慢性乙肝）｜2027-01-01 ~ 2027-06-30（公司指引）
+- `ziltivekimab_athena_tl` ATHENA 顶线：ziltivekimab 用于射血分数保留的心衰｜2027-01-01 ~ 2027-06-30（公司指引）
 - `g.beone.tislelizumab.decision.2a7c35` 替雷利珠单抗 监管决定（the treatment of adult patients with fir）｜2027-01-01 ~ 2027-06-30（公司指引）
-- `g.gsk.a_bepirovirsen.decision.9fb1cc` bepirovirsen 监管决定（chronic hepatitis B）｜2027-01-01 ~ 2027-06-30（公司指引）
 - `g.vertex.a_vertex_vx_006.readout.388f28` povetacicept 数据读出（gMG）｜2027-01-01 ~ 2027-06-30（公司指引）
 - `g.vertex.a_vertex_vx_147.readout.d03cca` inaxaplin 数据读出（AMKD）｜2027-01-01 ~ 2027-06-30（公司指引）
 - `tm.a_novartis_bion_1301.readout.c4268a` zigakibart 读出（BEYOND）｜2027-01-01 ~ 2027-06-30（公司指引）

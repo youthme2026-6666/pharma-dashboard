@@ -92,6 +92,8 @@ def model(ps):
     for k in ("new", "ext", "pri"):
         xs = by[k] if len(by[k]) >= Z else by["ext"] if k == "pri" else [p["days"] for p in ps]      # 优先审评的样本不够时按增加适应症算
         m[k] = {"n": len(xs), "p20": _q(xs, .2), "p50": _q(xs, .5), "p80": _q(xs, .8)} if xs else None
+        if m[k] and len(by[k]) < Z:
+            m[k]["as"] = "ext" if k == "pri" else "all"                # 自己的先例不够，借用了哪一类
     return m
 
 

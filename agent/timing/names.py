@@ -41,6 +41,9 @@ def drug_names():
             add(i, [v["name"]] + list(v.get("al") or []), v["cos"])
     for i, al in _load("agent/timing/universe.json").get("aliases", {}).items():
         add(i, al, [])
+    for i, xs in _load("catalyst/data/mech.json")["links"].items():          # 金字塔缺的公司关系
+        if i in out and isinstance(xs, list):
+            add(i, [], [x["c"] for x in xs if x.get("kind") in ("own", "partner")])
     key = lambda n: re.sub(r"^(?:oral|subcutaneous|sc|iv)(?=[a-z])", "", re.sub(r"[^a-z0-9]", "", n.lower()))
     known = {}
     for i, r in out.items():

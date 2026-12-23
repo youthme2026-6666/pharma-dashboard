@@ -2,12 +2,9 @@
 
 ## 错误（必须修）：0
 
-## 提醒：3
-- `lorundrostat_pdufa` lorundrostat FDA 决定（高血压） — 读法待复核：已经揭晓，读法还是揭晓前写的
-- `relutrigine_pdufa` relutrigine FDA 决定（SCN2A / SCN8A 发育性癫痫性脑病） — 读法待复核：已经揭晓，读法还是揭晓前写的
-- `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出 — 读法待复核：时间窗变了（写读法时 2027-02-01 ~ 2027-05-31（Q），现在 2027-04-01 ~ 2027-07-31（Q））
+## 提醒：0
 
-## 信息：146
+## 信息：134
 - `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `hrs7535_cn_dec` HRS-7535 中国审批（2 型糖尿病） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `ibi343_cn_dec` IBI343 中国审批（胃癌，CLDN18.2 阳性） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
@@ -21,19 +18,10 @@
 - `eu_sintilimab_dec` 信迪利单抗 欧盟决定（非鳞 NSCLC，信达生物） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `eu_taletrectinib_dec` taletrectinib 欧盟决定（ROS1 阳性 NSCLC，Nuvation Bio） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `cn_zanidatamab_dec` 泽尼达妥单抗 中国决定（HER2 阳性胃食管癌一线，百济神州） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `emerald_tl` EMERALD 顶线：relutrigine 用于发育性癫痫性脑病 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `hrs9531_cn_dec_ob` 瑞普泊肽（HRS9531） 中国审批（肥胖） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `hrs7535_cn_dec_ob` HRS-7535 中国审批（肥胖） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `ivonescimab_btc_cn_dec` 依沃西 中国审批（胆道癌一线） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `bofanglutide_cn_dec` 博凡格鲁肽（GZR18） 中国审批（肥胖） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `hdm1002_cn_dec` 卡维列隆（HDM1002） 中国审批（肥胖） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `olatorepatide_cn_dec` 奥莱泊肽（HS-20094） 中国审批（肥胖） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `sactmt_cn_nsclc_pos` sac-TMT 中国审批（NSCLC 一线，PD-L1 阳性，加K药） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `sactmt_cn_tnbc1l` sac-TMT 中国审批（三阴性乳腺癌一线） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `sactmt_cn_nsclc_neg` sac-TMT 中国审批（非鳞 NSCLC 一线，PD-L1 阴性，加K药） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `a1811_cn_her2low` 瑞康曲妥珠单抗 中国审批（HER2 低表达乳腺癌） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `a1811_cn_her2pos1l` 瑞康曲妥珠单抗 中国审批（HER2 阳性乳腺癌一线） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `shra2009_cn_dec` 瑞康芦泽妥塔单抗（SHR-A2009） 中国审批（EGFR 突变 NSCLC，TKI 之后） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `tqb2102_cn_dec` TQB2102 中国审批（HER2 低表达乳腺癌） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `hs20093_cn_sclc` 瑞康立伏妥塔单抗（HS-20093） 中国审批（小细胞肺癌） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `kn026_cn_bcneo` 安尼妥单抗（KN026） 中国审批（HER2 阳性乳腺癌，手术前） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
@@ -68,8 +56,8 @@
 - `t.tropion_lung14.readout` TROPION-Lung14 读出 — 时间未公布
 - `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `vanquish1` VANQUISH-1 顶线（VK2735 皮下每周，无糖尿病肥胖） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `anitocel_pdufa` anito-cel FDA 决定（复发 / 难治多发性骨髓瘤，四线及以后） — 窗口只剩 0 天
-- `tozorakimab_copd` tozorakimab FDA 决定（COPD） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `nrdl27_plan` 2027 年医保目录调整工作方案 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `nrdl27_nego` 2027 年医保目录现场谈判 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `nrdl27_pub` 2027 年版国家医保目录公布 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -86,16 +74,11 @@
 - `moonrise1_full` MoonRISe-1 完整结果公布（erda-iDRS，中危 NMIBC） — 时间未公布
 - `hrs9531_cn_dec_t2d` 瑞普泊肽（HRS9531） 中国审批（2 型糖尿病） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `trenibote_us_resub` TrenibotE 回复 FDA 完全回应函（重新递交） — 时间未公布
-- `bezu_adv_dec` bezuclastinib FDA 决定（晚期系统性肥大细胞增多症，Cogent） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `avmapki_dec` Avmapki Fakzynja FDA 决定（已获批适应症，泡罩包装，Verastem） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `skinte_dec` SkinTE FDA 决定（糖尿病足溃疡，PolarityBio） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `biktarvy_ped_dec` Biktarvy FDA 决定（HIV，4 周龄以上儿童，吉利德） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `pitolisant_gr_dec` pitolisant 肠溶片 FDA 决定（发作性睡病，Harmony） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `idvynso_dec` Idvynso FDA 决定（HIV，初治，默沙东） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `axs12_dec` AXS-12 FDA 决定（发作性睡病猝倒，Axsome） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `darovasertib_dec` darovasertib FDA 决定（葡萄膜黑色素瘤，转移性，IDEAYA） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `ugn103_dec` UGN-103 FDA 决定（低级别中危膀胱癌，UroGen） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `mivcel_dec` miv-cel FDA 决定（僵人综合征，Kyverna） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `ralinepag_dec` ralinepag FDA 决定（肺动脉高压，United Therapeutics） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `gedatolisib_dec` gedatolisib FDA 决定（HR 阳性乳腺癌，PIK3CA 突变，Celcuity） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `selinexor_mf_dec` Xpovio FDA 决定（骨髓纤维化，加芦可替尼，Karyopharm） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `vamikibart_dec` vamikibart FDA 决定（葡萄膜炎黄斑水肿，罗氏） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -112,6 +95,7 @@
 - `eu_sonrotoclax_dec` sonrotoclax 欧盟决定（套细胞淋巴瘤，经治，百济神州） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_enlicitide_dec` enlicitide 欧盟决定（高胆固醇血症，口服，默沙东） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_mflusiva_dec` mFlusiva 欧盟决定（流感预防，50 岁以上，Moderna） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `eu_garetosmab_dec` garetosmab 欧盟决定（进行性骨化性纤维发育不良，再生元） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_taletrectinib_dec` taletrectinib 欧盟决定（ROS1 阳性 NSCLC，Nuvation Bio） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_gazyva_mn_dec` Gazyvaro 欧盟决定（膜性肾病，罗氏） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `hrs9531_cn_dec_ob` 瑞普泊肽（HRS9531） 中国审批（肥胖） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -154,3 +138,4 @@
 - `rusfertide_us_appr` FDA 批准 Mimrylo（rusfertide）：真性红细胞增多症 — 药物库里 rusfertide 还是 filed，已有批准事件（2026-08-28），按已上市显示；金字塔待更新
 - `cemdisiran_us_appr` FDA 批准 Livsayis（cemdisiran）：全身型重症肌无力 — 药物库里 cemdisiran 还是 filed，已有批准事件（2026-11-18），按已上市显示；金字塔待更新
 - `gefurulimab_us_appr` FDA 批准 Klygefa（gefurulimab）：全身型重症肌无力 — 药物库里 gefurulimab 还是 filed，已有批准事件（2026-11-16），按已上市显示；金字塔待更新
+- `bepirovirsen_us` FDA 批准 Hibsago（bepirovirsen）：慢性乙肝 — 药物库里 bepirovirsen 还是 p3，已有批准事件（2026-10-20），按已上市显示；金字塔待更新

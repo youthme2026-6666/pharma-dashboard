@@ -1163,7 +1163,7 @@ def apply_timing(cx, ev, tm=None):
                and (not g.get("trial") or not p.get("tn") or _tn(p["tn"]) == _tn(g["trial"])) for p in idx.get(g["drug"], [])):
             log.append(("past", g["drug"], "", g["win"]))
             continue
-        dn = next((x for x in done if x[0] == g["drug"] and x[1] >= g["filed"] and x[2] == (g.get("reg") or "us")), None) if g["kind"] == "decision" and not exact else None
+        dn = next((x for x in done if x[0] == g["drug"] and x[1] > g["filed"] and x[2] == (g.get("reg") or "us")), None) if g["kind"] == "decision" and not exact else None
         if dn:                                                   # 说了目标日之后，又有文件写着已经批了 / 被拒了：提醒去核对，不当待揭晓
             if not any(p.get("past") and p["kind"] == "decision" and p.get("s") and abs(_days(p["s"], d(dn[1]))) <= 60 for p in idx.get(g["drug"], [])):
                 todo.append({"t": "可能已有结果", "why": "%s 的文件写已%s" % (dn[1], dn[3]), "id": None, "drug": nm(g["drug"]), "kind": "decision", "win": g["win"], "filed": g["filed"], "u": dn[4], "q": dn[5][:300]})
@@ -1205,6 +1205,8 @@ def apply_timing(cx, ev, tm=None):
             act = "confirm" if a <= s0 <= b else "hold"          # 已经有目标日了，笼统的说法不改它
         elif a >= s0 and e0 and b <= e0 or e0 is None and a >= s0:
             act = "hold" if soft else "narrow"
+        elif e0 and e.get("basis") in ("registry", "history") and not soft and a <= e0 and b >= s0 and not (a <= s0 and e0 <= b) and _days(a, b) <= 185:
+            act = "move"                                         # 登记推算的有一截落在公司说的时间外面：听公司的
         elif e0 and a <= e0 and b >= s0 and _days(a, b) >= _days(s0, e0):
             act = "confirm"                                      # 新说法更宽、包得住原来的
         elif s0 and any(x <= (e0 or x) and y >= s0 for x, y in alt):
@@ -1225,7 +1227,8 @@ def apply_timing(cx, ev, tm=None):
             _tm_src(e, g)
             log.append((act, e["id"], was, g["win"]))
         elif act == "confirm":
-            if e.get("grade") == "C":
+            # 公司说的只在和现在一样细、或更细时才算“公司给的时间”；公司只说到年，登记推算到季度的，仍算推算
+            if e.get("grade") == "C" and e0 and _days(a, b) <= _days(s0, e0) * 1.5 + 1:
                 e["grade"] = "B"
                 e["basis"] = "official" if g.get("hard") else "company"
             _tm_src(e, g)
@@ -1236,7 +1239,9 @@ def apply_timing(cx, ev, tm=None):
             _hist_add(e, g["filed"], a, b, "D", "公司 %s" % said, g["u"], "official")      # 旧文件里的目标日比现在早：说明推迟过，记进预告史
         if act != "old":
             cur = e.get("tm")
-            if not cur or cur.get("act") in ("hold", "confirm") or act in ("set", "narrow", "move"):
+            rec["pr"] = bool(g.get("prose", True))
+            rank = lambda r: (r.get("act") in ("set", "narrow", "move"), r.get("act") == "confirm", bool(r.get("pr")), r["filed"])      # 同样是确认：成句的话优先于幻灯片，再看新旧
+            if not cur or rank(rec) >= rank(cur):
                 e["tm"] = rec
 
     # 2) EMA：评审会给了正面意见的，欧盟委员会 67 天内决定；已经决定的直接记结果（官方总表）
@@ -1281,7 +1286,8 @@ def apply_timing(cx, ev, tm=None):
 
     def cn_note(x):
         s = m.get(x["kind"]) or {}
-        return "%s 受理；%s，近年 %d 个先例从受理到批准用了 %s–%s 天（中位 %s）" % (x["acc"], KN[x["kind"]], s.get("n") or 0, s.get("p20"), s.get("p80"), s.get("p50"))
+        like = "%s，近年 %d 个先例" % (KN[x["kind"]], s.get("n") or 0) if not s.get("as") else "%s，这类先例太少，借用%s的 %d 个先例" % (KN[x["kind"]], {"ext": "增加适应症"}.get(s["as"], "各类申请"), s.get("n") or 0)
+        return "%s 受理。%s：中间六成从受理到批准用了 %s–%s 天（中位 %s）" % (x["acc"], like, s.get("p20"), s.get("p80"), s.get("p50"))
     for e in list(ev.values()):
         if e["kind"] != "decision" or e.get("region") != "cn" or e.get("past") or (e.get("s") and e.get("basis") in ("company", "official")):
             continue

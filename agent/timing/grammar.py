@@ -252,7 +252,8 @@ VAGUE = re.compile(r"\b(?:coming|next few|next several)\b", re.I)          # “
 
 def prose(u, n_win):
     """是一句完整的话，还是幻灯片、表格里挤在一起的一堆字。后者里“哪个药配哪个日期”靠不住。"""
-    if re.search(r"[•|▪●]", u) or n_win > 3 or len(re.findall(r"\bPhase\b", u)) > 2 and len(u) > 260:
+    u = u.lstrip(" •▪●◦–-*")
+    if re.search(r"[•|▪●◦]", u) or n_win > 3 or len(re.findall(r"\bPhase\b", u)) > 2 and len(u) > 260:
         return False
     if not re.search(r"\b(?:expect|anticipat|plan|will|intend|remain|target|project|schedul|has|have|is|are|was|were|be|set|assigned|now)\w*\b", u, re.I):
         return False

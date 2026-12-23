@@ -108,7 +108,9 @@ class Board:
         """时间依据：[怎么来的, 原话, 出处, 网址, 说明]。"""
         t, src = e.get("tm") or {}, e.get("src") or []
         q = next((x for x in src if x.get("q")), {})
-        if t.get("act") in ("set", "narrow", "move", "new", "confirm"):          # 程序从公司文件里抄出的原话，和现在的时间窗对得上的优先
+        if e.get("basis") in ("rule", "registry", "history"):                      # 推算的：写怎么推的，不拿对不上的原话充数
+            q = {}
+        elif t.get("act") in ("set", "narrow", "move", "new", "confirm"):          # 程序从公司文件里抄出的原话，和现在的时间窗对得上的优先
             same = t.get("win") in (e.get("s"), "%s~%s" % (e.get("s"), e.get("e"))) or t["act"] != "confirm"
             if same or not q:
                 q = {"q": t.get("q"), "n": "%s（%s）" % (t.get("form") or "公司文件", t.get("filed")), "u": t.get("u")}
@@ -139,8 +141,10 @@ class Board:
             r["h"] = [x for k, x in enumerate(h) if k == 0 or x[1:3] != h[k - 1][1:3]] if len({(x[1], x[2]) for x in h}) > 1 else None
             r["bs"] = self.basis(e) if e.get("s") and not e.get("up") else None
             r["bk"] = e.get("basis")
+            if re.search(r"预计(?:会)?延期", e.get("note") or ""):
+                r["fl"] = "预计延期"
         if e["kind"] in ("decision", "adcom"):
-            r["reg"] = REG.get(e.get("region") or "", "监管")
+            r["reg"] = self.C["reg"].get(e["id"]) or REG.get(e.get("region") or "", "监管")
         if e.get("s") and not e.get("e") and not e.get("past"):
             r["op"], r["e"] = 1, "2031-12-31"
         if e.get("basis") in ("rule", "registry", "history", "third") or e.get("up"):

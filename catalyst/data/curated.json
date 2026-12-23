@@ -863,16 +863,31 @@
    "title": "tozorakimab FDA 决定（COPD）",
    "q": "IL-33 抗体能否进入 COPD 生物制剂市场？",
    "win": "2027-Q1",
-   "basis": "third",
-   "grade": "C",
+   "basis": "company",
+   "grade": "B",
    "w": 2,
    "src": [
+    {
+     "u": "https://stockanalysis.com/quote/lon/AZN/transcripts/699720-q3-2026/",
+     "n": "阿斯利康 Q3 2026 业绩电话会实录",
+     "q": "Currently anticipate U.S. launch in the first quarter of 2027, subject to regulatory approval"
+    },
     {
      "u": "https://www.zacks.com/stock/news/2991905",
      "n": "Zacks（第三方）"
     }
    ],
-   "drug": "a_az_medi3506"
+   "drug": "a_az_medi3506",
+   "hist": [
+    {
+     "asof": "2026-10-30",
+     "win": "2027-Q1",
+     "by": "阿斯利康 Q3 2026 业绩电话会：预计 2027 年第一季度在美国上市，要看审批",
+     "src": "https://stockanalysis.com/quote/lon/AZN/transcripts/699720-q3-2026/",
+     "basis": "company"
+    }
+   ],
+   "asof": "2026-12-23"
   },
   {
    "id": "zasocitinib_nda",
@@ -2657,7 +2672,7 @@
    "win": "未公布",
    "basis": "rule",
    "grade": "C",
-   "note": "康方生物 2026 中期报告：2026 年 2 月上市申请获国家药监局受理，审评中，未给时间",
+   "note": "",
    "src": [
     {
      "u": "https://flcube.com/?p=58304",
@@ -3684,7 +3699,6 @@
    "id": "idvynso_dec",
    "kind": "decision",
    "region": "us",
-   "x": "x_idvynso",
    "title": "Idvynso FDA 决定（HIV，初治，默沙东）",
    "ind": "HIV，初治",
    "ty": "ext",
@@ -3697,7 +3711,8 @@
      "u": "https://www.biopharmawatch.com/blog/pdufa-dates-2027",
      "n": "第三方日历 BiopharmaWatch"
     }
-   ]
+   ],
+   "drug": "a_merck_mk_8591d"
   },
   {
    "id": "deucrictibant_dec",
@@ -4573,7 +4588,6 @@
    "id": "bofanglutide_cn_dec",
    "kind": "decision",
    "region": "cn",
-   "x": "x_bofanglutide",
    "title": "博凡格鲁肽（GZR18） 中国审批（肥胖）",
    "ind": "肥胖",
    "ty": "new",
@@ -4588,7 +4602,8 @@
      "u": "https://mtz.china.com/touzi/2026/0902/264289.html",
      "n": "财讯网转 CDE 官网（2026-09-02）"
     }
-   ]
+   ],
+   "drug": "a_menarini_gzr18"
   },
   {
    "id": "hdm1002_cn_dec",
@@ -4990,9 +5005,8 @@
    "id": "sema_cn_generic",
    "kind": "decision",
    "region": "cn",
-   "drug": "semaglutide",
    "title": "国产司美格鲁肽最早获批（九源、华东、丽珠、石药、联邦等）",
-   "ind": "2 型糖尿病、肥胖，国产版",
+   "ind": "2 型糖尿病、肥胖",
    "ty": "new",
    "win": "2027-Q2~2027-Q4",
    "basis": "third",
@@ -5008,6 +5022,13 @@
     {
      "u": "https://m.jiemian.com/article/15405443.html",
      "n": "界面新闻（2026-12-03）"
+    }
+   ],
+   "x": "x_sema_generic",
+   "exp": [
+    {
+     "t": "NVO",
+     "kind": "rival"
     }
    ]
   },
@@ -5158,7 +5179,6 @@
    "id": "vla15_eu_dec",
    "kind": "decision",
    "region": "eu",
-   "x": "x_vla15",
    "title": "莱姆病疫苗（VLA15）欧盟决定",
    "ind": "莱姆病预防",
    "ty": "new",
@@ -5173,13 +5193,13 @@
      "u": "https://www.biopharminternational.com/view/valneva-and-pfizer-s-lyme-disease-vaccine-lb6v-moves-toward-2027-regulatory-decisions",
      "n": "BioPharm International"
     }
-   ]
+   ],
+   "drug": "a_pfizer_vla15"
   },
   {
    "id": "rinvoq_aa_us",
    "kind": "decision",
    "region": "us",
-   "x": "x_rinvoq",
    "title": "Rinvoq FDA 决定（重度斑秃）",
    "ind": "重度斑秃",
    "ty": "ext",
@@ -5194,7 +5214,8 @@
      "u": "https://news.abbvie.com/2026-04-28-AbbVie-Submits-Application-to-FDA-for-Upadacitinib-RINVOQ-R-for-Adults-and-Adolescents-with-Severe-Alopecia-Areata",
      "n": "艾伯维新闻稿（2026-04-28）"
     }
-   ]
+   ],
+   "drug": "a_abbvie_upadacitinib"
   },
   {
    "id": "pelabresib_eu_dec",
@@ -5335,7 +5356,7 @@
      "n": "Dermatology Times（2026-11-23）"
     }
    ],
-   "x": "x_rinvoq"
+   "drug": "a_abbvie_upadacitinib"
   },
   {
    "id": "orforglipron_cn_ob",
@@ -5452,6 +5473,101 @@
     }
    ],
    "x": "x_povorcitinib"
+  },
+  {
+   "id": "bepirovirsen_eu_dec",
+   "kind": "decision",
+   "region": "eu",
+   "drug": "a_bepirovirsen",
+   "title": "bepirovirsen 欧盟决定（慢性乙肝）",
+   "ind": "慢性乙肝",
+   "ty": "new",
+   "win": "2027-H1",
+   "basis": "company",
+   "grade": "A",
+   "w": 2,
+   "asof": "2026-12-23",
+   "covers": [
+    "g.gsk.a_bepirovirsen.decision.9fb1cc"
+   ],
+   "src": [
+    {
+     "u": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426009181/a6993a.htm",
+     "n": "GSK 6-K 业绩公告（2026-10-28）",
+     "q": "bepirovirsen | B-WELL 1/2 (chronic hepatitis B) | Regulatory decision (EU, CN)"
+    }
+   ]
+  },
+  {
+   "id": "bepirovirsen_us",
+   "kind": "decision",
+   "region": "us",
+   "drug": "a_bepirovirsen",
+   "title": "FDA 批准 Hibsago（bepirovirsen）：慢性乙肝",
+   "ind": "慢性乙肝",
+   "ty": "new",
+   "date": "2026-10-20",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "approved",
+    "text": "比 10-26 的目标日早六天；日本更早批准"
+   },
+   "src": [
+    {
+     "u": "https://www.sec.gov/Archives/edgar/data/874015/000114036126040388/ef20084189_8k.htm",
+     "n": "Ionis 8-K（2026-10-21）"
+    }
+   ]
+  },
+  {
+   "id": "bepirovirsen_cn",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_bepirovirsen",
+   "title": "中国批准 Hibsago（bepirovirsen）：慢性乙肝",
+   "ind": "慢性乙肝",
+   "ty": "new",
+   "date": "2026-11-27",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "approved",
+    "text": "公司原来说 2027 年上半年"
+   },
+   "src": [
+    {
+     "u": "https://www.sec.gov/Archives/edgar/data/1131399/000165495426010144/a7209e.htm",
+     "n": "GSK 6-K（2026-11-27）"
+    }
+   ]
+  },
+  {
+   "id": "ziltivekimab_athena_tl",
+   "kind": "readout",
+   "drug": "a_novo_ziltivekimab",
+   "trial_name": "ATHENA",
+   "dis": "hf",
+   "title": "ATHENA 顶线：ziltivekimab 用于射血分数保留的心衰",
+   "ind": "心力衰竭",
+   "win": "2027-H1",
+   "basis": "company",
+   "grade": "A",
+   "w": 2,
+   "asof": "2026-12-23",
+   "note": "同类的 ZEUS 已经失败，HERMES 已停止给药；ATHENA 最后一名病人已完成治疗",
+   "covers": [
+    "reg.NCT06200207"
+   ],
+   "src": [
+    {
+     "u": "https://www.sec.gov/Archives/edgar/data/353278/000162828026069805/caq32026.htm",
+     "n": "诺和诺德 6-K（2026-11-04）",
+     "q": "Readout for both trials is currently expected in the first half of 2027."
+    }
+   ]
   }
  ]
 }

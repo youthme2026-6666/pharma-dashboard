@@ -29,13 +29,13 @@
    "id": "company_ir",
    "name": "公司公告与业绩材料",
    "kind": "company",
-   "mode": "semi",
-   "status": "manual",
+   "mode": "auto",
+   "status": "live",
    "gives": "读出、递交、PDUFA 日、上市时间的公司指引；每次业绩会更新一次 → 预告史",
    "precision": "日 ~ 年",
-   "cadence": "每季 + 临时公告",
+   "cadence": "工作日一天三次 + 人工补",
    "grade": "A",
-   "how": "现在：python3 cat.py brief 生成任务书（逾期、临近末端、未公布、C 级），联网核对后用 set-window / happen 写入；以后：接财务看板的 SEC、港交所、巨潮适配器，自动找含 PDUFA / topline / 读出 / 预计 等字样的新公告"
+   "how": "同仓库 agent/timing：读 80 家公司的 8-K、6-K、10-Q、10-K、20-F 全文，抄下“预计何时”的原话，对到事件上；对不准的进 dist/timing_todo.md。业绩电话会实录、投资者日由维护会话查，用 set-window 写入"
   },
   {
    "id": "ctgov",
@@ -54,48 +54,48 @@
    "name": "FDA 咨询委员会日历 · Federal Register",
    "kind": "official",
    "mode": "auto",
-   "status": "planned",
+   "status": "live",
    "gives": "专家会日期与议题",
    "precision": "日",
-   "cadence": "每周",
+   "cadence": "工作日一天三次",
    "grade": "A",
-   "how": "federalregister.gov API 按委员会名检索会议通知"
+   "how": "agent/timing：federalregister.gov API 检索会议通知，从 dates 里取会议日"
   },
   {
    "id": "fda_approvals",
    "name": "FDA 批准记录（Drugs@FDA / openFDA）",
    "kind": "official",
    "mode": "auto",
-   "status": "planned",
+   "status": "live",
    "gives": "实际批准日 → 结果与守时",
    "precision": "日",
-   "cadence": "每天",
+   "cadence": "工作日一天三次",
    "grade": "A",
-   "how": "openFDA drugsfda 端点；与待决定的 PDUFA 事件按药名匹配"
+   "how": "agent/timing：openFDA drugsfda 新批准和 transparency/crl 拒批信；和待决定的事件按药名对，只提醒去核对，不自动改"
   },
   {
    "id": "ema",
    "name": "EMA：CHMP 例会日历与会议要点",
    "kind": "official",
-   "mode": "semi",
+   "mode": "auto",
    "status": "live",
-   "gives": "2027–2028 CHMP 会期（已录入）；每月会议要点里的正面 / 负面意见",
+   "gives": "CHMP 会期（已录入）；评审会意见日 → 欧盟委员会 67 天期限；批准日",
    "precision": "日",
-   "cadence": "每月",
+   "cadence": "工作日一天三次",
    "grade": "A",
-   "how": "会期来自 EMA 官方 PDF；会议要点人工核对后录入"
+   "how": "agent/timing：EMA 药品总表 JSON，状态是“意见”且 120 天内给了正面意见的推 67 天窗口；总表比委员会决定晚两三周，过期的提醒去查"
   },
   {
    "id": "nmpa_cde",
    "name": "NMPA / CDE：受理、优先审评公示、批准",
    "kind": "official",
    "mode": "semi",
-   "status": "planned",
-   "gives": "中国递交、优先审评、批准",
+   "status": "live",
+   "gives": "受理日 → 按真实先例推审批窗；批准日",
    "precision": "日",
-   "cadence": "每周",
+   "cadence": "每天",
    "grade": "A",
-   "how": "CDE 受理品种与优先审评公示；NMPA 批准证明送达信息"
+   "how": "公司公告（巨潮、港交所）里的受理和批准配对，算出各类申请用的天数，按受理日推中间六成的区间；CDE 官网本身没有接"
   },
   {
    "id": "nhsa",
