@@ -188,7 +188,7 @@ LEGAL = re.compile(r"forward-looking|could differ materially|undue reliance|risk
 OUTCOME = [
     ("crl", re.compile(r"\bcomplete response letter\b|\bCRL\b", re.I)),
     ("extended", re.compile(r"\b(?:extend\w*|extension)\b.{0,80}?\b(?:PDUFA|target action date|goal date|review (?:period|timeline))\b|\b(?:PDUFA|target action date|goal date|review period)\b.{0,80}?\b(?:extend\w*|extension)\b", re.I)),
-    ("approved", re.compile(r"\b(?:FDA|U\.S\. Food and Drug Administration|European Commission|EMA|MHLW|NMPA)\b.{0,40}?\b(?:has\s+|have\s+)?(?:approved|granted\s+(?:\w+\s+){0,3}approval|authori[sz]ed)\b"
+    ("approved", re.compile(r"\b(?:FDA|U\.S\. Food and Drug Administration|European Commission|EMA|MHLW|NMPA)\b(?!-).{0,40}?\b(?:has\s+|have\s+)?(?:approved|granted\s+(?:\w+\s+){0,3}approval|authori[sz]ed)\b"
                              r"|\breceived\s+(?:\w+\s+){0,3}approval\s+(?:from|by)\s+(?:the\s+)?(?:FDA|U\.S\. Food|European Commission|EC|NMPA|MHLW)", re.I)),
 ]
 # 说的是“不再预计”“没有定下时间”，不是预告
@@ -257,6 +257,17 @@ def prose(u, n_win):
     if not re.search(r"\b(?:expect|anticipat|plan|will|intend|remain|target|project|schedul|has|have|is|are|was|were|be|set|assigned|now)\w*\b", u, re.I):
         return False
     return bool(re.search(r"[.;!?][”\"')\]\d]*\s*$", u)) and len(u) <= 700 or n_win == 1 and len(u) < 240
+
+
+def recent(u, filed):
+    """这句说的结果是不是刚发生的：写着“今天宣布”，或者写了申报日前 130 天内的日期。年报季报里反复提的老批准不算新结果。"""
+    if re.search(r"\btoday\b|\brecently\b|\bthis (?:week|month)\b", u, re.I):
+        return True
+    for *_, w, said, rel in windows(u, filed):
+        a, b = bounds(w)
+        if not rel and (b - a).days <= 95 and a <= filed and (filed - b).days <= 130:
+            return True
+    return False
 
 
 CARRY = 4          # 句子里没写药名时，往前最多看几句（小标题、上一句）
@@ -375,7 +386,7 @@ def statements(text, filed, aliases, trials=(), fye=12):
             if not m or re.search(r"\b(?:if|may|could|would|might|unless|whether|risk|potential|until|not (?:yet )?been|not (?:yet )?approved|in the event)\b", u, re.I):
                 continue
             nm = [n for n in names[i] if n[1]]
-            if not nm:
+            if not nm or not recent(u, filed):
                 continue
             did = min(nm, key=lambda n: abs(n[0] - m.start()))[1]
             key = (did, "o", k)

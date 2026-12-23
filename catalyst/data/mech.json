@@ -235,18 +235,22 @@
   },
   "a_akeso_penpulimab_ak105": {
    "cls": "io_mab"
+  },
+  "a_takeda_tak_279": {
+   "cls": "tyk2"
+  },
+  "a_biontech_bnt316_onc_392": {
+   "cls": "ctla4"
+  },
+  "a_gilead_anitocabtagene_autoleucel": {
+   "cls": "bcma_cell"
+  },
+  "a_az_medi3506": {
+   "cls": "il33_copd"
   }
  },
  "named": {
   "_note": "不在金字塔药物表里、但催化剂要用到的药：给出名字、机制类和公司",
-  "x_anitocel": {
-   "name": "anito-cel（anitocabtagene autoleucel）",
-   "cls": "bcma_cell",
-   "cos": [
-    "gilead",
-    "arcellx"
-   ]
-  },
   "x_cilta_cel": {
    "name": "西达基奥仑赛（Carvykti）",
    "cls": "bcma_cell",
@@ -274,27 +278,6 @@
    "cls": "incretin",
    "cos": [
     "viking"
-   ]
-  },
-  "x_gotistobart": {
-   "name": "gotistobart（BNT316 / ONC-392）",
-   "cls": "ctla4",
-   "cos": [
-    "biontech"
-   ]
-  },
-  "x_tozorakimab": {
-   "name": "tozorakimab",
-   "cls": "il33_copd",
-   "cos": [
-    "az"
-   ]
-  },
-  "x_zasocitinib": {
-   "name": "zasocitinib（TAK-279）",
-   "cls": "tyk2",
-   "cos": [
-    "takeda"
    ]
   },
   "x_zanzalintinib": {
@@ -833,6 +816,201 @@
     "zanidatamab",
     "Ziihera"
    ]
+  },
+  "x_troriluzole": {
+   "name": "troriluzole",
+   "cls": "other",
+   "cos": [
+    "biohaven"
+   ],
+   "al": [
+    "BHV-4157",
+    "Vyglxia"
+   ]
+  },
+  "x_molgramostim": {
+   "name": "molgramostim",
+   "cls": "other",
+   "cos": [
+    "savara"
+   ],
+   "al": [
+    "Molbreevi"
+   ]
+  },
+  "x_shr_a2009": {
+   "name": "瑞康芦泽妥塔单抗（SHR-A2009）",
+   "cls": "other_adc",
+   "cos": [
+    "hengrui"
+   ],
+   "al": [
+    "SHR-A2009"
+   ]
+  },
+  "x_shr_1819": {
+   "name": "卓托奇拜单抗（SHR-1819）",
+   "cls": "other",
+   "cos": [
+    "hengrui"
+   ],
+   "al": [
+    "SHR-1819"
+   ]
+  },
+  "x_tqb2102": {
+   "name": "TQB2102（HER2 双抗 ADC）",
+   "cls": "her_adc",
+   "cos": [
+    "sinobiopharm"
+   ],
+   "al": [
+    "TQB2102"
+   ]
+  },
+  "x_tqh2722": {
+   "name": "TQH2722（IL-4Rα 单抗）",
+   "cls": "other",
+   "cos": [
+    "sinobiopharm"
+   ],
+   "al": [
+    "TQH2722"
+   ]
+  },
+  "x_hdm1002": {
+   "name": "卡维列隆（HDM1002）",
+   "cls": "incretin",
+   "cos": [
+    "huadong"
+   ],
+   "al": [
+    "HDM1002",
+    "conveglipron"
+   ]
+  },
+  "x_olatorepatide": {
+   "name": "奥莱泊肽（HS-20094）",
+   "cls": "incretin",
+   "cos": [
+    "hansoh",
+    "regeneron"
+   ],
+   "al": [
+    "HS-20094",
+    "olatorepatide"
+   ]
+  },
+  "x_hs20093": {
+   "name": "瑞康立伏妥塔单抗（HS-20093）",
+   "cls": "other_adc",
+   "cos": [
+    "hansoh",
+    "gsk"
+   ],
+   "al": [
+    "HS-20093",
+    "risvutatug rezetecan",
+    "GSK5764227"
+   ]
+  },
+  "x_hs10374": {
+   "name": "氘索昔替尼（HS-10374）",
+   "cls": "tyk2",
+   "cos": [
+    "hansoh"
+   ],
+   "al": [
+    "HS-10374"
+   ]
+  },
+  "x_kn026": {
+   "name": "安尼妥单抗（KN026）",
+   "cls": "other",
+   "cos": [
+    "cspc"
+   ],
+   "al": [
+    "KN026",
+    "anbenitamab"
+   ]
+  },
+  "x_db1303": {
+   "name": "DB-1303（BNT323）",
+   "cls": "her_adc",
+   "cos": [
+    "duality",
+    "biontech"
+   ],
+   "al": [
+    "DB-1303",
+    "BNT323",
+    "trastuzumab pamirtecan"
+   ]
+  },
+  "x_bofanglutide": {
+   "name": "博凡格鲁肽（GZR18）",
+   "cls": "incretin",
+   "cos": [
+    "ganlee"
+   ],
+   "al": [
+    "GZR18",
+    "bofanglutide"
+   ]
+  },
+  "x_linerixibat": {
+   "name": "linerixibat（Lynavoy）",
+   "cls": "other",
+   "cos": [
+    "gsk"
+   ],
+   "al": [
+    "Lynavoy",
+    "GSK2330672"
+   ]
+  },
+  "x_khindivi": {
+   "name": "Khindivi（氢化可的松口服液）",
+   "cls": "other",
+   "cos": [
+    "eton"
+   ],
+   "al": [
+    "KHINDIVI"
+   ]
+  },
+  "x_litfulo": {
+   "name": "Litfulo（ritlecitinib）",
+   "cls": "other",
+   "cos": [
+    "pfizer"
+   ],
+   "al": [
+    "ritlecitinib"
+   ]
+  },
+  "x_vla15": {
+   "name": "莱姆病疫苗（VLA15 / PF-07307405）",
+   "cls": "other",
+   "cos": [
+    "pfizer"
+   ],
+   "al": [
+    "VLA15",
+    "PF-07307405",
+    "LB6V"
+   ]
+  },
+  "x_rinvoq": {
+   "name": "Rinvoq（upadacitinib）",
+   "cls": "other",
+   "cos": [
+    "abbvie"
+   ],
+   "al": [
+    "upadacitinib"
+   ]
   }
  },
  "links": {
@@ -877,6 +1055,13 @@
     "c": "zai",
     "kind": "partner",
     "role": "大中华区权益（再鼎）"
+   }
+  ],
+  "a_gilead_anitocabtagene_autoleucel": [
+   {
+    "c": "arcellx",
+    "kind": "partner",
+    "role": "原研，与吉利德共同开发（Arcellx）"
    }
   ]
  },
@@ -933,7 +1118,11 @@
   "gossamer": "Gossamer",
   "xenon": "Xenon",
   "dbv": "DBV",
-  "moonlake": "MoonLake"
+  "moonlake": "MoonLake",
+  "huadong": "华东医药",
+  "ganlee": "甘李药业",
+  "biohaven": "Biohaven",
+  "savara": "Savara"
  },
  "company_ticker": {
   "summit": "SMMT",

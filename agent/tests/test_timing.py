@@ -94,7 +94,7 @@ class Statements(unittest.TestCase):
         self.assertFalse(any(x["hard"] for x in r))
 
     def test_approved_ahead_of_the_goal_date_is_not_pending(self):
-        r = st("The FDA approved a supplemental application for suzetrigine, four months ahead of the January 4, 2027, target action date.")
+        r = st("In October 2026, the FDA approved a supplemental application for suzetrigine, four months ahead of the January 4, 2027, target action date.")
         self.assertEqual([(x["kind"], x.get("what")) for x in r], [("outcome", "approved")])
 
     def test_no_advisory_committee_planned(self):
@@ -114,8 +114,10 @@ class Statements(unittest.TestCase):
         self.assertTrue(r and not any(x["prose"] for x in r))
 
     def test_outcome_is_flagged_but_not_hypothetical(self):
-        r = st("Vertex received a Complete Response Letter from the FDA for povetacicept.")
+        r = st("In October 2026, Vertex received a Complete Response Letter from the FDA for povetacicept.")
         self.assertEqual([(x["kind"], x["what"]) for x in r], [("outcome", "crl")])
+        self.assertEqual(st("In January 2025, the FDA approved JOURNAVX."), [])          # 老批准，不是新结果
+        self.assertEqual(st("JOURNAVX is the first FDA-approved oral NaV1.8 inhibitor."), [])
         self.assertEqual(st("If the FDA issues a complete response letter for povetacicept, our business may suffer."), [])
 
 

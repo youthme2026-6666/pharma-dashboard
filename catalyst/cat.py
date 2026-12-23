@@ -1137,6 +1137,7 @@ def apply_timing(cx, ev, tm=None):
     if not tm:
         return
     T, todo, log = cx.today, cx.tm["todo"], cx.tm["log"]
+    covered = {i for c in cx.cur["events"] for i in c.get("covers") or []}        # 人工事件已经写明取代的，不再自动生成
     idx = {}
     for e in ev.values():
         if e.get("drug"):
@@ -1174,6 +1175,8 @@ def apply_timing(cx, ev, tm=None):
                 if not dup:
                     zh = "、".join(DIS_ZH.get(k) or cx.cln["dis"].get(k, {}).get("name") or k for k in ds[:2])
                     eid = "tm.%s.%s.%s" % (g["drug"], g["kind"], hashlib.md5(("%s|%s|%s" % (g["win"], g.get("reg"), g.get("trial"))).encode()).hexdigest()[:6])
+                    if eid in covered:
+                        continue
                     lab = g.get("trial") or zh
                     ev[eid] = {"id": eid, "kind": g["kind"], "drug": g["drug"], "region": g.get("reg"), "tn": g.get("trial"), "dis": ds[0] if len(ds) == 1 and ds[0] in cx.cln["dis"] else None,
                                "title": "%s %s%s%s" % (nm(g["drug"]), (REG_ZH.get(g.get("reg")) or "") + " " if g["kind"] == "decision" and g.get("reg") else "", {"decision": "决定", "readout": "读出"}.get(g["kind"], TM_NAME[g["kind"]]), "（%s）" % lab if lab else ""),
@@ -1299,6 +1302,8 @@ def apply_timing(cx, ev, tm=None):
             if x.pop("used", None) or any(e["kind"] == "decision" and e.get("region") == "cn" and e.get("acc") and abs(_days(d(x["acc"]), d(e["acc"]))) <= 21 for e in idx.get(x["drug"], [])):
                 continue
             eid = "cn.%s.%s" % (x["drug"], x["acc"])
+            if eid in covered:
+                continue
             a, b = d(x["s"]), d(x["e"])
             t = re.search(r"治疗(.{2,18}?)(?:的?新药|的?新增|的?上市|适应症|上市许可|$)|用于(?:治疗)?(.{2,18}?)的", x["t"])
             ind = next((g for g in (t.groups() if t else ()) if g), None)
@@ -1323,7 +1328,8 @@ def apply_timing(cx, ev, tm=None):
         for e in idx.get(i, []):
             if e["kind"] != "decision" or e.get("past") or reg and e.get("region") and e["region"] != reg or not e.get("s") or _days(T, e["s"]) > 200:
                 continue
-            if what == "extended" and e.get("hist") and max(h["a"] for h in e["hist"])[:10] >= day:
+            # 结果日之后又核对过、或公司文件里仍写着待决的，说的是别的适应证
+            if day <= max([h["a"][:10] for h in e.get("hist") or []] + [e.get("asof") or "", (e.get("tm") or {}).get("filed") or ""]):
                 continue
             # 同一天前后已经记过结果的（别的适应证）不再提醒
             if any(p.get("past") and p["kind"] == "decision" and p.get("s") and abs(_days(p["s"], d(day))) <= 45 for p in idx.get(i, [])) or (e["id"], what) in seen:
@@ -1333,6 +1339,9 @@ def apply_timing(cx, ev, tm=None):
     # 5) 写死了目标日、但药没登记的；没对上药的专家会：最值得补的漏项
     for x in tm.get("unknown") or []:
         todo.append({"t": "没登记的药", "why": "公司写了目标日，药库里没有", "drug": "%s（%s）" % (x.get("name") or "？", x["co"]), "kind": "decision", "win": x["win"], "filed": x["filed"], "u": x["u"], "q": x["quote"]})
+    for x in tm.get("cn") or []:
+        if not x.get("drug") and _days(d(x["acc"]), T) <= 60 and re.search(r"[A-Z]{2,5}-?\d{3,}|「|新药", x["t"] + x["n"]):
+            todo.append({"t": "没登记的药", "why": "国内刚受理，药库里没有", "drug": "%s（%s）" % (x["n"], x["co"]), "kind": "decision", "win": "", "filed": x["acc"], "u": x["u"], "q": x["t"]})
     for x in tm.get("adcom_unknown") or []:
         todo.append({"t": "没登记的药", "why": "FDA 专家会", "drug": x["t"].split("-")[-1][:80], "kind": "adcom", "win": x["win"], "filed": x["pub"], "u": x["u"], "q": x["t"]})
     # 6) 专家会通知

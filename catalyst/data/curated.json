@@ -1,6 +1,6 @@
 {
- "_note": "人工核对的催化剂。和金字塔自动导入的试验事件合并：overlay=true 时按 trial 并入同一试验的自动事件（补预告史、股价、来源），covers 用来压掉被它取代的自动事件。win 的写法见 config/rules.json 的 grammar。所有日期截至 2026-12-10 核对。",
- "asof": "2026-12-10",
+ "_note": "人工核对的催化剂。和金字塔自动导入的试验事件合并：overlay=true 时按 trial 并入同一试验的自动事件（补预告史、股价、来源），covers 用来压掉被它取代的自动事件。win 的写法见 config/rules.json 的 grammar。asof 是整份最近核对日；单条有 asof 的以单条为准。",
+ "asof": "2026-12-23",
  "events": [
   {
    "id": "avanzar_tl",
@@ -396,7 +396,6 @@
   {
    "id": "gotistobart_ia",
    "kind": "interim",
-   "x": "x_gotistobart",
    "dis": "nsclc",
    "title": "gotistobart 关键试验首次期中分析（IDMC 评估）",
    "q": "BioNTech 的 CTLA-4 抗体能否提前揭盲？不行就等 2027 年下一次分析",
@@ -425,7 +424,8 @@
     "res": "info",
     "text": "IDMC 审阅首次期中分析后建议试验不作修改继续（未揭盲）；OS 主要终点的第二次预设期中分析按计划在 2027 年"
    },
-   "date": "2026-12-03"
+   "date": "2026-12-03",
+   "drug": "a_biontech_bnt316_onc_392"
   },
   {
    "id": "cagrisema_fda",
@@ -644,7 +644,6 @@
    "id": "anitocel_pdufa",
    "kind": "decision",
    "region": "us",
-   "x": "x_anitocel",
    "dis": "mm",
    "setting": "l3",
    "title": "anito-cel FDA 决定（复发 / 难治多发性骨髓瘤，四线及以后）",
@@ -670,7 +669,8 @@
      "u": "https://www.2minutemedicine.com/?p=83226",
      "n": "2 Minute Medicine"
     }
-   ]
+   ],
+   "drug": "a_gilead_anitocabtagene_autoleucel"
   },
   {
    "id": "lorundrostat_pdufa",
@@ -859,7 +859,6 @@
    "id": "tozorakimab_copd",
    "kind": "decision",
    "region": "us",
-   "x": "x_tozorakimab",
    "dis": "copd",
    "title": "tozorakimab FDA 决定（COPD）",
    "q": "IL-33 抗体能否进入 COPD 生物制剂市场？",
@@ -872,13 +871,13 @@
      "u": "https://www.zacks.com/stock/news/2991905",
      "n": "Zacks（第三方）"
     }
-   ]
+   ],
+   "drug": "a_az_medi3506"
   },
   {
    "id": "zasocitinib_nda",
    "kind": "decision",
    "region": "us",
-   "x": "x_zasocitinib",
    "dis": "psoriasis",
    "title": "zasocitinib FDA 决定（中重度斑块状银屑病，优先审评）",
    "q": "口服 TYK2 能否在银屑病挑战注射生物制剂？",
@@ -901,7 +900,8 @@
      "u": "https://www.2minutemedicine.com/?p=83226",
      "n": "2 Minute Medicine（武田 2026-09-14 公告）"
     }
-   ]
+   ],
+   "drug": "a_takeda_tak_279"
   },
   {
    "id": "zrostudirsen_pdufa",
@@ -2416,7 +2416,6 @@
   {
    "id": "gotistobart_ia2",
    "kind": "interim",
-   "x": "x_gotistobart",
    "dis": "nsclc",
    "title": "gotistobart PRESERVE-003 第二次期中分析（OS）",
    "q": "首次期中没有揭盲；第二次期中能否证明 OS 获益？",
@@ -2437,7 +2436,8 @@
      "u": "https://www.biontech.com/int/en/home/mediaroom/news/statements/2026/12/PRESERVE-003-Phase-3-Clinical-Trial-of-Gotistobart-Advances-to-Second-Pre-Specified-Interim-Analysis.html",
      "n": "BioNTech 声明"
     }
-   ]
+   ],
+   "drug": "a_biontech_bnt316_onc_392"
   },
   {
    "id": "efsitora_us_appr",
@@ -2629,38 +2629,46 @@
    "kind": "decision",
    "region": "cn",
    "drug": "a_az_alxn1720",
-   "title": "gefurulimab 中国审批（全身型重症肌无力）",
+   "title": "gefurulimab 中国审批（重症肌无力）",
    "q": "能否在中国获批？",
    "win": "未公布",
-   "basis": "company",
-   "grade": "B",
+   "basis": "rule",
+   "grade": "C",
    "note": "阿斯利康 2026-11-16：基于 PREVAIL 的申请在中国等国家审评中，未给时间",
    "src": [
     {
-     "u": "https://www.astrazeneca.com/media-centre/press-releases/2026/klygefa-gefurulimab-approved-in-the-US.html",
-     "n": "阿斯利康新闻稿"
+     "u": "https://www.itiger.com/news/2594025721",
+     "n": "老虎社区转 CDE 官网（2025-12-25）"
     }
    ],
-   "w": 2
+   "w": 2,
+   "ind": "重症肌无力",
+   "ty": "new",
+   "acc": "2025-12-24",
+   "cnk": "new"
   },
   {
    "id": "ak120_cn_dec",
    "kind": "decision",
    "region": "cn",
    "drug": "a_akeso_ak120",
-   "title": "曼多奇单抗（AK120）中国审批（中重度特应性皮炎）",
+   "title": "曼多奇单抗（AK120） 中国审批（特应性皮炎）",
    "q": "IL-4Rα 抗体能否在中国获批？",
    "win": "未公布",
-   "basis": "company",
-   "grade": "B",
+   "basis": "rule",
+   "grade": "C",
    "note": "康方生物 2026 中期报告：2026 年 2 月上市申请获国家药监局受理，审评中，未给时间",
    "src": [
     {
-     "u": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082702003.pdf",
-     "n": "康方生物 2026 中期报告（港交所）"
+     "u": "https://flcube.com/?p=58304",
+     "n": "FineLine Info（2026-02-27）"
     }
    ],
-   "w": 2
+   "w": 2,
+   "ind": "特应性皮炎",
+   "ty": "new",
+   "acc": "2026-02-27",
+   "cnk": "new"
   },
   {
    "id": "hrs7535_cn_dec",
@@ -2668,19 +2676,23 @@
    "region": "cn",
    "drug": "a_hengrui_kai_7535",
    "dis": "t2d",
-   "title": "HRS-7535 片中国审批（成人 2 型糖尿病）",
+   "title": "HRS-7535 中国审批（2 型糖尿病）",
    "q": "口服 GLP-1 能否在中国获批？",
    "win": "未公布",
-   "basis": "company",
-   "grade": "B",
+   "basis": "rule",
+   "grade": "C",
    "note": "恒瑞医药临 2026-134（2026-09-02）：上市申请获国家药监局受理，未给审批时间",
    "src": [
     {
-     "u": "https://pdf.dfcfw.com/pdf/H2_AN202609021828926737_1.pdf",
-     "n": "恒瑞医药公告临 2026-134（东方财富转载）"
+     "u": "http://static.cninfo.com.cn/finalpage/2026-09-03/1225543604.PDF",
+     "n": "恒瑞医药受理公告（2026-09-03）"
     }
    ],
-   "w": 2
+   "w": 2,
+   "ind": "2 型糖尿病",
+   "ty": "new",
+   "acc": "2026-09-03",
+   "cnk": "new"
   },
   {
    "id": "ibi343_cn_dec",
@@ -2688,19 +2700,23 @@
    "region": "cn",
    "drug": "a_takeda_tak_921_ibi343",
    "dis": "gastric",
-   "title": "arcotatug tavatecan（IBI343）中国审批（CLDN18.2 阳性晚期胃癌 / 胃食管结合部腺癌，经治）",
+   "title": "IBI343 中国审批（胃癌，CLDN18.2 阳性）",
    "q": "首个 CLDN18.2 ADC 能否在中国获批？",
    "win": "未公布",
-   "basis": "company",
-   "grade": "B",
+   "basis": "rule",
+   "grade": "C",
    "note": "信达生物新闻稿（2026-10-23）：G-HOPE-001 三期达到 PFS、OS 双主要终点；上市申请获国家药监局受理，优先审评中，未给审批时间（中国以外权益属武田）",
    "src": [
     {
-     "u": "https://en.prnasia.com/story/553034-0.shtml",
-     "n": "信达生物新闻稿 2026-10-23（美通社）：The application is currently under priority review."
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0604/2026060400664_c.pdf",
+     "n": "信达生物公告（2026-06-04）"
     }
    ],
-   "w": 2
+   "w": 2,
+   "ind": "胃癌，CLDN18.2 阳性",
+   "ty": "new",
+   "acc": "2026-06-04",
+   "cnk": "new"
   },
   {
    "id": "ixovec_artemis_tl",
@@ -2775,19 +2791,23 @@
    "region": "cn",
    "drug": "a_hengrui_hrs9531_kai_9531",
    "dis": "t2d",
-   "title": "瑞普泊肽（HRS9531）中国审批（成人 2 型糖尿病）",
+   "title": "瑞普泊肽（HRS9531） 中国审批（2 型糖尿病）",
    "q": "GLP-1/GIP 双激动剂能否在中国获批？",
    "win": "未公布",
-   "basis": "company",
-   "grade": "B",
+   "basis": "rule",
+   "grade": "C",
    "note": "恒瑞医药临 2026-142（2026-09-09）：上市申请获国家药监局受理（受理号 CXHS2600128/129），未给审批时间",
    "src": [
     {
-     "u": "https://stockmc.xueqiu.com/202609/600276_20260910_WEIS.pdf",
-     "n": "恒瑞医药公告临 2026-142（雪球转载）"
+     "u": "http://static.cninfo.com.cn/finalpage/2026-09-10/1225555692.PDF",
+     "n": "恒瑞医药受理公告（2026-09-10）"
     }
    ],
-   "w": 2
+   "w": 2,
+   "ind": "2 型糖尿病",
+   "ty": "ext",
+   "acc": "2026-09-10",
+   "cnk": "ext"
   },
   {
    "id": "trenibote_us_resub",
@@ -4484,6 +4504,954 @@
      "n": "礼来新闻稿（2026-12-11）"
     }
    ]
+  },
+  {
+   "id": "hrs9531_cn_dec_ob",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_hengrui_hrs9531_kai_9531",
+   "title": "瑞普泊肽（HRS9531） 中国审批（肥胖）",
+   "ind": "肥胖",
+   "ty": "new",
+   "acc": "2025-09-02",
+   "cnk": "new",
+   "dis": "obesity",
+   "basis": "rule",
+   "grade": "C",
+   "w": 3,
+   "src": [
+    {
+     "u": "http://static.cninfo.com.cn/finalpage/2025-09-02/1224631055.PDF",
+     "n": "恒瑞医药受理公告（2025-09-02）"
+    }
+   ]
+  },
+  {
+   "id": "hrs7535_cn_dec_ob",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_hengrui_kai_7535",
+   "title": "HRS-7535 中国审批（肥胖）",
+   "ind": "肥胖",
+   "ty": "new",
+   "acc": "2026-09-04",
+   "cnk": "new",
+   "dis": "obesity",
+   "basis": "rule",
+   "grade": "C",
+   "w": 3,
+   "src": [
+    {
+     "u": "http://static.cninfo.com.cn/finalpage/2026-09-04/1225546081.PDF",
+     "n": "恒瑞医药受理公告（2026-09-04）"
+    }
+   ]
+  },
+  {
+   "id": "ivonescimab_btc_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "ivonescimab",
+   "title": "依沃西 中国审批（胆道癌一线）",
+   "ind": "胆道癌一线",
+   "ty": "ext",
+   "acc": "2026-11-17",
+   "cnk": "pri",
+   "dis": "btc",
+   "basis": "rule",
+   "grade": "C",
+   "w": 3,
+   "note": "已纳入优先审评",
+   "src": [
+    {
+     "u": "https://www.caiwennews.com/article/1703749.shtml",
+     "n": "财闻（2026-11-17）"
+    }
+   ]
+  },
+  {
+   "id": "bofanglutide_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_bofanglutide",
+   "title": "博凡格鲁肽（GZR18） 中国审批（肥胖）",
+   "ind": "肥胖",
+   "ty": "new",
+   "acc": "2026-09-02",
+   "cnk": "new",
+   "dis": "obesity",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://mtz.china.com/touzi/2026/0902/264289.html",
+     "n": "财讯网转 CDE 官网（2026-09-02）"
+    }
+   ]
+  },
+  {
+   "id": "hdm1002_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_hdm1002",
+   "title": "卡维列隆（HDM1002） 中国审批（肥胖）",
+   "ind": "肥胖",
+   "ty": "new",
+   "acc": "2026-11-03",
+   "cnk": "new",
+   "dis": "obesity",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www.caiwennews.com/article/1683142.shtml",
+     "n": "财闻（2026-11-03）"
+    }
+   ]
+  },
+  {
+   "id": "olatorepatide_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_olatorepatide",
+   "title": "奥莱泊肽（HS-20094） 中国审批（肥胖）",
+   "ind": "肥胖",
+   "ty": "new",
+   "acc": "2026-06-04",
+   "cnk": "new",
+   "dis": "obesity",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0604/2026060400124_c.pdf",
+     "n": "翰森制药公告（2026-06-04）"
+    }
+   ]
+  },
+  {
+   "id": "sactmt_cn_nsclc_pos",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_merck_mk_2870",
+   "title": "sac-TMT 中国审批（NSCLC 一线，PD-L1 阳性，加K药）",
+   "ind": "NSCLC 一线，PD-L1 阳性，加K药",
+   "ty": "ext",
+   "acc": "2026-05-08",
+   "cnk": "pri",
+   "dis": "nsclc",
+   "basis": "rule",
+   "grade": "C",
+   "w": 3,
+   "note": "4 月 9 日纳入优先审评",
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0508/2026050801026_c.pdf",
+     "n": "科伦博泰公告（2026-05-08）"
+    },
+    {
+     "u": "https://m.gelonghui.com/news/5229935",
+     "n": "格隆汇"
+    }
+   ]
+  },
+  {
+   "id": "sactmt_cn_tnbc1l",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_merck_mk_2870",
+   "title": "sac-TMT 中国审批（三阴性乳腺癌一线）",
+   "ind": "三阴性乳腺癌一线",
+   "ty": "ext",
+   "acc": "2026-07-30",
+   "cnk": "pri",
+   "dis": "breast",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "note": "已纳入优先审评",
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0730/2026073000763_c.pdf",
+     "n": "科伦博泰公告（2026-07-30）"
+    },
+    {
+     "u": "https://m.gelonghui.com/p/5831561",
+     "n": "格隆汇"
+    }
+   ]
+  },
+  {
+   "id": "sactmt_cn_nsclc_neg",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_merck_mk_2870",
+   "title": "sac-TMT 中国审批（非鳞 NSCLC 一线，PD-L1 阴性，加K药）",
+   "ind": "非鳞 NSCLC 一线，PD-L1 阴性，加K药",
+   "ty": "ext",
+   "acc": "2026-10-27",
+   "cnk": "ext",
+   "dis": "nsclc",
+   "basis": "rule",
+   "grade": "C",
+   "w": 3,
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700677_c.pdf",
+     "n": "科伦博泰公告（2026-10-27）"
+    },
+    {
+     "u": "https://m.gelonghui.com/p/7179918",
+     "n": "格隆汇"
+    }
+   ]
+  },
+  {
+   "id": "a1811_cn_her2low",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_hengrui_shr_a1811",
+   "title": "瑞康曲妥珠单抗 中国审批（HER2 低表达乳腺癌）",
+   "ind": "HER2 低表达乳腺癌",
+   "ty": "ext",
+   "acc": "2026-07-03",
+   "cnk": "pri",
+   "dis": "breast",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "note": "已纳入优先审评",
+   "src": [
+    {
+     "u": "https://www.caiwennews.com/article/1501872.shtml",
+     "n": "财闻（2026-07-02）"
+    }
+   ]
+  },
+  {
+   "id": "a1811_cn_her2pos1l",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_hengrui_shr_a1811",
+   "title": "瑞康曲妥珠单抗 中国审批（HER2 阳性乳腺癌一线）",
+   "ind": "HER2 阳性乳腺癌一线",
+   "ty": "ext",
+   "acc": "2026-10-30",
+   "cnk": "pri",
+   "dis": "breast",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "note": "已纳入优先审评",
+   "src": [
+    {
+     "u": "https://www.caiwennews.com/article/1675445.shtml",
+     "n": "财闻（2026-10-29）"
+    }
+   ]
+  },
+  {
+   "id": "shra2009_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_shr_a2009",
+   "title": "瑞康芦泽妥塔单抗（SHR-A2009） 中国审批（EGFR 突变 NSCLC，TKI 之后）",
+   "ind": "EGFR 突变 NSCLC，TKI 之后",
+   "ty": "new",
+   "acc": "2026-07-30",
+   "cnk": "new",
+   "dis": "nsclc",
+   "basis": "rule",
+   "grade": "C",
+   "w": 3,
+   "note": "HER3 ADC",
+   "src": [
+    {
+     "u": "http://static.cninfo.com.cn/finalpage/2026-07-30/1225446618.PDF",
+     "n": "恒瑞医药受理公告（2026-07-30）"
+    }
+   ]
+  },
+  {
+   "id": "shr1819_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_shr_1819",
+   "title": "卓托奇拜单抗（SHR-1819） 中国审批（特应性皮炎）",
+   "ind": "特应性皮炎",
+   "ty": "new",
+   "acc": "2026-09-04",
+   "cnk": "new",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "http://static.cninfo.com.cn/finalpage/2026-09-04/1225546062.PDF",
+     "n": "恒瑞医药受理公告（2026-09-04）"
+    }
+   ]
+  },
+  {
+   "id": "tqb2102_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_tqb2102",
+   "title": "TQB2102 中国审批（HER2 低表达乳腺癌）",
+   "ind": "HER2 低表达乳腺癌",
+   "ty": "new",
+   "acc": "2026-09-16",
+   "cnk": "new",
+   "dis": "breast",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600030_c.pdf",
+     "n": "中国生物制药公告（2026-09-16）"
+    }
+   ]
+  },
+  {
+   "id": "tqh2722_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_tqh2722",
+   "title": "TQH2722 中国审批（特应性皮炎）",
+   "ind": "特应性皮炎",
+   "ty": "new",
+   "acc": "2026-09-16",
+   "cnk": "new",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600034_c.pdf",
+     "n": "中国生物制药公告（2026-09-16）"
+    }
+   ]
+  },
+  {
+   "id": "hs20093_cn_sclc",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_hs20093",
+   "title": "瑞康立伏妥塔单抗（HS-20093） 中国审批（小细胞肺癌）",
+   "ind": "小细胞肺癌",
+   "ty": "new",
+   "acc": "2026-09-02",
+   "cnk": "new",
+   "dis": "sclc",
+   "basis": "rule",
+   "grade": "C",
+   "w": 3,
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0902/2026090200765_c.pdf",
+     "n": "翰森制药公告（2026-09-02）"
+    }
+   ]
+  },
+  {
+   "id": "hs20093_cn_osteo",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_hs20093",
+   "title": "瑞康立伏妥塔单抗（HS-20093） 中国审批（骨肉瘤）",
+   "ind": "骨肉瘤",
+   "ty": "new",
+   "acc": "2026-09-24",
+   "cnk": "new",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401894_c.pdf",
+     "n": "翰森制药公告（2026-09-24）"
+    }
+   ]
+  },
+  {
+   "id": "hs10374_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_hs10374",
+   "title": "氘索昔替尼（HS-10374） 中国审批（斑块状银屑病）",
+   "ind": "斑块状银屑病",
+   "ty": "new",
+   "acc": "2026-11-20",
+   "cnk": "new",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112001116_c.pdf",
+     "n": "翰森制药公告（2026-11-20）"
+    }
+   ]
+  },
+  {
+   "id": "kn026_cn_bcneo",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_kn026",
+   "title": "安尼妥单抗（KN026） 中国审批（HER2 阳性乳腺癌，手术前）",
+   "ind": "HER2 阳性乳腺癌，手术前",
+   "ty": "new",
+   "acc": "2026-08-04",
+   "cnk": "new",
+   "dis": "breast",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0804/2026080401597_c.pdf",
+     "n": "石药集团公告（2026-08-04）"
+    }
+   ]
+  },
+  {
+   "id": "kn026_cn_bc1l",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_kn026",
+   "title": "安尼妥单抗（KN026） 中国审批（乳腺癌一线）",
+   "ind": "乳腺癌一线",
+   "ty": "new",
+   "acc": "2026-08-18",
+   "cnk": "new",
+   "dis": "breast",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801173_c.pdf",
+     "n": "石药集团公告（2026-08-18）"
+    }
+   ]
+  },
+  {
+   "id": "db1303_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_db1303",
+   "title": "DB-1303 中国审批（HER2 阳性乳腺癌，经治）",
+   "ind": "HER2 阳性乳腺癌，经治",
+   "ty": "new",
+   "acc": "2026-04-09",
+   "cnk": "new",
+   "dis": "breast",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "note": "公司预计 2027 年开始销售",
+   "src": [
+    {
+     "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901795_c.pdf",
+     "n": "映恩生物公告（2026-04-09）"
+    },
+    {
+     "u": "https://finance.eastmoney.com/a/202610153896986637.html",
+     "n": "东方财富（预计 2027 年开始销售）"
+    }
+   ]
+  },
+  {
+   "id": "linerixibat_cn_dec",
+   "kind": "decision",
+   "region": "cn",
+   "x": "x_linerixibat",
+   "title": "linerixibat 中国审批（胆管炎瘙痒（PBC））",
+   "ind": "胆管炎瘙痒（PBC）",
+   "ty": "new",
+   "acc": "2026-02-26",
+   "cnk": "pri",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "note": "优先审评",
+   "src": [
+    {
+     "u": "https://www.gsk.com/en-gb/media/press-releases/linerixibat-accepted-for-priority-review-in-china-for-cholestatic-pruritus-in-patients-with-primary-biliary-cholangitis/",
+     "n": "GSK 新闻稿（2026-02-26）"
+    }
+   ]
+  },
+  {
+   "id": "sema_cn_generic",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "semaglutide",
+   "title": "国产司美格鲁肽最早获批（九源、华东、丽珠、石药、联邦等）",
+   "ind": "2 型糖尿病、肥胖，国产版",
+   "ty": "new",
+   "win": "2027-Q2~2027-Q4",
+   "basis": "third",
+   "grade": "C",
+   "w": 2,
+   "asof": "2026-12-23",
+   "note": "诺和诺德称在华监管数据保护到 2027 年第二季度，国产版在这之前批不了；报道说下半年获批的可能进入销售",
+   "covers": [
+    "cn.semaglutide.2025-08-05",
+    "cn.semaglutide.2025-12-08"
+   ],
+   "src": [
+    {
+     "u": "https://m.jiemian.com/article/15405443.html",
+     "n": "界面新闻（2026-12-03）"
+    }
+   ]
+  },
+  {
+   "id": "orforglipron_cn_t2d",
+   "kind": "decision",
+   "region": "cn",
+   "drug": "a_lilly_foundayo_orforglipron",
+   "dis": "t2d",
+   "title": "orforglipron 中国审批（2 型糖尿病）",
+   "ind": "2 型糖尿病",
+   "ty": "ext",
+   "basis": "company",
+   "grade": "B",
+   "w": 2,
+   "asof": "2026-12-23",
+   "note": "减重已在 2026-11-12 获批，2 型糖尿病仍在审",
+   "src": [
+    {
+     "u": "https://finance.ifeng.com/c/8y2U5f38B03",
+     "n": "凤凰网（2026-11）"
+    }
+   ]
+  },
+  {
+   "id": "khindivi_pas",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_khindivi",
+   "title": "Khindivi FDA 决定（扩大适用年龄，Eton）",
+   "ind": "肾上腺皮质功能不全，扩大人群",
+   "ty": "min",
+   "date": "2027-05-28",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "asof": "2026-12-23",
+   "src": [
+    {
+     "u": "https://www.sec.gov/Archives/edgar/data/1710340/000171034026000006/eton-2026q332026xexx991.htm",
+     "n": "8-K（2026-11-05）"
+    }
+   ]
+  },
+  {
+   "id": "libervant_12_dec",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_libervant",
+   "title": "Libervant FDA 最终批准（癫痫丛集发作，12 岁以上）",
+   "ind": "癫痫丛集发作，12 岁以上",
+   "ty": "min",
+   "date": "2027-03-23",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "asof": "2026-12-23",
+   "note": "Valtoco 的孤儿药独占期 2027-01-10 到期后才能最终批准",
+   "src": [
+    {
+     "u": "https://www.sec.gov/Archives/edgar/data/1398733/000139873326000074/aqst-20260930.htm",
+     "n": "10-Q（2026-11-03）"
+    }
+   ]
+  },
+  {
+   "id": "troriluzole_adcom",
+   "kind": "adcom",
+   "region": "us",
+   "x": "x_troriluzole",
+   "title": "troriluzole FDA 专家会（脊髓小脑共济失调）",
+   "ind": "脊髓小脑共济失调",
+   "ty": "new",
+   "date": "2027-02-08",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "asof": "2026-12-23",
+   "src": [
+    {
+     "u": "https://www.federalregister.gov/documents/2026/12/15/2026-25515/peripheral-and-central-nervous-system-drugs-advisory-committee-notice-of-meeting-establishment-of-a",
+     "n": "Federal Register（2026-12-15）"
+    }
+   ]
+  },
+  {
+   "id": "troriluzole_dec",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_troriluzole",
+   "title": "troriluzole FDA 决定（脊髓小脑共济失调，Biohaven）",
+   "ind": "脊髓小脑共济失调",
+   "ty": "new",
+   "win": "2027-02-09~2027-03-31",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "asof": "2026-12-23",
+   "note": "FDA 只说目标日在一季度，没写哪天；专家会 2 月 8 日，决定会在那之后。被拒后重新递交",
+   "src": [
+    {
+     "u": "https://www.neurologylive.com/view/fda-accepts-troriluzole-nda-resubmission-spinocerebellar-ataxia",
+     "n": "NeurologyLive（2026-10-22）"
+    }
+   ]
+  },
+  {
+   "id": "molgramostim_dec",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_molgramostim",
+   "title": "molgramostim FDA 决定（自身免疫性肺泡蛋白沉积症，Savara）",
+   "ind": "自身免疫性肺泡蛋白沉积症",
+   "ty": "new",
+   "basis": "company",
+   "grade": "B",
+   "w": 2,
+   "asof": "2026-12-23",
+   "note": "11 月 22 日的目标日已过，FDA 没给新日期",
+   "src": [
+    {
+     "u": "https://www.rttnews.com/3716854/fda-delays-bla-decision-on-savara-s-molgramostim-for-lung-disease-shares-drop-15.aspx",
+     "n": "RTTNews"
+    }
+   ]
+  },
+  {
+   "id": "litfulo_vitiligo_us",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_litfulo",
+   "title": "Litfulo FDA 决定（白癜风，成人）",
+   "ind": "白癜风",
+   "ty": "ext",
+   "win": "2027-H2",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "asof": "2026-12-23",
+   "src": [
+    {
+     "u": "https://www.pfizer.com/news/press-release/press-release-detail/fda-accepts-pfizers-application-litfulo-adults-nonsegmental",
+     "n": "辉瑞新闻稿（2026-12-02）"
+    }
+   ]
+  },
+  {
+   "id": "vla15_eu_dec",
+   "kind": "decision",
+   "region": "eu",
+   "x": "x_vla15",
+   "title": "莱姆病疫苗（VLA15）欧盟决定",
+   "ind": "莱姆病预防",
+   "ty": "new",
+   "win": "2027",
+   "basis": "company",
+   "grade": "B",
+   "w": 2,
+   "asof": "2026-12-23",
+   "note": "2026 年 8 月 EMA 开始审；公司说 2027 年前后有决定。美国还没递交",
+   "src": [
+    {
+     "u": "https://www.biopharminternational.com/view/valneva-and-pfizer-s-lyme-disease-vaccine-lb6v-moves-toward-2027-regulatory-decisions",
+     "n": "BioPharm International"
+    }
+   ]
+  },
+  {
+   "id": "rinvoq_aa_us",
+   "kind": "decision",
+   "region": "us",
+   "x": "x_rinvoq",
+   "title": "Rinvoq FDA 决定（重度斑秃）",
+   "ind": "重度斑秃",
+   "ty": "ext",
+   "win": "2027-02-15~2027-03-15",
+   "basis": "rule",
+   "grade": "C",
+   "w": 1,
+   "asof": "2026-12-23",
+   "note": "4 月 28 日递交，按补充申请标准审评 10 个月推；公司没公布目标日",
+   "src": [
+    {
+     "u": "https://news.abbvie.com/2026-04-28-AbbVie-Submits-Application-to-FDA-for-Upadacitinib-RINVOQ-R-for-Adults-and-Adolescents-with-Severe-Alopecia-Areata",
+     "n": "艾伯维新闻稿（2026-04-28）"
+    }
+   ]
+  },
+  {
+   "id": "pelabresib_eu_dec",
+   "kind": "decision",
+   "region": "eu",
+   "drug": "a_novartis_dak539",
+   "title": "pelabresib 欧盟决定（骨髓纤维化一线）",
+   "ind": "骨髓纤维化一线",
+   "ty": "new",
+   "win": "2027-12~2028-03",
+   "basis": "rule",
+   "grade": "C",
+   "w": 2,
+   "asof": "2026-12-23",
+   "note": "12 月刚完成递交，按 EMA 常规审评 12–15 个月推；美国还没递交",
+   "src": [
+    {
+     "u": "https://www.fiercebiotech.com/biotech/novartis-long-term-bet-inhibitor-data-banish-toxicity-concerns-ahead-approval-push",
+     "n": "Fierce Biotech（2026-12）"
+    }
+   ]
+  },
+  {
+   "id": "jemperli_rectal_us",
+   "kind": "decision",
+   "region": "us",
+   "title": "FDA 加速批准 Jemperli（dostarlimab）：dMMR 局部晚期直肠癌",
+   "ind": "dMMR 直肠癌",
+   "ty": "ext",
+   "date": "2026-10-19",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "approved",
+    "text": "比 2027 年 2 月的目标日早约四个月"
+   },
+   "src": [
+    {
+     "u": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-dostarlimab-locally-advanced-rectal-cancer",
+     "n": "FDA"
+    }
+   ],
+   "drug": "a_gsk_dostarlimab",
+   "covers": [
+    "g.gsk.a_gsk_dostarlimab.decision.437c3c",
+    "g.gsk.a_gsk_dostarlimab.filing.4c42d8",
+    "g.gsk.a_gsk_dostarlimab.filing.437c3c"
+   ]
+  },
+  {
+   "id": "ekitna_gist_us",
+   "kind": "decision",
+   "region": "us",
+   "title": "FDA 批准 Ekitna（bezuclastinib）：伊马替尼治疗过的胃肠间质瘤",
+   "ind": "胃肠间质瘤，伊马替尼之后",
+   "ty": "new",
+   "date": "2026-11-24",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "approved",
+    "text": "Cogent 的第一个获批药"
+   },
+   "src": [
+    {
+     "u": "https://pharmaphorum.com/news/cogent-gets-its-first-drug-approval-gist-drug-ekitna",
+     "n": "pharmaphorum"
+    }
+   ],
+   "x": "x_bezuclastinib"
+  },
+  {
+   "id": "ibtrozi_label_us",
+   "kind": "decision",
+   "region": "us",
+   "title": "FDA 批准 IBTROZI（他雷替尼）更新疗效数据：ROS1 阳性 NSCLC",
+   "ind": "ROS1 阳性 NSCLC",
+   "ty": "min",
+   "date": "2026-09-17",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "outcome": {
+    "res": "approved",
+    "text": "比 2027-01-04 的目标日早近四个月"
+   },
+   "src": [
+    {
+     "u": "https://www.onclive.com/view/fda-clears-snda-for-taletrectinib-with-updated-dor-data-in-ros1-nsclc",
+     "n": "OncLive（2026-09-17）"
+    }
+   ],
+   "drug": "taletrectinib"
+  },
+  {
+   "id": "enspryng_ted_us",
+   "kind": "decision",
+   "region": "us",
+   "title": "FDA 批准 Enspryng（satralizumab）：甲状腺眼病",
+   "ind": "甲状腺眼病",
+   "ty": "ext",
+   "date": "2026-10-15",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "approved",
+    "text": "第一个能在家皮下打的甲状腺眼病药"
+   },
+   "src": [
+    {
+     "u": "https://www.pharmexec.com/view/fda-approves-enspryng-satralizumab-thyroid-eye-disease",
+     "n": "PharmExec（2026-10-16）"
+    }
+   ],
+   "x": "x_enspryng"
+  },
+  {
+   "id": "rinvoq_vitiligo_us",
+   "kind": "decision",
+   "region": "us",
+   "title": "FDA 批准 Rinvoq（upadacitinib）：非节段型白癜风，12 岁以上",
+   "ind": "白癜风",
+   "ty": "ext",
+   "date": "2026-11-23",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "approved",
+    "text": "第一个全身用药"
+   },
+   "src": [
+    {
+     "u": "https://www.dermatologytimes.com/view/fda-approves-upadacitinib-first-systemic-option-nonsegmental-vitiligo",
+     "n": "Dermatology Times（2026-11-23）"
+    }
+   ],
+   "x": "x_rinvoq"
+  },
+  {
+   "id": "orforglipron_cn_ob",
+   "kind": "decision",
+   "region": "cn",
+   "title": "中国批准 orforglipron（穆优达）：成人减重",
+   "ind": "肥胖",
+   "ty": "new",
+   "date": "2026-11-12",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "outcome": {
+    "res": "approved",
+    "text": "国内第一个口服 GLP-1 减重药"
+   },
+   "src": [
+    {
+     "u": "https://finance.ifeng.com/c/8y2U5f38B03",
+     "n": "凤凰网"
+    }
+   ],
+   "drug": "a_lilly_foundayo_orforglipron",
+   "dis": "obesity"
+  },
+  {
+   "id": "foundayo_eu",
+   "kind": "decision",
+   "region": "eu",
+   "title": "欧盟批准 Foundayo（orforglipron）：减重和 2 型糖尿病",
+   "ind": "肥胖、2 型糖尿病",
+   "ty": "new",
+   "date": "2026-12-16",
+   "basis": "official",
+   "grade": "A",
+   "w": 3,
+   "outcome": {
+    "res": "approved",
+    "text": "每天一片的口服 GLP-1"
+   },
+   "src": [
+    {
+     "u": "https://finviz.com/news/434239/european-commission-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults",
+     "n": "礼来新闻稿（2026-12-16）"
+    }
+   ],
+   "drug": "a_lilly_foundayo_orforglipron"
+  },
+  {
+   "id": "relacorilant_eu",
+   "kind": "decision",
+   "region": "eu",
+   "title": "欧盟批准 Lifyorli（relacorilant）：铂耐药卵巢癌",
+   "ind": "铂耐药卵巢癌",
+   "ty": "new",
+   "date": "2026-12-04",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "approved",
+    "text": "联合白蛋白紫杉醇"
+   },
+   "src": [
+    {
+     "u": "https://onclive.com/view/european-commission-approves-relacorilant-nab-paclitaxel-platinum-resistant-ovarian-cancer",
+     "n": "OncLive（公司新闻稿 2026-12-04）"
+    }
+   ],
+   "x": "x_relacorilant"
+  },
+  {
+   "id": "enflonsia_2_eu",
+   "kind": "decision",
+   "region": "eu",
+   "title": "欧盟批准 Enflonsia（clesrovimab）用于第二个 RSV 流行季",
+   "ind": "RSV 预防，第二个流行季",
+   "ty": "ext",
+   "date": "2026-12-16",
+   "basis": "official",
+   "grade": "A",
+   "w": 1,
+   "outcome": {
+    "res": "approved",
+    "text": "24 个月以下、仍然高危的孩子"
+   },
+   "src": [
+    {
+     "u": "https://www.contagionlive.com/view/clesrovimab-gains-eu-approval-for-second-season-rsv-prevention",
+     "n": "ContagionLive（2026-12-16）"
+    }
+   ],
+   "x": "x_clesrovimab"
+  },
+  {
+   "id": "povofortay_eu",
+   "kind": "decision",
+   "region": "eu",
+   "title": "欧盟批准 Povofortay（povorcitinib）：化脓性汗腺炎",
+   "ind": "化脓性汗腺炎",
+   "ty": "new",
+   "date": "2026-11-12",
+   "basis": "official",
+   "grade": "A",
+   "w": 2,
+   "outcome": {
+    "res": "approved",
+    "text": "比美国早"
+   },
+   "src": [
+    {
+     "u": "https://www.ema.europa.eu/en/medicines/human/EPAR/povofortay",
+     "n": "EMA"
+    }
+   ],
+   "x": "x_povorcitinib"
   }
  ]
 }

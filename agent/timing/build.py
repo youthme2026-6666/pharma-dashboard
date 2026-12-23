@@ -171,13 +171,15 @@ def main(argv=None):
     ix = S.Index(L)
     tk = _load(os.path.join(ROOT, "catalyst", "data", "tickers.json"))["tickers"]
     mine = {t["dash"]: set(t.get("pyr") or []) for t in tk if t.get("dash")}
-    memo = {}
+    memo, cnmap = {}, _load(os.path.join(HERE, "universe.json"), {}).get("cn") or {}
 
     def zh(x):
         """公告里的药 → 药 id：先按中文名，再按标题括号里的代号；必须是这家公司有权益的药（别家的仿制药、生物类似药不算）。"""
         k = (x["co"], x["n"], x["t"])
         if k not in memo:
-            memo[k] = None
+            memo[k] = next((v for n, v in cnmap.items() if n in x["n"] or n in x["t"]), None)          # universe.json 里登记过的中文名、代号
+            if memo[k]:
+                return memo[k]
             for n in [x["n"]] + re.findall(r"[A-Z]{1,5}-?\d{3,6}[A-Z]?", x["t"]):
                 for h in ix.search(n, 5):
                     i = h["eid"][5:]
