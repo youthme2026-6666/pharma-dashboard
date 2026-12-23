@@ -208,7 +208,7 @@
   "need_within_days": 365
  },
  "lanes": {
-  "_note": "视觉地图的泳道：按疾病领域分；最后一条兜底。ids 用来给缺疾病字段的事件指定泳道。",
+  "_note": "时间带的泳道：先按 dis（疾病 id），再按 area（config/board.json 里的领域）；最后一条兜底。ids 用来给个别事件指定泳道。",
   "list": [
    {
     "id": "lung",
@@ -217,6 +217,9 @@
      "nsclc",
      "sclc",
      "mesothelioma"
+    ],
+    "area": [
+     "肺癌"
     ]
    },
    {
@@ -228,6 +231,10 @@
      "osa",
      "masld",
      "mash"
+    ],
+    "area": [
+     "减重与代谢",
+     "肝胆"
     ]
    },
    {
@@ -250,6 +257,96 @@
      "pdac",
      "bladder",
      "hnscc"
+    ],
+    "area": [
+     "妇科与乳腺肿瘤",
+     "消化道肿瘤",
+     "泌尿肿瘤",
+     "血液肿瘤",
+     "其他肿瘤"
+    ]
+   },
+   {
+    "id": "cardio",
+    "name": "心血管 · 肾病",
+    "dis": [
+     "htn",
+     "hf",
+     "af",
+     "ascvd",
+     "igan",
+     "ckd",
+     "lpa"
+    ],
+    "area": [
+     "心血管",
+     "肾病"
+    ]
+   },
+   {
+    "id": "neuro",
+    "name": "神经 · 精神",
+    "dis": [
+     "ad",
+     "pd",
+     "epilepsy",
+     "mg",
+     "mdd",
+     "als",
+     "migraine"
+    ],
+    "area": [
+     "神经",
+     "精神"
+    ]
+   },
+   {
+    "id": "immun",
+    "name": "免疫 · 皮肤 · 呼吸",
+    "dis": [
+     "psoriasis",
+     "copd",
+     "asthma",
+     "sle",
+     "ibd",
+     "hidradenitis",
+     "atopic"
+    ],
+    "area": [
+     "自身免疫",
+     "皮肤",
+     "呼吸"
+    ]
+   },
+   {
+    "id": "infect",
+    "name": "感染",
+    "dis": [
+     "hiv",
+     "hbv",
+     "rsv",
+     "covid",
+     "flu"
+    ],
+    "area": [
+     "感染"
+    ]
+   },
+   {
+    "id": "rare",
+    "name": "血液 · 罕见病 · 眼科",
+    "dis": [
+     "scd",
+     "hae",
+     "dmd",
+     "wamd",
+     "itp",
+     "achondroplasia"
+    ],
+    "area": [
+     "血液",
+     "罕见病",
+     "眼科"
     ]
    },
    {

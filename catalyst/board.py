@@ -13,8 +13,11 @@ import json
 import os
 import re
 import shutil
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import cat  # noqa: E402
 KD = {"readout": "read", "interim": "read", "decision": "dec", "adcom": "adc", "filing": "fil", "present": "talk", "update": "read", "deal": "deal"}
 REG = {"us": "FDA", "eu": "欧盟", "cn": "中国", "jp": "日本"}
 # 时间依据的强弱：越靠前越硬
@@ -91,19 +94,6 @@ class Board:
             return dg["h"]
         return re.sub(r"（登记推算）|（[^）]{18,}）|（）", "", e.get("title") or e.get("tn") or name or "").strip()
 
-    def where(self, e):
-        """事件 → (适应症短名, 领域)。"""
-        C, t = self.C, (e.get("title") or "")
-        hit = None
-        if e.get("from") == "registry":
-            hit = C["nct"].get((e.get("nct") or "")[3:])
-        hit = hit or next((x[1:] for x in C["ind"] if x[0] in t), None)
-        ind = e.get("ind") if e.get("ind") and re.search(r"[一-龥A-Z]", e["ind"]) and len(e["ind"]) <= 30 else None
-        if ind and (not hit or e.get("from") == "curated" and e.get("ty")):
-            ar = (C["ids"].get(e.get("cid") or e["id"]) or {}).get("ar") or next((a for w, a in C["ar"] if re.search(w, ind)), None)
-            return [ind, ar or (hit or [None, "其他"])[1]]
-        return hit
-
     def basis(self, e):
         """时间依据：[怎么来的, 原话, 出处, 网址, 说明]。"""
         t, src = e.get("tm") or {}, e.get("src") or []
@@ -155,7 +145,7 @@ class Board:
         """把事件挂到行上。"""
         C, d = self.C, e.get("drug")
         up = self.by.get(e.get("up") or "")
-        w = self.where(e) or (self.where(up) if up else None)
+        w = cat.where(C, e) or (cat.where(C, up) if up else None)
         if not d or not w:
             return None
         ind, ar = w[0], w[1]

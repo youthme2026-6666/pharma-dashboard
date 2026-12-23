@@ -66,6 +66,14 @@ class Apply(unittest.TestCase):
         d, _ = run([ev(win="2027-08~2027-11", basis="registry", kind="readout", region=None, tn="ABC-1")], st=[st("2027", kind="readout", reg=None, trial="ABC-1", hard=False)])
         self.assertEqual(d["e1"]["basis"], "registry")
 
+    def test_result_in_a_filing_flags_the_pending_readout(self):
+        e = dict(kind="readout", region=None, tn="ABC-1", basis="registry")
+        o = [{"drug": DRUG, "what": "readout", "trial": "ABC-1", "filed": "2026-11-04", "u": "https://x", "quote": "ABC-1 met its primary endpoint"}]
+        _, tm = run([ev(**e)], outcome=o)
+        self.assertEqual([(x["t"], x["kind"]) for x in tm["todo"]], [("可能已有结果", "readout")])
+        _, tm = run([ev(**e)], outcome=[dict(o[0], trial="XYZ-9")])               # 别的试验的结果，不提醒
+        self.assertEqual(tm["todo"], [])
+
     def test_china_window_from_acceptance_date(self):
         m = {"new": {"n": 29, "p20": 268, "p50": 486, "p80": 578}}
         d, _ = run([ev(win=None, region="cn", acc="2025-09-02", cnk="new")], cn_model=m)

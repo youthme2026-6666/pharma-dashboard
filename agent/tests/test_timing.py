@@ -105,6 +105,11 @@ class Statements(unittest.TestCase):
         r = st("We plan to share additional data for suzetrigine from the Phase 1 trial in the fourth quarter of 2026 and initial results from the Phase 2 trial in the first quarter of 2027.")
         self.assertEqual({x["win"] for x in r if x["kind"] == "readout"}, {"2026-Q4", "2027-Q1"})
 
+    def test_readout_result_is_flagged_with_its_trial(self):
+        r = st("In October 2026, Vertex announced positive topline results from the Phase 3 RAINIER study of povetacicept, which met its primary endpoint.")
+        self.assertEqual([(x["what"], x["trial"]) for x in r if x["kind"] == "outcome"], [("readout", "RAINIER")])
+        self.assertEqual([x for x in st("Povetacicept met the primary endpoint of a Phase 2 study in 2023.") if x["kind"] == "outcome"], [])
+
     def test_unknown_trial_name_is_kept(self):
         r = st("Povetacicept is being evaluated in the Phase III BEYOND study in adults with IgAN, with readout anticipated in the first half of 2027.")
         self.assertEqual([(x["trial"], x["win"], x["prose"]) for x in r], [("BEYOND", "2027-H1", True)])

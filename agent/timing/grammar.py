@@ -188,6 +188,8 @@ LEGAL = re.compile(r"forward-looking|could differ materially|undue reliance|risk
 OUTCOME = [
     ("crl", re.compile(r"\bcomplete response letter\b|\bCRL\b", re.I)),
     ("extended", re.compile(r"\b(?:extend\w*|extension)\b.{0,80}?\b(?:PDUFA|target action date|goal date|review (?:period|timeline))\b|\b(?:PDUFA|target action date|goal date|review period)\b.{0,80}?\b(?:extend\w*|extension)\b", re.I)),
+    ("readout", re.compile(r"\b(?:met|meets|achieved|did not (?:meet|achieve|reach)|failed to (?:meet|achieve)|missed)\b.{0,80}?\b(?:primary (?:\w+ )?endpoints?|statistical significance)\b"
+                           r"|\b(?:announc|report|disclos)\w*\b.{0,90}?\b(?:positive|negative|topline|top-line)\b.{0,60}?\b(?:results|data)\b", re.I)),
     ("approved", re.compile(r"\b(?:FDA|U\.S\. Food and Drug Administration|European Commission|EMA|MHLW|NMPA)\b(?!-).{0,40}?\b(?:has\s+|have\s+)?(?:approved|granted\s+(?:\w+\s+){0,3}approval|authori[sz]ed)\b"
                              r"|\breceived\s+(?:\w+\s+){0,3}approval\s+(?:from|by)\s+(?:the\s+)?(?:FDA|U\.S\. Food|European Commission|EC|NMPA|MHLW)", re.I)),
 ]
@@ -390,10 +392,13 @@ def statements(text, filed, aliases, trials=(), fye=12):
             if not nm or not recent(u, filed):
                 continue
             did = min(nm, key=lambda n: abs(n[0] - m.start()))[1]
-            key = (did, "o", k)
+            tr = next((re.sub(r"[‑–]", "-", x.group(0)) for x in trx.finditer(u)), None) if trx else None
+            if not tr:
+                tr = next((w for w in TRIAL_WORD.findall(u) if w.upper() not in NOT_TRIAL and _lookup(amap, w) is None), None)
+            key = (did, "o", k, tr if k == "readout" else None)
             if key in seen:
                 continue
             seen.add(key)
-            out.append({"drug": did, "name": nm[0][2], "kind": "outcome", "what": k, "reg": next((r for r, q in REG if q.search(u[max(0, m.start() - 20):m.end() + 60])), None), "quote": u[:420]})
+            out.append({"drug": did, "name": nm[0][2], "kind": "outcome", "what": k, "trial": tr if k == "readout" else None, "reg": next((r for r, q in REG if q.search(u[max(0, m.start() - 20):m.end() + 60])), None), "quote": u[:420]})
             break
     return out

@@ -17,4 +17,6 @@
    结果页：每次挑 3–5 个还是“自动整理”的试验（`cat.py results-brief -n 5`，被待揭晓事件引用的排前面），联网读原文，按 `config/results_prompt.md` 写 → `cat.py import-results`。新揭晓的试验当天就写。数字只抄原文，校验不过就重写，不要绕过。
 5. 会议日期：每月看一次 `data/calendar.json` 里未来 12 个月有没有缺的大会（ASCO / ESMO / WCLC / ADA / EASD / AACR / ASH / SABCS / ObesityWeek 等），主办方公布了就补上并附来源；只有第三方来源的标 `"grade": "C"`。
 6. `cat.py build`、`python3 -m unittest`，全绿再发布：artifact `c755195f-440f-4449-b5c1-2f6837bf0b8f`，文件 index.html、catalysts.json（publish_files，先 list_files 拿 base_version）；发布前再跑 `python3 tests/walk_nav.py`。
+   线索台（一行一条管线，收藏和笔记存在它自己的数据库里）：`python3 -m agent.core.run site` 之后 `python3 catalyst/board.py --site _site --out <目录>`，
+   把 `index.html`、`base.json` 发到 artifact `d97bc682-5f7a-4346-8193-c0fb7aa46802`（同一个地址，不改它的数据库）。board.py 打印“没归上类”的，先补 `config/board.json`；已有管线的适应症短名不要改（行编号会变，收藏会丢）。
 7. 最后回复一行：新结果 N · 时间变动 N · 仍待核 N。没有变化就回复“无变化”，不发布。

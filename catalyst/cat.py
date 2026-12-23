@@ -177,6 +177,7 @@ class Ctx:
         self.guidance, self.drug_names = g.get("rows") or [], g.get("names") or {}
         # 按药名在 ClinicalTrials.gov 找到的 III 期试验（cat.py discover ctgov，在能联网的工作流里跑）
         self.discovered = load("data/_ctgov_discover.json") if os.path.exists(D("data/_ctgov_discover.json")) else {}
+        self.board = load("config/board.json")          # 适应症短名、领域、靶点短名的归类表
         # 时间线索快照（同仓库 agent/timing：SEC 文件里“预计何时”的原话、国内受理到批准的推算、EMA / FDA 官方记录）
         self.timing = load("data/_timing.json") if os.path.exists(D("data/_timing.json")) else {}
 
@@ -1325,7 +1326,21 @@ def apply_timing(cx, ev, tm=None):
 
     # 4) 像是已经有结果的：只提醒，不自动改（补充申请分不清是哪个适应证）
     WH = {"approved": "批准", "crl": "完全回应函", "extended": "审评延期"}
-    sig = [(x["drug"], x["what"], x["filed"], x["u"], x["quote"], x.get("reg")) for x in tm.get("outcome") or []]
+    # 数据读出：公司文件里写着“达到 / 没达到主要终点”“公布顶线”，而这个药同一试验、同一适应证（或唯一一个）的读出还列着待揭晓
+    seenr = set()
+    for x in sorted((x for x in tm.get("outcome") or [] if x["what"] == "readout"), key=lambda x: x["filed"], reverse=True):
+        up = [e for e in idx.get(x["drug"], []) if e["kind"] in ("readout", "interim") and not e.get("past") and e.get("from") != "rule"]
+        same = [e for e in up if x.get("trial") and e.get("tn") and _tn(e["tn"]) == _tn(x["trial"])]
+        if not same and not (x.get("trial") and all(e.get("tn") and not e["tn"].startswith("NCT") for e in up)):
+            same = [e for e in up if x.get("dis") and x["dis"] in ev_dis(e) and not (x.get("trial") and e.get("tn") and not e["tn"].startswith("NCT"))]
+            same = same or (up if len(up) == 1 and not (x.get("dis") and ev_dis(up[0])) and not (x.get("trial") and up[0].get("tn") and not up[0]["tn"].startswith("NCT")) else [])
+        for e in same:
+            known = max([h["a"][:10] for h in e.get("hist") or []] + [e.get("asof") or ""])
+            if e["id"] in seenr or x["filed"] <= known or any(p.get("past") and p["kind"] in ("readout", "interim", "update") and p.get("s") and abs(_days(p["s"], d(x["filed"]))) <= 60 for p in idx.get(x["drug"], [])):
+                continue
+            seenr.add(e["id"])
+            todo.append({"t": "可能已有结果", "why": "公司文件写到读出结果", "id": e.get("cid") or e["id"], "was": fmt_span(e.get("s"), e.get("e")), "drug": nm(x["drug"]), "kind": "readout", "win": "", "filed": x["filed"], "u": x["u"], "q": x["quote"][:300]})
+    sig = [(x["drug"], x["what"], x["filed"], x["u"], x["quote"], x.get("reg")) for x in tm.get("outcome") or [] if x["what"] in WH]
     sig += [(x["drug"], "approved", x["d"], "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=" + re.sub(r"\D", "", x.get("app") or ""), "openFDA：%s %s %s" % ("、".join(x.get("names") or []), x.get("type"), x.get("cls") or ""), "us") for x in tm.get("fda") or []]
     sig += [(i, "crl", x["d"], "https://open.fda.gov/apis/transparency/completeresponseletters", "FDA 公开的拒批信：%s %s" % (x.get("co") or "", x.get("app") or ""), "us") for x in tm.get("crl") or [] for i in x["drugs"]]
     sig += [(x["drug"], "approved", x["d"], x["u"], x["t"], "cn") for x in tm.get("cn_approved") or []]
@@ -1758,6 +1773,31 @@ def promote_approved(cx, ev):
             cx.us_approved.add(e["drug"])
 
 
+def where(C, e):
+    """事件 → [适应症短名, 领域]，认不出是 None。C 是 config/board.json（归类表）。线索台的行和时间带的泳道都用它。"""
+    t = e.get("title") or ""
+    hit = C["nct"].get((e.get("nct") or "")[3:]) if e.get("from") == "registry" else None
+    hit = hit or next((x[1:] for x in C["ind"] if x[0] in t), None)
+    ind = e.get("ind") if e.get("ind") and re.search(r"[一-龥A-Z]", e["ind"]) and len(e["ind"]) <= 30 else None
+    if ind and (not hit or e.get("from") == "curated" and e.get("ty")):
+        ar = (C["ids"].get(e.get("cid") or e["id"]) or {}).get("ar") or next((a for w, a in C["ar"] if re.search(w, ind)), None)
+        return [ind, ar or (hit or [None, "其他"])[1]]
+    return hit
+
+
+def lane_of(cx, ev, e, depth=0):
+    """时间带的泳道：先按疾病，再按归类表的领域，推算的下一步跟着它的上一步。"""
+    L = cx.cfg["lanes"]
+    got = L["ids"].get(e["id"]) or next((x["id"] for x in L["list"] if e.get("dis") in x["dis"]), None)
+    if not got and e.get("up") in ev and depth < 6:
+        got = lane_of(cx, ev, ev[e["up"]], depth + 1)
+        got = None if got == L["list"][-1]["id"] else got
+    if not got:
+        w = where(cx.board, e) or [None, next((a for x, a in cx.board["ar"] if re.search(x, e.get("title") or "")), None)]
+        got = next((x["id"] for x in L["list"] if w[1] in (x.get("area") or [])), None)
+    return got or L["list"][-1]["id"]
+
+
 def to_json(cx, ev):
     T = cx.today
     promote_approved(cx, ev)
@@ -1767,8 +1807,7 @@ def to_json(cx, ev):
         tr = cx.trials.get(e.get("trial") or "") if isinstance(cx.trials, dict) else None
         if tr and tr.get("nct"):
             o["nct"] = tr["nct"]
-        L = cx.cfg["lanes"]
-        o["lane"] = L["ids"].get(e["id"]) or next((l["id"] for l in L["list"] if e.get("dis") in l["dis"]), L["list"][-1]["id"])
+        o["lane"] = lane_of(cx, ev, e)
         o["arm_rx"] = e.get("arm_rx")
         o["s"], o["e"] = iso(e.get("s")), iso(e.get("e"))
         o["from"] = e.get("from")

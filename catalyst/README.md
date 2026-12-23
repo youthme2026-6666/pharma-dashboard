@@ -4,6 +4,7 @@
 
 在线页面：https://youthme2026-6666.github.io/pharma-dashboard/catalyst/（GitHub 网站，每天自动更新）；
 Claude 里的版本 https://claude.ai/artifact/Rcdu6XUmiZDE2Y8HWEKkdU 能接 Google 日历（“我的日程”），由维护会话发布同一份 `dist/site/`。
+催化剂线索台（一行一条管线，能收藏、记想法、查新消息、提问）只在 Claude 里：`board.py` 生成底稿，由维护会话发布。
 代码位置：本仓库的 `catalyst/` 目录（和财务看板共用仓库，`pull-dashboard ..` 直接读 `companies/registry.json`）。
 产品结构和导航规则见 `docs/PRODUCT.md`；各部分设计见 `docs/TIMELINE.md`、`docs/CALENDAR.md`、`docs/RESULTS.md`；版本记录见 `docs/DESIGN.md`。
 
