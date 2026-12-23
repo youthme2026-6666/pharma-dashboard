@@ -114,7 +114,7 @@ def company(sec, co, today, rules):
         for url, what in docs_of(sec, co["cik"], f):
             txt = TX.html_text(sec.get(url))
             for r in G.statements(txt, filed, co["aliases"], co["trials"], co.get("fye", 12)):
-                r.update(co=co["id"], u=url, form=f["form"], what=what, filed=f["filing_date"])
+                r.update(co=co["id"], u=url, form=f["form"], doc=what, filed=f["filing_date"])
                 r["i"] = hashlib.sha1(("%s|%s|%s|%s|%s|%s" % (url, r["drug"], r["kind"], r.get("win"), r.get("trial"), r.get("what"))).encode("utf-8")).hexdigest()[:12]
                 rows.append(r)
                 cnt += 1
@@ -161,7 +161,12 @@ def ema(today):
     """评审会近一年给过意见的药：意见日、欧盟委员会决定日（没有 = 还在等，一般 67 天内）。"""
     data = http_json(EMA, timeout=180)
     rows = data.get("data") if isinstance(data, dict) else data
-    floor, out = (today - dt.timedelta(days=400)).isoformat(), []
+    floor, out, first = (today - dt.timedelta(days=400)).isoformat(), [], {}
+    for r in rows or []:                 # 每个成分最早的欧盟批准日：后来的同成分产品是仿制药、生物类似药
+        low = {re.sub(r"[^a-z]", "", k.lower()): v for k, v in r.items()}
+        k, ma = (low.get("internationalnonproprietarynameinncommonname") or low.get("activesubstance") or "").lower().strip(), _dmy(low.get("marketingauthorisationdate"))
+        if k and ma and ma < first.get(k, "9999"):
+            first[k] = ma
     for r in rows or []:
         low = {re.sub(r"[^a-z]", "", k.lower()): v for k, v in r.items()}
         op = _dmy(low.get("opinionadopteddate"))
@@ -170,7 +175,7 @@ def ema(today):
         if not op and not ec or max(op or "", ec or "") < floor:
             continue
         out.append({"n": low.get("nameofmedicine"), "inn": low.get("internationalnonproprietarynameinncommonname") or low.get("activesubstance"), "st": low.get("medicinestatus"),
-                    "opst": low.get("opinionstatus"), "op": op, "ec": ec, "ma": ma, "h": (low.get("marketingauthorisationdeveloperapplicantholder") or "")[:80],
+                    "first": first.get((low.get("internationalnonproprietarynameinncommonname") or low.get("activesubstance") or "").lower().strip()), "opst": low.get("opinionstatus"), "op": op, "ec": ec, "ma": ma, "h": (low.get("marketingauthorisationdeveloperapplicantholder") or "")[:80],
                     "ind": (low.get("therapeuticindication") or "")[:260], "u": low.get("medicineurl")})
     return sorted(out, key=lambda x: (x["op"] or x["ec"] or "", x["n"] or ""), reverse=True)
 

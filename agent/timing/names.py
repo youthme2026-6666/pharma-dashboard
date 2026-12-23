@@ -24,8 +24,9 @@ def drug_names():
     out = {}
 
     def add(i, names, cos):
-        r = out.setdefault(i, {"names": [], "cos": []})
+        r = out.setdefault(i, {"names": [], "cos": [], "combo": False})
         for n in names:
+            r["combo"] = r["combo"] or bool(re.search(r"[A-Za-z]{4}\s?[+/]\s?[A-Za-z]{4}| and ", n or ""))
             for part in split_name(n):
                 if part.lower() not in STOP and part not in r["names"]:
                     r["names"].append(part)
@@ -35,15 +36,33 @@ def drug_names():
 
     for d in _load("disease_pyramid/data/drugs.json"):
         add(d["id"], [d.get("en"), d.get("name")], [c["c"] for c in d.get("cos") or []])
-    for a in _load("disease_pyramid/data/assets.json"):
-        nm = [n for n, k in a.get("names") or [] if k in ("inn", "code", "brand")]
-        if a.get("drug"):
-            add(a["drug"], nm, [a.get("co")])
-        elif nm:                                   # 还没归并到药物库的公司资产：也抄，编号写成 asset:…，催化剂那边列进“有时间、没药”的清单
-            add("asset:" + a["id"], [n for n in nm if len(n) >= 5], [a.get("co")])
     for i, v in _load("catalyst/data/mech.json")["named"].items():
         if not i.startswith("_"):
             add(i, [v["name"]] + list(v.get("al") or []), v["cos"])
+    for i, al in _load("agent/timing/universe.json").get("aliases", {}).items():
+        add(i, al, [])
+    key = lambda n: re.sub(r"^(?:oral|subcutaneous|sc|iv)(?=[a-z])", "", re.sub(r"[^a-z0-9]", "", n.lower()))
+    known = {}
+    for i, r in out.items():
+        for n in r["names"]:
+            for c in r["cos"]:
+                known.setdefault((c, key(n)), i)
+    for a in _load("disease_pyramid/data/assets.json"):
+        nm = [n for n, k in a.get("names") or [] if k in ("inn", "code", "brand")]
+        i = a.get("drug") or next((known[(a.get("co"), key(p))] for n in nm for p in split_name(n) if (a.get("co"), key(p)) in known), None)
+        if i:
+            add(i, nm, [a.get("co")])
+        elif nm:                                   # 还没归并到药物库的公司资产：也抄，编号写成 asset:…，催化剂那边列进“有时间、没药”的清单
+            add("asset:" + a["id"], [n for n in nm if len(n) >= 5], [a.get("co")])
+    # 复方拆出来的单个成分，如果本身是另一个药的名字，就不算复方的叫法（Yeztugo 的来那帕韦 ≠ 比克替拉韦 / 来那帕韦复方）
+    whole = {}
+    for i, r in out.items():
+        if len(r["names"]) and not r["combo"]:
+            for n in r["names"]:
+                whole.setdefault(n.lower(), i)
+    for i, r in out.items():
+        if r.pop("combo"):
+            r["names"] = [n for n in r["names"] if whole.get(n.lower(), i) == i]
     return out
 
 
