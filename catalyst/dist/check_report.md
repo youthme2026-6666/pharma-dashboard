@@ -2,7 +2,12 @@
 
 ## 错误（必须修）：0
 
-## 提醒：0
+## 提醒：5
+- `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — 读法待复核：时间窗变了（写读法时 2027-01-01 ~ 2027-06-30（H），现在 2027-01-01 ~ 2027-03-31（Q））
+- `t.keynote_c93_gog_3064_engot_en15.readout` KEYNOTE-C93 达到 PFS：K药单药对化疗，dMMR 子宫内膜癌一线 — 读法待复核：已经揭晓，读法还是揭晓前写的
+- `t.tropion_breast05.readout` TROPION-Breast05 读出 — 读法待复核：时间窗变了（写读法时 2027-08-01 ~ 2027-11-30（Q），现在 2027-07-01 ~ 2027-12-31（H））
+- `t.tropion_breast03.readout` TROPION-Breast03 读出 — 读法待复核：时间窗变了（写读法时 2027-10-01 ~ 2028-01-30（Q），现在 2027-07-01 ~ 2027-12-31（H））
+- `t.surmount_mmo.readout` SURMOUNT-MMO 读出 — 读法待复核：时间窗变了（写读法时 2027-11-01 ~ 2028-02-29（Q），现在 2027-09-01 ~ 2027-12-31（H））
 
 ## 信息：134
 - `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
@@ -27,8 +32,9 @@
 - `kn026_cn_bcneo` 安尼妥单抗（KN026） 中国审批（HER2 阳性乳腺癌，手术前） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `kn026_cn_bc1l` 安尼妥单抗（KN026） 中国审批（乳腺癌一线） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `db1303_cn_dec` DB-1303 中国审批（HER2 阳性乳腺癌，经治） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `tm.a_novartis_bion_1301.readout.c4268a` zigakibart 读出（BEYOND） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
-- `tm.x_azetukalner.readout.ba54d8` azetukalner 读出（重度抑郁） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `sunray01_tl` SUNRAY-01 首批三期数据：olomorasib 用于 KRAS G12C 肺癌一线 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `saruparib_evopar` EvoPAR-PR01 顶线：saruparib 用于激素敏感性前列腺癌 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
+- `bluestar_endo01` Bluestar-Endometrial01 顶线：puxitatug samrotecan 用于 B7-H4 阳性子宫内膜癌 — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `t.triumph_1.readout` TRIUMPH-1 读出 — 时间未公布
 - `t.maritime.readout` MARITIME 读出 — 时间未公布
 - `t.optimum_1.readout` OPTIMUM-1 读出 — 时间未公布
@@ -54,7 +60,6 @@
 - `t.artemide_lung03.readout` ARTEMIDE-Lung03 读出 — 时间未公布
 - `t.artemide_lung04.readout` ARTEMIDE-Lung04 读出 — 时间未公布
 - `t.tropion_lung14.readout` TROPION-Lung14 读出 — 时间未公布
-- `redefine11` REDEFINE 11 顶线（CagriSema 灵活加量，80 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `vanquish1` VANQUISH-1 顶线（VK2735 皮下每周，无糖尿病肥胖） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `anitocel_pdufa` anito-cel FDA 决定（复发 / 难治多发性骨髓瘤，四线及以后） — 窗口只剩 0 天
@@ -76,7 +81,6 @@
 - `trenibote_us_resub` TrenibotE 回复 FDA 完全回应函（重新递交） — 时间未公布
 - `skinte_dec` SkinTE FDA 决定（糖尿病足溃疡，PolarityBio） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `biktarvy_ped_dec` Biktarvy FDA 决定（HIV，4 周龄以上儿童，吉利德） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `idvynso_dec` Idvynso FDA 决定（HIV，初治，默沙东） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `darovasertib_dec` darovasertib FDA 决定（葡萄膜黑色素瘤，转移性，IDEAYA） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `ralinepag_dec` ralinepag FDA 决定（肺动脉高压，United Therapeutics） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `gedatolisib_dec` gedatolisib FDA 决定（HR 阳性乳腺癌，PIK3CA 突变，Celcuity） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -125,9 +129,10 @@
 - `molgramostim_dec` molgramostim FDA 决定（自身免疫性肺泡蛋白沉积症，Savara） — 时间未公布
 - `rinvoq_aa_us` Rinvoq FDA 决定（重度斑秃） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `pelabresib_eu_dec` pelabresib 欧盟决定（骨髓纤维化一线） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `g.amgen.a_amgen_dazodalibep.readout.663b16` dazodalibep 数据读出（Sjögren’s patients with moderate-to-seve） — 窗口只剩 8 天
+- `oasiz303_tl` OASIZ 303 顶线：dazodalibep 用于症状重、全身活动度低的干燥综合征 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
+- `rgx314_atmosphere` ATMOSPHERE、ASCENT 顶线：ABBV-RGX-314 用于湿性黄斑变性 — 窗口只剩 8 天
+- `hibiscus2_tl` HIBISCUS 2 顶线：etavopivat 用于镰状细胞病 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 8 天
-- `tm.x_azetukalner.readout.ba54d8` azetukalner 读出（重度抑郁） — 窗口只剩 8 天
 - `tm.x_infigratinib.filing.63baf8` 口服 infigratinib 递交上市申请（软骨发育不全） — 窗口只剩 8 天
 - `cn.sintilimab.2025-06-05` 信迪利单抗 中国审批（晚期肾细胞癌） — 窗口只剩 12 天
 - `cn.mazdutide.2025-11-25` 玛仕度肽（信达生物） 中国审批（2025-11-25 受理） — 窗口只剩 11 天
