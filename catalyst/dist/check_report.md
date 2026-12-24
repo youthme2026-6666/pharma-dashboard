@@ -1,10 +1,12 @@
-# 核对报告（2026-12-23）
+# 核对报告（2026-12-24）
 
 ## 错误（必须修）：0
 
-## 提醒：0
+## 提醒：2
+- `sactmt_cn_nsclc_pos` sac-TMT 中国审批（NSCLC 一线，PD-L1 阳性，加K药） — 读法待复核：时间窗变了（写读法时 2026-12-23 ~ 2027-06-16（H），现在 2026-12-24 ~ 2027-06-16（H））
+- `hrs9531_cn_dec_ob` 瑞普泊肽（HRS9531） 中国审批（肥胖） — 读法待复核：时间窗变了（写读法时 2026-12-23 ~ 2027-04-03（H），现在 2026-12-24 ~ 2027-04-03（Q））
 
-## 信息：134
+## 信息：132
 - `povetacicept_pdufa` povetacicept FDA 决定（IgA 肾病，加速批准） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `hrs7535_cn_dec` HRS-7535 中国审批（2 型糖尿病） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
 - `ibi343_cn_dec` IBI343 中国审批（胃癌，CLDN18.2 阳性） — 一年内的临床揭晓还没有简报读法（cat.py digest-brief）
@@ -71,7 +73,6 @@
 - `ibi343_cn_dec` IBI343 中国审批（胃癌，CLDN18.2 阳性） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `moonrise1_full` MoonRISe-1 完整结果公布（erda-iDRS，中危 NMIBC） — 时间未公布
 - `hrs9531_cn_dec_t2d` 瑞普泊肽（HRS9531） 中国审批（2 型糖尿病） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `trenibote_us_resub` TrenibotE 回复 FDA 完全回应函（重新递交） — 时间未公布
 - `skinte_dec` SkinTE FDA 决定（糖尿病足溃疡，PolarityBio） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `biktarvy_ped_dec` Biktarvy FDA 决定（HIV，4 周龄以上儿童，吉利德） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `darovasertib_dec` darovasertib FDA 决定（葡萄膜黑色素瘤，转移性，IDEAYA） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -83,9 +84,9 @@
 - `keytruda_ec_dec` K药 FDA 决定（dMMR 子宫内膜癌一线，默沙东） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `isl_len_dec` islatravir + lenacapavir FDA 决定（HIV 治疗，每周一片，吉利德、默沙东） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `azetukalner_dec` azetukalner FDA 决定（局灶性癫痫，Xenon） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `eu_baxdrostat_dec` baxdrostat 欧盟决定（高血压，阿斯利康） — 窗口只剩 26 天
+- `eu_baxdrostat_dec` baxdrostat 欧盟决定（高血压，阿斯利康） — 窗口只剩 25 天
 - `eu_baxdrostat_dec` baxdrostat 欧盟决定（高血压，阿斯利康） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `eu_sintilimab_dec` 信迪利单抗 欧盟决定（非鳞 NSCLC，信达生物） — 窗口只剩 26 天
+- `eu_sintilimab_dec` 信迪利单抗 欧盟决定（非鳞 NSCLC，信达生物） — 窗口只剩 25 天
 - `eu_sintilimab_dec` 信迪利单抗 欧盟决定（非鳞 NSCLC，信达生物） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_sonrotoclax_dec` sonrotoclax 欧盟决定（套细胞淋巴瘤，经治，百济神州） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `eu_enlicitide_dec` enlicitide 欧盟决定（高胆固醇血症，口服，默沙东） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
@@ -121,12 +122,11 @@
 - `rinvoq_aa_us` Rinvoq FDA 决定（重度斑秃） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `pelabresib_eu_dec` pelabresib 欧盟决定（骨髓纤维化一线） — C 级（第三方或历史同期），找到公司 / 官方原文后升级
 - `oasiz303_tl` OASIZ 303 顶线：dazodalibep 用于症状重、全身活动度低的干燥综合征 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `rgx314_atmosphere` ATMOSPHERE、ASCENT 顶线：ABBV-RGX-314 用于湿性黄斑变性 — 窗口只剩 8 天
+- `rgx314_atmosphere` ATMOSPHERE、ASCENT 顶线：ABBV-RGX-314 用于湿性黄斑变性 — 窗口只剩 7 天
 - `hibiscus2_tl` HIBISCUS 2 顶线：etavopivat 用于镰状细胞病 — C 级（第三方或历史同期），找到公司 / 官方原文后升级
-- `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 8 天
-- `tm.x_infigratinib.filing.63baf8` 口服 infigratinib 递交上市申请（软骨发育不全） — 窗口只剩 8 天
-- `cn.sintilimab.2025-06-05` 信迪利单抗 中国审批（晚期肾细胞癌） — 窗口只剩 12 天
-- `cn.mazdutide.2025-11-25` 玛仕度肽（信达生物） 中国审批（2025-11-25 受理） — 窗口只剩 11 天
+- `g.moderna.a_m3927.readout.8311ac` mRNA-3927 数据读出（Propionic Acidemia） — 窗口只剩 7 天
+- `tm.x_infigratinib.filing.63baf8` 口服 infigratinib 递交上市申请（软骨发育不全） — 窗口只剩 7 天
+- `cn.mazdutide.2025-11-25` 玛仕度肽（信达生物） 中国审批（2025-11-25 受理） — 窗口只剩 10 天
 - `cagrisema_fda` CagriSema FDA 决定（肥胖） — 药物库里 CagriSema 还是 filed，已有批准事件（2026-12-17），按已上市显示；金字塔待更新
 - `anitocel_pdufa` anito-cel FDA 决定（复发 / 难治多发性骨髓瘤，四线及以后） — 药物库里 anito-cel 还是 filed，已有批准事件（2026-12-22），按已上市显示；金字塔待更新
 - `neladalkib_appr` FDA 批准 neladalkib（ALK 阳性、ALK TKI 经治 NSCLC） — 药物库里 neladalkib 还是 filed，已有批准事件（2026-11-17），按已上市显示；金字塔待更新
