@@ -1,7 +1,7 @@
-# 催化剂时间：还要查的（2026-12-23）
+# 催化剂时间：还要查的（2026-12-24）
 
-这次读了 80 家公司 1199 份文件、1501 条时间说法。自动处理：收窄 3，改期 0，补上日期 1，确认 90，新增 5，国内按先例推 27，已有结果 0。
-一年内的审批和读出 144 条：到日 66，一个月内 12，一个季度内 18，半年内 39，更宽 9；其中 91 条的时间来自公司或官方。
+这次读了 80 家公司 1201 份文件、1504 条时间说法。自动处理：收窄 3，改期 0，补上日期 1，确认 90，新增 5，国内按先例推 27，已有结果 0。
+一年内的审批和读出 138 条：到日 66，一个月内 12，一个季度内 17，半年内 34，更宽 9；其中 91 条的时间来自公司或官方。
 
 - 补上 `t.amaze.readout`：没有日期 → 2028-H2
 - 收窄 `libervant_dec`：2027-03-01 ~ 2027-03-31 → 2027-03-29
@@ -34,18 +34,18 @@
 
 ## 对不上（91）
 
+- Anaphylm 递交上市申请：没有对应的事件，文件写 2026-12-23~2026-12-31 [2026-12-23](https://www.sec.gov/Archives/edgar/data/1398733/000139873326000082/corporatepowerpointprese.htm)｜© 2026 Aquestive Therapeutics, Inc. Anaphylm: Significant Licensing Opportunity Potential Ex-US 20 • Worldwide need for a convenient, needle-free approach to epinephrine delivery • Targeting regulatory submissions in Can
 - REDEMPLO 递交上市申请：没有对应的事件，文件写 2027-Q2 [2026-12-14](https://www.sec.gov/Archives/edgar/data/879407/000087940726000086/arwr-202612148kex991.htm)｜“Selling the PRV for $210 million further strengthens Arrowhead’s balance sheet as we approach a potential launch of REDEMPLO in sHTG in the second quarter of 2027, pending successful regulatory submission, review, and a
 - mezagitamab 数据读出：这个药有几个待揭晓，原话没写是哪个，文件写 2027-04-01~2028-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜ine protein-to-creatinine ratio (UPCR) at 96 weeks Renal function (eGFR) stable over 96 weeks UPCR: −53.4%, 95% CI −72.6 to −20.7 eGFR: +3.2 mL/min/1.73 m², 95% CI −1.1 to +7.5 Phase 3 study ongoing, readout expected FY2
 - zasocitinib 监管决定：没有对应的事件，文件写 2028-04-01~2029-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜FY2026 U.S. PDUFA date for PsO +11 target PsO submissions encompassing 44 countries FY2027 – FY2028 Continued expansion EU, Japan and China anticipated PsO approval decisions +PsO target submissions in an additional 22 c
-- zasocitinib 数据读出：这个药有几个待揭晓，原话没写是哪个，文件写 2027-04-01~2028-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜20 30 40 50 PASI 75 Strong joint and skin responses at Week 12 further strengthen our conviction in psoriatic arthritis Phase 3 trials (LATITUDE PsA 3001, 3002) are now fully enrolled and expected to readout in FY2027 Ki
-- zasocitinib 数据读出：这个药有几个待揭晓，原话没写是哪个，文件写 2026-04-01~2027-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜eparated from placebo on clinical remission at Week 12 (nominal p-value) • Safety consistent with previous zasocitinib studies, despite the use of higher doses (>30mg) • Phase 2b Crohn’s disease (CD) readout expected aro
+- zasocitinib 数据读出：没有对应的事件，文件写 2027-04-01~2028-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜20 30 40 50 PASI 75 Strong joint and skin responses at Week 12 further strengthen our conviction in psoriatic arthritis Phase 3 trials (LATITUDE PsA 3001, 3002) are now fully enrolled and expected to readout in FY2027 Ki
+- zasocitinib 数据读出：没有对应的事件，文件写 2026-04-01~2027-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜eparated from placebo on clinical remission at Week 12 (nominal p-value) • Safety consistent with previous zasocitinib studies, despite the use of higher doses (>30mg) • Phase 2b Crohn’s disease (CD) readout expected aro
 - TAK-495 数据读出：没有对应的事件，文件写 2026-04-01~2027-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜s/ optimized profiles TAK-XXX Next-gen asset Indication: undisclosed TAK-XXY Next-gen asset Indication: undisclosed Approved U.S., Japan, China EU filing targeted FY2027 Pediatric development Phase 2 readouts in NT2 and 
 - ORZEYFUL 数据读出：没有对应的事件，文件写 2027-04-01~2028-03-31 [2026-12-11](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000355/a2026_cmd.htm)｜s join from their existing treatment Wash-out from previous therapies and ORZEYFUL dose optimization ORZEYFUL vs. placebo tests whether benefit is maintained NEXT STEPS Complete Enrollment End FY2026 Data expected FY2027
 - zasocitinib 监管决定：没有对应的事件，文件写 2026-04-01~2027-03-31 [2026-11-30](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000351/fy2026ibr.htm)｜Our third potential launch medicine, zasocitinib, has been submitted to the U.S. Food & Drug Administration (FDA) Priority Review and is under review by the European Medicines Agency (EMA) review, with a PDUFA date in th
 - arcotatug tavatecan 递交上市申请：没有对应的事件，文件写 2027-04-01~2028-03-31 [2026-11-30](https://www.sec.gov/Archives/edgar/data/1395064/000139506426000351/fy2026ibr.htm)｜Our late-stage pipeline delivered important milestones in the first half, including arcotatug tavatecan (TAK-921) which showed a significant improvement in overall survival and progression free survival in patients with 
 - obexelimab 监管决定：没有对应的事件，文件写 2027-05 [2026-11-30](https://www.sec.gov/Archives/edgar/data/1953926/000110465926132606/tm2630810d1_ex99-2.htm)｜10 Targeting CD19 and Fc RIIb has the potential to build a rheumatology franchise Partnerships 2,3 Next Milestone Phase 3 Phase 2 Phase 1 Preclinical Indication Compound BLA decision by the FDA expected by May 2027 4 MAA
 - obexelimab 数据读出：没有对应的事件，文件写 2027 [2026-11-30](https://www.sec.gov/Archives/edgar/data/1953926/000110465926132606/tm2630810d1_ex99-2.htm)｜A submitted to EMA IgG4 - RD Obexelimab 1 (CD19 and Fc RIIb bifunctional mAb) Completion of open - label extension RMS Topline results for overall & biomarker populations expected Q4 2026 SLE Phase 1 data expected in 202
-- Anaphylm 递交上市申请：没有对应的事件，文件写 2026-11-16~2026-12-31 [2026-11-16](https://www.sec.gov/Archives/edgar/data/1398733/000139873326000079/jefferiesglobalhealthcar.htm)｜© 2026 Aquestive Therapeutics, Inc. Anaphylm: Significant Licensing Opportunity Potential Ex-US 25 • Worldwide need for a convenient, needle-free approach to epinephrine delivery • Targeting regulatory submissions in Can
 - ozekibart 数据读出：没有对应的事件，文件写 2027-Q1 [2026-11-13](https://www.sec.gov/Archives/edgar/data/2007919/000200791926000059/inhibrx-20260930.htm)｜We expect to announce interim results from these cohorts during the first quarter of 2027.
 - REDEMPLO 递交上市申请：没有对应的事件，文件写 2027-Q2 [2026-11-12](https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/arwr-20260930.htm)｜The Company has submitted a Supplemental New Drug Application (sNDA) to the U.S. FDA and is currently preparing for a potential U.S. launch in sHTG in the second quarter of 2027, pending successful regulatory filing, rev
 - deucrictibant 递交上市申请：没有对应的事件，文件写 2027-H1 [2026-11-12](https://www.sec.gov/Archives/edgar/data/1830487/000119312526456847/phvs-ex99_1.htm)｜Filing of U.S. NDA of deucrictibant for the prophylaxis of AE-BK attacks anticipated 1H2027.
@@ -95,13 +95,13 @@
 - Vyvgart 数据读出：没有对应的事件，文件写 2027-H2 [2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm)｜Topline results from Phase 3 EMVIGORATE and EMNERGIZE studies in CIDP anticipated in the second half of 2027
 - Vyvgart 数据读出：没有对应的事件，文件写 2026-12 [2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm)｜Phase 3 MMN data for empasiprubart expected in December 2026
 
-## 时间还太宽的（46）：去财报电话会、投资者演示、会议日程、行业报道里找更具体的说法
+## 时间还太宽的（41）：去财报电话会、投资者演示、会议日程、行业报道里找更具体的说法
 
 找法：先搜“药名 + topline / data + 年份”和“公司名 + investor day / JPM / earnings call transcript”；再看会议摘要标题和日程；入组完成日 + 随访期也能推。找到后用 set-window 写入，第三方说法只能 C 级。
 
-- `hrs9531_cn_dec_ob` 瑞普泊肽（HRS9531） 中国审批（肥胖）｜2026-12-23 ~ 2027-04-03（规则推算）
+- `hrs9531_cn_dec_ob` 瑞普泊肽（HRS9531） 中国审批（肥胖）｜2026-12-24 ~ 2027-04-03（规则推算）
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周）｜2027-02-01 ~ 2027-05-31（登记推算）
-- `sactmt_cn_nsclc_pos` sac-TMT 中国审批（NSCLC 一线，PD-L1 阳性，加K药）｜2026-12-23 ~ 2027-06-16（规则推算）
+- `sactmt_cn_nsclc_pos` sac-TMT 中国审批（NSCLC 一线，PD-L1 阳性，加K药）｜2026-12-24 ~ 2027-06-16（规则推算）
 - `harmoni3_nsq_tl` HARMONi-3 NSQ 读出｜2027-01-01 ~ 2027-06-30（公司指引）
 - `avanzar_tl` AVANZAR 顶线：Dato-DXd + 度伐利尤单抗 + 卡铂 对 K药 + 化疗｜2027-01-01 ~ 2027-06-30（公司指引）
 - `t.tropion_lung07.readout` TROPION-Lung07 读出｜2027-01-01 ~ 2027-06-30（公司指引）
@@ -110,13 +110,11 @@
 - `sunray01_tl` SUNRAY-01 首批三期数据：olomorasib 用于 KRAS G12C 肺癌一线｜2027-01-01 ~ 2027-06-30（公司指引）
 - `sactmt_cn_nsclc_neg` sac-TMT 中国审批（非鳞 NSCLC 一线，PD-L1 阴性，加K药）｜2027-05-18 ~ 2027-12-05（规则推算）
 - `oasiz303_tl` OASIZ 303 顶线：dazodalibep 用于症状重、全身活动度低的干燥综合征｜2026-12-01 ~ 2027-03-31（规则推算）
-- `linerixibat_cn_dec` linerixibat 中国审批（胆管炎瘙痒（PBC））｜2026-12-23 ~ 2027-04-06（规则推算）
+- `linerixibat_cn_dec` linerixibat 中国审批（胆管炎瘙痒（PBC））｜2026-12-24 ~ 2027-04-06（规则推算）
 - `aloft_ppf_tl` ALOFT-PPF 顶线：admilparant 用于进展性肺纤维化｜2027-01-01 ~ 2027-04-30（公司指引）
 - `inaxaplin_ampl_ia` AMPLITUDE 期中分析：inaxaplin 用于 APOL1 肾病｜2027-01-01 ~ 2027-04-30（公司指引）
-- `reg.NCT07500506` PF-07307405 NCT07500506 读出（登记推算）｜2027-01-01 ~ 2027-04-30（登记推算）
-- `reg.NCT06559306` seltorexant NCT06559306 读出（登记推算）｜2027-01-01 ~ 2027-04-30（登记推算）
+- `reg.NCT06679140` ibuzatrelvir NCT06679140 读出（登记推算）｜2027-01-01 ~ 2027-04-30（登记推算）
 - `t.keynote_992.readout` KEYNOTE-992 读出｜2027-02-01 ~ 2027-05-31（登记推算）
-- `reg.NCT06118281` ziltivekimab ARTEMIS 读出（登记推算）｜2027-02-01 ~ 2027-05-31（登记推算）
 - `reg.NCT07496450` 大流行流感疫苗 NCT07496450 读出（登记推算）｜2027-02-01 ~ 2027-05-31（登记推算）
 - `efzimfotase_us_pdufa` efzimfotase alfa FDA 决定（低磷酸酯酶症，2 岁及以上）｜2027-01-01 ~ 2027-06-30（公司指引）
 - `ixovec_artemis_tl` ARTEMIS 顶线（Ixo-Vec 基因治疗，湿性年龄相关性黄斑变性）｜2027-01-01 ~ 2027-06-30（公司指引）
@@ -126,7 +124,7 @@
 - `zigakibart_beyond_tl` BEYOND 顶线：zigakibart 用于 IgA 肾病｜2027-01-01 ~ 2027-06-30（公司指引）
 - `g.beone.tislelizumab.decision.2a7c35` 替雷利珠单抗 监管决定（the treatment of adult patients with fir）｜2027-01-01 ~ 2027-06-30（公司指引）
 - `g.vertex.a_vertex_vx_006.readout.388f28` povetacicept 数据读出（gMG）｜2027-01-01 ~ 2027-06-30（公司指引）
-- `gefurulimab_cn_dec` gefurulimab 中国审批（重症肌无力）｜2026-12-23 ~ 2027-07-25（规则推算）
+- `gefurulimab_cn_dec` gefurulimab 中国审批（重症肌无力）｜2026-12-24 ~ 2027-07-25（规则推算）
 - `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出｜2027-04-01 ~ 2027-07-31（登记推算）
 - `reg.NCT05639114` ianalumab SIRIUS-SLE 1 读出（登记推算）｜2027-04-01 ~ 2027-07-31（登记推算）
 - `a1811_cn_her2low` 瑞康曲妥珠单抗 中国审批（HER2 低表达乳腺癌）｜2027-01-22 ~ 2027-08-11（规则推算）
@@ -136,11 +134,8 @@
 - `sactmt_cn_tnbc1l` sac-TMT 中国审批（三阴性乳腺癌一线）｜2027-02-18 ~ 2027-09-07（规则推算）
 - `kn026_cn_bcneo` 安尼妥单抗（KN026） 中国审批（HER2 阳性乳腺癌，手术前）｜2027-02-23 ~ 2027-09-12（规则推算）
 - `kn026_cn_bc1l` 安尼妥单抗（KN026） 中国审批（乳腺癌一线）｜2027-02-23 ~ 2027-09-12（规则推算）
-- `ak120_cn_dec` 曼多奇单抗（AK120） 中国审批（特应性皮炎）｜2026-12-23 ~ 2027-09-28（规则推算）
+- `ak120_cn_dec` 曼多奇单抗（AK120） 中国审批（特应性皮炎）｜2026-12-24 ~ 2027-09-28（规则推算）
 - `reg.NCT06430801` tulisokibart NCT06430801 读出（登记推算）｜2027-06-01 ~ 2027-09-30（登记推算）
-- `reg.NCT06671483` zasocitinib NCT06671483 读出（登记推算）｜2027-06-01 ~ 2027-09-30（登记推算）
-- `reg.NCT06671496` zasocitinib NCT06671496 读出（登记推算）｜2027-06-01 ~ 2027-09-30（登记推算）
-- `reg.NCT07752108` zasocitinib NCT07752108 读出（登记推算）｜2027-06-01 ~ 2027-09-30（登记推算）
 - `t.ascent_05_optimice_rd_aft_65.readout` ASCENT-05 / OptimICE-RD / AFT-65 读出｜2027-07-01 ~ 2027-10-30（登记推算）
 - `reg.NCT03178552` divarasib B-FAST 读出（登记推算）｜2027-07-01 ~ 2027-10-30（登记推算）
 - `db1303_cn_dec` DB-1303 中国审批（HER2 阳性乳腺癌，经治）｜2027-01-02 ~ 2027-11-08（规则推算）
