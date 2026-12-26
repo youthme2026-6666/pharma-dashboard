@@ -387,7 +387,8 @@ def gpt_aggregates(gpt, company, item, feedback=None):
         "以及按另一种口径的拆分（例如按收入类型：Alliance revenues、Other revenues）。请选出应该去掉的成员，"
         "使剩下的成员互不重叠、合起来等于总收入，并且尽量细：有具体产品时保留产品，去掉产品的合计和其他口径的拆分；"
         "像“Other Growth products”“Other revenue”这类明细里的“其他”项要保留。毛收入（gross）不是收入的组成部分，要去掉。"
-        "只能从给定成员里选，用它们的 id。只输出 JSON。")
+        "只能从给定成员里选，用它们的 id。如果这些成员不全（去掉哪些都凑不出总收入，例如只列了产品收入、没有合作收入），"
+        "exclude 返回空数组，reason 写明缺了什么。只输出 JSON。")
     user = {"company": company.get("name_en"), "total_revenue_millions": round(item["total"], 3), "members": members,
             "output_format": {"exclude": ["<member id>"], "reason": "一句话"}}
     if feedback:
@@ -398,10 +399,18 @@ def gpt_aggregates(gpt, company, item, feedback=None):
     return [x for x in ((r.get("data") or {}).get("exclude") or []) if isinstance(x, str)]
 
 
+def _pending_fp(item):
+    """拆不开的一组成员的指纹（成员、数值、总收入）：同一组成员判定过拆不开就不再问。"""
+    blob = json.dumps([sorted([q, round(v, 3)] for q, n, v in item["members"]), round(item["total"], 3)])
+    return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:12]
+
+
 def verify_aggregates(item, exclude):
     """去掉这些成员后，其余成员之和必须在四舍五入范围内等于总收入（不能是“只列了一部分”）。"""
     names = {q for q, n, v in item["members"]}
-    if not exclude or not set(exclude) <= names:
+    if not exclude:
+        return False, "答案判断成员不全，拆不开"
+    if not set(exclude) <= names:
         return False, "提议的成员不在清单里"
     keep = [(q, v) for q, n, v in item["members"] if q not in exclude]
     s = sum(v for q, v in keep)
@@ -777,6 +786,7 @@ class Run:
         if not llm.available:
             return False
         learned = self.state.setdefault("segment_exclude", {})
+        unsplit = self.state.get("segment_unsplit") or {}   # 方向 → 判定过拆不开的那组成员的指纹：成员不变就不再问
         changed = False
         tried, queued = set(), []
         for accn, ext in sorted((self.seg.get("filings") or {}).items(), key=lambda x: x[1].get("filed", ""), reverse=True):
@@ -785,6 +795,10 @@ class Run:
                 if fam in tried or any(q in set(learned.get(fam, [])) for q, n, v in item["members"]):
                     continue
                 tried.add(fam)
+                fp = _pending_fp(item)
+                if unsplit.get(fam) == fp:
+                    self.res.notes.append(("数据说明", ["收入构成 %s 方向：申报里的成员不全（以前判定过拆不开），这些期间不写" % fam]))
+                    continue
                 ok, why, proposal, waiting = False, "", [], False
                 base = "seg-%s-" % _key(fam)
                 for attempt in range(2):            # 没通过核对时，把原因告诉模型再判断一次
@@ -797,7 +811,7 @@ class Run:
                         why = "调用失败：%s" % e
                         break
                     ok, why = verify_aggregates(item, proposal)
-                    if ok:
+                    if ok or not proposal:          # 答“成员不全”：不用再问第二次
                         break
                 if waiting:
                     queued.append(fam)
@@ -805,9 +819,12 @@ class Run:
                 self.consumed.append((llm, base))  # 通过或问了两次没通过，写入成功后清理
                 if ok:
                     learned[fam] = sorted(set(learned.get(fam, [])) | set(proposal))
+                    self.state.get("segment_unsplit", {}).pop(fam, None)
                     changed = True
                     self.res.notes.append(("%s 判定（已核对）" % llm.who(), ["%s 方向去掉合计成员：%s" % (fam, "、".join(proposal))]))
                 else:
+                    if not why.startswith("调用失败"):   # 问完了还是拆不开：记下这组成员，申报变了才再问（不然每天重新排队）
+                        self.state.setdefault("segment_unsplit", {})[fam] = fp
                     self.res.warnings.append("模型提议的收入构成拆法没有通过核对（%s），这一方向本次不写" % why)
         if queued:
             self.res.warnings.append("收入构成有 %d 个方向拆不开，已排队等 Claude 判断（%s），这些方向本次不写" % (
