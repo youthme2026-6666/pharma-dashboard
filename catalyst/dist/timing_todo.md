@@ -1,7 +1,7 @@
-# 催化剂时间：还要查的（2026-12-25）
+# 催化剂时间：还要查的（2026-12-26）
 
 这次读了 80 家公司 1201 份文件、1504 条时间说法。自动处理：收窄 3，改期 0，补上日期 1，确认 90，新增 5，国内按先例推 27，已有结果 0。
-一年内的审批和读出 138 条：到日 66，一个月内 12，一个季度内 17，半年内 34，更宽 9；其中 91 条的时间来自公司或官方。
+一年内的审批和读出 139 条：到日 66，一个月内 12，一个季度内 17，半年内 34，更宽 10；其中 91 条的时间来自公司或官方。
 
 - 补上 `t.amaze.readout`：没有日期 → 2028-H2
 - 收窄 `libervant_dec`：2027-03-01 ~ 2027-03-31 → 2027-03-29
@@ -95,13 +95,13 @@
 - Vyvgart 数据读出：没有对应的事件，文件写 2027-H2 [2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm)｜Topline results from Phase 3 EMVIGORATE and EMNERGIZE studies in CIDP anticipated in the second half of 2027
 - Vyvgart 数据读出：没有对应的事件，文件写 2026-12 [2026-10-22](https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/a02earningspressreleaseq3.htm)｜Phase 3 MMN data for empasiprubart expected in December 2026
 
-## 时间还太宽的（41）：去财报电话会、投资者演示、会议日程、行业报道里找更具体的说法
+## 时间还太宽的（42）：去财报电话会、投资者演示、会议日程、行业报道里找更具体的说法
 
 找法：先搜“药名 + topline / data + 年份”和“公司名 + investor day / JPM / earnings call transcript”；再看会议摘要标题和日程；入组完成日 + 随访期也能推。找到后用 set-window 写入，第三方说法只能 C 级。
 
-- `hrs9531_cn_dec_ob` 瑞普泊肽（HRS9531） 中国审批（肥胖）｜2026-12-25 ~ 2027-04-03（规则推算）
+- `hrs9531_cn_dec_ob` 瑞普泊肽（HRS9531） 中国审批（肥胖）｜2026-12-26 ~ 2027-04-03（规则推算）
 - `maritime1` MARITIME-1 顶线（MariTide 每月一次，72 周）｜2027-02-01 ~ 2027-05-31（登记推算）
-- `sactmt_cn_nsclc_pos` sac-TMT 中国审批（NSCLC 一线，PD-L1 阳性，加K药）｜2026-12-25 ~ 2027-06-16（规则推算）
+- `sactmt_cn_nsclc_pos` sac-TMT 中国审批（NSCLC 一线，PD-L1 阳性，加K药）｜2026-12-26 ~ 2027-06-16（规则推算）
 - `harmoni3_nsq_tl` HARMONi-3 NSQ 读出｜2027-01-01 ~ 2027-06-30（公司指引）
 - `avanzar_tl` AVANZAR 顶线：Dato-DXd + 度伐利尤单抗 + 卡铂 对 K药 + 化疗｜2027-01-01 ~ 2027-06-30（公司指引）
 - `t.tropion_lung07.readout` TROPION-Lung07 读出｜2027-01-01 ~ 2027-06-30（公司指引）
@@ -109,8 +109,9 @@
 - `harmoni3_sq_os` HARMONi-3 鳞癌队列：单独一次 OS 期中分析｜2027-01-01 ~ 2027-06-30（公司指引）
 - `sunray01_tl` SUNRAY-01 首批三期数据：olomorasib 用于 KRAS G12C 肺癌一线｜2027-01-01 ~ 2027-06-30（公司指引）
 - `sactmt_cn_nsclc_neg` sac-TMT 中国审批（非鳞 NSCLC 一线，PD-L1 阴性，加K药）｜2027-05-18 ~ 2027-12-05（规则推算）
+- `ivonescimab_btc_cn_dec` 依沃西 中国审批（胆道癌一线）｜2027-06-08 ~ 2027-12-26（规则推算）
 - `oasiz303_tl` OASIZ 303 顶线：dazodalibep 用于症状重、全身活动度低的干燥综合征｜2026-12-01 ~ 2027-03-31（规则推算）
-- `linerixibat_cn_dec` linerixibat 中国审批（胆管炎瘙痒（PBC））｜2026-12-25 ~ 2027-04-06（规则推算）
+- `linerixibat_cn_dec` linerixibat 中国审批（胆管炎瘙痒（PBC））｜2026-12-26 ~ 2027-04-06（规则推算）
 - `aloft_ppf_tl` ALOFT-PPF 顶线：admilparant 用于进展性肺纤维化｜2027-01-01 ~ 2027-04-30（公司指引）
 - `inaxaplin_ampl_ia` AMPLITUDE 期中分析：inaxaplin 用于 APOL1 肾病｜2027-01-01 ~ 2027-04-30（公司指引）
 - `reg.NCT06679140` ibuzatrelvir NCT06679140 读出（登记推算）｜2027-01-01 ~ 2027-04-30（登记推算）
@@ -124,7 +125,7 @@
 - `zigakibart_beyond_tl` BEYOND 顶线：zigakibart 用于 IgA 肾病｜2027-01-01 ~ 2027-06-30（公司指引）
 - `g.beone.tislelizumab.decision.2a7c35` 替雷利珠单抗 监管决定（the treatment of adult patients with fir）｜2027-01-01 ~ 2027-06-30（公司指引）
 - `g.vertex.a_vertex_vx_006.readout.388f28` povetacicept 数据读出（gMG）｜2027-01-01 ~ 2027-06-30（公司指引）
-- `gefurulimab_cn_dec` gefurulimab 中国审批（重症肌无力）｜2026-12-25 ~ 2027-07-25（规则推算）
+- `gefurulimab_cn_dec` gefurulimab 中国审批（重症肌无力）｜2026-12-26 ~ 2027-07-25（规则推算）
 - `t.ambassador_alliance_a031501.readout` AMBASSADOR / Alliance A031501 读出｜2027-04-01 ~ 2027-07-31（登记推算）
 - `reg.NCT05639114` ianalumab SIRIUS-SLE 1 读出（登记推算）｜2027-04-01 ~ 2027-07-31（登记推算）
 - `a1811_cn_her2low` 瑞康曲妥珠单抗 中国审批（HER2 低表达乳腺癌）｜2027-01-22 ~ 2027-08-11（规则推算）
@@ -134,7 +135,7 @@
 - `sactmt_cn_tnbc1l` sac-TMT 中国审批（三阴性乳腺癌一线）｜2027-02-18 ~ 2027-09-07（规则推算）
 - `kn026_cn_bcneo` 安尼妥单抗（KN026） 中国审批（HER2 阳性乳腺癌，手术前）｜2027-02-23 ~ 2027-09-12（规则推算）
 - `kn026_cn_bc1l` 安尼妥单抗（KN026） 中国审批（乳腺癌一线）｜2027-02-23 ~ 2027-09-12（规则推算）
-- `ak120_cn_dec` 曼多奇单抗（AK120） 中国审批（特应性皮炎）｜2026-12-25 ~ 2027-09-28（规则推算）
+- `ak120_cn_dec` 曼多奇单抗（AK120） 中国审批（特应性皮炎）｜2026-12-26 ~ 2027-09-28（规则推算）
 - `reg.NCT06430801` tulisokibart NCT06430801 读出（登记推算）｜2027-06-01 ~ 2027-09-30（登记推算）
 - `t.ascent_05_optimice_rd_aft_65.readout` ASCENT-05 / OptimICE-RD / AFT-65 读出｜2027-07-01 ~ 2027-10-30（登记推算）
 - `reg.NCT03178552` divarasib B-FAST 读出（登记推算）｜2027-07-01 ~ 2027-10-30（登记推算）
