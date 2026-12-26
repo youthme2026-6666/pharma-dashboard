@@ -227,6 +227,31 @@ class TestRows(unittest.TestCase):
         recs["h1"]["segments"]["axes"]["product"]["items"].pop()
         self.assertFalse([r for r in SG.rows(recs, {"currency": "CNY"}, members) if r["fiscal_period"] == "H2"])
 
+    def test_quote_styles_share_one_member(self):
+        # 信达 2024 年报写 United States of America ("USA")，中报和以前的年报写弯引号 (“USA”)：同一个成员
+        members = {}
+        a = SG.member_of(members, "geography", 'United States of America (“USA”)', "United States of America USA")
+        b = SG.member_of(members, "geography", 'United States of America ("USA")', "United States of America")
+        self.assertEqual(a, b)
+        self.assertEqual(len(members["geography"]), 1)
+
+    def test_old_duplicate_keys_are_merged_in_rows(self):
+        # 修好之前已经存下了两个键（直引号那个被编成 ...USA2）：记录里的旧键照样合成一个，下半年照样推得出
+        members = {"geography": {
+            'unitedstatesofamerica("usa")': {"id": "UnitedStatesOfAmericaUSA2", "en": "United States of America", "zh": ""},
+            "unitedstatesofamerica(“usa”)": {"id": "UnitedStatesOfAmericaUSA", "en": "United States of America USA", "zh": ""},
+            "theprc": {"id": "ThePRC", "en": "The PRC", "zh": ""}}}
+        self.assertEqual(SG.member_of(members, "geography", 'United States of America ("USA")', "x"), "UnitedStatesOfAmericaUSA")
+        fy = {"geography": {"items": [["ThePRC", "The PRC", "The PRC", "", 80.0, 0],
+                                      ["UnitedStatesOfAmericaUSA2", 'United States of America ("USA")', "", "", 20.0, 0]]}}
+        h1 = {"geography": {"items": [["ThePRC", "The PRC", "The PRC", "", 35.0, 0],
+                                      ["UnitedStatesOfAmericaUSA", "United States of America (“USA”)", "", "", 5.0, 0]]}}
+        recs = {"fy": self.rec("2024", "12", "2024-12-31", fy), "h1": self.rec("2024", "6", "2024-06-30", h1)}
+        got = {(r["fiscal_period"], r["member"]): (r["value"], r["name_en"]) for r in SG.rows(recs, {"currency": "CNY"}, members)}
+        self.assertEqual(got[("FY", "UnitedStatesOfAmericaUSA")], (20.0, "United States of America USA"))
+        self.assertEqual(got[("H2", "UnitedStatesOfAmericaUSA")][0], 15.0)
+        self.assertNotIn(("FY", "UnitedStatesOfAmericaUSA2"), got)
+
 
 def dump(obj, path):
     import json
