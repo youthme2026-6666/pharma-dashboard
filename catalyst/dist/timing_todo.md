@@ -1,7 +1,7 @@
 # 催化剂时间：还要查的（2026-12-28）
 
-这次读了 80 家公司 1201 份文件、1504 条时间说法。自动处理：收窄 3，改期 0，补上日期 1，确认 89，新增 5，国内按先例推 27，已有结果 0。
-一年内的审批和读出 138 条：到日 65，一个月内 12，一个季度内 17，半年内 34，更宽 10；其中 90 条的时间来自公司或官方。
+这次读了 80 家公司 1201 份文件、1504 条时间说法。自动处理：收窄 3，改期 0，补上日期 1，确认 88，新增 4，国内按先例推 27，已有结果 0。
+一年内的审批和读出 137 条：到日 65，一个月内 11，一个季度内 17，半年内 34，更宽 10；其中 89 条的时间来自公司或官方。
 
 - 补上 `t.amaze.readout`：没有日期 → 2028-H2
 - 收窄 `libervant_dec`：2027-03-01 ~ 2027-03-31 → 2027-03-29
@@ -75,7 +75,7 @@
 - Anaphylm 递交上市申请：没有对应的事件，文件写 2026-Q4 [2026-11-03](https://www.sec.gov/Archives/edgar/data/1398733/000139873326000073/thirdquarter2026earnings.htm)｜New Drug Application (NDA) was resubmitted in Q3 2026 • PDUFA goal date is March 16, 2027 • Commercial launch preparations remain on track for a potential launch following FDA approval • On track to submit first ex-U.S. 
 - AXS-12 数据读出：没有对应的事件，文件写 2027-H2 [2026-11-02](https://www.sec.gov/Archives/edgar/data/1579428/000119312526442628/axsm-ex99_2.htm)｜nrollment reached 7 ongoing Phase 3 trials targeting large and underserved CNS conditions AXS-12 PDUFA target action (May 1, 2027) ENGAGE Phase 3 topline results (1Q 2027) FOCUS-2 and FOCUS-3 Phase 3 topline results (2H 
 - AXS-12 数据读出：没有对应的事件，文件写 2027-Q1 [2026-11-02](https://www.sec.gov/Archives/edgar/data/1579428/000119312526442628/axsm-ex99_2.htm)｜rial of solriamfetol in binge eating disorder target enrollment reached 7 ongoing Phase 3 trials targeting large and underserved CNS conditions AXS-12 PDUFA target action (May 1, 2027) ENGAGE Phase 3 topline results (1Q 
-- lutikizumab 递交上市申请：没有对应的事件，文件写 2027-H2 [2026-10-30](https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm)｜Additional data from this study, including results from a 36-week blinded extension period, are expected next year and will be used to support regulatory submissions for lutikizumab in HS in the second half of 2027.
+- lutikizumab 递交上市申请：这个药有几个待揭晓，原话没写是哪个，文件写 2027-H2 [2026-10-30](https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm)｜Additional data from this study, including results from a 36-week blinded extension period, are expected next year and will be used to support regulatory submissions for lutikizumab in HS in the second half of 2027.
 - ALN-HTT02 数据读出：没有对应的事件，文件写 2027 [2026-10-29](https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/alny-20260930.htm)｜In October 2025, we initiated a Phase 1b clinical trial of brezosiran in adult patients with HD and in October 2026 reported positive initial clinical trial results and announced that we plan to initiate a placebo-contro
 - ALN-HTT02 数据读出：没有对应的事件，文件写 2027 [2026-10-29](https://www.sec.gov/Archives/edgar/data/1178670/000117867026000074/alny2026q3earningsrelease.htm)｜Lastly, we believe the positive initial data for brezosiran in Huntington's disease both support a pathway to initiating a pivotal study in 2027 and reflect the potential of our RNAi platform to create meaningful value b
 - GIVLAARI 递交上市申请：没有对应的事件，文件写 2026 [2026-10-29](https://www.sec.gov/Archives/edgar/data/1178670/000117867026000076/alny-20260930.htm)｜Regulatory filings for givosiran (the generic name of GIVLAARI) in additional territories are pending or planned during 2026 and beyond.
