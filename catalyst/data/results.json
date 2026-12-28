@@ -1,7 +1,7 @@
 {
- "version": "r5",
- "by": "Claude 维护 2026-12-21",
- "at": "2026-12-21",
+ "version": "r6",
+ "by": "Claude",
+ "at": "2026-12-28",
  "items": {
   "keynote_024": {
    "ev": [
@@ -1598,6 +1598,73 @@
     {
      "n": "强生新闻稿 2026-12-03",
      "u": "https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-statistically-significant-improvement-in-disease-free-survival-with-erda-idrs-the-first-locally-delivered-targeted-therapy-in-intermediate-risk-bladder-cancer"
+    }
+   ]
+  },
+  "paramount_m3927": {
+   "ev": [
+    "mrna3927_paramount_tl"
+   ],
+   "design": {
+    "n": 24,
+    "blind": "开放标签",
+    "pop": "1 岁以上的丙酸血症患者",
+    "arms": [
+     "mRNA-3927 每两周静脉输注，最多 26 剂（约 12 个月）",
+     "无对照组：和每人治疗前同样长的时期相比"
+    ]
+   },
+   "verdict": {
+    "met": "yes",
+    "t": "代谢失代偿事件降 54%，住院降 52%，有统计学差异"
+   },
+   "primary": [
+    {
+     "ep": "年化代谢失代偿事件（MDE）率，中心判定",
+     "met": true,
+     "arm": -54,
+     "unit": "%",
+     "ana": "顶线 2026"
+    },
+    {
+     "ep": "年化丙酸血症相关住院率",
+     "met": true,
+     "arm": -52,
+     "unit": "%",
+     "ana": "顶线 2026"
+    }
+   ],
+   "flags": [
+    {
+     "t": "没有对照组，和自身治疗前比",
+     "lvl": "warn"
+    },
+    {
+     "t": "只有 24 例，开放标签",
+     "lvl": "warn"
+    },
+    {
+     "t": "新闻稿没写明主要终点",
+     "lvl": "info"
+    },
+    {
+     "t": "未给 p 值和置信区间",
+     "lvl": "info"
+    }
+   ],
+   "safety": [
+    {
+     "k": "总体耐受良好，治疗受限的副作用少见",
+     "unit": ""
+    }
+   ],
+   "evidence": [
+    "Moderna and Recordati joint press release 2026-12-24: positive topline results from the Paramount registrational study (P101 Part 2) of mRNA-3927 in propionic acidemia. 24 participants aged over 1 year received IV infusions every two weeks for up to 26 doses (approximately 12 months). Compared with each participant's own pretreatment period of similar duration, mRNA-3927 showed statistically significant and clinically meaningful reductions in the centrally adjudicated annualized rates of metabolic decompensation events (MDEs) (54%) and PA-related hospitalizations (52%). mRNA-3927 was generally well tolerated, with infrequent treatment-limiting side effects; the most frequently reported treatment-emergent adverse events were consistent with the underlying disease. The companies will engage with regulators on submissions; full data will be presented at an upcoming medical conference. No p-values or confidence intervals disclosed."
+   ],
+   "src": [
+    {
+     "n": "莫德纳、Recordati 联合新闻稿 2026-12-24",
+     "u": "https://www.globenewswire.com/news-release/2026/12/24/3427316/0/en/moderna-and-recordati-announce-positive-results-from-pivotal-study-of-mrna-3927-in-propionic-acidemia.html/"
     }
    ]
   }
