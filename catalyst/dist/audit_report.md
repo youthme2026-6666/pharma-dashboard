@@ -9,7 +9,7 @@
 | 材料不全 | 药物库阶段落后（公司申报更靠后或已批准）（`phase_mismatch`） | 12 |
 | 计算 / 渲染 | 治疗方案混进药物清单（`regimen`） | 0 |
 | 计算 / 渲染 | 资产名残留商标符号或半个括号（`mark`） | 0 |
-| 提示 | 已上市药一条揭晓都没有（`no_event_appr`） | 146 |
+| 提示 | 已上市药一条揭晓都没有（`no_event_appr`） | 147 |
 | 提示 | 研发代号标成已上市（`approved_code`） | 3 |
 
 ## 材料没找到 · 三期 / 已申报药没有接下来的揭晓（17）
@@ -65,7 +65,7 @@
 - **MRNA Moderna**（1）：“mRNA-3705”药物库写p2，公司申报最新写filed `#companies/c-mrna/d-a_moderna_mrna_3705`
 - **ALNY Alnylam**（1）：“zilebesiran”药物库写p2，公司申报最新写p3 `#companies/c-alny/d-a_zilebesiran`
 
-## 提示 · 已上市药一条揭晓都没有（146）
+## 提示 · 已上市药一条揭晓都没有（147）
 - **NOVN 诺华**（16）：Coartem `#companies/c-novn/d-artemether_lumefantrine`；Cosentyx `#companies/c-novn/d-a_novartis_secukinumab`；Entresto `#companies/c-novn/d-a_novartis_sacubitril_valsartan`；Kesimpta `#companies/c-novn/d-a_novartis_ofatumumab`；Pluvicto `#companies/c-novn/d-a_novartis_lutetium_lu177_vipivotide_te`；Zolgensma `#companies/c-novn/d-onasemnogene_abeparvovec`；伊马替尼 `#companies/c-novn/d-imatinib`；卡马替尼 `#companies/c-novn/d-capmatinib`；尼洛替尼 `#companies/c-novn/d-nilotinib`；替沙仑赛 `#companies/c-novn/d-tisagenlecleucel`；来曲唑 `#companies/c-novn/d-letrozole`；瑞波西利 `#companies/c-novn/d-ribociclib`…
 - **PFE 辉瑞**（13）：Eliquis `#companies/c-pfe/d-a_bms_apixaban`；Padcev `#companies/c-pfe/d-a_pfizer_enfortumab_vedotin`；Prevnar family `#companies/c-pfe/d-a_pfizer_prevnar_family`；Vyndaqel family `#companies/c-pfe/d-a_pfizer_tafamidis`；他拉唑帕利 `#companies/c-pfe/d-talazoparib`；克唑替尼 `#companies/c-pfe/d-crizotinib`；博舒替尼 `#companies/c-pfe/d-bosutinib`；哌柏西利 `#companies/c-pfe/d-palbociclib`；图卡替尼 `#companies/c-pfe/d-tucatinib`；埃诺格鲁肽 `#companies/c-pfe/d-ecnoglutide`；康奈非尼 + 比美替尼 `#companies/c-pfe/d-encorafenib_binimetinib`；新冠 mRNA 疫苗 BNT162b2 `#companies/c-pfe/d-bnt162b2`…
 - **ROG 罗氏**（10）：Hemlibra `#companies/c-rog/d-a_roche_emicizumab`；Ocrevus `#companies/c-rog/d-a_roche_ocrelizumab`；Vabysmo `#companies/c-rog/d-a_roche_faricimab`；伊那利塞 `#companies/c-rog/d-inavolisib`；利司扑兰 `#companies/c-rog/d-risdiplam`；厄洛替尼 `#companies/c-rog/d-erlotinib`；帕妥珠单抗 `#companies/c-rog/d-pertuzumab`；恩曲替尼 `#companies/c-rog/d-entrectinib`；恩美曲妥珠单抗 `#companies/c-rog/d-trastuzumab_emtansine`；曲妥珠单抗 `#companies/c-rog/d-trastuzumab`
@@ -75,9 +75,9 @@
 - **ABBV 艾伯维**（7）：Botox Therapeutic `#companies/c-abbv/d-a_abbvie_onabotulinumtoxina`；Emrelis（telisotuzumab vedotin） `#companies/c-abbv/d-telisotuzumab_vedotin`；Humira `#companies/c-abbv/d-a_abbvie_adalimumab`；Skyrizi `#companies/c-abbv/d-a_abbvie_risankizumab`；Vraylar `#companies/c-abbv/d-a_abbvie_cariprazine`；tavapadon / Juvmo `#companies/c-abbv/d-a_abbvie_tavapadon_juvmo`；格卡瑞韦/哌仑他韦 `#companies/c-abbv/d-glecaprevir_pibrentasvir`
 - **AZN 阿斯利康**（7）：Ultomiris `#companies/c-azn/d-a_az_ravulizumab`；Wainua `#companies/c-azn/d-a_wainua`；他莫昔芬 `#companies/c-azn/d-tamoxifen`；卡匹色替 `#companies/c-azn/d-capivasertib`；吉非替尼 `#companies/c-azn/d-gefitinib`；奥拉帕利 `#companies/c-azn/d-olaparib`；达格列净 `#companies/c-azn/d-dapagliflozin`
 - **MRK 默沙东**（6）：Capvaxive `#companies/c-mrk/d-a_merck_v116`；Gardasil / Gardasil 9 `#companies/c-mrk/d-a_merck_gardasil_gardasil_9`；Winrevair `#companies/c-mrk/d-a_merck_sotatercept`；奥拉帕利 `#companies/c-mrk/d-olaparib`；洛伐他汀 `#companies/c-mrk/d-lovastatin`；西格列汀 `#companies/c-mrk/d-sitagliptin`
+- **TAK 武田**（6）：ENTYVIO `#companies/c-tak/d-a_takeda_vedolizumab`；FRUZAQLA `#companies/c-tak/d-a_hutchmed_fruquintinib`；ORZEYFUL `#companies/c-tak/d-a_takeda_tak_861_oveporexton`；TAKHZYRO `#companies/c-tak/d-a_takeda_lanadelumab`；免疫球蛋白组合 `#companies/c-tak/d-a_takeda_gammagard`；普纳替尼 `#companies/c-tak/d-ponatinib`
 - **LLY 礼来**（5）：塞普替尼 `#companies/c-lly/d-selpercatinib`；度拉糖肽 `#companies/c-lly/d-dulaglutide`；艾塞那肽 `#companies/c-lly/d-exenatide`；重组人胰岛素 `#companies/c-lly/d-recombinant_human_insulin`；阿贝西利 `#companies/c-lly/d-abemaciclib`
 - **GILD 吉利德**（5）：Descovy `#companies/c-gild/d-a_gilead_ftc_taf`；Yescarta `#companies/c-gild/d-a_gilead_axicabtagene_ciloleucel`；来迪派韦/索磷布韦 `#companies/c-gild/d-ledipasvir_sofosbuvir`；索磷布韦 `#companies/c-gild/d-sofosbuvir`；索磷布韦/维帕他韦 `#companies/c-gild/d-sofosbuvir_velpatasvir`
-- **TAK 武田**（5）：FRUZAQLA `#companies/c-tak/d-a_hutchmed_fruquintinib`；ORZEYFUL `#companies/c-tak/d-a_takeda_tak_861_oveporexton`；TAKHZYRO `#companies/c-tak/d-a_takeda_lanadelumab`；免疫球蛋白组合 `#companies/c-tak/d-a_takeda_gammagard`；普纳替尼 `#companies/c-tak/d-ponatinib`
 - **IONS Ionis**（5）：Dawnzera `#companies/c-ions/d-a_dawnzera`；QALSODY `#companies/c-ions/d-a_ionis_tofersen`；Wainua `#companies/c-ions/d-a_wainua`；Zanvastro `#companies/c-ions/d-a_zanvastro`；诺西那生钠 `#companies/c-ions/d-nusinersen`
 - **VRTX 福泰制药**（4）：ALYFTREK `#companies/c-vrtx/d-a_vertex_vanzacaftor_tezacaftor_deuti`；CASGEVY `#companies/c-vrtx/d-a_vertex_exagamglogene_autotemcel`；PALSONIFY `#companies/c-vrtx/d-a_vertex_paltusotine`；TRIKAFTA/KAFTRIO `#companies/c-vrtx/d-a_vertex_elexacaftor_tezacaftor_ivaca`
 - **GSK GSK**（4）：Cabenuva `#companies/c-gsk/d-a_gsk_cabotegravir_rilpivirine`；Dovato `#companies/c-gsk/d-a_gsk_dolutegravir_lamivudine`；Nucala `#companies/c-gsk/d-a_gsk_mepolizumab`；Shingrix `#companies/c-gsk/d-a_gsk_recombinant_zoster_vaccine`

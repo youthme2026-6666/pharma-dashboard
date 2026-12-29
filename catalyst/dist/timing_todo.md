@@ -1,16 +1,17 @@
 # 催化剂时间：还要查的（2026-12-29）
 
-这次读了 80 家公司 1201 份文件、1504 条时间说法。自动处理：收窄 3，改期 0，补上日期 1，确认 89，新增 5，国内按先例推 27，已有结果 0。
-一年内的审批和读出 138 条：到日 65，一个月内 12，一个季度内 18，半年内 33，更宽 10；其中 90 条的时间来自公司或官方。
+这次读了 80 家公司 1201 份文件、1504 条时间说法。自动处理：收窄 3，改期 0，补上日期 1，确认 89，新增 4，国内按先例推 27，已有结果 0。
+一年内的审批和读出 137 条：到日 65，一个月内 12，一个季度内 17，半年内 33，更宽 10；其中 89 条的时间来自公司或官方。
 
 - 补上 `t.amaze.readout`：没有日期 → 2028-H2
 - 收窄 `libervant_dec`：2027-03-01 ~ 2027-03-31 → 2027-03-29
 - 收窄 `tyvaso_ipf_dec`：2027-04-01 ~ 2027-04-30 → 2027-04-26
 - 收窄 `vyvgart_ped_dec`：2027-02-01 ~ 2027-02-28 → 2027-02-18
 
-## 可能已有结果（2）
+## 可能已有结果（3）
 
 - `gedatolisib_dec` gedatolisib 监管决定：批准 [2026-11-05](https://www.sec.gov/Archives/edgar/data/1603454/000119312526450161/celc-20260930.htm)｜On July 14, 2026, the FDA approved our NDA for REVTORPYK in HR+/HER2- ABC, for use in adult patients without a PIK3CA mutation detected following progression on or after treatment with at least one line of endocrine ther
+- ENTYVIO 监管决定：2026-12-18 的文件写已批准，文件写 2027-Q1 [2026-10-29](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125476)｜openFDA：ENTYVIO、VEDOLIZUMAB
 - 司美格鲁肽 监管决定：2026-12-18 的文件写已批准，文件写 2027-Q1 [2026-08-04](https://www.sec.gov/Archives/edgar/data/353278/000117184326008170/f6k_121726.htm)｜of Ozempic® and Wegovy®, today announced that the US Food and Drug Administration (FDA) has approved Glemway® (once-weekly
 
 ## 没登记的药（8）
