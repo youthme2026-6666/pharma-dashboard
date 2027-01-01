@@ -1686,11 +1686,6 @@ dash.draw('pchart', (el) => {
   const by = new Map(all.filter((r) => r.product === p).map((r) => [r.period, r]));
   el.replaceChildren();
   if (!p || !by.size) { el.append(make('p', 'ly-card-note', '这一频率下没有这一产品的收入。')); return; }
-  // 只有合计、没有美国 / 国际拆分的产品不画走势：那就是热力图里这一行（docs/page-design.md C 第 10 条）
-  if (![...by.values()].some((r) => r.us != null && r.intl != null)) {
-    el.append(make('p', 'ly-card-note', '这一产品只披露合计，逐期收入见「产品热力图」里这一行。'));
-    return;
-  }
   // 只披露合计、没有美国/国际拆分的季度，画一根中性色的整柱。
   const data = quarters.map((q) => {
     const r = by.get(q), split = !!r && r.us != null && r.intl != null;
@@ -1762,7 +1757,7 @@ dash.draw('pwhole', (el) => {
   const rows = rowsOf('product_p'), p = selP();
   const mine = rows ? rows.filter((r) => r.kind === productKind(productPeriod()) && r.product === p) : [];
   const whole = mine.find((r) => r.us == null || r.intl == null);
-  const has = !!whole && mine.some((r) => r.us != null && r.intl != null);      // 没有拆分的产品不画走势，也就不要这个图例
+  const has = !!whole;
   el.hidden = !has;
   if (!has) {
     el.replaceChildren();

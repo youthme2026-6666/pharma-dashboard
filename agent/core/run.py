@@ -26,7 +26,7 @@ from ..pipeline.sec import SEC, SecError
 from . import registry as RG
 from .coverage import financial_gaps
 from .report import RunReport
-from .site import build as build_site
+from .site import build as build_site, load_glossary
 from .store import UnifiedStore, write_meta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -96,6 +96,19 @@ def revenue_items(co, st, ctx, res):
     RI.annotate(co["id"], st.rows["segments"], state_root)
 
 
+def contract_gaps(co, before, after, ctx, data_dir, res):
+    """入库前按出图规格核对，返回新弄出来的必填空格。规格文件不在（测试用的临时目录）时不核对；核对程序自己出错只提醒，不挡数据。"""
+    from . import contract as CT
+    path = os.path.join(ctx.root, "page", "contract.json")
+    if not os.path.isfile(path):
+        return []
+    try:
+        return CT.new_gaps(CT.load(path), co, before, after, load_glossary(ctx.root), data_dir)
+    except Exception as e:  # noqa: BLE001
+        res.warnings.append("出图规格核对没有完成（%s），这次没按它拦" % e)
+        return []
+
+
 def apply(co, res, ctx):
     """把适配器返回的统一格式行写入 data/<公司>/；统一格式核对不过就不写。"""
     if not res.ok or not res.rows:
@@ -123,6 +136,11 @@ def apply(co, res, ctx):
     if lost:
         # 以前有的期间没了、以前有数的格子变空：多半是这次取数出了问题（网络、提取规则改版），不是公司改了报表
         res.error("和上次相比少了数据，本次不写入（请检查取数）", "；".join(lost[:8]))
+        return
+    gaps = contract_gaps(co, before, st.rows, ctx, d, res)
+    if gaps:
+        # 出图规格（page/contract.json）里必须填满的格子，这次更新之后空了：这家公司留用上一版，别的公司照常
+        res.error("按出图规格有该填没填的，本次不写入（补上数据；公司确实没披露的，在 page/contract.json 的 reasons 写原因和出处）", "；".join(gaps[:8]))
         return
     if "segments" in res.rows and os.path.isfile(os.path.join(ctx.root, "master/dist/sales.json")):
         from master.intake import Intake
@@ -306,6 +324,11 @@ def main(argv=None, root=None):
                 (cov["dashboard_verified"], cov["objects"]["sub"]["verified"], cov["objects"]["prd"]["verified"]),
                 "已明确品牌 %d / %d 个收入拆分项目。未归并项含业务线、汇总、复方和待核名称。详见 master/dist/sales.json。" %
                 (sales["mapped"], sales["total"])])
+        if info.get("contract"):
+            from . import contract as CT
+            checked = {c: k.findings for c, k in info["contract"].items()}
+            lines, _ = CT.summary_lines(CT.load(), checked, CT.load_debts(), CT.card_names(), {c: k.co["name_zh"] for c, k in info["contract"].items()})
+            report.section("出图核对", lines)
         report.section("网页", ["已生成 %d 个页面（共 %.0f KB）" % (len(info["pages"]), info["bytes"] / 1024)] + ["提醒：" + p for p in info.get("problems", [])])
     report.write(os.path.join(root, "agent", "output"))
     return 1 if report.failed else 0

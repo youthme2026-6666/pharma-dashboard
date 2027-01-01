@@ -10,6 +10,7 @@
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -138,6 +139,22 @@ def render_home(root, reg, updated, data_root=None, linked=None, features=None):
         "{{n}}", str(len(cos))).replace("{{live}}", str(len(live))).replace("{{updated}}", e(updated))
 
 
+def _contract_input(co, src, page_dir, page, funds):
+    """公司页实际用的数据，交给出图规格核对。礼来的产品、价量读细数据文件，其他公司读换算好的同名行。"""
+    from .product_sources import merge_segments
+    with open(Path(page_dir) / "data/events.json", encoding="utf8") as f:
+        events = json.load(f)
+    if page is None:
+        prows, pv, names = _read_csv(os.path.join(src, "product_revenue.csv")), _read_csv(os.path.join(src, "price_volume.csv")), {}
+        groups = {r["product"] for r in prows if re.match(r"Other\b", r["product"])}
+        prows = [dict(r, kind="brand_group" if r["product"] in groups else "product") for r in prows]
+    else:
+        prows, pv, names = page["rows"]["product_revenue"], page["rows"]["price_volume"], page["profile"].get("product_names") or {}
+    rows = {n: _read_csv(os.path.join(src, n + ".csv")) for n in ("income", "balance", "cashflow", "segments")}
+    rows["segments"] = merge_segments(src, rows["segments"])
+    return {"rows": rows, "prows": prows, "pv": pv, "fund": ((funds or {}).get("funding") or [None])[0], "events": events, "names": names}
+
+
 def build(root, out_dir, reg, updated, data_root=None):
     """生成整个网站；返回 {pages, bytes, problems}。
 
@@ -171,6 +188,7 @@ def build(root, out_dir, reg, updated, data_root=None):
     except Exception as ex:  # noqa: BLE001
         problems.append("全景页的公司对照没有生成：%s" % ex)
         hub_keys = {}
+    contract_inputs = []                       # 每家公司页面实际用的数据，建完站一起按出图规格核对（agent/core/contract.py）
     for co in reg["companies"]:
         if co.get("status") != "active":
             continue
@@ -214,6 +232,7 @@ def build(root, out_dir, reg, updated, data_root=None):
             pages.append("c/%s/index.html" % co["id"])
             total += info["bytes"]
             linked.add(co["id"])
+            contract_inputs.append((co, _contract_input(co, src, page_dir, None if co["source"] == "lilly_deep" else page, funds)))
         dl = os.path.join(out_dir, "data", co["id"])
         os.makedirs(dl, exist_ok=True)
         if co["id"] in linked:
@@ -310,7 +329,14 @@ def build(root, out_dir, reg, updated, data_root=None):
     if not sr.get("error"):
         SEARCH.inject_widget(os.path.join(out_dir, "search"), out_dir)   # 每个页面右下角的检索入口
     open(os.path.join(out_dir, ".nojekyll"), "w").close()
-    return {"pages": pages, "bytes": total, "problems": problems}
+    contract = None
+    if (Path(root) / "page" / "contract.json").is_file():
+        from .contract import evaluate_site
+        try:
+            contract = evaluate_site(root, contract_inputs, out_dir, updated, catalog)
+        except Exception as ex:  # noqa: BLE001 — 核对本身出错不影响页面；发布前那一道读不到结果会拦下
+            problems.append("出图核对没有完成：%s" % ex)
+    return {"pages": pages, "bytes": total, "problems": problems, "contract": contract}
 
 
 # ---------------- 临床证据 ----------------
