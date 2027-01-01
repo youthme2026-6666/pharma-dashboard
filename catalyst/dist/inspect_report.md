@@ -1,11 +1,11 @@
 # 催化剂 · 内容巡检报告
 
-机器人在 2026-12-31 20:15 UTC 点遍了“公司”页（数据截至 2026-12-31）。只报告，不改数据；规则在 `catalyst/config/inspect_rules.json`。
+机器人在 2027-01-01 02:00 UTC 点遍了“公司”页（数据截至 2027-01-01）。只报告，不改数据；规则在 `catalyst/config/inspect_rules.json`。
 
 | 级别 | 条数 | 上次 |
 |---|---|---|
 | 错误 | 0 | 0 |
-| 过期 | 2 | 2 |
+| 过期 | 3 | 2 |
 | 缺失 | 267 | 267 |
 | 提示 | 38 | 38 |
 
@@ -14,7 +14,7 @@
 | 栏目 | 错误 | 过期 | 缺失 | 提示 |
 |---|---|---|---|---|
 | 药物详情 | 0 | 0 | 205 | 0 |
-| 揭晓 | 0 | 2 | 14 | 32 |
+| 揭晓 | 0 | 3 | 14 | 32 |
 | 产品 | 0 | 0 | 17 | 6 |
 | 资金 | 0 | 0 | 12 | 0 |
 | 经营 | 0 | 0 | 10 | 0 |
@@ -25,6 +25,22 @@
 ### — （2 条）
 - [过期 · 揭晓] 日期已过还没更新结果：速效美洛昔康（MR-107A-02） FDA 决定（中重度急性疼痛，Viatris）（窗口到 2026-12-27） `#e-viatris_melox_dec`
 - [过期 · 揭晓] 日期已过还没更新结果：bezuclastinib FDA 决定（非晚期系统性肥大细胞增多症，Cogent）（窗口到 2026-12-30） `#e-bezu_nonadv_dec`
+
+### ABBV （14 条）
+- [过期 · 揭晓] 日期已过还没更新结果：ATMOSPHERE、ASCENT 顶线：ABBV-RGX-314 用于湿性黄斑变性（窗口到 2026-12-31） `#e-rgx314_atmosphere`
+- [缺失 · 药物详情] 在研药“ABBV-RGX-314”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_rgx_314`
+- [缺失 · 药物详情] III 期药“lutikizumab”没有登记接下来的读出或审批 `#companies/c-abbv/d-a_abbvie_abt_981`
+- [缺失 · 药物详情] 在研药“telisotuzumab adizutecan”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_400_temab_a`
+- [缺失 · 药物详情] 药“ABBV-932”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_932`
+- [缺失 · 药物详情] 在研药“ABBV-932”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_932`
+- [缺失 · 药物详情] 药“AGN-193408”没有适应证 `#companies/c-abbv/d-a_abbvie_agn_193408`
+- [缺失 · 药物详情] 在研药“AGN-193408”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_agn_193408`
+- [缺失 · 药物详情] 在研药“zumilokibart”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_apg777`
+- [缺失 · 药物详情] 药“ABBV-1042”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_1042`
+- [缺失 · 药物详情] 在研药“ABBV-1042”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_1042`
+- [缺失 · 药物详情] 药“ABBV-243”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_243`
+- [缺失 · 药物详情] 在研药“ABBV-243”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_243`
+- [缺失 · 药物详情] 在研药“ABBV-295”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_295`
 
 ### 300558.SZ 贝达药业（22 条）
 - [缺失 · 资金] 资金数据待接入：不在财务看板里，港股 / A 股报表还没接入 `#companies/c-300558.sz/t-cash`
@@ -139,21 +155,6 @@
 - [缺失 · 药物详情] 在研药“petrelintide”没有管线原文记录 `#companies/c-rog/d-a_roche_rg6849`
 - [缺失 · 经营] 看板里还没有这家公司的财报 `#companies/c-rog/t-fin`
 - [缺失 · 产品] 看板里还没有这家公司的财报 `#companies/c-rog/t-prod`
-
-### ABBV 艾伯维（13 条）
-- [缺失 · 药物详情] 在研药“ABBV-RGX-314”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_rgx_314`
-- [缺失 · 药物详情] III 期药“lutikizumab”没有登记接下来的读出或审批 `#companies/c-abbv/d-a_abbvie_abt_981`
-- [缺失 · 药物详情] 在研药“telisotuzumab adizutecan”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_400_temab_a`
-- [缺失 · 药物详情] 药“ABBV-932”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_932`
-- [缺失 · 药物详情] 在研药“ABBV-932”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_932`
-- [缺失 · 药物详情] 药“AGN-193408”没有适应证 `#companies/c-abbv/d-a_abbvie_agn_193408`
-- [缺失 · 药物详情] 在研药“AGN-193408”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_agn_193408`
-- [缺失 · 药物详情] 在研药“zumilokibart”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_apg777`
-- [缺失 · 药物详情] 药“ABBV-1042”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_1042`
-- [缺失 · 药物详情] 在研药“ABBV-1042”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_1042`
-- [缺失 · 药物详情] 药“ABBV-243”没有适应证 `#companies/c-abbv/d-a_abbvie_abbv_243`
-- [缺失 · 药物详情] 在研药“ABBV-243”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_243`
-- [缺失 · 药物详情] 在研药“ABBV-295”没有管线原文记录 `#companies/c-abbv/d-a_abbvie_abbv_295`
 
 ### TAK 武田（13 条）
 - [缺失 · 资金] 资金层还没有这家公司 `#companies/c-tak/t-cash`

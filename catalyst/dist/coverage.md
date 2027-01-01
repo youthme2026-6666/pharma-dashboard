@@ -42,7 +42,7 @@
 | Beam BEAM | sec | 2026 Q3 | ? 未提取 | ? 未提取 | ? 未提取 | 5 | ✗ 0 |
 | BioMarin BMRN | sec | 2026 Q3 | ✓ 2026Q3 | ? 未提取 | ↗ 2021Q3 → 2026Q3 | 4 | 2 |
 | BioNTech BNTX | sec | 2026 Q3 | ✓ 2025FY | ? 未提取 | ✓ 2025FY | 29 | 6 |
-| BridgeBio BBIO | sec | 2026 Q3 | ✓ 2026Q3 | ? 未提取 | ? 未提取 | 7 | 4 |
+| BridgeBio BBIO | sec | 2026 Q3 | ✓ 2026Q3 | ? 未提取 | ? 未提取 | 7 | 2 |
 | CRISPR Therapeutics CRSP | sec | 2026 Q3 | ✓ 2026Q3 | ? 未提取 | ? 未提取 | 8 | ✗ 0 |
 | Certara CERT | sec | 2026 Q3 | ? 未提取 | ? 未提取 | ✓ 2026Q3 | — | — |
 | Cullinan CGEM | sec | 2026 Q3 | ? 未提取 | ? 未提取 | ? 未提取 | 1 | 1 |
@@ -56,7 +56,7 @@
 | Ionis IONS | sec | 2026 Q3 | ✓ 2026Q3 | ? 未提取 | ? 未提取 | 30 | 2 |
 | Krystal KRYS | sec | 2026 Q3 | ? 未提取 | ? 未提取 | ✓ 2026Q3 | 6 | ✗ 0 |
 | Mineralys MLYS | sec | 2026 Q3 | ? 未提取 | ? 未提取 | ? 未提取 | 1 | ✗ 0 |
-| Moderna MRNA | sec | 2026 Q3 | ✓ 2026Q3 | ? 未提取 | ✓ 2025FY | 20 | 6 |
+| Moderna MRNA | sec | 2026 Q3 | ✓ 2026Q3 | ? 未提取 | ✓ 2025FY | 20 | 5 |
 | Praxis PRAX | sec | 2026 Q3 | ? 未提取 | ? 未提取 | ? 未提取 | 7 | 4 |
 | Recursion RXRX | sec | 2026 Q3 | ✓ 2026Q3 | ? 未提取 | ↗ 2025Q4 → 2026Q3 | — | — |
 | Sarepta SRPT | sec | 2026 Q3 | ✓ 2026Q3 | ? 未提取 | ↗ 2022FY → 2025FY、2023Q2 → 2026Q3 | 11 | 1 |
