@@ -113,7 +113,7 @@
 | 股价与估值 Share price and valuation | 股价与估值 | 有市值 | 市值、企业价值、企业价值 / 营收、现金 / 市值、近一年涨跌、股价、周线股价 |
 | 产品热力图 Product heatmap | 产品 | 有产品收入 | 产品×期间 |
 | 产品版图 Product map | 产品 | 产品超过两项 | 产品版图 |
-| 产品详情 Product detail | 产品 | 有产品收入 | 选中产品走势（美国 / 海外） |
+| 产品详情 Product detail | 产品 | 有产品收入 | 选中产品走势 |
 | 关键事件 Key events | 关键事件 | 总有 | 事件列表 |
 | 资料来源与口径 Sources | — | 总有 | — |
 
@@ -181,7 +181,7 @@
 | 营收 | 逐期×产品（原表） | — | 产品热力图 · 原始拆分表（分产品）（原表） |
 | 营收 | 当期×产品 | 产品版图 · 产品版图（主位置） |  |
 | 营收 | 选中产品·当期 | — | 产品详情 · 选中产品的当期数（详情） |
-| 营收 | 逐期×产品×美国/海外 | 产品详情 · 选中产品走势（美国 / 海外）（主位置） |  |
+| 营收 | 逐期×产品×美国/海外 | 产品详情 · 选中产品走势（主位置） |  |
 | 事件 | 选中产品 | — | 产品详情 · 相关事件（详情） |
 | 事件 | 逐条 | 关键事件 · 事件列表（主位置） |  |
 
@@ -407,10 +407,10 @@
 | 产品名、领域、期间、图例 | 控件 | — | 控件 | — | — | `pname` `parea` `pperiod` `swatch.0` `swatch.2` | 总有 |
 | 覆盖说明 | 说明 | — | 文字 | — | — | `pcoverage` `pwhole` | 总有 |
 | 选中产品的当期数 | 详情 | 营收 · 选中产品·当期（复述 产品版图） | 数字行 | 亿{币种}、% | product_p.total、product_p.yoy、product_p.share、product_p.us、product_p.intl | `pnum.total_yi` `pnum.yoy` `pnum.share` `pnum.us` `pnum.intl` | 总有 |
-| 选中产品走势（美国 / 海外）：只在有美国 / 国际拆分时画；只有合计的产品写一句“见产品热力图里这一行” | 主位置 | 营收 · 逐期×产品×美国/海外 | 趋势图 | 亿{币种} | product_p.us、product_p.intl、events | `pchart` | 总有 |
+| 选中产品走势：每个产品都画；有美国 / 国际拆分画两层，没有就画合计，柱子上方标这个产品的事件 | 主位置 | 营收 · 逐期×产品×美国/海外 | 趋势图 | 亿{币种} | product_p.us、product_p.intl、events | `pchart` | 总有 |
 | 相关事件：最近 5 条 | 详情 | 事件 · 选中产品（复述 事件列表） | 列表 | — | events | `pevents` | 总有 |
 
-可替换的文字（`data-co`）：`p-heading` 标题；`p-pill` 期间标签；`product-detail` 详情主体；`p-split` 美国 / 海外拆分；`p-us` 美国；`p-intl` 海外；`p-chart` 走势图（有美国 / 国际拆分才有）
+可替换的文字（`data-co`）：`p-heading` 标题；`p-pill` 期间标签；`product-detail` 详情主体；`p-split` 美国 / 海外拆分；`p-us` 美国；`p-intl` 海外；`p-chart` 走势图
 
 ## 关键事件 Key events
 

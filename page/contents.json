@@ -334,12 +334,12 @@
       "section": "products",
       "co": "product-card",
       "when": "有产品收入",
-      "co_keys": {"p-heading": "标题", "p-pill": "期间标签", "product-detail": "详情主体", "p-split": "美国 / 海外拆分", "p-us": "美国", "p-intl": "海外", "p-chart": "走势图（有美国 / 国际拆分才有）"},
+      "co_keys": {"p-heading": "标题", "p-pill": "期间标签", "product-detail": "详情主体", "p-split": "美国 / 海外拆分", "p-us": "美国", "p-intl": "海外", "p-chart": "走势图"},
       "items": [
         {"id": "product.labels", "name": "产品名、领域、期间、图例", "role": "control", "form": "control", "draws": ["pname", "parea", "pperiod", "swatch.0", "swatch.2"]},
         {"id": "product.notes", "name": "覆盖说明", "role": "note", "form": "text", "draws": ["pcoverage", "pwhole"]},
         {"id": "product.figures", "name": "选中产品的当期数", "role": "detail", "of": "tree.map", "measure": "营收", "grain": ["选中产品·当期"], "form": "figures", "unit": "亿{币种}、%", "data": ["product_p.total", "product_p.yoy", "product_p.share", "product_p.us", "product_p.intl"], "draws": ["pnum.total_yi", "pnum.yoy", "pnum.share", "pnum.us", "pnum.intl"]},
-        {"id": "product.chart", "name": "选中产品走势（美国 / 海外）", "role": "primary", "measure": "营收", "grain": ["逐期×产品×美国/海外"], "form": "trend", "unit": "亿{币种}", "data": ["product_p.us", "product_p.intl", "events"], "draws": ["pchart"], "note": "只在有美国 / 国际拆分时画；只有合计的产品写一句“见产品热力图里这一行”"},
+        {"id": "product.chart", "name": "选中产品走势", "role": "primary", "measure": "营收", "grain": ["逐期×产品×美国/海外"], "form": "trend", "unit": "亿{币种}", "data": ["product_p.us", "product_p.intl", "events"], "draws": ["pchart"], "note": "每个产品都画；有美国 / 国际拆分画两层，没有就画合计，柱子上方标这个产品的事件"},
         {"id": "product.events", "name": "相关事件", "role": "detail", "of": "events.list", "measure": "事件", "grain": ["选中产品"], "form": "list", "data": ["events"], "draws": ["pevents"], "note": "最近 5 条"}
       ]
     },

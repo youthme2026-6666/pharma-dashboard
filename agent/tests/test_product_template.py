@@ -46,10 +46,10 @@ class ProductTemplate(unittest.TestCase):
         self.assertIn('data-draw="heat"', body)
         # 只有两项产品：版图就是热力图里那两行，不生成（docs/page-design.md F）
         self.assertNotIn('id="tree"', body)
-        # 全页一个期间：产品没有自己的期间下拉；只有合计、没有美国 / 国际拆分时不画产品走势（就是热力图里那一行）。
+        # 全页一个期间：产品没有自己的期间下拉。只有合计、没有美国 / 国际拆分的产品也画走势（page/contract.json 的 product.curve）。
         # 两个产品在同一个分组：分组就是营收合计，公司营收板块没有可拆的，不生成收入构成（当期各产品在产品版图）
-        for draw in ("productperiod", "pchart"):
-            self.assertNotIn('data-draw="%s"' % draw, body)
+        self.assertNotIn('data-draw="productperiod"', body)
+        self.assertIn('data-draw="pchart"', body)
         self.assertNotIn('id="mix"', body)
         self.assertIsNone(page["subs"].get("cv-area"))
         self.assertIn("营收合计", page["subs"]["tv-area"])

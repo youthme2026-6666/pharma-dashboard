@@ -797,8 +797,8 @@ def company_page(data_dir, co, glossary):
         "p-split": "KEEP" if has_split else None,
         "p-us": "KEEP" if has_split else None,
         "p-intl": "KEEP" if has_split else None,
-        # 产品详情的走势图只在有美国 / 国际拆分时画：只有合计时就是热力图里这一行（docs/page-design.md C 第 10 条）
-        "p-chart": "KEEP" if has_split else None,
+        # 每个产品都画销售走势：有美国 / 国际拆分画两层，没有就画合计。事件标在柱子上方，热力图看不出事件（page/contract.json 的 product.curve）
+        "p-chart": "KEEP" if real_products else None,
         "stmt-note": src["basis"] + '。每股收益按对应报告期列示。季报、半年报和年报分别比较。',
         "ev-note": "取自公司官网新闻稿（GPT 检索、规则核对后收录），所选季度的事件会高亮。标题链接到原文；点击一行把整页切换到该季度。",
         "notes": NOTES.format(zh=e(zh), fy_note=fy_note, mz_note=MZ_NOTE if has_mz else "", source=src["notes"].format(zh=e(zh)),

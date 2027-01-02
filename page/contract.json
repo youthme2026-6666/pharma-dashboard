@@ -1,0 +1,817 @@
+{
+ "about": "每张图、每张表的出图规格：哪些数据必须输出，哪些格子必须填满，哪些可以空。入库前、出页时、发布前都按这一份核对（agent/core/contract.py）。页面上新加一个模块，必须先在这里写规格，否则测试不过。",
+ "levels": {
+  "must": {
+   "zh": "必须填满",
+   "rule": "空一格就拦下。确实没有的，要在 reasons 里写原因、出处和核对日期"
+  },
+  "why": {
+   "zh": "空着预警",
+   "rule": "要补上或写原因。空着只预警，不拦"
+  },
+  "free": {
+   "zh": "可以空",
+   "rule": "页面显示“—”或写“这一行没有披露”"
+  }
+ },
+ "kinds": {
+  "absent": {
+   "zh": "整块没有",
+   "block": true,
+   "rule": "该有的图或拆分一期都没有"
+  },
+  "gap": {
+   "zh": "断档",
+   "block": true,
+   "rule": "中间或开头少了整期"
+  },
+  "blank": {
+   "zh": "空格",
+   "block": true,
+   "rule": "期间在，必须填满的格子是空的"
+  },
+  "dropped": {
+   "zh": "这一期没有了",
+   "block": false,
+   "rule": "上一期还有的产品，最新一期没有。停止单列还是没抓到，要查；下一期又出现就按空格拦下"
+  },
+  "stale": {
+   "zh": "落后",
+   "block": false,
+   "rule": "利润表已经到新一期，这张图还停在旧的"
+  },
+  "grain": {
+   "zh": "粒度不够",
+   "block": false,
+   "rule": "只有全年或半年，应有季度；或只有业务线，没有单个产品"
+  },
+  "reason": {
+   "zh": "空着没写原因",
+   "block": false,
+   "rule": "可以空的格子空了，但没说明是没披露还是没抓到"
+  },
+  "link": {
+   "zh": "没连上",
+   "block": false,
+   "rule": "产品没连到药名、适应症或事件"
+  },
+  "lang": {
+   "zh": "没有中文",
+   "block": false,
+   "rule": "事件标题整条是英文"
+  }
+ },
+ "types": {
+  "全部": "每家公司",
+  "有营收": "近四季（两个半年）营收大于 0",
+  "药企": "公司分类是药企",
+  "有上市产品": "药企，营收成规模，或利润表有营业成本，或已经有单个产品的收入",
+  "营收成规模": "近四季营收达到 5 亿（人民币、港元、丹麦克朗按 10 亿）",
+  "营收还小": "有营收但没到上一条",
+  "还没有营收": "近四季营收为 0",
+  "非药企": "器械、CRO 与工具、计算",
+  "器械": "公司分类",
+  "CRO与工具": "公司分类",
+  "计算": "公司分类",
+  "港股": "数据来自披露易",
+  "A股": "数据来自巨潮",
+  "SEC": "向 SEC 申报的公司",
+  "非自给": "近一季或近四季经营现金流为负"
+ },
+ "history": {
+  "SEC": "2021",
+  "A股": "近三年",
+  "港股": "近三年",
+  "note": "从哪一年起不能断档。SEC 的结构化数据从 2021 年起都有；港股、A 股的收入拆分从 PDF 抄，先要求近三年"
+ },
+ "cards": [
+  {
+   "id": "kpis",
+   "ask": "这一期好不好：营收、利润和投入，比上年同期怎样",
+   "when": "全部",
+   "grid": {
+    "type": "table",
+    "source": "income",
+    "scope": "latest_yoy",
+    "fields": [
+     {
+      "f": "revenue",
+      "zh": "营业收入",
+      "level": "must",
+      "when": "有营收",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ]
+     },
+     {
+      "f": "gross_profit",
+      "zh": "毛利",
+      "level": "must",
+      "when": "有上市产品或非药企",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ]
+     },
+     {
+      "f": "rnd",
+      "zh": "研发费用",
+      "level": "must",
+      "when": "药企"
+     },
+     {
+      "f": "operating_income",
+      "zh": "营业利润",
+      "level": "must",
+      "blank_ok": [
+       {
+        "when": "港股",
+        "why": "港股利润表多数没有“经营利润”一行，页面改用税前利润"
+       }
+      ]
+     },
+     {
+      "f": "net_income",
+      "zh": "净利润",
+      "level": "must"
+     },
+     {
+      "f": "eps_diluted",
+      "zh": "每股收益",
+      "level": "must",
+      "blank_ok": [
+       {
+        "basis": "derived",
+        "why": "第四季度、下半年由全年减出来，每股收益不能相减"
+       }
+      ]
+     }
+    ]
+   },
+   "echo": "statement"
+  },
+  {
+   "id": "trend",
+   "ask": "营收怎么走，靠哪块业务、哪个地区",
+   "when": "有营收",
+   "grid": {
+    "type": "axis",
+    "rows": [
+     {
+      "f": "revenue",
+      "zh": "营业收入",
+      "level": "must"
+     },
+     {
+      "f": "group",
+      "zh": "按领域或分部拆",
+      "level": "must",
+      "axes": [
+       "product",
+       "segment"
+      ],
+      "soften": [
+       {
+        "when": "营收还小",
+        "level": "why"
+       }
+      ]
+     },
+     {
+      "f": "geography",
+      "zh": "按地区拆",
+      "level": "why",
+      "axes": [
+       "geography"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mix",
+   "ask": "最新一期营收由什么组成",
+   "when": "有营收",
+   "grid": {
+    "type": "axis",
+    "scope": "latest",
+    "rows": [
+     {
+      "f": "group",
+      "zh": "按领域或分部拆",
+      "level": "must",
+      "axes": [
+       "product",
+       "segment"
+      ],
+      "soften": [
+       {
+        "when": "营收还小",
+        "level": "why"
+       }
+      ]
+     },
+     {
+      "f": "geography",
+      "zh": "按地区拆",
+      "level": "why",
+      "axes": [
+       "geography"
+      ]
+     }
+    ]
+   },
+   "echo": "trend"
+  },
+  {
+   "id": "growth",
+   "ask": "增长是卖得多，还是价格、汇率",
+   "when": "有上市产品",
+   "grid": {
+    "type": "table",
+    "source": "price_volume",
+    "scope": "all",
+    "fields": [
+     {
+      "f": "volume",
+      "zh": "销量",
+      "level": "why"
+     },
+     {
+      "f": "price",
+      "zh": "价格",
+      "level": "why"
+     },
+     {
+      "f": "rate",
+      "zh": "汇率",
+      "level": "why"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flow",
+   "ask": "每 100 元营收花到哪里去了",
+   "when": "有营收",
+   "grid": {
+    "type": "table",
+    "source": "income",
+    "scope": "latest",
+    "fields": [
+     {
+      "f": "cost_of_sales",
+      "zh": "营业成本",
+      "level": "must",
+      "when": "有上市产品或非药企",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ]
+     },
+     {
+      "f": "rnd",
+      "zh": "研发费用",
+      "level": "must",
+      "when": "药企"
+     },
+     {
+      "f": "sga",
+      "zh": "销售及管理费用",
+      "level": "must"
+     },
+     {
+      "f": "income_tax",
+      "zh": "所得税",
+      "level": "why"
+     },
+     {
+      "f": "net_income",
+      "zh": "净利润",
+      "level": "must"
+     }
+    ]
+   },
+   "echo": "statement"
+  },
+  {
+   "id": "statement",
+   "ask": "成本、费用和利润逐期怎么变",
+   "when": "全部",
+   "grid": {
+    "type": "table",
+    "source": "income",
+    "scope": "all",
+    "fields": [
+     {
+      "f": "revenue",
+      "zh": "营业收入",
+      "level": "must",
+      "when": "有营收",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ]
+     },
+     {
+      "f": "cost_of_sales",
+      "zh": "营业成本",
+      "level": "must",
+      "when": "有上市产品或非药企",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ]
+     },
+     {
+      "f": "gross_profit",
+      "zh": "毛利",
+      "level": "must",
+      "when": "有上市产品或非药企",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ]
+     },
+     {
+      "f": "rnd",
+      "zh": "研发费用",
+      "level": "must",
+      "when": "药企"
+     },
+     {
+      "f": "sga",
+      "zh": "销售及管理费用",
+      "level": "must"
+     },
+     {
+      "f": "operating_income",
+      "zh": "营业利润",
+      "level": "must",
+      "blank_ok": [
+       {
+        "when": "港股",
+        "why": "港股利润表多数没有“经营利润”一行，页面改用税前利润"
+       }
+      ]
+     },
+     {
+      "f": "pretax_income",
+      "zh": "税前利润",
+      "level": "must",
+      "blank_ok": [
+       {
+        "blank_too": "income_tax",
+        "why": "利润表没有所得税一行，税前利润就是净利润（亏损）"
+       }
+      ]
+     },
+     {
+      "f": "income_tax",
+      "zh": "所得税",
+      "level": "why"
+     },
+     {
+      "f": "net_income",
+      "zh": "净利润",
+      "level": "must"
+     },
+     {
+      "f": "eps_diluted",
+      "zh": "每股收益",
+      "level": "must",
+      "blank_ok": [
+       {
+        "basis": "derived",
+        "why": "第四季度、下半年由全年减出来，每股收益不能相减"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "balance",
+   "ask": "现在手里有什么、欠多少",
+   "when": "全部",
+   "grid": {
+    "type": "table",
+    "source": "balance",
+    "scope": "latest",
+    "fields": [
+     {
+      "f": "cash_and_sti",
+      "zh": "现金及短期投资",
+      "level": "must"
+     },
+     {
+      "f": "receivables",
+      "zh": "应收账款",
+      "level": "must",
+      "when": "有上市产品或非药企",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ]
+     },
+     {
+      "f": "inventories",
+      "zh": "存货",
+      "level": "must",
+      "when": "有上市产品或非药企",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ],
+      "soften": [
+       {
+        "when": "CRO与工具或计算",
+        "level": "why"
+       }
+      ]
+     },
+     {
+      "f": "total_current_assets",
+      "zh": "流动资产合计",
+      "level": "must"
+     },
+     {
+      "f": "total_assets",
+      "zh": "总资产",
+      "level": "must"
+     },
+     {
+      "f": "total_current_liabilities",
+      "zh": "流动负债合计",
+      "level": "must"
+     },
+     {
+      "f": "total_debt",
+      "zh": "有息负债",
+      "level": "why"
+     },
+     {
+      "f": "total_liabilities",
+      "zh": "总负债",
+      "level": "must"
+     },
+     {
+      "f": "total_equity",
+      "zh": "股东权益",
+      "level": "must"
+     }
+    ]
+   },
+   "echo": "balance-trend"
+  },
+  {
+   "id": "balance-trend",
+   "ask": "资产和负债逐期怎么变",
+   "when": "全部",
+   "grid": {
+    "type": "table",
+    "source": "balance",
+    "scope": "all",
+    "fields": [
+     {
+      "f": "cash_and_sti",
+      "zh": "现金及短期投资",
+      "level": "must"
+     },
+     {
+      "f": "receivables",
+      "zh": "应收账款",
+      "level": "must",
+      "when": "有上市产品或非药企",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ]
+     },
+     {
+      "f": "inventories",
+      "zh": "存货",
+      "level": "must",
+      "when": "有上市产品或非药企",
+      "blank_ok": [
+       {
+        "before_first": true,
+        "why": "公司还小、产品没上市，报表上没有这一行"
+       }
+      ],
+      "soften": [
+       {
+        "when": "CRO与工具或计算",
+        "level": "why"
+       }
+      ]
+     },
+     {
+      "f": "total_current_assets",
+      "zh": "流动资产合计",
+      "level": "must"
+     },
+     {
+      "f": "total_assets",
+      "zh": "总资产",
+      "level": "must"
+     },
+     {
+      "f": "total_current_liabilities",
+      "zh": "流动负债合计",
+      "level": "must"
+     },
+     {
+      "f": "total_debt",
+      "zh": "有息负债",
+      "level": "why"
+     },
+     {
+      "f": "total_liabilities",
+      "zh": "总负债",
+      "level": "must"
+     },
+     {
+      "f": "total_equity",
+      "zh": "股东权益",
+      "level": "must"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cashflow",
+   "ask": "挣的是不是真钱，花在哪",
+   "when": "全部",
+   "grid": {
+    "type": "table",
+    "source": "cashflow",
+    "scope": "all",
+    "fields": [
+     {
+      "f": "cfo",
+      "zh": "经营活动现金流",
+      "level": "must"
+     },
+     {
+      "f": "capex",
+      "zh": "资本开支",
+      "level": "must",
+      "soften": [
+       {
+        "when": "还没有营收",
+        "level": "why"
+       }
+      ]
+     },
+     {
+      "f": "fcf",
+      "zh": "自由现金流",
+      "level": "must",
+      "soften": [
+       {
+        "when": "还没有营收",
+        "level": "why"
+       }
+      ]
+     },
+     {
+      "f": "dividends_paid",
+      "zh": "股息支付",
+      "level": "free"
+     },
+     {
+      "f": "buybacks",
+      "zh": "股票回购",
+      "level": "free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "funds",
+   "ask": "钱够用多久、欠多少",
+   "when": "全部",
+   "grid": {
+    "type": "figures",
+    "fields": [
+     {
+      "f": "liquidity",
+      "zh": "可用资金",
+      "level": "must"
+     },
+     {
+      "f": "net_cash",
+      "zh": "净现金",
+      "level": "must"
+     },
+     {
+      "f": "cfo_4q",
+      "zh": "近四季经营现金流",
+      "level": "must"
+     },
+     {
+      "f": "runway",
+      "zh": "现金跑道",
+      "level": "why",
+      "when": "非自给"
+     }
+    ]
+   }
+  },
+  {
+   "id": "market",
+   "ask": "市场给多少钱",
+   "when": "全部",
+   "grid": {
+    "type": "figures",
+    "fields": [
+     {
+      "f": "mcap",
+      "zh": "市值",
+      "level": "must"
+     },
+     {
+      "f": "price",
+      "zh": "股价",
+      "level": "must"
+     },
+     {
+      "f": "chg_1y",
+      "zh": "近一年涨跌",
+      "level": "why"
+     },
+     {
+      "f": "ev_to_rev",
+      "zh": "企业价值 / 营收",
+      "level": "why",
+      "when": "有营收"
+     }
+    ]
+   }
+  },
+  {
+   "id": "heat",
+   "ask": "每个产品每一期卖多少",
+   "when": "有上市产品",
+   "grid": {
+    "type": "products",
+    "level": "must",
+    "soften": [
+     {
+      "when": "港股或A股",
+      "level": "why",
+      "why": "中国公司很少单列产品收入，要逐家看年报，没有的写明原因"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tree",
+   "ask": "最新一期哪些产品撑起营收",
+   "when": "有上市产品",
+   "grid": {
+    "type": "products",
+    "scope": "latest",
+    "level": "must",
+    "soften": [
+     {
+      "when": "港股或A股",
+      "level": "why",
+      "why": "中国公司很少单列产品收入，要逐家看年报，没有的写明原因"
+     }
+    ]
+   },
+   "echo": "heat"
+  },
+  {
+   "id": "product",
+   "ask": "选中的产品：卖多少、为什么变、接下来看什么",
+   "when": "有上市产品",
+   "main": {
+    "share": 0.05,
+    "top": 10,
+    "note": "近四季占营收 5% 以上，或排前 10 的单个产品"
+   },
+   "grid": {
+    "type": "slots",
+    "slots": [
+     {
+      "f": "curve",
+      "zh": "销售走势",
+      "level": "must"
+     },
+     {
+      "f": "split",
+      "zh": "美国 / 国际",
+      "level": "why"
+     },
+     {
+      "f": "inn",
+      "zh": "通用名",
+      "level": "why",
+      "link": true
+     },
+     {
+      "f": "zh",
+      "zh": "中文名",
+      "level": "why"
+     },
+     {
+      "f": "ind",
+      "zh": "适应症",
+      "level": "why",
+      "link": true
+     },
+     {
+      "f": "target",
+      "zh": "靶点",
+      "level": "why"
+     },
+     {
+      "f": "event",
+      "zh": "相关事件",
+      "level": "why",
+      "link": true
+     },
+     {
+      "f": "approval",
+      "zh": "获批日（决定日）",
+      "level": "why"
+     },
+     {
+      "f": "next",
+      "zh": "下一个节点",
+      "level": "free"
+     },
+     {
+      "f": "peer",
+      "zh": "同类药销售",
+      "level": "why"
+     }
+    ]
+   }
+  },
+  {
+   "id": "events",
+   "ask": "发生了什么，和哪个产品有关",
+   "when": "全部",
+   "grid": {
+    "type": "events",
+    "fields": [
+     {
+      "f": "approval",
+      "zh": "近两年获批（决定日）",
+      "level": "why",
+      "when": "有上市产品"
+     },
+     {
+      "f": "clinical",
+      "zh": "近两年临床读出（公布日）",
+      "level": "why",
+      "when": "药企"
+     },
+     {
+      "f": "deal",
+      "zh": "近两年并购合作",
+      "level": "free"
+     },
+     {
+      "f": "linked",
+      "zh": "事件挂到产品或项目",
+      "level": "why",
+      "when": "药企",
+      "min": 0.6
+     },
+     {
+      "f": "chinese",
+      "zh": "标题有中文",
+      "level": "why",
+      "min": 0.9
+     }
+    ]
+   }
+  }
+ ],
+ "reasons": [],
+ "reasons_note": "确认过的空：{company, card, field, periods（留空表示全部）, why, url, checked}。why 写“没披露”要有原文出处；没查过的不要写"
+}
