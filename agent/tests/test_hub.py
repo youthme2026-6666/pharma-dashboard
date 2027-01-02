@@ -82,7 +82,8 @@ class Hub(unittest.TestCase):
         keys = HB.company_keys(ROOT, self.reg, self.feed)
         self.assertEqual(keys["lly"], "co/lilly")
         self.assertEqual(keys["azn"], "co/az")
-        self.assertEqual(keys["crsp"], "co/crsp")      # 只在看板里的公司用看板 id
+        self.assertEqual(keys["crsp"], "co/crispr")    # 两边都有的公司合成一个实体（2026-12-22 补登 16 家）
+        self.assertEqual(keys["mindray"], "co/mindray")  # 只在看板里的公司用看板 id
 
     def test_drug_links_company(self):
         e = self.idx["entities"]["drug/osimertinib"]

@@ -1551,7 +1551,7 @@
   "cmd": "add ruling --json '{\"co\":\"amgen\",\"type\":\"same-indication\",\"asset\":\"UPLIZNA\",\"a\":\"Immunoglobulin G4-related disease (IgG4-RD)\",\"b\":\"IgG4-RD\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "3d5d0105",
+  "id": "79bca8b1",
   "type": "dup-indication?",
   "co": "amgen",
   "aid": "amgen.uplizna",
@@ -1859,7 +1859,7 @@
   "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"datopotamab deruxtecan\",\"a\":\"1L NSCLC\",\"b\":\"1L EGFRm NSCLC\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "012d239f",
+  "id": "a69c3f99",
   "type": "dup-indication?",
   "co": "az",
   "aid": "az.a_az_alxn1720",
@@ -1887,7 +1887,7 @@
   "cmd": "add ruling --json '{\"co\":\"az\",\"type\":\"same-indication\",\"asset\":\"gefurulimab\",\"a\":\"generalized Myasthenia Gravis\",\"b\":\"generalised myasthenia gravis\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "0056f131",
+  "id": "f0809b04",
   "type": "dup-indication?",
   "co": "az",
   "aid": "az.a_az_ravulizumab",
@@ -2419,7 +2419,7 @@
   "cmd": "add ruling --json '{\"co\":\"beone\",\"type\":\"same-indication\",\"asset\":\"Tacabrutideg\",\"a\":\"R/R CLL\",\"b\":\"303 R/R CLL\",\"by\":\"<确认人>\"}'"
  },
  {
-  "id": "66561be6",
+  "id": "a00a54a1",
   "type": "dup-indication?",
   "co": "beone",
   "aid": "beone.tacabrutideg",
@@ -7011,6 +7011,34 @@
   "cmd": "add ruling --json '{\"co\":\"sanofi\",\"type\":\"same-indication\",\"asset\":\"dupilumab\",\"a\":\"Bullous pemphigoid\",\"b\":\"Bullous pemphigoid (EU, JP)\",\"by\":\"<确认人>\"}'"
  },
  {
+  "id": "dedba83a",
+  "type": "dup-indication?",
+  "co": "sanofi",
+  "aid": "sanofi.dupilumab",
+  "title": "dupilumab：“Chronic spontaneous urticaria (US, EU)”（已上市）和“adult and adolescent CSU patients”（已上市）可能是同一个适应证",
+  "evidence": [
+   {
+    "date": "2023-02-24",
+    "series": "sanofi:20f",
+    "quote": "Dupixent® (chronic spontaneous urticaria)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000112140423000008/sny-20221231.htm"
+   },
+   {
+    "date": "2026-02-17",
+    "series": "sanofi:20f",
+    "quote": "Earlier in 2024, Japan was the first country in the world to approve and launch Dupixent for adult and adolescent CSU patients based on the results from Study A (February 2024), followed by approvals in the United Arab Emirates (September 2024), Brazil (November 2024), the US (April 2025), and the K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1121404/000162828026008403/sny-20251231.htm"
+   }
+  ],
+  "suggest": "是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）",
+  "pair": {
+   "asset": "dupilumab",
+   "a": "Chronic spontaneous urticaria (US, EU)",
+   "b": "adult and adolescent CSU patients"
+  },
+  "cmd": "add ruling --json '{\"co\":\"sanofi\",\"type\":\"same-indication\",\"asset\":\"dupilumab\",\"a\":\"Chronic spontaneous urticaria (US, EU)\",\"b\":\"adult and adolescent CSU patients\",\"by\":\"<确认人>\"}'"
+ },
+ {
   "id": "09be74a9",
   "type": "dup-indication?",
   "co": "sanofi",
@@ -9230,7 +9258,7 @@
   "cmd": ""
  },
  {
-  "id": "d5f55877",
+  "id": "aea207ef",
   "type": "regression",
   "co": "regeneron",
   "aid": "regeneron.pozelimab",
@@ -9763,35 +9791,6 @@
     "series": "sanofi:20f",
     "quote": "Sarclisa | CD38 mAb | NDMM, TE (HD7) (US) NDMM, TE (IsKia) Smoldering MM (ITHACA)",
     "url": "https://www.sec.gov/Archives/edgar/data/1121404/000162828026008403/sny-20251231.htm"
-   }
-  ],
-  "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
-  "cmd": ""
- },
- {
-  "id": "618b2528",
-  "type": "regression",
-  "co": "vertex",
-  "aid": "vertex.a_vertex_vanzacaftor_tezacaftor_deuti",
-  "title": "VX-121 · children with CF two to five years of age：vertex:10q 的 2026-05-05 写 approved，2026-08-04 写 p3",
-  "evidence": [
-   {
-    "date": "2026-05-05",
-    "series": "vertex:10q",
-    "quote": "Following positive results from the ALYFTREK clinical trial in children with CF two to five years of age, we expect to submit for global regulatory approvals in this age group in the first half of 2026.",
-    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000173/vrtx-20260331.htm"
-   },
-   {
-    "date": "2026-08-04",
-    "series": "vertex:10q",
-    "quote": "Following positive results from the Phase 3 clinical trial evaluating ALYFTREK in children with CF two to five years of age, we initiated global regulatory submissions for this age group.",
-    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000259/vrtx-20260630.htm"
-   },
-   {
-    "date": "2026-11-03",
-    "series": "vertex:10q",
-    "quote": "We have initiated global regulatory submissions for ALYFTREK for the treatment of children with CF two to five years of age.",
-    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/vrtx-20260930.htm"
    }
   ],
   "suggest": "多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）",
@@ -10625,7 +10624,7 @@
   }
  },
  {
-  "id": "19f9b375",
+  "id": "f28d36a8",
   "type": "unlisted",
   "co": "az",
   "aid": "az.eculizumab",
@@ -12494,7 +12493,7 @@
   }
  },
  {
-  "id": "f485a379",
+  "id": "cda3b6b9",
   "type": "unlisted",
   "co": "regeneron",
   "aid": "regeneron.pozelimab",

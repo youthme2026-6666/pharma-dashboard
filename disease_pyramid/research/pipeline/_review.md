@@ -1,8 +1,8 @@
 # 管线核对清单
 
-共 533 份原始文件、1488 个资产、3195 条资产 × 适应证（在研 1602、已上市 586、未再列出 974、已终止 33）。
+共 533 份原始文件、1488 个资产、3195 条资产 × 适应证（在研 1603、已上市 585、未再列出 974、已终止 33）。
 
-待确认：别名冲突 8；疑似同一资产 12；疑似重复适应证 257；阶段倒退 66；未再列出 154；来源说法不一 8；读取质量 139
+待确认：别名冲突 8；疑似同一资产 12；疑似重复适应证 258；阶段倒退 65；未再列出 154；来源说法不一 8；读取质量 139
 
 回复方式：在这个 issue 下评论，一行一条，写编号加处理意见，例如“a1b2c3d4 合并”“e5f6a7b8 不是”“0c1d2e3f 终止”。“合并 / 是同一个”“不是 / 分开 / 保持”会自动转成裁定并重算；其他意见我看到后处理。
 
@@ -90,7 +90,7 @@
   - 2022-10-28 vertex:10q：“We are evaluating the use of a non-viral ex vivo CRISPR gene-editing therapy, exagamglogene autotemcel, or exa-cel, formerly known as CTX001, for the treatment of sickle cell disease, or SCD, and tran” [原文](https://www.sec.gov/Archives/edgar/data/875320/000087532022000038/vrtx-20220930.htm)
   - 建议：是同一个就回复“合并”，不是就回复“不是”
 
-## 疑似重复适应证（257，先列最近的 15 条）
+## 疑似重复适应证（258，先列最近的 15 条）
 
 - [ ] `7a602364` **BGB-43395：“101 Solid tumors”（未再列出）和“Solid tumors”（在研）可能是同一个适应证**
   - 2026-12-07 beone:pipeline-pdf：“BGB-43395 CDK4i  101 Solid tumors” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
@@ -116,7 +116,7 @@
   - 2026-02-26 beone:10k：“Initial results from an ongoing Phase 1b/2 study with sonrotoclax (NCT04973605) as monotherapy and in various combinations with carfilzomib and dexamethasone in patients with t(11;14)-positive R/R MM” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 2026-12-08 beone:pipeline-pdf：“ 105 R/R MM t(11;14)” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
-- [ ] `66561be6` **Tacabrutideg：“adults with chronic spontaneous urticaria”（在研）和“Chr. spontaneous urticaria”（未再列出）可能是同一个适应证**
+- [ ] `a00a54a1` **Tacabrutideg：“adults with chronic spontaneous urticaria”（在研）和“Chr. spontaneous urticaria”（未再列出）可能是同一个适应证**
   - 2026-02-26 beone:10k：“BGB-16673 is being evaluated in a Phase 1 clinical trial (NCT07005713) in adults with chronic spontaneous urticaria.” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm)
   - 2026-12-08 beone:pipeline-pdf：“ 107 Chr. spontaneous urticaria” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
@@ -153,7 +153,7 @@
   - 2026-12-07 beone:pipeline-pdf：“Tacabrutideg BTK CDAC  101 R/R CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：是同一个就回复“合并”；治疗线、人群不同就回复“不是”（以后不再提示）
 
-## 阶段倒退（66，先列最近的 15 条）
+## 阶段倒退（65，先列最近的 15 条）
 
 - [ ] `eedddf55` **Sonrotoclax · TN CLL：beone:pipeline-pdf 的 2026-12-09 写 p3，2026-12-10 写 p2**
   - 2026-12-07 beone:pipeline-pdf：“Sonrotoclax BCL2i  301 TN CLL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
@@ -183,10 +183,6 @@
   - 2023-02-27 beone:10k：“Our fourth Phase 3 trial is an ongoing Phase 3 confirmatory trial in patients with TN MCL (NCT04002297).” [原文](https://www.sec.gov/Archives/edgar/data/1651308/000165130823000036/bgne-20221231.htm)
   - 2026-12-08 beone:pipeline-pdf：“Zanubrutinib BTKi  306 TN MCL” [原文](https://beonemedicines.com/wp-content/uploads/2026/11/BeOne-pipeline-4Nov26-Final-.pdf)
   - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
-- [ ] `618b2528` **VX-121 · children with CF two to five years of age：vertex:10q 的 2026-05-05 写 approved，2026-08-04 写 p3**
-  - 2026-05-05 vertex:10q：“Following positive results from the ALYFTREK clinical trial in children with CF two to five years of age, we expect to submit for global regulatory approvals in this age group in the first half of 202” [原文](https://www.sec.gov/Archives/edgar/data/875320/000087532026000173/vrtx-20260331.htm)
-  - 2026-08-04 vertex:10q：“Following positive results from the Phase 3 clinical trial evaluating ALYFTREK in children with CF two to five years of age, we initiated global regulatory submissions for this age group.” [原文](https://www.sec.gov/Archives/edgar/data/875320/000087532026000259/vrtx-20260630.htm)
-  - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
 - [ ] `62ff396d` **odronextamab · relapsed/refractory FL and DLBCL：regeneron:10q 的 2023-11-02 写 filed，2026-04-29 写 p3**
   - 2023-11-02 regeneron:10q：“| | | | | | –Relapsed/refractory FL and DLBCL (U.S. and EU)” [原文](https://www.sec.gov/Archives/edgar/data/872589/000180422023000031/regn-20230930.htm)
   - 2026-04-29 regeneron:10q：“For example, in March 2024, the FDA issued CRLs concerning our BLA for odronextamab for the treatment of relapsed/refractory FL and DLBCL due to the enrollment status of confirmatory Phase 3 trials,” [原文](https://www.sec.gov/Archives/edgar/data/872589/000087258926000016/regn-20260331.htm)
@@ -214,6 +210,10 @@
 - [ ] `3c49f172` **luspatercept-aamt · α-Thalassemia：bms:10k 的 2025-02-12 写 p2，2026-02-11 写 p1**
   - 2024-02-13 bms:10k：“REBLOZYLª --A-Thalassemia” [原文](https://www.sec.gov/Archives/edgar/data/14272/000001427224000044/bmy-20231231.htm)
   - 2025-02-12 bms:10k：“Additional Indications BREYANZI --Relapsed/Refractory Marginal Zone Lymphoma REBLOZYLª --A-Thalassemia” [原文](https://www.sec.gov/Archives/edgar/data/14272/000001427225000039/bmy-20241231.htm)
+  - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
+- [ ] `15bffa4b` **guselkumab · Treatment of Patients with Ulcerative Colitis (QUASAR)：jnj:10k 的 2025-02-13 写 approved，2026-02-11 写 filed**
+  - 2025-02-13 jnj:10k：“TREMFYA (guselkumab) | | | Treatment of Patients with Ulcerative Colitis (QUASAR) | | | • | | | | | | | | | •” [原文](https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/jnj-20241229.htm)
+  - 2026-02-11 jnj:10k：“TREMFYA (guselkumab) | | | Treatment of Patients with Ulcerative Colitis (QUASAR) | | | | | | •” [原文](https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm)
   - 建议：多半是读错或换了适应证；看原文后决定是否忽略那一行（ignore-row 裁定）
 
 ## 未再列出（154，先列最近的 15 条）

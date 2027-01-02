@@ -141,7 +141,8 @@ class RegistryTest(unittest.TestCase):
         lex = names.build(ROOT, ROOT / r.SEEDS, catalog=catalog)
         self.assertIs(lex.get("co:t-rog"), lex.get("co:p-roche"))
         self.assertEqual(lex.get("co:roche")["links"], {"cat": "ROG", "pyr": "roche"})
-        self.assertEqual(lex.get("co:p-summit")["links"],
+        # Summit 等 16 家已在 dashboard_links.json 登记，直接是同一个实体，不再经过 co:p-summit 跳转
+        self.assertEqual(lex.get("co:smmt")["links"],
                          {"dash": "smmt", "cat": "SMMT", "pyr": "summit"})
         self.assertEqual(lex.get("co:p-illumina_mgi")["links"], {"pyr": "illumina_mgi"})
         self.assertNotIn("pyr", lex.get("co:ilmn")["links"])
@@ -156,5 +157,5 @@ class RegistryTest(unittest.TestCase):
 
     def test_cli_search_uses_same_crosswalk_without_catalog(self):
         lex = names.build(ROOT)
-        self.assertEqual(lex.get("co:p-summit")["eid"], "co:smmt")
+        self.assertEqual(lex.get("co:smmt")["links"]["pyr"], "summit")
         self.assertEqual(lex.key_table()["merck"], {"co:mrk", "co:merckkgaa"})

@@ -4483,7 +4483,8 @@
   "population": "EGFR突变；EGFR-TKI治疗后进展；局部晚期或转移性非鳞状NSCLC",
   "partnersText": "培美曲塞;卡铂",
   "us": {
-   "status": "filed"
+   "status": "crl",
+   "date": "2026-11-13"
   },
   "cn": {
    "status": "approved",
@@ -4499,11 +4500,18 @@
    },
    {
     "url": "https://smmttx.com/news/press-releases/news-details/2026/Summit-Therapeutics-Announces-U-S--FDA-Acceptance-of-Biologics-License-Application-BLA-Seeking-Approval-for-Ivonescimab-in-Combination-with-Chemotherapy-in-Treatment-of-Patients-with-EGFRm-NSCLC-Post-TKI-Therapy/default.aspx"
+   },
+   {
+    "url": "https://www.fiercepharma.com/pharma/fdas-complete-response-letter-summit-ivonescimab-cites-china-heavy-data-beyond-survival-miss"
+   },
+   {
+    "url": "https://www.healio.com/news/hematology-oncology/20261116/fda-rejects-ivonescimab-for-egfrmutated-locally-advanced-or-metastatic-nsclc"
    }
   ],
   "conf": "B",
   "by": "gpt-6.1-sol",
-  "note": "中国首次批准日来自说明书核准日；美国BLA已受理，PDUFA为2026-11-14，晚于本调研截止日。"
+  "checked": "2026-12-22",
+  "note": "中国首次批准日来自说明书核准日；美国 2026-11-13 收到完全回复函（OS 未达统计学显著），11-15 公布。"
  },
  {
   "id": "ivonescimab.nsclc-io.l1",
@@ -9284,5 +9292,205 @@
   "by": "claude-web",
   "checked": "2026-12-03",
   "note": "诺华；青蒿素类复方（ACT）"
+ },
+ {
+  "id": "daraxonrasib.pdac.l2",
+  "drug": "daraxonrasib",
+  "dis": "pdac",
+  "setting": "l2",
+  "population": "转移性胰腺腺癌；既往至少一种全身治疗，或不适合多药联合全身治疗",
+  "us": {
+   "status": "approved",
+   "date": "2026-08-26"
+  },
+  "trialName": "RASolute 302",
+  "nct": "NCT06625320",
+  "sources": [
+   {
+    "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-class-targeted-therapy-metastatic-pancreatic-cancer"
+   },
+   {
+    "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma"
+   },
+   {
+    "url": "https://ascopost.com/articles/2026/08-august/fda-approves-daraxonrasib-for-metastatic-pancreatic-adenocarcinoma/"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-21",
+  "note": "RASolute 302：中位总生存 13.2 对 6.7 个月，HR 0.40（0.30–0.53）；适应证含“不适合多药联合者”，不限于二线"
+ },
+ {
+  "id": "a_gsk_nvl_655.nsclc-alk.l2",
+  "drug": "a_gsk_nvl_655",
+  "dis": "nsclc",
+  "sub": "nsclc:alk",
+  "setting": "l2",
+  "population": "ALK 阳性局部晚期或转移性；既往用过 ALK TKI",
+  "us": {
+   "status": "accel",
+   "date": "2026-11-17"
+  },
+  "trialName": "ALKOVE-1",
+  "sources": [
+   {
+    "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-neladalkib-previously-treated-locally-advanced-or-metastatic-alk"
+   },
+   {
+    "url": "https://www.gsk.com/en-gb/media/press-releases/nelkarmi-neladalkib-approved-in-the-us-for-previously-treated-advanced-alk-positive-non-small-cell-lung-cancer/"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-21",
+  "note": "商品名 Nelkarmi"
+ },
+ {
+  "id": "a_lilly_ly3209590.t2d.tx",
+  "drug": "a_lilly_ly3209590",
+  "dis": "t2d",
+  "setting": "tx",
+  "population": "成人 2 型糖尿病，配合饮食和运动",
+  "us": {
+   "status": "approved",
+   "date": "2026-09-24"
+  },
+  "sources": [
+   {
+    "url": "https://investor.lilly.com/news-releases/news-release-details/us-food-and-drug-administration-fda-approves-lillys-onswiktm"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-21",
+  "note": "商品名 Onswik，每周一次基础胰岛素"
+ },
+ {
+  "id": "a_az_alxn1720.gmg.tx",
+  "drug": "a_az_alxn1720",
+  "dis": "gmg",
+  "setting": "tx",
+  "population": "抗 AChR 抗体阳性成人全身型重症肌无力",
+  "us": {
+   "status": "approved",
+   "date": "2026-11-16"
+  },
+  "sources": [
+   {
+    "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/klygefa-gefurulimab-approved-in-the-US.html"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-21",
+  "note": "商品名 Klygefa"
+ },
+ {
+  "id": "a_alnylam_aln_cc5.gmg.tx",
+  "drug": "a_alnylam_aln_cc5",
+  "dis": "gmg",
+  "setting": "tx",
+  "population": "成人全身型重症肌无力",
+  "us": {
+   "status": "approved",
+   "date": "2026-11-18"
+  },
+  "sources": [
+   {
+    "url": "https://investor.regeneron.com/news-releases/news-release-details/livsayistm-cemdisiran-approved-fda-first-and-only-sirna-therapy"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-21",
+  "note": "商品名 Livsayis；再生元持有"
+ },
+ {
+  "id": "a_hutchmed_hmpl_523.itp.l2",
+  "drug": "a_hutchmed_hmpl_523",
+  "dis": "itp",
+  "setting": "l2",
+  "population": "成人慢性原发免疫性血小板减少症；至少一种既往治疗反应不足",
+  "cn": {
+   "status": "approved",
+   "date": "2026-11-19"
+  },
+  "sources": [
+   {
+    "url": "https://finviz.com/news/425012/hutchmed-announces-china-nmpa-approval-of-syvik-sovleplenib-for-the-treatment-of-primary-immune-thrombocytopenia-and-warm-antibody-autoimmune-hemolytic-anemia"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-21",
+  "note": "商品名 SYVIK；公司新闻稿转载"
+ },
+ {
+  "id": "a_hutchmed_hmpl_523.waiha.l2",
+  "drug": "a_hutchmed_hmpl_523",
+  "dis": "waiha",
+  "setting": "l2",
+  "population": "成人；既往激素治疗反应不足",
+  "cn": {
+   "status": "approved",
+   "date": "2026-11-19"
+  },
+  "sources": [
+   {
+    "url": "https://finviz.com/news/425012/hutchmed-announces-china-nmpa-approval-of-syvik-sovleplenib-for-the-treatment-of-primary-immune-thrombocytopenia-and-warm-antibody-autoimmune-hemolytic-anemia"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-21",
+  "note": "同日获批"
+ },
+ {
+  "id": "a_takeda_tak_121.pv_dis.tx",
+  "drug": "a_takeda_tak_121",
+  "dis": "pv_dis",
+  "setting": "tx",
+  "population": "成人真性红细胞增多症",
+  "us": {
+   "status": "approved",
+   "date": "2026-08-28"
+  },
+  "sources": [
+   {
+    "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-drug-its-kind-polycythemia-vera-rare-blood-disorder"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-21",
+  "note": "商品名 Mimrylo"
+ },
+ {
+  "id": "a_bepirovirsen.hbv.tx",
+  "drug": "a_bepirovirsen",
+  "dis": "hbv",
+  "setting": "tx",
+  "population": "无肝硬化成人慢性乙肝；已用核苷（酸）类似物至少 6 个月、HBV DNA 受抑制、HBsAg ≤3,000 IU/mL",
+  "partnersText": "核苷（酸）类似物",
+  "us": {
+   "status": "approved",
+   "date": "2026-10-20"
+  },
+  "sources": [
+   {
+    "url": "https://www.drugs.com/history/hibsago.html"
+   },
+   {
+    "url": "https://www.healio.com/news/gastroenterology/20261021/hibsago-scores-fda-approval-as-first-antisense-therapy-for-chronic-hepatitis-b"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/0001131399/000165495426009181/a6993a.htm"
+   }
+  ],
+  "conf": "B",
+  "by": "claude-web",
+  "checked": "2026-12-21",
+  "note": "商品名 Hibsago"
  }
 ]
