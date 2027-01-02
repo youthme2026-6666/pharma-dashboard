@@ -9,6 +9,7 @@ sec-milestones 来源（同一份季度业绩公告）另外摘录公司说的�
 """
 import argparse
 import datetime
+import glob
 import hashlib
 import json
 import os
@@ -238,6 +239,27 @@ def obs_rows(items, mode):
     return out
 
 
+def _seen_before(co, series, mode, st, sha):
+    """这个系列以前整理过内容完全一样的一份（同样的规则版本、原始记录还在）。"""
+    out = OUT_MS if mode == "milestones" else OUT
+    for day, e in st.items():
+        if (isinstance(e, dict) and e.get("sha") == sha and e.get("v") == X.RULES_VERSION
+                and os.path.exists(os.path.join(out, co, "%s_%s.json" % (series.split(":", 1)[1], day)))):
+            return True
+    return False
+
+
+def _drop_stale(gpt, co, slug, keep):
+    """删掉这个系列（slug）排队的问题和答案里，编号不以 keep 开头的（keep 为 None 时全删）。只用于公司网站上的文件：一个系列只有一份。"""
+    if not hasattr(gpt, "with_key"):
+        return
+    cid = gpt.cid if co is None else "pipelines/%s" % co
+    d = os.path.join(gpt.state_root, cid, "llm")
+    for p in glob.glob(os.path.join(d, glob.escape(slug + "_") + "*.json")):
+        if keep is None or not os.path.basename(p).startswith(keep):
+            os.remove(p)
+
+
 def process_doc(co, src, doc, ctx, st):
     series = src["series"]
     mode = {"sec-events": "events", "sec-milestones": "milestones"}.get(src["type"], "rows")
@@ -249,16 +271,24 @@ def process_doc(co, src, doc, ctx, st):
     sha = hashlib.sha1(text.encode("utf-8")).hexdigest()
     if prev.get("sha") == sha and prev.get("v") == X.RULES_VERSION and os.path.exists(path) and not ctx["force"]:
         return None
+    gpt = ctx["gpt"]
+    slug = re.sub(r"[^A-Za-z0-9_-]+", "-", series.split(":", 1)[-1])
+    dated_today = doc["kind"] == "company"     # 公司网站上的文件没有发布日期，用抓取当天做日期
+    if dated_today and not ctx["force"] and _seen_before(co, series, mode, st, sha):
+        _drop_stale(gpt, co, slug, None)          # 内容和以前整理过的一份一样：不再整理，也不留排队的问题
+        return None
     if doc["kind"] == "company":
         chunks = X.whole(text)              # 公司自己的管线文件通篇都是管线（图表式 PDF 里阶段只写在页眉），整份都读
     else:
         chunks = X.sections(text, hint=X.EVENT_HINT if mode == "events" else X.MS_HINT if mode == "milestones" else X.PIPE_HINT)
     log, waiting = [], []
-    gpt = ctx["gpt"]
     base = None
     if hasattr(gpt, "with_key"):          # 排队的回答者：问题放在 state/pipelines/<公司>/llm/
         gpt = llmq.Responder(gpt.state_root, "pipelines/%s" % co, gpt.today, gpt.gpt, gpt.use_gpt, gpt.queue, used=gpt.used)
-        base = "%s_%s-%s-" % (re.sub(r"[^A-Za-z0-9_-]+", "-", series.split(":", 1)[-1]), doc["date"], mode)
+        # 问题编号要跨天不变，答案才对得上：申报文件用发布日期；公司网站上的文件用内容指纹（抓取日期每天都变）
+        base = "%s_%s-%s-" % (slug, ("h" + sha[:8]) if dated_today else doc["date"], mode)
+        if dated_today:
+            _drop_stale(gpt, None, slug, base)    # 以前按抓取日期编号、或内容已经变了的旧问题
     items, dropped = X.run_gpt(gpt, chunks, co, doc["title"], kind=mode, log=log, workers=ctx["workers"], key_base=base, pending=waiting)
     if waiting:                           # 还有段在排队：这次不写原始记录、不记“处理过”，答案齐了下次再整理
         ctx.setdefault("queued", []).append("%s@%s" % (series, doc["date"]))

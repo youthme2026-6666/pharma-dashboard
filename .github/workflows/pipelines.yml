@@ -85,8 +85,11 @@ jobs:
         run: |
           git config user.name "pharma-dashboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add disease_pyramid/research/pipeline/${{ matrix.company }} disease_pyramid/research/milestones/${{ matrix.company }} state/pipelines/${{ matrix.company }}.json 2>/dev/null || true
-          git add -A state/pipelines/${{ matrix.company }} 2>/dev/null || true     # 排队给 Claude 的问题和用掉后删除的答案（目录可能不存在，单独加）
+          # 逐个路径加：git add 有一个路径不存在就整条都不加（以前没有里程碑目录的公司，原始记录和状态一直没提交，第二天又重新排队）
+          for p in disease_pyramid/research/pipeline/${{ matrix.company }} disease_pyramid/research/milestones/${{ matrix.company }} \
+                   state/pipelines/${{ matrix.company }}.json state/pipelines/${{ matrix.company }}; do
+            if [ -e "$p" ] || git ls-files --error-unmatch "$p" >/dev/null 2>&1; then git add -A "$p"; fi   # 排队目录可能整个删空了
+          done
           if git diff --cached --quiet; then echo "没有新文件"; exit 0; fi
           git commit -m "管线原始记录：${{ matrix.company }} $(date -u +%F)"
           for i in 1 2 3 4 5; do git -c rebase.autoStash=true pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done

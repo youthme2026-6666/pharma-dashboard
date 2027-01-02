@@ -161,6 +161,24 @@ class TestVerify(unittest.TestCase):
         bad["breakdowns"][0]["items"][-1] = item("Asia", "571,809")
         self.assertIn("原文里没有", SG.verify(bad, {51: INNOVENT}, INNOVENT_REV, 0.0005)[1][0])
 
+    def test_deduction_row_may_be_negative(self):
+        """原文写明的扣减行（康方 2026 中报的“Less: Distribution cost”）可以是负数；别的负数照样不收。"""
+        page = """Revenue from contracts with customers
+RMB'000
+Commercial sales 1,500,000
+Less: Distribution cost (100,000)
+License income 10,000
+1,410,000"""
+        ans = {"breakdowns": [{"axis": "product", "unit": "RMB'000", "scope": "total", "total": "1,410,000", "page": 3,
+                               "items": [item("Commercial sales", "1,500,000"), item("Less: Distribution cost", "(100,000)"),
+                                         item("License income", "10,000")]}]}
+        got, probs = SG.verify(ans, {3: page}, 1410.0, 0.0005)
+        self.assertEqual(probs, [])
+        self.assertEqual([round(x[3], 3) for x in got["product"]["items"]], [1500.0, -100.0, 10.0])
+        bad = page.replace("Less: Distribution cost", "Distribution cost")
+        ans["breakdowns"][0]["items"][1] = item("Distribution cost", "(100,000)")
+        self.assertIn("有负数", SG.verify(ans, {3: bad}, 1410.0, 0.0005)[1][0])
+
 
 class TestNames(unittest.TestCase):
     def test_wrapped_and_composite_names(self):
